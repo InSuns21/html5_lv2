@@ -6,13 +6,12 @@
 |---|---:|---|
 |DAY|36|講義・図・コード・出典|
 |QUIZ|36|10問以上/講、360問以上|
-|FLASH|36|15枚/講、540枚基準|
 |LAB|34|2例/講目安、約68例、実行条件・代替明記|
 |REF|28|公式小項目別のAPI・用語解説、各重要機能を本文で網羅|
-|CHEAT|9|分野別穴埋め|
+|CHEAT|28|公式小項目別の連続穴埋め・比較・コード読解・実験リンク|
 |MOCK|4|45問×4=180問、各80分|
 |INFRA/AUDIT|12|基盤・監査|
-|合計|195|全件未着手、必要に応じ追加|
+|合計|178|全件未着手、必要に応じ追加|
 
 公式9分野28小項目、重み合計136。分野順の重要度: 18/42/12/5/21/11/6/13/8。模試45問の暫定配分6/14/4/2/7/4/2/4/2、各回の小項目はローテーション。固定比率の保証はない。実際の範囲・難度は監査する。
 
@@ -54,8 +53,11 @@
 - 35: TLS・Mixed Content・Secure Contexts (2.9.2) — HTTPS、混在コンテンツ、安全なコンテキスト、API権限、開発環境差
 - 36: 総合演習・模試・弱点復習 (診断/総合) — 全範囲の択一、複数選択、短答、コード読解、弱点診断
 
+## 復習教材
+フラッシュカード36計画・540枚は廃止。チートシートは9分野の索引から28小項目に移動し、ページ内で関連知識を俯瞰しながら穴埋め・比較・コード結果を思い出す。重要明細を網羅し、穴数は固定しない。個別・節・ページの開閉、弱点復習、印刷、講義・API・実験とのリンクを実装する。AUDIT-CORPUSで全28シートと公式詳細明細を照合する。
+
 ## 開発順
 INFRA-SCOPEで公式の説明・知識範囲・重要技術要素・出題種別を原文から明細化。現行coverage.jsonは割当のみ。INFRA-SCHEMA → SHELL → PLAYGROUND/FIXTURES/PROGRESS/PRACTICE。DAY-03/09/13/23を代表として縦切りの講義・問題・実験を検証。スキーマ後に独立トラック並行。AUDIT-SECURITY完了前に自由コード実行を公開しない。全教材・実験・模試後、AUDIT-CORPUS、AUDIT-LABS、AUDIT-RELEASE。計画の実依存はtasks.json。claimはplan/ID.md→plan_progress、実装PRでplan_doneへ。必要な承認、CI、レビューを守る。不足はREVとして追加。
 
 ## データ・検証
-JSON UTF-8、安定ID、sources[{title,url,checked}]、scope、status、prerequisites。DAY sections[{id,title,blocks}]（paragraph,list,table,diagram,code,labLink,note等）、REF同系、QUIZ questions[{id,kind,stem,code,options,correct,rationales,acceptedAnswers,scope,sourceIds,testId}]、FLASH cards[{id,prompt,answer,distinction,scope}]、LAB metadata+実ソース+期待値+実行モード+検証結果、CHEAT sections、MOCKは問題スキーマ。INFRA-SCHEMAで厳密なスキーマを実装。CI: データ、ID、リンク、出典、範囲対応、コードと期待結果の一致、正答、公開許可リスト、Playwright、セキュリティ。Node.jsはビルド用で、ブラウザの意味論を置き換えない。公開対象だけdistへ。機械検証と本文の通読・実画面レビューを別々に記録。
+JSON UTF-8、安定ID、sources[{title,url,checked}]、scope、status、prerequisites。DAY sections[{id,title,blocks}]（paragraph,list,table,diagram,code,labLink,note等）、REF同系、QUIZ questions[{id,kind,stem,code,options,correct,rationales,acceptedAnswers,scope,sourceIds,testId}]、LAB metadata+実ソース+期待値+実行モード+検証結果、CHEAT sections[{id,title,blocks}]、穴埋め{ id,answer,reason,scopeDetailIds,sourceIds,relatedIds }（固定文脈と解答を分離）、MOCKは問題スキーマ。INFRA-SCHEMAで厳密なスキーマを実装。CI: データ、ID、リンク、出典、範囲対応、コードと期待結果の一致、正答、公開許可リスト、Playwright、セキュリティ。Node.jsはビルド用で、ブラウザの意味論を置き換えない。公開対象だけdistへ。機械検証と本文の通読・実画面レビューを別々に記録。

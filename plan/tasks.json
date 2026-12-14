@@ -11,7 +11,8 @@
     "kind": "infra",
     "title": "スキーマ・ビルド・検証",
     "asset": "scripts/validate.mjs",
-    "dependencies": []
+    "dependencies": [],
+    "detail": "チートシートの構造・穴埋めID・明細・出典・実験リンクを検証。フラッシュカード用スキーマ不要。"
   },
   {
     "id": "INFRA-SHELL",
@@ -44,16 +45,17 @@
   {
     "id": "INFRA-PROGRESS",
     "kind": "infra",
-    "title": "進捗・復習履歴",
+    "title": "進捗・チートシート復習履歴",
     "asset": "src/progress/",
     "dependencies": [
       "INFRA-SHELL"
-    ]
+    ],
+    "detail": "講義・問題・模試・チートシートの安定ID別の進捗。穴埋め単位の自己評価・弱点・復習履歴をローカルに保存。カードUI・カードデータなし。"
   },
   {
     "id": "INFRA-PRACTICE",
     "kind": "infra",
-    "title": "問題・模試・カード・穴埋めUI",
+    "title": "問題・模試・穴埋めチートシートUI",
     "asset": "src/practice/",
     "dependencies": [
       "INFRA-SHELL",
@@ -86,118 +88,82 @@
   {
     "id": "AUDIT-CORPUS",
     "kind": "audit",
-    "title": "公式明細と全本文・問題・カード照合",
+    "title": "公式明細と全本文・問題・チートシート照合",
     "asset": "audit/coverage.md",
     "dependencies": [
       "INFRA-SCOPE",
       "DAY-01",
       "QUIZ-01",
-      "FLASH-01",
       "DAY-02",
       "QUIZ-02",
-      "FLASH-02",
       "DAY-03",
       "QUIZ-03",
-      "FLASH-03",
       "DAY-04",
       "QUIZ-04",
-      "FLASH-04",
       "DAY-05",
       "QUIZ-05",
-      "FLASH-05",
       "DAY-06",
       "QUIZ-06",
-      "FLASH-06",
       "DAY-07",
       "QUIZ-07",
-      "FLASH-07",
       "DAY-08",
       "QUIZ-08",
-      "FLASH-08",
       "DAY-09",
       "QUIZ-09",
-      "FLASH-09",
       "DAY-10",
       "QUIZ-10",
-      "FLASH-10",
       "DAY-11",
       "QUIZ-11",
-      "FLASH-11",
       "DAY-12",
       "QUIZ-12",
-      "FLASH-12",
       "DAY-13",
       "QUIZ-13",
-      "FLASH-13",
       "DAY-14",
       "QUIZ-14",
-      "FLASH-14",
       "DAY-15",
       "QUIZ-15",
-      "FLASH-15",
       "DAY-16",
       "QUIZ-16",
-      "FLASH-16",
       "DAY-17",
       "QUIZ-17",
-      "FLASH-17",
       "DAY-18",
       "QUIZ-18",
-      "FLASH-18",
       "DAY-19",
       "QUIZ-19",
-      "FLASH-19",
       "DAY-20",
       "QUIZ-20",
-      "FLASH-20",
       "DAY-21",
       "QUIZ-21",
-      "FLASH-21",
       "DAY-22",
       "QUIZ-22",
-      "FLASH-22",
       "DAY-23",
       "QUIZ-23",
-      "FLASH-23",
       "DAY-24",
       "QUIZ-24",
-      "FLASH-24",
       "DAY-25",
       "QUIZ-25",
-      "FLASH-25",
       "DAY-26",
       "QUIZ-26",
-      "FLASH-26",
       "DAY-27",
       "QUIZ-27",
-      "FLASH-27",
       "DAY-28",
       "QUIZ-28",
-      "FLASH-28",
       "DAY-29",
       "QUIZ-29",
-      "FLASH-29",
       "DAY-30",
       "QUIZ-30",
-      "FLASH-30",
       "DAY-31",
       "QUIZ-31",
-      "FLASH-31",
       "DAY-32",
       "QUIZ-32",
-      "FLASH-32",
       "DAY-33",
       "QUIZ-33",
-      "FLASH-33",
       "DAY-34",
       "QUIZ-34",
-      "FLASH-34",
       "DAY-35",
       "QUIZ-35",
-      "FLASH-35",
       "DAY-36",
       "QUIZ-36",
-      "FLASH-36",
       "REF-2.1.1",
       "REF-2.1.2",
       "REF-2.2.1",
@@ -226,19 +192,38 @@
       "REF-2.8.5",
       "REF-2.9.1",
       "REF-2.9.2",
-      "CHEAT-2.1",
-      "CHEAT-2.2",
-      "CHEAT-2.3",
-      "CHEAT-2.4",
-      "CHEAT-2.5",
-      "CHEAT-2.6",
-      "CHEAT-2.7",
-      "CHEAT-2.8",
-      "CHEAT-2.9",
       "MOCK-A",
       "MOCK-B",
       "MOCK-C",
-      "MOCK-D"
+      "MOCK-D",
+      "CHEAT-2.1.1",
+      "CHEAT-2.1.2",
+      "CHEAT-2.2.1",
+      "CHEAT-2.2.2",
+      "CHEAT-2.2.3",
+      "CHEAT-2.2.4",
+      "CHEAT-2.2.5",
+      "CHEAT-2.2.6",
+      "CHEAT-2.3.1",
+      "CHEAT-2.3.2",
+      "CHEAT-2.3.3",
+      "CHEAT-2.4.1",
+      "CHEAT-2.5.1",
+      "CHEAT-2.5.2",
+      "CHEAT-2.5.3",
+      "CHEAT-2.5.4",
+      "CHEAT-2.6.1",
+      "CHEAT-2.6.2",
+      "CHEAT-2.6.3",
+      "CHEAT-2.7.1",
+      "CHEAT-2.7.2",
+      "CHEAT-2.8.1",
+      "CHEAT-2.8.2",
+      "CHEAT-2.8.3",
+      "CHEAT-2.8.4",
+      "CHEAT-2.8.5",
+      "CHEAT-2.9.1",
+      "CHEAT-2.9.2"
     ]
   },
   {
@@ -321,19 +306,6 @@
     "minQuestions": 10
   },
   {
-    "id": "FLASH-01",
-    "kind": "flash",
-    "title": "診断・HTML/CSSとブラウザの前提",
-    "asset": "content/flashcards/01.json",
-    "dependencies": [
-      "INFRA-SCHEMA"
-    ],
-    "day": "01",
-    "scope": [],
-    "detail": "HTML解析、DOM、CSSセレクター、script配置、全範囲診断",
-    "minCards": 15
-  },
-  {
     "id": "DAY-02",
     "kind": "lesson",
     "title": "値・型・変数・特殊数値",
@@ -363,22 +335,6 @@
     ],
     "detail": "プリミティブ、参照値、typeof、NaN、Infinity、null、undefined、var/let/const",
     "minQuestions": 10
-  },
-  {
-    "id": "FLASH-02",
-    "kind": "flash",
-    "title": "値・型・変数・特殊数値",
-    "asset": "content/flashcards/02.json",
-    "dependencies": [
-      "INFRA-SCHEMA"
-    ],
-    "day": "02",
-    "scope": [
-      "2.1.1",
-      "2.1.2"
-    ],
-    "detail": "プリミティブ、参照値、typeof、NaN、Infinity、null、undefined、var/let/const",
-    "minCards": 15
   },
   {
     "id": "LAB-02",
@@ -428,21 +384,6 @@
     "minQuestions": 10
   },
   {
-    "id": "FLASH-03",
-    "kind": "flash",
-    "title": "演算子・型変換・比較",
-    "asset": "content/flashcards/03.json",
-    "dependencies": [
-      "INFRA-SCHEMA"
-    ],
-    "day": "03",
-    "scope": [
-      "2.1.1"
-    ],
-    "detail": "暗黙変換、等値・厳密等値、関係、論理、ビット、単項、短絡",
-    "minCards": 15
-  },
-  {
     "id": "LAB-03",
     "kind": "lab",
     "title": "演算子・型変換・比較",
@@ -487,21 +428,6 @@
     ],
     "detail": "分岐、ループ、for/in、疎配列、length、多次元配列、例外",
     "minQuestions": 10
-  },
-  {
-    "id": "FLASH-04",
-    "kind": "flash",
-    "title": "制御文・配列",
-    "asset": "content/flashcards/04.json",
-    "dependencies": [
-      "INFRA-SCHEMA"
-    ],
-    "day": "04",
-    "scope": [
-      "2.1.1"
-    ],
-    "detail": "分岐、ループ、for/in、疎配列、length、多次元配列、例外",
-    "minCards": 15
   },
   {
     "id": "LAB-04",
@@ -550,21 +476,6 @@
     "minQuestions": 10
   },
   {
-    "id": "FLASH-05",
-    "kind": "flash",
-    "title": "組み込みオブジェクト・関数",
-    "asset": "content/flashcards/05.json",
-    "dependencies": [
-      "INFRA-SCHEMA"
-    ],
-    "day": "05",
-    "scope": [
-      "2.1.1"
-    ],
-    "detail": "String、Number、Boolean、Math、Date、RegExp、JSON、URI、parseInt、parseFloat、isNaN、isFinite、Error、eval等",
-    "minCards": 15
-  },
-  {
     "id": "LAB-05",
     "kind": "lab",
     "title": "組み込みオブジェクト・関数",
@@ -611,22 +522,6 @@
     ],
     "detail": "宣言・式、巻き上げ、TDZ、レキシカルスコープ、strict/sloppy、with、GC",
     "minQuestions": 10
-  },
-  {
-    "id": "FLASH-06",
-    "kind": "flash",
-    "title": "関数・スコープ・クロージャ",
-    "asset": "content/flashcards/06.json",
-    "dependencies": [
-      "INFRA-SCHEMA"
-    ],
-    "day": "06",
-    "scope": [
-      "2.1.1",
-      "2.1.2"
-    ],
-    "detail": "宣言・式、巻き上げ、TDZ、レキシカルスコープ、strict/sloppy、with、GC",
-    "minCards": 15
   },
   {
     "id": "LAB-06",
@@ -678,22 +573,6 @@
     "minQuestions": 10
   },
   {
-    "id": "FLASH-07",
-    "kind": "flash",
-    "title": "オブジェクト・プロトタイプ・this",
-    "asset": "content/flashcards/07.json",
-    "dependencies": [
-      "INFRA-SCHEMA"
-    ],
-    "day": "07",
-    "scope": [
-      "2.1.1",
-      "2.1.2"
-    ],
-    "detail": "プロパティ、継承、new、constructor、call/apply/bind、通常関数・アロー関数",
-    "minCards": 15
-  },
-  {
     "id": "LAB-07",
     "kind": "lab",
     "title": "オブジェクト・プロトタイプ・this",
@@ -739,21 +618,6 @@
     ],
     "detail": "テンプレート、rest/spread、class、extends、super、let/const、アロー、分割代入・moduleは補足",
     "minQuestions": 10
-  },
-  {
-    "id": "FLASH-08",
-    "kind": "flash",
-    "title": "ES2015以降の構文・クラス",
-    "asset": "content/flashcards/08.json",
-    "dependencies": [
-      "INFRA-SCHEMA"
-    ],
-    "day": "08",
-    "scope": [
-      "2.1.2"
-    ],
-    "detail": "テンプレート、rest/spread、class、extends、super、let/const、アロー、分割代入・moduleは補足",
-    "minCards": 15
   },
   {
     "id": "LAB-08",
@@ -802,22 +666,6 @@
     ],
     "detail": "Promise状態、then/catch/finally、タスク・マイクロタスク、タイマー",
     "minQuestions": 10
-  },
-  {
-    "id": "FLASH-09",
-    "kind": "flash",
-    "title": "Promise・非同期処理",
-    "asset": "content/flashcards/09.json",
-    "dependencies": [
-      "INFRA-SCHEMA"
-    ],
-    "day": "09",
-    "scope": [
-      "2.1.2",
-      "2.2.3"
-    ],
-    "detail": "Promise状態、then/catch/finally、タスク・マイクロタスク、タイマー",
-    "minCards": 15
   },
   {
     "id": "LAB-09",
@@ -869,22 +717,6 @@
     "minQuestions": 10
   },
   {
-    "id": "FLASH-10",
-    "kind": "flash",
-    "title": "async/await・例外・総合読解",
-    "asset": "content/flashcards/10.json",
-    "dependencies": [
-      "INFRA-SCHEMA"
-    ],
-    "day": "10",
-    "scope": [
-      "2.1.2",
-      "2.1.1"
-    ],
-    "detail": "await、並行処理、失敗伝播、同期と非同期",
-    "minCards": 15
-  },
-  {
     "id": "LAB-10",
     "kind": "lab",
     "title": "async/await・例外・総合読解",
@@ -930,21 +762,6 @@
     ],
     "detail": "ノード、要素、親子、属性、生成・挿入・削除、innerHTML/textContent",
     "minQuestions": 10
-  },
-  {
-    "id": "FLASH-11",
-    "kind": "flash",
-    "title": "DOMツリー・要素操作",
-    "asset": "content/flashcards/11.json",
-    "dependencies": [
-      "INFRA-SCHEMA"
-    ],
-    "day": "11",
-    "scope": [
-      "2.2.2"
-    ],
-    "detail": "ノード、要素、親子、属性、生成・挿入・削除、innerHTML/textContent",
-    "minCards": 15
   },
   {
     "id": "LAB-11",
@@ -993,22 +810,6 @@
     ],
     "detail": "querySelector、querySelectorAll、静的/ライブコレクション、フォーム検証・送信",
     "minQuestions": 10
-  },
-  {
-    "id": "FLASH-12",
-    "kind": "flash",
-    "title": "Selectors API・フォーム",
-    "asset": "content/flashcards/12.json",
-    "dependencies": [
-      "INFRA-SCHEMA"
-    ],
-    "day": "12",
-    "scope": [
-      "2.2.4",
-      "2.2.2"
-    ],
-    "detail": "querySelector、querySelectorAll、静的/ライブコレクション、フォーム検証・送信",
-    "minCards": 15
   },
   {
     "id": "LAB-12",
@@ -1060,22 +861,6 @@
     "minQuestions": 10
   },
   {
-    "id": "FLASH-13",
-    "kind": "flash",
-    "title": "イベント登録・伝播・既定動作",
-    "asset": "content/flashcards/13.json",
-    "dependencies": [
-      "INFRA-SCHEMA"
-    ],
-    "day": "13",
-    "scope": [
-      "2.2.1",
-      "2.2.2"
-    ],
-    "detail": "capture/bubble、target/currentTarget、preventDefault、stopPropagation、登録/削除",
-    "minCards": 15
-  },
-  {
     "id": "LAB-13",
     "kind": "lab",
     "title": "イベント登録・伝播・既定動作",
@@ -1123,21 +908,6 @@
     "minQuestions": 10
   },
   {
-    "id": "FLASH-14",
-    "kind": "flash",
-    "title": "ページ読み込み・入力イベント",
-    "asset": "content/flashcards/14.json",
-    "dependencies": [
-      "INFRA-SCHEMA"
-    ],
-    "day": "14",
-    "scope": [
-      "2.2.1"
-    ],
-    "detail": "load、DOMContentLoaded、キー、マウス、タッチ、ドラッグ、フォーム、カスタム、旧イベント",
-    "minCards": 15
-  },
-  {
     "id": "LAB-14",
     "kind": "lab",
     "title": "ページ読み込み・入力イベント",
@@ -1182,21 +952,6 @@
     ],
     "detail": "座標、サイズ、scroll、open/close、alert/confirm/prompt、setTimeout/setInterval、解除",
     "minQuestions": 10
-  },
-  {
-    "id": "FLASH-15",
-    "kind": "flash",
-    "title": "Window・ダイアログ・タイマー",
-    "asset": "content/flashcards/15.json",
-    "dependencies": [
-      "INFRA-SCHEMA"
-    ],
-    "day": "15",
-    "scope": [
-      "2.2.3"
-    ],
-    "detail": "座標、サイズ、scroll、open/close、alert/confirm/prompt、setTimeout/setInterval、解除",
-    "minCards": 15
   },
   {
     "id": "LAB-15",
@@ -1248,22 +1003,6 @@
     "minQuestions": 10
   },
   {
-    "id": "FLASH-16",
-    "kind": "flash",
-    "title": "ウィンドウ間通信",
-    "asset": "content/flashcards/16.json",
-    "dependencies": [
-      "INFRA-SCHEMA"
-    ],
-    "day": "16",
-    "scope": [
-      "2.2.3",
-      "2.9.1"
-    ],
-    "detail": "postMessage、送受信元検証、iframe、ポップアップ制限",
-    "minCards": 15
-  },
-  {
     "id": "LAB-16",
     "kind": "lab",
     "title": "ウィンドウ間通信",
@@ -1310,21 +1049,6 @@
     ],
     "detail": "URL要素、assign/replace/reload、pushState/replaceState、popstate",
     "minQuestions": 10
-  },
-  {
-    "id": "FLASH-17",
-    "kind": "flash",
-    "title": "History API・Location",
-    "asset": "content/flashcards/17.json",
-    "dependencies": [
-      "INFRA-SCHEMA"
-    ],
-    "day": "17",
-    "scope": [
-      "2.2.5"
-    ],
-    "detail": "URL要素、assign/replace/reload、pushState/replaceState、popstate",
-    "minCards": 15
   },
   {
     "id": "LAB-17",
@@ -1376,22 +1100,6 @@
     "minQuestions": 10
   },
   {
-    "id": "FLASH-18",
-    "kind": "flash",
-    "title": "テスト・デバッグ",
-    "asset": "content/flashcards/18.json",
-    "dependencies": [
-      "INFRA-SCHEMA"
-    ],
-    "day": "18",
-    "scope": [
-      "2.2.6",
-      "2.2.1"
-    ],
-    "detail": "Console公式列挙メソッド、開発者ツール、ブレークポイント、プロファイル",
-    "minCards": 15
-  },
-  {
     "id": "LAB-18",
     "kind": "lab",
     "title": "テスト・デバッグ",
@@ -1440,21 +1148,6 @@
     "minQuestions": 10
   },
   {
-    "id": "FLASH-19",
-    "kind": "flash",
-    "title": "Canvas 2D 基本描画",
-    "asset": "content/flashcards/19.json",
-    "dependencies": [
-      "INFRA-SCHEMA"
-    ],
-    "day": "19",
-    "scope": [
-      "2.3.1"
-    ],
-    "detail": "座標、矩形、パス、線、塗り、色、文字、円弧",
-    "minCards": 15
-  },
-  {
     "id": "LAB-19",
     "kind": "lab",
     "title": "Canvas 2D 基本描画",
@@ -1499,21 +1192,6 @@
     ],
     "detail": "save/restore、変換、合成、画像、ピクセル、オリジン制約",
     "minQuestions": 10
-  },
-  {
-    "id": "FLASH-20",
-    "kind": "flash",
-    "title": "Canvas 2D 画像・変換・状態",
-    "asset": "content/flashcards/20.json",
-    "dependencies": [
-      "INFRA-SCHEMA"
-    ],
-    "day": "20",
-    "scope": [
-      "2.3.1"
-    ],
-    "detail": "save/restore、変換、合成、画像、ピクセル、オリジン制約",
-    "minCards": 15
   },
   {
     "id": "LAB-20",
@@ -1564,22 +1242,6 @@
     "minQuestions": 10
   },
   {
-    "id": "FLASH-21",
-    "kind": "flash",
-    "title": "SVG・requestAnimationFrame",
-    "asset": "content/flashcards/21.json",
-    "dependencies": [
-      "INFRA-SCHEMA"
-    ],
-    "day": "21",
-    "scope": [
-      "2.3.2",
-      "2.3.3"
-    ],
-    "detail": "SVG要素とDOM、描画方式比較、rAFとタイマー、停止、時刻差",
-    "minCards": 15
-  },
-  {
     "id": "LAB-21",
     "kind": "lab",
     "title": "SVG・requestAnimationFrame",
@@ -1627,21 +1289,6 @@
     "minQuestions": 10
   },
   {
-    "id": "FLASH-22",
-    "kind": "flash",
-    "title": "audio/video・メディアAPI",
-    "asset": "content/flashcards/22.json",
-    "dependencies": [
-      "INFRA-SCHEMA"
-    ],
-    "day": "22",
-    "scope": [
-      "2.4.1"
-    ],
-    "detail": "再生、停止、時間、音量、状態、イベント、自動再生制約",
-    "minCards": 15
-  },
-  {
     "id": "LAB-22",
     "kind": "lab",
     "title": "audio/video・メディアAPI",
@@ -1686,21 +1333,6 @@
     ],
     "detail": "local/session、文字列化、CRUD、storageイベント、オリジン、例外",
     "minQuestions": 10
-  },
-  {
-    "id": "FLASH-23",
-    "kind": "flash",
-    "title": "Web Storage",
-    "asset": "content/flashcards/23.json",
-    "dependencies": [
-      "INFRA-SCHEMA"
-    ],
-    "day": "23",
-    "scope": [
-      "2.5.1"
-    ],
-    "detail": "local/session、文字列化、CRUD、storageイベント、オリジン、例外",
-    "minCards": 15
   },
   {
     "id": "LAB-23",
@@ -1750,21 +1382,6 @@
     "minQuestions": 10
   },
   {
-    "id": "FLASH-24",
-    "kind": "flash",
-    "title": "IndexedDB",
-    "asset": "content/flashcards/24.json",
-    "dependencies": [
-      "INFRA-SCHEMA"
-    ],
-    "day": "24",
-    "scope": [
-      "2.5.2"
-    ],
-    "detail": "open、upgrade、object store、transaction、request、キー、成功・失敗",
-    "minCards": 15
-  },
-  {
     "id": "LAB-24",
     "kind": "lab",
     "title": "IndexedDB",
@@ -1812,21 +1429,6 @@
     "minQuestions": 10
   },
   {
-    "id": "FLASH-25",
-    "kind": "flash",
-    "title": "File API・Blob・FileReader",
-    "asset": "content/flashcards/25.json",
-    "dependencies": [
-      "INFRA-SCHEMA"
-    ],
-    "day": "25",
-    "scope": [
-      "2.5.3"
-    ],
-    "detail": "File、FileList、Blob、FileReader、イベント、明示選択",
-    "minCards": 15
-  },
-  {
     "id": "LAB-25",
     "kind": "lab",
     "title": "File API・Blob・FileReader",
@@ -1871,21 +1473,6 @@
     ],
     "detail": "ビュー、バイト長、エンディアン、型変換、バイナリ読取",
     "minQuestions": 10
-  },
-  {
-    "id": "FLASH-26",
-    "kind": "flash",
-    "title": "ArrayBuffer・TypedArray・DataView",
-    "asset": "content/flashcards/26.json",
-    "dependencies": [
-      "INFRA-SCHEMA"
-    ],
-    "day": "26",
-    "scope": [
-      "2.5.4"
-    ],
-    "detail": "ビュー、バイト長、エンディアン、型変換、バイナリ読取",
-    "minCards": 15
   },
   {
     "id": "LAB-26",
@@ -1936,22 +1523,6 @@
     "minQuestions": 10
   },
   {
-    "id": "FLASH-27",
-    "kind": "flash",
-    "title": "XMLHttpRequest・HTTP",
-    "asset": "content/flashcards/27.json",
-    "dependencies": [
-      "INFRA-SCHEMA"
-    ],
-    "day": "27",
-    "scope": [
-      "2.6.2",
-      "2.9.1"
-    ],
-    "detail": "open/send、readyState、status、responseType、イベント、失敗・中断、Fetch比較補足",
-    "minCards": 15
-  },
-  {
     "id": "LAB-27",
     "kind": "lab",
     "title": "XMLHttpRequest・HTTP",
@@ -1998,21 +1569,6 @@
     ],
     "detail": "接続状態、双方向通信、イベント、送信・終了、wss",
     "minQuestions": 10
-  },
-  {
-    "id": "FLASH-28",
-    "kind": "flash",
-    "title": "WebSocket",
-    "asset": "content/flashcards/28.json",
-    "dependencies": [
-      "INFRA-SCHEMA"
-    ],
-    "day": "28",
-    "scope": [
-      "2.6.1"
-    ],
-    "detail": "接続状態、双方向通信、イベント、送信・終了、wss",
-    "minCards": 15
   },
   {
     "id": "LAB-28",
@@ -2066,23 +1622,6 @@
     "minQuestions": 10
   },
   {
-    "id": "FLASH-29",
-    "kind": "flash",
-    "title": "Server-Sent Events・通信比較",
-    "asset": "content/flashcards/29.json",
-    "dependencies": [
-      "INFRA-SCHEMA"
-    ],
-    "day": "29",
-    "scope": [
-      "2.6.3",
-      "2.6.1",
-      "2.6.2"
-    ],
-    "detail": "EventSource、片方向、再接続、HTTP、比較",
-    "minCards": 15
-  },
-  {
     "id": "LAB-29",
     "kind": "lab",
     "title": "Server-Sent Events・通信比較",
@@ -2134,22 +1673,6 @@
     "minQuestions": 10
   },
   {
-    "id": "FLASH-30",
-    "kind": "flash",
-    "title": "Geolocation・DeviceOrientation",
-    "asset": "content/flashcards/30.json",
-    "dependencies": [
-      "INFRA-SCHEMA"
-    ],
-    "day": "30",
-    "scope": [
-      "2.7.1",
-      "2.7.2"
-    ],
-    "detail": "getCurrentPosition/watchPosition/clearWatch、誤差、権限、失敗、座標/角度、機器差",
-    "minCards": 15
-  },
-  {
     "id": "LAB-30",
     "kind": "lab",
     "title": "Geolocation・DeviceOrientation",
@@ -2196,21 +1719,6 @@
     ],
     "detail": "メインスレッド、Worker、メッセージ、終了、DOM不可、構造化複製",
     "minQuestions": 10
-  },
-  {
-    "id": "FLASH-31",
-    "kind": "flash",
-    "title": "Web Workers",
-    "asset": "content/flashcards/31.json",
-    "dependencies": [
-      "INFRA-SCHEMA"
-    ],
-    "day": "31",
-    "scope": [
-      "2.8.1"
-    ],
-    "detail": "メインスレッド、Worker、メッセージ、終了、DOM不可、構造化複製",
-    "minCards": 15
   },
   {
     "id": "LAB-31",
@@ -2264,23 +1772,6 @@
     "minQuestions": 10
   },
   {
-    "id": "FLASH-32",
-    "kind": "flash",
-    "title": "計測・可視性",
-    "asset": "content/flashcards/32.json",
-    "dependencies": [
-      "INFRA-SCHEMA"
-    ],
-    "day": "32",
-    "scope": [
-      "2.8.2",
-      "2.8.4",
-      "2.8.5"
-    ],
-    "detail": "performance.now、hidden/visibilityState、旧 timing、PerformanceNavigationTiming",
-    "minCards": 15
-  },
-  {
     "id": "LAB-32",
     "kind": "lab",
     "title": "計測・可視性",
@@ -2330,21 +1821,6 @@
     "minQuestions": 10
   },
   {
-    "id": "FLASH-33",
-    "kind": "flash",
-    "title": "オフライン・キャッシュ",
-    "asset": "content/flashcards/33.json",
-    "dependencies": [
-      "INFRA-SCHEMA"
-    ],
-    "day": "33",
-    "scope": [
-      "2.8.3"
-    ],
-    "detail": "ApplicationCacheの状態・イベント・更新、navigator.onLine、現代Service Worker/Cache APIは補足",
-    "minCards": 15
-  },
-  {
     "id": "LAB-33",
     "kind": "lab",
     "title": "オフライン・キャッシュ",
@@ -2390,21 +1866,6 @@
     ],
     "detail": "scheme/host/port、要求/応答、preflight、credentials、ヘッダー、失敗",
     "minQuestions": 10
-  },
-  {
-    "id": "FLASH-34",
-    "kind": "flash",
-    "title": "同一オリジン・CORS",
-    "asset": "content/flashcards/34.json",
-    "dependencies": [
-      "INFRA-SCHEMA"
-    ],
-    "day": "34",
-    "scope": [
-      "2.9.1"
-    ],
-    "detail": "scheme/host/port、要求/応答、preflight、credentials、ヘッダー、失敗",
-    "minCards": 15
   },
   {
     "id": "LAB-34",
@@ -2454,21 +1915,6 @@
     "minQuestions": 10
   },
   {
-    "id": "FLASH-35",
-    "kind": "flash",
-    "title": "TLS・Mixed Content・Secure Contexts",
-    "asset": "content/flashcards/35.json",
-    "dependencies": [
-      "INFRA-SCHEMA"
-    ],
-    "day": "35",
-    "scope": [
-      "2.9.2"
-    ],
-    "detail": "HTTPS、混在コンテンツ、安全なコンテキスト、API権限、開発環境差",
-    "minCards": 15
-  },
-  {
     "id": "LAB-35",
     "kind": "lab",
     "title": "TLS・Mixed Content・Secure Contexts",
@@ -2510,19 +1956,6 @@
     "scope": [],
     "detail": "全範囲の択一、複数選択、短答、コード読解、弱点診断",
     "minQuestions": 10
-  },
-  {
-    "id": "FLASH-36",
-    "kind": "flash",
-    "title": "総合演習・模試・弱点復習",
-    "asset": "content/flashcards/36.json",
-    "dependencies": [
-      "INFRA-SCHEMA"
-    ],
-    "day": "36",
-    "scope": [],
-    "detail": "全範囲の択一、複数選択、短答、コード読解、弱点診断",
-    "minCards": 15
   },
   {
     "id": "REF-2.1.1",
@@ -2889,133 +2322,6 @@
     "weight": 4
   },
   {
-    "id": "CHEAT-2.1",
-    "kind": "cheatsheet",
-    "title": "JavaScript",
-    "asset": "content/cheatsheets/2.1.json",
-    "dependencies": [
-      "INFRA-SCHEMA"
-    ],
-    "scope": [
-      "2.1.1",
-      "2.1.2"
-    ]
-  },
-  {
-    "id": "CHEAT-2.2",
-    "kind": "cheatsheet",
-    "title": "ブラウザAPI",
-    "asset": "content/cheatsheets/2.2.json",
-    "dependencies": [
-      "INFRA-SCHEMA"
-    ],
-    "scope": [
-      "2.2.1",
-      "2.2.2",
-      "2.2.3",
-      "2.2.4",
-      "2.2.5",
-      "2.2.6"
-    ]
-  },
-  {
-    "id": "CHEAT-2.3",
-    "kind": "cheatsheet",
-    "title": "描画・アニメーション",
-    "asset": "content/cheatsheets/2.3.json",
-    "dependencies": [
-      "INFRA-SCHEMA"
-    ],
-    "scope": [
-      "2.3.1",
-      "2.3.2",
-      "2.3.3"
-    ]
-  },
-  {
-    "id": "CHEAT-2.4",
-    "kind": "cheatsheet",
-    "title": "メディア",
-    "asset": "content/cheatsheets/2.4.json",
-    "dependencies": [
-      "INFRA-SCHEMA"
-    ],
-    "scope": [
-      "2.4.1"
-    ]
-  },
-  {
-    "id": "CHEAT-2.5",
-    "kind": "cheatsheet",
-    "title": "ストレージ",
-    "asset": "content/cheatsheets/2.5.json",
-    "dependencies": [
-      "INFRA-SCHEMA"
-    ],
-    "scope": [
-      "2.5.1",
-      "2.5.2",
-      "2.5.3",
-      "2.5.4"
-    ]
-  },
-  {
-    "id": "CHEAT-2.6",
-    "kind": "cheatsheet",
-    "title": "通信",
-    "asset": "content/cheatsheets/2.6.json",
-    "dependencies": [
-      "INFRA-SCHEMA"
-    ],
-    "scope": [
-      "2.6.1",
-      "2.6.2",
-      "2.6.3"
-    ]
-  },
-  {
-    "id": "CHEAT-2.7",
-    "kind": "cheatsheet",
-    "title": "デバイス",
-    "asset": "content/cheatsheets/2.7.json",
-    "dependencies": [
-      "INFRA-SCHEMA"
-    ],
-    "scope": [
-      "2.7.1",
-      "2.7.2"
-    ]
-  },
-  {
-    "id": "CHEAT-2.8",
-    "kind": "cheatsheet",
-    "title": "性能・オフライン",
-    "asset": "content/cheatsheets/2.8.json",
-    "dependencies": [
-      "INFRA-SCHEMA"
-    ],
-    "scope": [
-      "2.8.1",
-      "2.8.2",
-      "2.8.3",
-      "2.8.4",
-      "2.8.5"
-    ]
-  },
-  {
-    "id": "CHEAT-2.9",
-    "kind": "cheatsheet",
-    "title": "セキュリティ",
-    "asset": "content/cheatsheets/2.9.json",
-    "dependencies": [
-      "INFRA-SCHEMA"
-    ],
-    "scope": [
-      "2.9.1",
-      "2.9.2"
-    ]
-  },
-  {
     "id": "MOCK-A",
     "kind": "mock",
     "title": "総合模試 A",
@@ -3058,5 +2364,397 @@
     ],
     "count": 45,
     "minutes": 80
+  },
+  {
+    "id": "CHEAT-2.1.1",
+    "kind": "cheatsheet",
+    "title": "言語仕様",
+    "asset": "content/cheatsheets/2.1.1.json",
+    "dependencies": [
+      "INFRA-SCHEMA",
+      "INFRA-SCOPE"
+    ],
+    "scope": [
+      "2.1.1"
+    ],
+    "detail": "公式明細の重要知識・構文・戻り値・例外・類似API・コード結果を連続した穴埋め教材で復習。必要な図表・実験リンク・根拠を付け、公式明細との対応を証拠化する。固定穴埋め数は設けない。"
+  },
+  {
+    "id": "CHEAT-2.1.2",
+    "kind": "cheatsheet",
+    "title": "ES2015以降",
+    "asset": "content/cheatsheets/2.1.2.json",
+    "dependencies": [
+      "INFRA-SCHEMA",
+      "INFRA-SCOPE"
+    ],
+    "scope": [
+      "2.1.2"
+    ],
+    "detail": "公式明細の重要知識・構文・戻り値・例外・類似API・コード結果を連続した穴埋め教材で復習。必要な図表・実験リンク・根拠を付け、公式明細との対応を証拠化する。固定穴埋め数は設けない。"
+  },
+  {
+    "id": "CHEAT-2.2.1",
+    "kind": "cheatsheet",
+    "title": "イベント",
+    "asset": "content/cheatsheets/2.2.1.json",
+    "dependencies": [
+      "INFRA-SCHEMA",
+      "INFRA-SCOPE"
+    ],
+    "scope": [
+      "2.2.1"
+    ],
+    "detail": "公式明細の重要知識・構文・戻り値・例外・類似API・コード結果を連続した穴埋め教材で復習。必要な図表・実験リンク・根拠を付け、公式明細との対応を証拠化する。固定穴埋め数は設けない。"
+  },
+  {
+    "id": "CHEAT-2.2.2",
+    "kind": "cheatsheet",
+    "title": "DOM",
+    "asset": "content/cheatsheets/2.2.2.json",
+    "dependencies": [
+      "INFRA-SCHEMA",
+      "INFRA-SCOPE"
+    ],
+    "scope": [
+      "2.2.2"
+    ],
+    "detail": "公式明細の重要知識・構文・戻り値・例外・類似API・コード結果を連続した穴埋め教材で復習。必要な図表・実験リンク・根拠を付け、公式明細との対応を証拠化する。固定穴埋め数は設けない。"
+  },
+  {
+    "id": "CHEAT-2.2.3",
+    "kind": "cheatsheet",
+    "title": "Window",
+    "asset": "content/cheatsheets/2.2.3.json",
+    "dependencies": [
+      "INFRA-SCHEMA",
+      "INFRA-SCOPE"
+    ],
+    "scope": [
+      "2.2.3"
+    ],
+    "detail": "公式明細の重要知識・構文・戻り値・例外・類似API・コード結果を連続した穴埋め教材で復習。必要な図表・実験リンク・根拠を付け、公式明細との対応を証拠化する。固定穴埋め数は設けない。"
+  },
+  {
+    "id": "CHEAT-2.2.4",
+    "kind": "cheatsheet",
+    "title": "Selectors",
+    "asset": "content/cheatsheets/2.2.4.json",
+    "dependencies": [
+      "INFRA-SCHEMA",
+      "INFRA-SCOPE"
+    ],
+    "scope": [
+      "2.2.4"
+    ],
+    "detail": "公式明細の重要知識・構文・戻り値・例外・類似API・コード結果を連続した穴埋め教材で復習。必要な図表・実験リンク・根拠を付け、公式明細との対応を証拠化する。固定穴埋め数は設けない。"
+  },
+  {
+    "id": "CHEAT-2.2.5",
+    "kind": "cheatsheet",
+    "title": "History",
+    "asset": "content/cheatsheets/2.2.5.json",
+    "dependencies": [
+      "INFRA-SCHEMA",
+      "INFRA-SCOPE"
+    ],
+    "scope": [
+      "2.2.5"
+    ],
+    "detail": "公式明細の重要知識・構文・戻り値・例外・類似API・コード結果を連続した穴埋め教材で復習。必要な図表・実験リンク・根拠を付け、公式明細との対応を証拠化する。固定穴埋め数は設けない。"
+  },
+  {
+    "id": "CHEAT-2.2.6",
+    "kind": "cheatsheet",
+    "title": "テスト・デバッグ",
+    "asset": "content/cheatsheets/2.2.6.json",
+    "dependencies": [
+      "INFRA-SCHEMA",
+      "INFRA-SCOPE"
+    ],
+    "scope": [
+      "2.2.6"
+    ],
+    "detail": "公式明細の重要知識・構文・戻り値・例外・類似API・コード結果を連続した穴埋め教材で復習。必要な図表・実験リンク・根拠を付け、公式明細との対応を証拠化する。固定穴埋め数は設けない。"
+  },
+  {
+    "id": "CHEAT-2.3.1",
+    "kind": "cheatsheet",
+    "title": "Canvas 2D",
+    "asset": "content/cheatsheets/2.3.1.json",
+    "dependencies": [
+      "INFRA-SCHEMA",
+      "INFRA-SCOPE"
+    ],
+    "scope": [
+      "2.3.1"
+    ],
+    "detail": "公式明細の重要知識・構文・戻り値・例外・類似API・コード結果を連続した穴埋め教材で復習。必要な図表・実験リンク・根拠を付け、公式明細との対応を証拠化する。固定穴埋め数は設けない。"
+  },
+  {
+    "id": "CHEAT-2.3.2",
+    "kind": "cheatsheet",
+    "title": "SVG",
+    "asset": "content/cheatsheets/2.3.2.json",
+    "dependencies": [
+      "INFRA-SCHEMA",
+      "INFRA-SCOPE"
+    ],
+    "scope": [
+      "2.3.2"
+    ],
+    "detail": "公式明細の重要知識・構文・戻り値・例外・類似API・コード結果を連続した穴埋め教材で復習。必要な図表・実験リンク・根拠を付け、公式明細との対応を証拠化する。固定穴埋め数は設けない。"
+  },
+  {
+    "id": "CHEAT-2.3.3",
+    "kind": "cheatsheet",
+    "title": "フレーム制御",
+    "asset": "content/cheatsheets/2.3.3.json",
+    "dependencies": [
+      "INFRA-SCHEMA",
+      "INFRA-SCOPE"
+    ],
+    "scope": [
+      "2.3.3"
+    ],
+    "detail": "公式明細の重要知識・構文・戻り値・例外・類似API・コード結果を連続した穴埋め教材で復習。必要な図表・実験リンク・根拠を付け、公式明細との対応を証拠化する。固定穴埋め数は設けない。"
+  },
+  {
+    "id": "CHEAT-2.4.1",
+    "kind": "cheatsheet",
+    "title": "メディア要素",
+    "asset": "content/cheatsheets/2.4.1.json",
+    "dependencies": [
+      "INFRA-SCHEMA",
+      "INFRA-SCOPE"
+    ],
+    "scope": [
+      "2.4.1"
+    ],
+    "detail": "公式明細の重要知識・構文・戻り値・例外・類似API・コード結果を連続した穴埋め教材で復習。必要な図表・実験リンク・根拠を付け、公式明細との対応を証拠化する。固定穴埋め数は設けない。"
+  },
+  {
+    "id": "CHEAT-2.5.1",
+    "kind": "cheatsheet",
+    "title": "Web Storage",
+    "asset": "content/cheatsheets/2.5.1.json",
+    "dependencies": [
+      "INFRA-SCHEMA",
+      "INFRA-SCOPE"
+    ],
+    "scope": [
+      "2.5.1"
+    ],
+    "detail": "公式明細の重要知識・構文・戻り値・例外・類似API・コード結果を連続した穴埋め教材で復習。必要な図表・実験リンク・根拠を付け、公式明細との対応を証拠化する。固定穴埋め数は設けない。"
+  },
+  {
+    "id": "CHEAT-2.5.2",
+    "kind": "cheatsheet",
+    "title": "IndexedDB",
+    "asset": "content/cheatsheets/2.5.2.json",
+    "dependencies": [
+      "INFRA-SCHEMA",
+      "INFRA-SCOPE"
+    ],
+    "scope": [
+      "2.5.2"
+    ],
+    "detail": "公式明細の重要知識・構文・戻り値・例外・類似API・コード結果を連続した穴埋め教材で復習。必要な図表・実験リンク・根拠を付け、公式明細との対応を証拠化する。固定穴埋め数は設けない。"
+  },
+  {
+    "id": "CHEAT-2.5.3",
+    "kind": "cheatsheet",
+    "title": "File API",
+    "asset": "content/cheatsheets/2.5.3.json",
+    "dependencies": [
+      "INFRA-SCHEMA",
+      "INFRA-SCOPE"
+    ],
+    "scope": [
+      "2.5.3"
+    ],
+    "detail": "公式明細の重要知識・構文・戻り値・例外・類似API・コード結果を連続した穴埋め教材で復習。必要な図表・実験リンク・根拠を付け、公式明細との対応を証拠化する。固定穴埋め数は設けない。"
+  },
+  {
+    "id": "CHEAT-2.5.4",
+    "kind": "cheatsheet",
+    "title": "バイナリ",
+    "asset": "content/cheatsheets/2.5.4.json",
+    "dependencies": [
+      "INFRA-SCHEMA",
+      "INFRA-SCOPE"
+    ],
+    "scope": [
+      "2.5.4"
+    ],
+    "detail": "公式明細の重要知識・構文・戻り値・例外・類似API・コード結果を連続した穴埋め教材で復習。必要な図表・実験リンク・根拠を付け、公式明細との対応を証拠化する。固定穴埋め数は設けない。"
+  },
+  {
+    "id": "CHEAT-2.6.1",
+    "kind": "cheatsheet",
+    "title": "WebSocket",
+    "asset": "content/cheatsheets/2.6.1.json",
+    "dependencies": [
+      "INFRA-SCHEMA",
+      "INFRA-SCOPE"
+    ],
+    "scope": [
+      "2.6.1"
+    ],
+    "detail": "公式明細の重要知識・構文・戻り値・例外・類似API・コード結果を連続した穴埋め教材で復習。必要な図表・実験リンク・根拠を付け、公式明細との対応を証拠化する。固定穴埋め数は設けない。"
+  },
+  {
+    "id": "CHEAT-2.6.2",
+    "kind": "cheatsheet",
+    "title": "XMLHttpRequest",
+    "asset": "content/cheatsheets/2.6.2.json",
+    "dependencies": [
+      "INFRA-SCHEMA",
+      "INFRA-SCOPE"
+    ],
+    "scope": [
+      "2.6.2"
+    ],
+    "detail": "公式明細の重要知識・構文・戻り値・例外・類似API・コード結果を連続した穴埋め教材で復習。必要な図表・実験リンク・根拠を付け、公式明細との対応を証拠化する。固定穴埋め数は設けない。"
+  },
+  {
+    "id": "CHEAT-2.6.3",
+    "kind": "cheatsheet",
+    "title": "SSE",
+    "asset": "content/cheatsheets/2.6.3.json",
+    "dependencies": [
+      "INFRA-SCHEMA",
+      "INFRA-SCOPE"
+    ],
+    "scope": [
+      "2.6.3"
+    ],
+    "detail": "公式明細の重要知識・構文・戻り値・例外・類似API・コード結果を連続した穴埋め教材で復習。必要な図表・実験リンク・根拠を付け、公式明細との対応を証拠化する。固定穴埋め数は設けない。"
+  },
+  {
+    "id": "CHEAT-2.7.1",
+    "kind": "cheatsheet",
+    "title": "位置情報",
+    "asset": "content/cheatsheets/2.7.1.json",
+    "dependencies": [
+      "INFRA-SCHEMA",
+      "INFRA-SCOPE"
+    ],
+    "scope": [
+      "2.7.1"
+    ],
+    "detail": "公式明細の重要知識・構文・戻り値・例外・類似API・コード結果を連続した穴埋め教材で復習。必要な図表・実験リンク・根拠を付け、公式明細との対応を証拠化する。固定穴埋め数は設けない。"
+  },
+  {
+    "id": "CHEAT-2.7.2",
+    "kind": "cheatsheet",
+    "title": "端末方向",
+    "asset": "content/cheatsheets/2.7.2.json",
+    "dependencies": [
+      "INFRA-SCHEMA",
+      "INFRA-SCOPE"
+    ],
+    "scope": [
+      "2.7.2"
+    ],
+    "detail": "公式明細の重要知識・構文・戻り値・例外・類似API・コード結果を連続した穴埋め教材で復習。必要な図表・実験リンク・根拠を付け、公式明細との対応を証拠化する。固定穴埋め数は設けない。"
+  },
+  {
+    "id": "CHEAT-2.8.1",
+    "kind": "cheatsheet",
+    "title": "Web Workers",
+    "asset": "content/cheatsheets/2.8.1.json",
+    "dependencies": [
+      "INFRA-SCHEMA",
+      "INFRA-SCOPE"
+    ],
+    "scope": [
+      "2.8.1"
+    ],
+    "detail": "公式明細の重要知識・構文・戻り値・例外・類似API・コード結果を連続した穴埋め教材で復習。必要な図表・実験リンク・根拠を付け、公式明細との対応を証拠化する。固定穴埋め数は設けない。"
+  },
+  {
+    "id": "CHEAT-2.8.2",
+    "kind": "cheatsheet",
+    "title": "高精度時刻",
+    "asset": "content/cheatsheets/2.8.2.json",
+    "dependencies": [
+      "INFRA-SCHEMA",
+      "INFRA-SCOPE"
+    ],
+    "scope": [
+      "2.8.2"
+    ],
+    "detail": "公式明細の重要知識・構文・戻り値・例外・類似API・コード結果を連続した穴埋め教材で復習。必要な図表・実験リンク・根拠を付け、公式明細との対応を証拠化する。固定穴埋め数は設けない。"
+  },
+  {
+    "id": "CHEAT-2.8.3",
+    "kind": "cheatsheet",
+    "title": "オフライン",
+    "asset": "content/cheatsheets/2.8.3.json",
+    "dependencies": [
+      "INFRA-SCHEMA",
+      "INFRA-SCOPE"
+    ],
+    "scope": [
+      "2.8.3"
+    ],
+    "detail": "公式明細の重要知識・構文・戻り値・例外・類似API・コード結果を連続した穴埋め教材で復習。必要な図表・実験リンク・根拠を付け、公式明細との対応を証拠化する。固定穴埋め数は設けない。"
+  },
+  {
+    "id": "CHEAT-2.8.4",
+    "kind": "cheatsheet",
+    "title": "可視性",
+    "asset": "content/cheatsheets/2.8.4.json",
+    "dependencies": [
+      "INFRA-SCHEMA",
+      "INFRA-SCOPE"
+    ],
+    "scope": [
+      "2.8.4"
+    ],
+    "detail": "公式明細の重要知識・構文・戻り値・例外・類似API・コード結果を連続した穴埋め教材で復習。必要な図表・実験リンク・根拠を付け、公式明細との対応を証拠化する。固定穴埋め数は設けない。"
+  },
+  {
+    "id": "CHEAT-2.8.5",
+    "kind": "cheatsheet",
+    "title": "ナビゲーション計測",
+    "asset": "content/cheatsheets/2.8.5.json",
+    "dependencies": [
+      "INFRA-SCHEMA",
+      "INFRA-SCOPE"
+    ],
+    "scope": [
+      "2.8.5"
+    ],
+    "detail": "公式明細の重要知識・構文・戻り値・例外・類似API・コード結果を連続した穴埋め教材で復習。必要な図表・実験リンク・根拠を付け、公式明細との対応を証拠化する。固定穴埋め数は設けない。"
+  },
+  {
+    "id": "CHEAT-2.9.1",
+    "kind": "cheatsheet",
+    "title": "同一オリジン・CORS",
+    "asset": "content/cheatsheets/2.9.1.json",
+    "dependencies": [
+      "INFRA-SCHEMA",
+      "INFRA-SCOPE"
+    ],
+    "scope": [
+      "2.9.1"
+    ],
+    "detail": "公式明細の重要知識・構文・戻り値・例外・類似API・コード結果を連続した穴埋め教材で復習。必要な図表・実験リンク・根拠を付け、公式明細との対応を証拠化する。固定穴埋め数は設けない。"
+  },
+  {
+    "id": "CHEAT-2.9.2",
+    "kind": "cheatsheet",
+    "title": "TLS・安全なコンテキスト",
+    "asset": "content/cheatsheets/2.9.2.json",
+    "dependencies": [
+      "INFRA-SCHEMA",
+      "INFRA-SCOPE"
+    ],
+    "scope": [
+      "2.9.2"
+    ],
+    "detail": "公式明細の重要知識・構文・戻り値・例外・類似API・コード結果を連続した穴埋め教材で復習。必要な図表・実験リンク・根拠を付け、公式明細との対応を証拠化する。固定穴埋め数は設けない。"
   }
 ]
