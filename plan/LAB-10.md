@@ -1,0 +1,11 @@
+# LAB-10 async/await・例外・総合読解
+
+状態: 未着手
+成果物: `content/labs/10/`
+依存: INFRA-SCHEMA, INFRA-PLAYGROUND
+対象: 2.1.2, 2.1.1
+内容: await、並行処理、失敗伝播、同期と非同期
+実行方式: worker
+実験: 2例目安
+
+完了条件: 実ソース・期待結果・実行条件・初期化・実ブラウザ検証または明記した代替・隔離。AGENTS.mdとplan/README.mdに従う。

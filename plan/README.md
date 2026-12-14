@@ -1,0 +1,61 @@
+# 実行計画：HTML5 Level 2 Ver.2.5
+
+2026-12-15策定。36講（45～90分/講目安）、日数は上限でない。受験日未指定。経験者は診断から弱点優先。45問80分の模試。準備目標は未見模試2回80%以上、各分野70%以上（小分野は複数回合算）、公式合格基準とは別。有意なLv1が認定条件。
+
+|トラック|計画数|基準|
+|---|---:|---|
+|DAY|36|講義・図・コード・出典|
+|QUIZ|36|10問以上/講、360問以上|
+|FLASH|36|15枚/講、540枚基準|
+|LAB|34|2例/講目安、約68例、実行条件・代替明記|
+|REF|28|公式小項目別のAPI・用語解説、各重要機能を本文で網羅|
+|CHEAT|9|分野別穴埋め|
+|MOCK|4|45問×4=180問、各80分|
+|INFRA/AUDIT|12|基盤・監査|
+|合計|195|全件未着手、必要に応じ追加|
+
+公式9分野28小項目、重み合計136。分野順の重要度: 18/42/12/5/21/11/6/13/8。模試45問の暫定配分6/14/4/2/7/4/2/4/2、各回の小項目はローテーション。固定比率の保証はない。実際の範囲・難度は監査する。
+
+## 講義順
+- 01: 診断・HTML/CSSとブラウザの前提 (診断/総合) — HTML解析、DOM、CSSセレクター、script配置、全範囲診断
+- 02: 値・型・変数・特殊数値 (2.1.1 2.1.2) — プリミティブ、参照値、typeof、NaN、Infinity、null、undefined、var/let/const
+- 03: 演算子・型変換・比較 (2.1.1) — 暗黙変換、等値・厳密等値、関係、論理、ビット、単項、短絡
+- 04: 制御文・配列 (2.1.1) — 分岐、ループ、for/in、疎配列、length、多次元配列、例外
+- 05: 組み込みオブジェクト・関数 (2.1.1) — String、Number、Boolean、Math、Date、RegExp、JSON、URI、parseInt、parseFloat、isNaN、isFinite、Error、eval等
+- 06: 関数・スコープ・クロージャ (2.1.1 2.1.2) — 宣言・式、巻き上げ、TDZ、レキシカルスコープ、strict/sloppy、with、GC
+- 07: オブジェクト・プロトタイプ・this (2.1.1 2.1.2) — プロパティ、継承、new、constructor、call/apply/bind、通常関数・アロー関数
+- 08: ES2015以降の構文・クラス (2.1.2) — テンプレート、rest/spread、class、extends、super、let/const、アロー、分割代入・moduleは補足
+- 09: Promise・非同期処理 (2.1.2 2.2.3) — Promise状態、then/catch/finally、タスク・マイクロタスク、タイマー
+- 10: async/await・例外・総合読解 (2.1.2 2.1.1) — await、並行処理、失敗伝播、同期と非同期
+- 11: DOMツリー・要素操作 (2.2.2) — ノード、要素、親子、属性、生成・挿入・削除、innerHTML/textContent
+- 12: Selectors API・フォーム (2.2.4 2.2.2) — querySelector、querySelectorAll、静的/ライブコレクション、フォーム検証・送信
+- 13: イベント登録・伝播・既定動作 (2.2.1 2.2.2) — capture/bubble、target/currentTarget、preventDefault、stopPropagation、登録/削除
+- 14: ページ読み込み・入力イベント (2.2.1) — load、DOMContentLoaded、キー、マウス、タッチ、ドラッグ、フォーム、カスタム、旧イベント
+- 15: Window・ダイアログ・タイマー (2.2.3) — 座標、サイズ、scroll、open/close、alert/confirm/prompt、setTimeout/setInterval、解除
+- 16: ウィンドウ間通信 (2.2.3 2.9.1) — postMessage、送受信元検証、iframe、ポップアップ制限
+- 17: History API・Location (2.2.5) — URL要素、assign/replace/reload、pushState/replaceState、popstate
+- 18: テスト・デバッグ (2.2.6 2.2.1) — Console公式列挙メソッド、開発者ツール、ブレークポイント、プロファイル
+- 19: Canvas 2D 基本描画 (2.3.1) — 座標、矩形、パス、線、塗り、色、文字、円弧
+- 20: Canvas 2D 画像・変換・状態 (2.3.1) — save/restore、変換、合成、画像、ピクセル、オリジン制約
+- 21: SVG・requestAnimationFrame (2.3.2 2.3.3) — SVG要素とDOM、描画方式比較、rAFとタイマー、停止、時刻差
+- 22: audio/video・メディアAPI (2.4.1) — 再生、停止、時間、音量、状態、イベント、自動再生制約
+- 23: Web Storage (2.5.1) — local/session、文字列化、CRUD、storageイベント、オリジン、例外
+- 24: IndexedDB (2.5.2) — open、upgrade、object store、transaction、request、キー、成功・失敗
+- 25: File API・Blob・FileReader (2.5.3) — File、FileList、Blob、FileReader、イベント、明示選択
+- 26: ArrayBuffer・TypedArray・DataView (2.5.4) — ビュー、バイト長、エンディアン、型変換、バイナリ読取
+- 27: XMLHttpRequest・HTTP (2.6.2 2.9.1) — open/send、readyState、status、responseType、イベント、失敗・中断、Fetch比較補足
+- 28: WebSocket (2.6.1) — 接続状態、双方向通信、イベント、送信・終了、wss
+- 29: Server-Sent Events・通信比較 (2.6.3 2.6.1 2.6.2) — EventSource、片方向、再接続、HTTP、比較
+- 30: Geolocation・DeviceOrientation (2.7.1 2.7.2) — getCurrentPosition/watchPosition/clearWatch、誤差、権限、失敗、座標/角度、機器差
+- 31: Web Workers (2.8.1) — メインスレッド、Worker、メッセージ、終了、DOM不可、構造化複製
+- 32: 計測・可視性 (2.8.2 2.8.4 2.8.5) — performance.now、hidden/visibilityState、旧 timing、PerformanceNavigationTiming
+- 33: オフライン・キャッシュ (2.8.3) — ApplicationCacheの状態・イベント・更新、navigator.onLine、現代Service Worker/Cache APIは補足
+- 34: 同一オリジン・CORS (2.9.1) — scheme/host/port、要求/応答、preflight、credentials、ヘッダー、失敗
+- 35: TLS・Mixed Content・Secure Contexts (2.9.2) — HTTPS、混在コンテンツ、安全なコンテキスト、API権限、開発環境差
+- 36: 総合演習・模試・弱点復習 (診断/総合) — 全範囲の択一、複数選択、短答、コード読解、弱点診断
+
+## 開発順
+INFRA-SCOPEで公式の説明・知識範囲・重要技術要素・出題種別を原文から明細化。現行coverage.jsonは割当のみ。INFRA-SCHEMA → SHELL → PLAYGROUND/FIXTURES/PROGRESS/PRACTICE。DAY-03/09/13/23を代表として縦切りの講義・問題・実験を検証。スキーマ後に独立トラック並行。AUDIT-SECURITY完了前に自由コード実行を公開しない。全教材・実験・模試後、AUDIT-CORPUS、AUDIT-LABS、AUDIT-RELEASE。計画の実依存はtasks.json。claimはplan/ID.md→plan_progress、実装PRでplan_doneへ。必要な承認、CI、レビューを守る。不足はREVとして追加。
+
+## データ・検証
+JSON UTF-8、安定ID、sources[{title,url,checked}]、scope、status、prerequisites。DAY sections[{id,title,blocks}]（paragraph,list,table,diagram,code,labLink,note等）、REF同系、QUIZ questions[{id,kind,stem,code,options,correct,rationales,acceptedAnswers,scope,sourceIds,testId}]、FLASH cards[{id,prompt,answer,distinction,scope}]、LAB metadata+実ソース+期待値+実行モード+検証結果、CHEAT sections、MOCKは問題スキーマ。INFRA-SCHEMAで厳密なスキーマを実装。CI: データ、ID、リンク、出典、範囲対応、コードと期待結果の一致、正答、公開許可リスト、Playwright、セキュリティ。Node.jsはビルド用で、ブラウザの意味論を置き換えない。公開対象だけdistへ。機械検証と本文の通読・実画面レビューを別々に記録。
