@@ -30,4 +30,4 @@ Node.js 22以上。リポジトリルートで `npm install --no-package-lock` �
 - https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS
 - https://github.com/websockets/ws/releases/tag/8.23.2
 
-Nodeの回帰テストとChromium/WebKitで実通信を検証します。模擬ログではありません。個別LAB教材のコード・期待結果の検証、TLS・Service Workerの実験、公開の安全監査は後続計画で行います。
+Nodeの回帰テストとChromiumで実通信を検証します。初回実装時はWebKitでも検証済みですが、以降の必須CIはChromiumのみです。模擬ログではありません。個別LAB教材のコード・期待結果の検証、TLS・Service Workerの実験、公開の安全監査は後続計画で行います。

@@ -11,7 +11,7 @@
 |CHEAT|28|公式小項目別の連続穴埋め・比較・コード読解・実験リンク|
 |MOCK|4|45問×4=180問、各80分|
 |INFRA/AUDIT|12|基盤・監査|
-|合計|178|全件未着手、必要に応じ追加|
+|合計|178|策定時の計画数、必要に応じ追加|
 
 公式9分野28小項目、重み合計136。分野順の重要度: 18/42/12/5/21/11/6/13/8。模試45問の暫定配分6/14/4/2/7/4/2/4/2、各回の小項目はローテーション。固定比率の保証はない。実際の範囲・難度は監査する。
 
@@ -61,3 +61,6 @@ INFRA-SCOPEで公式の説明・知識範囲・重要技術要素・出題種別
 
 ## データ・検証
 JSON UTF-8、安定ID、sources[{title,url,checked}]、scope、status、prerequisites。DAY sections[{id,title,blocks}]（paragraph,list,table,diagram,code,labLink,note等）、REF同系、QUIZ questions[{id,kind,stem,code,options,correct,rationales,acceptedAnswers,scope,sourceIds,testId}]、LAB metadata+実ソース+期待値+実行モード+検証結果、CHEAT sections[{id,title,blocks}]、穴埋め{ id,answer,reason,scopeDetailIds,sourceIds,relatedIds }（固定文脈と解答を分離）、MOCKは問題スキーマ。INFRA-SCHEMAで厳密なスキーマを実装。CI: データ、ID、リンク、出典、範囲対応、コードと期待結果の一致、正答、公開許可リスト、Playwright、セキュリティ。Node.jsはビルド用で、ブラウザの意味論を置き換えない。公開対象だけdistへ。機械検証と本文の通読・実画面レビューを別々に記録。
+
+## CI運用（2026-12-16改訂）
+必須ブラウザはChromiumのみ。Node.jsの回帰・教材検証は維持する。管理Markdownのみの変更はブラウザ環境構築を省略するが、教材の完了状態を変更する差分は対象外。CI待機中に次候補の資料調査・設計を進め、claimと実装は現計画の完了後に行う。
