@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>HTML5 Lv2 学習サイト</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content" id="skip">本文へ移動</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#home">HTML5 <span>Lv2</span></a>
+      <button id="theme" type="button" class="theme">テーマ: 自動</button>
+      <nav id="primary-nav" aria-label="メインナビゲーション">
+        <a href="#home" data-route="home">ホーム</a>
+        <a href="#lessons" data-route="lessons">講義</a>
+        <a href="#references" data-route="references">API・用語</a>
+        <a href="#labs" data-route="labs">コード実験</a>
+        <a href="#quizzes" data-route="quizzes">問題演習</a>
+        <a href="#cheatsheets" data-route="cheatsheets">チートシート</a>
+        <a href="#mocks" data-route="mocks">模試</a>
+      </nav>
+    </div>
+  </header>
+  <div class="layout">
+    <aside id="sidebar" hidden>
+      <details id="toc-panel" open>
+        <summary>このページの目次</summary>
+        <nav id="toc" aria-label="ページ内目次"></nav>
+      </details>
+    </aside>
+    <main id="main-content" tabindex="-1" aria-busy="true">
+      <p id="loading">教材を読み込んでいます。</p>
+      <noscript>このサイトの学習画面にはJavaScriptが必要です。</noscript>
+    </main>
+  </div>
+  <p id="status" class="sr-only" role="status"></p>
+  <footer class="site-footer">HTML5プロフェッショナル認定試験 レベル2 Ver.2.5 非公式学習教材</footer>
+</body>
+</html>

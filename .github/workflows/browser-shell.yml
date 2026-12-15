@@ -1,0 +1,31 @@
+name: Browser shell
+on:
+  pull_request:
+    paths: ['src/**','scripts/**','tests/**','package.json','playwright.config.mjs','.github/workflows/browser-shell.yml','content/**','plan/scope-detail.json','plan/tasks.json','plan_done/**']
+  push:
+    branches: [main]
+    paths: ['src/**','scripts/**','tests/**','package.json','playwright.config.mjs','.github/workflows/browser-shell.yml','content/**','plan/scope-detail.json','plan/tasks.json','plan_done/**']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-package-lock --ignore-scripts --no-audit --no-fund
+      - run: npx playwright install --with-deps ${{ matrix.engine }}
+      - run: npm run test:browser -- --project=${{ matrix.engine }}
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: shell-${{ matrix.engine }}-failure
+          path: test-results/
+          if-no-files-found: ignore
