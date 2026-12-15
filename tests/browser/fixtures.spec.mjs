@@ -1,0 +1,33 @@
+import {test,expect} from '@playwright/test';
+import {startFixtures} from '../../fixtures/server.mjs';
+let f;
+test.beforeAll(async()=>{f=await startFixtures({portA:0,portB:0});});
+test.afterAll(async()=>{await f?.close();});
+test('actual browser XHR, CORS denial and preflight',async({page})=>{
+ await page.goto(f.originA);
+ const log=page.getByRole('log');
+ await page.getByRole('button',{name:'同一オリジンXHR'}).click();
+ await expect(log).toContainText('status=200');
+ await expect(log).toContainText('X-Fixture=fixed');
+ await page.getByRole('button',{name:'CORS許可'}).click();
+ await expect(log).toContainText('status=200');
+ await expect(log).toContainText('X-Fixture=fixed');
+ await page.getByRole('button',{name:'CORS拒否'}).click();
+ await expect(log).toContainText('error: status=0');
+ await page.getByRole('button',{name:'プリフライト'}).click();
+ await expect(log).toContainText('status=200');
+ await page.getByRole('button',{name:'HTTP 404'}).click();
+ await expect(log).toContainText('status=404');
+ await page.getByRole('button',{name:'初期化'}).click();await expect(log).toBeEmpty();
+});
+test('actual browser WebSocket, EventSource and validated postMessage',async({page})=>{
+ await page.goto(f.originA);const log=page.getByRole('log');
+ await page.getByRole('button',{name:'WebSocket'}).click();
+ await expect(log).toContainText('open: 1');await expect(log).toContainText('message: hello');await expect(log).toContainText('close: 1000');
+ await page.getByRole('button',{name:'SSE',exact:true}).click();
+ await expect(log).toContainText('1: event-1');await expect(log).toContainText('3: event-3');
+ await expect(page.getByRole('status')).toHaveText('完了');
+ await page.getByRole('button',{name:'postMessage'}).click();
+ await expect(log).toContainText('fixture-pong');
+ await page.getByRole('button',{name:'初期化'}).click();await expect(page.locator('iframe')).toHaveCount(0);
+});
