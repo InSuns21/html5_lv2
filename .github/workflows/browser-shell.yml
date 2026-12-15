@@ -1,10 +1,10 @@
 name: Browser shell
 on:
   pull_request:
-    paths: ['src/**','scripts/**','tests/**','package.json','playwright.config.mjs','.github/workflows/browser-shell.yml','content/**','plan/scope-detail.json','plan/tasks.json','plan_done/**']
+    paths: ['src/**','fixtures/**','scripts/**','tests/**','package.json','playwright.config.mjs','.github/workflows/browser-shell.yml','content/**','plan/scope-detail.json','plan/tasks.json','plan_done/**']
   push:
     branches: [main]
-    paths: ['src/**','scripts/**','tests/**','package.json','playwright.config.mjs','.github/workflows/browser-shell.yml','content/**','plan/scope-detail.json','plan/tasks.json','plan_done/**']
+    paths: ['src/**','fixtures/**','scripts/**','tests/**','package.json','playwright.config.mjs','.github/workflows/browser-shell.yml','content/**','plan/scope-detail.json','plan/tasks.json','plan_done/**']
 permissions:
   contents: read
 jobs:

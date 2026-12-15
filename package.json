@@ -11,9 +11,11 @@
     "build:index": "node scripts/build-index.mjs",
     "build:preview": "node scripts/build-preview.mjs",
     "preview": "npm run build:preview && node scripts/serve-preview.mjs",
-    "test:browser": "playwright test"
+    "test:browser": "playwright test",
+    "fixtures": "node fixtures/server.mjs"
   },
   "devDependencies": {
-    "@playwright/test": "1.66.0"
+    "@playwright/test": "1.66.0",
+    "ws": "8.23.2"
   }
 }
