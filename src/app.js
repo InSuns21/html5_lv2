@@ -1,6 +1,7 @@
 import {categories,categoryFor,parseRoute,hrefFor,filterEntries,groupByScope,neighbors} from './model.js';
 import {node,link,renderSections,renderSources} from './render.js';
 import {renderLab} from './playground/ui.js';
+import {renderQuiz,renderMock,attachCheatTools} from './practice/ui.js';
 import {createProgress,STORAGE_KEY} from './progress/model.js';
 import {renderProgressHome,renderLessonProgress,attachClozeProgress} from './progress/ui.js';
 const progress=createProgress();
@@ -21,7 +22,7 @@ applyTheme();
 theme.addEventListener('click',()=>{themeMode=themeModes[(themeModes.indexOf(themeMode)+1)%themeModes.length];applyTheme();try{localStorage.setItem('html5lv2.theme',themeMode);}catch{}});
 document.querySelector('#skip').addEventListener('click',e=>{e.preventDefault();main.focus();main.scrollIntoView({block:'start'});});
 narrow.addEventListener('change',()=>{panel.open=!narrow.matches;});
-let catalog,seq=0,lastDoc=null,disposeLab=null;
+let catalog,seq=0,lastDoc=null,disposeLab=null,disposePractice=null;
 async function json(path){
  const response=await fetch(path,{credentials:'same-origin'});
  if(!response.ok)throw new Error('HTTP '+response.status);
@@ -117,7 +118,7 @@ async function renderDoc(route,ticket){
  if(['lesson','reference','cheatsheet'].includes(doc.kind)){
   main.append(renderSections(doc),renderSources(doc.sources));
   if(doc.kind==='lesson')main.append(renderLessonProgress(doc,progress));
-  if(doc.kind==='cheatsheet')attachClozeProgress(main,doc,progress);
+  if(doc.kind==='cheatsheet'){attachClozeProgress(main,doc,progress);disposePractice=attachCheatTools(main,doc,progress);}
   setToc([...doc.sections.map(s=>({id:s.id,title:s.title})),{id:'sources',title:'出典'}],entry.id);
  }else if(doc.kind==='lab'){
   const sourceData=await json('./data/lab-sources/'+encodeURIComponent(entry.id)+'.json');
@@ -125,8 +126,11 @@ async function renderDoc(route,ticket){
   const lab=renderLab(doc,sourceData);disposeLab=lab.dispose;
   main.append(lab.element,renderSources(doc.sources));
   setToc([...doc.examples.map(e=>({id:e.id,title:e.title??e.id})),{id:'sources',title:'出典'}],entry.id);
- }else{
-  main.append(node('p','問題演習UIは準備中です。',{class:'note'}),renderSources(doc.sources));
+ }else if(doc.kind==='quiz'){
+  main.append(renderQuiz(doc,progress,catalog));
+  setToc([...doc.questions.map((q,i)=>({id:q.id,title:'第'+(i+1)+'問'})),{id:'sources',title:'出典'}],entry.id);
+ }else if(doc.kind==='mock'){
+  const mock=renderMock(doc,progress,catalog);main.append(mock.element);disposePractice=mock.dispose;
  }
  renderRelated(entry);
  if(section){
@@ -137,8 +141,9 @@ async function renderDoc(route,ticket){
 }
 async function route(){
  if(!catalog)return;
- if(disposeLab){disposeLab();disposeLab=null;}
  const ticket=++seq, result=parseRoute(location.hash,catalog);
+ const sameSection=result.type==='document'&&lastDoc?.id===result.entry.id&&result.section&&document.getElementById(result.section);
+ if(!sameSection){if(disposeLab){disposeLab();disposeLab=null;}if(disposePractice){disposePractice();disposePractice=null;}}
  main.setAttribute('aria-busy','true');
  try{
   if(result.type==='index'){

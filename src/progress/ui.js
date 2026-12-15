@@ -45,7 +45,7 @@ export function renderProgressHome(catalog,store){
   if(!weak.length)content.append(node('p','要復習の記録はありません。',{class:'muted'}));
   else{
    const list=node('ul');
-   for(const r of weak){const entry=catalog.entries.find(e=>e.id===r.documentId),li=node('li');li.append(link(entry.id,entry.title+' / '+r.id,r.kind==='cloze'?r.id:undefined));list.append(li);}
+   for(const r of weak){const entry=catalog.entries.find(e=>e.id===r.documentId),li=node('li');li.append(link(entry.id,entry.title+' / '+r.id,r.kind==='cloze'||entry.kind==='quiz'?r.id:undefined));list.append(li);}
    content.append(list);
   }
   message.textContent=store.status().message||'履歴はこのブラウザに保存されます。';

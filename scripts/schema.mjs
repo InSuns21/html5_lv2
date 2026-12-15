@@ -1,3 +1,4 @@
+import {normalizationLabels,normalizeAnswer} from '../src/practice/model.js';
 // Shared, dependency-free content contract. No HTML or code is evaluated here.
 export function validateCorpus({tasks, coverage, details = null, documents, states, files = null}) {
   const errors = [];
@@ -149,7 +150,8 @@ export function validateCorpus({tasks, coverage, details = null, documents, stat
         if (item.code !== undefined || item.kind === 'code') check(str(item.code)&&str(item.context),p,'code context required');
         if (item.kind==='short') {
           const a=list(item.acceptedAnswers,p,true); a.forEach(x=>check(str(x),p,'accepted answer must be text'));
-          unique(a,p); check(str(item.normalization)&&str(item.explanation),p,'normalization and explanation required');
+          unique(a,p); check(typeof item.normalization==='string'&&Object.hasOwn(normalizationLabels,item.normalization)&&str(item.explanation),p,'known normalization and explanation required');
+          if(a.every(str)&&typeof item.normalization==='string'&&Object.hasOwn(normalizationLabels,item.normalization)) check(a.every(x=>normalizeAnswer(x,item.normalization).length>0),p,'empty normalized answer');
         } else {
           check(['single','multiple','code'].includes(item.kind),p,'unknown question kind');
           const opts = list(item.options,p,true);

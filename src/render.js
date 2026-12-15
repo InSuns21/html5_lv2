@@ -34,6 +34,7 @@ function renderBlock(b){
    const d=node('details',null,{class:'cloze',id:b.id});
    d.append(node('summary',b.prompt),node('p',b.answer,{class:'cloze-answer'}),node('p',b.reason));
    if(b.relatedIds.length){const related=node('p',null,{class:'meta'});related.append('関連: ');for(const id of b.relatedIds)related.append(link(id,id),' ');d.append(related);}
+   if(b.labId)d.append(link(b.labId,'関連するコード実験'));
    return d;
  }
  default:return node('p','未対応の教材ブロック',{class:'note'});
