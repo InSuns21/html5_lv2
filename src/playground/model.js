@@ -7,7 +7,7 @@ export function normalizeSource(mode,source){
  if(!source||typeof source!=='object'||Array.isArray(source)||!['worker','iframe'].includes(mode))throw new TypeError('実行ソースが不正です');
  const out={html:'',css:'',js:''};
  for(const key of Object.keys(source)){
-  if(!SOURCE_KEYS.includes(key)||typeof source[key]!=='string'||source[key].length>LIMITS.source)throw new TypeError('ソースの形式またはサイズが不正です');
+  if(!SOURCE_KEYS.includes(key)||typeof source[key]!=='string'||source[key].length>LIMITS.source||new TextEncoder().encode(source[key]).length>LIMITS.source)throw new TypeError('ソースの形式またはサイズが不正です');
   out[key]=source[key];
  }
  if(mode==='worker'&&(!out.js.trim()||out.html||out.css))throw new TypeError('WorkerはJavaScriptのみ実行できます');
@@ -15,7 +15,7 @@ export function normalizeSource(mode,source){
  return out;
 }
 export function isRunnerEvent(data,runId){
- return !!data&&typeof data==='object'&&!Array.isArray(data)&&Object.keys(data).length===3&&
+ return !!data&&typeof data==='object'&&!Array.isArray(data)&&Object.keys(data).length===3&&['runId','kind','text'].every(k=>Object.hasOwn(data,k))&&
   data.runId===runId&&['ready','log','error','status','limit'].includes(data.kind)&&typeof data.text==='string'&&data.text.length<=LIMITS.line;
 }
 // Bounded pedagogical display, not a native DevTools object inspector.

@@ -25,3 +25,9 @@ test('log formatting handles special values, cycles, accessors and caps',()=>{
  assert.match(formatValue(accessor),/Accessor/);
  assert.ok(formatValue('x'.repeat(10000)).length<=513);
 });
+
+test('source limit counts UTF-8 bytes and event keys must be own properties',()=>{
+ assert.equal(normalizeSource('worker',{js:'x'.repeat(LIMITS.source)}).js.length,LIMITS.source);
+ assert.throws(()=>normalizeSource('worker',{js:'あ'.repeat(21846)}));
+ assert.equal(isRunnerEvent(Object.assign(Object.create({runId:'a'}),{kind:'log',text:'ok',extra:1}),'a'),false);
+});
