@@ -14,4 +14,4 @@
 
 localhost2ポートのfixtureは固定JSON、WebSocket echo、SSE、CORS許可/拒否、OPTIONS、ヘッダー/状態コード。TLS/Mixed Contentは専用テストホスト・証明書、localhost例外を明示。外部の無料echoに依存しない。Service Workerは教材を制御しない別オリジン/専用スコープ、解除とキャッシュ削除。GitHub Pagesだけで任意のサーバー応答を実装できると主張しない。権限・ネットワークなど環境依存は条件分岐と範囲で検証。
 
-試験モードは実行不可、学習モード/解答後は実ソースにリンク。PlaywrightでChromium/Firefox/WebKitのログ、DOM、例外、通信、拒否、履歴隔離、停止/初期化を検証。実機や旧APIで自動化不可なら根拠・手順・結果・未確認項目を記録。
+試験モードは実行不可、学習モード/解答後は実ソースにリンク。PlaywrightでChromium/WebKitのログ、DOM、例外、通信、拒否、履歴隔離、停止/初期化を検証。実機や旧APIで自動化不可なら根拠・手順・結果・未確認項目を記録。

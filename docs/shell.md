@@ -10,4 +10,4 @@ http://127.0.0.1:4173 を開く。Node 22以上。previewは計画と検証済�
 
 src/model.js はルートと索引の純粋関数、src/render.js は安全なテキスト・表・図・コード・出典の描画、src/app.js は遷移とテーマ。ユーザーや教材由来のHTMLを注入・実行しない。コード実行、学習履歴、模試・問題演習、チートシートの一括開閉・自己評価は後続計画。個別穴埋めはネイティブdetailsで表示可能。
 
-ブラウザ検証: npm install --no-package-lock、npx playwright install、npm run test:browser。Chromium/Firefox/WebKitで索引、ルート、幅360/1280、テーマ、キーボード、テキスト描画を確認する。実教材がない場合の描画はテスト内の仮データで行い、配布用データには含めない。フォントはBIZ UDPゴシックを優先するが、未インストール端末ではシステムの日本語ゴシックへフォールバックする。全UI・WCAG監査はAUDIT-RELEASEで実施する。
+ブラウザ検証: npm install --no-package-lock、npx playwright install chromium webkit、npm run test:browser。Chromium/WebKitで索引、ルート、幅360/1280、テーマ、キーボード、テキスト描画を確認する。実教材がない場合の描画はテスト内の仮データで行い、配布用データには含めない。フォントはBIZ UDPゴシックを優先するが、未インストール端末ではシステムの日本語ゴシックへフォールバックする。全UI・WCAG監査はAUDIT-RELEASEで実施する。
