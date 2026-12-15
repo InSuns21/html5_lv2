@@ -1,5 +1,6 @@
 import {categories,categoryFor,parseRoute,hrefFor,filterEntries,groupByScope,neighbors} from './model.js';
 import {node,link,renderSections,renderSources} from './render.js';
+import {renderLab} from './playground/ui.js';
 const main=document.querySelector('main'), sidebar=document.querySelector('#sidebar'), toc=document.querySelector('#toc'), panel=document.querySelector('#toc-panel');
 const status=document.querySelector('#status'), nav=document.querySelector('#primary-nav'), theme=document.querySelector('#theme');
 const narrow=matchMedia('(max-width:760px)');
@@ -16,7 +17,7 @@ applyTheme();
 theme.addEventListener('click',()=>{themeMode=themeModes[(themeModes.indexOf(themeMode)+1)%themeModes.length];applyTheme();try{localStorage.setItem('html5lv2.theme',themeMode);}catch{}});
 document.querySelector('#skip').addEventListener('click',e=>{e.preventDefault();main.focus();main.scrollIntoView({block:'start'});});
 narrow.addEventListener('change',()=>{panel.open=!narrow.matches;});
-let catalog,seq=0,lastDoc=null;
+let catalog,seq=0,lastDoc=null,disposeLab=null;
 async function json(path){
  const response=await fetch(path,{credentials:'same-origin'});
  if(!response.ok)throw new Error('HTTP '+response.status);
@@ -112,9 +113,14 @@ async function renderDoc(route,ticket){
  if(['lesson','reference','cheatsheet'].includes(doc.kind)){
   main.append(renderSections(doc),renderSources(doc.sources));
   setToc([...doc.sections.map(s=>({id:s.id,title:s.title})),{id:'sources',title:'出典'}],entry.id);
+ }else if(doc.kind==='lab'){
+  const sourceData=await json('./data/lab-sources/'+encodeURIComponent(entry.id)+'.json');
+  if(ticket!==seq)return;
+  const lab=renderLab(doc,sourceData);disposeLab=lab.dispose;
+  main.append(lab.element,renderSources(doc.sources));
+  setToc([...doc.examples.map(e=>({id:e.id,title:e.title??e.id})),{id:'sources',title:'出典'}],entry.id);
  }else{
-  const message=doc.kind==='lab'?'実行UIは安全監査後に利用可能になります。':'問題演習UIは準備中です。';
-  main.append(node('p',message,{class:'note'}),renderSources(doc.sources));
+  main.append(node('p','問題演習UIは準備中です。',{class:'note'}),renderSources(doc.sources));
  }
  renderRelated(entry);
  if(section){
@@ -125,6 +131,7 @@ async function renderDoc(route,ticket){
 }
 async function route(){
  if(!catalog)return;
+ if(disposeLab){disposeLab();disposeLab=null;}
  const ticket=++seq, result=parseRoute(location.hash,catalog);
  main.setAttribute('aria-busy','true');
  try{

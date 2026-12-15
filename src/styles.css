@@ -93,3 +93,14 @@ code,pre {font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.
   body {background:white;color:black}
   pre {white-space:pre-wrap}
 }
+
+/* Isolated lab editor and actual output. */
+.lab-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;align-items:start}
+.lab-grid>div{min-width:0}
+.lab-editor{display:block;width:100%;min-height:14rem;resize:vertical;padding:.75rem;border:1px solid var(--line);border-radius:4px;background:var(--code);color:var(--fg);font: .9rem/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:2;white-space:pre;overflow:auto}
+.lab-grid button[aria-pressed="true"]{background:var(--accent);color:var(--accent-text)}
+button:disabled{opacity:.6;cursor:not-allowed}
+.lab-console{min-height:10rem;max-height:20rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.lab-preview{width:100%;min-height:12rem;border:1px solid var(--line);background:#fff}
+.lab-expected{margin:1rem 0}
+@media(max-width:760px){.lab-grid{grid-template-columns:minmax(0,1fr)}}

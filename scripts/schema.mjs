@@ -170,6 +170,8 @@ export function validateCorpus({tasks, coverage, details = null, documents, stat
         register(e.id,at); labIds.add(e.id);
         check(['worker','iframe','local','device','legacy'].includes(e.mode),e.id,'invalid execution mode');
         check(obj(e.source) && Object.keys(e.source).length > 0,e.id,'source path map required');
+        if(e.mode==='worker') check(obj(e.source)&&Object.keys(e.source).length===1&&Object.hasOwn(e.source,'js'),e.id,'worker source must contain js only');
+        if(e.mode==='iframe') check(obj(e.source)&&Object.keys(e.source).every(k=>['html','css','js'].includes(k)),e.id,'iframe source keys must be html/css/js');
         for (const path of Object.values(e.source || {})) {
           const safe = str(path) && /^[A-Za-z0-9_./-]+$/.test(path) && !path.split('/').some(x=>x==='..'||x===''||x==='.');
           check(safe && (!files || files.has(t?.asset + path)),e.id,'missing or unsafe source path '+path);

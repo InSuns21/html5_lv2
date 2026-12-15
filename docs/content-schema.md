@@ -22,3 +22,6 @@ questions: {id,kind,stem,scope,sourceIds,code?,context?,testId?}。single/multip
 examples: {id,mode,source:{js:"example.js"},expected:{...},context,requirements:[],reset,sourceRefs:[],test:{method,status,evidence?}}。modeはworker/iframe/local/device/legacy。test.statusはpending/passed/manual/unavailable。legacyは現代ブラウザで実行済としない。expectedは観測種別ごとのデータ（後続PLAYGROUNDで具体化）。ソースのパスはラボディレクトリ内の相対パス。
 
 公開前に全リンク、公式明細の本文証拠、ラボの実測、問題の正答、UIとセキュリティをAUDIT計画で別途確認する。
+
+## ローカル実行ソース
+worker/iframe モードの source は js/html/css のキーのみ（worker は js のみ）。各ファイル64 KiB以内。両モードの実行コンテキストは classic script。module、別オリジン、永続ストレージ、通信、権限依存の例はローカル手順または後続の明示的な実行モードで扱う。期待結果は任意のJSONオブジェクトで、例の観測条件を説明する。ローカルプレビューには verified かつ plan_done の worker/iframe 例のソースだけを JSON テキストとして格納する。公開用ビルドは別計画で、安全監査が完了するまで自由実行を公開しない。
