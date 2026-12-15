@@ -1,0 +1,11 @@
+# LAB-02 値・型・変数・特殊数値
+
+状態: 未着手
+成果物: `content/labs/02/`
+依存: INFRA-SCHEMA, INFRA-PLAYGROUND
+対象: 2.1.1, 2.1.2
+内容: プリミティブ、参照値、typeof、NaN、Infinity、null、undefined、var/let/const
+実行方式: worker
+実験: 2例目安
+
+完了条件: 実ソース・期待結果・実行条件・初期化・実ブラウザ検証または明記した代替・隔離。AGENTS.mdとplan/README.mdに従う。

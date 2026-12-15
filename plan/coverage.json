@@ -1,0 +1,395 @@
+{
+  "version": "2.5",
+  "checked": "2026-12-15",
+  "source": "https://html5exam.jp/outline/objectives_lv2.html",
+  "status": "allocation_only",
+  "weightTotal": 136,
+  "items": [
+    {
+      "id": "2.1.1",
+      "domain": "2.1",
+      "group": "JavaScript",
+      "title": "言語仕様",
+      "weight": 10,
+      "status": "allocated_not_verified",
+      "lessonIds": [
+        "DAY-02",
+        "DAY-03",
+        "DAY-04",
+        "DAY-05",
+        "DAY-06",
+        "DAY-07",
+        "DAY-10"
+      ],
+      "referenceId": "REF-2.1.1",
+      "cheatsheetId": "CHEAT-2.1.1"
+    },
+    {
+      "id": "2.1.2",
+      "domain": "2.1",
+      "group": "JavaScript",
+      "title": "ES2015以降",
+      "weight": 8,
+      "status": "allocated_not_verified",
+      "lessonIds": [
+        "DAY-02",
+        "DAY-06",
+        "DAY-07",
+        "DAY-08",
+        "DAY-09",
+        "DAY-10"
+      ],
+      "referenceId": "REF-2.1.2",
+      "cheatsheetId": "CHEAT-2.1.2"
+    },
+    {
+      "id": "2.2.1",
+      "domain": "2.2",
+      "group": "ブラウザAPI",
+      "title": "イベント",
+      "weight": 8,
+      "status": "allocated_not_verified",
+      "lessonIds": [
+        "DAY-13",
+        "DAY-14",
+        "DAY-18"
+      ],
+      "referenceId": "REF-2.2.1",
+      "cheatsheetId": "CHEAT-2.2.1"
+    },
+    {
+      "id": "2.2.2",
+      "domain": "2.2",
+      "group": "ブラウザAPI",
+      "title": "DOM",
+      "weight": 6,
+      "status": "allocated_not_verified",
+      "lessonIds": [
+        "DAY-11",
+        "DAY-12",
+        "DAY-13"
+      ],
+      "referenceId": "REF-2.2.2",
+      "cheatsheetId": "CHEAT-2.2.2"
+    },
+    {
+      "id": "2.2.3",
+      "domain": "2.2",
+      "group": "ブラウザAPI",
+      "title": "Window",
+      "weight": 8,
+      "status": "allocated_not_verified",
+      "lessonIds": [
+        "DAY-09",
+        "DAY-15",
+        "DAY-16"
+      ],
+      "referenceId": "REF-2.2.3",
+      "cheatsheetId": "CHEAT-2.2.3"
+    },
+    {
+      "id": "2.2.4",
+      "domain": "2.2",
+      "group": "ブラウザAPI",
+      "title": "Selectors",
+      "weight": 7,
+      "status": "allocated_not_verified",
+      "lessonIds": [
+        "DAY-12"
+      ],
+      "referenceId": "REF-2.2.4",
+      "cheatsheetId": "CHEAT-2.2.4"
+    },
+    {
+      "id": "2.2.5",
+      "domain": "2.2",
+      "group": "ブラウザAPI",
+      "title": "History",
+      "weight": 7,
+      "status": "allocated_not_verified",
+      "lessonIds": [
+        "DAY-17"
+      ],
+      "referenceId": "REF-2.2.5",
+      "cheatsheetId": "CHEAT-2.2.5"
+    },
+    {
+      "id": "2.2.6",
+      "domain": "2.2",
+      "group": "ブラウザAPI",
+      "title": "テスト・デバッグ",
+      "weight": 6,
+      "status": "allocated_not_verified",
+      "lessonIds": [
+        "DAY-18"
+      ],
+      "referenceId": "REF-2.2.6",
+      "cheatsheetId": "CHEAT-2.2.6"
+    },
+    {
+      "id": "2.3.1",
+      "domain": "2.3",
+      "group": "描画・アニメーション",
+      "title": "Canvas 2D",
+      "weight": 8,
+      "status": "allocated_not_verified",
+      "lessonIds": [
+        "DAY-19",
+        "DAY-20"
+      ],
+      "referenceId": "REF-2.3.1",
+      "cheatsheetId": "CHEAT-2.3.1"
+    },
+    {
+      "id": "2.3.2",
+      "domain": "2.3",
+      "group": "描画・アニメーション",
+      "title": "SVG",
+      "weight": 2,
+      "status": "allocated_not_verified",
+      "lessonIds": [
+        "DAY-21"
+      ],
+      "referenceId": "REF-2.3.2",
+      "cheatsheetId": "CHEAT-2.3.2"
+    },
+    {
+      "id": "2.3.3",
+      "domain": "2.3",
+      "group": "描画・アニメーション",
+      "title": "フレーム制御",
+      "weight": 2,
+      "status": "allocated_not_verified",
+      "lessonIds": [
+        "DAY-21"
+      ],
+      "referenceId": "REF-2.3.3",
+      "cheatsheetId": "CHEAT-2.3.3"
+    },
+    {
+      "id": "2.4.1",
+      "domain": "2.4",
+      "group": "メディア",
+      "title": "メディア要素",
+      "weight": 5,
+      "status": "allocated_not_verified",
+      "lessonIds": [
+        "DAY-22"
+      ],
+      "referenceId": "REF-2.4.1",
+      "cheatsheetId": "CHEAT-2.4.1"
+    },
+    {
+      "id": "2.5.1",
+      "domain": "2.5",
+      "group": "ストレージ",
+      "title": "Web Storage",
+      "weight": 7,
+      "status": "allocated_not_verified",
+      "lessonIds": [
+        "DAY-23"
+      ],
+      "referenceId": "REF-2.5.1",
+      "cheatsheetId": "CHEAT-2.5.1"
+    },
+    {
+      "id": "2.5.2",
+      "domain": "2.5",
+      "group": "ストレージ",
+      "title": "IndexedDB",
+      "weight": 5,
+      "status": "allocated_not_verified",
+      "lessonIds": [
+        "DAY-24"
+      ],
+      "referenceId": "REF-2.5.2",
+      "cheatsheetId": "CHEAT-2.5.2"
+    },
+    {
+      "id": "2.5.3",
+      "domain": "2.5",
+      "group": "ストレージ",
+      "title": "File API",
+      "weight": 5,
+      "status": "allocated_not_verified",
+      "lessonIds": [
+        "DAY-25"
+      ],
+      "referenceId": "REF-2.5.3",
+      "cheatsheetId": "CHEAT-2.5.3"
+    },
+    {
+      "id": "2.5.4",
+      "domain": "2.5",
+      "group": "ストレージ",
+      "title": "バイナリ",
+      "weight": 4,
+      "status": "allocated_not_verified",
+      "lessonIds": [
+        "DAY-26"
+      ],
+      "referenceId": "REF-2.5.4",
+      "cheatsheetId": "CHEAT-2.5.4"
+    },
+    {
+      "id": "2.6.1",
+      "domain": "2.6",
+      "group": "通信",
+      "title": "WebSocket",
+      "weight": 5,
+      "status": "allocated_not_verified",
+      "lessonIds": [
+        "DAY-28",
+        "DAY-29"
+      ],
+      "referenceId": "REF-2.6.1",
+      "cheatsheetId": "CHEAT-2.6.1"
+    },
+    {
+      "id": "2.6.2",
+      "domain": "2.6",
+      "group": "通信",
+      "title": "XMLHttpRequest",
+      "weight": 5,
+      "status": "allocated_not_verified",
+      "lessonIds": [
+        "DAY-27",
+        "DAY-29"
+      ],
+      "referenceId": "REF-2.6.2",
+      "cheatsheetId": "CHEAT-2.6.2"
+    },
+    {
+      "id": "2.6.3",
+      "domain": "2.6",
+      "group": "通信",
+      "title": "SSE",
+      "weight": 1,
+      "status": "allocated_not_verified",
+      "lessonIds": [
+        "DAY-29"
+      ],
+      "referenceId": "REF-2.6.3",
+      "cheatsheetId": "CHEAT-2.6.3"
+    },
+    {
+      "id": "2.7.1",
+      "domain": "2.7",
+      "group": "デバイス",
+      "title": "位置情報",
+      "weight": 5,
+      "status": "allocated_not_verified",
+      "lessonIds": [
+        "DAY-30"
+      ],
+      "referenceId": "REF-2.7.1",
+      "cheatsheetId": "CHEAT-2.7.1"
+    },
+    {
+      "id": "2.7.2",
+      "domain": "2.7",
+      "group": "デバイス",
+      "title": "端末方向",
+      "weight": 1,
+      "status": "allocated_not_verified",
+      "lessonIds": [
+        "DAY-30"
+      ],
+      "referenceId": "REF-2.7.2",
+      "cheatsheetId": "CHEAT-2.7.2"
+    },
+    {
+      "id": "2.8.1",
+      "domain": "2.8",
+      "group": "性能・オフライン",
+      "title": "Web Workers",
+      "weight": 5,
+      "status": "allocated_not_verified",
+      "lessonIds": [
+        "DAY-31"
+      ],
+      "referenceId": "REF-2.8.1",
+      "cheatsheetId": "CHEAT-2.8.1"
+    },
+    {
+      "id": "2.8.2",
+      "domain": "2.8",
+      "group": "性能・オフライン",
+      "title": "高精度時刻",
+      "weight": 2,
+      "status": "allocated_not_verified",
+      "lessonIds": [
+        "DAY-32"
+      ],
+      "referenceId": "REF-2.8.2",
+      "cheatsheetId": "CHEAT-2.8.2"
+    },
+    {
+      "id": "2.8.3",
+      "domain": "2.8",
+      "group": "性能・オフライン",
+      "title": "オフライン",
+      "weight": 3,
+      "status": "allocated_not_verified",
+      "lessonIds": [
+        "DAY-33"
+      ],
+      "referenceId": "REF-2.8.3",
+      "cheatsheetId": "CHEAT-2.8.3"
+    },
+    {
+      "id": "2.8.4",
+      "domain": "2.8",
+      "group": "性能・オフライン",
+      "title": "可視性",
+      "weight": 2,
+      "status": "allocated_not_verified",
+      "lessonIds": [
+        "DAY-32"
+      ],
+      "referenceId": "REF-2.8.4",
+      "cheatsheetId": "CHEAT-2.8.4"
+    },
+    {
+      "id": "2.8.5",
+      "domain": "2.8",
+      "group": "性能・オフライン",
+      "title": "ナビゲーション計測",
+      "weight": 1,
+      "status": "allocated_not_verified",
+      "lessonIds": [
+        "DAY-32"
+      ],
+      "referenceId": "REF-2.8.5",
+      "cheatsheetId": "CHEAT-2.8.5"
+    },
+    {
+      "id": "2.9.1",
+      "domain": "2.9",
+      "group": "セキュリティ",
+      "title": "同一オリジン・CORS",
+      "weight": 4,
+      "status": "allocated_not_verified",
+      "lessonIds": [
+        "DAY-16",
+        "DAY-27",
+        "DAY-34"
+      ],
+      "referenceId": "REF-2.9.1",
+      "cheatsheetId": "CHEAT-2.9.1"
+    },
+    {
+      "id": "2.9.2",
+      "domain": "2.9",
+      "group": "セキュリティ",
+      "title": "TLS・安全なコンテキスト",
+      "weight": 4,
+      "status": "allocated_not_verified",
+      "lessonIds": [
+        "DAY-35"
+      ],
+      "referenceId": "REF-2.9.2",
+      "cheatsheetId": "CHEAT-2.9.2"
+    }
+  ]
+}
