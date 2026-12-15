@@ -2,7 +2,7 @@
   "id": "DAY-03",
   "kind": "lesson",
   "title": "演算子・型変換・比較",
-  "status": "draft",
+  "status": "verified",
   "scope": [
     "2.1.1"
   ],
@@ -53,7 +53,7 @@
         },
         {
           "type": "paragraph",
-          "text": "前提：Number は通常の数値、String は文字列、Boolean は true/false、null と undefined は異なる値です。オブジェクトはプロパティ（名前と値の組）を持ちます。NaN は数値型ですが、有効な数値結果が得られないことなどを表します。ここでは基本的な Number と String を中心に扱います。",
+          "text": "前提：Number は通常の数値、String は文字列、Boolean は true/false、null と undefined は異なる値です。オブジェクトはプロパティ（名前と値の組）を持ちます。NaN は数値型ですが、有効な数値結果が得られないことなどを表します。BigInt は任意精度の整数を表す別の型です（例：1n）。ここでは基本的な Number と String を中心に扱います。",
           "sourceIds": [
             "ecma-expressions",
             "ecma-conversion"
@@ -236,7 +236,7 @@
         },
         {
           "type": "paragraph",
-          "text": "プリミティブ値はオブジェクトではない値です。普通の配列やオブジェクトを加算・比較でプリミティブに変換するときは、Symbol.toPrimitive があれば利用し、そうでなければ valueOf や toString を規則に従って試します。空配列は通常、空文字列に変換されます。オブジェクトによって変換規則を変更できるため、単純な文字列化と決めつけないでください。",
+          "text": "プリミティブ値はオブジェクトではない値です。普通の配列やオブジェクトを加算・比較でプリミティブに変換するときは、変換専用のメソッド Symbol.toPrimitive があれば利用し、そうでなければ valueOf（値を取得するメソッド）や toString（文字列にするメソッド）を規則に従って試します。空配列は通常、空文字列に変換されます。オブジェクトによって変換規則を変更できるため、単純な文字列化と決めつけないでください。",
           "sourceIds": [
             "ecma-expressions",
             "ecma-conversion"
