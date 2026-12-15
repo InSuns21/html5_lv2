@@ -93,7 +93,7 @@ export function createProgress(getStorage=()=>globalThis.localStorage){
    }
    persist(recordEvent(data,event,at));
   },
-  exportJSON:()=>JSON.stringify(data,null,2),
+  exportJSON:()=>JSON.stringify(data),
   importJSON(raw){const next=parseHistory(raw);persist(next);},
   reset(){persist(emptyHistory());},
   refresh(){if(mode==='persistent')load();}

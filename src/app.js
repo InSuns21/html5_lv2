@@ -103,7 +103,7 @@ function renderRelated(entry){
 async function renderDoc(route,ticket){
  const {entry,section,category}=route;
  if(lastDoc?.id===entry.id&&section&&document.getElementById(section)){
-  const el=document.getElementById(section);if(el.matches('details.cloze'))el.open=true;el.scrollIntoView({block:'start'});(el.querySelector('h2')??el).focus?.({preventScroll:true});return;
+  const el=document.getElementById(section);if(el.matches('details.cloze'))el.open=true;el.scrollIntoView({block:'start'});(el.querySelector('h2,summary')??el).focus?.({preventScroll:true});return;
  }
  startPage(entry.id+' '+entry.title,category);lastDoc=null;
  if(entry.scope.length)main.append(node('p','公式範囲: '+entry.scope.join(' / '),{class:'meta'}));
@@ -131,7 +131,7 @@ async function renderDoc(route,ticket){
  renderRelated(entry);
  if(section){
   const el=document.getElementById(section);
-  if(el){if(el.matches('details.cloze'))el.open=true;el.scrollIntoView({block:'start'});(el.querySelector('h2')??el).focus?.({preventScroll:true});}
+  if(el){if(el.matches('details.cloze'))el.open=true;el.scrollIntoView({block:'start'});(el.querySelector('h2,summary')??el).focus?.({preventScroll:true});}
   else status.textContent='指定した節は見つかりません。';
  }
 }

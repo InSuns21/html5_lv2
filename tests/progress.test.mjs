@@ -27,7 +27,7 @@ test('persistence, export/import, replacement, reset and independent theme data'
  const s=memory(),a=createProgress(()=>s),b=createProgress(()=>s);
  s.setItem('html5lv2.theme','dark');a.record(lesson,at);b.record(cloze,at);
  a.refresh();assert.equal(a.snapshot().records.length,2);
- const raw=a.exportJSON();assert.throws(()=>a.importJSON('bad'));assert.equal(a.snapshot().records.length,2);
+ const raw=a.exportJSON();assert.equal(raw,s.getItem(STORAGE_KEY));assert.throws(()=>a.importJSON('bad'));assert.equal(a.snapshot().records.length,2);
  a.reset();assert.equal(createProgress(()=>s).snapshot().records.length,0);
  a.importJSON(raw);assert.equal(createProgress(()=>s).snapshot().records.length,2);
  assert.equal(s.getItem('html5lv2.theme'),'dark');
