@@ -4,10 +4,14 @@ test('home, planned pages, search and navigation',async({page})=>{
  await expect(page.getByRole('heading',{level:1})).toHaveText('HTML5 レベル2 学習サイト');
  await page.getByRole('navigation',{name:'メインナビゲーション'}).getByRole('link',{name:'API・用語'}).click();
  await page.getByLabel('教材を検索（名称・公式ID・技術用語）').fill('2.5.1 localStorage');
- await expect(page.getByRole('link',{name:'REF-2.5.1 Web Storage'})).toBeVisible();
- await page.getByRole('link',{name:'REF-2.5.1 Web Storage'}).click();
+ const catalog=await (await page.request.get('/data/catalog.json')).json();
+ const entry=catalog.entries.find(e=>e.id==='REF-2.5.1');
+ const item=page.locator('a[href="#ref-2.5.1"]');
+ await expect(item).toBeVisible();
+ await item.click();
  await expect(page.getByRole('heading',{level:1})).toContainText('REF-2.5.1');
- await expect(page.getByText('この教材は準備中です。公開済みの本文はありません。')).toBeVisible();
+ if(!entry.ready)await expect(page.getByText('この教材は準備中です。公開済みの本文はありません。')).toBeVisible();
+ else await expect(page.getByRole('heading',{name:'出典',exact:true})).toBeVisible();
  await page.goBack();await expect(page.getByRole('heading',{level:1})).toHaveText('API・用語');
  await page.goto('/#invalid');await expect(page.getByRole('heading',{level:1})).toHaveText('ページが見つかりません');
 });

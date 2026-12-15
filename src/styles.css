@@ -44,7 +44,7 @@ aside details {border-right:1px solid var(--line);padding-right:1rem;position:st
 aside summary {font-weight:700;min-height:44px}
 aside nav a {display:block;padding:.35rem 0;font-size:.925rem}
 main {max-width:900px;min-width:0;width:100%;margin:0 auto}
-main:focus {outline:none}
+main:focus-visible {outline:3px solid var(--focus);outline-offset:4px}
 h1,h2,h3 {line-height:1.35;margin:1.8em 0 .6em}
 h1 {font-size:clamp(1.75rem,3vw,2.5rem);margin-top:0}
 h2 {font-size:1.25rem}

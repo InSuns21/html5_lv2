@@ -72,12 +72,12 @@ function renderIndex(category){
  const cat=categories[category], rows=catalog.entries.filter(e=>e.kind===cat.kind);
  startPage(cat.label,category);
  const grouped=['references','cheatsheets'].includes(category);
- const form=node('div',null,{class:'search-form'}),label=node('label','教材を検索（名称・公式ID・技術用語）',{for:'catalog-search'}),input=node('input',null,{id:'catalog-search',type:'search',autocomplete:'off',placeholder:'例: 2.5.1 localStorage'}), results=node('div',{},{id:'results'});
+ const form=node('div',null,{class:'search-form'}),label=node('label','教材を検索（名称・公式ID・技術用語）',{for:'catalog-search'}),input=node('input',null,{id:'catalog-search',type:'search',autocomplete:'off',placeholder:'例: 2.5.1 localStorage'}), results=node('div',null,{id:'results'});
  form.append(label,input);main.append(form,results);
  function draw(){
   const entries=filterEntries(rows,input.value);
   results.replaceChildren();
-  if(!entries.length){results.append(node('p','該当する教材はありません。'));return;}
+  if(!entries.length){results.append(node('p','該当する教材はありません。'));status.textContent='0件の教材';return;}
   if(grouped){
    for(const group of groupByScope(entries,catalog.scopes)){
     const s=node('section',null,{id:'scope-'+group.id});s.append(node('h2',group.id+' '+group.label),indexList(group.entries));results.append(s);
