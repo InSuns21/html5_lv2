@@ -13,6 +13,7 @@ await rm(out,{recursive:true,force:true});
 await mkdir(resolve(out,'data/content'),{recursive:true});
 await mkdir(resolve(out,'data/lab-sources'),{recursive:true});
 await mkdir(resolve(out,'playground'),{recursive:true});
+await mkdir(resolve(out,'progress'),{recursive:true});
 const kinds=new Set(['lesson','reference','quiz','lab','cheatsheet','mock']);
 const verified=new Map(corpus.documents.filter(d=>d.status==='verified'&&corpus.states[d.id]==='plan_done').map(d=>[d.id,d]));
 const terms=new Map();
@@ -48,4 +49,5 @@ for(const [id,doc] of verified){
 // Explicit preview allowlist. Repository metadata is not copied.
 for(const file of ['index.html','styles.css','app.js','model.js','render.js'])await copyFile(resolve(root,'src',file),resolve(out,file));
 for(const file of ['model.js','sandbox.js','ui.js'])await copyFile(resolve(root,'src/playground',file),resolve(out,'playground',file));
+for(const file of ['model.js','ui.js'])await copyFile(resolve(root,'src/progress',file),resolve(out,'progress',file));
 console.log('Local preview generated at .build/site (not deployed).');
