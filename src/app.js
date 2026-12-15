@@ -1,6 +1,10 @@
 import {categories,categoryFor,parseRoute,hrefFor,filterEntries,groupByScope,neighbors} from './model.js';
 import {node,link,renderSections,renderSources} from './render.js';
 import {renderLab} from './playground/ui.js';
+import {createProgress,STORAGE_KEY} from './progress/model.js';
+import {renderProgressHome,renderLessonProgress,attachClozeProgress} from './progress/ui.js';
+const progress=createProgress();
+window.addEventListener('storage',event=>{if(event.key===STORAGE_KEY)progress.refresh();});
 const main=document.querySelector('main'), sidebar=document.querySelector('#sidebar'), toc=document.querySelector('#toc'), panel=document.querySelector('#toc-panel');
 const status=document.querySelector('#status'), nav=document.querySelector('#primary-nav'), theme=document.querySelector('#theme');
 const narrow=matchMedia('(max-width:760px)');
@@ -67,7 +71,7 @@ function renderHome(){
   const rows=catalog.entries.filter(e=>e.kind===c.kind),li=node('li');
   li.append(node('a',c.label,{href:'#'+route}),node('span',rows.filter(e=>e.ready).length+' / '+rows.length,{class:'state'}));list.append(li);
  }
- main.append(list,node('p','学習履歴・弱点の保存は進捗基盤で実装予定。',{class:'muted'}));
+ main.append(list,renderProgressHome(catalog,progress));
 }
 function renderIndex(category){
  const cat=categories[category], rows=catalog.entries.filter(e=>e.kind===cat.kind);
@@ -99,7 +103,7 @@ function renderRelated(entry){
 async function renderDoc(route,ticket){
  const {entry,section,category}=route;
  if(lastDoc?.id===entry.id&&section&&document.getElementById(section)){
-  const el=document.getElementById(section);el.scrollIntoView({block:'start'});(el.querySelector('h2')??el).focus?.({preventScroll:true});return;
+  const el=document.getElementById(section);if(el.matches('details.cloze'))el.open=true;el.scrollIntoView({block:'start'});(el.querySelector('h2,summary')??el).focus?.({preventScroll:true});return;
  }
  startPage(entry.id+' '+entry.title,category);lastDoc=null;
  if(entry.scope.length)main.append(node('p','公式範囲: '+entry.scope.join(' / '),{class:'meta'}));
@@ -112,6 +116,8 @@ async function renderDoc(route,ticket){
  lastDoc=entry;
  if(['lesson','reference','cheatsheet'].includes(doc.kind)){
   main.append(renderSections(doc),renderSources(doc.sources));
+  if(doc.kind==='lesson')main.append(renderLessonProgress(doc,progress));
+  if(doc.kind==='cheatsheet')attachClozeProgress(main,doc,progress);
   setToc([...doc.sections.map(s=>({id:s.id,title:s.title})),{id:'sources',title:'出典'}],entry.id);
  }else if(doc.kind==='lab'){
   const sourceData=await json('./data/lab-sources/'+encodeURIComponent(entry.id)+'.json');
@@ -125,7 +131,7 @@ async function renderDoc(route,ticket){
  renderRelated(entry);
  if(section){
   const el=document.getElementById(section);
-  if(el){el.scrollIntoView({block:'start'});(el.querySelector('h2')??el).focus?.({preventScroll:true});}
+  if(el){if(el.matches('details.cloze'))el.open=true;el.scrollIntoView({block:'start'});(el.querySelector('h2,summary')??el).focus?.({preventScroll:true});}
   else status.textContent='指定した節は見つかりません。';
  }
 }
