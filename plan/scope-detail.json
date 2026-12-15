@@ -1,0 +1,3331 @@
+{
+  "version": "2.5",
+  "checked": "2026-12-16",
+  "status": "detailed_allocation_not_verified",
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-16"
+    }
+  ],
+  "weightTotal": 136,
+  "sections": [
+    {
+      "scope": "2.1.1",
+      "weight": 10,
+      "skill": "JavaScript固有の値・評価・名前解決を追跡し、コードの動作を説明する。",
+      "questionFormats": [
+        "knowledge",
+        "code",
+        "short"
+      ],
+      "boundary": null
+    },
+    {
+      "scope": "2.1.2",
+      "weight": 8,
+      "skill": "ES2015以降の構文と非同期処理を読んで使い分ける。",
+      "questionFormats": [
+        "knowledge",
+        "code",
+        "short"
+      ],
+      "boundary": null
+    },
+    {
+      "scope": "2.2.1",
+      "weight": 8,
+      "skill": "ページと入力装置のイベントを受け取り、発生順や処理対象を制御する。",
+      "questionFormats": [
+        "knowledge",
+        "code",
+        "short"
+      ],
+      "boundary": null
+    },
+    {
+      "scope": "2.2.2",
+      "weight": 6,
+      "skill": "DOMをたどり、表示内容・属性・フォームの状態を変更する。",
+      "questionFormats": [
+        "knowledge",
+        "code"
+      ],
+      "boundary": null
+    },
+    {
+      "scope": "2.2.3",
+      "weight": 8,
+      "skill": "Windowの機能を使い、表示・他ウィンドウ・時間経過に応じた処理を読む。",
+      "questionFormats": [
+        "knowledge",
+        "code"
+      ],
+      "boundary": null
+    },
+    {
+      "scope": "2.2.4",
+      "weight": 7,
+      "skill": "CSSセレクターでDOM要素を取得し、変更対象を選ぶ。",
+      "questionFormats": [
+        "knowledge",
+        "code"
+      ],
+      "boundary": null
+    },
+    {
+      "scope": "2.2.5",
+      "weight": 7,
+      "skill": "履歴とURLの操作を区別して、画面遷移の挙動を判断する。",
+      "questionFormats": [
+        "knowledge",
+        "code"
+      ],
+      "boundary": null
+    },
+    {
+      "scope": "2.2.6",
+      "weight": 6,
+      "skill": "コンソール出力とプロファイリングで状態・性能を調べる。",
+      "questionFormats": [
+        "knowledge"
+      ],
+      "boundary": null
+    },
+    {
+      "scope": "2.3.1",
+      "weight": 8,
+      "skill": "Canvas 2Dの命令列から描画結果と状態を予測する。",
+      "questionFormats": [
+        "knowledge",
+        "code"
+      ],
+      "boundary": null
+    },
+    {
+      "scope": "2.3.2",
+      "weight": 2,
+      "skill": "ベクター表現とCanvasのビットマップ描画の違いを説明する。",
+      "questionFormats": [
+        "knowledge"
+      ],
+      "boundary": null
+    },
+    {
+      "scope": "2.3.3",
+      "weight": 2,
+      "skill": "ブラウザの描画時点と同期させて動きを制御する。",
+      "questionFormats": [
+        "knowledge",
+        "code"
+      ],
+      "boundary": null
+    },
+    {
+      "scope": "2.4.1",
+      "weight": 5,
+      "skill": "音声・動画の再生状態と読み込み・失敗を観測し、処理を選ぶ。",
+      "questionFormats": [
+        "knowledge",
+        "code"
+      ],
+      "boundary": "メディア要素のマークアップ自体はLv1。"
+    },
+    {
+      "scope": "2.5.1",
+      "weight": 7,
+      "skill": "キーと文字列値の保存範囲、更新・通知、セキュリティを区別する。",
+      "questionFormats": [
+        "knowledge",
+        "code"
+      ],
+      "boundary": null
+    },
+    {
+      "scope": "2.5.2",
+      "weight": 5,
+      "skill": "非同期のデータベースを開き、トランザクション内で値を読み書きする。",
+      "questionFormats": [
+        "knowledge",
+        "code"
+      ],
+      "boundary": null
+    },
+    {
+      "scope": "2.5.3",
+      "weight": 5,
+      "skill": "ユーザーが明示選択したファイルをブラウザから読み取る。",
+      "questionFormats": [
+        "knowledge",
+        "code"
+      ],
+      "boundary": null
+    },
+    {
+      "scope": "2.5.4",
+      "weight": 4,
+      "skill": "バイト列と数値ビュー、ファイル形式を使い分ける。",
+      "questionFormats": [
+        "knowledge"
+      ],
+      "boundary": null
+    },
+    {
+      "scope": "2.6.1",
+      "weight": 5,
+      "skill": "WebSocketの双方向接続とライフサイクルをクライアント側から理解する。",
+      "questionFormats": [
+        "knowledge"
+      ],
+      "boundary": "WebSocketサーバーの実装コードは試験範囲外。"
+    },
+    {
+      "scope": "2.6.2",
+      "weight": 5,
+      "skill": "XHRでHTTPを送受信し、状態、データ、失敗を処理する。",
+      "questionFormats": [
+        "knowledge",
+        "code"
+      ],
+      "boundary": null
+    },
+    {
+      "scope": "2.6.3",
+      "weight": 1,
+      "skill": "サーバーからの一方向ストリームと再接続を理解する。",
+      "questionFormats": [
+        "knowledge"
+      ],
+      "boundary": null
+    },
+    {
+      "scope": "2.7.1",
+      "weight": 5,
+      "skill": "位置の取得と監視、精度・失敗・許可に関する制約を理解する。",
+      "questionFormats": [
+        "knowledge"
+      ],
+      "boundary": null
+    },
+    {
+      "scope": "2.7.2",
+      "weight": 1,
+      "skill": "端末の方角・姿勢・加速度・回転速度の値と単位を区別する。",
+      "questionFormats": [
+        "knowledge"
+      ],
+      "boundary": null
+    },
+    {
+      "scope": "2.8.1",
+      "weight": 5,
+      "skill": "メインスレッドとWorkerの責務を分離し、メッセージと失敗を追う。",
+      "questionFormats": [
+        "knowledge",
+        "code"
+      ],
+      "boundary": null
+    },
+    {
+      "scope": "2.8.2",
+      "weight": 2,
+      "skill": "単調な時刻差を用いて処理時間を測る。",
+      "questionFormats": [
+        "knowledge"
+      ],
+      "boundary": null
+    },
+    {
+      "scope": "2.8.3",
+      "weight": 3,
+      "skill": "旧アプリケーションキャッシュの状態遷移とオンライン判定を読む。",
+      "questionFormats": [
+        "knowledge",
+        "code"
+      ],
+      "boundary": null
+    },
+    {
+      "scope": "2.8.4",
+      "weight": 2,
+      "skill": "ページ可視性に合わせて処理を調整する。",
+      "questionFormats": [
+        "knowledge"
+      ],
+      "boundary": null
+    },
+    {
+      "scope": "2.8.5",
+      "weight": 1,
+      "skill": "ナビゲーションの段階ごとの時刻差から性能を分析する。",
+      "questionFormats": [
+        "knowledge"
+      ],
+      "boundary": null
+    },
+    {
+      "scope": "2.9.1",
+      "weight": 4,
+      "skill": "ブラウザの同一オリジン制約とCORSヘッダーの作用を説明する。",
+      "questionFormats": [
+        "knowledge"
+      ],
+      "boundary": null
+    },
+    {
+      "scope": "2.9.2",
+      "weight": 4,
+      "skill": "HTTPSとブラウザの機能制約の関係を判断する。",
+      "questionFormats": [
+        "knowledge"
+      ],
+      "boundary": null
+    }
+  ],
+  "items": [
+    {
+      "id": "2.1.1-values",
+      "scope": "2.1.1",
+      "objective": "値の種類と変数の関係を説明する。",
+      "terms": [
+        "変数",
+        "型",
+        "オブジェクト型",
+        "プリミティブ型",
+        "インターフェイス",
+        "プロパティ"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-02"
+      ],
+      "referenceId": "REF-2.1.1",
+      "cheatsheetId": "CHEAT-2.1.1",
+      "quizIds": [
+        "QUIZ-02"
+      ],
+      "labIds": [
+        "LAB-02"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.1.1-special",
+      "scope": "2.1.1",
+      "objective": "通常の数値と特殊な値を区別する。",
+      "terms": [
+        "Infinity",
+        "NaN",
+        "Number.MAX_VALUE",
+        "Number.MIN_VALUE",
+        "null",
+        "undefined"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-02"
+      ],
+      "referenceId": "REF-2.1.1",
+      "cheatsheetId": "CHEAT-2.1.1",
+      "quizIds": [
+        "QUIZ-02"
+      ],
+      "labIds": [
+        "LAB-02"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.1.1-arithmetic",
+      "scope": "2.1.1",
+      "objective": "演算子の評価、優先順位、変換と短絡を追う。",
+      "terms": [
+        "算術演算子",
+        "==",
+        "===",
+        "!=",
+        "!==",
+        ">",
+        "<",
+        ">=",
+        "<=",
+        "in",
+        "instanceof",
+        "論理演算子",
+        "ビット演算子",
+        "typeof",
+        "new",
+        "delete",
+        "void"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-03"
+      ],
+      "referenceId": "REF-2.1.1",
+      "cheatsheetId": "CHEAT-2.1.1",
+      "quizIds": [
+        "QUIZ-03"
+      ],
+      "labIds": [
+        "LAB-03"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.1.1-control",
+      "scope": "2.1.1",
+      "objective": "分岐・反復・例外による実行経路を追跡する。",
+      "terms": [
+        "switch",
+        "break",
+        "case",
+        "continue",
+        "do",
+        "while",
+        "for",
+        "for/in",
+        "if/else",
+        "throw",
+        "try/catch"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-04",
+        "DAY-10"
+      ],
+      "referenceId": "REF-2.1.1",
+      "cheatsheetId": "CHEAT-2.1.1",
+      "quizIds": [
+        "QUIZ-04",
+        "QUIZ-10"
+      ],
+      "labIds": [
+        "LAB-04",
+        "LAB-10"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.1.1-array",
+      "scope": "2.1.1",
+      "objective": "配列の生成、添字、多次元配列と疎配列の挙動を読む。",
+      "terms": [
+        "Array"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-04"
+      ],
+      "referenceId": "REF-2.1.1",
+      "cheatsheetId": "CHEAT-2.1.1",
+      "quizIds": [
+        "QUIZ-04"
+      ],
+      "labIds": [
+        "LAB-04"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.1.1-builtins",
+      "scope": "2.1.1",
+      "objective": "組み込みオブジェクトの役割と変換の結果を区別する。",
+      "terms": [
+        "Boolean",
+        "Date",
+        "Error",
+        "JSON",
+        "Math",
+        "Number",
+        "Object",
+        "RegExp",
+        "String"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-05"
+      ],
+      "referenceId": "REF-2.1.1",
+      "cheatsheetId": "CHEAT-2.1.1",
+      "quizIds": [
+        "QUIZ-05"
+      ],
+      "labIds": [
+        "LAB-05"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.1.1-global-functions",
+      "scope": "2.1.1",
+      "objective": "グローバル関数の目的、戻り値、危険性を比較する。",
+      "terms": [
+        "decodeURI()",
+        "decodeURIComponent()",
+        "encodeURI()",
+        "encodeURIComponent()",
+        "escape()",
+        "eval()",
+        "isFinite()",
+        "isNaN()",
+        "parseFloat()",
+        "parseInt()",
+        "unescape()"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-05"
+      ],
+      "referenceId": "REF-2.1.1",
+      "cheatsheetId": "CHEAT-2.1.1",
+      "quizIds": [
+        "QUIZ-05"
+      ],
+      "labIds": [
+        "LAB-05"
+      ],
+      "legacyTerms": [
+        "escape()",
+        "unescape()"
+      ],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.1.1-function",
+      "scope": "2.1.1",
+      "objective": "関数宣言・関数式・匿名関数の評価と呼出しを追う。",
+      "terms": [
+        "Function"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-06"
+      ],
+      "referenceId": "REF-2.1.1",
+      "cheatsheetId": "CHEAT-2.1.1",
+      "quizIds": [
+        "QUIZ-06"
+      ],
+      "labIds": [
+        "LAB-06"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.1.1-scope",
+      "scope": "2.1.1",
+      "objective": "宣言と呼び出しの位置から変数の参照先と寿命を判断する。",
+      "terms": [
+        "スコープ",
+        "スコープチェーン",
+        "グローバルオブジェクト",
+        "クロージャ",
+        "ガーベージコレクション"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-06"
+      ],
+      "referenceId": "REF-2.1.1",
+      "cheatsheetId": "CHEAT-2.1.1",
+      "quizIds": [
+        "QUIZ-06"
+      ],
+      "labIds": [
+        "LAB-06"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.1.1-strict",
+      "scope": "2.1.1",
+      "objective": "厳格モードと従来の構文・名前解決の差を把握する。",
+      "terms": [
+        "strict mode",
+        "with"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-06"
+      ],
+      "referenceId": "REF-2.1.1",
+      "cheatsheetId": "CHEAT-2.1.1",
+      "quizIds": [
+        "QUIZ-06"
+      ],
+      "labIds": [
+        "LAB-06"
+      ],
+      "legacyTerms": [
+        "with"
+      ],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.1.1-prototype",
+      "scope": "2.1.1",
+      "objective": "プロパティ追加・削除、継承、プロトタイプ探索を説明する。",
+      "terms": [
+        "Object",
+        "prototype",
+        "プロパティ"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-07"
+      ],
+      "referenceId": "REF-2.1.1",
+      "cheatsheetId": "CHEAT-2.1.1",
+      "quizIds": [
+        "QUIZ-07"
+      ],
+      "labIds": [
+        "LAB-07"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.1.1-receiver",
+      "scope": "2.1.1",
+      "objective": "関数呼出し形式によってthisがどう変わるかを説明する。",
+      "terms": [
+        "this",
+        "Function.prototype.call()"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-07"
+      ],
+      "referenceId": "REF-2.1.1",
+      "cheatsheetId": "CHEAT-2.1.1",
+      "quizIds": [
+        "QUIZ-07"
+      ],
+      "labIds": [
+        "LAB-07"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.1.2-bindings",
+      "scope": "2.1.2",
+      "objective": "変数宣言の有効範囲、再代入、初期化を比較する。",
+      "terms": [
+        "let",
+        "const",
+        "var"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-02",
+        "DAY-06",
+        "DAY-08"
+      ],
+      "referenceId": "REF-2.1.2",
+      "cheatsheetId": "CHEAT-2.1.2",
+      "quizIds": [
+        "QUIZ-02",
+        "QUIZ-06",
+        "QUIZ-08"
+      ],
+      "labIds": [
+        "LAB-02",
+        "LAB-06",
+        "LAB-08"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.1.2-arrow",
+      "scope": "2.1.2",
+      "objective": "アロー関数の構文と通常関数との違いを読む。",
+      "terms": [
+        "=>"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-07",
+        "DAY-08"
+      ],
+      "referenceId": "REF-2.1.2",
+      "cheatsheetId": "CHEAT-2.1.2",
+      "quizIds": [
+        "QUIZ-07",
+        "QUIZ-08"
+      ],
+      "labIds": [
+        "LAB-07",
+        "LAB-08"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.1.2-rest-spread",
+      "scope": "2.1.2",
+      "objective": "引数を集約する構文と展開する構文を区別する。",
+      "terms": [
+        "...",
+        "rest",
+        "spread"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-08"
+      ],
+      "referenceId": "REF-2.1.2",
+      "cheatsheetId": "CHEAT-2.1.2",
+      "quizIds": [
+        "QUIZ-08"
+      ],
+      "labIds": [
+        "LAB-08"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.1.2-classes",
+      "scope": "2.1.2",
+      "objective": "クラスの生成と継承を読む。",
+      "terms": [
+        "class",
+        "extends",
+        "super"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-07",
+        "DAY-08"
+      ],
+      "referenceId": "REF-2.1.2",
+      "cheatsheetId": "CHEAT-2.1.2",
+      "quizIds": [
+        "QUIZ-07",
+        "QUIZ-08"
+      ],
+      "labIds": [
+        "LAB-07",
+        "LAB-08"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.1.2-template",
+      "scope": "2.1.2",
+      "objective": "文字列中で式を評価する。",
+      "terms": [
+        "template literal",
+        "`",
+        "${}"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-08"
+      ],
+      "referenceId": "REF-2.1.2",
+      "cheatsheetId": "CHEAT-2.1.2",
+      "quizIds": [
+        "QUIZ-08"
+      ],
+      "labIds": [
+        "LAB-08"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.1.2-promise",
+      "scope": "2.1.2",
+      "objective": "Promiseの状態と連鎖、非同期関数の戻り値・失敗を追う。",
+      "terms": [
+        "Promise",
+        "async",
+        "await"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-09",
+        "DAY-10"
+      ],
+      "referenceId": "REF-2.1.2",
+      "cheatsheetId": "CHEAT-2.1.2",
+      "quizIds": [
+        "QUIZ-09",
+        "QUIZ-10"
+      ],
+      "labIds": [
+        "LAB-09",
+        "LAB-10"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.2.1-load-order",
+      "scope": "2.2.1",
+      "objective": "文書解析と外部リソース完了の違いから処理時点を判断する。",
+      "terms": [
+        "onload",
+        "DOMContentLoaded"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-14"
+      ],
+      "referenceId": "REF-2.2.1",
+      "cheatsheetId": "CHEAT-2.2.1",
+      "quizIds": [
+        "QUIZ-14"
+      ],
+      "labIds": [
+        "LAB-14"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.2.1-registration",
+      "scope": "2.2.1",
+      "objective": "同じリスナーを登録・解除し、独自のイベントを発行する。",
+      "terms": [
+        "EventTarget",
+        "addEventListener()",
+        "dispatchEvent()",
+        "removeEventListener()",
+        "CustomEvent"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-13"
+      ],
+      "referenceId": "REF-2.2.1",
+      "cheatsheetId": "CHEAT-2.2.1",
+      "quizIds": [
+        "QUIZ-13"
+      ],
+      "labIds": [
+        "LAB-13"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.2.1-propagation",
+      "scope": "2.2.1",
+      "objective": "伝播経路と既定動作を区別する。",
+      "terms": [
+        "capture",
+        "bubble",
+        "target",
+        "currentTarget",
+        "preventDefault()",
+        "stopPropagation()"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-13"
+      ],
+      "referenceId": "REF-2.2.1",
+      "cheatsheetId": "CHEAT-2.2.1",
+      "quizIds": [
+        "QUIZ-13"
+      ],
+      "labIds": [
+        "LAB-13"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.2.1-form",
+      "scope": "2.2.1",
+      "objective": "フォーカス、値の変化、検証、送信の処理時点を比較する。",
+      "terms": [
+        "onblur",
+        "onchange",
+        "oncontextmenu",
+        "onfocus",
+        "onformchange",
+        "onforminput",
+        "oninput",
+        "oninvalid",
+        "onselect",
+        "onsubmit"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-14"
+      ],
+      "referenceId": "REF-2.2.1",
+      "cheatsheetId": "CHEAT-2.2.1",
+      "quizIds": [
+        "QUIZ-14"
+      ],
+      "labIds": [
+        "LAB-14"
+      ],
+      "legacyTerms": [
+        "onformchange",
+        "onforminput"
+      ],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.2.1-keyboard",
+      "scope": "2.2.1",
+      "objective": "キー入力の段階を区別する。",
+      "terms": [
+        "onkeydown",
+        "onkeypress",
+        "onkeyup"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-14"
+      ],
+      "referenceId": "REF-2.2.1",
+      "cheatsheetId": "CHEAT-2.2.1",
+      "quizIds": [
+        "QUIZ-14"
+      ],
+      "labIds": [
+        "LAB-14"
+      ],
+      "legacyTerms": [
+        "onkeypress"
+      ],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.2.1-mouse",
+      "scope": "2.2.1",
+      "objective": "ポインターのクリック、移動、押下と離上を区別する。",
+      "terms": [
+        "onclick",
+        "ondblclick",
+        "onmousedown",
+        "onmousemove",
+        "onmouseout",
+        "onmouseover",
+        "onmouseup",
+        "onmousewheel",
+        "onscroll"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-14"
+      ],
+      "referenceId": "REF-2.2.1",
+      "cheatsheetId": "CHEAT-2.2.1",
+      "quizIds": [
+        "QUIZ-14"
+      ],
+      "labIds": [
+        "LAB-14"
+      ],
+      "legacyTerms": [
+        "onmousewheel"
+      ],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.2.1-drag",
+      "scope": "2.2.1",
+      "objective": "ドラッグ元とドロップ先のイベントを区別する。",
+      "terms": [
+        "ondrag",
+        "ondragend",
+        "ondragenter",
+        "ondragleave",
+        "ondragover",
+        "ondragstart",
+        "ondrop"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-14"
+      ],
+      "referenceId": "REF-2.2.1",
+      "cheatsheetId": "CHEAT-2.2.1",
+      "quizIds": [
+        "QUIZ-14"
+      ],
+      "labIds": [
+        "LAB-14"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.2.1-touch",
+      "scope": "2.2.1",
+      "objective": "タッチ接触、移動、終了と入力データを把握する。",
+      "terms": [
+        "touchstart",
+        "touchmove",
+        "touchend"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-14"
+      ],
+      "referenceId": "REF-2.2.1",
+      "cheatsheetId": "CHEAT-2.2.1",
+      "quizIds": [
+        "QUIZ-14"
+      ],
+      "labIds": [
+        "LAB-14"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.2.1-rotation",
+      "scope": "2.2.1",
+      "objective": "画面回転に関連するイベントと機種差を把握する。",
+      "terms": [
+        "orientationchange"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-14"
+      ],
+      "referenceId": "REF-2.2.1",
+      "cheatsheetId": "CHEAT-2.2.1",
+      "quizIds": [
+        "QUIZ-14"
+      ],
+      "labIds": [
+        "LAB-14"
+      ],
+      "legacyTerms": [
+        "orientationchange"
+      ],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.2.2-tree",
+      "scope": "2.2.2",
+      "objective": "ノードと要素を区別し、親子関係やIDで目的の要素を見つける。",
+      "terms": [
+        "DOM",
+        "document.getElementById",
+        "parentNode",
+        "children",
+        "childNodes"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-11"
+      ],
+      "referenceId": "REF-2.2.2",
+      "cheatsheetId": "CHEAT-2.2.2",
+      "quizIds": [
+        "QUIZ-11"
+      ],
+      "labIds": [
+        "LAB-11"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.2.2-visibility",
+      "scope": "2.2.2",
+      "objective": "要素の表示状態を変更する。",
+      "terms": [
+        "hidden",
+        "style.display"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-11"
+      ],
+      "referenceId": "REF-2.2.2",
+      "cheatsheetId": "CHEAT-2.2.2",
+      "quizIds": [
+        "QUIZ-11"
+      ],
+      "labIds": [
+        "LAB-11"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.2.2-content",
+      "scope": "2.2.2",
+      "objective": "文字列とHTMLの挿入を区別する。",
+      "terms": [
+        "innerHTML",
+        "textContent"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-11"
+      ],
+      "referenceId": "REF-2.2.2",
+      "cheatsheetId": "CHEAT-2.2.2",
+      "quizIds": [
+        "QUIZ-11"
+      ],
+      "labIds": [
+        "LAB-11"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.2.2-mutation",
+      "scope": "2.2.2",
+      "objective": "ノードを生成し、位置を指定して挿入・除去する。",
+      "terms": [
+        "createElement()",
+        "insertBefore()",
+        "appendChild()",
+        "removeChild()"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-11"
+      ],
+      "referenceId": "REF-2.2.2",
+      "cheatsheetId": "CHEAT-2.2.2",
+      "quizIds": [
+        "QUIZ-11"
+      ],
+      "labIds": [
+        "LAB-11"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.2.2-attributes",
+      "scope": "2.2.2",
+      "objective": "属性の生成・読み取り・存在判定・除去を行う。",
+      "terms": [
+        "createAttribute()",
+        "hasAttribute()",
+        "removeAttribute()",
+        "getAttribute()",
+        "setAttribute()"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-11"
+      ],
+      "referenceId": "REF-2.2.2",
+      "cheatsheetId": "CHEAT-2.2.2",
+      "quizIds": [
+        "QUIZ-11"
+      ],
+      "labIds": [
+        "LAB-11"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.2.2-forms",
+      "scope": "2.2.2",
+      "objective": "フォーム要素を取得して検証し、必要なら送信を取り消す。",
+      "terms": [
+        "document.forms",
+        "checkValidity()",
+        "preventDefault()"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-12",
+        "DAY-13"
+      ],
+      "referenceId": "REF-2.2.2",
+      "cheatsheetId": "CHEAT-2.2.2",
+      "quizIds": [
+        "QUIZ-12",
+        "QUIZ-13"
+      ],
+      "labIds": [
+        "LAB-12",
+        "LAB-13"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.2.3-window",
+      "scope": "2.2.3",
+      "objective": "Windowが提供するメンバーやコンストラクタの位置づけを理解する。",
+      "terms": [
+        "Window",
+        "window",
+        "イベントハンドラ",
+        "コンストラクタ"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-15"
+      ],
+      "referenceId": "REF-2.2.3",
+      "cheatsheetId": "CHEAT-2.2.3",
+      "quizIds": [
+        "QUIZ-15"
+      ],
+      "labIds": [
+        "LAB-15"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.2.3-geometry",
+      "scope": "2.2.3",
+      "objective": "画面とビューポートの大きさ・位置を区別する。",
+      "terms": [
+        "innerWidth",
+        "innerHeight",
+        "outerWidth",
+        "outerHeight",
+        "screenX",
+        "screenY",
+        "scrollX",
+        "scrollY"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-15"
+      ],
+      "referenceId": "REF-2.2.3",
+      "cheatsheetId": "CHEAT-2.2.3",
+      "quizIds": [
+        "QUIZ-15"
+      ],
+      "labIds": [
+        "LAB-15"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.2.3-dialogs",
+      "scope": "2.2.3",
+      "objective": "ユーザーへの通知・確認・入力を区別する。",
+      "terms": [
+        "alert()",
+        "confirm()",
+        "prompt()"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-15"
+      ],
+      "referenceId": "REF-2.2.3",
+      "cheatsheetId": "CHEAT-2.2.3",
+      "quizIds": [
+        "QUIZ-15"
+      ],
+      "labIds": [
+        "LAB-15"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.2.3-navigation",
+      "scope": "2.2.3",
+      "objective": "別ウィンドウやタブの開閉と表示位置制御を理解する。",
+      "terms": [
+        "open()",
+        "close()",
+        "scrollTo()",
+        "scrollBy()",
+        "moveTo()",
+        "resizeTo()"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-15"
+      ],
+      "referenceId": "REF-2.2.3",
+      "cheatsheetId": "CHEAT-2.2.3",
+      "quizIds": [
+        "QUIZ-15"
+      ],
+      "labIds": [
+        "LAB-15"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.2.3-messaging",
+      "scope": "2.2.3",
+      "objective": "別ウィンドウへのメッセージと受信処理を理解する。",
+      "terms": [
+        "postMessage()",
+        "MessageEvent",
+        "message",
+        "origin",
+        "source"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-16"
+      ],
+      "referenceId": "REF-2.2.3",
+      "cheatsheetId": "CHEAT-2.2.3",
+      "quizIds": [
+        "QUIZ-16"
+      ],
+      "labIds": [
+        "LAB-16"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.2.3-timers",
+      "scope": "2.2.3",
+      "objective": "一回・反復タイマーを予約し、解除する。",
+      "terms": [
+        "setTimeout()",
+        "setInterval()",
+        "clearTimeout()",
+        "clearInterval()"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-09",
+        "DAY-15"
+      ],
+      "referenceId": "REF-2.2.3",
+      "cheatsheetId": "CHEAT-2.2.3",
+      "quizIds": [
+        "QUIZ-09",
+        "QUIZ-15"
+      ],
+      "labIds": [
+        "LAB-09",
+        "LAB-15"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.2.3-events",
+      "scope": "2.2.3",
+      "objective": "Windowのイベントに処理を登録する。",
+      "terms": [
+        "load",
+        "resize",
+        "scroll"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-15"
+      ],
+      "referenceId": "REF-2.2.3",
+      "cheatsheetId": "CHEAT-2.2.3",
+      "quizIds": [
+        "QUIZ-15"
+      ],
+      "labIds": [
+        "LAB-15"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.2.4-selectors",
+      "scope": "2.2.4",
+      "objective": "選択構文から一致する要素を予測する。",
+      "terms": [
+        "CSS selector",
+        "querySelector()",
+        "querySelectorAll()"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-12"
+      ],
+      "referenceId": "REF-2.2.4",
+      "cheatsheetId": "CHEAT-2.2.4",
+      "quizIds": [
+        "QUIZ-12"
+      ],
+      "labIds": [
+        "LAB-12"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.2.4-results",
+      "scope": "2.2.4",
+      "objective": "単一結果、複数結果、取得後のDOM変更を区別する。",
+      "terms": [
+        "Element",
+        "NodeList"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-12"
+      ],
+      "referenceId": "REF-2.2.4",
+      "cheatsheetId": "CHEAT-2.2.4",
+      "quizIds": [
+        "QUIZ-12"
+      ],
+      "labIds": [
+        "LAB-12"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.2.5-history",
+      "scope": "2.2.5",
+      "objective": "履歴数を参照し前後・相対移動を行う。",
+      "terms": [
+        "History",
+        "length",
+        "go()",
+        "back()",
+        "forward()"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-17"
+      ],
+      "referenceId": "REF-2.2.5",
+      "cheatsheetId": "CHEAT-2.2.5",
+      "quizIds": [
+        "QUIZ-17"
+      ],
+      "labIds": [
+        "LAB-17"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.2.5-state",
+      "scope": "2.2.5",
+      "objective": "ページを読み直さず履歴やURLを更新する。",
+      "terms": [
+        "pushState()",
+        "replaceState()",
+        "popstate"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-17"
+      ],
+      "referenceId": "REF-2.2.5",
+      "cheatsheetId": "CHEAT-2.2.5",
+      "quizIds": [
+        "QUIZ-17"
+      ],
+      "labIds": [
+        "LAB-17"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.2.5-location-parts",
+      "scope": "2.2.5",
+      "objective": "現在のURLを構成要素に分解する。",
+      "terms": [
+        "Location",
+        "href",
+        "protocol",
+        "host",
+        "hostname",
+        "port",
+        "pathname",
+        "search",
+        "hash"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-17"
+      ],
+      "referenceId": "REF-2.2.5",
+      "cheatsheetId": "CHEAT-2.2.5",
+      "quizIds": [
+        "QUIZ-17"
+      ],
+      "labIds": [
+        "LAB-17"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.2.5-location-nav",
+      "scope": "2.2.5",
+      "objective": "ページ移動、履歴置換、再読込を使い分ける。",
+      "terms": [
+        "assign()",
+        "replace()",
+        "reload()"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-17"
+      ],
+      "referenceId": "REF-2.2.5",
+      "cheatsheetId": "CHEAT-2.2.5",
+      "quizIds": [
+        "QUIZ-17"
+      ],
+      "labIds": [
+        "LAB-17"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.2.6-console",
+      "scope": "2.2.6",
+      "objective": "ログの用途、重要度、スタック表示を区別する。",
+      "terms": [
+        "Console",
+        "assert()",
+        "debug()",
+        "dirxml()",
+        "error()",
+        "info()",
+        "log()",
+        "trace()",
+        "warn()"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-18"
+      ],
+      "referenceId": "REF-2.2.6",
+      "cheatsheetId": "CHEAT-2.2.6",
+      "quizIds": [
+        "QUIZ-18"
+      ],
+      "labIds": [
+        "LAB-18"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.2.6-profiling",
+      "scope": "2.2.6",
+      "objective": "処理時間や呼び出しの分析を行う。",
+      "terms": [
+        "profile()",
+        "profileEnd()",
+        "JavaScript profiler"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-18"
+      ],
+      "referenceId": "REF-2.2.6",
+      "cheatsheetId": "CHEAT-2.2.6",
+      "quizIds": [
+        "QUIZ-18"
+      ],
+      "labIds": [
+        "LAB-18"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.3.1-context",
+      "scope": "2.3.1",
+      "objective": "Canvasの利用条件と2D描画コンテキストを理解しSVGと比較する。",
+      "terms": [
+        "Canvas",
+        "SVG",
+        "getContext('2d')"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-19",
+        "DAY-20"
+      ],
+      "referenceId": "REF-2.3.1",
+      "cheatsheetId": "CHEAT-2.3.1",
+      "quizIds": [
+        "QUIZ-19",
+        "QUIZ-20"
+      ],
+      "labIds": [
+        "LAB-19",
+        "LAB-20"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.3.1-paths",
+      "scope": "2.3.1",
+      "objective": "パスの構築と線・塗りの実行を区別する。",
+      "terms": [
+        "beginPath()",
+        "moveTo()",
+        "lineTo()",
+        "stroke()",
+        "fill()",
+        "rect()"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-19"
+      ],
+      "referenceId": "REF-2.3.1",
+      "cheatsheetId": "CHEAT-2.3.1",
+      "quizIds": [
+        "QUIZ-19"
+      ],
+      "labIds": [
+        "LAB-19"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.3.1-rectangles",
+      "scope": "2.3.1",
+      "objective": "矩形の直接描画と消去を区別する。",
+      "terms": [
+        "fillRect()",
+        "strokeRect()",
+        "clearRect()"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-19"
+      ],
+      "referenceId": "REF-2.3.1",
+      "cheatsheetId": "CHEAT-2.3.1",
+      "quizIds": [
+        "QUIZ-19"
+      ],
+      "labIds": [
+        "LAB-19"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.3.1-curves",
+      "scope": "2.3.1",
+      "objective": "円弧・接線・ベジェ曲線の指定方法を読む。",
+      "terms": [
+        "arc()",
+        "arcTo()",
+        "bezierCurveTo()",
+        "quadraticCurveTo()"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-19"
+      ],
+      "referenceId": "REF-2.3.1",
+      "cheatsheetId": "CHEAT-2.3.1",
+      "quizIds": [
+        "QUIZ-19"
+      ],
+      "labIds": [
+        "LAB-19"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.3.1-text",
+      "scope": "2.3.1",
+      "objective": "文字のサイズ計測と描画方式を区別する。",
+      "terms": [
+        "measureText()",
+        "fillText()",
+        "strokeText()",
+        "font"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-19"
+      ],
+      "referenceId": "REF-2.3.1",
+      "cheatsheetId": "CHEAT-2.3.1",
+      "quizIds": [
+        "QUIZ-19"
+      ],
+      "labIds": [
+        "LAB-19"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.3.1-state",
+      "scope": "2.3.1",
+      "objective": "描画状態の保存、復元とクリッピングを追う。",
+      "terms": [
+        "save()",
+        "restore()",
+        "clip()"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-20"
+      ],
+      "referenceId": "REF-2.3.1",
+      "cheatsheetId": "CHEAT-2.3.1",
+      "quizIds": [
+        "QUIZ-20"
+      ],
+      "labIds": [
+        "LAB-20"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.3.1-transform",
+      "scope": "2.3.1",
+      "objective": "座標変換の適用順と変換行列を読む。",
+      "terms": [
+        "setTransform()",
+        "rotate()",
+        "scale()",
+        "translate()"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-20"
+      ],
+      "referenceId": "REF-2.3.1",
+      "cheatsheetId": "CHEAT-2.3.1",
+      "quizIds": [
+        "QUIZ-20"
+      ],
+      "labIds": [
+        "LAB-20"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.3.1-composite",
+      "scope": "2.3.1",
+      "objective": "透明度と合成方法による重ね合わせを判断する。",
+      "terms": [
+        "globalAlpha",
+        "globalCompositeOperation"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-20"
+      ],
+      "referenceId": "REF-2.3.1",
+      "cheatsheetId": "CHEAT-2.3.1",
+      "quizIds": [
+        "QUIZ-20"
+      ],
+      "labIds": [
+        "LAB-20"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.3.1-pixels",
+      "scope": "2.3.1",
+      "objective": "画像を描画し、ピクセルデータを扱う。",
+      "terms": [
+        "drawImage()",
+        "createImageData()",
+        "ImageData"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-20"
+      ],
+      "referenceId": "REF-2.3.1",
+      "cheatsheetId": "CHEAT-2.3.1",
+      "quizIds": [
+        "QUIZ-20"
+      ],
+      "labIds": [
+        "LAB-20"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.3.2-svg",
+      "scope": "2.3.2",
+      "objective": "XMLに基づくベクター図形の特徴とDOM操作を把握する。",
+      "terms": [
+        "SVG",
+        "XML",
+        "vector graphics"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-21"
+      ],
+      "referenceId": "REF-2.3.2",
+      "cheatsheetId": "CHEAT-2.3.2",
+      "quizIds": [
+        "QUIZ-21"
+      ],
+      "labIds": [
+        "LAB-21"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.3.2-compare",
+      "scope": "2.3.2",
+      "objective": "SVGとCanvasを描画方式や用途で比較する。",
+      "terms": [
+        "Canvas",
+        "SVG"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-21"
+      ],
+      "referenceId": "REF-2.3.2",
+      "cheatsheetId": "CHEAT-2.3.2",
+      "quizIds": [
+        "QUIZ-21"
+      ],
+      "labIds": [
+        "LAB-21"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.3.3-frame",
+      "scope": "2.3.3",
+      "objective": "画面更新とタイマーを比較し、時刻差に応じた描画を読む。",
+      "terms": [
+        "requestAnimationFrame()",
+        "setInterval()",
+        "refresh rate",
+        "FrameRequestCallback"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-21"
+      ],
+      "referenceId": "REF-2.3.3",
+      "cheatsheetId": "CHEAT-2.3.3",
+      "quizIds": [
+        "QUIZ-21"
+      ],
+      "labIds": [
+        "LAB-21"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.3.3-cancel",
+      "scope": "2.3.3",
+      "objective": "次フレームの予約と取り消しを理解する。",
+      "terms": [
+        "cancelAnimationFrame()"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-21"
+      ],
+      "referenceId": "REF-2.3.3",
+      "cheatsheetId": "CHEAT-2.3.3",
+      "quizIds": [
+        "QUIZ-21"
+      ],
+      "labIds": [
+        "LAB-21"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.4.1-playback",
+      "scope": "2.4.1",
+      "objective": "音声・動画の再生、停止位置、操作設定を区別する。",
+      "terms": [
+        "HTMLMediaElement",
+        "autoplay",
+        "controls",
+        "currentTime",
+        "ended",
+        "loop",
+        "paused",
+        "played",
+        "play()",
+        "pause()"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-22"
+      ],
+      "referenceId": "REF-2.4.1",
+      "cheatsheetId": "CHEAT-2.4.1",
+      "quizIds": [
+        "QUIZ-22"
+      ],
+      "labIds": [
+        "LAB-22"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.4.1-loading",
+      "scope": "2.4.1",
+      "objective": "取得状態や再読み込みを理解する。",
+      "terms": [
+        "networkState",
+        "preload",
+        "readyState",
+        "load()"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-22"
+      ],
+      "referenceId": "REF-2.4.1",
+      "cheatsheetId": "CHEAT-2.4.1",
+      "quizIds": [
+        "QUIZ-22"
+      ],
+      "labIds": [
+        "LAB-22"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.4.1-events",
+      "scope": "2.4.1",
+      "objective": "再生開始、時間変化、停止、待機、終了を区別する。",
+      "terms": [
+        "onplay",
+        "onplaying",
+        "ontimeupdate",
+        "onpause",
+        "onwaiting",
+        "onstalled",
+        "onended",
+        "onerror",
+        "onabort",
+        "error"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-22"
+      ],
+      "referenceId": "REF-2.4.1",
+      "cheatsheetId": "CHEAT-2.4.1",
+      "quizIds": [
+        "QUIZ-22"
+      ],
+      "labIds": [
+        "LAB-22"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.4.1-video-canvas",
+      "scope": "2.4.1",
+      "objective": "現在の動画フレームをCanvasに描く。",
+      "terms": [
+        "drawImage()"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-22"
+      ],
+      "referenceId": "REF-2.4.1",
+      "cheatsheetId": "CHEAT-2.4.1",
+      "quizIds": [
+        "QUIZ-22"
+      ],
+      "labIds": [
+        "LAB-22"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.5.1-lifetime",
+      "scope": "2.5.1",
+      "objective": "オリジンとタブによる保存範囲・寿命を比較する。",
+      "terms": [
+        "localStorage",
+        "sessionStorage"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-23"
+      ],
+      "referenceId": "REF-2.5.1",
+      "cheatsheetId": "CHEAT-2.5.1",
+      "quizIds": [
+        "QUIZ-23"
+      ],
+      "labIds": [
+        "LAB-23"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.5.1-crud",
+      "scope": "2.5.1",
+      "objective": "キー列挙、設定、取得、削除を行う。",
+      "terms": [
+        "Storage",
+        "key()",
+        "setItem()",
+        "getItem()",
+        "removeItem()",
+        "clear()"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-23"
+      ],
+      "referenceId": "REF-2.5.1",
+      "cheatsheetId": "CHEAT-2.5.1",
+      "quizIds": [
+        "QUIZ-23"
+      ],
+      "labIds": [
+        "LAB-23"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.5.1-events",
+      "scope": "2.5.1",
+      "objective": "別の文書での変更通知から前後の値を読む。",
+      "terms": [
+        "StorageEvent",
+        "key",
+        "oldValue",
+        "newValue",
+        "url",
+        "storageArea"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-23"
+      ],
+      "referenceId": "REF-2.5.1",
+      "cheatsheetId": "CHEAT-2.5.1",
+      "quizIds": [
+        "QUIZ-23"
+      ],
+      "labIds": [
+        "LAB-23"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.5.1-security",
+      "scope": "2.5.1",
+      "objective": "機密データ保存やオリジン、容量制限に注意する。",
+      "terms": [
+        "origin",
+        "quota"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-23"
+      ],
+      "referenceId": "REF-2.5.1",
+      "cheatsheetId": "CHEAT-2.5.1",
+      "quizIds": [
+        "QUIZ-23"
+      ],
+      "labIds": [
+        "LAB-23"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.5.2-compare",
+      "scope": "2.5.2",
+      "objective": "IndexedDBと文字列ベースのWeb Storageを比較する。",
+      "terms": [
+        "IndexedDB",
+        "Web Storage"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-24"
+      ],
+      "referenceId": "REF-2.5.2",
+      "cheatsheetId": "CHEAT-2.5.2",
+      "quizIds": [
+        "QUIZ-24"
+      ],
+      "labIds": [
+        "LAB-24"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.5.2-factory",
+      "scope": "2.5.2",
+      "objective": "データベースを開き、更新・削除する。",
+      "terms": [
+        "IDBFactory",
+        "open()",
+        "deleteDatabase()"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-24"
+      ],
+      "referenceId": "REF-2.5.2",
+      "cheatsheetId": "CHEAT-2.5.2",
+      "quizIds": [
+        "QUIZ-24"
+      ],
+      "labIds": [
+        "LAB-24"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.5.2-request",
+      "scope": "2.5.2",
+      "objective": "要求の進行と成功・失敗の結果を取得する。",
+      "terms": [
+        "IDBRequest",
+        "result",
+        "error",
+        "source",
+        "transaction",
+        "readyState"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-24"
+      ],
+      "referenceId": "REF-2.5.2",
+      "cheatsheetId": "CHEAT-2.5.2",
+      "quizIds": [
+        "QUIZ-24"
+      ],
+      "labIds": [
+        "LAB-24"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.5.2-database",
+      "scope": "2.5.2",
+      "objective": "ストアの構造、版、接続を管理する。",
+      "terms": [
+        "IDBDatabase",
+        "name",
+        "version",
+        "objectStoreNames",
+        "createObjectStore()",
+        "deleteObjectStore()",
+        "transaction()",
+        "close()"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-24"
+      ],
+      "referenceId": "REF-2.5.2",
+      "cheatsheetId": "CHEAT-2.5.2",
+      "quizIds": [
+        "QUIZ-24"
+      ],
+      "labIds": [
+        "LAB-24"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.5.2-records",
+      "scope": "2.5.2",
+      "objective": "適切なモードのトランザクションで値を読み書きする。",
+      "terms": [
+        "IDBObjectStore",
+        "get()",
+        "add()",
+        "put()",
+        "IDBTransaction"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-24"
+      ],
+      "referenceId": "REF-2.5.2",
+      "cheatsheetId": "CHEAT-2.5.2",
+      "quizIds": [
+        "QUIZ-24"
+      ],
+      "labIds": [
+        "LAB-24"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.5.3-selection",
+      "scope": "2.5.3",
+      "objective": "ファイル選択と任意のローカルアクセスの制限を区別する。",
+      "terms": [
+        "FileList",
+        "length",
+        "item()",
+        "File"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-25"
+      ],
+      "referenceId": "REF-2.5.3",
+      "cheatsheetId": "CHEAT-2.5.3",
+      "quizIds": [
+        "QUIZ-25"
+      ],
+      "labIds": [
+        "LAB-25"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.5.3-blob",
+      "scope": "2.5.3",
+      "objective": "バイトデータとファイルのメタデータ、部分切り出しを理解する。",
+      "terms": [
+        "Blob",
+        "size",
+        "type",
+        "slice()",
+        "close()",
+        "name",
+        "lastModifiedDate"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-25"
+      ],
+      "referenceId": "REF-2.5.3",
+      "cheatsheetId": "CHEAT-2.5.3",
+      "quizIds": [
+        "QUIZ-25"
+      ],
+      "labIds": [
+        "LAB-25"
+      ],
+      "legacyTerms": [
+        "close()",
+        "lastModifiedDate"
+      ],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.5.3-reader",
+      "scope": "2.5.3",
+      "objective": "読み込み形式と非同期状態、失敗、中断を比較する。",
+      "terms": [
+        "FileReader",
+        "readyState",
+        "result",
+        "error",
+        "readAsArrayBuffer()",
+        "readAsText()",
+        "readAsDataURL()",
+        "abort()"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-25"
+      ],
+      "referenceId": "REF-2.5.3",
+      "cheatsheetId": "CHEAT-2.5.3",
+      "quizIds": [
+        "QUIZ-25"
+      ],
+      "labIds": [
+        "LAB-25"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.5.4-views",
+      "scope": "2.5.4",
+      "objective": "バッファと複数の型付きビューの関係を説明する。",
+      "terms": [
+        "TypedArray",
+        "ArrayBuffer",
+        "DataView"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-26"
+      ],
+      "referenceId": "REF-2.5.4",
+      "cheatsheetId": "CHEAT-2.5.4",
+      "quizIds": [
+        "QUIZ-26"
+      ],
+      "labIds": [
+        "LAB-26"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.5.4-endian",
+      "scope": "2.5.4",
+      "objective": "同じバイト列を異なるバイト順序で解釈する。",
+      "terms": [
+        "big endian",
+        "little endian"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-26"
+      ],
+      "referenceId": "REF-2.5.4",
+      "cheatsheetId": "CHEAT-2.5.4",
+      "quizIds": [
+        "QUIZ-26"
+      ],
+      "labIds": [
+        "LAB-26"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.5.4-blob-url",
+      "scope": "2.5.4",
+      "objective": "バイナリのBlob表現とオブジェクトURLの寿命を把握する。",
+      "terms": [
+        "Blob",
+        "Blob URL"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-26"
+      ],
+      "referenceId": "REF-2.5.4",
+      "cheatsheetId": "CHEAT-2.5.4",
+      "quizIds": [
+        "QUIZ-26"
+      ],
+      "labIds": [
+        "LAB-26"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.6.1-transport",
+      "scope": "2.6.1",
+      "objective": "HTTP型通信と持続的な双方向接続の用途・制約を比較する。",
+      "terms": [
+        "WebSocket"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-28"
+      ],
+      "referenceId": "REF-2.6.1",
+      "cheatsheetId": "CHEAT-2.6.1",
+      "quizIds": [
+        "QUIZ-28"
+      ],
+      "labIds": [
+        "LAB-28"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.6.1-state",
+      "scope": "2.6.1",
+      "objective": "接続状態と未送信データの量を参照する。",
+      "terms": [
+        "url",
+        "readyState",
+        "bufferedAmount"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-28"
+      ],
+      "referenceId": "REF-2.6.1",
+      "cheatsheetId": "CHEAT-2.6.1",
+      "quizIds": [
+        "QUIZ-28"
+      ],
+      "labIds": [
+        "LAB-28"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.6.1-events",
+      "scope": "2.6.1",
+      "objective": "開通・受信・閉鎖に応じて処理し送受信を制御する。",
+      "terms": [
+        "send()",
+        "close()",
+        "onopen",
+        "onmessage",
+        "onclose"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-28"
+      ],
+      "referenceId": "REF-2.6.1",
+      "cheatsheetId": "CHEAT-2.6.1",
+      "quizIds": [
+        "QUIZ-28"
+      ],
+      "labIds": [
+        "LAB-28"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.6.2-request",
+      "scope": "2.6.2",
+      "objective": "要求を初期化しヘッダーを設定、送信・中断する。",
+      "terms": [
+        "XMLHttpRequest",
+        "open()",
+        "setRequestHeader()",
+        "send()",
+        "abort()"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-27"
+      ],
+      "referenceId": "REF-2.6.2",
+      "cheatsheetId": "CHEAT-2.6.2",
+      "quizIds": [
+        "QUIZ-27"
+      ],
+      "labIds": [
+        "LAB-27"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.6.2-state",
+      "scope": "2.6.2",
+      "objective": "通信の進行状態とHTTP結果を混同しない。",
+      "terms": [
+        "readyState",
+        "onreadystatechange",
+        "status",
+        "statusText"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-27"
+      ],
+      "referenceId": "REF-2.6.2",
+      "cheatsheetId": "CHEAT-2.6.2",
+      "quizIds": [
+        "QUIZ-27"
+      ],
+      "labIds": [
+        "LAB-27"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.6.2-options",
+      "scope": "2.6.2",
+      "objective": "タイムアウト、認証情報、送信進捗を扱う。",
+      "terms": [
+        "timeout",
+        "withCredentials",
+        "upload"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-27"
+      ],
+      "referenceId": "REF-2.6.2",
+      "cheatsheetId": "CHEAT-2.6.2",
+      "quizIds": [
+        "QUIZ-27"
+      ],
+      "labIds": [
+        "LAB-27"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.6.2-response",
+      "scope": "2.6.2",
+      "objective": "応答の形式とヘッダーを読み取る。",
+      "terms": [
+        "getResponseHeader()",
+        "getAllResponseHeaders()",
+        "overrideMimeType()",
+        "responseType",
+        "response",
+        "responseText",
+        "responseXML"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-27"
+      ],
+      "referenceId": "REF-2.6.2",
+      "cheatsheetId": "CHEAT-2.6.2",
+      "quizIds": [
+        "QUIZ-27"
+      ],
+      "labIds": [
+        "LAB-27"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.6.2-events",
+      "scope": "2.6.2",
+      "objective": "完了・進捗・エラー・中断・タイムアウトを区別する。",
+      "terms": [
+        "XMLHttpRequestEventTarget",
+        "onloadstart",
+        "onprogress",
+        "onabort",
+        "onerror",
+        "onload",
+        "ontimeout",
+        "onloadend"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-27"
+      ],
+      "referenceId": "REF-2.6.2",
+      "cheatsheetId": "CHEAT-2.6.2",
+      "quizIds": [
+        "QUIZ-27"
+      ],
+      "labIds": [
+        "LAB-27"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.6.2-cache",
+      "scope": "2.6.2",
+      "objective": "HTTPキャッシュの再利用を制御する。",
+      "terms": [
+        "Cache-Control",
+        "HTTP cache"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-27"
+      ],
+      "referenceId": "REF-2.6.2",
+      "cheatsheetId": "CHEAT-2.6.2",
+      "quizIds": [
+        "QUIZ-27"
+      ],
+      "labIds": [
+        "LAB-27"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.6.3-connection",
+      "scope": "2.6.3",
+      "objective": "イベントストリームへの接続と状態確認を理解する。",
+      "terms": [
+        "EventSource",
+        "readyState",
+        "onopen",
+        "onmessage",
+        "onerror"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-29"
+      ],
+      "referenceId": "REF-2.6.3",
+      "cheatsheetId": "CHEAT-2.6.3",
+      "quizIds": [
+        "QUIZ-29"
+      ],
+      "labIds": [
+        "LAB-29"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.6.3-format",
+      "scope": "2.6.3",
+      "objective": "イベント形式、MIME型、切断時の再接続を説明する。",
+      "terms": [
+        "text/event-stream",
+        "data",
+        "event",
+        "id",
+        "retry"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-29"
+      ],
+      "referenceId": "REF-2.6.3",
+      "cheatsheetId": "CHEAT-2.6.3",
+      "quizIds": [
+        "QUIZ-29"
+      ],
+      "labIds": [
+        "LAB-29"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.7.1-request",
+      "scope": "2.7.1",
+      "objective": "端末の位置情報を単発取得または監視する。",
+      "terms": [
+        "GPS",
+        "Geolocation",
+        "getCurrentPosition()",
+        "watchPosition()",
+        "clearWatch()",
+        "PositionCallback",
+        "PositionErrorCallback"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-30"
+      ],
+      "referenceId": "REF-2.7.1",
+      "cheatsheetId": "CHEAT-2.7.1",
+      "quizIds": [
+        "QUIZ-30"
+      ],
+      "labIds": [
+        "LAB-30"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.7.1-coordinates",
+      "scope": "2.7.1",
+      "objective": "位置結果の座標と精度・移動情報を解釈する。",
+      "terms": [
+        "GeolocationPosition",
+        "coords",
+        "GeolocationCoordinates",
+        "latitude",
+        "longitude",
+        "accuracy",
+        "altitude",
+        "altitudeAccuracy",
+        "heading",
+        "speed"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-30"
+      ],
+      "referenceId": "REF-2.7.1",
+      "cheatsheetId": "CHEAT-2.7.1",
+      "quizIds": [
+        "QUIZ-30"
+      ],
+      "labIds": [
+        "LAB-30"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.7.1-failure",
+      "scope": "2.7.1",
+      "objective": "位置情報の許可と失敗時の情報を区別する。",
+      "terms": [
+        "GeolocationPositionError",
+        "code",
+        "message"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-30"
+      ],
+      "referenceId": "REF-2.7.1",
+      "cheatsheetId": "CHEAT-2.7.1",
+      "quizIds": [
+        "QUIZ-30"
+      ],
+      "labIds": [
+        "LAB-30"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.7.2-orientation",
+      "scope": "2.7.2",
+      "objective": "端末姿勢と方角の情報を理解する。",
+      "terms": [
+        "deviceorientation",
+        "DeviceOrientationEvent"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-30"
+      ],
+      "referenceId": "REF-2.7.2",
+      "cheatsheetId": "CHEAT-2.7.2",
+      "quizIds": [
+        "QUIZ-30"
+      ],
+      "labIds": [
+        "LAB-30"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.7.2-motion",
+      "scope": "2.7.2",
+      "objective": "移動加速度と角速度、単位、測定可能性を理解する。",
+      "terms": [
+        "devicemotion",
+        "DeviceMotionEvent",
+        "DeviceAcceleration",
+        "DeviceRotationRate"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-30"
+      ],
+      "referenceId": "REF-2.7.2",
+      "cheatsheetId": "CHEAT-2.7.2",
+      "quizIds": [
+        "QUIZ-30"
+      ],
+      "labIds": [
+        "LAB-30"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.8.1-worker",
+      "scope": "2.8.1",
+      "objective": "Workerを作成・終了し、アクセスできない機能を理解する。",
+      "terms": [
+        "Worker",
+        "terminate()"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-31"
+      ],
+      "referenceId": "REF-2.8.1",
+      "cheatsheetId": "CHEAT-2.8.1",
+      "quizIds": [
+        "QUIZ-31"
+      ],
+      "labIds": [
+        "LAB-31"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.8.1-messages",
+      "scope": "2.8.1",
+      "objective": "スレッド間データの送受信、複製・転送とメモリ使用を比較する。",
+      "terms": [
+        "postMessage()",
+        "onmessage",
+        "structured clone",
+        "transferable"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-31"
+      ],
+      "referenceId": "REF-2.8.1",
+      "cheatsheetId": "CHEAT-2.8.1",
+      "quizIds": [
+        "QUIZ-31"
+      ],
+      "labIds": [
+        "LAB-31"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.8.1-errors",
+      "scope": "2.8.1",
+      "objective": "Workerの例外を観測する。",
+      "terms": [
+        "onerror",
+        "ErrorEvent",
+        "message",
+        "filename",
+        "lineno"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-31"
+      ],
+      "referenceId": "REF-2.8.1",
+      "cheatsheetId": "CHEAT-2.8.1",
+      "quizIds": [
+        "QUIZ-31"
+      ],
+      "labIds": [
+        "LAB-31"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.8.2-clock",
+      "scope": "2.8.2",
+      "objective": "高分解能の時計と壁時計の違い、測定精度を理解する。",
+      "terms": [
+        "Performance",
+        "now()"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-32"
+      ],
+      "referenceId": "REF-2.8.2",
+      "cheatsheetId": "CHEAT-2.8.2",
+      "quizIds": [
+        "QUIZ-32"
+      ],
+      "labIds": [
+        "LAB-32"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.8.3-appcache",
+      "scope": "2.8.3",
+      "objective": "旧キャッシュの仕組み、更新条件、利用上の制約を理解する。",
+      "terms": [
+        "ApplicationCache"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-33"
+      ],
+      "referenceId": "REF-2.8.3",
+      "cheatsheetId": "CHEAT-2.8.3",
+      "quizIds": [
+        "QUIZ-33"
+      ],
+      "labIds": [
+        "LAB-33"
+      ],
+      "legacyTerms": [
+        "ApplicationCache"
+      ],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.8.3-state",
+      "scope": "2.8.3",
+      "objective": "旧APIの状態と更新・切替を読む。",
+      "terms": [
+        "status",
+        "update()",
+        "swapCache()"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-33"
+      ],
+      "referenceId": "REF-2.8.3",
+      "cheatsheetId": "CHEAT-2.8.3",
+      "quizIds": [
+        "QUIZ-33"
+      ],
+      "labIds": [
+        "LAB-33"
+      ],
+      "legacyTerms": [
+        "status",
+        "update()",
+        "swapCache()"
+      ],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.8.3-events",
+      "scope": "2.8.3",
+      "objective": "旧キャッシュの確認・取得・更新完了・異常を区別する。",
+      "terms": [
+        "checking",
+        "error",
+        "noupdate",
+        "downloading",
+        "progress",
+        "updateready",
+        "cached",
+        "obsolete"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-33"
+      ],
+      "referenceId": "REF-2.8.3",
+      "cheatsheetId": "CHEAT-2.8.3",
+      "quizIds": [
+        "QUIZ-33"
+      ],
+      "labIds": [
+        "LAB-33"
+      ],
+      "legacyTerms": [
+        "checking",
+        "error",
+        "noupdate",
+        "downloading",
+        "progress",
+        "updateready",
+        "cached",
+        "obsolete"
+      ],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.8.3-online",
+      "scope": "2.8.3",
+      "objective": "ブラウザのネットワーク接続指標の限界を理解する。",
+      "terms": [
+        "Navigator",
+        "onLine"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-33"
+      ],
+      "referenceId": "REF-2.8.3",
+      "cheatsheetId": "CHEAT-2.8.3",
+      "quizIds": [
+        "QUIZ-33"
+      ],
+      "labIds": [
+        "LAB-33"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.8.4-visibility",
+      "scope": "2.8.4",
+      "objective": "文書の可視状態と状態変化イベントを利用する。",
+      "terms": [
+        "Document",
+        "hidden",
+        "visibilityState",
+        "visibilitychange"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-32"
+      ],
+      "referenceId": "REF-2.8.4",
+      "cheatsheetId": "CHEAT-2.8.4",
+      "quizIds": [
+        "QUIZ-32"
+      ],
+      "labIds": [
+        "LAB-32"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.8.5-legacy",
+      "scope": "2.8.5",
+      "objective": "旧Navigation Timingの時間軸とナビゲーション情報を読む。",
+      "terms": [
+        "Window.performance",
+        "Performance",
+        "timing",
+        "navigation",
+        "PerformanceTiming"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-32"
+      ],
+      "referenceId": "REF-2.8.5",
+      "cheatsheetId": "CHEAT-2.8.5",
+      "quizIds": [
+        "QUIZ-32"
+      ],
+      "labIds": [
+        "LAB-32"
+      ],
+      "legacyTerms": [
+        "PerformanceTiming",
+        "timing",
+        "navigation"
+      ],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.8.5-network",
+      "scope": "2.8.5",
+      "objective": "リダイレクト、名前解決、接続、TLS、要求・応答の区間を計算する。",
+      "terms": [
+        "navigationStart",
+        "unloadEventStart",
+        "unloadEventEnd",
+        "redirectStart",
+        "redirectEnd",
+        "fetchStart",
+        "domainLookupStart",
+        "domainLookupEnd",
+        "connectStart",
+        "connectEnd",
+        "secureConnectionStart",
+        "requestStart",
+        "responseStart",
+        "responseEnd"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-32"
+      ],
+      "referenceId": "REF-2.8.5",
+      "cheatsheetId": "CHEAT-2.8.5",
+      "quizIds": [
+        "QUIZ-32"
+      ],
+      "labIds": [
+        "LAB-32"
+      ],
+      "legacyTerms": [
+        "PerformanceTiming"
+      ],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.8.5-document",
+      "scope": "2.8.5",
+      "objective": "DOM解析と読み込みイベントの区間を比較する。",
+      "terms": [
+        "domLoading",
+        "domInteractive",
+        "domContentLoadedEventStart",
+        "domContentLoadedEventEnd",
+        "domComplete",
+        "loadEventStart",
+        "loadEventEnd"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-32"
+      ],
+      "referenceId": "REF-2.8.5",
+      "cheatsheetId": "CHEAT-2.8.5",
+      "quizIds": [
+        "QUIZ-32"
+      ],
+      "labIds": [
+        "LAB-32"
+      ],
+      "legacyTerms": [
+        "PerformanceTiming"
+      ],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.8.5-action-resource",
+      "scope": "2.8.5",
+      "objective": "利用者操作や画像のロードを計測する際の対象と時間基準を区別する。",
+      "terms": [
+        "PerformanceResourceTiming",
+        "PerformanceNavigationTiming"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-32"
+      ],
+      "referenceId": "REF-2.8.5",
+      "cheatsheetId": "CHEAT-2.8.5",
+      "quizIds": [
+        "QUIZ-32"
+      ],
+      "labIds": [
+        "LAB-32"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.9.1-origin",
+      "scope": "2.9.1",
+      "objective": "スキーム、ホスト、ポートの組から同一・別オリジンを判定する。",
+      "terms": [
+        "origin",
+        "same-origin",
+        "cross-origin"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-34"
+      ],
+      "referenceId": "REF-2.9.1",
+      "cheatsheetId": "CHEAT-2.9.1",
+      "quizIds": [
+        "QUIZ-34"
+      ],
+      "labIds": [
+        "LAB-34"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.9.1-request",
+      "scope": "2.9.1",
+      "objective": "CORS要求と事前確認で送られるヘッダーを読む。",
+      "terms": [
+        "Origin",
+        "Access-Control-Request-Method",
+        "Access-Control-Request-Headers",
+        "preflight"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-34"
+      ],
+      "referenceId": "REF-2.9.1",
+      "cheatsheetId": "CHEAT-2.9.1",
+      "quizIds": [
+        "QUIZ-34"
+      ],
+      "labIds": [
+        "LAB-34"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.9.1-allow",
+      "scope": "2.9.1",
+      "objective": "サーバーの許可オリジン・メソッド・要求ヘッダーを区別する。",
+      "terms": [
+        "Access-Control-Allow-Origin",
+        "Access-Control-Allow-Methods",
+        "Access-Control-Allow-Headers"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-34"
+      ],
+      "referenceId": "REF-2.9.1",
+      "cheatsheetId": "CHEAT-2.9.1",
+      "quizIds": [
+        "QUIZ-34"
+      ],
+      "labIds": [
+        "LAB-34"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.9.1-expose",
+      "scope": "2.9.1",
+      "objective": "読み取れる応答ヘッダーと認証情報の条件を説明する。",
+      "terms": [
+        "Access-Control-Expose-Headers",
+        "Access-Control-Allow-Credentials"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-34"
+      ],
+      "referenceId": "REF-2.9.1",
+      "cheatsheetId": "CHEAT-2.9.1",
+      "quizIds": [
+        "QUIZ-34"
+      ],
+      "labIds": [
+        "LAB-34"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.9.2-mixed",
+      "scope": "2.9.2",
+      "objective": "HTTPSページが非HTTPSリソースを読み込む際の制約を理解する。",
+      "terms": [
+        "Mixed Content",
+        "SSL",
+        "TLS"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-35"
+      ],
+      "referenceId": "REF-2.9.2",
+      "cheatsheetId": "CHEAT-2.9.2",
+      "quizIds": [
+        "QUIZ-35"
+      ],
+      "labIds": [
+        "LAB-35"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    },
+    {
+      "id": "2.9.2-secure",
+      "scope": "2.9.2",
+      "objective": "安全なコンテキストを要求するAPIと開発時の例外を理解する。",
+      "terms": [
+        "Secure Contexts",
+        "isSecureContext"
+      ],
+      "sourceId": "official-v25",
+      "lessonIds": [
+        "DAY-35"
+      ],
+      "referenceId": "REF-2.9.2",
+      "cheatsheetId": "CHEAT-2.9.2",
+      "quizIds": [
+        "QUIZ-35"
+      ],
+      "labIds": [
+        "LAB-35"
+      ],
+      "legacyTerms": [],
+      "status": "allocated_not_verified"
+    }
+  ],
+  "notes": [
+    {
+      "scope": "2.1.1",
+      "official": "ParseInt()",
+      "canonical": "parseInt()",
+      "note": "公式表記とJavaScriptの大文字小文字を区別する。"
+    },
+    {
+      "scope": "2.1.1",
+      "official": "Function.call()",
+      "canonical": "Function.prototype.call()",
+      "note": "関数インスタンスのcallメソッドとして解説する。"
+    },
+    {
+      "scope": "2.4.1",
+      "official": "autopkay / currenttime / ontime / onupdate",
+      "canonical": "autoplay / currentTime / ontimeupdate",
+      "note": "公式ページの表記ゆれ・誤記をそのまま有効なAPI名として扱わない。"
+    },
+    {
+      "scope": "2.5.3",
+      "official": "Blob.close() / File.lastModifiedDate",
+      "canonical": "historical / File.lastModified",
+      "note": "旧仕様・非標準の名称を残し、現行仕様と区別する。"
+    },
+    {
+      "scope": "2.6.1",
+      "official": "URL",
+      "canonical": "WebSocket.url",
+      "note": "プロパティ名の大文字小文字を区別する。"
+    },
+    {
+      "scope": "2.7.1",
+      "official": "Position / Coordinates / cords / PositionError",
+      "canonical": "GeolocationPosition / GeolocationCoordinates / coords / GeolocationPositionError",
+      "note": "歴史的名称・誤記と現行APIの名前を区別する。"
+    },
+    {
+      "scope": "2.8.3",
+      "official": "ApplicationCache",
+      "canonical": "historical ApplicationCache",
+      "note": "削除された旧APIは出題台帳に残す。Service Workerは現代代替であり別扱い。"
+    },
+    {
+      "scope": "2.8.5",
+      "official": "PerformanceTiming / performance.timing / performance.navigation",
+      "canonical": "historical Navigation Timing / PerformanceNavigationTiming",
+      "note": "旧インターフェイスと新APIを混同しない。"
+    }
+  ]
+}

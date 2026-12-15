@@ -2,6 +2,7 @@ import { readFile, readdir, stat } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { validateCorpus } from './schema.mjs';
+import { validateScopeDetail } from './scope-detail.mjs';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const read = async path => JSON.parse(await readFile(resolve(root,path),'utf8'));
 const exists = async path => { try { return (await stat(resolve(root,path))).isFile(); } catch(e) { if(e.code==='ENOENT') return false; throw e; } };
@@ -31,6 +32,8 @@ export async function loadCorpus() {
 }
 export async function main() {
   const corpus=await loadCorpus(), errors=validateCorpus(corpus);
+  if(corpus.details) errors.push(...validateScopeDetail(corpus.details,corpus.coverage,corpus.tasks));
+  if(corpus.states['INFRA-SCOPE']==='plan_done'&&!corpus.details) errors.push('INFRA-SCOPE: scope-detail.json missing');
   if(errors.length) { console.error(errors.join('\n')); process.exitCode=1; }
   else console.log('Validated '+corpus.tasks.length+' tasks; '+corpus.documents.length+' content documents.');
 }
