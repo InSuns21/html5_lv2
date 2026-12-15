@@ -1,0 +1,911 @@
+{
+  "id": "DAY-03",
+  "kind": "lesson",
+  "title": "演算子・型変換・比較",
+  "status": "verified",
+  "scope": [
+    "2.1.1"
+  ],
+  "prerequisites": [
+    "DAY-02"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-expressions",
+      "title": "ECMA-262 (2025) §13 ECMAScript Language: Expressions",
+      "url": "https://tc39.es/ecma262/2025/multipage/ecmascript-language-expressions.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-conversion",
+      "title": "ECMA-262 (2025) §7 Abstract Operations",
+      "url": "https://tc39.es/ecma262/2025/multipage/abstract-operations.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "mdn-precedence",
+      "title": "MDN 演算子の優先順位",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Operators/Operator_precedence",
+      "checked": "2026-12-16"
+    }
+  ],
+  "sections": [
+    {
+      "id": "DAY-03-s1",
+      "title": "式を読む順序",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "なぜ 1 + \"2\" は文字列の \"12\" なのに、\"12\" - 2 は数値の 10 になるのでしょうか。演算子は、対象となる値（オペランド）を評価し、その演算子固有の規則で値を変換してから結果を求めます。まず式の構造、次に評価順、型変換、最後に結果の型と値を追います。",
+          "sourceIds": [
+            "ecma-expressions",
+            "ecma-conversion"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "前提：Number は通常の数値、String は文字列、Boolean は true/false、null と undefined は異なる値です。オブジェクトはプロパティ（名前と値の組）を持ちます。NaN は数値型ですが、有効な数値結果が得られないことなどを表します。BigInt は任意精度の整数を表す別の型です（例：1n）。ここでは基本的な Number と String を中心に扱います。",
+          "sourceIds": [
+            "ecma-expressions",
+            "ecma-conversion"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "強く結び付く順（抜粋）",
+            "例"
+          ],
+          "rows": [
+            [
+              "括弧によるグループ化",
+              "(1 + 2) * 3"
+            ],
+            [
+              "単項・更新演算子",
+              "!x, typeof x, ++x"
+            ],
+            [
+              "累乗",
+              "2 ** 3 ** 2"
+            ],
+            [
+              "乗除・剰余 → 加減",
+              "a * b, a / b, a % b, a + b"
+            ],
+            [
+              "シフト → 関係 → 等価",
+              "a << b, a < b, a === b"
+            ],
+            [
+              "ビット AND → XOR → OR",
+              "a & b, a ^ b, a | b"
+            ],
+            [
+              "論理 AND → OR / ??",
+              "a && b, a || b, a ?? b"
+            ],
+            [
+              "条件 → 代入 → カンマ",
+              "a ? b : c, x = y, (a, b)"
+            ]
+          ],
+          "sourceIds": [
+            "ecma-expressions",
+            "ecma-conversion"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "優先順位は式の結び付き方です。例えば 1 + 2 * 3 は 1 + (2 * 3) です。ただし、優先順位が高い右側の部分が必ず先に実行されるわけではありません。多くの二項演算子では左側の式を評価してから右側の式を評価します。累乗と代入は右結合です。単項マイナスを累乗の左に直接置く -2 ** 2 は構文エラーなので、(-2) ** 2 または -(2 ** 2) とします。",
+          "sourceIds": [
+            "ecma-expressions",
+            "ecma-conversion"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "独立した classic script 相当の関数本体（strict mode）。各例は別々に実行。",
+          "code": "\"use strict\";\nconst seen = [];\nfunction mark(x) { seen.push(x); return x; }\nconsole.log(mark(1) + mark(2) * mark(3)); // 7\nconsole.log(seen.join(\",\"));            // \"1,2,3\"\nconsole.log((1 + 2) * 3, 2 ** 3 ** 2); // 9, 512",
+          "sourceIds": [
+            "ecma-expressions",
+            "ecma-conversion"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "予測の練習：括弧だけを追加して最初の式を (mark(1) + mark(2)) * mark(3) に変えると、呼び出し順は同じで計算結果が 9 になります。"
+        }
+      ]
+    },
+    {
+      "id": "DAY-03-s2",
+      "title": "暗黙の型変換と加算",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "明示的な型変換とは Number(\"12\") のようにコードで変換を指示することです。暗黙の型変換とは演算子などの規則に従って JavaScript が変換することです。変換が起きても元の変数の型まで変わるわけではありません。",
+          "sourceIds": [
+            "ecma-expressions",
+            "ecma-conversion"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ]
+        },
+        {
+          "type": "diagram",
+          "text": "左・右の値を評価\n      ↓\nオブジェクトならプリミティブ値に変換\n      ↓\n＋ の場合、一方が文字列？\n  はい → 両辺を文字列にして連結\n  いいえ → 数値系に変換して加算\n           (Number と BigInt の混在はエラー)",
+          "alt": "加算では値を評価後、オブジェクトをプリミティブに変換し、文字列があれば連結、それ以外は数値系の加算を行います。",
+          "sourceIds": [
+            "ecma-expressions",
+            "ecma-conversion"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "値 x",
+            "Number(x)",
+            "Boolean(x)"
+          ],
+          "rows": [
+            [
+              "\"12\"",
+              "12",
+              "true"
+            ],
+            [
+              "\"\"",
+              "0",
+              "false"
+            ],
+            [
+              "\" \"",
+              "0",
+              "true"
+            ],
+            [
+              "\"0\"",
+              "0",
+              "true"
+            ],
+            [
+              "\"abc\"",
+              "NaN",
+              "true"
+            ],
+            [
+              "null",
+              "0",
+              "false"
+            ],
+            [
+              "undefined",
+              "NaN",
+              "false"
+            ],
+            [
+              "false",
+              "0",
+              "false"
+            ],
+            [
+              "NaN",
+              "NaN",
+              "false"
+            ],
+            [
+              "[]",
+              "0",
+              "true"
+            ]
+          ],
+          "sourceIds": [
+            "ecma-expressions",
+            "ecma-conversion"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "プリミティブ値はオブジェクトではない値です。普通の配列やオブジェクトを加算・比較でプリミティブに変換するときは、変換専用のメソッド Symbol.toPrimitive があれば利用し、そうでなければ valueOf（値を取得するメソッド）や toString（文字列にするメソッド）を規則に従って試します。空配列は通常、空文字列に変換されます。オブジェクトによって変換規則を変更できるため、単純な文字列化と決めつけないでください。",
+          "sourceIds": [
+            "ecma-expressions",
+            "ecma-conversion"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "独立した classic script 相当の関数本体（strict mode）。各例は別々に実行。",
+          "code": "\"use strict\";\nconst x = \"12\";\nconsole.log(1 + \"2\", x - 2, typeof x); // \"12\", 10, \"string\"\nconsole.log(1 + 2 + \"3\", \"1\" + 2 + 3); // \"33\", \"123\"\nconsole.log(Number(\"\"), Number(\" \"), Number(null)); // 0, 0, 0\nconsole.log(Number.isNaN(Number(undefined)), Number.isNaN(Number(\"abc\"))); // true, true\nconsole.log([] + 1, Boolean([])); // \"1\", true\nconst obj = { valueOf() { return 4; } };\nconsole.log(obj + 1); // 5",
+          "sourceIds": [
+            "ecma-expressions",
+            "ecma-conversion"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ],
+          "labId": "LAB-03"
+        },
+        {
+          "type": "note",
+          "text": "同じ + でも単項の +x は Number への変換です。文字列連結とは別の規則です。BigInt は補足：Number(1n) は明示変換できますが +1n は TypeError です。"
+        }
+      ]
+    },
+    {
+      "id": "DAY-03-s3",
+      "title": "算術・代入・更新演算子",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "加算以外の算術演算子は、基本的にはオペランドを数値系に変換して計算します。Number の除算は整数に丸めません。剰余 % は割られる側の符号に従うため、負数を含む数学の非負の余りと区別します。",
+          "sourceIds": [
+            "ecma-expressions",
+            "ecma-conversion"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "演算子",
+            "式",
+            "結果"
+          ],
+          "rows": [
+            [
+              "- * /",
+              "\"8\" - 3 / 2",
+              "6.5"
+            ],
+            [
+              "%",
+              "-7 % 3",
+              "-1"
+            ],
+            [
+              "**",
+              "2 ** 3",
+              "8"
+            ],
+            [
+              "/",
+              "1 / 0",
+              "Infinity"
+            ],
+            [
+              "/",
+              "0 / 0",
+              "NaN"
+            ],
+            [
+              "単項 + -",
+              "+\"4\", -\"4\"",
+              "4, -4"
+            ]
+          ],
+          "sourceIds": [
+            "ecma-expressions",
+            "ecma-conversion"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "代入式 x = y は y を x に格納し、その代入値を結果として返します。複合代入 x += y は加算の規則を使います。更新演算子 ++x と x++ はどちらも変数を増やしますが、前置は更新後、後置は更新前の値を式の結果にします。-- も同様です。",
+          "sourceIds": [
+            "ecma-expressions",
+            "ecma-conversion"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "独立した classic script 相当の関数本体（strict mode）。各例は別々に実行。",
+          "code": "\"use strict\";\nlet x = 2;\nconsole.log(x++, x); // 2, 3\nconsole.log(++x, x); // 4, 4\nlet a = \"2\";\na += 3;\nconsole.log(a, typeof a); // \"23\", \"string\"\nconsole.log(-7 % 3, 7 % -3, 5 / 2); // -1, 1, 2.5\nconsole.log(String(1 / 0), Number.isNaN(0 / 0)); // \"Infinity\", true\nlet b, c;\nb = c = 4;\nconsole.log(b, c); // 4, 4",
+          "sourceIds": [
+            "ecma-expressions",
+            "ecma-conversion"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Number の小数は二進浮動小数点なので 0.1 + 0.2 === 0.3 は false です。金額などで丸め方が重要なら用途に応じた表現を選びます。BigInt 同士の除算はゼロ方向へ切り捨て、Number と混ぜた通常の算術は TypeError です。"
+        }
+      ]
+    },
+    {
+      "id": "DAY-03-s4",
+      "title": "等価と厳密等価",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "=== は型が異なれば false です。同じ型では値を比較しますが、オブジェクト同士は同一のオブジェクトかどうかを調べます。NaN は自分自身にも等しくなく、+0 と -0 は等しく扱います。!== は === の否定です。",
+          "sourceIds": [
+            "ecma-expressions",
+            "ecma-conversion"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "== は型が違う場合に限定された規則で比較します。すべての値を Number に変換するのではありません。Number と String は文字列を数値にし、Boolean は数値にして比較を続けます。null と undefined は互いに等価ですが、通常は他の型と等価ではありません。オブジェクトとプリミティブの比較ではオブジェクトのプリミティブ変換が起きる場合があります。!= は == の否定です。",
+          "sourceIds": [
+            "ecma-expressions",
+            "ecma-conversion"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "式",
+            "== の結果",
+            "=== の結果",
+            "理由"
+          ],
+          "rows": [
+            [
+              "0 と \"0\"",
+              "true",
+              "false",
+              "文字列→数値"
+            ],
+            [
+              "false と \"0\"",
+              "true",
+              "false",
+              "false→0、文字列→数値"
+            ],
+            [
+              "null と undefined",
+              "true",
+              "false",
+              "特別な等価規則"
+            ],
+            [
+              "null と 0",
+              "false",
+              "false",
+              "null はここで 0 に変換しない"
+            ],
+            [
+              "NaN と NaN",
+              "false",
+              "false",
+              "NaN の特別規則"
+            ],
+            [
+              "[] と 0",
+              "true",
+              "false",
+              "配列→空文字列→0"
+            ],
+            [
+              "{} と別の {}",
+              "false",
+              "false",
+              "異なるオブジェクト"
+            ]
+          ],
+          "sourceIds": [
+            "ecma-expressions",
+            "ecma-conversion"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "独立した classic script 相当の関数本体（strict mode）。各例は別々に実行。",
+          "code": "\"use strict\";\nconsole.log(0 == \"0\", 0 === \"0\"); // true, false\nconsole.log(false == \"0\", null == 0, null == undefined); // true, false, true\nconsole.log([] == 0, [] === 0); // true, false\nconst a = {x: 1}, b = {x: 1}, c = a;\nconsole.log(a == b, a === c); // false, true\nconsole.log(NaN === NaN, Number.isNaN(NaN), 0 === -0); // false, true, true\nconsole.log(Object.is(NaN, NaN), Object.is(0, -0)); // true, false",
+          "sourceIds": [
+            "ecma-expressions",
+            "ecma-conversion"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ],
+          "labId": "LAB-03"
+        },
+        {
+          "type": "note",
+          "text": "原則として意図しない変換を避けたい場合は === を使います。null == x による null/undefined の一括判定は通常の値で成立しますが、ブラウザには歴史的例外 document.all があります。試験で通常の JavaScript 値を扱うときと区別してください。Object.is は比較の補足です。"
+        }
+      ]
+    },
+    {
+      "id": "DAY-03-s5",
+      "title": "大小比較・プロパティと継承の判定",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "<、>、<=、>= は値の順序を比較します。オブジェクトはまずプリミティブに変換され、両方が文字列なら UTF-16 のコード単位の並びに基づく比較になります。片方だけ文字列で他方が Number のときは数値比較です。NaN が比較に入るとこれらの関係演算子は false になります。",
+          "sourceIds": [
+            "ecma-expressions",
+            "ecma-conversion"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "独立した classic script 相当の関数本体（strict mode）。各例は別々に実行。",
+          "code": "\"use strict\";\nconsole.log(\"10\" < \"2\", \"10\" < 2); // true, false\nconsole.log(null < 1, null <= 0, null == 0); // true, true, false\nconsole.log(NaN < 1, NaN >= 1); // false, false\nconsole.log(1 < 2 < 1); // false (true < 1 → 1 < 1)",
+          "sourceIds": [
+            "ecma-expressions",
+            "ecma-conversion"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "in は左側のプロパティ名が右側のオブジェクトに存在するかを調べます。値が undefined でも存在すれば true です。継承されたプロパティも含みます。プロトタイプとは、オブジェクトが持っていないプロパティを検索するときに参照する別のオブジェクトです。Object.hasOwn は自分自身のプロパティに限定したい場合の補足 API です。",
+          "sourceIds": [
+            "ecma-expressions",
+            "ecma-conversion"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "instanceof は通常、右側のコンストラクター（new でインスタンスを生成する関数）の prototype が左側のオブジェクトのプロトタイプ連鎖に含まれるかを調べます。Symbol.hasInstance による変更や別のウィンドウの Array などの例外があるため、一般的な型判定と同一ではありません。",
+          "sourceIds": [
+            "ecma-expressions",
+            "ecma-conversion"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "独立した classic script 相当の関数本体（strict mode）。各例は別々に実行。",
+          "code": "\"use strict\";\nconst proto = { inherited: 1 };\nconst obj = Object.create(proto);\nobj.own = undefined;\nconsole.log(\"own\" in obj, \"inherited\" in obj, Object.hasOwn(obj, \"inherited\")); // true, true, false\nconsole.log(0 in [undefined], 0 in Array(1)); // true, false\nconsole.log([] instanceof Array, [] instanceof Object, \"x\" instanceof String); // true, true, false\nconsole.log(Array.isArray([])); // true",
+          "sourceIds": [
+            "ecma-expressions",
+            "ecma-conversion"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "関係演算子と等価演算子では型変換規則が異なります。null <= 0 が true だからといって null == 0 が true になるわけではありません。in の右辺にプリミティブ値を渡すと TypeError です。"
+        }
+      ]
+    },
+    {
+      "id": "DAY-03-s6",
+      "title": "論理演算子・短絡評価",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "真偽判定で false になる値を falsy と呼びます。通常の JavaScript 値では false、0、-0、0n、空文字列、null、undefined、NaN です。残りは truthy で、空の配列や空のオブジェクト、文字列 \"false\" も true と判定されます。ブラウザ固有の document.all は歴史的例外です。",
+          "sourceIds": [
+            "ecma-expressions",
+            "ecma-conversion"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "演算子",
+            "右辺を評価する条件",
+            "式の結果"
+          ],
+          "rows": [
+            [
+              "a && b",
+              "a が truthy",
+              "a が falsy なら a、それ以外は b"
+            ],
+            [
+              "a || b",
+              "a が falsy",
+              "a が truthy なら a、それ以外は b"
+            ],
+            [
+              "a ?? b（補足）",
+              "a が null または undefined",
+              "a が nullish なら b、それ以外は a"
+            ],
+            [
+              "!a",
+              "右辺なし",
+              "真偽判定を反転した Boolean"
+            ],
+            [
+              "a ? b : c",
+              "a の真偽で片方だけ",
+              "選択した側の値"
+            ]
+          ],
+          "sourceIds": [
+            "ecma-expressions",
+            "ecma-conversion"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ]
+        },
+        {
+          "type": "diagram",
+          "text": "a && b: a → falsy? ─ はい → a を返す\n                 └ いいえ → b を評価して返す\na || b: a → truthy? ─ はい → a を返す\n                 └ いいえ → b を評価して返す",
+          "alt": "短絡評価では左側の値だけで結果が決まると右側を実行しません。",
+          "sourceIds": [
+            "ecma-expressions",
+            "ecma-conversion"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "独立した classic script 相当の関数本体（strict mode）。各例は別々に実行。",
+          "code": "\"use strict\";\nlet count = 0;\nconst next = () => ++count;\nconsole.log(false && next(), \"ok\" || next(), count); // false, \"ok\", 0\nconsole.log(0 || 10, 0 ?? 10, \"\" || \"既定\", \"\" ?? \"既定\"); // 10, 0, \"既定\", \"\"\nconsole.log(\"a\" && next(), count); // 1, 1\nconsole.log(![], !!\"false\"); // false, true\nconsole.log(true ? \"A\" : next(), count); // \"A\", 1",
+          "sourceIds": [
+            "ecma-expressions",
+            "ecma-conversion"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ],
+          "labId": "LAB-03"
+        },
+        {
+          "type": "paragraph",
+          "text": "短絡評価は右側の処理を省略するため、関数呼び出しなどの副作用に影響します。例えば値が 0 でも有効な入力である場合、|| で既定値を設定すると 0 を上書きしてしまいます。null と undefined のみを欠損扱いしたいなら ?? が適します。",
+          "sourceIds": [
+            "ecma-expressions",
+            "ecma-conversion"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "?? は ES2020 以降の補足です。括弧なしで && または || と混ぜると構文エラーになります。論理 AND/OR は常に Boolean を返す演算子ではありません。"
+        }
+      ]
+    },
+    {
+      "id": "DAY-03-s7",
+      "title": "ビット演算と符号",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "ビット演算は整数を 0 と 1 の列として操作します。Number のビット演算では値が 32 ビット整数に変換されます。小数部をゼロ方向に切り捨て、2 の 32 乗で折り返すと考えると基本例を計算できます。上位ビットは符号ビットで、符号付き結果の範囲は -2^31 から 2^31-1 です。>>> は符号なし右シフトで、結果を非負の整数として扱います。",
+          "sourceIds": [
+            "ecma-expressions",
+            "ecma-conversion"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "演算子",
+            "規則",
+            "例"
+          ],
+          "rows": [
+            [
+              "&",
+              "両方のビットが 1",
+              "6 & 3 → 2"
+            ],
+            [
+              "|",
+              "少なくとも一方が 1",
+              "6 | 3 → 7"
+            ],
+            [
+              "^",
+              "異なるビットなら 1",
+              "6 ^ 3 → 5"
+            ],
+            [
+              "~",
+              "全ビットを反転",
+              "~5 → -6"
+            ],
+            [
+              "<<",
+              "左へずらし、下位を 0 で埋める",
+              "3 << 2 → 12"
+            ],
+            [
+              ">>",
+              "右へずらし、符号を保持",
+              "-8 >> 1 → -4"
+            ],
+            [
+              ">>>",
+              "右へずらし、上位を 0 で埋める",
+              "-8 >>> 1 → 2147483644"
+            ]
+          ],
+          "sourceIds": [
+            "ecma-expressions",
+            "ecma-conversion"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ]
+        },
+        {
+          "type": "diagram",
+          "text": "6 = …00000110\n3 = …00000011\n&   …00000010 = 2\n|   …00000111 = 7\n^   …00000101 = 5",
+          "alt": "6 と 3 の下位ビットを並べ、AND、OR、XOR の結果を示します。",
+          "sourceIds": [
+            "ecma-expressions",
+            "ecma-conversion"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "独立した classic script 相当の関数本体（strict mode）。各例は別々に実行。",
+          "code": "\"use strict\";\nconsole.log(6 & 3, 6 | 3, 6 ^ 3, ~5); // 2, 7, 5, -6\nconsole.log(3 << 2, -8 >> 1, -8 >>> 1); // 12, -4, 2147483644\nconsole.log(1 << 31, 1 << 32, 4.9 | 0); // -2147483648, 1, 4\nconsole.log(4294967296 | 0, -1 >>> 0); // 0, 4294967295",
+          "sourceIds": [
+            "ecma-expressions",
+            "ecma-conversion"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Number のシフト数は下位 5 ビットだけを使うため 1 << 32 は 1 << 0 と同じです。& と | はビット演算で、&& と || のような短絡評価をしません。補足：BigInt 同士のビット演算は 32 ビットに縮めず、BigInt には >>> がありません。",
+          "sourceIds": [
+            "ecma-expressions",
+            "ecma-conversion"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-03-s8",
+      "title": "単項演算子・new・delete",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "単項演算子は主に 1 個のオペランドを取ります。typeof は型を表す文字列を返します。未宣言の識別子なら typeof で \"undefined\" を得られますが、let/const の宣言前で初期化されていない領域（TDZ）では ReferenceError になります。",
+          "sourceIds": [
+            "ecma-expressions",
+            "ecma-conversion"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "式",
+            "結果または意味"
+          ],
+          "rows": [
+            [
+              "typeof null",
+              "\"object\"（歴史的仕様）"
+            ],
+            [
+              "typeof []",
+              "\"object\""
+            ],
+            [
+              "typeof function(){}",
+              "\"function\""
+            ],
+            [
+              "typeof missingName",
+              "\"undefined\"（未宣言の場合）"
+            ],
+            [
+              "void expression",
+              "式を評価してから undefined を返す"
+            ],
+            [
+              "delete obj.x",
+              "削除可能なプロパティを除去"
+            ],
+            [
+              "new Constructor(args)",
+              "コンストラクターに従ってインスタンスを生成"
+            ]
+          ],
+          "sourceIds": [
+            "ecma-expressions",
+            "ecma-conversion"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "delete は変数の値を undefined にする操作ではありません。プロパティ自体を除去します。配列の要素を delete しても length は短くならず、穴（その添字のプロパティが存在しない状態）ができます。strict mode で削除不可のプロパティを delete すると TypeError です。new は通常、新しいオブジェクトを用意し、プロトタイプを設定し、コンストラクターを実行します。明示的に別オブジェクトが返る場合などは結果が変わります。",
+          "sourceIds": [
+            "ecma-expressions",
+            "ecma-conversion"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "独立した classic script 相当の関数本体（strict mode）。各例は別々に実行。",
+          "code": "\"use strict\";\nconsole.log(typeof null, typeof [], typeof function(){}, typeof neverDeclaredDay03); // \"object\", \"object\", \"function\", \"undefined\"\nlet n = 0;\nconsole.log(String(void ++n), n); // \"undefined\", 1\nconst arr = [1, 2];\nconsole.log(delete arr[0], arr.length, 0 in arr); // true, 2, false\nfunction Box(value) { this.value = value; }\nconst box = new Box(5);\nconsole.log(box.value, box instanceof Box); // 5, true\nconst locked = Object.defineProperty({}, \"x\", {value: 1});\ntry { delete locked.x; } catch (e) { console.log(e.name); } // \"TypeError\"\ntry { console.log(typeof later); let later = 1; } catch (e) { console.log(e.name); } // \"ReferenceError\"",
+          "sourceIds": [
+            "ecma-expressions",
+            "ecma-conversion"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "配列の要素を詰めたいなら splice などを検討します。typeof と instanceof は目的が異なり、typeof が \"object\" でも配列・null・通常のオブジェクトを区別できません。"
+        }
+      ]
+    },
+    {
+      "id": "DAY-03-s9",
+      "title": "結果を説明する練習",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "次の式を、式の結び付き、各オペランドの型、変換、短絡、最終値の順に説明してください。単に答えを覚えるより、どの規則が使われたかを説明できることが重要です。",
+          "sourceIds": [
+            "ecma-expressions",
+            "ecma-conversion"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "式",
+            "予測した結果",
+            "根拠"
+          ],
+          "rows": [
+            [
+              "2 + \"3\" * 2",
+              "8（Number）",
+              "乗算が数値化、加算も数値"
+            ],
+            [
+              "\"2\" + 3 * 2",
+              "\"26\"（String）",
+              "乗算の後に連結"
+            ],
+            [
+              "0 == false && 0 !== false",
+              "true",
+              "緩い等価と厳密不等価が成立"
+            ],
+            [
+              "false || \"\" || 5",
+              "5（Number）",
+              "最初の二値が falsy"
+            ],
+            [
+              "1 << 33",
+              "2",
+              "シフト数は 33 & 31 = 1"
+            ]
+          ],
+          "sourceIds": [
+            "ecma-expressions",
+            "ecma-conversion"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "独立した classic script 相当の関数本体（strict mode）。各例は別々に実行。",
+          "code": "\"use strict\";\nconsole.log(2 + \"3\" * 2, \"2\" + 3 * 2);\nconsole.log(0 == false && 0 !== false, false || \"\" || 5, 1 << 33);\n// 8, \"26\" / true, 5, 2",
+          "sourceIds": [
+            "ecma-expressions",
+            "ecma-conversion"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ]
+        },
+        {
+          "type": "labLink",
+          "labId": "LAB-03",
+          "text": "関連実験：演算子・型変換・比較（準備中の間は計画ページ）"
+        },
+        {
+          "type": "note",
+          "text": "次は制御文と配列です。条件式における truthy/falsy、短絡評価、in と配列の穴の関係を使います。関連する API・用語は REF-2.1.1、練習問題は QUIZ-03 で復習します。"
+        }
+      ]
+    }
+  ]
+}
