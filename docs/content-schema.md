@@ -17,7 +17,7 @@ sections: [{id,title,blocks}]。block.type は paragraph/note（text）、list�
 
 clozeはCHEAT専用: {type:"cloze",id,prompt,answer,reason,scopeDetailIds,sourceIds,relatedIds,labId?}。promptは解答と独立した文章またはコード穴埋め。answerは隠す文字列。scope-detail.json の契約は {items:[{id,scope,...}]}（INFRA-SCOPEと共通）。任意HTMLを解答として埋め込まない。
 
-questions: {id,kind,stem,scope,sourceIds,code?,context?,testId?}。single/multiple/codeは options:[{id,text}],correct:[optionId],rationales:{optionId:理由}。shortは acceptedAnswers:[文字列],normalization:説明,explanation:理由。codeは択一コード読解、複数選択コード読解はmultiple+code。任意コードを実行して採点しない。
+questions: {id,kind,stem,scope,sourceIds,code?,context?,testId?}。single/multiple/codeは options:[{id,text}],correct:[optionId],rationales:{optionId:理由}。shortは acceptedAnswers:[文字列],normalization:exact / trim / nfkc-trim,explanation:理由。codeは択一コード読解、複数選択コード読解はmultiple+code。任意コードを実行して採点しない。
 
 examples: {id,mode,source:{js:"example.js"},expected:{...},context,requirements:[],reset,sourceRefs:[],test:{method,status,evidence?}}。modeはworker/iframe/local/device/legacy。test.statusはpending/passed/manual/unavailable。legacyは現代ブラウザで実行済としない。expectedは観測種別ごとのデータ（後続PLAYGROUNDで具体化）。ソースのパスはラボディレクトリ内の相対パス。
 
@@ -25,3 +25,7 @@ examples: {id,mode,source:{js:"example.js"},expected:{...},context,requirements:
 
 ## ローカル実行ソース
 worker/iframe モードの source は js/html/css のキーのみ（worker は js のみ）。各ファイル64 KiB以内。両モードの実行コンテキストは classic script。module、別オリジン、永続ストレージ、通信、権限依存の例はローカル手順または後続の明示的な実行モードで扱う。期待結果は任意のJSONオブジェクトで、例の観測条件を説明する。ローカルプレビューには verified かつ plan_done の worker/iframe 例のソースだけを JSON テキストとして格納する。公開用ビルドは別計画で、安全監査が完了するまで自由実行を公開しない。
+\n
+
+## 短答の採点
+normalization は exact（完全一致）、trim（前後空白のみ除去）、nfkc-trim（Unicode NFKC＋前後空白除去）のいずれか。大文字小文字・内部空白は全モードで区別する。コード識別子は原則 exact または trim。意味的に同等な別解は acceptedAnswers に列挙する。採点は文字列比較のみで、任意コードは実行しない。複数選択は正答集合との完全一致。模試の解答データは静的JSONに含まれるため、学習用途のUI上の非表示であり不正防止を保証する試験システムではない。

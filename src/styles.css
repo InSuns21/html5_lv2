@@ -108,3 +108,18 @@ button:disabled{opacity:.6;cursor:not-allowed}
 .progress-controls button[aria-pressed="true"]{background:var(--accent);color:var(--accent-text)}
 .progress-controls input[type=file]{max-width:100%;min-width:0}
 @media print{.progress-controls,#study-progress{display:none!important}}
+
+.practice-question{padding-bottom:1rem;border-bottom:1px solid var(--line);margin-bottom:1.5rem}
+.practice-answers{border:0;padding:0;margin:1rem 0;min-width:0}
+.practice-answers legend{font-weight:600;margin-bottom:.5rem}
+.practice-option{display:flex;align-items:center;gap:.6rem;min-height:44px;cursor:pointer}
+.practice-option input{min-height:0;width:1.2rem;height:1.2rem;flex:none;accent-color:var(--accent)}
+.practice-answers input[type=text]{display:block;width:100%;max-width:36rem}
+.practice-explanation{margin:1rem 0;border-left:3px solid var(--line);padding:.5rem .8rem}
+.practice-explanation summary{min-height:44px;color:var(--link)}
+.practice-feedback{font-weight:700}
+.mock-nav{display:flex;flex-wrap:wrap;gap:.4rem;margin:1rem 0}
+.mock-nav button[aria-current=step],button[aria-pressed=true]{background:var(--accent);color:var(--accent-text)}
+.mock-clock{font-variant-numeric:tabular-nums;font-weight:700}
+.cheat-tools select{background:var(--bg);border:1px solid var(--line);border-radius:4px;min-height:44px;padding:.4rem}
+@media print{.cheat-tools,.mock-nav,.practice-question button{display:none!important}.cloze summary{min-height:0}.cloze{break-inside:avoid}}

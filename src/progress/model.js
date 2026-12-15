@@ -85,13 +85,16 @@ export function createProgress(getStorage=()=>globalThis.localStorage){
  return {
   snapshot:()=>structuredClone(data),
   status:()=>({mode,message}),
-  record(event,at){
+  record(event,at){this.recordMany([event],at);},
+  recordMany(events,at=new Date().toISOString()){
+   if(!Array.isArray(events)||!events.length)throw new Error('記録がありません');
    if(mode==='blocked')throw new Error(message);
    if(mode==='persistent'){
     load();
     if(mode==='blocked')throw new Error(message);
    }
-   persist(recordEvent(data,event,at));
+   let next=data;for(const event of events)next=recordEvent(next,event,at);
+   persist(next);
   },
   exportJSON:()=>JSON.stringify(data),
   importJSON(raw){const next=parseHistory(raw);persist(next);},

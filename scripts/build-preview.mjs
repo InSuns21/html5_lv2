@@ -14,6 +14,7 @@ await mkdir(resolve(out,'data/content'),{recursive:true});
 await mkdir(resolve(out,'data/lab-sources'),{recursive:true});
 await mkdir(resolve(out,'playground'),{recursive:true});
 await mkdir(resolve(out,'progress'),{recursive:true});
+await mkdir(resolve(out,'practice'),{recursive:true});
 const kinds=new Set(['lesson','reference','quiz','lab','cheatsheet','mock']);
 const verified=new Map(corpus.documents.filter(d=>d.status==='verified'&&corpus.states[d.id]==='plan_done').map(d=>[d.id,d]));
 const terms=new Map();
@@ -27,7 +28,7 @@ const entries=corpus.tasks.filter(t=>kinds.has(t.kind)).map(t=>({
  id:t.id,kind:t.kind,title:verified.get(t.id)?.title??t.title,scope:t.scope??[],ready:verified.has(t.id),terms:[...(terms.get(t.id)??[])]
 }));
 const scopes=corpus.coverage.items.map(({id,domain,group,title,weight})=>({id,domain,group,title,weight}));
-await writeFile(resolve(out,'data/catalog.json'),JSON.stringify({version:1,entries,scopes})+'\n');
+await writeFile(resolve(out,'data/catalog.json'),JSON.stringify({version:1,entries,scopes,labTargets:Object.fromEntries([...verified.values()].filter(d=>d.kind==='lab').flatMap(d=>d.examples.map(e=>[e.id,d.id])))})+'\n');
 for(const [id,d] of verified)await writeFile(resolve(out,'data/content',id+'.json'),JSON.stringify(d)+'\n');
 // Local preview only: approved lab source is serialized as JSON text, never copied as executable files.
 for(const [id,doc] of verified){
@@ -50,4 +51,5 @@ for(const [id,doc] of verified){
 for(const file of ['index.html','styles.css','app.js','model.js','render.js'])await copyFile(resolve(root,'src',file),resolve(out,file));
 for(const file of ['model.js','sandbox.js','ui.js'])await copyFile(resolve(root,'src/playground',file),resolve(out,'playground',file));
 for(const file of ['model.js','ui.js'])await copyFile(resolve(root,'src/progress',file),resolve(out,'progress',file));
+for(const file of ['model.js','ui.js'])await copyFile(resolve(root,'src/practice',file),resolve(out,'practice',file));
 console.log('Local preview generated at .build/site (not deployed).');
