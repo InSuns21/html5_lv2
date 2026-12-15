@@ -58,7 +58,7 @@ function renderExample(example,rawSource,localEnabled){
  right.append(node('h3','Console'),logs,status);
  if(example.mode==='iframe')right.append(node('h3','Preview'),mount);else right.append(mount);
  grid.append(left,right);
- const safety=localEnabled?(editable?'Worker内で実行します。教材ページのDOMは操作できません。時間・ログ上限があります。':'固定のHTML/CSS/JSのみ実行します。自由DOM編集は停止保証がないため無効です。'):'安全監査前のため、実行はlocalhostのプレビューに限定しています。';
+ const safety=localEnabled?(editable?'Worker内で実行します。教材ページのDOMは操作できません。時間・ログ上限があります。信頼できるコードのみ実行してください。':'固定のHTML/CSS/JSのみ実行します。自由DOM編集は停止保証がないため無効です。'):'安全上の理由により、実行はlocalhostのプレビューに限定しています。';
  section.append(node('p',safety,{class:'note'}),grid,expected,resetText);
  return {section,dispose:()=>stop('ページ移動により終了しました')};
 }

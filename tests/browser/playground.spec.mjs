@@ -56,3 +56,40 @@ test('fixed DOM example, opaque sandbox, no editing or automatic legacy executio
  await page.setViewportSize({width:360,height:800});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
  await s.getByRole('button',{name:'初期化'}).click();await expect(s.locator('iframe')).toHaveCount(0);
 });
+
+test('fixed frame cannot modify synthetic learner history or load blocked image',async({page})=>{
+ let requests=0;await page.route('**/audit-probe',r=>{requests++;return r.fulfill({body:'test'});});
+ await open(page);
+ const stored=JSON.stringify({version:1,records:[]});
+ await page.evaluate(value=>localStorage.setItem('html5lv2.progress.v1',value),stored);
+ const s=page.locator('#LAB-02-dom');
+ await s.getByRole('button',{name:'実行',exact:true}).click();
+ const iframe=s.locator('iframe');
+ await expect(iframe).toHaveAttribute('sandbox','allow-scripts');
+ const frame=await iframe.contentFrame();
+ await frame.getByRole('button',{name:'Change'}).click();
+ await expect(s.getByRole('log')).toContainText('SecurityError');
+ const result=await page.frames().find(f=>f.parentFrame()===page.mainFrame()).evaluate(async()=>{
+  let blocked=false;try{parent.localStorage.setItem('html5lv2.progress.v1','changed');}catch(e){blocked=e.name==='SecurityError';}
+  const image=new Image();const settled=new Promise(resolve=>{image.onload=()=>resolve(false);image.onerror=()=>resolve(true);});
+  image.src='http://127.0.0.1:4173/audit-probe';document.body.append(image);
+  return {blocked,imageBlocked:await settled};
+ });
+ expect(result).toEqual({blocked:true,imageBlocked:true});
+ expect(requests).toBe(0);
+ expect(await page.evaluate(()=>localStorage.getItem('html5lv2.progress.v1'))).toBe(stored);
+ await s.getByRole('button',{name:'プレビューを閉じる'}).click();await expect(iframe).toHaveCount(0);
+});
+test('public lab presentation renders source as inert text',async({page})=>{
+ await open(page);
+ await page.evaluate(async({doc,data})=>{
+  const {renderLab}=await import('/playground/read-only.js');
+  data.examples['LAB-02-dom'].html='<img src="/audit-probe" onerror="window.auditExecuted=true">';
+  document.querySelector('main').replaceChildren(renderLab(doc,data).element);
+ },{doc,data});
+ await expect(page.locator('main')).toContainText('<img src="/audit-probe"');
+ await expect(page.locator('main iframe,main img,main textarea')).toHaveCount(0);
+ await expect(page.getByRole('button',{name:'実行',exact:true})).toHaveCount(0);
+ expect(await page.evaluate(()=>window.auditExecuted)).toBeUndefined();
+ await expect(page.locator('main')).toContainText('期待結果（実測ではありません）');
+});

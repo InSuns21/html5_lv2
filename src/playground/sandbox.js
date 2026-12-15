@@ -48,7 +48,7 @@ function frameMain(parentOrigin,runId,mode,limits,format){
   worker=new Worker(bootUrl);
   worker.addEventListener('message',e=>{
    const d=e.data;
-   if(!d||typeof d!=='object'||Object.keys(d).length!==3||d.runId!==runId||!['log','error','status','limit'].includes(d.kind)||typeof d.text!=='string'||d.text.length>limits.line)return;
+   if(!d||typeof d!=='object'||Object.keys(d).length!==3||!['runId','kind','text'].every(k=>Object.hasOwn(d,k))||d.runId!==runId||!['log','error','status','limit'].includes(d.kind)||typeof d.text!=='string'||d.text.length>limits.line)return;
    if(d.kind==='limit'){limited=true;cleanup();send({runId,kind:'limit',text:'ログ上限に達しました'},parentOrigin);}
    else relay(d.kind,d.text);
   });
@@ -69,7 +69,7 @@ function frameMain(parentOrigin,runId,mode,limits,format){
   if(e.source!==parent||e.origin!==parentOrigin||!d||d.runId!==runId||d.kind!=='start'||!d.source)return;
   window.removeEventListener('message',receive);
   try{
-   if(Object.keys(d.source).length!==3||!['html','css','js'].every(k=>typeof d.source[k]==='string'&&d.source[k].length<=limits.source))throw new TypeError('ソース形式が不正です');
+   if(Object.keys(d.source).length!==3||!['html','css','js'].every(k=>Object.hasOwn(d.source,k)&&typeof d.source[k]==='string'&&d.source[k].length<=limits.source&&new TextEncoder().encode(d.source[k]).length<=limits.source))throw new TypeError('ソース形式が不正です');
    if(mode==='worker')runWorker(d.source);else runDom(d.source);
   }catch(e){relay('error',format(e));}
  }
@@ -78,7 +78,7 @@ function frameMain(parentOrigin,runId,mode,limits,format){
  relay('ready');
 }
 export function createRunner({mount,mode,source,onEvent}){
- if(!isLoopback(location.origin))throw new Error('安全監査前のためローカル専用です');
+ if(!isLoopback(location.origin))throw new Error('安全上の理由によりローカル専用です');
  const normalized=normalizeSource(mode,source);
  const runId=Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
  const iframe=document.createElement('iframe');
