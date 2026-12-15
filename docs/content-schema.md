@@ -1,0 +1,24 @@
+# 教材データ契約 v1
+
+Node.js 22以上。 `npm test` は契約の回帰テスト、`npm run validate` は計画と実教材の整合、`npm run build:index` は内部索引（.build/index.json）生成。公開用distはINFRA-PAGESで別途作る。データ検証は仕様や正答の正しさ・ブラウザの動作確認を代替しない。
+
+共通: id（タスクID）、kind（lesson/reference/quiz/lab/cheatsheet/mock）、title、status（draft/verified）、scope（公式小項目ID配列）、prerequisites（関連教材ID配列）、sources（{id,title,url,checked}）。安定IDは文書内要素も含め全教材で一意。出典の日付はYYYY-MM-DD、HTTPS。将来の計画IDへのリンクは開発段階で許容するが公開監査では解決必須。未完成教材は索引に入らない。
+
+|種別|パス|本文|
+|---|---|---|
+|lesson|content/days/NN.json|sections|
+|reference|content/reference/2.x.y.json|sections|
+|cheatsheet|content/cheatsheets/2.x.y.json|sections|
+|quiz|content/questions/NN.json|questions（10問以上）|
+|mock|content/mocks/A.json 等|questions（45問）、minutes:80|
+|lab|content/labs/NN/index.json|examples、同ディレクトリの実ソース|
+
+sections: [{id,title,blocks}]。block.type は paragraph/note（text）、list（items）、table（headers,rows）、diagram（text,alt）、code（language,code,context,任意labId）、labLink（text,labId）、cloze。blockのsourceIds・scopeDetailIdsは関連根拠を表す。
+
+clozeはCHEAT専用: {type:"cloze",id,prompt,answer,reason,scopeDetailIds,sourceIds,relatedIds,labId?}。promptは解答と独立した文章またはコード穴埋め。answerは隠す文字列。scope-detail.json の契約は {items:[{id,scope,...}]}（INFRA-SCOPEと共通）。任意HTMLを解答として埋め込まない。
+
+questions: {id,kind,stem,scope,sourceIds,code?,context?,testId?}。single/multiple/codeは options:[{id,text}],correct:[optionId],rationales:{optionId:理由}。shortは acceptedAnswers:[文字列],normalization:説明,explanation:理由。codeは択一コード読解、複数選択コード読解はmultiple+code。任意コードを実行して採点しない。
+
+examples: {id,mode,source:{js:"example.js"},expected:{...},context,requirements:[],reset,sourceRefs:[],test:{method,status,evidence?}}。modeはworker/iframe/local/device/legacy。test.statusはpending/passed/manual/unavailable。legacyは現代ブラウザで実行済としない。expectedは観測種別ごとのデータ（後続PLAYGROUNDで具体化）。ソースのパスはラボディレクトリ内の相対パス。
+
+公開前に全リンク、公式明細の本文証拠、ラボの実測、問題の正答、UIとセキュリティをAUDIT計画で別途確認する。
