@@ -1,6 +1,6 @@
 # INFRA-SCHEMA スキーマ・ビルド・検証
 
-状態: 未着手
+状態: 着手中（2026-12-16 JST）
 成果物: `scripts/validate.mjs`
 依存: なし
 対象: 横断/総合
