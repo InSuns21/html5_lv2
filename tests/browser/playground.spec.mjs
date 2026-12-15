@@ -18,7 +18,7 @@ test('worker edit, asynchronous logs, isolation, reset and navigation',async({pa
  await expect(log).toBeEmpty();await expect(editor).toBeEditable();
  await editor.fill('console.log(typeof document,self.origin,typeof localStorage); const o={};o.self=o;console.log(o,NaN,undefined,-0,1n);Promise.resolve().then(()=>console.log("async"));fetch("http://127.0.0.1:4173/private-probe").then(()=>console.log("unexpected"),()=>console.log("blocked"));');
  await s.getByRole('button',{name:'実行',exact:true}).click();
- await expect(log).toContainText('undefined "null" undefined',{timeout:8000});
+ await expect(log).toContainText('"undefined" "null" "undefined"',{timeout:8000});
  await expect(log).toContainText('[Circular]');
  await expect(log).toContainText('NaN undefined -0 1n');
  await expect(log).toContainText('"async"');await expect(log).toContainText('"blocked"');expect(requested).toBe(0);
