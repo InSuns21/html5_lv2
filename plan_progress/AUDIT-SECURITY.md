@@ -1,6 +1,6 @@
 # AUDIT-SECURITY 実行環境の脅威検証
 
-状態: 未着手
+状態: 進行中（2026-12-16 JST）
 成果物: `audit/security.md`
 依存: INFRA-PLAYGROUND, INFRA-FIXTURES
 対象: 横断/総合
