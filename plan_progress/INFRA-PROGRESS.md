@@ -1,6 +1,6 @@
 # INFRA-PROGRESS 進捗・チートシート復習履歴
 
-状態: 未着手
+状態: 進行中（2026-12-16 JST）
 成果物: `src/progress/`
 依存: INFRA-SHELL
 対象: 横断/総合
