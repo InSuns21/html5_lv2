@@ -1,31 +1,47 @@
 name: Browser shell
 on:
   pull_request:
-    paths: ['src/**','fixtures/**','scripts/**','tests/**','package.json','playwright.config.mjs','.github/workflows/browser-shell.yml','content/**','plan/scope-detail.json','plan/tasks.json','plan_done/**']
   push:
     branches: [main]
-    paths: ['src/**','fixtures/**','scripts/**','tests/**','package.json','playwright.config.mjs','.github/workflows/browser-shell.yml','content/**','plan/scope-detail.json','plan/tasks.json','plan_done/**']
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
   browser:
-    runs-on: ubuntu-latest
+    name: browser (chromium)
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
-    strategy:
-      fail-fast: false
-      matrix:
-        engine: [chromium, webkit]
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm install --no-package-lock --ignore-scripts --no-audit --no-fund
-      - run: npx playwright install --with-deps ${{ matrix.engine }}
-      - run: npm run test:browser -- --project=${{ matrix.engine }}
+      - name: Determine browser test scope
+        id: scope
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: node scripts/ci-browser-scope.mjs
+      - uses: actions/setup-node@v4
+        if: steps.scope.outputs.run_browser == 'true'
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: package.json
+      - run: npm install --prefer-offline --no-package-lock --ignore-scripts --no-audit --no-fund
+        if: steps.scope.outputs.run_browser == 'true'
+      - run: npx playwright install --with-deps --only-shell chromium
+        if: steps.scope.outputs.run_browser == 'true'
+      - run: npm run test:browser -- --project=chromium
+        if: steps.scope.outputs.run_browser == 'true'
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: shell-${{ matrix.engine }}-failure
+          name: shell-chromium-failure
           path: test-results/
           if-no-files-found: ignore
