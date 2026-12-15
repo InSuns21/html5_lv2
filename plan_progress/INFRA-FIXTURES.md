@@ -1,6 +1,6 @@
 # INFRA-FIXTURES ローカル2オリジン通信実験
 
-状態: 未着手
+状態: 着手中（2026-12-16 JST）
 成果物: `fixtures/`
 依存: INFRA-SCHEMA
 対象: 横断/総合
