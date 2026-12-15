@@ -1,6 +1,6 @@
 # INFRA-PLAYGROUND 隔離実行・編集UI
 
-状態: 未着手
+状態: 着手中（2026-12-16 JST）
 成果物: `src/playground/`
 依存: INFRA-SCHEMA, INFRA-SHELL
 対象: 横断/総合
