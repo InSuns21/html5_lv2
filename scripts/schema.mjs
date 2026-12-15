@@ -48,7 +48,7 @@ export function validateCorpus({tasks, coverage, details = null, documents, stat
       detailMap.set(d.id, d.scope);
     }
   }
-  const allIds = new Set(), docIds = new Set(), links = [];
+  const allIds = new Set(), labIds = new Set(), docIds = new Set(), links = [];
   const register = (key, at) => {
     check(id(key) && !allIds.has(key), at, 'invalid or duplicate stable ID ' + key);
     allIds.add(key);
@@ -146,7 +146,7 @@ export function validateCorpus({tasks, coverage, details = null, documents, stat
         check(Array.isArray(item.scope)&&item.scope.length>0,p,'question scope required');
         refs(item.sourceIds,p,sources);
         if (item.testId !== undefined) related([item.testId],p,true,true);
-        if (item.code !== undefined) check(str(item.code)&&str(item.context),p,'code context required');
+        if (item.code !== undefined || item.kind === 'code') check(str(item.code)&&str(item.context),p,'code context required');
         if (item.kind==='short') {
           const a=list(item.acceptedAnswers,p,true); a.forEach(x=>check(str(x),p,'accepted answer must be text'));
           unique(a,p); check(str(item.normalization)&&str(item.explanation),p,'normalization and explanation required');
@@ -167,7 +167,7 @@ export function validateCorpus({tasks, coverage, details = null, documents, stat
       check(examples.length >= (t?.targetExamples ?? 1),at,'insufficient examples');
       for (const e of examples) {
         if (!obj(e)) { check(false,at,'invalid example'); continue; }
-        register(e.id,at);
+        register(e.id,at); labIds.add(e.id);
         check(['worker','iframe','local','device','legacy'].includes(e.mode),e.id,'invalid execution mode');
         check(obj(e.source) && Object.keys(e.source).length > 0,e.id,'source path map required');
         for (const path of Object.values(e.source || {})) {
@@ -186,7 +186,7 @@ export function validateCorpus({tasks, coverage, details = null, documents, stat
   for (const t of taskMap.values()) if (states[t.id]==='plan_done' && docKinds.has(t.kind)) check(docIds.has(t.id),t.id,'completed document missing');
   for (const {key,at,labOnly} of links) {
     const target = taskMap.get(key);
-    check((target && docKinds.has(target.kind) && (!labOnly || target.kind==='lab')) || (allIds.has(key) && (!labOnly || key.startsWith('LAB-'))),at,'unknown link ' + key);
+    check((target && docKinds.has(target.kind) && (!labOnly || target.kind==='lab')) || (allIds.has(key) && (!labOnly || labIds.has(key))),at,'unknown link ' + key);
   }
   return errors;
 }

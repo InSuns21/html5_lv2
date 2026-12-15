@@ -20,3 +20,23 @@ for(const [name,change,pattern] of [
  ['cycle',c=>{c.tasks[0].dependencies=['LAB-02'];c.tasks[1].dependencies=['CHEAT-2.1.1'];},/dependency cycle/],
  ['invalid date',c=>c.documents[0].sources[0].checked='2026-02-30',/invalid source checked date/],
  ]) test(name,()=>{const c=make();change(c);assert.match(validateCorpus(c).join('\n'),pattern);});
+
+test('valid and invalid quiz answers',()=>{
+ const c=make();
+ c.tasks.push({id:'QUIZ-01',kind:'quiz',title:'練習',asset:'content/questions/01.json',dependencies:[],minQuestions:1});
+ c.states['QUIZ-01']='plan';
+ const question={id:'QUIZ-01-q1',kind:'multiple',stem:'正しいもの',scope:['2.1.1'],sourceIds:['ecma'],options:[{id:'a',text:'A'},{id:'b',text:'B'}],correct:['a','b'],rationales:{a:'理由A',b:'理由B'}};
+ c.documents.push({id:'QUIZ-01',kind:'quiz',title:'練習',scope:[],status:'draft',prerequisites:[],sources:c.documents[0].sources,questions:[question]});
+ assert.deepEqual(validateCorpus(c),[]);
+ question.correct=['z']; assert.match(validateCorpus(c).join('\n'),/unknown correct option/);
+ question.correct=['a']; delete question.rationales.b; assert.match(validateCorpus(c).join('\n'),/option and rationale/);
+});
+test('lab path and legacy status',()=>{
+ const c=make(), e={id:'LAB-02-e1',mode:'legacy',source:{js:'example.js'},context:'historical',reset:'none',expected:{note:'historical'},requirements:[],sourceRefs:['ecma'],test:{method:'spec review',status:'unavailable',evidence:'not supported'}};
+ c.files=new Set(['content/labs/02/example.js']);
+ c.documents.push({id:'LAB-02',kind:'lab',title:'実験',scope:[],status:'verified',prerequisites:[],sources:c.documents[0].sources,examples:[e]});
+ assert.deepEqual(validateCorpus(c),[]);
+ e.source.js='../outside.js'; e.test.status='passed';
+ const errors=validateCorpus(c).join('\n');
+ assert.match(errors,/unsafe source path/); assert.match(errors,/legacy must not/);
+});

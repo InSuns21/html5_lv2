@@ -1,8 +1,8 @@
 import { readFile, readdir, stat } from 'node:fs/promises';
-import { resolve, relative } from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { resolve } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { validateCorpus } from './schema.mjs';
-const root = resolve(new URL('..', import.meta.url).pathname);
+const root = fileURLToPath(new URL('..', import.meta.url));
 const read = async path => JSON.parse(await readFile(resolve(root,path),'utf8'));
 const exists = async path => { try { return (await stat(resolve(root,path))).isFile(); } catch(e) { if(e.code==='ENOENT') return false; throw e; } };
 export async function loadCorpus() {
