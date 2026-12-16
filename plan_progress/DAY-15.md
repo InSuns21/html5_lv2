@@ -1,6 +1,6 @@
 # DAY-15 Window・ダイアログ・タイマー
 
-状態: 未着手
+状態: 進行中（2026-12-16 20:41:55 JST、ChatGPT）
 成果物: `content/days/15.json`
 依存: INFRA-SCHEMA
 対象: 2.2.3
