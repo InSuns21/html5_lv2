@@ -1,0 +1,626 @@
+{
+  "id": "DAY-04",
+  "kind": "lesson",
+  "title": "制御文・配列",
+  "status": "draft",
+  "scope": [
+    "2.1.1"
+  ],
+  "prerequisites": [
+    "DAY-02",
+    "DAY-03"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-statements",
+      "title": "ECMA-262 (2025) §14 Statements and Declarations",
+      "url": "https://tc39.es/ecma262/2025/multipage/ecmascript-language-statements-and-declarations.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-array",
+      "title": "ECMA-262 (2025) §23 Indexed Collections",
+      "url": "https://tc39.es/ecma262/2025/multipage/indexed-collections.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-array-object",
+      "title": "ECMA-262 (2025) §10.4.2 Array Exotic Objects",
+      "url": "https://tc39.es/ecma262/2025/multipage/ordinary-and-exotic-objects-behaviours.html#sec-array-exotic-objects",
+      "checked": "2026-12-16"
+    }
+  ],
+  "sections": [
+    {
+      "id": "DAY-04-s1",
+      "title": "条件によって実行経路を選ぶ",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "同じプログラムでも入力によって実行する文が変わります。制御文はその実行順序を決める構文です。値と型、比較演算子、真偽値への変換（DAY-02・03）を前提に、次に実行される文を一つずつ追います。",
+          "sourceIds": [
+            "ecma-statements"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-control"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "if は条件式を真偽値に変換し、true なら直後の文、false なら else 側の文を実行します。else if は else の中に別の if を置いた形です。条件を上から調べ、最初に成立した分岐だけを実行します。波括弧で複数の文をまとめるブロックにすると、どこまでが分岐の対象か明確になります。",
+          "sourceIds": [
+            "ecma-statements"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-control"
+          ]
+        },
+        {
+          "type": "diagram",
+          "text": "条件1 ─ true → 処理A ─┐\n  │ false            │\n条件2 ─ true → 処理B ─┤\n  │ false            │\n処理C ──────────────┘\n          ↓\n      次の文",
+          "alt": "条件1が真なら処理A、偽の場合だけ条件2を評価し、真なら処理B、それ以外は処理C。どの経路も分岐の後に合流します。",
+          "sourceIds": [
+            "ecma-statements"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-control"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "独立した classic script 相当の関数本体（strict mode）。各例は新しい実行環境で実行します。",
+          "code": "\"use strict\";\nconst score = 80;\nlet rank;\nif (score >= 80) {\n  rank = \"A\";\n} else if (score >= 60) {\n  rank = \"B\";\n} else {\n  rank = \"C\";\n}\nconsole.log(rank); // \"A\"\nif (\"0\") console.log(\"文字列は真\");\nif (0) console.log(\"ここは実行されない\");",
+          "sourceIds": [
+            "ecma-statements"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-control"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "score を 60、59 に変えるとそれぞれ B、C になります。条件を score >= 60 から先に調べると 80 も B になります。条件の順序は結果に影響します。"
+        }
+      ]
+    },
+    {
+      "id": "DAY-04-s2",
+      "title": "switch と fall-through",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "switch は括弧内の式を一度評価し、case の式と厳密等価（=== と同じ判定）で比較します。一致した case から文を実行します。どの case も一致しなければ default があればそこから実行し、なければ switch の後へ移ります。",
+          "sourceIds": [
+            "ecma-statements"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-control"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "一致した箇所から後続 case の文へそのまま進む動作をフォールスルー（fall-through）と呼びます。break は switch を抜けるため、各分岐を独立させたいなら末尾に置きます。default は最後に書くのが一般的ですが途中にも置けます。",
+          "sourceIds": [
+            "ecma-statements"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-control"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "独立した classic script 相当の関数本体（strict mode）。各例は新しい実行環境で実行します。",
+          "code": "\"use strict\";\nconst out = [];\nswitch (2) {\n  case \"2\": out.push(\"文字列\"); break;\n  case 2: out.push(\"数値\");\n  case 3: out.push(\"次の処理\"); break;\n  default: out.push(\"その他\");\n}\nconsole.log(out.join(\",\")); // \"数値,次の処理\"\nswitch (\"x\") {\n  case \"y\": console.log(\"Y\"); break;\n  default: console.log(\"既定\");\n}",
+          "sourceIds": [
+            "ecma-statements"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-control"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "case 2 の末尾に break を追加すると「数値」だけになります。case ごとに独立したブロックを作るには case 2: { ... break; } のように囲みます。同じ switch 内の case に同名の let を直接宣言すると構文エラーになることがあります。"
+        }
+      ]
+    },
+    {
+      "id": "DAY-04-s3",
+      "title": "繰り返しの入口と出口",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "ループとは同じ文を繰り返し実行する構造です。カウンターは反復回数や添字を表す変数です。for は初期化、条件判定、本体、更新の順で進み、その後は条件判定から繰り返します。while は条件を先に判定し、do...while は本体を少なくとも一度実行してから判定します。",
+          "sourceIds": [
+            "ecma-statements"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-control"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "構文",
+            "条件の判定",
+            "本体の最小回数"
+          ],
+          "rows": [
+            [
+              "for (初期化; 条件; 更新)",
+              "本体の前",
+              "0"
+            ],
+            [
+              "while (条件)",
+              "本体の前",
+              "0"
+            ],
+            [
+              "do { ... } while (条件);",
+              "本体の後",
+              "1"
+            ]
+          ],
+          "sourceIds": [
+            "ecma-statements"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-control"
+          ]
+        },
+        {
+          "type": "diagram",
+          "text": "初期化 → 条件 ─ false → 終了\n           │ true\n           ↓\n          本体\n           ↓\n          更新 ──→ 条件",
+          "alt": "for は初期化後、条件が真なら本体と更新を繰り返し、偽なら終了します。",
+          "sourceIds": [
+            "ecma-statements"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-control"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "独立した classic script 相当の関数本体（strict mode）。各例は新しい実行環境で実行します。",
+          "code": "\"use strict\";\nlet sum = 0;\nfor (let i = 0; i < 4; i++) {\n  sum += i;\n}\nconsole.log(sum); // 6 (0+1+2+3)\nlet a = 0, b = 0;\nwhile (a < 0) { a++; }\ndo { b++; } while (b < 0);\nconsole.log(a, b); // 0, 1",
+          "sourceIds": [
+            "ecma-statements"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-control"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "i < 4 を i <= 4 にすると 4 も加算されて 10 になります。条件が永久に真になるコードは実行せず、終了条件と更新の向きを先に確認します。"
+        }
+      ]
+    },
+    {
+      "id": "DAY-04-s4",
+      "title": "break・continue と入れ子",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "break は最も内側のループまたは switch を終了します。continue は最も内側のループの残りの本体を飛ばし、次の反復へ進みます。for では更新式を経由して条件判定に戻り、while と do...while では条件判定へ進みます。",
+          "sourceIds": [
+            "ecma-statements"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-control"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "独立した classic script 相当の関数本体（strict mode）。各例は新しい実行環境で実行します。",
+          "code": "\"use strict\";\nconst seen = [];\nfor (let i = 0; i < 6; i++) {\n  if (i === 1) continue;\n  if (i === 4) break;\n  seen.push(i);\n}\nconsole.log(seen.join(\",\")); // \"0,2,3\"\nlet count = 0;\nfor (let i = 0; i < 3; i++) {\n  for (let j = 0; j < 3; j++) {\n    if (j === 1) break;\n    count++;\n  }\n}\nconsole.log(count); // 3",
+          "sourceIds": [
+            "ecma-statements"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-control"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "i",
+            "処理",
+            "seen の状態"
+          ],
+          "rows": [
+            [
+              "0",
+              "追加",
+              "[0]"
+            ],
+            [
+              "1",
+              "continue（更新は実行）",
+              "[0]"
+            ],
+            [
+              "2",
+              "追加",
+              "[0,2]"
+            ],
+            [
+              "3",
+              "追加",
+              "[0,2,3]"
+            ],
+            [
+              "4",
+              "break（ループ終了）",
+              "[0,2,3]"
+            ]
+          ],
+          "sourceIds": [
+            "ecma-statements"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-control"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "補足：ラベル outer: を外側のループの前に付けると、内側から break outer; で外側まで抜けられます。continue outer; は外側がループの場合に使用できます。"
+        }
+      ]
+    },
+    {
+      "id": "DAY-04-s5",
+      "title": "配列の生成・添字・length",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "配列は値を順序付きで扱うオブジェクトです。添字（インデックス）は通常 0 から始まります。Array は配列を作る組み込みコンストラクターです。配列リテラル [] で値を列挙する方法が一般的です。",
+          "sourceIds": [
+            "ecma-array",
+            "ecma-array-object"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-array"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "式",
+            "意味",
+            "length"
+          ],
+          "rows": [
+            [
+              "[10, 20]",
+              "値が2個",
+              "2"
+            ],
+            [
+              "new Array(3)",
+              "長さ3、添字の要素は未作成",
+              "3"
+            ],
+            [
+              "new Array(3, 4)",
+              "値3、4を格納",
+              "2"
+            ],
+            [
+              "Array.of(3)",
+              "値3を格納（ES2015以降）",
+              "1"
+            ]
+          ],
+          "sourceIds": [
+            "ecma-array",
+            "ecma-array-object"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-array"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "配列の length は要素が実際に存在する個数とは限りません。通常の配列では配列添字の最大値より大きく、添字へ代入すると必要に応じて伸びます。length に小さい非負整数を代入すると、範囲外になった通常の要素が削除されます。大きな値を代入すると未作成の添字が増えます。",
+          "sourceIds": [
+            "ecma-array",
+            "ecma-array-object"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-array"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "独立した classic script 相当の関数本体（strict mode）。各例は新しい実行環境で実行します。",
+          "code": "\"use strict\";\nconst a = [10, 20];\nconsole.log(a[0], a[1], a.length); // 10, 20, 2\na[4] = 50;\nconsole.log(a.length, 2 in a, 4 in a); // 5, false, true\na.length = 2;\nconsole.log(a.length, 4 in a); // 2, false\na.length = 4;\nconsole.log(a.length, 2 in a); // 4, false\nconsole.log(new Array(3).length, 0 in new Array(3)); // 3, false\nconsole.log(Array.of(3)[0], Array.isArray(a)); // 3, true",
+          "sourceIds": [
+            "ecma-array",
+            "ecma-array-object"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-array"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "通常の配列添字の範囲は 0 から 2^32−2 です。負の添字 a[-1] は末尾を指すのではなく文字列キー '-1' の通常プロパティです。length の許容範囲を外れる値の設定は RangeError になります。"
+        }
+      ]
+    },
+    {
+      "id": "DAY-04-s6",
+      "title": "疎配列と undefined は違う",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "疎配列（sparse array）とは、length の範囲内に要素が存在しない添字（穴）がある配列です。穴を読むと通常 undefined になりますが、undefined を明示的に格納した要素とは区別されます。in は継承したプロパティも含む存在判定なので、通常の配列で穴と要素を見分けるには Object.hasOwn(a, i) なども利用できます。",
+          "sourceIds": [
+            "ecma-array",
+            "ecma-array-object"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-array"
+          ]
+        },
+        {
+          "type": "diagram",
+          "text": "添字       0            1            2\na       [ 10   |      穴      | undefined ]\n存在       true         false        true\n読取       10           undefined    undefined\nlength = 3",
+          "alt": "配列には添字0の値10、添字1の穴、添字2の値undefinedがあり、長さは3です。穴とundefinedは読み取り結果が同じでも存在判定が異なります。",
+          "sourceIds": [
+            "ecma-array",
+            "ecma-array-object"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-array"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "独立した classic script 相当の関数本体（strict mode）。各例は新しい実行環境で実行します。",
+          "code": "\"use strict\";\nconst a = [10, , undefined];\nconsole.log(a.length, String(a[1]), String(a[2])); // 3, \"undefined\", \"undefined\"\nconsole.log(1 in a, 2 in a); // false, true\ndelete a[0];\nconsole.log(a.length, 0 in a); // 3, false\na[0] = undefined;\nconsole.log(0 in a); // true\nconst b = [1, 2, 3];\nb.splice(1, 1);\nconsole.log(b.length, b.join(\",\")); // 2, \"1,3\"",
+          "sourceIds": [
+            "ecma-array",
+            "ecma-array-object"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-array"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "delete は添字のプロパティを消すだけで、後続要素を前に詰めません。splice は通常、後続要素を移動して length も調整します。"
+        }
+      ]
+    },
+    {
+      "id": "DAY-04-s7",
+      "title": "for...in と値の反復",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "for...in（公式資料の表記は for/in）は列挙可能な文字列キーを反復する構文です。配列以外のオブジェクトにも使えます。配列では添字以外の独自プロパティや継承プロパティも対象になるため、配列の値を順番に扱う用途には通常向きません。for...of は反復可能なオブジェクトから値を順に取り出す ES2015 以降の構文です。",
+          "sourceIds": [
+            "ecma-statements"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-control"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "方法",
+            "取得するもの",
+            "通常の疎配列で穴を訪れるか"
+          ],
+          "rows": [
+            [
+              "for (let i=0; i<a.length; i++)",
+              "添字（値は a[i]）",
+              "はい"
+            ],
+            [
+              "for (const k in a)",
+              "列挙可能なキー（文字列）",
+              "いいえ（継承がなければ）"
+            ],
+            [
+              "for (const v of a)",
+              "値",
+              "はい（通常 undefined）"
+            ],
+            [
+              "a.forEach(fn)",
+              "コールバックへ値・添字・配列",
+              "いいえ（継承がなければ）"
+            ]
+          ],
+          "sourceIds": [
+            "ecma-statements"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-control"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "独立した classic script 相当の関数本体（strict mode）。各例は新しい実行環境で実行します。",
+          "code": "\"use strict\";\nconst a = [10, , 30];\na.label = \"追加\";\nconst keys = [];\nfor (const k in a) keys.push(k);\nconsole.log(keys.join(\",\"), typeof keys[0]); // \"0,2,label\", \"string\"\nconst values = [];\nfor (const v of a) values.push(String(v));\nconsole.log(values.join(\",\")); // \"10,undefined,30\"\nconst indices = [];\na.forEach((v, i) => indices.push(i));\nconsole.log(indices.join(\",\")); // \"0,2\"\nconst o = Object.create({inherited: 1});\no.own = 2;\nconsole.log(\"inherited\" in o, Object.keys(o).join(\",\")); // true, \"own\"\n",
+          "sourceIds": [
+            "ecma-statements"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-control"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "for...in は反復中のプロパティ変更や継承を含めると挙動が複雑になります。配列の値が目的なら for...of、添字が必要なら通常の for を選びます。forEach の関数は各要素で呼ばれるコールバックです。通常の break で forEach 自体を抜けることはできません。"
+        }
+      ]
+    },
+    {
+      "id": "DAY-04-s8",
+      "title": "多次元配列と変更の共有",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "多次元配列は配列の要素として別の配列を格納したものです。a[row][col] は最初に行の配列を取得し、次に列の要素を取得します。各行の長さが等しい必要はありません。",
+          "sourceIds": [
+            "ecma-array",
+            "ecma-array-object"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-array"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "独立した classic script 相当の関数本体（strict mode）。各例は新しい実行環境で実行します。",
+          "code": "\"use strict\";\nconst a = [[1, 2], [3, 4, 5]];\nconsole.log(a.length, a[1].length, a[1][2]); // 2, 3, 5\nlet sum = 0;\nfor (const row of a) {\n  for (const value of row) sum += value;\n}\nconsole.log(sum); // 15\nconst shared = Array(2).fill([0, 0]);\nshared[0][0] = 7;\nconsole.log(shared[1][0], shared[0] === shared[1]); // 7, true\nconst separate = Array.from({length: 2}, () => [0, 0]);\nseparate[0][0] = 7;\nconsole.log(separate[1][0], separate[0] === separate[1]); // 0, false",
+          "sourceIds": [
+            "ecma-array",
+            "ecma-array-object"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-array"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "fill は引数の値を各要素に設定するため、配列を渡すと同じ内側の配列を複数箇所が参照します。Array.from の第2引数は各要素を作る関数です。各呼び出しで新しい配列を返せば行ごとに独立します。アロー関数（=>）は短い関数の記法です。",
+          "sourceIds": [
+            "ecma-array",
+            "ecma-array-object"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-array"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "存在しない行 a[2] は通常 undefined です。さらに a[2][0] を評価すると undefined からプロパティを読もうとして TypeError になるため、外側の添字も確認します。"
+        }
+      ]
+    },
+    {
+      "id": "DAY-04-s9",
+      "title": "例外：通常の経路から抜ける",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "例外は通常の実行経路を中断してエラー等を伝える仕組みです。throw は値を例外として送出します。try の中で例外が発生すると、残りの try 本体を飛ばし、対応する catch があれば受け取ります。Error オブジェクトは名前やメッセージを持ち、原因の記録に適します。finally は try と catch の終了時に実行され、後片付けに使います。",
+          "sourceIds": [
+            "ecma-statements"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-control"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "独立した classic script 相当の関数本体（strict mode）。各例は新しい実行環境で実行します。",
+          "code": "\"use strict\";\nconst log = [];\ntry {\n  log.push(\"開始\");\n  throw new Error(\"失敗\");\n  log.push(\"未実行\");\n} catch (e) {\n  log.push(e.message);\n} finally {\n  log.push(\"後片付け\");\n}\nlog.push(\"再開\");\nconsole.log(log.join(\",\")); // \"開始,失敗,後片付け,再開\"\nfunction f() {\n  try { return 1; } finally { return 2; }\n}\nconsole.log(f()); // 2",
+          "sourceIds": [
+            "ecma-statements"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-control"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "finally が通常終了すれば、元の return や例外はそのまま伝わります。finally 自身が return や throw で終了すると元の結果を上書きするため、通常は finally 内で return しないようにします。catch はその try 内で実行された処理から伝わった例外を捕捉しますが、後から別のイベントやタイマーで起こる例外までは捕捉しません（非同期処理は DAY-09・10）。",
+          "sourceIds": [
+            "ecma-statements"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-control"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "throw を削除すると「未実行」も追加され、catch だけが省略されます。try の中で発生する例外と、ソース全体の構文エラーを混同しないようにします。"
+        }
+      ]
+    },
+    {
+      "id": "DAY-04-s10",
+      "title": "実行結果から理由を説明する",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "コードを読む際は、初期値・条件・現在の添字・要素の存在・更新・終了理由を表にして追います。配列を扱う場合は length と実在要素の数を区別し、例外時は実行されない文を確認します。",
+          "sourceIds": [
+            "ecma-statements"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-control"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "確認したい点",
+            "使う知識"
+          ],
+          "rows": [
+            [
+              "for の最後の添字",
+              "条件と更新の順序"
+            ],
+            [
+              "switch の後続処理",
+              "厳密等価と break"
+            ],
+            [
+              "疎配列の空欄",
+              "length と存在判定"
+            ],
+            [
+              "for...in の取得値",
+              "キーと値の区別"
+            ],
+            [
+              "finally の実行",
+              "通常終了・例外・return"
+            ]
+          ],
+          "sourceIds": [
+            "ecma-statements"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-control"
+          ]
+        },
+        {
+          "type": "labLink",
+          "labId": "LAB-04",
+          "text": "関連実験：制御文・配列（未完成の場合は計画ページを表示）"
+        },
+        {
+          "type": "note",
+          "text": "QUIZ-04 でコードを読む練習、REF-2.1.1 で構文や API の復習を行います。次の DAY-05 では String、Date、RegExp、JSON などを学びます。"
+        }
+      ]
+    }
+  ]
+}
