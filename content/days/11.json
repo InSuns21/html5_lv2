@@ -1,0 +1,810 @@
+{
+  "id": "DAY-11",
+  "kind": "lesson",
+  "title": "DOMツリー・要素操作",
+  "status": "verified",
+  "scope": [
+    "2.2.2"
+  ],
+  "prerequisites": [
+    "DAY-01",
+    "DAY-02",
+    "DAY-04"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "dom-nodes",
+      "title": "WHATWG DOM Standard §4 Nodes",
+      "url": "https://dom.spec.whatwg.org/#nodes",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "html-markup",
+      "title": "WHATWG HTML Standard: innerHTML",
+      "url": "https://html.spec.whatwg.org/multipage/dynamic-markup-insertion.html#the-innerhtml-property",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "html-hidden",
+      "title": "WHATWG HTML Standard §6.1 The hidden attribute",
+      "url": "https://html.spec.whatwg.org/multipage/interaction.html#the-hidden-attribute",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "cssom",
+      "title": "CSS Object Model (CSSOM) Module Level 1",
+      "url": "https://drafts.csswg.org/cssom/#the-elementcssinlinestyle-mixin",
+      "checked": "2026-12-16"
+    }
+  ],
+  "sections": [
+    {
+      "id": "DAY-11-s1",
+      "title": "HTML文書を木構造として扱う",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "HTMLに書かれた要素の内容をJavaScriptで変更するとき、どこを探し、何を書き換えればよいのでしょうか。この講義では、文書内の位置をノードの親子関係で把握し、属性・内容・構造・表示を別々に変更します。",
+          "sourceIds": [
+            "official-v25",
+            "dom-nodes",
+            "html-markup",
+            "html-hidden",
+            "cssom"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-tree",
+            "2.2.2-mutation",
+            "2.2.2-attributes",
+            "2.2.2-content",
+            "2.2.2-visibility"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "DOM（Document Object Model）は、文書をノードの木構造として扱うためのモデルです。HTMLの文字列そのものではなく、解析されたDocument、Element（要素）、Text（テキスト）、Comment（コメント）などのノードを操作します。タグに対応する要素はノードの一種ですが、すべてのノードが要素ではありません。",
+          "sourceIds": [
+            "dom-nodes"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-tree"
+          ]
+        },
+        {
+          "type": "diagram",
+          "text": "Document\n└─ html (Element)\n   └─ body (Element)\n      └─ section#panel (Element)\n         ├─ #text「前」\n         ├─ span#tag (Element)\n         │  └─ #text「中」\n         ├─ #comment「note」\n         └─ #text「後」",
+          "alt": "sectionにはテキスト2個、span要素1個、コメント1個の計4個の直接の子ノードがあります。spanの中には別のテキストノードがあります。headなどは省略しています。",
+          "sourceIds": [
+            "dom-nodes"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-tree"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "種類",
+            "例",
+            "nodeType"
+          ],
+          "rows": [
+            [
+              "Document",
+              "document",
+              "9"
+            ],
+            [
+              "Element",
+              "section、span",
+              "1"
+            ],
+            [
+              "Text",
+              "要素内の文字列・空白",
+              "3"
+            ],
+            [
+              "Comment",
+              "HTMLコメント",
+              "8"
+            ]
+          ],
+          "sourceIds": [
+            "dom-nodes"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-tree"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "属性は要素に関連付けられる名前と値です。たとえばid=\"panel\"はsectionの属性で、sectionの子ノードとしてchildNodesに並ぶわけではありません。DOMは実行中に変化し、元のHTMLファイルを書き換える処理ではありません。",
+          "sourceIds": [
+            "dom-nodes"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-tree",
+            "2.2.2-attributes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-11-s2",
+      "title": "IDで取得し、親子関係を読む",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "document.getElementById(id) は指定されたIDの要素を返します。該当要素がなければnullです。IDは文書内で一意に付けるのが原則です。要素がまだ解析・挿入されていない場合も取得できないため、対象のHTMLが存在する時点で呼び出します。",
+          "sourceIds": [
+            "dom-nodes"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-tree"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "各実験では、document.implementation.createHTMLDocument()で表示中の学習サイトとは別のHTML文書を作ります。body.innerHTMLへの固定文字列の代入は実験用のHTMLを解析して子ノードを作る準備です。innerHTMLとtextContentの違いは後の節で詳しく扱います。",
+          "sourceIds": [
+            "dom-nodes",
+            "html-markup"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-tree",
+            "2.2.2-content"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "\"use strict\";\nconst doc = document.implementation.createHTMLDocument();\ndoc.body.innerHTML = '<section id=\"panel\"><span id=\"tag\">中</span></section>';\nconst panel = doc.getElementById('panel');\nconst tag = doc.getElementById('tag');\nconsole.log(panel.tagName);\nconsole.log(String(tag.parentNode === panel));\nconsole.log(String(doc.getElementById('missing')));",
+          "context": "独立したブラウザclassic script（strict mode）。必要なHTMLをコード内で作成します。ログを予測してから実行してください。",
+          "labId": "LAB-11",
+          "sourceIds": [
+            "dom-nodes",
+            "html-markup"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-tree"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "SECTION、true、nullです。HTML文書内のHTML要素のtagNameは大文字になります。parentNodeは親ノードを返し、親がないとnullです。parentElementは親が要素である場合だけその要素を返します。",
+          "sourceIds": [
+            "dom-nodes"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-tree"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "プロパティ",
+            "対象",
+            "結果"
+          ],
+          "rows": [
+            [
+              "parentNode",
+              "親ノード",
+              "Nodeまたはnull"
+            ],
+            [
+              "parentElement",
+              "親の要素",
+              "Elementまたはnull"
+            ],
+            [
+              "children",
+              "直接の子要素だけ",
+              "HTMLCollection（ライブ）"
+            ],
+            [
+              "childNodes",
+              "直接の子ノードすべて",
+              "NodeList（ライブ）"
+            ],
+            [
+              "firstChild",
+              "最初の子ノード",
+              "Nodeまたはnull"
+            ],
+            [
+              "firstElementChild",
+              "最初の子要素",
+              "Elementまたはnull"
+            ]
+          ],
+          "sourceIds": [
+            "dom-nodes"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-tree"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "\"use strict\";\nconst doc = document.implementation.createHTMLDocument();\ndoc.body.innerHTML = '<section id=\"panel\">前<span>中</span><!--note-->後</section>';\nconst panel = doc.getElementById('panel');\nconsole.log(panel.children.length + '/' + panel.childNodes.length);\nconsole.log(panel.firstChild.nodeType + '/' + panel.childNodes[2].nodeType);\nconsole.log(panel.firstElementChild.tagName);\nconsole.log(panel.textContent);",
+          "context": "独立したブラウザclassic script（strict mode）。必要なHTMLをコード内で作成します。ログを予測してから実行してください。",
+          "labId": "LAB-11",
+          "sourceIds": [
+            "dom-nodes",
+            "html-markup"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-tree",
+            "2.2.2-content"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "childrenはspanだけなので1、childNodesは文字列・span・コメント・文字列の4つです。spanの中のテキストはsectionの直接の子ではありません。firstChildはText、firstElementChildはspanです。textContentは要素内のテキストを連結し、コメントは含めません。HTMLを改行・字下げすると空白のTextノードが増えることもあります。",
+          "sourceIds": [
+            "dom-nodes"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-tree",
+            "2.2.2-content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-11-s3",
+      "title": "取得したコレクションが変わる条件",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "ライブコレクションとは、取得後のDOM変更を参照中のコレクションにも反映するものです。childrenとchildNodesはライブです。NodeListという型名だけからライブか静的かを判断してはいけません。次のDAY-12で扱うquerySelectorAll()のNodeListは静的です。",
+          "sourceIds": [
+            "dom-nodes"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-tree"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "\"use strict\";\nconst doc = document.implementation.createHTMLDocument();\ndoc.body.innerHTML = '<ul id=\"list\"><li>A</li><li>B</li></ul>';\nconst list = doc.getElementById('list');\nconst elements = list.children;\nconst nodes = list.childNodes;\nconst first = elements[0];\nlist.removeChild(first);\nconsole.log(elements.length + '/' + nodes.length);\nconsole.log(elements[0].textContent);\nconsole.log(String(first.parentNode));",
+          "context": "独立したブラウザclassic script（strict mode）。必要なHTMLをコード内で作成します。ログを予測してから実行してください。",
+          "labId": "LAB-11",
+          "sourceIds": [
+            "dom-nodes",
+            "html-markup"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-tree",
+            "2.2.2-mutation"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "removeChildは指定した子を親から取り除きます。取得済みのelementsとnodesも1件に変化し、0番目がBに変わります。変数firstは元のAの要素を指したままですが、その親はnullです。ライブコレクションを順に削除するとインデックスがずれるため、すべて削除するときは先頭を繰り返し削除するか、Array.fromで固定した配列を用います。",
+          "sourceIds": [
+            "dom-nodes"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-tree",
+            "2.2.2-mutation"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "コレクションのlengthは取得時点の値ではなく、読む時点の値です。固定した配列に変換しても要素オブジェクトのコピーは作られません。",
+          "sourceIds": [
+            "dom-nodes"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-tree"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-11-s4",
+      "title": "属性の値と存在を区別する",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "getAttribute(name)は属性の文字列値を返し、属性がなければnullです。hasAttribute(name)は存在するかを真偽値で返すため、値が空文字列でもtrueになります。setAttribute(name, value)は属性を追加または更新し、removeAttribute(name)は属性を取り除きます。",
+          "sourceIds": [
+            "dom-nodes"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-attributes"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "\"use strict\";\nconst item = document.createElement('div');\nconsole.log(String(item.getAttribute('data-code')));\nitem.setAttribute('data-code', '');\nconsole.log(String(item.hasAttribute('data-code')));\nconsole.log(JSON.stringify(item.getAttribute('data-code')));\nitem.setAttribute('data-code', 'A1');\nconsole.log(item.getAttribute('data-code'));\nitem.removeAttribute('data-code');\nconsole.log(String(item.hasAttribute('data-code')));",
+          "context": "独立したブラウザclassic script（strict mode）。必要なHTMLをコード内で作成します。ログを予測してから実行してください。",
+          "labId": "LAB-11",
+          "sourceIds": [
+            "dom-nodes"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-attributes",
+            "2.2.2-mutation"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "属性がない状態はnull、値が空の属性は空文字列です。getAttributeだけで真偽を判定すると区別できない場合があります。属性の有無が必要ならhasAttributeを使います。",
+          "sourceIds": [
+            "dom-nodes"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-attributes"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "document.createAttribute(name)はAttrオブジェクトを生成します。生成直後はまだ要素に付いていません。valueを設定し、要素のsetAttributeNode(attr)で取り付けます。通常は直接setAttributeを使えば足りますが、createAttributeは試験の重要技術要素です。",
+          "sourceIds": [
+            "dom-nodes",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-attributes"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "\"use strict\";\nconst item = document.createElement('div');\nconst attr = document.createAttribute('data-zone');\nattr.value = 'east';\nconsole.log(String(item.hasAttribute('data-zone')));\nitem.setAttributeNode(attr);\nconsole.log(item.getAttribute('data-zone'));\nconsole.log(String(attr.ownerElement === item));\nitem.removeAttribute('data-zone');\nconsole.log(String(attr.ownerElement));",
+          "context": "独立したブラウザclassic script（strict mode）。必要なHTMLをコード内で作成します。ログを予測してから実行してください。",
+          "labId": "LAB-11",
+          "sourceIds": [
+            "dom-nodes"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-attributes"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "属性オブジェクトを作っただけでは要素に付きません。setAttributeNode後はownerElementがitemになり、removeAttribute後はnullです。idのように属性を反映するDOMプロパティもありますが、すべてのプロパティと属性が常に同じとは限りません。フォームのvalueなどの違いはDAY-12で扱います。",
+          "sourceIds": [
+            "dom-nodes"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-attributes"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "目的",
+            "API",
+            "戻り値・注意"
+          ],
+          "rows": [
+            [
+              "値を取得",
+              "getAttribute(name)",
+              "文字列またはnull"
+            ],
+            [
+              "存在確認",
+              "hasAttribute(name)",
+              "boolean"
+            ],
+            [
+              "追加・更新",
+              "setAttribute(name, value)",
+              "値は文字列として扱う"
+            ],
+            [
+              "削除",
+              "removeAttribute(name)",
+              "存在しなくても通常は例外なし"
+            ],
+            [
+              "Attrを作る",
+              "document.createAttribute(name)",
+              "未取り付けのAttr"
+            ],
+            [
+              "Attrを付ける",
+              "setAttributeNode(attr)",
+              "置換前のAttrまたはnull"
+            ]
+          ],
+          "sourceIds": [
+            "dom-nodes"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-attributes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-11-s5",
+      "title": "ノードを生成して位置を指定する",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "document.createElement(name)は指定した名前の要素を生成します。この時点では表示中の文書の木に挿入されていません。親のappendChild(node)で末尾に、insertBefore(node, referenceNode)で参照ノードの直前に挿入できます。参照ノードがnullなら末尾に挿入します。",
+          "sourceIds": [
+            "dom-nodes"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-mutation"
+          ]
+        },
+        {
+          "type": "diagram",
+          "text": "挿入前: ul\n         ├─ li A\n         └─ li C\ninsertBefore(B, C)\n挿入後: ul\n         ├─ li A\n         ├─ li B\n         └─ li C",
+          "alt": "BをCの直前に挿入すると、A、B、Cの順になります。",
+          "sourceIds": [
+            "dom-nodes"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-mutation"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "\"use strict\";\nconst doc = document.implementation.createHTMLDocument();\ndoc.body.innerHTML = '<ul id=\"list\"><li>A</li><li>C</li></ul>';\nconst list = doc.getElementById('list');\nconst b = doc.createElement('li');\nb.textContent = 'B';\nconsole.log(String(b.parentNode));\nconst result = list.insertBefore(b, list.lastElementChild);\nconsole.log(String(result === b));\nconsole.log(Array.from(list.children, e => e.textContent).join(','));\nconst d = doc.createElement('li');\nd.textContent = 'D';\nconsole.log(String(list.appendChild(d) === d));\nconsole.log(Array.from(list.children, e => e.textContent).join(','));",
+          "context": "独立したブラウザclassic script（strict mode）。必要なHTMLをコード内で作成します。ログを予測してから実行してください。",
+          "labId": "LAB-11",
+          "sourceIds": [
+            "dom-nodes",
+            "html-markup"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-mutation",
+            "2.2.2-tree",
+            "2.2.2-content"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "bは生成直後には親がなく、insertBeforeの戻り値は挿入したノード自身です。appendChildも同じノードを返し、Dが末尾に加わります。textContentに文字列を代入して要素内の文字列を設定しています。",
+          "sourceIds": [
+            "dom-nodes"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-mutation",
+            "2.2.2-tree",
+            "2.2.2-content"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "\"use strict\";\nconst doc = document.implementation.createHTMLDocument();\ndoc.body.innerHTML = '<ul id=\"list\"><li>A</li><li>B</li><li>C</li></ul>';\nconst list = doc.getElementById('list');\nconst a = list.firstElementChild;\nlist.appendChild(a);\nconsole.log(Array.from(list.children, e => e.textContent).join(','));\nconsole.log(String(list.lastElementChild === a));",
+          "context": "独立したブラウザclassic script（strict mode）。必要なHTMLをコード内で作成します。ログを予測してから実行してください。",
+          "labId": "LAB-11",
+          "sourceIds": [
+            "dom-nodes",
+            "html-markup"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-mutation",
+            "2.2.2-tree"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "既存のノードをappendChildやinsertBeforeで挿入すると、コピーではなく移動になります。同じノードは同時に二つの親を持ちません。複製が必要な場合のcloneNodeは補足です。",
+          "sourceIds": [
+            "dom-nodes"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-mutation"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "\"use strict\";\nconst doc = document.implementation.createHTMLDocument();\ndoc.body.innerHTML = '<ul id=\"a\"><li>A</li></ul><ul id=\"b\"></ul>';\nconst a = doc.getElementById('a');\nconst b = doc.getElementById('b');\nconst item = a.firstElementChild;\ntry { b.removeChild(item); }\ncatch (e) { console.log(e.name); }\nconsole.log(String(a.removeChild(item) === item));\nconsole.log(String(item.parentNode));\nb.insertBefore(item, null);\nconsole.log(b.firstElementChild.textContent);",
+          "context": "独立したブラウザclassic script（strict mode）。必要なHTMLをコード内で作成します。ログを予測してから実行してください。",
+          "labId": "LAB-11",
+          "sourceIds": [
+            "dom-nodes",
+            "html-markup"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-mutation",
+            "2.2.2-tree"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "removeChildは直接の子ではないノードを渡すとNotFoundErrorを投げます。正しい親から取り除いた場合はノード自身を返し、変数に保持して別の親に再挿入できます。insertBeforeの参照ノードがその親の子ではない場合もNotFoundErrorです。",
+          "sourceIds": [
+            "dom-nodes"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-mutation",
+            "2.2.2-tree"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-11-s6",
+      "title": "HTMLの上書きと文字列の上書き",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Element.innerHTMLを読むと子の内容を表すHTML文字列が得られます。代入すると文字列をHTMLとして解析し、要素の子を置き換えます。一方、textContentは文字列をテキストとして扱い、タグ文字列を要素に変換しません。",
+          "sourceIds": [
+            "dom-nodes",
+            "html-markup"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-content"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "\"use strict\";\nconst box = document.createElement('div');\nconst markup = '<b>北</b>';\nbox.textContent = markup;\nconsole.log(box.children.length + '/' + box.textContent);\nbox.innerHTML = markup;\nconsole.log(box.children.length + '/' + box.textContent);\nconsole.log(box.firstElementChild.tagName);",
+          "context": "独立したブラウザclassic script（strict mode）。必要なHTMLをコード内で作成します。ログを予測してから実行してください。",
+          "labId": "LAB-11",
+          "sourceIds": [
+            "dom-nodes",
+            "html-markup"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-content",
+            "2.2.2-tree"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "最初の代入では文字列「<b>北</b>」がそのままテキストになり、子要素数は0です。次の代入ではb要素が生成され、textContentは北になります。この例のmarkupは自分で定義した固定の文字列です。",
+          "sourceIds": [
+            "dom-nodes",
+            "html-markup"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-content"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "\"use strict\";\nconst box = document.createElement('div');\nbox.innerHTML = '<span>old</span>';\nconst old = box.firstElementChild;\nbox.innerHTML = '<span>new</span>';\nconsole.log(String(old === box.firstElementChild));\nconsole.log(String(old.parentNode));\nconsole.log(box.textContent);",
+          "context": "独立したブラウザclassic script（strict mode）。必要なHTMLをコード内で作成します。ログを予測してから実行してください。",
+          "labId": "LAB-11",
+          "sourceIds": [
+            "dom-nodes",
+            "html-markup"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-content",
+            "2.2.2-mutation"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "同じ種類のタグでも子は新しく生成されます。古いノードへの参照は残りますが、そのノードはboxから取り除かれています。innerHTMLの上書きで子に登録済みのイベントリスナーが新しい子へ移ることはありません。親box自身は置き換わりません。",
+          "sourceIds": [
+            "dom-nodes",
+            "html-markup"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-content",
+            "2.2.2-mutation"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "信頼できない入力をinnerHTMLに直接代入するとXSSなどの原因になります。文字列として表示するだけならtextContentを使います。HTMLの挿入が必要な場合は、信頼境界と適切なサニタイズ（危険な内容を除去する処理）を別途設計します。scriptタグだけを考えればよいわけではありません。",
+          "sourceIds": [
+            "html-markup"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-11-s7",
+      "title": "要素を消すことと表示しないことは異なる",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "DOMから削除する方法と、DOMに残したまま表示を抑える方法があります。hidden属性の通常のHidden状態は内容を表示しない意図を表します。element.hidden = trueでその状態を設定し、falseで属性を除去できます。hidden=\"false\"は文字列falseによって解除されるわけではありません。",
+          "sourceIds": [
+            "html-hidden"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-visibility"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "style.displayは要素のインラインスタイルのdisplay値を読み書きします。'none'に設定すると通常は要素のボックスが生成されません。空文字列に戻すとそのインライン指定を取り除きます。スタイルシートの規則や親要素の状態は残るため、必ず表示されるという意味ではありません。",
+          "sourceIds": [
+            "cssom",
+            "html-hidden"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-visibility"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "\"use strict\";\nconst box = document.createElement('div');\nconst item = document.createElement('p');\nbox.appendChild(item);\nitem.hidden = true;\nconsole.log(String(item.hasAttribute('hidden')));\nconsole.log(String(item.parentNode === box));\nitem.hidden = false;\nconsole.log(String(item.hasAttribute('hidden')));\nitem.setAttribute('hidden', 'false');\nconsole.log(String(item.hidden));\nitem.hidden = false;\nitem.style.display = 'none';\nconsole.log(item.style.display);\nitem.style.display = '';\nconsole.log(JSON.stringify(item.style.display));",
+          "context": "独立したブラウザclassic script（strict mode）。必要なHTMLをコード内で作成します。ログを予測してから実行してください。",
+          "labId": "LAB-11",
+          "sourceIds": [
+            "dom-nodes",
+            "html-hidden",
+            "cssom"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-visibility",
+            "2.2.2-attributes",
+            "2.2.2-mutation"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "hiddenの設定でも親子関係は維持されます。hidden属性の特殊なuntil-found状態は補足で、通常の非表示とは動作が異なります。CSSによってhiddenの表示抑制が上書きされる場合もあります。",
+          "sourceIds": [
+            "html-hidden"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-visibility"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "\"use strict\";\nconst item = document.createElement('div');\nitem.textContent = '確認用の要素';\ndocument.body.appendChild(item);\ntry {\n item.style.display = 'none';\n console.log(getComputedStyle(item).display);\n console.log(String(item.isConnected));\n} finally {\n item.parentNode.removeChild(item);\n}\nconsole.log(String(item.isConnected));",
+          "context": "独立したブラウザclassic script（strict mode）。bodyが存在し、displayを強制的に上書きするCSSがないHTMLページで実行します。実験用の要素はfinallyで削除します。",
+          "labId": "LAB-11",
+          "sourceIds": [
+            "dom-nodes",
+            "cssom"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-visibility",
+            "2.2.2-mutation"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "getComputedStyleはスタイルの解決値を取得するためのAPIです。この例ではdisplayがnoneでもisConnectedはtrueです。ノードを削除するとfalseになります。displayの値だけから、画面の別の要因による非表示や見切れまで判定できるわけではありません。",
+          "sourceIds": [
+            "dom-nodes",
+            "cssom"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-visibility",
+            "2.2.2-mutation"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "方法",
+            "DOMに残るか",
+            "観察する点"
+          ],
+          "rows": [
+            [
+              "hidden = true",
+              "残る",
+              "属性・CSS規則"
+            ],
+            [
+              "style.display = 'none'",
+              "残る",
+              "インライン指定と計算されたスタイル"
+            ],
+            [
+              "removeChild(node)",
+              "削除",
+              "親・接続状態・再挿入"
+            ]
+          ],
+          "sourceIds": [
+            "dom-nodes",
+            "html-hidden",
+            "cssom"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-visibility",
+            "2.2.2-mutation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-11-s8",
+      "title": "総合読解：一覧に項目を追加して状態を切り替える",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "次の例では、既存リストをIDで取得し、新しい要素を生成して属性と表示内容を設定します。末尾への挿入、非表示化、削除は別の操作です。childrenの件数と実際の表示は一致するとは限りません。",
+          "sourceIds": [
+            "dom-nodes",
+            "html-markup",
+            "html-hidden"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-tree",
+            "2.2.2-attributes",
+            "2.2.2-content",
+            "2.2.2-visibility",
+            "2.2.2-mutation"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "\"use strict\";\nconst doc = document.implementation.createHTMLDocument();\ndoc.body.innerHTML = '<ul id=\"list\"><li data-id=\"1\">南</li></ul>';\nconst list = doc.getElementById('list');\nconst north = doc.createElement('li');\nnorth.setAttribute('data-id', '2');\nnorth.textContent = '北';\nlist.insertBefore(north, list.firstElementChild);\nnorth.hidden = true;\nconsole.log(list.children.length + '/' + list.firstElementChild.getAttribute('data-id'));\nconsole.log(String(north.hidden));\nlist.removeChild(north);\nconsole.log(list.children.length + '/' + list.firstElementChild.textContent);",
+          "context": "独立したブラウザclassic script（strict mode）。必要なHTMLをコード内で作成します。ログを予測してから実行してください。",
+          "labId": "LAB-11",
+          "sourceIds": [
+            "dom-nodes",
+            "html-markup",
+            "html-hidden"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-tree",
+            "2.2.2-attributes",
+            "2.2.2-content",
+            "2.2.2-visibility",
+            "2.2.2-mutation"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "北は南の直前に追加され、hiddenを設定してもリストの子要素は2個です。北を削除すると子要素は1個になります。insertBeforeをappendChildに変えると、削除前のfirstElementChildのdata-idが1になることを予測できます。",
+          "sourceIds": [
+            "dom-nodes",
+            "html-hidden"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-tree",
+            "2.2.2-attributes",
+            "2.2.2-content",
+            "2.2.2-visibility",
+            "2.2.2-mutation"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "試験ではNodeとElement、childrenとchildNodes、属性値と存在、生成と挿入、挿入と複製、innerHTMLとtextContent、非表示と削除を区別します。DAY-12ではID以外のセレクターで要素を取得し、フォームの値と検証を扱います。",
+          "sourceIds": [
+            "dom-nodes",
+            "html-markup",
+            "html-hidden",
+            "cssom"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-tree",
+            "2.2.2-attributes",
+            "2.2.2-content",
+            "2.2.2-visibility",
+            "2.2.2-mutation"
+          ]
+        }
+      ]
+    }
+  ]
+}
