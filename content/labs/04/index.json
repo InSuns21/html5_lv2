@@ -1,0 +1,142 @@
+{
+  "id": "LAB-04",
+  "kind": "lab",
+  "title": "制御文・配列",
+  "status": "draft",
+  "scope": [
+    "2.1.1"
+  ],
+  "prerequisites": [
+    "DAY-04"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-statements",
+      "title": "ECMA-262 (2025) §14 Statements and Declarations",
+      "url": "https://tc39.es/ecma262/2025/multipage/ecmascript-language-statements-and-declarations.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-array",
+      "title": "ECMA-262 (2025) §23 Indexed Collections",
+      "url": "https://tc39.es/ecma262/2025/multipage/indexed-collections.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-array-object",
+      "title": "ECMA-262 (2025) §10.4.2 Array Exotic Objects",
+      "url": "https://tc39.es/ecma262/2025/multipage/ordinary-and-exotic-objects-behaviours.html#sec-array-exotic-objects",
+      "checked": "2026-12-16"
+    }
+  ],
+  "examples": [
+    {
+      "id": "LAB-04-control",
+      "title": "分岐・ループの経路を追跡する",
+      "mode": "worker",
+      "source": {
+        "js": "control.js"
+      },
+      "context": "新規 classic Worker の strict script。switch は厳密等価で case を選び、break がなければ後続の処理へ進みます。for の continue は更新式を実行して次の判定へ進みます。",
+      "requirements": [
+        "switch の出力順を予測し、実行して照合します。",
+        "case 2 の処理の直後に break を追加すると何が省略されるか確認します。",
+        "for の continue を break に変更し、i の出力と最終的な配列がどう変わるか説明します。"
+      ],
+      "reset": "停止後に初期化を押すとコードとログが初期状態に戻ります。実行のたびに新しいWorkerを作ります。",
+      "sourceRefs": [
+        "ecma-statements"
+      ],
+      "expected": {
+        "logLines": [
+          "log: \"switch\" \"number,next\"",
+          "log: \"i\" 0",
+          "log: \"i\" 1",
+          "log: \"i\" 2",
+          "log: \"i\" 3",
+          "log: \"visited\" \"0,2\"",
+          "log: \"do\" 1"
+        ],
+        "reason": "switch は文字列の case を選ばず、数値2から後続caseへ進みます。for では1を飛ばし、3で終了します。do...while は条件が最初から偽でも本体を一度実行します。"
+      },
+      "test": {
+        "method": "Node vmによる固定ソースの全ログ照合、Chromiumの隔離Worker・編集・初期化・公開版読解UIの検証",
+        "status": "pending"
+      }
+    },
+    {
+      "id": "LAB-04-sparse",
+      "title": "穴・undefined・length と反復の違い",
+      "mode": "worker",
+      "source": {
+        "js": "sparse.js"
+      },
+      "context": "新規 classic Worker の strict script。通常の配列（標準プロトタイプに数値の継承プロパティがない状態）を使います。穴は添字プロパティがない状態です。",
+      "requirements": [
+        "length と Object.hasOwn の結果を予測してから実行します。",
+        "a[1] = undefined; を最初の出力の前に追加し、for...in / for...of / forEach の結果がどこで変わるか比較します。",
+        "delete a[0] を a.splice(0, 1) に変更して、添字と length の違いを観察します。"
+      ],
+      "reset": "停止後に初期化を押すとコードとログが初期状態に戻ります。実行のたびに新しいWorkerを作ります。",
+      "sourceRefs": [
+        "ecma-array",
+        "ecma-array-object",
+        "ecma-statements"
+      ],
+      "expected": {
+        "logLines": [
+          "log: \"length\" 3",
+          "log: \"own\" false true",
+          "log: \"keys\" \"0,2,label\"",
+          "log: \"values\" \"10,undefined,undefined\"",
+          "log: \"forEach\" \"0,2\"",
+          "log: \"delete\" 3 false",
+          "log: \"extend\" 6 false",
+          "log: \"truncate\" 2 false"
+        ],
+        "reason": "穴と明示的なundefinedは読取値が同じでも自身のプロパティの存在が異なります。for...in は列挙可能キー、for...of は値、forEach は存在する添字を処理します。delete は長さを縮めず、離れた添字の代入は長さを伸ばし、length の切り詰めは通常の範囲外要素を削除します。"
+      },
+      "test": {
+        "method": "Node vmによる固定ソースの全ログ照合、Chromiumの隔離Worker・編集・初期化・公開版読解UIの検証",
+        "status": "pending"
+      }
+    },
+    {
+      "id": "LAB-04-nested-exception",
+      "title": "多次元配列の参照共有と例外経路",
+      "mode": "worker",
+      "source": {
+        "js": "nested-exception.js"
+      },
+      "context": "新規 classic Worker の strict script。二次元配列は配列を要素とする配列です。fill で同じオブジェクトを設定すると各行は同じ参照を持ちます。例外は try の通常の実行を中断します。",
+      "requirements": [
+        "shared と independent の2行目がどう変わるか予測します。",
+        "fill([0, 0]) を使った場合と Array.from で毎回新しい配列を返す場合を比較します。",
+        "throw の行を削除し、catch と finally のどちらが実行されるか確認します。"
+      ],
+      "reset": "停止後に初期化を押すとコードとログが初期状態に戻ります。実行のたびに新しいWorkerを作ります。",
+      "sourceRefs": [
+        "ecma-array",
+        "ecma-statements"
+      ],
+      "expected": {
+        "logLines": [
+          "log: \"shared\" 9 true",
+          "log: \"independent\" 0 false",
+          "log: \"steps\" \"try,problem,finally,end\""
+        ],
+        "reason": "fill は同じ配列参照を設定します。Array.from のマッピング関数は毎回新しい配列を作ります。throw の後の文は実行されず、catch、finally、次の文の順に進みます。"
+      },
+      "test": {
+        "method": "Node vmによる固定ソースの全ログ照合、Chromiumの隔離Worker・編集・初期化・公開版読解UIの検証",
+        "status": "pending"
+      }
+    }
+  ]
+}
