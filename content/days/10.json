@@ -1,0 +1,622 @@
+{
+  "id": "DAY-10",
+  "kind": "lesson",
+  "title": "async/await・例外・総合読解",
+  "status": "verified",
+  "scope": [
+    "2.1.2",
+    "2.1.1"
+  ],
+  "prerequisites": [
+    "DAY-04",
+    "DAY-08",
+    "DAY-09"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-async",
+      "title": "ECMA-262 (2025) Async Function Definitions",
+      "url": "https://tc39.es/ecma262/2025/multipage/ecmascript-language-functions-and-classes.html#sec-async-function-definitions",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-promise",
+      "title": "ECMA-262 (2025) Promise Objects",
+      "url": "https://tc39.es/ecma262/2025/multipage/control-abstraction-objects.html#sec-promise-objects",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-control",
+      "title": "ECMA-262 (2025) Statements and Declarations",
+      "url": "https://tc39.es/ecma262/2025/multipage/ecmascript-language-statements-and-declarations.html#sec-try-statement",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-array",
+      "title": "ECMA-262 (2025) Array.prototype.forEach",
+      "url": "https://tc39.es/ecma262/2025/multipage/indexed-collections.html#sec-array.prototype.foreach",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "html-loop",
+      "title": "WHATWG HTML Standard: Event loops",
+      "url": "https://html.spec.whatwg.org/multipage/webappapis.html#event-loops",
+      "checked": "2026-12-16"
+    }
+  ],
+  "sections": [
+    {
+      "id": "DAY-10-s1",
+      "title": "async関数の戻り値と実行開始",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "DAY-09ではPromiseの状態とthenを学びました。今回は同じ非同期処理をasyncとawaitで記述します。中心の問いは「どこまで同期的に進み、どの時点で呼び出し元に制御が戻るか」です。",
+          "sourceIds": [
+            "ecma-async",
+            "ecma-promise"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "asyncを付けた関数は、returnで普通の値を返しても呼び出し元にはPromiseを返します。関数本体は呼び出しとともに実行を始め、最初のawaitに到達するまでは同期的に進みます。",
+          "sourceIds": [
+            "ecma-async",
+            "ecma-promise"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "独立したブラウザclassic script（strict mode）。各例は別々に実行し、ログの値と順序を予測します。",
+          "code": "\"use strict\";\nasync function read() {\n  console.log(\"body\");\n  return 7;\n}\nconsole.log(\"before\");\nconst result = read();\nconsole.log(\"after\", result instanceof Promise);\nresult.then(v => console.log(\"value\", v));",
+          "sourceIds": [
+            "ecma-async",
+            "ecma-promise"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ],
+          "labId": "LAB-10"
+        },
+        {
+          "type": "paragraph",
+          "text": "bodyはreadの呼び出し中に表示されます。return 7はPromiseの成功値になります。thenの処理は後から実行するため、value 7はafterの後です。asyncを付けるだけで処理が別スレッドに移るわけではありません。",
+          "sourceIds": [
+            "ecma-async",
+            "ecma-promise"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-10-s2",
+      "title": "awaitで処理が中断する位置",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "awaitは右辺の値をPromiseとして扱い、成功値を取り出すまで、そのasync関数の続きを中断します。右辺がすでに成功したPromiseや普通の値でも、続きは非同期に実行されます。",
+          "sourceIds": [
+            "ecma-async",
+            "ecma-promise"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ]
+        },
+        {
+          "type": "diagram",
+          "text": "呼び出し元             async関数\n  run() ──────────→ A: 同期処理\n    ↑                 await 7\n    │                 ↓ 中断\n  B: 同期処理          │\n  現在の処理終了       │\n    └─ マイクロタスク → C: 再開",
+          "alt": "関数のawaitまでを同期実行し、呼び出し元のBを実行してからマイクロタスクでCを実行します。",
+          "sourceIds": [
+            "ecma-async",
+            "html-loop"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "独立したブラウザclassic script（strict mode）。各例は別々に実行し、ログの値と順序を予測します。",
+          "code": "\"use strict\";\nasync function run() {\n  console.log(\"A\");\n  const n = await 7;\n  console.log(\"C\", n);\n}\nrun();\nconsole.log(\"B\");",
+          "sourceIds": [
+            "ecma-async",
+            "html-loop"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ],
+          "labId": "LAB-10"
+        },
+        {
+          "type": "paragraph",
+          "text": "A → B → C 7の順です。awaitはブラウザ全体を停止させる命令ではありません。awaitを削除してconst n = 7とするとA → C 7 → Bになります。",
+          "sourceIds": [
+            "ecma-async",
+            "ecma-promise"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "classic scriptのトップレベルにawaitは直接書けません。async関数の本体で使用します。ES Moduleのトップレベルawaitは別の実行コンテキストです。",
+          "sourceIds": [
+            "ecma-async"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-10-s3",
+      "title": "async関数のthrowとPromiseの拒否",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "同期関数のthrowはその呼び出し中に例外を伝播させます。一方、async関数から外に出る例外は戻り値のPromiseを拒否（rejected）にします。awaitより前にthrowしても同じです。",
+          "sourceIds": [
+            "ecma-async",
+            "ecma-control"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise",
+            "2.1.1-control"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "独立したブラウザclassic script（strict mode）。各例は別々に実行し、ログの値と順序を予測します。",
+          "code": "\"use strict\";\nasync function fail() {\n  throw new Error(\"NG\");\n}\ntry {\n  const result = fail();\n  console.log(\"returned\");\n  result.catch(e => console.log(\"rejected\", e.message));\n} catch (e) {\n  console.log(\"caught\", e.message);\n}\nconsole.log(\"end\");",
+          "sourceIds": [
+            "ecma-async",
+            "ecma-control"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise",
+            "2.1.1-control"
+          ],
+          "labId": "LAB-10"
+        },
+        {
+          "type": "paragraph",
+          "text": "呼び出し側の同期try/catchには例外が届きません。fail()が返したPromiseにcatchを登録したので、同期処理の終了後にrejected NGが表示されます。",
+          "sourceIds": [
+            "ecma-async",
+            "ecma-control"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise",
+            "2.1.1-control"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "処理",
+            "失敗の受け取り方"
+          ],
+          "rows": [
+            [
+              "同期関数のthrow",
+              "呼び出しをtry/catchで囲む"
+            ],
+            [
+              "async関数のthrow",
+              "戻り値にcatch、またはawaitをtry/catchで囲む"
+            ]
+          ],
+          "sourceIds": [
+            "ecma-async",
+            "ecma-control"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise",
+            "2.1.1-control"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-10-s4",
+      "title": "awaitの失敗をtry/catch/finallyで扱う",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "拒否されたPromiseをawaitすると、その拒否理由がawait式の位置で例外として扱われます。同期処理の例外と同じ構文で捕捉できます。",
+          "sourceIds": [
+            "ecma-async",
+            "ecma-control"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise",
+            "2.1.1-control"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "独立したブラウザclassic script（strict mode）。各例は別々に実行し、ログの値と順序を予測します。",
+          "code": "\"use strict\";\nasync function load() {\n  try {\n    console.log(\"start\");\n    await Promise.reject(new Error(\"offline\"));\n    console.log(\"unreachable\");\n  } catch (e) {\n    console.log(\"catch\", e.message);\n    return \"fallback\";\n  } finally {\n    console.log(\"cleanup\");\n  }\n}\nload().then(v => console.log(\"result\", v));\nconsole.log(\"caller\");",
+          "sourceIds": [
+            "ecma-async",
+            "ecma-promise",
+            "ecma-control"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise",
+            "2.1.1-control"
+          ],
+          "labId": "LAB-10"
+        },
+        {
+          "type": "paragraph",
+          "text": "awaitの失敗でunreachableには到達せず、catchのreturnは成功値fallbackになります。returnで関数を抜ける前にもfinallyは実行されます。",
+          "sourceIds": [
+            "ecma-async",
+            "ecma-control"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise",
+            "2.1.1-control"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "finally自身がthrowやreturnを実行すると、それ以前の結果を上書きすることがあります。通常は後片付けだけを書き、意図しない失敗の隠蔽を避けます。",
+          "sourceIds": [
+            "ecma-control"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise",
+            "2.1.1-control"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-10-s5",
+      "title": "returnとreturn awaitで例外処理が変わる",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "async関数はPromiseをreturnしてもその結果に従うPromiseを返します。ただしtry内で拒否されたPromiseをそのままreturnする場合、tryの中ではawaitによる例外が発生しません。return awaitはその場で成功・失敗を受け取ります。",
+          "sourceIds": [
+            "ecma-async",
+            "ecma-control"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise",
+            "2.1.1-control"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "独立したブラウザclassic script（strict mode）。各例は別々に実行し、ログの値と順序を予測します。",
+          "code": "\"use strict\";\nasync function direct() {\n  try {\n    return Promise.reject(\"NG\");\n  } catch (e) {\n    return \"caught\";\n  }\n}\nasync function waiting() {\n  try {\n    return await Promise.reject(\"NG\");\n  } catch (e) {\n    return \"caught\";\n  }\n}\nPromise.allSettled([direct(), waiting()]).then(results => {\n  console.log(results[0].status, results[0].reason);\n  console.log(results[1].status, results[1].value);\n});",
+          "sourceIds": [
+            "ecma-async",
+            "ecma-promise",
+            "ecma-control"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise",
+            "2.1.1-control"
+          ],
+          "labId": "LAB-10"
+        },
+        {
+          "type": "paragraph",
+          "text": "directは拒否されたPromiseを返し、関数の戻り値も拒否になります。waitingはawaitの位置で失敗を捕捉し、成功値caughtを返します。この例のPromise.allSettledは全結果の成功・失敗を入力順で確認するために使用しています。",
+          "sourceIds": [
+            "ecma-async",
+            "ecma-promise",
+            "ecma-control"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise",
+            "2.1.1-control"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-10-s6",
+      "title": "逐次処理と並行処理を区別する",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "前の処理の結果が次の処理に必要なら、順にawaitします。互いに独立した処理は先に両方を開始し、Promise.allで両方の結果を待つことができます。並行とは、複数の処理の進行期間が重なることです。JavaScriptが必ず複数のCPUコアで実行されるという意味ではありません。",
+          "sourceIds": [
+            "ecma-async",
+            "ecma-promise"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ]
+        },
+        {
+          "type": "diagram",
+          "text": "逐次:  開始A ─→ 完了A ─→ 開始B ─→ 完了B\n並行:  開始C ─→ 完了C ─┐\n       開始D ─→ 完了D ─┴→ 結果",
+          "alt": "逐次ではAの完了後にBを開始し、並行ではCとDを先に開始して両方の完了を待ちます。",
+          "sourceIds": [
+            "ecma-async",
+            "ecma-promise"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "独立したブラウザclassic script（strict mode）。各例は別々に実行し、ログの値と順序を予測します。",
+          "code": "\"use strict\";\nfunction start(label) {\n  console.log(\"start\", label);\n  return Promise.resolve().then(() => {\n    console.log(\"done\", label);\n    return label;\n  });\n}\nasync function sequential() {\n  const a = await start(\"A\");\n  const b = await start(\"B\");\n  console.log(\"seq\", a + b);\n}\nasync function concurrent() {\n  const c = start(\"C\");\n  const d = start(\"D\");\n  const values = await Promise.all([c, d]);\n  console.log(\"group\", values.join(\"\"));\n}\nsequential().then(concurrent);",
+          "sourceIds": [
+            "ecma-async",
+            "ecma-promise"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ],
+          "labId": "LAB-10"
+        },
+        {
+          "type": "paragraph",
+          "text": "逐次ではAが完了するまでBを開始していません。並行ではCとDを開始した後にawaitします。所要時間は実際の処理に依存するので、この例は時間ではなく開始・完了の順序を観察します。",
+          "sourceIds": [
+            "ecma-async",
+            "ecma-promise"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-10-s7",
+      "title": "Promise.allの入力順と失敗伝播",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Promise.allはすべてが成功したときに値の配列で成功します。配列の順序は完了順ではなく、渡した順序です。どれかが拒否されると、全体のPromiseも拒否されます。",
+          "sourceIds": [
+            "ecma-promise"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "独立したブラウザclassic script（strict mode）。各例は別々に実行し、ログの値と順序を予測します。",
+          "code": "\"use strict\";\nlet finishA, finishB;\nconst a = new Promise(resolve => { finishA = resolve; });\nconst b = new Promise(resolve => { finishB = resolve; });\na.then(v => console.log(\"done\", v));\nb.then(v => console.log(\"done\", v));\nPromise.all([a, b]).then(values => console.log(\"all\", values.join(\",\")));\nfinishB(\"B\");\nfinishA(\"A\");",
+          "sourceIds": [
+            "ecma-promise"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ],
+          "labId": "LAB-10"
+        },
+        {
+          "type": "paragraph",
+          "text": "Bが先に完了しても、Promise.allに[a, b]を渡したため結果はA,Bです。finishAとfinishBの呼び出し順を逆にすると完了ログだけが逆転します。",
+          "sourceIds": [
+            "ecma-promise"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "独立したブラウザclassic script（strict mode）。各例は別々に実行し、ログの値と順序を予測します。",
+          "code": "\"use strict\";\nlet finish;\nconst later = new Promise(resolve => { finish = resolve; });\nconst failed = Promise.reject(\"NG\");\nPromise.all([later, failed]).catch(reason => {\n  console.log(\"all rejected\", reason);\n  finish(\"OK\");\n});\nlater.then(v => console.log(\"later\", v));",
+          "sourceIds": [
+            "ecma-promise"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ],
+          "labId": "LAB-10"
+        },
+        {
+          "type": "paragraph",
+          "text": "allが失敗してもlaterは取り消されません。個々の処理を中止する仕組みは処理を提供するAPIごとに必要です。Promise.all自身には自動中止機能がありません。",
+          "sourceIds": [
+            "ecma-promise"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "API",
+            "結果"
+          ],
+          "rows": [
+            [
+              "Promise.all",
+              "全成功で入力順の値配列。1件の拒否で全体が拒否"
+            ],
+            [
+              "Promise.allSettled（補足）",
+              "全件の確定を待ち、入力順にstatusとvalueまたはreasonを返す"
+            ],
+            [
+              "Promise.race（補足）",
+              "最初に確定した結果に従う"
+            ],
+            [
+              "Promise.any（補足）",
+              "最初の成功を返す。すべて拒否でAggregateError"
+            ]
+          ],
+          "sourceIds": [
+            "ecma-promise"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-10-s8",
+      "title": "非同期コールバックを待つループ",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Array.prototype.forEachは、各コールバックの戻り値を待つ設計ではありません。コールバックをasync関数にしても、forEach自体が各Promiseの完了を待つようにはなりません。",
+          "sourceIds": [
+            "ecma-array",
+            "ecma-async"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "独立したブラウザclassic script（strict mode）。各例は別々に実行し、ログの値と順序を予測します。",
+          "code": "\"use strict\";\nasync function run() {\n  const values = [];\n  [1, 2].forEach(async n => {\n    await 0;\n    values.push(n);\n  });\n  console.log(\"immediate\", values.length);\n  await 0;\n  console.log(\"later\", values.join(\",\"));\n}\nrun();",
+          "sourceIds": [
+            "ecma-array",
+            "ecma-async",
+            "html-loop"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ],
+          "labId": "LAB-10"
+        },
+        {
+          "type": "paragraph",
+          "text": "この例ではawait 0の続きが順に登録されるため、laterの前に両方のpushが完了します。ただし任意の非同期処理でawait 0が完了待ちの代わりになるわけではありません。",
+          "sourceIds": [
+            "ecma-array",
+            "ecma-async"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "各処理を順番に待つならfor...ofの本体でawaitします。独立した処理をまとめて待つならmapでPromiseの配列を作り、Promise.allをawaitします。",
+          "sourceIds": [
+            "ecma-array",
+            "ecma-async",
+            "ecma-promise",
+            "ecma-control"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise",
+            "2.1.1-control"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "独立したブラウザclassic script（strict mode）。各例は別々に実行し、ログの値と順序を予測します。",
+          "code": "\"use strict\";\nasync function run() {\n  const values = await Promise.all(\n    [2, 3].map(async n => {\n      await n;\n      return n * 10;\n    })\n  );\n  console.log(values.join(\",\"));\n}\nrun();\nconsole.log(\"caller\");",
+          "sourceIds": [
+            "ecma-array",
+            "ecma-async",
+            "ecma-promise"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ],
+          "labId": "LAB-10"
+        }
+      ]
+    },
+    {
+      "id": "DAY-10-s9",
+      "title": "総合読解：実行順と戻り値を別々に追う",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "コードを読むときは、まず同期部分の実行順を追います。次にawaitで中断する箇所と再開のきっかけを書き出します。最後に戻り値のPromiseが成功するか拒否されるかを追います。",
+          "sourceIds": [
+            "ecma-async",
+            "ecma-promise"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "独立したブラウザclassic script（strict mode）。各例は別々に実行し、ログの値と順序を予測します。",
+          "code": "\"use strict\";\nasync function f() {\n  console.log(\"A\");\n  try {\n    const v = await Promise.resolve(3);\n    console.log(\"C\", v);\n    throw new Error(\"x\");\n  } catch (e) {\n    return e.message + \"!\";\n  } finally {\n    console.log(\"D\");\n  }\n}\nf().then(v => console.log(\"E\", v));\nconsole.log(\"B\");",
+          "sourceIds": [
+            "ecma-async",
+            "ecma-promise",
+            "ecma-control"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise",
+            "2.1.1-control"
+          ],
+          "labId": "LAB-10"
+        },
+        {
+          "type": "paragraph",
+          "text": "AとBは同期処理です。awaitの続きでC 3を表示した直後にthrowし、catchでx!を返します。finallyでDを表示してから戻り値のPromiseが成功し、thenでE x!が表示されます。catchのreturnをthrow eに変更すると、成功側のthenは呼ばれません。その場合は拒否を処理するcatchを登録して観察してください。",
+          "sourceIds": [
+            "ecma-async",
+            "ecma-promise",
+            "ecma-control"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise",
+            "2.1.1-control"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "試験ではasync関数の戻り値とawait式の値を混同しないこと、同期try/catchとPromiseの拒否を区別すること、allの入力順と完了順を区別することが重要です。次のDOM講義では非同期処理と画面の操作を組み合わせます。",
+          "sourceIds": [
+            "ecma-async",
+            "ecma-promise"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ]
+        }
+      ]
+    }
+  ]
+}
