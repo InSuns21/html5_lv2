@@ -1,0 +1,10 @@
+"use strict";
+const base = { color: "blue" };
+const child = Object.create(base);
+console.log("inherited", child.color, "color" in child, Object.hasOwn(child, "color"));
+child.color = "green";
+base.color = "red";
+console.log("shadow", child.color, base.color, Object.hasOwn(child, "color"));
+delete child.color;
+console.log("deleted", child.color, Object.hasOwn(child, "color"));
+console.log("chain", Object.getPrototypeOf(child) === base);
