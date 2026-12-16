@@ -1,6 +1,6 @@
 # LAB-04 制御文・配列
 
-状態: 未着手
+状態: 着手（2026-12-16 JST）
 成果物: `content/labs/04/`
 依存: INFRA-SCHEMA, INFRA-PLAYGROUND
 対象: 2.1.1
