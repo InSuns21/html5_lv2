@@ -1,6 +1,6 @@
 # LAB-23 Web Storage
 
-状態: 未着手
+状態: 実装中（2026-12-16 JST）
 成果物: `content/labs/23/`
 依存: INFRA-SCHEMA, INFRA-PLAYGROUND, INFRA-FIXTURES
 対象: 2.5.1
