@@ -1,0 +1,739 @@
+{
+  "id": "QUIZ-05",
+  "kind": "quiz",
+  "title": "組み込みオブジェクト・関数",
+  "status": "draft",
+  "scope": [
+    "2.1.1"
+  ],
+  "prerequisites": [
+    "DAY-05",
+    "LAB-05"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-fundamental",
+      "title": "ECMA-262 (2025) §20 Fundamental Objects",
+      "url": "https://tc39.es/ecma262/2025/multipage/fundamental-objects.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-number-date",
+      "title": "ECMA-262 (2025) §21 Numbers and Dates",
+      "url": "https://tc39.es/ecma262/2025/multipage/numbers-and-dates.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-text",
+      "title": "ECMA-262 (2025) §22 Text Processing",
+      "url": "https://tc39.es/ecma262/2025/multipage/text-processing.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-json",
+      "title": "ECMA-262 (2025) §25 Structured Data",
+      "url": "https://tc39.es/ecma262/2025/multipage/structured-data.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-global",
+      "title": "ECMA-262 (2025) §19 Global Object",
+      "url": "https://tc39.es/ecma262/2025/multipage/global-object.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-legacy",
+      "title": "ECMA-262 (2025) Annex B Additional ECMAScript Features for Web Browsers",
+      "url": "https://tc39.es/ecma262/2025/multipage/additional-ecmascript-features-for-web-browsers.html",
+      "checked": "2026-12-16"
+    }
+  ],
+  "questions": [
+    {
+      "id": "QUIZ-05-q01",
+      "kind": "code",
+      "stem": "数値変換の出力として正しいものを選んでください。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-number-date",
+        "ecma-global"
+      ],
+      "testId": "LAB-05-conversion",
+      "code": "\"use strict\";\nconsole.log([String(Number(\"8.5kg\")),parseInt(\"8.5kg\",10),parseFloat(\"8.5kg\")].join(\"|\"));",
+      "context": "独立した classic script 相当の関数本体（strict mode）。各問題は別々に実行します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "8.5|8|8.5"
+        },
+        {
+          "id": "b",
+          "text": "NaN|8|8.5"
+        },
+        {
+          "id": "c",
+          "text": "NaN|NaN|NaN"
+        },
+        {
+          "id": "d",
+          "text": "8|8|8"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "Numberは文字列全体が数値として有効でなければNaNになります。",
+        "b": "Numberは単位付きの文字列を数値にできず、parseIntとparseFloatは有効な先頭部分を読みます。",
+        "c": "parseIntとparseFloatは末尾のkgを読む前に停止します。",
+        "d": "NumberはNaN、parseFloatは小数点以下も読みます。"
+      }
+    },
+    {
+      "id": "QUIZ-05-q02",
+      "kind": "code",
+      "stem": "Boolean の変換とオブジェクトの真偽値を比較してください。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-fundamental"
+      ],
+      "testId": "LAB-05-conversion",
+      "code": "\"use strict\";\nconst b=new Boolean(false); console.log([Boolean(\"false\"),Boolean(b),b.valueOf()].join(\"|\"));",
+      "context": "独立した classic script 相当の関数本体（strict mode）。各問題は別々に実行します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "false|false|false"
+        },
+        {
+          "id": "b",
+          "text": "true|false|false"
+        },
+        {
+          "id": "c",
+          "text": "true|true|true"
+        },
+        {
+          "id": "d",
+          "text": "true|true|false"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "rationales": {
+        "a": "空でない文字列とオブジェクトは真です。",
+        "b": "ラッパーオブジェクト自体は真です。",
+        "c": "valueOfは包まれたfalseを返します。",
+        "d": "文字列とオブジェクトは真、valueOfは内部のプリミティブfalseを返します。"
+      }
+    },
+    {
+      "id": "QUIZ-05-q03",
+      "kind": "code",
+      "stem": "文字列の切り出しの結果を選んでください。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-text"
+      ],
+      "testId": "LAB-05-conversion",
+      "code": "\"use strict\";\nconst s=\"abcdef\"; console.log(s.slice(-3)+\"|\"+s.substring(4,1));",
+      "context": "独立した classic script 相当の関数本体（strict mode）。各問題は別々に実行します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "def|bcd"
+        },
+        {
+          "id": "b",
+          "text": "abc|bcd"
+        },
+        {
+          "id": "c",
+          "text": "def|"
+        },
+        {
+          "id": "d",
+          "text": "def|bcde"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "sliceの負の開始位置は末尾から数え、substringは開始と終了を交換して終了位置を含みません。",
+        "b": "slice(-3)は末尾3文字です。",
+        "c": "substring(4,1)は引数を交換します。",
+        "d": "substringは終了位置4のeを含みません。"
+      }
+    },
+    {
+      "id": "QUIZ-05-q04",
+      "kind": "code",
+      "stem": "UTF-16の長さと検索結果を選んでください。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-text"
+      ],
+      "testId": "LAB-05-conversion",
+      "code": "\"use strict\";\nconsole.log([\"😀\".length,[...\"😀\"].length,\"map\".indexOf(\"x\")].join(\"|\"));",
+      "context": "独立した classic script 相当の関数本体（strict mode）。各問題は別々に実行します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "1|1|0"
+        },
+        {
+          "id": "b",
+          "text": "2|2|-1"
+        },
+        {
+          "id": "c",
+          "text": "2|1|-1"
+        },
+        {
+          "id": "d",
+          "text": "1|2|-1"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "UTF-16では絵文字は2コード単位、見つからない位置は-1です。",
+        "b": "スプレッドはコードポイント単位なので1です。",
+        "c": "この絵文字は2コード単位、1コードポイントです。indexOfは不一致で-1です。",
+        "d": "lengthはUTF-16コード単位数で2です。"
+      }
+    },
+    {
+      "id": "QUIZ-05-q05",
+      "kind": "multiple",
+      "stem": "結果が Boolean の true になる式をすべて選んでください。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-number-date",
+        "ecma-global"
+      ],
+      "testId": "LAB-05-conversion",
+      "options": [
+        {
+          "id": "a",
+          "text": "isNaN(\"abc\")"
+        },
+        {
+          "id": "b",
+          "text": "Number.isNaN(\"abc\")"
+        },
+        {
+          "id": "c",
+          "text": "isFinite(\"12\")"
+        },
+        {
+          "id": "d",
+          "text": "Number.isFinite(\"12\")"
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "rationales": {
+        "a": "グローバルisNaNは文字列を数値に変換しNaNと判定します。",
+        "b": "Number.isNaNは文字列を暗黙変換しません。",
+        "c": "グローバルisFiniteは文字列を12に変換し有限数と判定します。",
+        "d": "Number.isFiniteは数値型以外を偽と判定します。"
+      }
+    },
+    {
+      "id": "QUIZ-05-q06",
+      "kind": "code",
+      "stem": "負の数を丸めた結果を選んでください。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-number-date"
+      ],
+      "testId": "LAB-05-conversion",
+      "code": "\"use strict\";\nconsole.log([Math.floor(-3.2),Math.ceil(-3.2),Math.trunc(-3.2),Math.round(-3.5)].join(\"|\"));",
+      "context": "独立した classic script 相当の関数本体（strict mode）。各問題は別々に実行します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "-3|-4|-3|-4"
+        },
+        {
+          "id": "b",
+          "text": "-4|-3|-3|-3"
+        },
+        {
+          "id": "c",
+          "text": "-4|-3|-4|-4"
+        },
+        {
+          "id": "d",
+          "text": "-3|-3|-3|-3"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "floorとceilの方向が逆で、roundの中間値も異なります。",
+        "b": "floorは負の無限大方向、ceilは正の無限大方向、truncはゼロ方向、roundの中間値は正の無限大方向です。",
+        "c": "truncはゼロ方向、round(-3.5)は-3です。",
+        "d": "floor(-3.2)は-4です。"
+      }
+    },
+    {
+      "id": "QUIZ-05-q07",
+      "kind": "code",
+      "stem": "UTCを指定した日時の出力を選んでください。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-number-date"
+      ],
+      "testId": "LAB-05-date-json",
+      "code": "\"use strict\";\nconst d=new Date(Date.UTC(2024,1,3)); console.log(d.toISOString()+\"|\"+d.getUTCMonth());",
+      "context": "独立した classic script 相当の関数本体（strict mode）。各問題は別々に実行します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "2024-01-03T00:00:00.000Z|1"
+        },
+        {
+          "id": "b",
+          "text": "2024-02-03T00:00:00.000Z|2"
+        },
+        {
+          "id": "c",
+          "text": "2024-01-03T00:00:00.000Z|0"
+        },
+        {
+          "id": "d",
+          "text": "2024-02-03T00:00:00.000Z|1"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "rationales": {
+        "a": "月は0から数えるので1は2月です。",
+        "b": "getUTCMonthも0から数えます。",
+        "c": "Date.UTCの月1は2月です。",
+        "d": "Date.UTCとgetUTCMonthはいずれも月を0〜11で表します。"
+      }
+    },
+    {
+      "id": "QUIZ-05-q08",
+      "kind": "code",
+      "stem": "正規表現を繰り返し使った出力を選んでください。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-text"
+      ],
+      "testId": "LAB-05-regexp",
+      "code": "\"use strict\";\nconst r=/x/g; console.log([r.test(\"x\"),r.lastIndex,r.test(\"x\"),r.lastIndex].join(\"|\"));",
+      "context": "独立した classic script 相当の関数本体（strict mode）。各問題は別々に実行します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "true|1|true|1"
+        },
+        {
+          "id": "b",
+          "text": "true|0|true|0"
+        },
+        {
+          "id": "c",
+          "text": "true|1|false|0"
+        },
+        {
+          "id": "d",
+          "text": "false|0|true|1"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "2回目は末尾から検索するため失敗します。",
+        "b": "gフラグでは成功するとlastIndexが更新されます。",
+        "c": "1回目の一致でlastIndexは1、2回目は位置1から検索して失敗し0に戻ります。",
+        "d": "最初は位置0から検索して成功します。"
+      }
+    },
+    {
+      "id": "QUIZ-05-q09",
+      "kind": "code",
+      "stem": "捕捉グループの内容を選んでください。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-text"
+      ],
+      "testId": "LAB-05-regexp",
+      "code": "\"use strict\";\nconst m=/^([A-Z]+):(\\d+)$/.exec(\"XY:42\"); console.log([m[0],m[1],m[2]].join(\"|\"));",
+      "context": "独立した classic script 相当の関数本体（strict mode）。各問題は別々に実行します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "XY:42|XY|42"
+        },
+        {
+          "id": "b",
+          "text": "XY|42|undefined"
+        },
+        {
+          "id": "c",
+          "text": "XY:42|42|XY"
+        },
+        {
+          "id": "d",
+          "text": "XY:42|X|Y"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "要素0は一致全体、要素1と2は左から順に捕捉グループです。",
+        "b": "execの要素0は一致全体です。",
+        "c": "捕捉グループは左から順に番号が付きます。",
+        "d": "[A-Z]+は連続する大文字をまとめて捕捉します。"
+      }
+    },
+    {
+      "id": "QUIZ-05-q10",
+      "kind": "code",
+      "stem": "Object.assignによるコピーの結果を選んでください。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-fundamental"
+      ],
+      "testId": "LAB-05-date-json",
+      "code": "\"use strict\";\nconst a={p:{v:1}};const b=Object.assign({},a);b.p.v=5;console.log([a===b,a.p===b.p,a.p.v].join(\"|\"));",
+      "context": "独立した classic script 相当の関数本体（strict mode）。各問題は別々に実行します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "true|true|5"
+        },
+        {
+          "id": "b",
+          "text": "false|false|1"
+        },
+        {
+          "id": "c",
+          "text": "false|true|1"
+        },
+        {
+          "id": "d",
+          "text": "false|true|5"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "rationales": {
+        "a": "コピー先の外側は別オブジェクトです。",
+        "b": "浅いコピーは入れ子を複製しません。",
+        "c": "入れ子の参照が同じなのでa.p.vも5になります。",
+        "d": "外側は別、内側の参照は共有され、変更はaにも見えます。"
+      }
+    },
+    {
+      "id": "QUIZ-05-q11",
+      "kind": "code",
+      "stem": "JSON.stringifyが返す文字列を選んでください。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-json"
+      ],
+      "testId": "LAB-05-date-json",
+      "code": "\"use strict\";\nconsole.log(JSON.stringify({a:undefined,b:[undefined,NaN,Infinity],c:2}));",
+      "context": "独立した classic script 相当の関数本体（strict mode）。各問題は別々に実行します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "{\"a\":null,\"b\":[null,null,null],\"c\":2}"
+        },
+        {
+          "id": "b",
+          "text": "{\"b\":[null,null,null],\"c\":2}"
+        },
+        {
+          "id": "c",
+          "text": "{\"b\":[],\"c\":2}"
+        },
+        {
+          "id": "d",
+          "text": "{\"a\":undefined,\"b\":[undefined,NaN,Infinity],\"c\":2}"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "オブジェクトのundefinedプロパティは省略されます。",
+        "b": "aは省略、配列のundefinedと非有限数はnull、cは数値のままです。",
+        "c": "配列の該当要素は削除されずnullになります。",
+        "d": "undefined、NaN、InfinityはJSONの値ではありません。"
+      }
+    },
+    {
+      "id": "QUIZ-05-q12",
+      "kind": "code",
+      "stem": "URIの予約文字を処理する関数の違いを選んでください。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-global"
+      ],
+      "testId": "LAB-05-uri",
+      "code": "\"use strict\";\nconsole.log(encodeURI(\"x/y&z\")+\"|\"+encodeURIComponent(\"x/y&z\"));",
+      "context": "独立した classic script 相当の関数本体（strict mode）。各問題は別々に実行します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "x%2Fy%26z|x/y&z"
+        },
+        {
+          "id": "b",
+          "text": "x/y&z|x/y&z"
+        },
+        {
+          "id": "c",
+          "text": "x/y&z|x%2Fy%26z"
+        },
+        {
+          "id": "d",
+          "text": "x%2Fy%26z|x%2Fy%26z"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "全体向けと部品向けの処理が逆です。",
+        "b": "encodeURIComponentは/と&を符号化します。",
+        "c": "encodeURIは予約文字を残し、encodeURIComponentはこれらも符号化します。",
+        "d": "encodeURIでは/と&が残ります。"
+      }
+    },
+    {
+      "id": "QUIZ-05-q13",
+      "kind": "code",
+      "stem": "旧式関数も含め、次の出力を選んでください。Chromiumで実行します。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-legacy",
+        "ecma-global"
+      ],
+      "testId": "LAB-05-uri",
+      "code": "\"use strict\";\nconsole.log(escape(\"日\")+\"|\"+unescape(\"%u65E5\")+\"|\"+decodeURIComponent(\"%E6%97%A5\"));",
+      "context": "独立した classic script 相当の関数本体（strict mode）。各問題は別々に実行します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "%u65E5|日|日"
+        },
+        {
+          "id": "b",
+          "text": "%E6%97%A5|日|日"
+        },
+        {
+          "id": "c",
+          "text": "%u65E5|%u65E5|日"
+        },
+        {
+          "id": "d",
+          "text": "%u65E5|日|%E6%97%A5"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "escapeはUTF-16コード単位による旧式表現、unescapeはそれを戻し、decodeURIComponentはUTF-8の符号化を戻します。",
+        "b": "escapeの日本語の表現は%uXXXXでありUTF-8ではありません。",
+        "c": "unescapeは%u65E5を日へ戻します。",
+        "d": "decodeURIComponentは有効なUTF-8エスケープを文字に戻します。"
+      }
+    },
+    {
+      "id": "QUIZ-05-q14",
+      "kind": "code",
+      "stem": "エラーの種類を順番に選んでください。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-json",
+        "ecma-global",
+        "ecma-number-date",
+        "ecma-fundamental"
+      ],
+      "testId": "LAB-05-uri",
+      "code": "\"use strict\";\nconst names=[];try{JSON.parse(\"{x:1}\")}catch(e){names.push(e.name)}try{decodeURIComponent(\"%ZZ\")}catch(e){names.push(e.name)}try{new Date(NaN).toISOString()}catch(e){names.push(e.name)}console.log(names.join(\"|\"));",
+      "context": "独立した classic script 相当の関数本体（strict mode）。各問題は別々に実行します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "TypeError|URIError|SyntaxError"
+        },
+        {
+          "id": "b",
+          "text": "SyntaxError|TypeError|RangeError"
+        },
+        {
+          "id": "c",
+          "text": "SyntaxError|URIError|TypeError"
+        },
+        {
+          "id": "d",
+          "text": "SyntaxError|URIError|RangeError"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "rationales": {
+        "a": "不正JSONはSyntaxError、無効日時のISO化はRangeErrorです。",
+        "b": "不正なURIエスケープはURIErrorです。",
+        "c": "無効な日時のISO化はRangeErrorです。",
+        "d": "JSONの構文、URIの符号化、日時の範囲に対応する例外です。"
+      }
+    },
+    {
+      "id": "QUIZ-05-q15",
+      "kind": "short",
+      "stem": "最後のconsole.logの出力を半角10進整数で答えてください。前後空白は無視します。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-global"
+      ],
+      "testId": "LAB-05-conversion",
+      "code": "\"use strict\";\nconsole.log(parseInt(\"101\", 2));",
+      "context": "独立した classic script 相当の関数本体（strict mode）。各問題は別々に実行します。",
+      "acceptedAnswers": [
+        "5"
+      ],
+      "normalization": "trim",
+      "explanation": "基数2で読むので1×4+0×2+1=5です。"
+    },
+    {
+      "id": "QUIZ-05-q16",
+      "kind": "code",
+      "stem": "固定文字列だけを使う直接evalの出力を選んでください。外部入力を評価しないでください。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-global"
+      ],
+      "code": "\"use strict\";\nconst x=6; eval(\"var inner=4\"); console.log([eval(\"x+2\"),eval(42),typeof inner].join(\"|\"));",
+      "context": "独立した classic script 相当の関数本体（strict mode）。各問題は別々に実行します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "8|42|number"
+        },
+        {
+          "id": "b",
+          "text": "8|42|undefined"
+        },
+        {
+          "id": "c",
+          "text": "x+2|42|undefined"
+        },
+        {
+          "id": "d",
+          "text": "undefined|42|number"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "strict modeの直接evalで宣言されたvarは呼び出し元に漏れません。",
+        "b": "直接evalは周囲のxを参照し、文字列以外の引数はそのまま返し、strict modeの宣言は内部に限定されます。",
+        "c": "文字列の引数はコードとして評価します。",
+        "d": "直接evalは呼び出し元のxを参照できます。"
+      }
+    },
+    {
+      "id": "QUIZ-05-q17",
+      "kind": "multiple",
+      "stem": "結果が Boolean の true になる式をすべて選んでください。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-number-date",
+        "ecma-global"
+      ],
+      "testId": "LAB-05-uri",
+      "options": [
+        {
+          "id": "a",
+          "text": "decodeURI(\"a%26b\")===\"a%26b\""
+        },
+        {
+          "id": "b",
+          "text": "decodeURIComponent(\"a%26b\")===\"a&b\""
+        },
+        {
+          "id": "c",
+          "text": "Number.isNaN(parseFloat(\"abc\"))"
+        },
+        {
+          "id": "d",
+          "text": "Number.isFinite(Infinity)"
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "c"
+      ],
+      "rationales": {
+        "a": "decodeURIは予約文字のエスケープを保持します。",
+        "b": "decodeURIComponentは&を復号します。",
+        "c": "parseFloatは先頭から数値を読めずNaNを返します。",
+        "d": "Infinityは有限数ではありません。"
+      }
+    }
+  ]
+}
