@@ -1,0 +1,941 @@
+{
+  "id": "DAY-05",
+  "kind": "lesson",
+  "title": "組み込みオブジェクト・関数",
+  "status": "verified",
+  "scope": [
+    "2.1.1"
+  ],
+  "prerequisites": [
+    "DAY-02",
+    "DAY-03",
+    "DAY-04"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-fundamental",
+      "title": "ECMA-262 (2025) §20 Fundamental Objects",
+      "url": "https://tc39.es/ecma262/2025/multipage/fundamental-objects.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-number-date",
+      "title": "ECMA-262 (2025) §21 Numbers and Dates",
+      "url": "https://tc39.es/ecma262/2025/multipage/numbers-and-dates.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-text",
+      "title": "ECMA-262 (2025) §22 Text Processing",
+      "url": "https://tc39.es/ecma262/2025/multipage/text-processing.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-json",
+      "title": "ECMA-262 (2025) §25 Structured Data",
+      "url": "https://tc39.es/ecma262/2025/multipage/structured-data.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-global",
+      "title": "ECMA-262 (2025) §19 Global Object",
+      "url": "https://tc39.es/ecma262/2025/multipage/global-object.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-legacy",
+      "title": "ECMA-262 (2025) Annex B Additional ECMAScript Features for Web Browsers",
+      "url": "https://tc39.es/ecma262/2025/multipage/additional-ecmascript-features-for-web-browsers.html",
+      "checked": "2026-12-16"
+    }
+  ],
+  "sections": [
+    {
+      "id": "DAY-05-s1",
+      "title": "値を変換する関数とオブジェクト",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "JavaScriptには、文字列、数値、真偽値、日付などを扱うために標準で用意された組み込みオブジェクトがあります。前の講義で学んだ型変換を使い、入力の型、処理の目的、戻り値の型を区別します。String、Number、Booleanは通常の関数呼び出しでプリミティブ値に変換できますが、new を付けると値を包むオブジェクト（ラッパーオブジェクト）になります。",
+          "sourceIds": [
+            "ecma-fundamental",
+            "ecma-number-date",
+            "ecma-text"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-builtins"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "式",
+            "戻り値",
+            "型"
+          ],
+          "rows": [
+            [
+              "String(42)",
+              "\"42\"",
+              "string"
+            ],
+            [
+              "Number(\"42\")",
+              "42",
+              "number"
+            ],
+            [
+              "Boolean(0)",
+              "false",
+              "boolean"
+            ],
+            [
+              "new Boolean(false)",
+              "false を包むオブジェクト",
+              "object"
+            ]
+          ],
+          "sourceIds": [
+            "ecma-fundamental",
+            "ecma-number-date",
+            "ecma-text"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-builtins"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "独立した classic script 相当の関数本体（strict mode）。各例は新しい実行環境で実行します。",
+          "code": "\"use strict\";\nconsole.log(String(42), typeof String(42)); // \"42\", \"string\"\nconsole.log(Number(\"42\"), Boolean(\"false\")); // 42, true\nconst flag = new Boolean(false);\nconsole.log(typeof flag, Boolean(flag), flag.valueOf()); // \"object\", true, false",
+          "sourceIds": [
+            "ecma-fundamental",
+            "ecma-number-date",
+            "ecma-text"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-builtins"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "空でない文字列 \"false\" は真です。オブジェクト自体も真なので、new Boolean(false) を if の条件にしても偽になりません。通常は new を付けずに変換します。"
+        }
+      ]
+    },
+    {
+      "id": "DAY-05-s2",
+      "title": "String：文字列の長さ・検索・切り出し",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "文字列は変更不能なプリミティブ値です。メソッドは元の文字列を書き換えず、新しい文字列や検索結果を返します。length は UTF-16 コード単位の個数であり、人間が認識する文字数とは限りません。",
+          "sourceIds": [
+            "ecma-text"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-builtins"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "メソッド",
+            "戻り値・注意"
+          ],
+          "rows": [
+            [
+              "indexOf(search)",
+              "最初の位置。なければ -1"
+            ],
+            [
+              "includes(search)",
+              "含むかどうかの真偽値"
+            ],
+            [
+              "slice(start, end)",
+              "end を含まない部分。負の位置は末尾から数える"
+            ],
+            [
+              "substring(start, end)",
+              "負数は0扱い。start > end なら交換"
+            ],
+            [
+              "trim()",
+              "両端の空白を除いた文字列"
+            ],
+            [
+              "split(separator)",
+              "分割した配列"
+            ],
+            [
+              "replace(search, replacement)",
+              "文字列検索なら最初の一致を置換した文字列"
+            ]
+          ],
+          "sourceIds": [
+            "ecma-text"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-builtins"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "独立した classic script 相当の関数本体（strict mode）。各例は新しい実行環境で実行します。",
+          "code": "\"use strict\";\nconst s = \"JavaScript\";\nconsole.log(s.length, s.indexOf(\"Script\"), s.indexOf(\"X\")); // 10, 4, -1\nconsole.log(s.slice(-6), s.substring(4, 0)); // \"Script\", \"Java\"\nconsole.log(s.includes(\"java\"), \" a,b \".trim().split(\",\").join(\"|\")); // false, \"a|b\"\nconsole.log(\"a-a\".replace(\"a\", \"X\"), s); // \"X-a\", \"JavaScript\"\nconsole.log(\"😀\".length, [...\"😀\"].length); // 2, 1",
+          "sourceIds": [
+            "ecma-text"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-builtins"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "スプレッド構文 [...s] は Unicode コードポイント単位で反復しますが、結合文字などを含む見た目の文字数とはさらに異なります。"
+        }
+      ]
+    },
+    {
+      "id": "DAY-05-s3",
+      "title": "Number・parseInt・parseFloat：どこまで読むか",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Number は文字列全体を数値として変換します。一方、parseInt と parseFloat は先頭から解釈できる部分を読み、最初の変換不能な位置で止まります。数値として読めない入力は NaN になります。parseInt の第2引数は基数（何進数か）で、2〜36を明示できます。",
+          "sourceIds": [
+            "ecma-number-date",
+            "ecma-global"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-builtins",
+            "2.1.1-global-functions"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "入力",
+            "Number",
+            "parseInt（10進）",
+            "parseFloat"
+          ],
+          "rows": [
+            [
+              "\"12.5px\"",
+              "NaN",
+              "12",
+              "12.5"
+            ],
+            [
+              "\"1e2\"",
+              "100",
+              "1",
+              "100"
+            ],
+            [
+              "\"\"",
+              "0",
+              "NaN",
+              "NaN"
+            ],
+            [
+              "\"0x10\"",
+              "16",
+              "0",
+              "0"
+            ]
+          ],
+          "sourceIds": [
+            "ecma-number-date",
+            "ecma-global"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-builtins",
+            "2.1.1-global-functions"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "独立した classic script 相当の関数本体（strict mode）。各例は新しい実行環境で実行します。",
+          "code": "\"use strict\";\nconsole.log(String(Number(\"12.5px\")), parseInt(\"12.5px\", 10), parseFloat(\"12.5px\")); // \"NaN\", 12, 12.5\nconsole.log(Number(\"1e2\"), parseInt(\"1e2\", 10), parseFloat(\"1e2\")); // 100, 1, 100\nconsole.log(Number(\"\"), String(parseInt(\"\", 10))); // 0, \"NaN\"\nconsole.log(parseInt(\"11\", 2), parseInt(\"0x10\", 16), parseInt(\"0x10\", 10)); // 3, 16, 0",
+          "sourceIds": [
+            "ecma-number-date",
+            "ecma-global"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-builtins",
+            "2.1.1-global-functions"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "parseInt は一般的な小数の切り捨て関数ではありません。数値引数も文字列に変換されるため、指数表記の大きな数などで意図しない結果になります。小数の整数化には Math.trunc などを使います。"
+        }
+      ]
+    },
+    {
+      "id": "DAY-05-s4",
+      "title": "NaN・有限数・変換の有無",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "NaN は数値型の特殊な値です。NaN === NaN は偽です。グローバル isNaN / isFinite は引数を数値に変換してから判定します。Number.isNaN / Number.isFinite は暗黙変換せず、数値型そのものを検査します。",
+          "sourceIds": [
+            "ecma-number-date",
+            "ecma-global"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-builtins",
+            "2.1.1-global-functions"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "入力",
+            "isNaN",
+            "Number.isNaN",
+            "isFinite",
+            "Number.isFinite"
+          ],
+          "rows": [
+            [
+              "\"abc\"",
+              "true",
+              "false",
+              "false",
+              "false"
+            ],
+            [
+              "\"12\"",
+              "false",
+              "false",
+              "true",
+              "false"
+            ],
+            [
+              "\"\"",
+              "false",
+              "false",
+              "true",
+              "false"
+            ],
+            [
+              "NaN",
+              "true",
+              "true",
+              "false",
+              "false"
+            ],
+            [
+              "Infinity",
+              "false",
+              "false",
+              "false",
+              "false"
+            ]
+          ],
+          "sourceIds": [
+            "ecma-number-date",
+            "ecma-global"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-builtins",
+            "2.1.1-global-functions"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "独立した classic script 相当の関数本体（strict mode）。各例は新しい実行環境で実行します。",
+          "code": "\"use strict\";\nconsole.log(isNaN(\"abc\"), Number.isNaN(\"abc\"), Number.isNaN(NaN)); // true, false, true\nconsole.log(isFinite(\"12\"), Number.isFinite(\"12\"), Number.isFinite(12)); // true, false, true\nconsole.log(NaN === NaN, typeof NaN, Number.isFinite(Infinity)); // false, \"number\", false\nconsole.log(Number.isInteger(3.0), Number.isSafeInteger(2 ** 53)); // true, false",
+          "sourceIds": [
+            "ecma-number-date",
+            "ecma-global"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-builtins",
+            "2.1.1-global-functions"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "フォームの入力が文字列なら、空欄などの入力規則を先に確認してから Number で変換し、Number.isFinite で結果を確認します。Number(\" \") も 0 になる点に注意します。"
+        }
+      ]
+    },
+    {
+      "id": "DAY-05-s5",
+      "title": "Math：丸め方向と乱数の範囲",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Math は定数や数学関数を持つオブジェクトで、コンストラクターではありません。Math.floor は負の無限大方向、ceil は正の無限大方向、trunc はゼロ方向、round は最も近い整数（ちょうど中間なら正の無限大方向）に丸めます。",
+          "sourceIds": [
+            "ecma-number-date"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-builtins"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "式",
+            "2.7",
+            "-2.7",
+            "-2.5"
+          ],
+          "rows": [
+            [
+              "Math.floor",
+              "2",
+              "-3",
+              "-3"
+            ],
+            [
+              "Math.ceil",
+              "3",
+              "-2",
+              "-2"
+            ],
+            [
+              "Math.trunc",
+              "2",
+              "-2",
+              "-2"
+            ],
+            [
+              "Math.round",
+              "3",
+              "-3",
+              "-2"
+            ]
+          ],
+          "sourceIds": [
+            "ecma-number-date"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-builtins"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "独立した classic script 相当の関数本体（strict mode）。各例は新しい実行環境で実行します。",
+          "code": "\"use strict\";\nconsole.log(Math.floor(-2.7), Math.ceil(-2.7), Math.trunc(-2.7), Math.round(-2.5)); // -3, -2, -2, -2\nconsole.log(Math.abs(-3), Math.max(2, 7, 4), Math.min(2, 7, 4), Math.pow(2, 3)); // 3, 7, 2, 8\nconsole.log(Math.sqrt(9), Math.PI > 3); // 3, true\nconst r = Math.random();\nconsole.log(r >= 0 && r < 1); // true（乱数自体は固定しない）",
+          "sourceIds": [
+            "ecma-number-date"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-builtins"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Math.floor(Math.random() * 6) + 1 は通常の乱数を使うサイコロの例です。結果は1〜6の整数ですが、特定の値を期待するテストは不適切です。暗号・認証用の乱数には Math.random を使いません。"
+        }
+      ]
+    },
+    {
+      "id": "DAY-05-s6",
+      "title": "Date：時刻の値と表示する暦",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Date は日時を表すオブジェクトで、内部の時刻値は1970年1月1日00:00:00 UTCからのミリ秒です。UTC は協定世界時、ローカル時刻は実行環境のタイムゾーンに従った表示です。タイムゾーンで値そのものが変わるのではなく、同じ時刻値の年・月・日・時の見え方が変わります。",
+          "sourceIds": [
+            "ecma-number-date"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-builtins"
+          ]
+        },
+        {
+          "type": "diagram",
+          "text": "時刻値（ミリ秒）\n   ├─ getUTCFullYear / getUTCMonth → UTCの暦\n   ├─ getFullYear / getMonth       → ローカルの暦\n   └─ toISOString                 → UTCの文字列（Z）",
+          "alt": "同じ時刻値からUTCまたはローカルの暦を取り出せます。ISO文字列はUTCで表します。",
+          "sourceIds": [
+            "ecma-number-date"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-builtins"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "操作",
+            "注意"
+          ],
+          "rows": [
+            [
+              "Date.now()",
+              "現在の時刻値。実行ごとに変化"
+            ],
+            [
+              "new Date(ms)",
+              "時刻値からDateを作る"
+            ],
+            [
+              "Date.UTC(y,m,d)",
+              "UTCの年月日から時刻値。月は0〜11"
+            ],
+            [
+              "getTime()",
+              "時刻値。無効な日時ならNaN"
+            ],
+            [
+              "getMonth() / getUTCMonth()",
+              "1月=0、12月=11"
+            ],
+            [
+              "getDate() / getDay()",
+              "日付1〜31 / 曜日0〜6（日曜=0）"
+            ]
+          ],
+          "sourceIds": [
+            "ecma-number-date"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-builtins"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "独立した classic script 相当の関数本体（strict mode）。各例は新しい実行環境で実行します。",
+          "code": "\"use strict\";\nconst d = new Date(Date.UTC(2025, 0, 2, 3, 4, 5));\nconsole.log(d.toISOString()); // \"2025-01-02T03:04:05.000Z\"\nconsole.log(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), d.getUTCDay()); // 2025, 0, 2, 4\nconsole.log(new Date(0).toISOString(), new Date(1000).getTime()); // \"1970-01-01T00:00:00.000Z\", 1000\nconst bad = new Date(NaN);\nconsole.log(Number.isNaN(bad.getTime())); // true\ntry { bad.toISOString(); } catch(e) { console.log(e.name); } // \"RangeError\"",
+          "sourceIds": [
+            "ecma-number-date"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-builtins"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "new Date(2025, 0, 2) はローカル時刻で生成します。環境に依存しない確認では Date.UTC やタイムゾーン指定付きISO文字列を使います。Date() を new なしで呼ぶと現在日時を表す文字列になります。"
+        }
+      ]
+    },
+    {
+      "id": "DAY-05-s7",
+      "title": "RegExp：文字列のパターンを検索する",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "正規表現は文字列のパターンです。/pattern/flags というリテラル、または new RegExp(pattern, flags) で作ります。test は一致の有無を真偽値で返し、exec は一致結果の配列または null を返します。括弧で囲んだ捕捉グループは一致結果の後続要素に入ります。",
+          "sourceIds": [
+            "ecma-text"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-builtins"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "記法",
+            "意味"
+          ],
+          "rows": [
+            [
+              "^ / $",
+              "入力の先頭 / 末尾（mでは行の境界も）"
+            ],
+            [
+              "\\d",
+              "ASCII数字1文字"
+            ],
+            [
+              "[A-Z]",
+              "指定範囲の文字1文字"
+            ],
+            [
+              "+ / * / ?",
+              "直前の要素の1回以上 / 0回以上 / 0または1回"
+            ],
+            [
+              "(…)",
+              "捕捉グループ"
+            ],
+            [
+              "g / i / m",
+              "全体検索 / 大文字小文字を無視 / 複数行"
+            ]
+          ],
+          "sourceIds": [
+            "ecma-text"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-builtins"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "独立した classic script 相当の関数本体（strict mode）。各例は新しい実行環境で実行します。",
+          "code": "\"use strict\";\nconst re = /^([A-Z]+)-(\\d+)$/;\nconst m = re.exec(\"AB-12\");\nconsole.log(re.test(\"AB-12\"), re.test(\"ab-12\")); // true, false\nconsole.log(m[0], m[1], m[2]); // \"AB-12\", \"AB\", \"12\"\nconsole.log(new RegExp(\"\\\\d+\").test(\"x12\")); // true\nconsole.log(\"a1b22\".replace(/\\d+/g, \"#\")); // \"a#b#\"",
+          "sourceIds": [
+            "ecma-text"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-builtins"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "new RegExp のパターンを文字列リテラルで渡す場合、文字列側でもバックスラッシュをエスケープする必要があります。"
+        }
+      ]
+    },
+    {
+      "id": "DAY-05-s8",
+      "title": "RegExp：gフラグとlastIndex",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "g または y フラグを付けた通常の正規表現では、exec/test は lastIndex を開始位置として使い、成功時には一致の末尾へ更新します。失敗時には0へ戻ります。判定を繰り返す場合に同じ正規表現オブジェクトを再利用すると、前回の状態が次回の結果に影響します。",
+          "sourceIds": [
+            "ecma-text"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-builtins"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "独立した classic script 相当の関数本体（strict mode）。各例は新しい実行環境で実行します。",
+          "code": "\"use strict\";\nconst re = /a/g;\nconsole.log(re.test(\"a\"), re.lastIndex); // true, 1\nconsole.log(re.test(\"a\"), re.lastIndex); // false, 0\nconsole.log(re.test(\"a\"), re.lastIndex); // true, 1\nconst plain = /a/;\nconsole.log(plain.test(\"a\"), plain.test(\"a\"), plain.lastIndex); // true, true, 0",
+          "sourceIds": [
+            "ecma-text"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-builtins"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "単純な入力妥当性の検査に g が不要なら外します。re.lastIndex = 0 を明示して開始位置を戻すこともできます。g は次の一致を探し、y は指定位置での一致だけを試みます。"
+        }
+      ]
+    },
+    {
+      "id": "DAY-05-s9",
+      "title": "Object：自分のプロパティと継承・浅いコピー",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Object は一般的なオブジェクトを扱うための組み込みコンストラクターです。プロパティには自分自身が持つもの（own property）と継承したものがあり、Object.keys は自分自身の列挙可能な文字列キーを配列にします。Object.hasOwn は自分自身のプロパティの有無を判定し、in は継承分も含みます。",
+          "sourceIds": [
+            "ecma-fundamental"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-builtins"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "独立した classic script 相当の関数本体（strict mode）。各例は新しい実行環境で実行します。",
+          "code": "\"use strict\";\nconst obj = Object.create({ inherited: 1 });\nobj.own = 2;\nconsole.log(Object.keys(obj).join(\",\"), \"inherited\" in obj, Object.hasOwn(obj, \"inherited\")); // \"own\", true, false\nconst a = { nested: { x: 1 } };\nconst b = Object.assign({}, a);\nb.nested.x = 9;\nconsole.log(a === b, a.nested === b.nested, a.nested.x); // false, true, 9",
+          "sourceIds": [
+            "ecma-fundamental"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-builtins"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Object.assign は列挙可能な自身のプロパティを浅くコピーします。入れ子のオブジェクトは同じ参照を共有します。プロトタイプや this の詳しい仕組みは後続講義で扱います。"
+        }
+      ]
+    },
+    {
+      "id": "DAY-05-s10",
+      "title": "JSON：データと文字列の往復",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "JSON はデータ交換用のテキスト形式です。JSON.stringify はJavaScriptの値からJSON文字列を作り、JSON.parse はJSON文字列を解析してJavaScriptの値を作ります。JSON の文字列やオブジェクトのキーは二重引用符で囲みます。関数、undefined、コメントなどはJSONの値として表せません。",
+          "sourceIds": [
+            "ecma-json"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-builtins"
+          ]
+        },
+        {
+          "type": "diagram",
+          "text": "JavaScriptの値 ─ stringify → JSONテキスト\nJavaScriptの値 ← parse ───── JSONテキスト",
+          "alt": "stringifyで文字列化し、parseで値へ戻します。ただし元の型や参照を常に保持するわけではありません。",
+          "sourceIds": [
+            "ecma-json"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-builtins"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "独立した classic script 相当の関数本体（strict mode）。各例は新しい実行環境で実行します。",
+          "code": "\"use strict\";\nconst v = { a: 1, b: undefined, c: [undefined, NaN, Infinity] };\nconst json = JSON.stringify(v);\nconsole.log(json); // '{\"a\":1,\"c\":[null,null,null]}'\nconst restored = JSON.parse(json);\nconsole.log(typeof json, restored.a, \"b\" in restored, restored.c[0] === null); // \"string\", 1, false, true\ntry { JSON.parse(\"{a:1}\"); } catch(e) { console.log(e.name); } // \"SyntaxError\"\nconst cycle = {}; cycle.self = cycle;\ntry { JSON.stringify(cycle); } catch(e) { console.log(e.name); } // \"TypeError\"",
+          "sourceIds": [
+            "ecma-json"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-builtins"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "通常のオブジェクトの undefined・関数・Symbol値は省略され、配列要素では null になります。Date は通常ISO文字列になり、parseだけでDateに戻りません。循環参照や通常のBigIntは例外になります。JSONを読むためにevalを使う必要はありません。"
+        }
+      ]
+    },
+    {
+      "id": "DAY-05-s11",
+      "title": "URI：全体と部品のエンコード",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "URIはリソースを識別する文字列です。URIの予約文字（/、?、&、=、#など）は構造上の意味を持ちます。encodeURI はURI全体を想定して予約文字の一部を残し、encodeURIComponent は個々の値を想定してそれらもエンコードします。復号（デコード）も対応する関数を使います。",
+          "sourceIds": [
+            "ecma-global"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-global-functions"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "操作",
+            "入力 a&b / c の結果"
+          ],
+          "rows": [
+            [
+              "encodeURI",
+              "a&b%20/%20c"
+            ],
+            [
+              "encodeURIComponent",
+              "a%26b%20%2F%20c"
+            ],
+            [
+              "decodeURI(\"a%26b\")",
+              "a%26b（予約文字のエスケープを保持）"
+            ],
+            [
+              "decodeURIComponent(\"a%26b\")",
+              "a&b"
+            ]
+          ],
+          "sourceIds": [
+            "ecma-global"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-global-functions"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "独立した classic script 相当の関数本体（strict mode）。各例は新しい実行環境で実行します。",
+          "code": "\"use strict\";\nconst input = \"a&b / c\";\nconsole.log(encodeURI(input), encodeURIComponent(input)); // \"a&b%20/%20c\", \"a%26b%20%2F%20c\"\nconsole.log(decodeURI(\"a%26b\"), decodeURIComponent(\"a%26b\")); // \"a%26b\", \"a&b\"\nconsole.log(encodeURIComponent(\"日本\"), decodeURIComponent(\"%E6%97%A5%E6%9C%AC\")); // \"%E6%97%A5%E6%9C%AC\", \"日本\"\ntry { decodeURIComponent(\"%ZZ\"); } catch(e) { console.log(e.name); } // \"URIError\"",
+          "sourceIds": [
+            "ecma-global"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-global-functions"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "検索語などをURLのクエリー値に入れる場合は、値単位でエンコードします。URLSearchParams は別のAPIで、フォーム形式では空白が + になることがあります。URIエンコードはHTMLエスケープや入力検証の代替ではありません。"
+        }
+      ]
+    },
+    {
+      "id": "DAY-05-s12",
+      "title": "escape・unescape：旧式の関数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "escape と unescape はECMA-262のAnnex Bにある旧式のグローバル関数です。試験範囲に含まれますが、新規のURI処理には使いません。escape はUTF-16コード単位を %XX または %uXXXX で表現するため、UTF-8によるURIエンコードとは互換ではありません。ブラウザ以外の実装では提供が必須ではありません。",
+          "sourceIds": [
+            "ecma-legacy",
+            "ecma-global"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-global-functions"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "独立した classic script 相当の関数本体（strict mode）。各例は新しい実行環境で実行します。",
+          "code": "\"use strict\";\nconsole.log(typeof escape, typeof unescape); // 現行の対象環境では \"function\", \"function\"\nconsole.log(escape(\"日\"), encodeURIComponent(\"日\")); // \"%u65E5\", \"%E6%97%A5\"\nconsole.log(unescape(\"%u65E5\"), decodeURIComponent(\"%E6%97%A5\")); // \"日\", \"日\"",
+          "sourceIds": [
+            "ecma-legacy",
+            "ecma-global"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-global-functions"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "この例はChromiumとNode.jsでの旧式関数の確認です。%uXXXX は一般的なURIのパーセントエンコードではありません。"
+        }
+      ]
+    },
+    {
+      "id": "DAY-05-s13",
+      "title": "Error・eval：例外とコード実行の区別",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Error はエラー情報を表す組み込みオブジェクトです。name はエラーの種類、message は説明を表します。throw と try/catch はDAY-04で扱った例外の送出・捕捉の仕組みです。TypeError、RangeError、SyntaxError、ReferenceError、URIError などは原因の区別に使えます。",
+          "sourceIds": [
+            "ecma-fundamental",
+            "ecma-global",
+            "ecma-json"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-builtins",
+            "2.1.1-global-functions"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "種類",
+            "典型例"
+          ],
+          "rows": [
+            [
+              "TypeError",
+              "呼び出せない値を関数として呼ぶ"
+            ],
+            [
+              "RangeError",
+              "不正な配列長など、許容範囲外の値"
+            ],
+            [
+              "SyntaxError",
+              "不正なJSONの解析"
+            ],
+            [
+              "ReferenceError",
+              "宣言されていない識別子を参照"
+            ],
+            [
+              "URIError",
+              "不正なURIエスケープをデコード"
+            ]
+          ],
+          "sourceIds": [
+            "ecma-fundamental",
+            "ecma-global",
+            "ecma-json"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-builtins",
+            "2.1.1-global-functions"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "独立した classic script 相当の関数本体（strict mode）。各例は新しい実行環境で実行します。",
+          "code": "\"use strict\";\ntry { throw new Error(\"入力エラー\"); } catch(e) { console.log(e.name, e.message); }\ntry { null.foo; } catch(e) { console.log(e.name); } // \"TypeError\"\ntry { new Array(-1); } catch(e) { console.log(e.name); } // \"RangeError\"\ntry { JSON.parse(\"no\"); } catch(e) { console.log(e.name); } // \"SyntaxError\"",
+          "sourceIds": [
+            "ecma-fundamental",
+            "ecma-global",
+            "ecma-json"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-builtins",
+            "2.1.1-global-functions"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "eval は文字列をJavaScriptのコードとして評価するグローバル関数です。文字列以外の引数はそのまま返します。直接呼び出しのevalは呼び出し位置のスコープを参照でき、間接呼び出しはグローバル側で評価します。strict mode の直接evalで宣言した変数は呼び出し元に漏れません。外部入力をevalへ渡すと任意コード実行につながるため、通常は使わず、JSONならJSON.parseを選びます。",
+          "sourceIds": [
+            "ecma-fundamental",
+            "ecma-global",
+            "ecma-json"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-builtins",
+            "2.1.1-global-functions"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "独立した classic script 相当の関数本体（strict mode）。各例は新しい実行環境で実行します。",
+          "code": "\"use strict\";\nconst local = 7;\nconsole.log(eval(\"local + 1\"), eval(42)); // 8, 42\neval(\"var onlyInside = 1\");\nconsole.log(typeof onlyInside); // \"undefined\"\nconsole.log(JSON.parse('{\"x\":1}').x); // 1",
+          "sourceIds": [
+            "ecma-fundamental",
+            "ecma-global",
+            "ecma-json"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-builtins",
+            "2.1.1-global-functions"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "eval の例は教材の固定文字列だけを検証します。サイトの隔離実行環境は動的コード生成を制限するため、自由編集LABではevalを実行対象にしません。制限を解除する必要はありません。"
+        }
+      ]
+    },
+    {
+      "id": "DAY-05-s14",
+      "title": "実験へ：入力・戻り値・状態を見分ける",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "同じ値を処理しても、型変換するか、文字列を部分的に読むか、オブジェクトの状態を変えるかによって結果は異なります。NumberとparseInt、isNaNとNumber.isNaN、RegExpのlastIndex、URI全体と部品、JSONとevalの違いを自分の言葉で説明できるようにします。",
+          "sourceIds": [
+            "official-v25",
+            "ecma-global",
+            "ecma-text"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-builtins",
+            "2.1.1-global-functions"
+          ]
+        },
+        {
+          "type": "labLink",
+          "labId": "LAB-05",
+          "text": "関連実験：組み込みオブジェクト・関数（未完成の場合は計画ページを表示）"
+        },
+        {
+          "type": "note",
+          "text": "関連実験 LAB-05 で変換・正規表現・日時・JSON・URIを試し、QUIZ-05で戻り値と例外を確認します。"
+        }
+      ]
+    }
+  ]
+}
