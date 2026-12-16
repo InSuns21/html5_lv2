@@ -1,6 +1,6 @@
 # QUIZ-02 値・型・変数・特殊数値
 
-状態: 未着手
+状態: 実装中（2026-12-16 JST）
 成果物: `content/questions/02.json`
 依存: INFRA-SCHEMA
 対象: 2.1.1, 2.1.2
