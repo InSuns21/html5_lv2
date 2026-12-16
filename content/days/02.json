@@ -1,0 +1,667 @@
+{
+  "id": "DAY-02",
+  "kind": "lesson",
+  "title": "値・型・変数・特殊数値",
+  "status": "verified",
+  "scope": [
+    "2.1.1",
+    "2.1.2"
+  ],
+  "prerequisites": [
+    "DAY-01"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-types",
+      "title": "ECMA-262 ECMAScript Data Types and Values",
+      "url": "https://tc39.es/ecma262/multipage/ecmascript-data-types-and-values.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-numbers",
+      "title": "ECMA-262 Numbers and Dates",
+      "url": "https://tc39.es/ecma262/multipage/numbers-and-dates.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-expressions",
+      "title": "ECMA-262 ECMAScript Language: Expressions",
+      "url": "https://tc39.es/ecma262/multipage/ecmascript-language-expressions.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-bindings",
+      "title": "ECMA-262 Statements and Declarations",
+      "url": "https://tc39.es/ecma262/multipage/ecmascript-language-statements-and-declarations.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "webidl",
+      "title": "WHATWG Web IDL Interfaces",
+      "url": "https://webidl.spec.whatwg.org/#idl-interfaces",
+      "checked": "2026-12-16"
+    }
+  ],
+  "sections": [
+    {
+      "id": "DAY-02-s1",
+      "title": "値と変数を区別する",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "JavaScriptでは変数の名前と、そこに結び付けられる値を区別します。値には型があり、再代入が可能な変数には異なる型の値を代入できます。例えば数値を保持していた変数に文字列を代入しても、変数の宣言を書き換える必要はありません。",
+          "sourceIds": [
+            "ecma-types"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-values"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "\"use strict\";\nlet value=12;\nconsole.log(typeof value);\nvalue=\"12\";\nconsole.log(typeof value);",
+          "context": "独立したclassic script（strict mode）。Nodeとブラウザで同じ結果を確認します。",
+          "labId": "LAB-02",
+          "sourceIds": [
+            "ecma-types",
+            "ecma-bindings",
+            "ecma-expressions"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-values",
+            "2.1.2-bindings"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "最初は数値、次は文字列です。数値12と文字列の12は表示が似ていますが、後続の演算で結果が変わります。DAY-03で型変換を学ぶ前に、値の種類を確認しましょう。",
+          "sourceIds": [
+            "ecma-types"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-values"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-02-s2",
+      "title": "プリミティブ型とオブジェクト型",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "プリミティブ値はそれ自体が変更されない値です。文字列の連結などは新しい値を生成します。オブジェクトはプロパティを持ち、同じオブジェクトを複数の変数から扱えます。プロパティとは、オブジェクトの名前付きの要素です。",
+          "sourceIds": [
+            "ecma-types"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-values"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "型",
+            "例",
+            "特徴"
+          ],
+          "rows": [
+            [
+              "Undefined",
+              "undefined",
+              "値が設定されていないことなどを表す"
+            ],
+            [
+              "Null",
+              "null",
+              "値がないことを明示できる"
+            ],
+            [
+              "Boolean",
+              "true / false",
+              "真偽値"
+            ],
+            [
+              "Number",
+              "3.14 / NaN / Infinity",
+              "倍精度浮動小数点数に基づく数値"
+            ],
+            [
+              "String",
+              "\"abc\"",
+              "文字列"
+            ],
+            [
+              "Symbol",
+              "Symbol(\"id\")",
+              "一意な識別に利用できる値"
+            ],
+            [
+              "BigInt",
+              "10n",
+              "整数を正確に表す別の数値型"
+            ],
+            [
+              "Object",
+              "{} / [] / function(){}",
+              "プロパティや固有の動作を持つオブジェクト"
+            ]
+          ],
+          "sourceIds": [
+            "ecma-types"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-values"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "SymbolはES2015、BigIntはES2020で追加された型です。現在のECMAScriptの型として区別します。試験の詳細項目では特にプリミティブ型とオブジェクト型の違いに注目します。",
+          "sourceIds": [
+            "ecma-types",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-values"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "ブラウザAPIではインターフェイスという用語も登場します。Web IDLのインターフェイスは、ブラウザが提供するオブジェクトの属性や操作を記述する契約です。例えばStorageインターフェイスのgetItemなどをJavaScriptから利用できます。インターフェイスはプリミティブ型の一種ではありません。",
+          "sourceIds": [
+            "webidl"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-values"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-02-s3",
+      "title": "typeofの結果と注意点",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "値",
+            "typeofの結果"
+          ],
+          "rows": [
+            [
+              "undefined",
+              "undefined"
+            ],
+            [
+              "null",
+              "object（歴史的な仕様）"
+            ],
+            [
+              "true",
+              "boolean"
+            ],
+            [
+              "42 / NaN / Infinity",
+              "number"
+            ],
+            [
+              "\"hello\"",
+              "string"
+            ],
+            [
+              "Symbol()",
+              "symbol"
+            ],
+            [
+              "42n",
+              "bigint"
+            ],
+            [
+              "{} / []",
+              "object"
+            ],
+            [
+              "通常の関数",
+              "function"
+            ]
+          ],
+          "sourceIds": [
+            "ecma-expressions"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-values",
+            "2.1.1-special"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "\"use strict\";\nconst values=[undefined,null,true,42,\"42\",Symbol(\"id\"),42n,{},[],function(){}];\nconsole.log(values.map(v=>typeof v).join(\", \"));",
+          "context": "独立したclassic script（strict mode）。Nodeとブラウザで同じ結果を確認します。",
+          "labId": "LAB-02",
+          "sourceIds": [
+            "ecma-expressions"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-values",
+            "2.1.1-special"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "typeof nullがobjectでもnullはNull型のプリミティブ値です。また、配列と通常のオブジェクトはtypeofだけでは区別できません。配列の判定にはArray.isArrayを使用します。",
+          "sourceIds": [
+            "ecma-expressions",
+            "ecma-types"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-values",
+            "2.1.1-special"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "\"use strict\";\nconsole.log(typeof null);\nconsole.log(null === null);\nconsole.log(Array.isArray([]));\nconsole.log(Array.isArray({}));",
+          "context": "独立したclassic script（strict mode）。Nodeとブラウザで同じ結果を確認します。",
+          "labId": "LAB-02",
+          "sourceIds": [
+            "ecma-expressions",
+            "ecma-types"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-values",
+            "2.1.1-special"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "typeofは未宣言の識別子に対してundefinedという文字列を返せます。ただしletやconstの初期化前にはReferenceErrorとなります。ブラウザのdocument.allには歴史的な特例もあります。通常の型判定と混同しないでください。",
+          "sourceIds": [
+            "ecma-expressions",
+            "ecma-bindings"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-values",
+            "2.1.2-bindings"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-02-s4",
+      "title": "代入とオブジェクト参照",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "代入では値が渡されます。プリミティブ値は変更不能なので、一方の変数を再代入しても他方の変数の値は変わりません。オブジェクトの代入もオブジェクトそのものの複製ではなく、同じオブジェクトを指す値を渡します。",
+          "sourceIds": [
+            "ecma-types"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-values"
+          ]
+        },
+        {
+          "type": "diagram",
+          "text": "プリミティブ: a=3, b=a → a=5, b=3\nオブジェクト: a ─┐\n                ├→ {count:1}\n              b ─┘\nb.count=2 → a.countも2",
+          "alt": "プリミティブの再代入は独立し、同じオブジェクトを共有する変数からのプロパティ変更は両方に見えます。",
+          "sourceIds": [
+            "ecma-types"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-values"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "\"use strict\";\nlet a=3;\nlet b=a;\nb=5;\nconsole.log(a+\":\"+b);\nconst x={count:1};\nconst y=x;\ny.count=2;\nconsole.log(x.count+\":\"+y.count);\nconsole.log(x===y);",
+          "context": "独立したclassic script（strict mode）。Nodeとブラウザで同じ結果を確認します。",
+          "labId": "LAB-02",
+          "sourceIds": [
+            "ecma-types",
+            "ecma-expressions"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-values"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "\"use strict\";\nlet a={count:1};\nlet b=a;\nb={count:9};\nconsole.log(a.count+\":\"+b.count);\nconsole.log(a===b);",
+          "context": "独立したclassic script（strict mode）。Nodeとブラウザで同じ結果を確認します。",
+          "labId": "LAB-02",
+          "sourceIds": [
+            "ecma-types",
+            "ecma-expressions"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-values"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "プロパティの変更と変数の再代入は別の操作です。後者ではbが別のオブジェクトを指すようになるだけで、aが指している元のオブジェクトは変更されません。",
+          "sourceIds": [
+            "ecma-types"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-values"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-02-s5",
+      "title": "undefinedとnull",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "undefinedは、初期値を書かなかった変数や存在しないプロパティを読み出したときなどに現れます。nullは、値がない状態をプログラムが明示するために使えます。どちらもNumber型ではありません。",
+          "sourceIds": [
+            "ecma-types"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-values",
+            "2.1.1-special"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "\"use strict\";\nlet x;\nconst obj={};\nconsole.log(String(x));\nconsole.log(String(obj.missing));\nconsole.log(String(null));\nconsole.log(null===undefined);",
+          "context": "独立したclassic script（strict mode）。Nodeとブラウザで同じ結果を確認します。",
+          "labId": "LAB-02",
+          "sourceIds": [
+            "ecma-types",
+            "ecma-expressions"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-special"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "未宣言の名前を通常の式で読み出すことと、宣言済みの変数がundefinedであることは別です。また、オブジェクトの存在しないプロパティの読み出しは通常undefinedですが、nullやundefined自身のプロパティにアクセスするとTypeErrorになります。",
+          "sourceIds": [
+            "ecma-types"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-special"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-02-s6",
+      "title": "NaN・Infinity・数値の範囲",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "NumberはIEEE 754の倍精度浮動小数点数を基本とします。有限の数値だけでなく、正負のInfinity、NaN、正負のゼロを表します。NaNは数値計算の結果が数として定まらない場合などに現れ、Infinityは有限の範囲を超える計算などで現れます。",
+          "sourceIds": [
+            "ecma-types",
+            "ecma-numbers"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-special"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "\"use strict\";\nconsole.log(String(1/0));\nconsole.log(String(-1/0));\nconsole.log(String(0/0));\nconsole.log(typeof NaN);\nconsole.log(typeof Infinity);\nconsole.log(NaN===NaN);",
+          "context": "独立したclassic script（strict mode）。Nodeとブラウザで同じ結果を確認します。",
+          "labId": "LAB-02",
+          "sourceIds": [
+            "ecma-types",
+            "ecma-expressions"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-special"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "定数・値",
+            "意味"
+          ],
+          "rows": [
+            [
+              "Number.MAX_VALUE",
+              "最大の有限な正のNumber値（約1.7977×10^308）"
+            ],
+            [
+              "Number.MIN_VALUE",
+              "最小の正の非ゼロNumber値（一般的な倍精度実装で約5×10^-324）"
+            ],
+            [
+              "Number.MAX_SAFE_INTEGER",
+              "安全に表現できる最大整数（2^53−1）"
+            ],
+            [
+              "Infinity / -Infinity",
+              "正負の無限大"
+            ],
+            [
+              "NaN",
+              "数として定まらない結果などを表すNumber値"
+            ]
+          ],
+          "sourceIds": [
+            "ecma-numbers"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-special"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "\"use strict\";\nconsole.log(Number.MIN_VALUE>0);\nconsole.log(Number.MAX_VALUE*2===Infinity);\nconsole.log(Number.isNaN(NaN));\nconsole.log(Number.isNaN(\"NaN\"));\nconsole.log(isNaN(\"NaN\"));\nconsole.log(1/-0===-Infinity);",
+          "context": "独立したclassic script（strict mode）。Nodeとブラウザで同じ結果を確認します。",
+          "labId": "LAB-02",
+          "sourceIds": [
+            "ecma-numbers",
+            "ecma-types"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-special"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Number.MIN_VALUEは負の最大絶対値ではありません。Number.isNaNは引数がNumber型のNaNかどうかを調べます。グローバルのisNaNは数値への変換を試みて判定するため、文字列で結果が異なります。精度と有限範囲も別の概念です。",
+          "sourceIds": [
+            "ecma-numbers"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-special"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-02-s7",
+      "title": "var・let・constの使い分け",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "宣言は名前と値を結び付ける変数を作ります。スコープはその名前を参照できる範囲です。varは通常関数単位、letとconstはブロック単位です。ブロックとは中括弧で囲まれた文のまとまりです。宣言のある場所や実行コンテキストが重要です。",
+          "sourceIds": [
+            "ecma-bindings"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-bindings"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "宣言",
+            "ブロックの外から参照",
+            "再代入",
+            "初期値"
+          ],
+          "rows": [
+            [
+              "var",
+              "同じ関数内なら可能",
+              "可能",
+              "省略するとundefined"
+            ],
+            [
+              "let",
+              "ブロック内だけ",
+              "可能",
+              "省略するとundefined"
+            ],
+            [
+              "const",
+              "ブロック内だけ",
+              "不可",
+              "通常の宣言では必須"
+            ]
+          ],
+          "sourceIds": [
+            "ecma-bindings"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-bindings"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "\"use strict\";\nfunction demo(){\n if(true){var a=1;let b=2;const c=3;console.log(a+\":\"+b+\":\"+c);}\n console.log(String(a));\n try{console.log(b);}catch(e){console.log(e.name);}\n}\ndemo();",
+          "context": "独立したclassic script（strict mode）。Nodeとブラウザで同じ結果を確認します。",
+          "labId": "LAB-02",
+          "sourceIds": [
+            "ecma-bindings"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-bindings"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "\"use strict\";\nconst item={count:1};\nitem.count=2;\nconsole.log(item.count);\ntry{item={count:3};}catch(e){console.log(e.name);}\nconsole.log(item.count);",
+          "context": "独立したclassic script（strict mode）。Nodeとブラウザで同じ結果を確認します。",
+          "labId": "LAB-02",
+          "sourceIds": [
+            "ecma-bindings",
+            "ecma-types"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-bindings",
+            "2.1.1-values"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "constが禁止するのは名前への再代入です。オブジェクトのプロパティ変更までは禁止しません。再代入が不要な名前にはconst、必要ならletを選ぶのが一般的です。varは既存コードの読解で特に重要です。",
+          "sourceIds": [
+            "ecma-bindings",
+            "ecma-types"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-bindings",
+            "2.1.1-values"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-02-s8",
+      "title": "宣言と初期化の時点",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "varは実行コンテキストの準備段階でundefinedに初期化され、代入式に到達すると値が入ります。letとconstの名前もスコープ開始時から存在しますが、宣言の初期化までアクセスできません。この区間をTDZ（時間的デッドゾーン）と呼びます。",
+          "sourceIds": [
+            "ecma-bindings"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-bindings"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "\"use strict\";\nfunction demo(){\n console.log(String(a));\n var a=10;\n console.log(a);\n try{console.log(typeof b);}catch(e){console.log(e.name);}\n let b=20;\n console.log(b);\n}\ndemo();",
+          "context": "独立したclassic script（strict mode）。Nodeとブラウザで同じ結果を確認します。",
+          "labId": "LAB-02",
+          "sourceIds": [
+            "ecma-bindings",
+            "ecma-expressions"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-bindings"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "varの宣言前に参照したaはundefinedです。letの初期化前にtypeof bを評価するとReferenceErrorです。単にすべての宣言が同じように先頭へ移動すると考えないようにします。関数とスコープの詳細はDAY-06で扱います。",
+          "sourceIds": [
+            "ecma-bindings"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-bindings"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-02-s9",
+      "title": "コード読解の確認順序",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "宣言された名前と、その時点の値を区別します。",
+            "プリミティブかオブジェクトか、同じオブジェクトを共有するかを確認します。",
+            "typeofの文字列と実際の型を区別します。",
+            "undefined、null、NaN、Infinity、数値の範囲を確認します。",
+            "var・let・constのスコープと初期化、再代入の可否を追います。"
+          ],
+          "sourceIds": [
+            "ecma-types",
+            "ecma-numbers",
+            "ecma-bindings",
+            "ecma-expressions"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-values",
+            "2.1.1-special",
+            "2.1.2-bindings"
+          ]
+        },
+        {
+          "type": "labLink",
+          "labId": "LAB-02",
+          "text": "値・型・参照・宣言の違いを実験",
+          "sourceIds": [
+            "ecma-types",
+            "ecma-bindings"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-values",
+            "2.1.1-special",
+            "2.1.2-bindings"
+          ]
+        }
+      ]
+    }
+  ]
+}

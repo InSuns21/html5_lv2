@@ -1,0 +1,65 @@
+import {readFileSync} from 'node:fs';
+export const doc=JSON.parse(readFileSync(new URL('../../content/days/02.json',import.meta.url),'utf8'));
+export const examples=doc.sections.flatMap(s=>s.blocks.filter(b=>b.type==='code').map(b=>b.code));
+export const expected=[
+  [
+    "number",
+    "string"
+  ],
+  [
+    "undefined, object, boolean, number, string, symbol, bigint, object, object, function"
+  ],
+  [
+    "object",
+    "true",
+    "true",
+    "false"
+  ],
+  [
+    "3:5",
+    "2:2",
+    "true"
+  ],
+  [
+    "1:9",
+    "false"
+  ],
+  [
+    "undefined",
+    "undefined",
+    "null",
+    "false"
+  ],
+  [
+    "Infinity",
+    "-Infinity",
+    "NaN",
+    "number",
+    "number",
+    "false"
+  ],
+  [
+    "true",
+    "true",
+    "true",
+    "false",
+    "true",
+    "true"
+  ],
+  [
+    "1:2:3",
+    "1",
+    "ReferenceError"
+  ],
+  [
+    "2",
+    "TypeError",
+    "2"
+  ],
+  [
+    "undefined",
+    "10",
+    "ReferenceError",
+    "20"
+  ]
+];
