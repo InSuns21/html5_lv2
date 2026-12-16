@@ -1,0 +1,750 @@
+{
+  "id": "DAY-12",
+  "kind": "lesson",
+  "title": "Selectors API・フォーム",
+  "status": "verified",
+  "scope": [
+    "2.2.4",
+    "2.2.2"
+  ],
+  "prerequisites": [
+    "DAY-01",
+    "DAY-11"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "dom-select",
+      "title": "WHATWG DOM Standard §4.2.6 ParentNode",
+      "url": "https://dom.spec.whatwg.org/#interface-parentnode",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "css-select",
+      "title": "CSS Selectors Level 4",
+      "url": "https://drafts.csswg.org/selectors/",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "html-document",
+      "title": "WHATWG HTML Standard §3.1.7 DOM tree accessors",
+      "url": "https://html.spec.whatwg.org/multipage/dom.html#dom-document-forms",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "html-forms",
+      "title": "WHATWG HTML Standard §4.10.3 The form element",
+      "url": "https://html.spec.whatwg.org/multipage/forms.html#the-form-element",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "html-constraints",
+      "title": "WHATWG HTML Standard §4.10.21–22 Constraints and form submission",
+      "url": "https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#constraints",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "html-input",
+      "title": "WHATWG HTML Standard §4.10.5 The input element",
+      "url": "https://html.spec.whatwg.org/multipage/input.html#the-input-element",
+      "checked": "2026-12-16"
+    }
+  ],
+  "sections": [
+    {
+      "id": "DAY-12-s1",
+      "title": "要素の条件を指定して探す",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "前の講義ではIDと親子関係を使って特定の要素を取得しました。しかし、複数の項目に共通するクラスや属性、特定の領域の子要素を一括操作したい場合、IDだけでは不便です。この講義ではCSSセレクターで目的の要素を選び、取得後の変更を予測し、最後にフォームから値を読み取り、検証して送信を制御します。",
+          "sourceIds": [
+            "official-v25",
+            "dom-select",
+            "css-select",
+            "html-forms"
+          ],
+          "scopeDetailIds": [
+            "2.2.4-selectors",
+            "2.2.4-results",
+            "2.2.2-forms"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "CSSセレクターは、要素が満たすべき条件を表す文字列です。querySelector()は条件を満たす最初の要素を返し、querySelectorAll()は一致する全要素をNodeListとして返します。DocumentやElementなどから呼び出せます。どちらも選択結果を返すだけで、スタイルを適用する処理ではありません。",
+          "sourceIds": [
+            "dom-select",
+            "css-select"
+          ],
+          "scopeDetailIds": [
+            "2.2.4-selectors",
+            "2.2.4-results"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "セレクター",
+            "一致条件"
+          ],
+          "rows": [
+            [
+              "li",
+              "li要素"
+            ],
+            [
+              "#menu",
+              "idがmenuの要素"
+            ],
+            [
+              ".active",
+              "activeクラスを持つ要素"
+            ],
+            [
+              "li.active",
+              "li要素かつactiveクラス"
+            ],
+            [
+              "[data-state='open']",
+              "指定の属性値を持つ要素"
+            ],
+            [
+              "ul li",
+              "ulの子孫のli"
+            ],
+            [
+              "ul > li",
+              "ulの直接の子であるli"
+            ],
+            [
+              ".active, .urgent",
+              "いずれかのクラスを持つ要素"
+            ]
+          ],
+          "sourceIds": [
+            "css-select"
+          ],
+          "scopeDetailIds": [
+            "2.2.4-selectors"
+          ]
+        },
+        {
+          "type": "diagram",
+          "text": "ul#menu\n├─ li.active「北」\n└─ li「南」\n   └─ ul\n      └─ li.active「東」",
+          "alt": "ul#menu > liは北・南の2要素、#menu liは北・南・東の3要素、#menu li.activeは北・東の2要素です。",
+          "sourceIds": [
+            "css-select",
+            "dom-select"
+          ],
+          "scopeDetailIds": [
+            "2.2.4-selectors"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "\"use strict\";\nconst doc = document.implementation.createHTMLDocument();\ndoc.body.innerHTML = '<ul id=\"menu\"><li class=\"active\">北</li><li>南<ul><li class=\"active\">東</li></ul></li></ul>';\nconsole.log(doc.querySelector('#menu li.active').textContent);\nconsole.log(doc.querySelectorAll('#menu > li').length);\nconsole.log(doc.querySelectorAll('#menu li.active').length);\nconsole.log(String(doc.querySelector('.missing')));",
+          "context": "独立したブラウザclassic script（strict mode）。必要なHTMLをコード内で生成します。ログを予測してから実行してください。",
+          "labId": "LAB-12",
+          "sourceIds": [
+            "dom-select",
+            "css-select"
+          ],
+          "scopeDetailIds": [
+            "2.2.4-selectors",
+            "2.2.4-results"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "最初の一致は北です。>を使うとmenuの直接の子だけになり、空白を使うとさらに深い子孫も一致します。存在しないセレクターの結果はnullです。複数選択では一致がないときも空のNodeListが返ります。",
+          "sourceIds": [
+            "dom-select",
+            "css-select"
+          ],
+          "scopeDetailIds": [
+            "2.2.4-selectors",
+            "2.2.4-results"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-12-s2",
+      "title": "検索の起点と構文エラーを区別する",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Documentから検索すると文書内が対象です。Elementから検索すると、その要素の子孫の中から一致結果を返します。自分自身を含む全要素が返るわけではありません。子孫の条件を検索起点に結び付けたい場合は:scopeを使います。",
+          "sourceIds": [
+            "dom-select",
+            "css-select"
+          ],
+          "scopeDetailIds": [
+            "2.2.4-selectors",
+            "2.2.4-results"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "\"use strict\";\nconst doc = document.implementation.createHTMLDocument();\ndoc.body.innerHTML = '<section id=\"a\"><p class=\"hit\">A</p><div><p class=\"hit\">B</p></div></section><section><p class=\"hit\">C</p></section>';\nconst root = doc.getElementById('a');\nconsole.log(doc.querySelectorAll('.hit').length);\nconsole.log(root.querySelectorAll('.hit').length);\nconsole.log(root.querySelectorAll(':scope > .hit').length);\nconsole.log(String(root.querySelector('#a')));",
+          "context": "独立したブラウザclassic script（strict mode）。必要なHTMLをコード内で生成します。ログを予測してから実行してください。",
+          "labId": "LAB-12",
+          "sourceIds": [
+            "dom-select",
+            "css-select"
+          ],
+          "scopeDetailIds": [
+            "2.2.4-selectors",
+            "2.2.4-results"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "セレクターが正しい構文でも一致しなければnullまたは空のNodeListです。一方、閉じていない角括弧など構文そのものが不正ならSyntaxErrorという名前のDOMExceptionが発生します。HTMLのid属性にはCSS識別子としてそのまま使えない文字も含められるため、IDからセレクターを組み立てるときはCSS.escape()を使うか、ID専用のgetElementById()を用います。",
+          "sourceIds": [
+            "dom-select",
+            "css-select"
+          ],
+          "scopeDetailIds": [
+            "2.2.4-selectors",
+            "2.2.4-results"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "\"use strict\";\nconst doc = document.implementation.createHTMLDocument();\ndoc.body.innerHTML = '<p id=\"zone:1\">東</p>';\nconsole.log(doc.getElementById('zone:1').textContent);\nconsole.log(doc.querySelector('#' + CSS.escape('zone:1')).textContent);\nconsole.log(doc.querySelectorAll('.missing').length);\ntry { doc.querySelector('['); }\ncatch (e) { console.log(e.name); }",
+          "context": "独立したブラウザclassic script（strict mode）。必要なHTMLをコード内で生成します。ログを予測してから実行してください。",
+          "labId": "LAB-12",
+          "sourceIds": [
+            "dom-select",
+            "css-select"
+          ],
+          "scopeDetailIds": [
+            "2.2.4-selectors",
+            "2.2.4-results"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "単一の取得結果を使う前にはnullかどうかを確認します。セレクターの構文エラーは一致なしとは別の問題です。任意の入力を無条件にセレクターへ連結する設計は避けます。",
+          "sourceIds": [
+            "dom-select",
+            "css-select"
+          ],
+          "scopeDetailIds": [
+            "2.2.4-selectors",
+            "2.2.4-results"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-12-s3",
+      "title": "静的な結果とライブコレクションを比較する",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "querySelectorAll()のNodeListは静的です。検索時点の一致集合が保存され、後から一致する要素を追加・削除しても、そのNodeListの件数やメンバーは変わりません。DAY-11で扱ったchildrenやchildNodesはライブで、DOM変更を反映します。型名NodeListだけでは静的・ライブを判定できません。",
+          "sourceIds": [
+            "dom-select"
+          ],
+          "scopeDetailIds": [
+            "2.2.4-results"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "取得方法",
+            "結果型",
+            "DOM変更の反映"
+          ],
+          "rows": [
+            [
+              "querySelector()",
+              "Element / null",
+              "単一の参照"
+            ],
+            [
+              "querySelectorAll()",
+              "NodeList",
+              "静的"
+            ],
+            [
+              "children",
+              "HTMLCollection",
+              "ライブ"
+            ],
+            [
+              "childNodes",
+              "NodeList",
+              "ライブ"
+            ],
+            [
+              "getElementsByClassName()",
+              "HTMLCollection",
+              "ライブ"
+            ]
+          ],
+          "sourceIds": [
+            "dom-select"
+          ],
+          "scopeDetailIds": [
+            "2.2.4-results"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "\"use strict\";\nconst ul = document.createElement('ul');\nul.innerHTML = '<li class=\"hit\">A</li><li class=\"hit\">B</li>';\nconst snapshot = ul.querySelectorAll('.hit');\nconst live = ul.getElementsByClassName('hit');\nconst old = snapshot[0];\nul.removeChild(old);\nul.firstElementChild.textContent = 'C';\nconsole.log(snapshot.length + '/' + live.length);\nconsole.log(snapshot[0].textContent + '/' + snapshot[1].textContent);\nconsole.log(String(old.parentNode));\nconsole.log(ul.querySelectorAll('.hit').length);",
+          "context": "独立したブラウザclassic script（strict mode）。必要なHTMLをコード内で生成します。ログを予測してから実行してください。",
+          "labId": "LAB-12",
+          "sourceIds": [
+            "dom-select"
+          ],
+          "scopeDetailIds": [
+            "2.2.4-results"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "静的なのは結果集合のメンバーです。要素自体のコピーではないのでBのテキストをCに変更するとsnapshot[1]にも反映されます。削除したAはsnapshot内に残りますが親はnullです。現在の一致集合が必要ならquerySelectorAll()を再実行します。",
+          "sourceIds": [
+            "dom-select"
+          ],
+          "scopeDetailIds": [
+            "2.2.4-results"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "\"use strict\";\nconst box = document.createElement('div');\nbox.innerHTML = '<p class=\"pick\">A</p><p class=\"pick\">B</p>';\nconst selected = box.querySelectorAll('.pick');\nfor (const p of selected) {\n  p.classList.remove('pick');\n  p.textContent += '!';\n}\nconsole.log(selected.length);\nconsole.log(box.querySelectorAll('.pick').length);\nconsole.log(box.textContent);",
+          "context": "独立したブラウザclassic script（strict mode）。必要なHTMLをコード内で生成します。ログを予測してから実行してください。",
+          "labId": "LAB-12",
+          "sourceIds": [
+            "dom-select"
+          ],
+          "scopeDetailIds": [
+            "2.2.4-results",
+            "2.2.4-selectors"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "選択した全要素を順に変更できます。各要素からpickクラスを除去しても取得済みの静的NodeListの件数は2のままです。このため、取得後に一致条件を変更したり削除したりする処理では、静的な結果集合を用いると順序を追いやすくなります。",
+          "sourceIds": [
+            "dom-select"
+          ],
+          "scopeDetailIds": [
+            "2.2.4-results",
+            "2.2.4-selectors"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-12-s4",
+      "title": "フォームと入力欄を取得する",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "フォームは入力欄やボタンなどのフォームコントロールを関連付けるHTML要素です。document.formsは文書内のform要素を含むライブHTMLCollectionです。番号または名前で取得でき、各formのelementsはそのフォームに関連付けられたコントロールのコレクションです。form属性でフォーム外のコントロールが関連付けられる場合もあります。",
+          "sourceIds": [
+            "html-document",
+            "html-forms"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-forms"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "\"use strict\";\nconst doc = document.implementation.createHTMLDocument();\ndoc.body.innerHTML = '<form id=\"survey\" name=\"survey\"><input name=\"city\" value=\"さいたま\"><input name=\"count\" type=\"number\" value=\"3\"></form>';\nconst form = doc.forms.namedItem('survey');\nconsole.log(doc.forms.length);\nconsole.log(form.elements.namedItem('city').value);\nconsole.log(typeof form.elements.namedItem('count').value);\nconsole.log(form.elements.namedItem('count').valueAsNumber);",
+          "context": "独立したブラウザclassic script（strict mode）。必要なHTMLをコード内で生成します。ログを予測してから実行してください。",
+          "labId": "LAB-12",
+          "sourceIds": [
+            "html-document",
+            "html-forms",
+            "html-input"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-forms"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "input.valueは文字列です。number型inputでもvalueは文字列で、数値が必要ならvalueAsNumberなどを利用します。値が数値として解釈できない場合のvalueAsNumberはNaNです。elements.namedItem()はIDまたはnameが一致するものを検索し、複数の候補がある場合はRadioNodeListを返すことがあります。フォームのnameやidにsubmitなどのメソッド名を使うと名前が衝突する場合があるため避けます。",
+          "sourceIds": [
+            "html-forms",
+            "html-input"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-forms"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "コントロール",
+            "現在の入力状態"
+          ],
+          "rows": [
+            [
+              "text / email / number",
+              "value（文字列）"
+            ],
+            [
+              "number",
+              "valueAsNumber（数値またはNaN）"
+            ],
+            [
+              "checkbox / radio",
+              "checked（boolean）、valueは送信時の値"
+            ],
+            [
+              "select",
+              "value（選択中のoptionの値。複数選択ならselectedOptions等で列挙）"
+            ]
+          ],
+          "sourceIds": [
+            "html-forms",
+            "html-input"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-forms"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-12-s5",
+      "title": "属性の初期値と現在の値",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "HTMLのvalue属性はテキスト入力欄の初期値を表します。DOMのvalueプロパティは現在の値です。ユーザー入力やvalueへの代入で現在値が変更されると、value属性との同期が切れる場合があります。defaultValueはvalue属性を反映します。フォームのreset()は既定値へ戻します。",
+          "sourceIds": [
+            "html-forms",
+            "html-input",
+            "html-constraints"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-forms"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "\"use strict\";\nconst form = document.createElement('form');\nform.innerHTML = '<input name=\"place\" value=\"北\"><input type=\"checkbox\" name=\"notify\" value=\"yes\" checked>';\nconst place = form.elements.namedItem('place');\nconst notify = form.elements.namedItem('notify');\nplace.value = '南';\nnotify.checked = false;\nconsole.log(place.getAttribute('value') + '/' + place.value);\nconsole.log(notify.hasAttribute('checked') + '/' + notify.checked);\nform.reset();\nconsole.log(place.value + '/' + notify.checked);",
+          "context": "独立したブラウザclassic script（strict mode）。必要なHTMLをコード内で生成します。ログを予測してから実行してください。",
+          "labId": "LAB-12",
+          "sourceIds": [
+            "html-forms",
+            "html-input",
+            "html-constraints"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-forms"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "value属性は北のまま、現在値は南になります。checked属性が存在しても現在のcheckedはfalseになれます。reset()で現在値と選択状態は初期状態へ戻ります。DOM属性と現在値の違いは、フォームの状態をJavaScriptで判定するときに重要です。",
+          "sourceIds": [
+            "html-forms",
+            "html-input",
+            "html-constraints"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-forms"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "フォームのデータをサーバーに送る場合、各コントロールのnameがキーになります。一般に名前のない入力、disabledの入力、未チェックのcheckboxなどは送信データから除外されます。値の取得と、送信データとして採用される条件は別です。",
+          "sourceIds": [
+            "html-constraints",
+            "html-forms",
+            "html-input"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-forms"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-12-s6",
+      "title": "入力制約を検証する",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "制約検証（constraint validation）は、ブラウザがrequired、type、min、max、patternなどのHTML制約に照らして入力値を検査する仕組みです。checkValidity()は制約を満たすかをbooleanで返し、不正なコントロールではinvalidイベントを発生させます。reportValidity()は検証に加え、通常はユーザーへ問題を表示します。",
+          "sourceIds": [
+            "html-constraints",
+            "html-forms",
+            "html-input"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-forms"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "API・プロパティ",
+            "役割"
+          ],
+          "rows": [
+            [
+              "required",
+              "入力・選択などを必須にする"
+            ],
+            [
+              "validity.valueMissing",
+              "必須なのに値がない"
+            ],
+            [
+              "validity.typeMismatch",
+              "emailなどの型に適合しない"
+            ],
+            [
+              "validity.rangeUnderflow / rangeOverflow",
+              "min / maxの範囲外"
+            ],
+            [
+              "validity.valid",
+              "適用される制約に適合"
+            ],
+            [
+              "willValidate",
+              "制約検証の対象か"
+            ],
+            [
+              "setCustomValidity(message)",
+              "空でないメッセージで独自の不正状態を設定"
+            ]
+          ],
+          "sourceIds": [
+            "html-constraints",
+            "html-input"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-forms"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "\"use strict\";\nconst form = document.createElement('form');\nform.innerHTML = '<input name=\"email\" type=\"email\" required><input name=\"count\" type=\"number\" min=\"1\" max=\"5\" value=\"8\">';\nconst email = form.elements.namedItem('email');\nconst count = form.elements.namedItem('count');\nconsole.log(email.validity.valueMissing + '/' + count.validity.rangeOverflow);\nconsole.log(String(form.checkValidity()));\nemail.value = 'a@example.com';\ncount.value = '3';\nconsole.log(String(form.checkValidity()));\nemail.setCustomValidity('確認が必要です');\nconsole.log(String(form.checkValidity()));\nemail.setCustomValidity('');\nconsole.log(String(form.checkValidity()));",
+          "context": "独立したブラウザclassic script（strict mode）。必要なHTMLをコード内で生成します。ログを予測してから実行してください。",
+          "labId": "LAB-12",
+          "sourceIds": [
+            "html-constraints",
+            "html-forms",
+            "html-input"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-forms"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "最初は必須のメールが未入力で、数値は上限を超えています。両方を修正すればtrueです。ただし独自エラーを設定すると再びfalseになり、空文字列を設定すると独自エラーを解除できます。解除しても他の制約違反があれば有効にはなりません。",
+          "sourceIds": [
+            "html-constraints",
+            "html-forms",
+            "html-input"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-forms"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "disabledなどの理由で制約検証の対象から外れるコントロールもあります。クライアント側の検証は入力支援であり、サーバーの検証を省略できる根拠にはなりません。検証メッセージの具体的な文言はブラウザや言語環境によって異なります。",
+          "sourceIds": [
+            "html-constraints"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-forms"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-12-s7",
+      "title": "送信を制御する",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "通常の送信ボタンによる送信は、必要な制約検証を行い、検証を通過するとformにsubmitイベントを発生させます。イベントリスナーでpreventDefault()を呼び出すと既定の送信処理を取り消せます。イベントの伝播を停止する操作とは異なります。イベント伝播の詳細はDAY-13で扱います。",
+          "sourceIds": [
+            "html-constraints",
+            "html-forms"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-forms"
+          ]
+        },
+        {
+          "type": "diagram",
+          "text": "送信要求（ボタン / requestSubmit）\n        ↓\n  制約検証（通常）\n  ├─ 不正 → invalid、送信しない\n  └─ 有効 → submitイベント\n             ├─ preventDefault → 送信しない\n             └─ 取り消されない → 送信処理へ",
+          "alt": "通常のフォーム送信を検証とsubmitイベントの2段階で示しています。novalidateなどの検証省略条件があります。",
+          "sourceIds": [
+            "html-constraints",
+            "html-forms"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-forms"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "\"use strict\";\nconst form = document.createElement('form');\nform.innerHTML = '<input name=\"city\" required><button type=\"submit\">送信</button>';\nconst city = form.elements.namedItem('city');\ncity.addEventListener('invalid', () => console.log('invalid'));\nform.addEventListener('submit', e => {\n  e.preventDefault();\n  console.log('submit:' + e.defaultPrevented);\n});\ndocument.body.appendChild(form);\ntry {\n  form.requestSubmit();\n  city.value = '北';\n  form.requestSubmit();\n} finally {\n  form.remove();\n}",
+          "context": "ブラウザclassic script（strict mode）。bodyが存在するページで、独立したフォームを一時的に追加します。submitは必ず取り消し、実際の通信・遷移は行いません。finallyで実験要素を削除します。",
+          "labId": "LAB-12",
+          "sourceIds": [
+            "html-constraints",
+            "html-forms"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-forms"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "最初はrequiredを満たさないためinvalidだけが発生します。値を設定するとsubmitが発生し、リスナーが送信を取り消します。form.requestSubmit()は通常の送信要求と同様に制約検証とsubmitイベントを経由します。一方、form.submit()を直接呼ぶとこれらを通過せずに送信処理へ進みます。後者はこの実験では実行しません。",
+          "sourceIds": [
+            "html-constraints",
+            "html-forms"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-forms"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "操作",
+            "通常の制約検証",
+            "submitイベント"
+          ],
+          "rows": [
+            [
+              "送信ボタンを押す",
+              "行う",
+              "検証通過後に発生"
+            ],
+            [
+              "requestSubmit()",
+              "行う",
+              "検証通過後に発生"
+            ],
+            [
+              "submit()",
+              "行わない",
+              "発生しない"
+            ]
+          ],
+          "sourceIds": [
+            "html-constraints",
+            "html-forms"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-forms"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "formのnovalidateや送信ボタンのformnovalidateを使うと、通常の送信でも制約検証を省略できます。checkValidity()を呼ぶこと自体は送信ではありません。試験では検証と送信のどの段階で何が発生するかを区別します。",
+          "sourceIds": [
+            "html-constraints",
+            "html-forms"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-forms"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-12-s8",
+      "title": "総合読解：条件に一致する入力欄だけを操作する",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "最後に、フォーム内の一部の入力だけを抽出し、入力状態を更新して検証します。検索は静的な結果集合を返し、実際の入力欄の状態を変更するので、フォームの制約検証にも反映されます。",
+          "sourceIds": [
+            "dom-select",
+            "html-constraints",
+            "html-forms"
+          ],
+          "scopeDetailIds": [
+            "2.2.4-selectors",
+            "2.2.4-results",
+            "2.2.2-forms"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "\"use strict\";\nconst doc = document.implementation.createHTMLDocument();\ndoc.body.innerHTML = '<form id=\"f\"><input name=\"a\" class=\"target\" required><input name=\"b\" class=\"target\" required><input name=\"c\" value=\"済\"></form>';\nconst form = doc.forms.namedItem('f');\nconst targets = form.querySelectorAll('input.target');\nconsole.log(String(form.checkValidity()));\nfor (const input of targets) {\n  input.value = '入力済';\n  input.classList.remove('target');\n}\nconsole.log(targets.length + '/' + form.querySelectorAll('.target').length);\nconsole.log(String(form.checkValidity()));\nconsole.log(form.elements.namedItem('a').value);",
+          "context": "独立したブラウザclassic script（strict mode）。必要なHTMLをコード内で生成します。ログを予測してから実行してください。",
+          "labId": "LAB-12",
+          "sourceIds": [
+            "dom-select",
+            "css-select",
+            "html-constraints",
+            "html-forms"
+          ],
+          "scopeDetailIds": [
+            "2.2.4-selectors",
+            "2.2.4-results",
+            "2.2.2-forms"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "最初は2つの必須入力欄が空でfalseです。取得時点の2要素をすべて変更すると静的NodeListの件数は2のままですが、再検索では0件です。入力は有効になり、elementsで取得した現在値も変更されています。対象のクラスを一方から外したHTMLに変えると、未入力の必須欄が残り最後の検証はfalseになります。",
+          "sourceIds": [
+            "dom-select",
+            "html-constraints",
+            "html-forms"
+          ],
+          "scopeDetailIds": [
+            "2.2.4-results",
+            "2.2.2-forms",
+            "2.2.4-selectors"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "querySelectorとquerySelectorAll、静的とライブ、属性値と現在値、制約検証と送信取り消しを区別します。次の講義では、これらの操作をユーザーのイベントに結び付けるため、イベント登録と伝播を詳しく学びます。",
+          "sourceIds": [
+            "dom-select",
+            "html-constraints",
+            "html-forms"
+          ],
+          "scopeDetailIds": [
+            "2.2.4-selectors",
+            "2.2.4-results",
+            "2.2.2-forms"
+          ]
+        }
+      ]
+    }
+  ]
+}
