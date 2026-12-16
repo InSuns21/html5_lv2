@@ -1,0 +1,204 @@
+{
+  "id": "LAB-10",
+  "kind": "lab",
+  "title": "async/await・例外・総合読解",
+  "status": "draft",
+  "scope": [
+    "2.1.2",
+    "2.1.1"
+  ],
+  "prerequisites": [
+    "DAY-10"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-async",
+      "title": "ECMA-262 (2025) Async Function Definitions",
+      "url": "https://tc39.es/ecma262/2025/multipage/ecmascript-language-functions-and-classes.html#sec-async-function-definitions",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-promise",
+      "title": "ECMA-262 (2025) Promise Objects",
+      "url": "https://tc39.es/ecma262/2025/multipage/control-abstraction-objects.html#sec-promise-objects",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-control",
+      "title": "ECMA-262 (2025) Statements and Declarations",
+      "url": "https://tc39.es/ecma262/2025/multipage/ecmascript-language-statements-and-declarations.html#sec-try-statement",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "html-loop",
+      "title": "WHATWG HTML Standard: Event loops",
+      "url": "https://html.spec.whatwg.org/multipage/webappapis.html#event-loops",
+      "checked": "2026-12-16"
+    }
+  ],
+  "examples": [
+    {
+      "id": "LAB-10-await",
+      "title": "awaitの有無で実行順を比較する",
+      "context": "新規classic Workerのstrict script。普通の値をawaitしても関数の続きが非同期になることを確認します。",
+      "requirements": [
+        "A、B、Cの順を予測します。",
+        "const value = await 7; を const value = 7; に変更し、ログを比較します。"
+      ],
+      "sourceRefs": [
+        "ecma-async",
+        "html-loop"
+      ],
+      "expected": {
+        "logLines": [
+          "log: \"A\"",
+          "log: \"B\"",
+          "log: \"C\" 7"
+        ],
+        "reason": "awaitの続きが後から実行されるためA→B→Cです。awaitを除くと関数本体が同期的に進み、A→C→Bになります。",
+        "alternatives": {
+          "sync": [
+            "log: \"A\"",
+            "log: \"C\" 7",
+            "log: \"B\""
+          ]
+        }
+      },
+      "mode": "worker",
+      "reset": "停止または初期化でWorkerを破棄します。初期化するとコードとログが元に戻り、実行ごとに独立したWorkerが生成されます。",
+      "source": {
+        "js": "await.js"
+      },
+      "test": {
+        "method": "Node vmとChromiumの隔離Worker実UIで固定・編集後ログ、停止、初期化、公開読解UIを検証",
+        "status": "pending",
+        "evidence": "実装PRのCIで確認する。"
+      }
+    },
+    {
+      "id": "LAB-10-catch",
+      "title": "return awaitと拒否の捕捉を観察する",
+      "context": "新規classic Workerのstrict script。awaitを削除した場合と比較し、どちらの拒否も外側で処理します。",
+      "requirements": [
+        "catch、finally、外側の結果の順序を予測します。",
+        "return await Promise.reject を return Promise.reject に変更し、内側のcatchが動くか確認します。"
+      ],
+      "sourceRefs": [
+        "ecma-async",
+        "ecma-promise",
+        "ecma-control"
+      ],
+      "expected": {
+        "logLines": [
+          "log: \"caller\"",
+          "log: \"catch\" \"NG\"",
+          "log: \"finally\"",
+          "log: \"fulfilled\" \"fallback\""
+        ],
+        "reason": "awaitが拒否を例外として扱うのでcatchが実行され、finallyの後にfallbackで成功します。直接returnするとtry内で例外を発生させず、finallyが同期的に実行された後、戻り値のPromiseは拒否されます。",
+        "alternatives": {
+          "direct": [
+            "log: \"finally\"",
+            "log: \"caller\"",
+            "log: \"rejected\" \"NG\""
+          ]
+        }
+      },
+      "mode": "worker",
+      "reset": "停止または初期化でWorkerを破棄します。初期化するとコードとログが元に戻り、実行ごとに独立したWorkerが生成されます。",
+      "source": {
+        "js": "catch.js"
+      },
+      "test": {
+        "method": "Node vmとChromiumの隔離Worker実UIで固定・編集後ログ、停止、初期化、公開読解UIを検証",
+        "status": "pending",
+        "evidence": "実装PRのCIで確認する。"
+      }
+    },
+    {
+      "id": "LAB-10-concurrency",
+      "title": "逐次と並行で開始・完了順を比べる",
+      "context": "新規classic Workerのstrict script。各処理はPromiseのマイクロタスクを使い、実時間を測らず開始順と完了順を観察します。",
+      "requirements": [
+        "start Bはdone Aより前か後かを予測します。",
+        "const a = await start(\"A\"); のawaitを削除します。aをPromise.allに渡しているので結果の文字列は変わらないことも確認します。"
+      ],
+      "sourceRefs": [
+        "ecma-async",
+        "ecma-promise"
+      ],
+      "expected": {
+        "logLines": [
+          "log: \"start\" \"A\"",
+          "log: \"done\" \"A\"",
+          "log: \"start\" \"B\"",
+          "log: \"done\" \"B\"",
+          "log: \"result\" \"AB\""
+        ],
+        "reason": "最初のawaitでAの完了を待ってからBが開始します。awaitを外すとAとBを先に開始し、Promise.allで両方の完了を待ちます。",
+        "alternatives": {
+          "parallel": [
+            "log: \"start\" \"A\"",
+            "log: \"start\" \"B\"",
+            "log: \"done\" \"A\"",
+            "log: \"done\" \"B\"",
+            "log: \"result\" \"AB\""
+          ]
+        }
+      },
+      "mode": "worker",
+      "reset": "停止または初期化でWorkerを破棄します。初期化するとコードとログが元に戻り、実行ごとに独立したWorkerが生成されます。",
+      "source": {
+        "js": "concurrency.js"
+      },
+      "test": {
+        "method": "Node vmとChromiumの隔離Worker実UIで固定・編集後ログ、停止、初期化、公開読解UIを検証",
+        "status": "pending",
+        "evidence": "実装PRのCIで確認する。"
+      }
+    },
+    {
+      "id": "LAB-10-all",
+      "title": "Promise.allの完了順と入力順を比較する",
+      "context": "新規classic Workerのstrict script。resolveを呼ぶ順序を固定し、Promise.allの結果順を比較します。",
+      "requirements": [
+        "Bが先に完了しても結果配列の先頭がAになる理由を説明します。",
+        "finishB(\"B\"); と finishA(\"A\"); の順を逆にし、完了順だけが変わることを確認します。"
+      ],
+      "sourceRefs": [
+        "ecma-promise"
+      ],
+      "expected": {
+        "logLines": [
+          "log: \"done\" \"B\"",
+          "log: \"done\" \"A\"",
+          "log: \"all\" \"A,B\""
+        ],
+        "reason": "Promise.allは入力順に成功値を格納します。resolveを呼ぶ順を変えても入力配列が同じなら結果の並びは変わりません。",
+        "alternatives": {
+          "reverse": [
+            "log: \"done\" \"A\"",
+            "log: \"done\" \"B\"",
+            "log: \"all\" \"A,B\""
+          ]
+        }
+      },
+      "mode": "worker",
+      "reset": "停止または初期化でWorkerを破棄します。初期化するとコードとログが元に戻り、実行ごとに独立したWorkerが生成されます。",
+      "source": {
+        "js": "all.js"
+      },
+      "test": {
+        "method": "Node vmとChromiumの隔離Worker実UIで固定・編集後ログ、停止、初期化、公開読解UIを検証",
+        "status": "pending",
+        "evidence": "実装PRのCIで確認する。"
+      }
+    }
+  ]
+}
