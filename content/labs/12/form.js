@@ -16,4 +16,4 @@ document.getElementById('validate').addEventListener('click', () => {
     console.log('dispatch', result);
   }
 });
-document.getElementById('reset').addEventListener('click', () => form.reset());
+document.getElementById('reset-fields').addEventListener('click', () => form.reset());
