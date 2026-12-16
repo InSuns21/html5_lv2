@@ -1,0 +1,726 @@
+{
+  "id": "QUIZ-06",
+  "kind": "quiz",
+  "title": "関数・スコープ・クロージャ",
+  "status": "draft",
+  "scope": [
+    "2.1.1",
+    "2.1.2"
+  ],
+  "prerequisites": [
+    "DAY-06",
+    "LAB-06"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-context",
+      "title": "ECMA-262 (2025) §9 Executable Code and Execution Contexts",
+      "url": "https://tc39.es/ecma262/2025/multipage/executable-code-and-execution-contexts.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-functions",
+      "title": "ECMA-262 (2025) §15 ECMAScript Language: Functions and Classes",
+      "url": "https://tc39.es/ecma262/2025/multipage/ecmascript-language-functions-and-classes.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-statements",
+      "title": "ECMA-262 (2025) §14 Statements and Declarations",
+      "url": "https://tc39.es/ecma262/2025/multipage/ecmascript-language-statements-and-declarations.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-fundamental",
+      "title": "ECMA-262 (2025) §20 Fundamental Objects",
+      "url": "https://tc39.es/ecma262/2025/multipage/fundamental-objects.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-memory",
+      "title": "ECMA-262 (2025) §10 Managing Memory",
+      "url": "https://tc39.es/ecma262/2025/multipage/managing-memory.html",
+      "checked": "2026-12-16"
+    }
+  ],
+  "questions": [
+    {
+      "id": "QUIZ-06-q01",
+      "stem": "関数宣言とvarに代入する関数式を比較してください。",
+      "scope": [
+        "2.1.1",
+        "2.1.2"
+      ],
+      "sourceIds": [
+        "ecma-context",
+        "ecma-functions",
+        "ecma-statements"
+      ],
+      "testId": "LAB-06-hoisting",
+      "kind": "code",
+      "code": "\"use strict\";\nconst first = declared() + \"|\" + typeof expr;\nfunction declared() { return 3; }\nvar expr = function() { return 5; };\nconsole.log(first + \"|\" + expr());",
+      "context": "独立した関数本体として実行します。冒頭にstrict指令を含む例は厳格モードです。",
+      "options": [
+        {
+          "id": "a",
+          "text": "3|function|5"
+        },
+        {
+          "id": "b",
+          "text": "3|undefined|5"
+        },
+        {
+          "id": "c",
+          "text": "undefined|undefined|5"
+        },
+        {
+          "id": "d",
+          "text": "TypeError"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "exprの代入はfirstの計算後です。",
+        "b": "関数宣言は事前に初期化され、varの値は代入前はundefinedです。",
+        "c": "declared()は関数宣言のため先に呼べます。",
+        "d": "exprの呼び出しは代入後なので成功します。"
+      }
+    },
+    {
+      "id": "QUIZ-06-q02",
+      "stem": "同名のletがあるブロックでのtypeofの出力を選んでください。",
+      "scope": [
+        "2.1.1",
+        "2.1.2"
+      ],
+      "sourceIds": [
+        "ecma-context",
+        "ecma-statements"
+      ],
+      "testId": "LAB-06-hoisting",
+      "kind": "code",
+      "code": "\"use strict\";\nlet n = 9;\nlet before;\n{\n  try { before = typeof n; } catch (e) { before = e.name; }\n  let n = 4;\n  console.log(before + \"|\" + n);\n}",
+      "context": "独立した関数本体として実行します。冒頭にstrict指令を含む例は厳格モードです。",
+      "options": [
+        {
+          "id": "a",
+          "text": "number|4"
+        },
+        {
+          "id": "b",
+          "text": "undefined|4"
+        },
+        {
+          "id": "c",
+          "text": "ReferenceError|4"
+        },
+        {
+          "id": "d",
+          "text": "TypeError|9"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "外側のnは内側の未初期化束縛によって隠されます。",
+        "b": "TDZの名前にtypeofを使ってもundefinedにはなりません。",
+        "c": "ブロック内のnは宣言前に未初期化で、宣言後は4です。",
+        "d": "名前の初期化前の参照はReferenceErrorで、宣言後は内側の値です。"
+      }
+    },
+    {
+      "id": "QUIZ-06-q03",
+      "stem": "名前付き関数式の名前と再帰呼び出しを追ってください。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-context",
+        "ecma-functions"
+      ],
+      "testId": "LAB-06-hoisting",
+      "kind": "code",
+      "code": "\"use strict\";\nconst f = function inner(n) { return n <= 1 ? 1 : n * inner(n - 1); };\nconsole.log(f(4) + \"|\" + typeof inner);",
+      "context": "独立した関数本体として実行します。冒頭にstrict指令を含む例は厳格モードです。",
+      "options": [
+        {
+          "id": "a",
+          "text": "24|undefined"
+        },
+        {
+          "id": "b",
+          "text": "24|function"
+        },
+        {
+          "id": "c",
+          "text": "10|undefined"
+        },
+        {
+          "id": "d",
+          "text": "ReferenceError"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "innerは関数式の本体内から参照でき、外側の名前ではありません。",
+        "b": "innerは外側のスコープには作られません。",
+        "c": "この再帰は加算ではなく乗算です。",
+        "d": "未宣言名に対するtypeofはundefinedを返す特例があります。"
+      }
+    },
+    {
+      "id": "QUIZ-06-q04",
+      "stem": "仮引数とreturnのない関数を比較してください。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-context",
+        "ecma-functions"
+      ],
+      "testId": "LAB-06-hoisting",
+      "kind": "code",
+      "code": "\"use strict\";\nfunction inspect(a, b) { return typeof b; }\nfunction discard() { 42; }\nconsole.log(inspect(1) + \"|\" + String(discard()));",
+      "context": "独立した関数本体として実行します。冒頭にstrict指令を含む例は厳格モードです。",
+      "options": [
+        {
+          "id": "a",
+          "text": "number|42"
+        },
+        {
+          "id": "b",
+          "text": "undefined|42"
+        },
+        {
+          "id": "c",
+          "text": "null|undefined"
+        },
+        {
+          "id": "d",
+          "text": "undefined|undefined"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "rationales": {
+        "a": "第2引数は渡されておらず、42はreturnされません。",
+        "b": "式文の値は関数の戻り値になりません。",
+        "c": "省略された引数はnullでなくundefinedです。",
+        "d": "渡されなかった仮引数はundefinedで、returnのない関数もundefinedを返します。"
+      }
+    },
+    {
+      "id": "QUIZ-06-q05",
+      "stem": "呼び出し元と定義元の同名変数のどちらを読むか判断してください。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-context",
+        "ecma-functions"
+      ],
+      "testId": "LAB-06-closures",
+      "kind": "code",
+      "code": "\"use strict\";\nconst x = \"definition\";\nfunction read() { return x; }\nfunction caller() { const x = \"caller\"; return read(); }\nconsole.log(caller());",
+      "context": "独立した関数本体として実行します。冒頭にstrict指令を含む例は厳格モードです。",
+      "options": [
+        {
+          "id": "a",
+          "text": "caller"
+        },
+        {
+          "id": "b",
+          "text": "definition"
+        },
+        {
+          "id": "c",
+          "text": "undefined"
+        },
+        {
+          "id": "d",
+          "text": "ReferenceError"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "通常の関数は呼び出し元のローカル環境を探索しません。",
+        "b": "readは定義元のレキシカル環境を外側として参照します。",
+        "c": "定義元のxは初期化済みです。",
+        "d": "readから定義元のxに到達できます。"
+      }
+    },
+    {
+      "id": "QUIZ-06-q06",
+      "stem": "2つのクロージャの状態を追ってください。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-context",
+        "ecma-functions"
+      ],
+      "testId": "LAB-06-closures",
+      "kind": "code",
+      "code": "\"use strict\";\nfunction build(start) {\n let n = start;\n return function() { return ++n; };\n}\nconst a = build(1), b = build(5);\nconsole.log([a(), b(), a(), b()].join(\",\"));",
+      "context": "独立した関数本体として実行します。冒頭にstrict指令を含む例は厳格モードです。",
+      "options": [
+        {
+          "id": "a",
+          "text": "2,6,3,7"
+        },
+        {
+          "id": "b",
+          "text": "2,3,4,5"
+        },
+        {
+          "id": "c",
+          "text": "6,7,8,9"
+        },
+        {
+          "id": "d",
+          "text": "1,5,2,6"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "buildの呼び出しごとに独立したnが作られます。",
+        "b": "bは5から始まり、aとは別です。",
+        "c": "aがbの環境を共有することはありません。",
+        "d": "++nは加算後の値を返します。"
+      }
+    },
+    {
+      "id": "QUIZ-06-q07",
+      "stem": "同じ環境を共有する2つの関数の結果を選んでください。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-context",
+        "ecma-functions"
+      ],
+      "testId": "LAB-06-closures",
+      "kind": "code",
+      "code": "\"use strict\";\nfunction pair() {\n let n = 2;\n return { inc: function() { n *= 3; }, read: function() { return n; } };\n}\nconst p = pair();\nconst before = p.read();\np.inc(); p.inc();\nconsole.log(before + \"|\" + p.read());",
+      "context": "独立した関数本体として実行します。冒頭にstrict指令を含む例は厳格モードです。",
+      "options": [
+        {
+          "id": "a",
+          "text": "2|2"
+        },
+        {
+          "id": "b",
+          "text": "2|6"
+        },
+        {
+          "id": "c",
+          "text": "2|18"
+        },
+        {
+          "id": "d",
+          "text": "6|18"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "incとreadは同じnを参照します。",
+        "b": "incが2回実行されるため3倍を2回行います。",
+        "c": "初期値2は3倍を2回行うと18になります。readはその束縛を読みます。",
+        "d": "beforeの値はincを呼ぶ前に取得されています。"
+      }
+    },
+    {
+      "id": "QUIZ-06-q08",
+      "stem": "ループ終了後に関数を呼び出した場合の出力を選んでください。",
+      "scope": [
+        "2.1.1",
+        "2.1.2"
+      ],
+      "sourceIds": [
+        "ecma-context",
+        "ecma-statements"
+      ],
+      "testId": "LAB-06-closures",
+      "kind": "code",
+      "code": "\"use strict\";\nconst a = [], b = [];\nfor (var i = 0; i < 2; i++) a.push(function() { return i; });\nfor (let j = 0; j < 2; j++) b.push(function() { return j; });\nconsole.log([a[0](), a[1](), b[0](), b[1]()].join(\",\"));",
+      "context": "独立した関数本体として実行します。冒頭にstrict指令を含む例は厳格モードです。",
+      "options": [
+        {
+          "id": "a",
+          "text": "0,1,0,1"
+        },
+        {
+          "id": "b",
+          "text": "2,2,2,2"
+        },
+        {
+          "id": "c",
+          "text": "0,1,2,2"
+        },
+        {
+          "id": "d",
+          "text": "2,2,0,1"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "rationales": {
+        "a": "varのiは反復ごとに別の束縛を作りません。",
+        "b": "letのjは反復ごとの束縛を参照します。",
+        "c": "varとletの違いが逆です。",
+        "d": "varの関数は同じiの終了値2を読み、letの関数は0と1を読みます。"
+      }
+    },
+    {
+      "id": "QUIZ-06-q09",
+      "stem": "ブロックの外で参照できる名前を判断してください。",
+      "scope": [
+        "2.1.2"
+      ],
+      "sourceIds": [
+        "ecma-context",
+        "ecma-statements"
+      ],
+      "testId": "LAB-06-hoisting",
+      "kind": "code",
+      "code": "\"use strict\";\n{ var a = 3; let b = 4; const c = 5; }\nconsole.log([typeof a, typeof b, typeof c].join(\"|\"));",
+      "context": "独立した関数本体として実行します。冒頭にstrict指令を含む例は厳格モードです。",
+      "options": [
+        {
+          "id": "a",
+          "text": "number|undefined|undefined"
+        },
+        {
+          "id": "b",
+          "text": "undefined|undefined|undefined"
+        },
+        {
+          "id": "c",
+          "text": "number|number|number"
+        },
+        {
+          "id": "d",
+          "text": "ReferenceError"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "varは関数本体のスコープ、letとconstはブロックのスコープです。",
+        "b": "varはこのブロックを抜けても参照できます。",
+        "c": "letとconstはブロック外の名前にはなりません。",
+        "d": "未宣言の名前に対するtypeofには例外が発生しない特例があります。"
+      }
+    },
+    {
+      "id": "QUIZ-06-q10",
+      "stem": "constの束縛とオブジェクトのプロパティ変更を区別してください。",
+      "scope": [
+        "2.1.2"
+      ],
+      "sourceIds": [
+        "ecma-context",
+        "ecma-statements"
+      ],
+      "testId": "LAB-06-hoisting",
+      "kind": "code",
+      "code": "\"use strict\";\nconst p = {n: 1};\np.n = 2;\nlet result;\ntry { p = {n: 3}; } catch (e) { result = e.name; }\nconsole.log(p.n + \"|\" + result);",
+      "context": "独立した関数本体として実行します。冒頭にstrict指令を含む例は厳格モードです。",
+      "options": [
+        {
+          "id": "a",
+          "text": "1|TypeError"
+        },
+        {
+          "id": "b",
+          "text": "2|TypeError"
+        },
+        {
+          "id": "c",
+          "text": "3|undefined"
+        },
+        {
+          "id": "d",
+          "text": "2|ReferenceError"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "constはオブジェクトのプロパティまで不変にするわけではありません。",
+        "b": "pの束縛は再代入できませんが、参照先の通常プロパティは変更できます。",
+        "c": "constの束縛への再代入は失敗します。",
+        "d": "初期化済みconstへの再代入はTypeErrorです。"
+      }
+    },
+    {
+      "id": "QUIZ-06-q11",
+      "stem": "厳格関数と非厳格関数の代入結果を比較してください。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-statements",
+        "ecma-fundamental"
+      ],
+      "testId": "LAB-06-legacy",
+      "kind": "code",
+      "code": "const obj = Object.freeze({v: 4});\nfunction a(o) { o.v = 8; return o.v; }\nfunction b(o) { \"use strict\"; o.v = 8; }\nlet error;\ntry { b(obj); } catch (e) { error = e.name; }\nconsole.log(a(obj) + \"|\" + error);",
+      "context": "独立した非厳格の関数本体として実行します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "8|undefined"
+        },
+        {
+          "id": "b",
+          "text": "4|undefined"
+        },
+        {
+          "id": "c",
+          "text": "4|TypeError"
+        },
+        {
+          "id": "d",
+          "text": "TypeError|TypeError"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "freezeされたプロパティは書き換えできません。",
+        "b": "厳格関数での代入は例外になります。",
+        "c": "非厳格側では代入が無視され、厳格側ではTypeErrorです。",
+        "d": "非厳格側の単純な代入は無視されます。"
+      }
+    },
+    {
+      "id": "QUIZ-06-q12",
+      "stem": "旧構文withでプロパティを削除した後の名前探索を判断してください。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-context",
+        "ecma-statements"
+      ],
+      "testId": "LAB-06-legacy",
+      "kind": "code",
+      "code": "const label = \"outer\";\nconst box = {label: \"inner\"};\nlet a, b;\nwith (box) { a = label; }\ndelete box.label;\nwith (box) { b = label; }\nconsole.log(a + \"|\" + b);",
+      "context": "独立した非厳格の関数本体として実行します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "outer|outer"
+        },
+        {
+          "id": "b",
+          "text": "inner|inner"
+        },
+        {
+          "id": "c",
+          "text": "ReferenceError"
+        },
+        {
+          "id": "d",
+          "text": "inner|outer"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "rationales": {
+        "a": "最初はboxのlabelが探索候補に入ります。",
+        "b": "削除後はboxにlabelがありません。",
+        "c": "外側のlabelに到達できます。",
+        "d": "withのオブジェクトにあるプロパティが優先され、削除後は外側の束縛へ進みます。"
+      }
+    },
+    {
+      "id": "QUIZ-06-q13",
+      "stem": "通常の関数式とFunctionコンストラクターの外側環境を比較してください。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-context",
+        "ecma-fundamental"
+      ],
+      "kind": "code",
+      "code": "\"use strict\";\nconst quiz06Private = 12;\nconst a = function() { return typeof quiz06Private; };\nconst b = new Function(\"return typeof quiz06Private;\");\nconsole.log(a() + \"|\" + b());",
+      "context": "独立した関数本体として実行します。冒頭にstrict指令を含む例は厳格モードです。",
+      "options": [
+        {
+          "id": "a",
+          "text": "number|undefined"
+        },
+        {
+          "id": "b",
+          "text": "number|number"
+        },
+        {
+          "id": "c",
+          "text": "undefined|undefined"
+        },
+        {
+          "id": "d",
+          "text": "ReferenceError"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "関数式は定義元の環境を参照し、Functionコンストラクターは呼び出し元のローカル変数を閉じ込めません。",
+        "b": "動的関数はこの関数本体のローカル環境を参照しません。",
+        "c": "通常の関数式は外側のローカル変数を参照できます。",
+        "d": "typeofにより未宣言のグローバル名はundefinedになります。"
+      }
+    },
+    {
+      "id": "QUIZ-06-q14",
+      "stem": "最後の出力を半角10進整数で答えてください。前後空白は無視します。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-context",
+        "ecma-functions"
+      ],
+      "testId": "LAB-06-closures",
+      "kind": "short",
+      "code": "\"use strict\";\nfunction make(x) { return function(y) { x += y; return x; }; }\nconst f = make(2);\nf(3); f(4);\nconsole.log(f(5));",
+      "context": "独立した関数本体として実行します。冒頭にstrict指令を含む例は厳格モードです。",
+      "acceptedAnswers": [
+        "14"
+      ],
+      "normalization": "trim",
+      "explanation": "同じxを参照し続けるため、2+3+4+5=14です。"
+    },
+    {
+      "id": "QUIZ-06-q15",
+      "stem": "捕捉される例外のnameを大文字小文字も含めて答えてください。前後空白は無視します。",
+      "scope": [
+        "2.1.2"
+      ],
+      "sourceIds": [
+        "ecma-context",
+        "ecma-statements"
+      ],
+      "testId": "LAB-06-hoisting",
+      "kind": "short",
+      "code": "\"use strict\";\ntry { console.log(typeof a); } catch(e) { console.log(e.name); }\nlet a = 1;",
+      "context": "独立した関数本体として実行します。冒頭にstrict指令を含む例は厳格モードです。",
+      "acceptedAnswers": [
+        "ReferenceError"
+      ],
+      "normalization": "trim",
+      "explanation": "letの束縛は存在しますが、初期化前なのでtypeofでもReferenceErrorになります。"
+    },
+    {
+      "id": "QUIZ-06-q16",
+      "stem": "クロージャとガーベージコレクションについて正しい説明をすべて選んでください。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-context",
+        "ecma-functions",
+        "ecma-memory"
+      ],
+      "testId": "LAB-06-closures",
+      "kind": "multiple",
+      "options": [
+        {
+          "id": "a",
+          "text": "外側の関数が終了しても、返された関数から必要な束縛を参照できる。"
+        },
+        {
+          "id": "b",
+          "text": "外側の関数のreturnが実行されると、関連する全オブジェクトは必ず即時に回収される。"
+        },
+        {
+          "id": "c",
+          "text": "別々の外側関数呼び出しから得たクロージャは、通常それぞれのローカル束縛を参照できる。"
+        },
+        {
+          "id": "d",
+          "text": "GCが起きる正確な時刻は、通常のJavaScriptコードで一意に予測できる。"
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "rationales": {
+        "a": "クロージャが環境への参照を保持するためです。",
+        "b": "到達可能な参照は残り得ます。回収時刻も保証されません。",
+        "c": "呼び出しごとの環境が作られます。",
+        "d": "回収のタイミングは実装に委ねられ、確定できません。"
+      }
+    },
+    {
+      "id": "QUIZ-06-q17",
+      "stem": "ブラウザの新規HTML文書で、まだ存在しない名前を最上位で宣言する場合について正しい説明を選んでください。",
+      "scope": [
+        "2.1.1",
+        "2.1.2"
+      ],
+      "sourceIds": [
+        "ecma-context",
+        "ecma-statements"
+      ],
+      "testId": "LAB-06-hoisting",
+      "kind": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "classic scriptのvarとletは常にwindowのプロパティになる。"
+        },
+        {
+          "id": "b",
+          "text": "classic scriptのvarは通常windowのプロパティにもなり、letはならない。moduleでは最上位のvarもモジュール内に属する。"
+        },
+        {
+          "id": "c",
+          "text": "moduleの最上位varは必ずwindowのプロパティになる。"
+        },
+        {
+          "id": "d",
+          "text": "関数本体のvarは宣言位置にかかわらずwindowのプロパティになる。"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "letはグローバルの宣言的束縛となりwindowのプロパティにはなりません。",
+        "b": "グローバルscriptとmoduleで宣言の環境が異なります。",
+        "c": "moduleの束縛はモジュール環境に属します。",
+        "d": "関数本体のvarは通常その関数内に属します。"
+      }
+    }
+  ]
+}
