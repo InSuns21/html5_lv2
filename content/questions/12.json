@@ -1,0 +1,626 @@
+{
+  "id": "QUIZ-12",
+  "kind": "quiz",
+  "title": "Selectors API・フォーム",
+  "status": "verified",
+  "scope": [
+    "2.2.4",
+    "2.2.2"
+  ],
+  "prerequisites": [
+    "DAY-12"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "dom-select",
+      "title": "WHATWG DOM Standard §4.2.6 ParentNode",
+      "url": "https://dom.spec.whatwg.org/#interface-parentnode",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "css-select",
+      "title": "CSS Selectors Level 4",
+      "url": "https://drafts.csswg.org/selectors/",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "html-document",
+      "title": "WHATWG HTML Standard §3.1.7 DOM tree accessors",
+      "url": "https://html.spec.whatwg.org/multipage/dom.html#dom-document-forms",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "html-forms",
+      "title": "WHATWG HTML Standard §4.10.3 The form element",
+      "url": "https://html.spec.whatwg.org/multipage/forms.html#the-form-element",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "html-constraints",
+      "title": "WHATWG HTML Standard §4.10.21–22 Constraints and form submission",
+      "url": "https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#constraints",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "html-input",
+      "title": "WHATWG HTML Standard §4.10.5 The input element",
+      "url": "https://html.spec.whatwg.org/multipage/input.html#the-input-element",
+      "checked": "2026-12-16"
+    }
+  ],
+  "questions": [
+    {
+      "id": "QUIZ-12-q01",
+      "kind": "code",
+      "stem": "直接の子と子孫のセレクターについて、実行結果を選んでください。",
+      "scope": [
+        "2.2.4"
+      ],
+      "sourceIds": [
+        "dom-select",
+        "css-select"
+      ],
+      "testId": "LAB-12-selectors",
+      "code": "\"use strict\";\nconst d = document.implementation.createHTMLDocument();\nd.body.innerHTML = '<div id=\"r\"><p>A</p><section><p>B</p></section></div>';\nconsole.log(String(d.querySelectorAll('#r > p').length));\nconsole.log(String(d.querySelectorAll('#r p').length));",
+      "context": "ブラウザclassic script（strict mode）。各問は独立に実行し、必要なDOMをコード内で生成します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "2 → 2"
+        },
+        {
+          "id": "b",
+          "text": "1 → 2"
+        },
+        {
+          "id": "c",
+          "text": "1 → 1"
+        },
+        {
+          "id": "d",
+          "text": "2 → 1"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "直接のpはAだけです。",
+        "b": "直接の子は1個、子孫は2個です。",
+        "c": "Bもrの子孫です。",
+        "d": "直接の子の集合は子孫の集合を超えません。"
+      }
+    },
+    {
+      "id": "QUIZ-12-q02",
+      "kind": "code",
+      "stem": "検索条件が複数のとき、最初に返る要素を選んでください。",
+      "scope": [
+        "2.2.4"
+      ],
+      "sourceIds": [
+        "dom-select",
+        "css-select"
+      ],
+      "testId": "LAB-12-selectors",
+      "code": "\"use strict\";\nconst box = document.createElement('div');\nbox.innerHTML = '<p class=\"b\">B</p><p class=\"a\">A</p>';\nconsole.log(box.querySelector('.a, .b').textContent);",
+      "context": "ブラウザclassic script（strict mode）。各問は独立に実行し、必要なDOMをコード内で生成します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "A"
+        },
+        {
+          "id": "b",
+          "text": "A,B"
+        },
+        {
+          "id": "c",
+          "text": "B"
+        },
+        {
+          "id": "d",
+          "text": "null"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "セレクターの列挙順でなく文書順です。",
+        "b": "querySelectorは単一の要素を返します。",
+        "c": "先に現れるBが一致します。",
+        "d": "両方の条件に一致する必要はありません。"
+      }
+    },
+    {
+      "id": "QUIZ-12-q03",
+      "kind": "code",
+      "stem": "Elementを起点に検索した結果を選んでください。",
+      "scope": [
+        "2.2.4"
+      ],
+      "sourceIds": [
+        "dom-select",
+        "css-select"
+      ],
+      "testId": "LAB-12-selectors",
+      "code": "\"use strict\";\nconst root = document.createElement('div');\nroot.className = 'x';\nroot.innerHTML = '<p class=\"x\">A</p><section><p class=\"x\">B</p></section>';\nconsole.log(String(root.querySelectorAll('.x').length));\nconsole.log(String(root.querySelectorAll(':scope > .x').length));",
+      "context": "ブラウザclassic script（strict mode）。各問は独立に実行し、必要なDOMをコード内で生成します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "2 → 1"
+        },
+        {
+          "id": "b",
+          "text": "3 → 2"
+        },
+        {
+          "id": "c",
+          "text": "3 → 1"
+        },
+        {
+          "id": "d",
+          "text": "2 → 2"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "起点自身は結果に含まず、直接の子はAのみです。",
+        "b": "起点のdiv自身は結果に入りません。",
+        "c": "一致する子孫は2個です。",
+        "d": "Bは直接の子ではありません。"
+      }
+    },
+    {
+      "id": "QUIZ-12-q04",
+      "kind": "code",
+      "stem": "一致なしとセレクター構文の誤りを区別して、出力を選んでください。",
+      "scope": [
+        "2.2.4"
+      ],
+      "sourceIds": [
+        "dom-select",
+        "css-select"
+      ],
+      "testId": "LAB-12-selectors",
+      "code": "\"use strict\";\nconst box = document.createElement('div');\nconsole.log(String(box.querySelector('.x')));\nconsole.log(String(box.querySelectorAll('.x').length));\ntry { box.querySelector('['); }\ncatch (e) { console.log(e.name); }",
+      "context": "ブラウザclassic script（strict mode）。各問は独立に実行し、必要なDOMをコード内で生成します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "null → 0 → TypeError"
+        },
+        {
+          "id": "b",
+          "text": "undefined → 0 → SyntaxError"
+        },
+        {
+          "id": "c",
+          "text": "null → null → SyntaxError"
+        },
+        {
+          "id": "d",
+          "text": "null → 0 → SyntaxError"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "rationales": {
+        "a": "不正なセレクターはSyntaxErrorです。",
+        "b": "単一取得の一致なしはnullです。",
+        "c": "複数取得は空のNodeListを返します。",
+        "d": "単一はnull、複数は0件、構文不正はSyntaxErrorです。"
+      }
+    },
+    {
+      "id": "QUIZ-12-q05",
+      "kind": "code",
+      "stem": "静的な結果とライブコレクションの件数を選んでください。",
+      "scope": [
+        "2.2.4"
+      ],
+      "sourceIds": [
+        "dom-select"
+      ],
+      "testId": "LAB-12-collections",
+      "code": "\"use strict\";\nconst p = document.createElement('div');\np.innerHTML = '<span class=\"x\">A</span>';\nconst s = p.querySelectorAll('.x');\nconst l = p.getElementsByClassName('x');\nconst b = document.createElement('span');\nb.className = 'x';\np.appendChild(b);\nconsole.log(s.length + '/' + l.length);",
+      "context": "ブラウザclassic script（strict mode）。各問は独立に実行し、必要なDOMをコード内で生成します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "2/2"
+        },
+        {
+          "id": "b",
+          "text": "1/2"
+        },
+        {
+          "id": "c",
+          "text": "1/1"
+        },
+        {
+          "id": "d",
+          "text": "2/1"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "querySelectorAllは静的です。",
+        "b": "静的な集合は1件、ライブは追加を反映して2件です。",
+        "c": "getElementsByClassNameはライブです。",
+        "d": "反映の有無が逆です。"
+      }
+    },
+    {
+      "id": "QUIZ-12-q06",
+      "kind": "code",
+      "stem": "取得済みのNodeListの参照と再検索の違いを選んでください。",
+      "scope": [
+        "2.2.4"
+      ],
+      "sourceIds": [
+        "dom-select"
+      ],
+      "testId": "LAB-12-collections",
+      "code": "\"use strict\";\nconst p = document.createElement('div');\np.innerHTML = '<span class=\"x\">A</span>';\nconst s = p.querySelectorAll('.x');\ns[0].className = 'y';\ns[0].textContent = 'B';\nconsole.log(s.length + '/' + s[0].textContent);\nconsole.log(String(p.querySelectorAll('.x').length));",
+      "context": "ブラウザclassic script（strict mode）。各問は独立に実行し、必要なDOMをコード内で生成します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "0/B → 0"
+        },
+        {
+          "id": "b",
+          "text": "1/A → 0"
+        },
+        {
+          "id": "c",
+          "text": "1/B → 0"
+        },
+        {
+          "id": "d",
+          "text": "1/B → 1"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "静的NodeListの件数は1のままです。",
+        "b": "参照する要素のテキストは変更されます。",
+        "c": "静的なのは集合で、要素はコピーされません。再検索は0件です。",
+        "d": "再検索時にはxクラスがなくなっています。"
+      }
+    },
+    {
+      "id": "QUIZ-12-q07",
+      "kind": "multiple",
+      "stem": "次のコードで出力される文字列をすべて選んでください（順序ではなく集合を問います）。",
+      "scope": [
+        "2.2.4"
+      ],
+      "sourceIds": [
+        "dom-select"
+      ],
+      "testId": "LAB-12-collections",
+      "code": "\"use strict\";\nconst p = document.createElement('div');\np.innerHTML = '<span class=\"x\">A</span><span class=\"x\">B</span>';\nconst s = p.querySelectorAll('.x');\np.removeChild(s[0]);\nif (s.length === 2) console.log('static');\nif (s[0].parentNode === null) console.log('detached');\nif (p.querySelectorAll('.x').length === 2) console.log('fresh two');\nif (p.children.length === 1) console.log('one child');",
+      "context": "ブラウザclassic script（strict mode）。各問は独立に実行し、必要なDOMをコード内で生成します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "static"
+        },
+        {
+          "id": "b",
+          "text": "detached"
+        },
+        {
+          "id": "c",
+          "text": "fresh two"
+        },
+        {
+          "id": "d",
+          "text": "one child"
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "d"
+      ],
+      "rationales": {
+        "a": "取得済みの静的集合は2件のままです。",
+        "b": "削除した要素への参照は残り親はnullです。",
+        "c": "再検索は残るBだけの1件です。",
+        "d": "DOM上の子要素は1個です。"
+      }
+    },
+    {
+      "id": "QUIZ-12-q08",
+      "kind": "code",
+      "stem": "フォームとコントロールの取得結果を選んでください。",
+      "scope": [
+        "2.2.2"
+      ],
+      "sourceIds": [
+        "html-document",
+        "html-forms",
+        "html-input"
+      ],
+      "testId": "LAB-12-form",
+      "code": "\"use strict\";\nconst d = document.implementation.createHTMLDocument();\nd.body.innerHTML = '<form name=\"f\"><input name=\"n\" type=\"number\" value=\"4\"></form>';\nconst f = d.forms.namedItem('f');\nconst n = f.elements.namedItem('n');\nconsole.log(typeof n.value);\nconsole.log(typeof n.valueAsNumber);",
+      "context": "ブラウザclassic script（strict mode）。各問は独立に実行し、必要なDOMをコード内で生成します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "string → number"
+        },
+        {
+          "id": "b",
+          "text": "number → number"
+        },
+        {
+          "id": "c",
+          "text": "string → string"
+        },
+        {
+          "id": "d",
+          "text": "number → string"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "valueは文字列、valueAsNumberは数値です。",
+        "b": "number型のinputでもvalueは文字列です。",
+        "c": "valueAsNumberは数値です。",
+        "d": "型が逆です。"
+      }
+    },
+    {
+      "id": "QUIZ-12-q09",
+      "kind": "code",
+      "stem": "入力欄の初期値と現在値を変更し、resetした結果を選んでください。",
+      "scope": [
+        "2.2.2"
+      ],
+      "sourceIds": [
+        "html-forms",
+        "html-input"
+      ],
+      "testId": "LAB-12-form",
+      "code": "\"use strict\";\nconst f = document.createElement('form');\nf.innerHTML = '<input name=\"a\" value=\"初期\">';\nconst a = f.elements.namedItem('a');\na.value = '現在';\nconsole.log(a.getAttribute('value') + '/' + a.value);\nf.reset();\nconsole.log(a.value);",
+      "context": "ブラウザclassic script（strict mode）。各問は独立に実行し、必要なDOMをコード内で生成します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "現在/現在 → 現在"
+        },
+        {
+          "id": "b",
+          "text": "初期/現在 → 現在"
+        },
+        {
+          "id": "c",
+          "text": "現在/初期 → 初期"
+        },
+        {
+          "id": "d",
+          "text": "初期/現在 → 初期"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "rationales": {
+        "a": "value代入で属性は変わりません。",
+        "b": "resetは既定値へ戻します。",
+        "c": "属性が初期、現在値が現在です。",
+        "d": "現在値は代入で変わり、resetで初期値に戻ります。"
+      }
+    },
+    {
+      "id": "QUIZ-12-q10",
+      "kind": "code",
+      "stem": "チェックボックスの送信用の値と選択状態を区別してください。",
+      "scope": [
+        "2.2.2"
+      ],
+      "sourceIds": [
+        "html-input"
+      ],
+      "testId": "LAB-12-form",
+      "code": "\"use strict\";\nconst c = document.createElement('input');\nc.type = 'checkbox';\nc.value = 'yes';\nc.checked = false;\nconsole.log(c.value + '/' + c.checked);\nc.checked = true;\nconsole.log(c.value + '/' + c.checked);",
+      "context": "ブラウザclassic script（strict mode）。各問は独立に実行し、必要なDOMをコード内で生成します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "false/false → true/true"
+        },
+        {
+          "id": "b",
+          "text": "yes/false → yes/true"
+        },
+        {
+          "id": "c",
+          "text": "/false → yes/true"
+        },
+        {
+          "id": "d",
+          "text": "yes/false → true/true"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "valueはbooleanではありません。",
+        "b": "チェック状態のみが変更され、valueはyesのままです。",
+        "c": "未チェックでもvalueの文字列は残ります。",
+        "d": "checkedの変更はvalueをtrueに変更しません。"
+      }
+    },
+    {
+      "id": "QUIZ-12-q11",
+      "kind": "code",
+      "stem": "requiredとdisabledが同時に設定された入力の検証結果を選んでください。",
+      "scope": [
+        "2.2.2"
+      ],
+      "sourceIds": [
+        "html-constraints",
+        "html-input"
+      ],
+      "testId": "LAB-12-form",
+      "code": "\"use strict\";\nconst f = document.createElement('form');\nf.innerHTML = '<input name=\"a\" required disabled>';\nconst a = f.elements.namedItem('a');\nconsole.log(a.willValidate + '/' + f.checkValidity());\na.disabled = false;\nconsole.log(a.willValidate + '/' + f.checkValidity());",
+      "context": "ブラウザclassic script（strict mode）。各問は独立に実行し、必要なDOMをコード内で生成します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "true/false → true/false"
+        },
+        {
+          "id": "b",
+          "text": "false/false → true/true"
+        },
+        {
+          "id": "c",
+          "text": "false/true → true/false"
+        },
+        {
+          "id": "d",
+          "text": "true/true → false/false"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "disabledの入力は制約検証の対象外です。",
+        "b": "対象外の入力はフォームを不正にしません。有効化後は未入力の制約違反です。",
+        "c": "disabled解除後にrequiredが適用されます。",
+        "d": "willValidateは対象の有無を示し、最初はfalseです。"
+      }
+    },
+    {
+      "id": "QUIZ-12-q12",
+      "kind": "code",
+      "stem": "独自の検証エラーを設定・解除した場合の結果を選んでください。",
+      "scope": [
+        "2.2.2"
+      ],
+      "sourceIds": [
+        "html-constraints",
+        "html-input"
+      ],
+      "testId": "LAB-12-form",
+      "code": "\"use strict\";\nconst a = document.createElement('input');\na.required = true;\na.value = 'OK';\na.setCustomValidity('確認してください');\nconsole.log(String(a.checkValidity()));\na.setCustomValidity('');\nconsole.log(String(a.checkValidity()));\na.value = '';\nconsole.log(String(a.checkValidity()));",
+      "context": "ブラウザclassic script（strict mode）。各問は独立に実行し、必要なDOMをコード内で生成します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "false → true → false"
+        },
+        {
+          "id": "b",
+          "text": "true → true → false"
+        },
+        {
+          "id": "c",
+          "text": "false → false → false"
+        },
+        {
+          "id": "d",
+          "text": "false → true → true"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "独自エラーがあるとfalse、解除後はtrue、必須未入力で再びfalseです。",
+        "b": "独自エラーは検証に反映されます。",
+        "c": "空文字列で独自エラーは解除されます。",
+        "d": "他の制約違反は独自エラー解除後も有効です。"
+      }
+    },
+    {
+      "id": "QUIZ-12-q13",
+      "kind": "code",
+      "stem": "requestSubmitによる制約検証と送信取り消しについて、実際のログ順を選んでください。",
+      "scope": [
+        "2.2.2"
+      ],
+      "sourceIds": [
+        "html-forms",
+        "html-constraints"
+      ],
+      "testId": "LAB-12-form",
+      "code": "\"use strict\";\nconst f = document.createElement('form');\nf.innerHTML = '<input name=\"a\" required>';\nconst a = f.elements.namedItem('a');\na.addEventListener('invalid', () => console.log('invalid'));\nf.addEventListener('submit', e => {\n  e.preventDefault();\n  console.log('submit:' + e.defaultPrevented);\n});\ndocument.body.appendChild(f);\ntry {\n  f.requestSubmit();\n  a.value = 'OK';\n  f.requestSubmit();\n} finally { f.remove(); }",
+      "context": "ブラウザclassic script（strict mode）。bodyが存在するページ。フォームを一時追加しますが、submitは必ず取り消し、通信・遷移は行いません。",
+      "options": [
+        {
+          "id": "a",
+          "text": "submit:true → submit:true"
+        },
+        {
+          "id": "b",
+          "text": "invalid → submit:false"
+        },
+        {
+          "id": "c",
+          "text": "submit:true → invalid"
+        },
+        {
+          "id": "d",
+          "text": "invalid → submit:true"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "rationales": {
+        "a": "初回は制約違反でsubmitが起きません。",
+        "b": "preventDefault後のdefaultPreventedはtrueです。",
+        "c": "最初にinvalidが発生します。",
+        "d": "初回は検証不合格、2回目は検証通過後にsubmitを取り消します。"
+      }
+    },
+    {
+      "id": "QUIZ-12-q14",
+      "kind": "short",
+      "stem": "最終的な一致件数を10進整数（符号なし・先頭ゼロなし）で入力してください。",
+      "scope": [
+        "2.2.4",
+        "2.2.2"
+      ],
+      "sourceIds": [
+        "dom-select",
+        "css-select",
+        "html-input"
+      ],
+      "testId": "LAB-12-collections",
+      "code": "\"use strict\";\nconst f = document.createElement('form');\nf.innerHTML = '<input class=\"x\" required><input class=\"x\"><input required>';\nconst targets = f.querySelectorAll('input.x');\nfor (const a of targets) a.classList.remove('x');\nconsole.log(String(f.querySelectorAll('input.x, input[required]').length));",
+      "context": "ブラウザclassic script（strict mode）。各問は独立に実行し、必要なDOMをコード内で生成します。",
+      "acceptedAnswers": [
+        "2"
+      ],
+      "normalization": "trim",
+      "explanation": "xクラスはすべて外れます。再検索ではrequired属性を持つ1番目と3番目の入力が一致するため2です。指定形式の2を受理し、前後空白のみ除去します。"
+    }
+  ]
+}
