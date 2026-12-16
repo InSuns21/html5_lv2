@@ -80,8 +80,7 @@ test('LAB-13 public fixed sources are inert and linked from DAY-13',async({page}
  await page.goto('http://127.0.0.1:4174/html5_lv2/#lab-13');
  for(const {example,source} of examples){
   const section=page.locator('#'+example.id);
-  const snippets=await section.locator('pre code').allTextContents();
-  expect(snippets).toEqual([source.html,source.js]);
+  await expect.poll(async()=>section.locator('pre code').allTextContents()).toEqual([source.html,source.js]);
  }
  await expect(page.locator('main iframe,main textarea')).toHaveCount(0);
  await expect(page.getByRole('button',{name:'実行',exact:true})).toHaveCount(0);
