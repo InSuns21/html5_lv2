@@ -1,0 +1,165 @@
+{
+  "id": "LAB-11",
+  "kind": "lab",
+  "title": "DOMツリー・要素操作",
+  "status": "verified",
+  "scope": [
+    "2.2.2"
+  ],
+  "prerequisites": [
+    "DAY-11"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "dom-nodes",
+      "title": "WHATWG DOM Standard §4 Nodes",
+      "url": "https://dom.spec.whatwg.org/#nodes",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "html-markup",
+      "title": "WHATWG HTML Standard: innerHTML",
+      "url": "https://html.spec.whatwg.org/multipage/dynamic-markup-insertion.html#the-innerhtml-property",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "html-hidden",
+      "title": "WHATWG HTML Standard §6.1 The hidden attribute",
+      "url": "https://html.spec.whatwg.org/multipage/interaction.html#the-hidden-attribute",
+      "checked": "2026-12-16"
+    }
+  ],
+  "examples": [
+    {
+      "id": "LAB-11-tree",
+      "title": "子ノードと子要素、ライブコレクション",
+      "mode": "iframe",
+      "source": {
+        "html": "tree.html",
+        "js": "tree.js"
+      },
+      "context": "隔離された固定iframe内のclassic script（strict mode）。HTMLの解析後に実際のDOMを操作します。通信やページ遷移は行いません。",
+      "requirements": [
+        "構造を確認を押し、子要素数・子ノード数を予測します。",
+        "spanを削除してから構造を確認を押し、取得済みコレクションと元のspanの参照がどう変化するか確認します。"
+      ],
+      "reset": "初期化またはプレビューを閉じて再実行します。新しいiframeを生成してDOMとログを初期状態へ戻します。",
+      "sourceRefs": [
+        "dom-nodes"
+      ],
+      "expected": {
+        "logLines": [
+          "log: \"counts\" 1 4",
+          "log: \"first\" 3",
+          "log: \"parent\" true"
+        ],
+        "reason": "childrenは要素だけ、childNodesはテキストやコメントも含みます。どちらもライブなので削除が反映されます。spanへの参照は残りますが親はなくなります。",
+        "alternatives": {
+          "removed": [
+            "log: \"counts\" 0 3",
+            "log: \"first\" 3",
+            "log: \"parent\" false"
+          ]
+        }
+      },
+      "test": {
+        "method": "Chromiumの隔離iframeで実操作し、ログ全行・DOM状態・初期化・公開版の固定ソースを照合。Nodeは構文とソース契約を検証。",
+        "status": "passed",
+        "evidence": "tests/lab-11.test.mjs と tests/browser/lab-11.spec.mjs の成功を実装PRのマージ条件とする。"
+      }
+    },
+    {
+      "id": "LAB-11-mutation",
+      "title": "生成・挿入・移動と属性",
+      "mode": "iframe",
+      "source": {
+        "html": "mutation.html",
+        "js": "mutation.js"
+      },
+      "context": "隔離された固定iframe内のclassic script（strict mode）。HTMLの解析後に実際のDOMを操作します。通信やページ遷移は行いません。",
+      "requirements": [
+        "Bを挿入を1回押します。",
+        "Bを末尾へ移動を押し、同じノードが複製されるか確認します。",
+        "Bを削除を押し、属性の所有者と接続状態を確認します。"
+      ],
+      "reset": "初期化またはプレビューを閉じて再実行します。新しいiframeを生成してDOMとログを初期状態へ戻します。",
+      "sourceRefs": [
+        "dom-nodes"
+      ],
+      "expected": {
+        "logLines": [
+          "log: \"order\" \"ABC\"",
+          "log: \"attr\" \"2\" true",
+          "log: \"connected\" true"
+        ],
+        "reason": "insertBeforeは参照ノードの前に挿入し、appendChildは既存ノードを移動します。Attrを生成しただけでは要素に付きません。removeAttributeとremoveChildは異なる操作です。",
+        "alternatives": {
+          "moved": [
+            "log: \"order\" \"ACB\"",
+            "log: \"attr\" \"2\" true",
+            "log: \"connected\" true"
+          ],
+          "removed": [
+            "log: \"order\" \"AC\"",
+            "log: \"attr\" \"null\" false",
+            "log: \"connected\" false"
+          ]
+        }
+      },
+      "test": {
+        "method": "Chromiumの隔離iframeで実操作し、ログ全行・DOM状態・初期化・公開版の固定ソースを照合。Nodeは構文とソース契約を検証。",
+        "status": "passed",
+        "evidence": "tests/lab-11.test.mjs と tests/browser/lab-11.spec.mjs の成功を実装PRのマージ条件とする。"
+      }
+    },
+    {
+      "id": "LAB-11-content",
+      "title": "文字列・HTML・非表示の違い",
+      "mode": "iframe",
+      "source": {
+        "html": "content.html",
+        "js": "content.js"
+      },
+      "context": "隔離された固定iframe内のclassic script（strict mode）。HTMLの解析後に実際のDOMを操作します。通信やページ遷移は行いません。",
+      "requirements": [
+        "文字列として設定を押し、タグが文字として表示されるか確認します。",
+        "HTMLとして設定を押し、子要素数と表示を比較します。",
+        "非表示を切り替えを押し、DOMへの接続と表示が別か確認します。"
+      ],
+      "reset": "初期化またはプレビューを閉じて再実行します。新しいiframeを生成してDOMとログを初期状態へ戻します。",
+      "sourceRefs": [
+        "dom-nodes",
+        "html-markup",
+        "html-hidden"
+      ],
+      "expected": {
+        "logLines": [
+          "log: \"content\" 0 \"<b>北</b>\"",
+          "log: \"hidden\" false true"
+        ],
+        "reason": "textContentは文字列をテキストとして設定し、innerHTMLは固定のマークアップを解析します。信頼できない文字列をinnerHTMLへ渡してはいけません。hiddenはノードを削除しません。",
+        "alternatives": {
+          "markup": [
+            "log: \"content\" 1 \"北\"",
+            "log: \"hidden\" false true"
+          ],
+          "hidden": [
+            "log: \"content\" 1 \"北\"",
+            "log: \"hidden\" true true"
+          ]
+        }
+      },
+      "test": {
+        "method": "Chromiumの隔離iframeで実操作し、ログ全行・DOM状態・初期化・公開版の固定ソースを照合。Nodeは構文とソース契約を検証。",
+        "status": "passed",
+        "evidence": "tests/lab-11.test.mjs と tests/browser/lab-11.spec.mjs の成功を実装PRのマージ条件とする。"
+      }
+    }
+  ]
+}
