@@ -2,7 +2,7 @@
   "id": "LAB-06",
   "kind": "lab",
   "title": "関数・スコープ・クロージャ",
-  "status": "draft",
+  "status": "verified",
   "scope": [
     "2.1.1",
     "2.1.2"
@@ -83,7 +83,8 @@
       },
       "test": {
         "method": "Node vmのclassic scriptで固定ソースの全ログを照合し、Chromiumの隔離Worker実UI・編集・初期化・公開読解UIを検証",
-        "status": "pending"
+        "status": "passed",
+        "evidence": "初回CI Content validation 49744314984 / Browser shell 49744314919 成功。固定ソースの全ログ、編集後のクロージャ、strict withの拒否、停止・初期化を検証。公開読解UIは最終CIで再検証する。"
       }
     },
     {
@@ -125,7 +126,8 @@
       },
       "test": {
         "method": "Node vmのclassic scriptで固定ソースの全ログを照合し、Chromiumの隔離Worker実UI・編集・初期化・公開読解UIを検証",
-        "status": "pending"
+        "status": "passed",
+        "evidence": "初回CI Content validation 49744314984 / Browser shell 49744314919 成功。固定ソースの全ログ、編集後のクロージャ、strict withの拒否、停止・初期化を検証。公開読解UIは最終CIで再検証する。"
       }
     },
     {
@@ -159,7 +161,8 @@
       },
       "test": {
         "method": "Node vmのclassic scriptで固定ソースの全ログを照合し、Chromiumの隔離Worker実UI・編集・初期化・公開読解UIを検証",
-        "status": "pending"
+        "status": "passed",
+        "evidence": "初回CI Content validation 49744314984 / Browser shell 49744314919 成功。固定ソースの全ログ、編集後のクロージャ、strict withの拒否、停止・初期化を検証。公開読解UIは最終CIで再検証する。"
       }
     }
   ]
