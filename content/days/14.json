@@ -1,0 +1,793 @@
+{
+  "id": "DAY-14",
+  "kind": "lesson",
+  "title": "ページ読み込み・入力イベント",
+  "status": "verified",
+  "scope": [
+    "2.2.1"
+  ],
+  "prerequisites": [
+    "DAY-12",
+    "DAY-13"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "html-load",
+      "title": "WHATWG HTML Standard — document readiness and parsing",
+      "url": "https://html.spec.whatwg.org/multipage/parsing.html#the-end",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "html-script",
+      "title": "WHATWG HTML Standard — script element",
+      "url": "https://html.spec.whatwg.org/multipage/scripting.html#the-script-element",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "html-input",
+      "title": "WHATWG HTML Standard — input element",
+      "url": "https://html.spec.whatwg.org/multipage/input.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "html-form",
+      "title": "WHATWG HTML Standard — form control infrastructure",
+      "url": "https://html.spec.whatwg.org/multipage/form-control-infrastructure.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ui-events",
+      "title": "W3C UI Events",
+      "url": "https://www.w3.org/TR/uievents/",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "dom-events",
+      "title": "WHATWG DOM — Events",
+      "url": "https://dom.spec.whatwg.org/#events",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "html-drag",
+      "title": "WHATWG HTML Standard — Drag and drop",
+      "url": "https://html.spec.whatwg.org/multipage/dnd.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "touch-events",
+      "title": "W3C Touch Events",
+      "url": "https://www.w3.org/TR/touch-events/",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "screen-orientation",
+      "title": "W3C Screen Orientation",
+      "url": "https://w3c.github.io/screen-orientation/",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "legacy-forms",
+      "title": "W3C Web Forms 2.0 (2005 submission)",
+      "url": "https://www.w3.org/submissions/web-forms2/",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "legacy-key",
+      "title": "MDN keypress event (deprecated)",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Element/keypress_event",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "legacy-wheel",
+      "title": "MDN mousewheel event (deprecated)",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Element/mousewheel_event",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "legacy-orientation",
+      "title": "MDN orientationchange event (deprecated)",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/orientationchange_event",
+      "checked": "2026-12-16"
+    }
+  ],
+  "sections": [
+    {
+      "id": "DAY-14-s1",
+      "title": "イベントの発生原因と処理の時点を考える",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "DAY-13ではイベントの登録と伝播を学びました。今回は、どの操作や状態変化によってイベントが発生し、その時点で何を読み取れるかを整理します。ページ読み込み、フォーム、キー、マウス、ドラッグ、タッチ、画面回転は、すべてイベントとして処理できますが、発生条件は異なります。",
+          "sourceIds": [
+            "official-v25",
+            "dom-events",
+            "ui-events"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-load-order",
+            "2.2.1-form",
+            "2.2.1-keyboard",
+            "2.2.1-mouse",
+            "2.2.1-drag",
+            "2.2.1-touch",
+            "2.2.1-rotation"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "イベント名は addEventListener('click', handler) のように on を付けずに指定します。一方、onclick などはイベントハンドラの属性・プロパティ名です。試験範囲には現行標準に含まれない歴史的な名前もあるため、用語の識別と現行実装の選択は分けて考えます。",
+          "sourceIds": [
+            "official-v25",
+            "dom-events",
+            "legacy-forms"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-form",
+            "2.2.1-keyboard",
+            "2.2.1-mouse",
+            "2.2.1-rotation"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "\"use strict\";\nconst button = document.createElement('button');\nbutton.onclick = () => console.log('property');\nbutton.addEventListener('click', () => console.log('listener'));\nbutton.click();",
+          "context": "独立したブラウザclassic script。HTMLElement.click()でプログラムからクリックを起こします。ユーザーによる物理操作ではありません。",
+          "labId": "LAB-14",
+          "sourceIds": [
+            "dom-events",
+            "ui-events"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-mouse"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-14-s2",
+      "title": "HTML解析とリソースの読み込みを分ける",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "HTMLの解析が進むとDOMが作られます。DOMを操作したいだけなら、画像などの読み込みをすべて待つ必要はありません。DOMContentLoadedは文書の解析と通常のdeferスクリプト・非asyncモジュールの実行段階が終わった後、Documentに発生します。windowのloadは、遅延読み込みなどの例外を除き、文書のloadを遅らせるリソースの読み込みも終わった時点です。",
+          "sourceIds": [
+            "html-load",
+            "html-script"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-load-order"
+          ]
+        },
+        {
+          "type": "diagram",
+          "text": "HTML解析中（loading）\n     ↓ 解析終了\ninteractive\n     ↓ defer・通常のmoduleの処理\nDOMContentLoaded（document）\n     ↓ loadを遅らせるリソースが完了\ncomplete → load（window）",
+          "alt": "通常の読み込み順。asyncスクリプトは解析完了と独立して準備でき次第実行されるため、DOMContentLoadedとの前後は固定できません。",
+          "sourceIds": [
+            "html-load",
+            "html-script"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-load-order"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "scriptの指定",
+            "実行の目安",
+            "DOMContentLoadedとの関係"
+          ],
+          "rows": [
+            [
+              "通常のclassic",
+              "解析を止めて実行",
+              "解析を通じて影響"
+            ],
+            [
+              "defer（外部classic）",
+              "解析後・文書順",
+              "実行を待つ"
+            ],
+            [
+              "type=module（非async）",
+              "既定で解析後",
+              "処理を待つ"
+            ],
+            [
+              "async（外部classic等）",
+              "準備でき次第",
+              "この属性を理由に待たない"
+            ]
+          ],
+          "sourceIds": [
+            "html-load",
+            "html-script"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-load-order"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "DOMContentLoadedがすでに発生した後にスクリプトを動かすこともあります。DOMが使える状態になったら初期化する処理では、document.readyStateがloadingなら一度だけイベントを待ち、それ以外なら直ちに実行する形を使えます。DOMContentLoadedそのものの発生済み判定とは異なり、interactiveにはまだdeferスクリプト処理中の段階も含まれます。",
+          "sourceIds": [
+            "html-load",
+            "html-script"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-load-order"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "\"use strict\";\nfunction start(doc) {\n  if (doc.readyState === 'loading') {\n    doc.addEventListener('DOMContentLoaded', () => console.log('init'), {once:true});\n  } else {\n    console.log('init');\n  }\n}\nconst ready = new EventTarget();\nready.readyState = 'complete';\nstart(ready);\nconst pending = new EventTarget();\npending.readyState = 'loading';\nstart(pending);\npending.dispatchEvent(new Event('DOMContentLoaded'));\npending.dispatchEvent(new Event('DOMContentLoaded'));",
+          "context": "ブラウザclassic script。EventTargetとreadyStateの模擬値で分岐とonceを確認します。実際のページ読み込み順は別のChromiumテストで検証します。",
+          "labId": "LAB-14",
+          "sourceIds": [
+            "html-load",
+            "dom-events"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-load-order"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-14-s3",
+      "title": "フォーム入力の途中と確定を区別する",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "文字入力の途中で表示を更新するならinput、値の確定後に処理したいならchangeが候補です。テキスト入力ではchangeは変更後にフォーカスが外れると発生するのが典型です。チェックボックスや選択欄では選択の確定時点が異なります。JavaScriptでvalueを代入するだけでは通常input・changeは自動発火しません。",
+          "sourceIds": [
+            "html-input",
+            "ui-events"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-form"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "ハンドラ名",
+            "イベントの意味",
+            "注意"
+          ],
+          "rows": [
+            [
+              "onfocus / onblur",
+              "フォーカス取得・喪失",
+              "focus/blurは通常バブリングしない"
+            ],
+            [
+              "oninput",
+              "ユーザーによる値の変更",
+              "途中経過を扱える"
+            ],
+            [
+              "onchange",
+              "値の変更の確定",
+              "要素の種類で時点が異なる"
+            ],
+            [
+              "onselect",
+              "テキスト選択",
+              "select要素の値変更とは別"
+            ],
+            [
+              "oncontextmenu",
+              "コンテキストメニューの要求",
+              "右クリック以外でも発生し得る"
+            ],
+            [
+              "oninvalid",
+              "制約検証の失敗",
+              "通常バブリングしない"
+            ],
+            [
+              "onsubmit",
+              "フォーム送信手続き",
+              "formに発生、取り消し可能"
+            ]
+          ],
+          "sourceIds": [
+            "html-input",
+            "html-form",
+            "ui-events"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-form"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "\"use strict\";\nconst field = document.createElement('input');\nfield.addEventListener('input', e => console.log('input:' + e.target.value));\nfield.addEventListener('change', e => console.log('change:' + e.target.value));\nfield.value = 'A';\nconsole.log('assigned');\nfield.dispatchEvent(new Event('input', {bubbles:true}));\nfield.value = 'AB';\nfield.dispatchEvent(new Event('change', {bubbles:true}));",
+          "context": "独立したブラウザclassic script（strict mode）。合成イベントでリスナーの処理を確認します。実際のユーザー入力を再現するものではありません。",
+          "labId": "LAB-14",
+          "sourceIds": [
+            "html-input",
+            "dom-events"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-form"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "\"use strict\";\nconst f = document.createElement('form');\nf.innerHTML = '<input required>';\nconst x = f.querySelector('input');\nx.addEventListener('invalid', e => console.log(e.type + ':' + e.bubbles));\nconsole.log(String(f.checkValidity()));\nx.value = 'ok';\nconsole.log(String(f.checkValidity()));",
+          "context": "ブラウザclassic script。実際のHTML制約検証を使用し、送信は行いません。",
+          "labId": "LAB-14",
+          "sourceIds": [
+            "html-form"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-form"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "onforminputとonformchangeは旧Web Forms 2.0の提案に登場するフォーム単位のイベントです。現行HTMLの標準イベントとして依存しないでください。現在は個々の入力のinput・changeがフォームまでバブリングする性質を利用できます。",
+          "sourceIds": [
+            "legacy-forms",
+            "html-input",
+            "dom-events"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-form"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-14-s4",
+      "title": "キー操作と文字入力は同じではない",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "ハンドラ名",
+            "発生の目安",
+            "判断"
+          ],
+          "rows": [
+            [
+              "onkeydown",
+              "キーを押す",
+              "長押しで繰り返し発生することがある"
+            ],
+            [
+              "onkeyup",
+              "キーを離す",
+              "押下終了を扱う"
+            ],
+            [
+              "onkeypress",
+              "歴史的な文字キー等の入力",
+              "非推奨・現行ではkeydownやbeforeinputを検討"
+            ]
+          ],
+          "sourceIds": [
+            "ui-events",
+            "legacy-key"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-keyboard"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "KeyboardEvent.keyはキーボード配列や修飾キーを反映したキー値、codeは物理的な位置に対応する識別子です。repeatで自動リピートを区別できます。日本語IMEや貼り付けでは単純なキー操作と文字列の変更が一対一に対応しないため、入力された文字列はinputで扱うのが適切です。",
+          "sourceIds": [
+            "ui-events",
+            "html-input"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-keyboard",
+            "2.2.1-form"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "\"use strict\";\nconst x = document.createElement('input');\nx.addEventListener('keydown', e => console.log(e.key + '/' + e.code + '/' + e.repeat));\nx.addEventListener('keyup', e => console.log('up:' + e.key));\nx.dispatchEvent(new KeyboardEvent('keydown', {key:'A',code:'KeyA',shiftKey:true}));\nx.dispatchEvent(new KeyboardEvent('keydown', {key:'A',code:'KeyA',repeat:true}));\nx.dispatchEvent(new KeyboardEvent('keyup', {key:'A',code:'KeyA'}));\nconsole.log('value:' + x.value);",
+          "context": "独立したブラウザclassic script（strict mode）。合成イベントでリスナーの処理を確認します。実際のユーザー入力を再現するものではありません。",
+          "labId": "LAB-14",
+          "sourceIds": [
+            "ui-events",
+            "dom-events"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-keyboard"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "このコードでvalueが空なのは、合成KeyboardEventを送っても実際の文字入力が発生するとは限らないためです。イベントのプロパティを検証する実験と、物理操作を行う実験は区別します。",
+          "sourceIds": [
+            "ui-events",
+            "dom-events"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-keyboard"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-14-s5",
+      "title": "マウスの移動・押下・クリック・スクロールを分ける",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "ハンドラ名",
+            "主な発生条件"
+          ],
+          "rows": [
+            [
+              "onmousedown / onmouseup",
+              "ボタンを押す・離す"
+            ],
+            [
+              "onclick / ondblclick",
+              "クリック・ダブルクリック"
+            ],
+            [
+              "onmousemove",
+              "ポインターの移動"
+            ],
+            [
+              "onmouseover / onmouseout",
+              "要素への進入・退出（子要素間の移動にも注意）"
+            ],
+            [
+              "onmousewheel",
+              "旧ホイールイベント。現在はwheel"
+            ],
+            [
+              "onscroll",
+              "スクロール位置が変化"
+            ]
+          ],
+          "sourceIds": [
+            "ui-events",
+            "legacy-wheel"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-mouse"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "典型的な主ボタンのクリックではmousedown、mouseup、clickの順に発生します。ただしclickはキーボード操作による要素の活性化でも生じ得ます。mouseover/outはバブリングし、relatedTargetで移動元や移動先を判別できます。buttonはイベントのボタン番号、buttonsは現在押されているボタンのビット集合です。",
+          "sourceIds": [
+            "ui-events"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-mouse"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "\"use strict\";\nconst box = document.createElement('div');\nconst child = document.createElement('span');\nbox.append(child);\nbox.addEventListener('mouseover', e => console.log((e.target === child) + '/' + (e.currentTarget === box)));\nchild.dispatchEvent(new MouseEvent('mouseover', {bubbles:true}));\nbox.addEventListener('mousedown', e => console.log(e.button + '/' + e.buttons + '/' + e.clientX));\nbox.dispatchEvent(new MouseEvent('mousedown', {button:0,buttons:1,clientX:20}));",
+          "context": "独立したブラウザclassic script（strict mode）。合成イベントでリスナーの処理を確認します。実際のユーザー入力を再現するものではありません。",
+          "labId": "LAB-14",
+          "sourceIds": [
+            "ui-events",
+            "dom-events"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-mouse"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "wheelはホイールやトラックパッド等の操作を表し、deltaYやdeltaModeで移動量・単位を取得します。wheelが発生してもズーム操作やスクロール不能な場合などではスクロール位置は変わらないことがあります。逆にキーボードやスクリプトによるスクロールでもscrollは発生し得ます。",
+          "sourceIds": [
+            "ui-events",
+            "legacy-wheel"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-mouse"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "\"use strict\";\nconst box = document.createElement('div');\nbox.addEventListener('wheel', e => console.log('wheel:' + e.deltaY + '/' + e.deltaMode));\nbox.addEventListener('scroll', () => console.log('scroll'));\nbox.dispatchEvent(new WheelEvent('wheel', {deltaY:3,deltaMode:1}));",
+          "context": "独立したブラウザclassic script（strict mode）。合成イベントでリスナーの処理を確認します。実際のユーザー入力を再現するものではありません。",
+          "labId": "LAB-14",
+          "sourceIds": [
+            "ui-events",
+            "dom-events"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-mouse"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-14-s6",
+      "title": "ドラッグ元とドロップ先の役割",
+      "blocks": [
+        {
+          "type": "diagram",
+          "text": "ドラッグ元                 ドロップ先\n dragstart ────────→ dragenter\n drag（反復）          dragover（反復）\n                       dragleave（離脱時）\n                       drop（受理時）\n dragend ←──────────── 終了",
+          "alt": "dragstart・drag・dragendは主にドラッグ元、dragenter・dragover・dragleave・dropは対象側。途中の移動回数は固定されません。",
+          "sourceIds": [
+            "html-drag"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-drag"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "ハンドラ名",
+            "使いどころ"
+          ],
+          "rows": [
+            [
+              "ondragstart",
+              "ドラッグ開始。DataTransferへのデータ設定"
+            ],
+            [
+              "ondrag",
+              "ドラッグ中の処理"
+            ],
+            [
+              "ondragenter / ondragleave",
+              "ドロップ候補への進入・離脱"
+            ],
+            [
+              "ondragover",
+              "候補上で繰り返し。一般のドロップ先ではpreventDefaultで受理可能にする"
+            ],
+            [
+              "ondrop",
+              "データ受け取りと処理"
+            ],
+            [
+              "ondragend",
+              "成功・中断を含む終了時の後始末"
+            ]
+          ],
+          "sourceIds": [
+            "html-drag"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-drag"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "HTML Drag and Drop APIではDataTransferを介して情報を渡します。通常はdragstartで書き込み、dropで読み取ります。ブラウザが管理する実際のドラッグデータは途中のイベントでは保護されるため、どのイベントでも自由に読み書きできるわけではありません。",
+          "sourceIds": [
+            "html-drag"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-drag"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "\"use strict\";\nconst src = document.createElement('div');\nconst dst = document.createElement('div');\nconst data = new DataTransfer();\nsrc.addEventListener('dragstart', e => e.dataTransfer.setData('text/plain','A'));\ndst.addEventListener('dragover', e => e.preventDefault());\ndst.addEventListener('drop', e => {e.preventDefault();console.log(e.dataTransfer.getData('text/plain'));});\nsrc.dispatchEvent(new DragEvent('dragstart',{dataTransfer:data}));\nconsole.log(String(dst.dispatchEvent(new DragEvent('dragover',{cancelable:true,dataTransfer:data}))));\ndst.dispatchEvent(new DragEvent('drop',{cancelable:true,dataTransfer:data}));",
+          "context": "ブラウザclassic script。DataTransferとDragEventを生成する合成実験です。実際のドラッグデータの保護モードや自動イベント順を再現するものではありません。",
+          "labId": "LAB-14",
+          "sourceIds": [
+            "html-drag",
+            "dom-events"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-drag"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-14-s7",
+      "title": "タッチ接触と画面回転の情報",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "イベント名",
+            "意味"
+          ],
+          "rows": [
+            [
+              "touchstart",
+              "接触開始"
+            ],
+            [
+              "touchmove",
+              "接触点の移動"
+            ],
+            [
+              "touchend",
+              "接触終了"
+            ],
+            [
+              "touchcancel",
+              "OS・ブラウザ等による中断"
+            ]
+          ],
+          "sourceIds": [
+            "touch-events"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-touch"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "TouchEvent.touchesは現在接触している点、targetTouchesはイベント対象に対応する接触点、changedTouchesは今回変化した接触点を表します。touchendでは離れた点はtouchesから除かれますが、changedTouchesには入ります。指を識別するidentifierや座標clientX/clientYを利用できます。",
+          "sourceIds": [
+            "touch-events"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-touch"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "\"use strict\";\nconst target = document.createElement('div');\nconst point = new Touch({identifier:7,target,clientX:10,clientY:20});\nfor (const type of ['touchstart','touchend']) {\n  target.addEventListener(type,e=>console.log(e.type+':'+e.touches.length+'/'+e.changedTouches[0].identifier));\n}\ntarget.dispatchEvent(new TouchEvent('touchstart',{touches:[point],targetTouches:[point],changedTouches:[point]}));\ntarget.dispatchEvent(new TouchEvent('touchend',{touches:[],targetTouches:[],changedTouches:[point]}));",
+          "context": "Chromium対応の合成TouchEvent例です。実機の接触やスクロールを再現しません。Touch/TouchEventが使えないブラウザでは実行できません。",
+          "labId": "LAB-14",
+          "sourceIds": [
+            "touch-events",
+            "dom-events"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-touch"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "orientationchangeは画面の向きが変わったときの旧イベントで、現在は非推奨です。対応環境ではscreen.orientationのchangeを監視し、typeやangleを参照します。画面の向きと、端末の傾き・加速度、ブラウザの表示領域のリサイズは別の概念です。端末や権限、ブラウザによって取得できる情報が異なります。",
+          "sourceIds": [
+            "screen-orientation",
+            "legacy-orientation"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-rotation"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "目的",
+            "利用する仕組み"
+          ],
+          "rows": [
+            [
+              "画面の向きの変化",
+              "screen.orientationのchange（対応環境）"
+            ],
+            [
+              "旧試験用語",
+              "windowのorientationchange（非推奨）"
+            ],
+            [
+              "表示領域の寸法変化",
+              "resizeなど。端末回転と同義ではない"
+            ]
+          ],
+          "sourceIds": [
+            "screen-orientation",
+            "legacy-orientation",
+            "ui-events"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-rotation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-14-s8",
+      "title": "独自イベントと旧イベントの整理",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "標準イベント以外にもCustomEventでアプリケーション独自の通知を作れます。detailに通知内容を入れ、dispatchEventで同期的に配信します。bubblesとcancelableは必要に応じて明示します。ユーザー操作やブラウザが生成した信頼されたイベントの代わりになるとは限りません。",
+          "sourceIds": [
+            "dom-events"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-form",
+            "2.2.1-keyboard",
+            "2.2.1-mouse"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "\"use strict\";\nconst parent = document.createElement('div');\nconst child = document.createElement('span');\nparent.append(child);\nparent.addEventListener('app:changed', e => console.log(e.detail.value));\nchild.dispatchEvent(new CustomEvent('app:changed',{detail:{value:42},bubbles:true}));\nconsole.log('after');",
+          "context": "独立したブラウザclassic script（strict mode）。合成イベントでリスナーの処理を確認します。実際のユーザー入力を再現するものではありません。",
+          "labId": "LAB-14",
+          "sourceIds": [
+            "dom-events"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-form"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "試験に現れる旧名称",
+            "現行開発での扱い"
+          ],
+          "rows": [
+            [
+              "onforminput / onformchange",
+              "旧提案。input / changeのバブリング等を利用"
+            ],
+            [
+              "onkeypress",
+              "非推奨。keydown / beforeinput等"
+            ],
+            [
+              "onmousewheel",
+              "非標準・非推奨。wheel"
+            ],
+            [
+              "orientationchange",
+              "非推奨。screen.orientationのchange"
+            ]
+          ],
+          "sourceIds": [
+            "legacy-forms",
+            "legacy-key",
+            "legacy-wheel",
+            "legacy-orientation",
+            "screen-orientation"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-form",
+            "2.2.1-keyboard",
+            "2.2.1-mouse",
+            "2.2.1-rotation"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "イベント名だけでなく、発生源、発生時点、取り消し可能性、読み取るプロパティをセットで覚えます。実際の操作順が環境に依存する場合は、決め打ちした順序ではなく処理の目的からイベントを選んでください。",
+          "sourceIds": [
+            "dom-events",
+            "ui-events",
+            "html-load",
+            "html-drag"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-load-order",
+            "2.2.1-form",
+            "2.2.1-keyboard",
+            "2.2.1-mouse",
+            "2.2.1-drag",
+            "2.2.1-touch",
+            "2.2.1-rotation"
+          ]
+        }
+      ]
+    }
+  ]
+}
