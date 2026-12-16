@@ -28,3 +28,11 @@ test('DAY-06 code results and responsive navigation',async({page})=>{
   await expect(page.locator('main pre code')).toHaveCount(examples.length);
  }
 });
+
+test('DAY-06 actual classic script and module global bindings',async({page})=>{
+ await page.goto('about:blank');
+ await page.addScriptTag({content:'var day06Global = 1; let day06Lexical = 2; window.day06ClassicResult = [Object.hasOwn(window,"day06Global"), Object.hasOwn(window,"day06Lexical"), day06Lexical];'});
+ expect(await page.evaluate(()=>window.day06ClassicResult)).toEqual([true,false,2]);
+ await page.addScriptTag({type:'module',content:'var day06ModuleVar = 3; let day06ModuleLet = 4; window.day06ModuleResult = [Object.hasOwn(window,"day06ModuleVar"), Object.hasOwn(window,"day06ModuleLet"), day06ModuleVar, day06ModuleLet];'});
+ await expect.poll(()=>page.evaluate(()=>window.day06ModuleResult)).toEqual([false,false,3,4]);
+});

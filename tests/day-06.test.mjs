@@ -5,7 +5,9 @@ import {examples,expected} from './fixtures/day-06.mjs';
 test('DAY-06 predictions agree with independent execution',()=>{
  assert.equal(examples.length,expected.length);
  for(const [i,code] of examples.entries()){
-  const logs=[];vm.runInNewContext('(function(){\\n'+code+'\\n})()'.replaceAll('\\n','\n'),{console:{log:(...args)=>logs.push(args)}},{timeout:1000});
+  const logs=[];
+  const context=vm.createContext({console:{log:(...args)=>logs.push(args)}});
+  vm.compileFunction(code,[],{parsingContext:context})();
   assert.deepEqual(logs,expected[i],'DAY-06 example '+(i+1));
  }
 });

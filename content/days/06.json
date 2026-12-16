@@ -43,6 +43,12 @@
       "title": "ECMA-262 (2025) §20 Fundamental Objects",
       "url": "https://tc39.es/ecma262/2025/multipage/fundamental-objects.html",
       "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-memory",
+      "title": "ECMA-262 (2025) §10 Managing Memory",
+      "url": "https://tc39.es/ecma262/2025/multipage/managing-memory.html",
+      "checked": "2026-12-16"
     }
   ],
   "sections": [
@@ -98,6 +104,10 @@
             "ecma-functions",
             "ecma-fundamental"
           ]
+        },
+        {
+          "type": "note",
+          "text": "実行結果は 6, 4, function／true, undefined です。alias と double は同じ関数オブジェクトを参照します。return のない関数は最後の式の値を自動的には返しません。"
         }
       ]
     },
@@ -132,6 +142,10 @@
             "ecma-functions",
             "ecma-statements"
           ]
+        },
+        {
+          "type": "note",
+          "text": "実行結果は順に 7、undefined、TypeError、8 です。declared は呼び出し前に初期化されますが、expr の代入は後です。var を let に変えると、初期化前の参照は ReferenceError になります。"
         }
       ]
     },
@@ -193,6 +207,10 @@
             "ecma-context",
             "ecma-statements"
           ]
+        },
+        {
+          "type": "note",
+          "text": "実行結果は ReferenceError、20、10 と 30、undefined です。内側の value は宣言まで未初期化です。visible は関数スコープなので外からも読めます。最後は未宣言名への typeof の特例です。"
         }
       ]
     },
@@ -228,6 +246,10 @@
             "ecma-context",
             "ecma-functions"
           ]
+        },
+        {
+          "type": "note",
+          "text": "実行結果は outer、次に block と outer です。read の名前探索は、呼び出し元の call やブロックのローカル変数を見に行きません。"
         }
       ]
     },
@@ -265,6 +287,10 @@
             "ecma-context",
             "ecma-functions"
           ]
+        },
+        {
+          "type": "note",
+          "text": "実行結果は 1, 2, 1, 3／2 です。a の3回の呼び出しと b の2回の呼び出しは別々に n を変更します。"
         }
       ]
     },
@@ -292,7 +318,7 @@
           "type": "code",
           "language": "js",
           "context": "各例は独立した関数本体として実行します。冒頭の strict 指令の有無に注目してください。",
-          "code": "\"use strict\";\nconst a = [], b = [];\nfor (var i = 0; i < 3; i++) a.push(function() { return i; });\nfor (let j = 0; j < 3; j++) b.push(function() { return j; });\nconsole.log(a.map(f => f()).join(\",\"));\nconsole.log(b.map(f => f()).join(\",\"));",
+          "code": "\"use strict\";\nconst a = [], b = [];\nfor (var i = 0; i < 3; i++) a.push(function() { return i; });\nfor (let j = 0; j < 3; j++) b.push(function() { return j; });\nconsole.log(a.map(function(f) { return f(); }).join(\",\"));\nconsole.log(b.map(function(f) { return f(); }).join(\",\"));",
           "scopeDetailIds": [
             "2.1.1-scope",
             "2.1.2-bindings"
@@ -301,6 +327,10 @@
             "ecma-context",
             "ecma-statements"
           ]
+        },
+        {
+          "type": "note",
+          "text": "実行結果は 3,3,3 と 0,1,2 です。var の i はループが終了した時点で 3、let の j は各反復の環境に残った 0、1、2 です。map は配列の各要素に関数を適用して結果の配列を作ります。"
         }
       ]
     },
@@ -358,6 +388,10 @@
             "ecma-context",
             "ecma-fundamental"
           ]
+        },
+        {
+          "type": "note",
+          "text": "実行結果は 1 と false、object と object です。関数内の var はグローバルプロパティを作りません。新規HTMLファイルの通常の script 要素内で var day06Global = 1; let day06Lexical = 2; を宣言すると、Object.hasOwn(window, \"day06Global\") は true、Object.hasOwn(window, \"day06Lexical\") は false です。type=\"module\" の script で新規名を同様に宣言すると両方 false です。"
         }
       ]
     },
@@ -392,6 +426,10 @@
             "ecma-context",
             "ecma-fundamental"
           ]
+        },
+        {
+          "type": "note",
+          "text": "実行結果は 1、TypeError です。Object.freeze により x は書き換え不能です。非厳格コードでは代入が無視され、厳格コードでは例外になります。"
         }
       ]
     },
@@ -426,6 +464,10 @@
             "ecma-statements",
             "ecma-fundamental"
           ]
+        },
+        {
+          "type": "note",
+          "text": "実行結果は 2、1、SyntaxError、2 です。with の内側だけ box.x が x の探索候補になります。box に x がなければ外側の x を読みます。厳格コードでは with を含むコードが実行前の解析段階で拒否されます。"
         }
       ]
     },
@@ -441,7 +483,8 @@
           ],
           "sourceIds": [
             "ecma-context",
-            "ecma-functions"
+            "ecma-functions",
+            "ecma-memory"
           ]
         },
         {
@@ -454,8 +497,13 @@
           ],
           "sourceIds": [
             "ecma-context",
-            "ecma-functions"
+            "ecma-functions",
+            "ecma-memory"
           ]
+        },
+        {
+          "type": "note",
+          "text": "実行結果は 1 です。pair を null にしても read が data に到達できるため、状態を引き続き読み出せます。参照の有無と実際の回収時刻は区別します。"
         }
       ]
     },
@@ -490,6 +538,10 @@
             "ecma-fundamental",
             "ecma-functions"
           ]
+        },
+        {
+          "type": "note",
+          "text": "実行結果は 5、undefined です。normal は外側の day06Private を参照しますが、dynamic は関数ローカルの名前を探索しません。"
         }
       ]
     }
