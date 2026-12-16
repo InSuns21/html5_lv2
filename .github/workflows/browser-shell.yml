@@ -35,11 +35,19 @@ jobs:
         if: steps.scope.outputs.run_browser == 'true'
         run: |
           npx playwright install --only-shell chromium
-          # Verify the pinned browser can actually start and has Japanese font coverage.
-          # Use Playwright's full OS dependency installer if the runner image changes.
-          if ! (node --input-type=module -e 'import {chromium} from "@playwright/test"; const browser = await chromium.launch(); try { const page = await browser.newPage(); await page.setContent("<p>日本語</p>"); if (await page.locator("p").textContent() !== "日本語") throw new Error("Browser smoke test failed"); } finally { await browser.close(); }' && test -n "$(fc-list :lang=ja)"); then
+          # Reuse the runner's libraries if the pinned browser can actually launch.
+          if ! node --input-type=module -e 'import {chromium} from "@playwright/test"; const browser = await chromium.launch(); try { const page = await browser.newPage(); await page.setContent("<p>日本語</p>"); if (await page.locator("p").textContent() !== "日本語") throw new Error("Browser smoke test failed"); } finally { await browser.close(); }'; then
+            echo "Browser launch failed; installing all Playwright OS dependencies."
             npx playwright install-deps chromium
           fi
+          # Japanese fonts are not always installed on GitHub-hosted runners.
+          if ! test -n "$(fc-list :lang=ja)"; then
+            echo "Installing only the missing Japanese font."
+            if ! sudo apt-get install -y --no-install-recommends --no-upgrade fonts-ipafont-gothic; then
+              npx playwright install-deps chromium
+            fi
+          fi
+          test -n "$(fc-list :lang=ja)"
       - run: npm run test:browser -- --project=chromium
         if: steps.scope.outputs.run_browser == 'true'
       - uses: actions/upload-artifact@v4
