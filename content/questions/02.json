@@ -1,0 +1,640 @@
+{
+  "id": "QUIZ-02",
+  "kind": "quiz",
+  "title": "値・型・変数・特殊数値",
+  "status": "verified",
+  "scope": [
+    "2.1.1",
+    "2.1.2"
+  ],
+  "prerequisites": [
+    "DAY-02",
+    "LAB-02"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-types",
+      "title": "ECMA-262 ECMAScript Data Types and Values",
+      "url": "https://tc39.es/ecma262/multipage/ecmascript-data-types-and-values.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-numbers",
+      "title": "ECMA-262 Numbers and Dates",
+      "url": "https://tc39.es/ecma262/multipage/numbers-and-dates.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-expressions",
+      "title": "ECMA-262 ECMAScript Language: Expressions",
+      "url": "https://tc39.es/ecma262/multipage/ecmascript-language-expressions.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-bindings",
+      "title": "ECMA-262 Statements and Declarations",
+      "url": "https://tc39.es/ecma262/multipage/ecmascript-language-statements-and-declarations.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "webidl",
+      "title": "WHATWG Web IDL Interfaces",
+      "url": "https://webidl.spec.whatwg.org/#idl-interfaces",
+      "checked": "2026-12-16"
+    }
+  ],
+  "questions": [
+    {
+      "id": "QUIZ-02-q01",
+      "kind": "code",
+      "stem": "変数の再代入と値の型を追ってください。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-types",
+        "ecma-expressions"
+      ],
+      "testId": "LAB-02-types",
+      "code": "\"use strict\";\nlet x=5;\nconsole.log(typeof x);\nx=\"5\";\nconsole.log(typeof x);",
+      "context": "各問を独立したstrict modeのclassic scriptとして実行します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "number → number"
+        },
+        {
+          "id": "b",
+          "text": "number → string"
+        },
+        {
+          "id": "c",
+          "text": "string → number"
+        },
+        {
+          "id": "d",
+          "text": "string → string"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "再代入後は文字列です。",
+        "b": "値が数値から文字列へ変わります。",
+        "c": "最初は数値です。",
+        "d": "数値リテラル5はNumber型です。"
+      }
+    },
+    {
+      "id": "QUIZ-02-q02",
+      "kind": "code",
+      "stem": "typeofの結果を選んでください。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-types",
+        "ecma-expressions"
+      ],
+      "testId": "LAB-02-types",
+      "code": "\"use strict\";\nconsole.log(typeof null);\nconsole.log(typeof []);\nconsole.log(typeof function(){});",
+      "context": "各問を独立したstrict modeのclassic scriptとして実行します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "null → array → function"
+        },
+        {
+          "id": "b",
+          "text": "object → array → object"
+        },
+        {
+          "id": "c",
+          "text": "object → object → function"
+        },
+        {
+          "id": "d",
+          "text": "null → object → object"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "typeof nullはobjectで、配列もobjectです。",
+        "b": "配列はobject、関数はfunctionです。",
+        "c": "nullの歴史的仕様、配列のObject型、関数の呼び出し可能性を区別します。",
+        "d": "nullと関数のtypeofが異なります。"
+      }
+    },
+    {
+      "id": "QUIZ-02-q03",
+      "kind": "code",
+      "stem": "プリミティブ値のコピーとオブジェクト共有を比較してください。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-types",
+        "ecma-expressions"
+      ],
+      "testId": "LAB-02-references",
+      "code": "\"use strict\";\nlet a=4,b=a;\nb=8;\nconst p={n:4},q=p;\nq.n=8;\nconsole.log(a+\":\"+b);\nconsole.log(p.n+\":\"+q.n);",
+      "context": "各問を独立したstrict modeのclassic scriptとして実行します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "8:8 → 8:8"
+        },
+        {
+          "id": "b",
+          "text": "4:8 → 4:8"
+        },
+        {
+          "id": "c",
+          "text": "8:8 → 4:8"
+        },
+        {
+          "id": "d",
+          "text": "4:8 → 8:8"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "rationales": {
+        "a": "プリミティブの再代入はaに影響しません。",
+        "b": "pとqは同じオブジェクトです。",
+        "c": "どちらの考え方も逆です。",
+        "d": "プリミティブの再代入は独立、オブジェクトのプロパティ変更は共有されます。"
+      }
+    },
+    {
+      "id": "QUIZ-02-q04",
+      "kind": "code",
+      "stem": "オブジェクトを指す変数の再代入後の値を選んでください。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-types",
+        "ecma-expressions"
+      ],
+      "testId": "LAB-02-references",
+      "code": "\"use strict\";\nlet a={n:2};\nlet b=a;\nb={n:6};\nconsole.log(a.n+\":\"+b.n);\nconsole.log(a===b);",
+      "context": "各問を独立したstrict modeのclassic scriptとして実行します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "2:6 → false"
+        },
+        {
+          "id": "b",
+          "text": "6:6 → true"
+        },
+        {
+          "id": "c",
+          "text": "2:6 → true"
+        },
+        {
+          "id": "d",
+          "text": "6:6 → false"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "bは別オブジェクトを指し、aのnは2のままです。",
+        "b": "再代入は元のオブジェクトを書き換えません。",
+        "c": "別のオブジェクトの同一性比較はfalseです。",
+        "d": "aのnは変更されていません。"
+      }
+    },
+    {
+      "id": "QUIZ-02-q05",
+      "kind": "code",
+      "stem": "未初期値と存在しないプロパティの扱いを選んでください。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-types",
+        "ecma-expressions"
+      ],
+      "testId": "LAB-02-types",
+      "code": "\"use strict\";\nlet x;\nconsole.log(String(x));\nconsole.log(String({}.missing));\nconsole.log(null===undefined);",
+      "context": "各問を独立したstrict modeのclassic scriptとして実行します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "null → null → true"
+        },
+        {
+          "id": "b",
+          "text": "undefined → undefined → false"
+        },
+        {
+          "id": "c",
+          "text": "undefined → null → false"
+        },
+        {
+          "id": "d",
+          "text": "null → undefined → true"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "letの初期値省略と未登録プロパティはundefinedです。",
+        "b": "どちらもundefinedで、nullとは異なる値です。",
+        "c": "普通のオブジェクトの欠損プロパティはundefinedです。",
+        "d": "nullとundefinedは厳密等値ではありません。"
+      }
+    },
+    {
+      "id": "QUIZ-02-q06",
+      "kind": "code",
+      "stem": "0による除算とNaNの型を選んでください。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-types",
+        "ecma-numbers"
+      ],
+      "testId": "LAB-02-numbers",
+      "code": "\"use strict\";\nconsole.log(String(2/0));\nconsole.log(String(0/0));\nconsole.log(typeof NaN);",
+      "context": "各問を独立したstrict modeのclassic scriptとして実行します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "Infinity → 0 → number"
+        },
+        {
+          "id": "b",
+          "text": "NaN → NaN → undefined"
+        },
+        {
+          "id": "c",
+          "text": "Infinity → NaN → number"
+        },
+        {
+          "id": "d",
+          "text": "例外"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "0/0はNaNです。",
+        "b": "正数を0で割るとInfinityになり、NaNもNumber型です。",
+        "c": "正の無限大、NaN、Number型を区別します。",
+        "d": "Number型のこれらの除算は例外を投げません。"
+      }
+    },
+    {
+      "id": "QUIZ-02-q07",
+      "kind": "code",
+      "stem": "Numberの有限範囲を確認してください。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-numbers"
+      ],
+      "testId": "LAB-02-numbers",
+      "code": "\"use strict\";\nconsole.log(Number.MIN_VALUE>0);\nconsole.log(Number.MAX_VALUE*2===Infinity);\nconsole.log(Number.MAX_SAFE_INTEGER===Number.MAX_VALUE);",
+      "context": "各問を独立したstrict modeのclassic scriptとして実行します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "false → true → true"
+        },
+        {
+          "id": "b",
+          "text": "true → false → false"
+        },
+        {
+          "id": "c",
+          "text": "false → false → true"
+        },
+        {
+          "id": "d",
+          "text": "true → true → false"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "rationales": {
+        "a": "MIN_VALUEは最小の正の非ゼロ値で、安全整数の上限とは別です。",
+        "b": "MAX_VALUEの2倍はInfinityです。",
+        "c": "MIN_VALUEは正で、MAX_VALUEの2倍はInfinityです。",
+        "d": "有限範囲と安全整数の範囲は別です。"
+      }
+    },
+    {
+      "id": "QUIZ-02-q08",
+      "kind": "code",
+      "stem": "NaNの判定と等値を追ってください。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-numbers",
+        "ecma-types"
+      ],
+      "testId": "LAB-02-numbers",
+      "code": "\"use strict\";\nconsole.log(NaN===NaN);\nconsole.log(Number.isNaN(\"x\"));\nconsole.log(isNaN(\"x\"));",
+      "context": "各問を独立したstrict modeのclassic scriptとして実行します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "false → false → true"
+        },
+        {
+          "id": "b",
+          "text": "true → false → true"
+        },
+        {
+          "id": "c",
+          "text": "false → true → true"
+        },
+        {
+          "id": "d",
+          "text": "true → true → false"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "NaNは自身と厳密等値ではありません。Number.isNaNは型変換せず、isNaNは数値化します。",
+        "b": "NaN===NaNはfalseです。",
+        "c": "Number.isNaNは文字列をNaNに変換しません。",
+        "d": "グローバルisNaNはxを数値化してNaNと判定します。"
+      }
+    },
+    {
+      "id": "QUIZ-02-q09",
+      "kind": "code",
+      "stem": "正のゼロと負のゼロを比較してください。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-types",
+        "ecma-expressions"
+      ],
+      "testId": "LAB-02-numbers",
+      "code": "\"use strict\";\nconsole.log(0===-0);\nconsole.log(Object.is(0,-0));\nconsole.log(String(1/-0));",
+      "context": "各問を独立したstrict modeのclassic scriptとして実行します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "false → false → Infinity"
+        },
+        {
+          "id": "b",
+          "text": "true → false → -Infinity"
+        },
+        {
+          "id": "c",
+          "text": "true → true → -Infinity"
+        },
+        {
+          "id": "d",
+          "text": "false → true → Infinity"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "厳密等値では正負のゼロを区別しません。",
+        "b": "Object.isは正負のゼロを区別し、負のゼロによる除算は負の無限大です。",
+        "c": "Object.isでは異なります。",
+        "d": "厳密等値とObject.isの結果が逆です。"
+      }
+    },
+    {
+      "id": "QUIZ-02-q10",
+      "kind": "code",
+      "stem": "ブロック内外のvarとletの値を追ってください。",
+      "scope": [
+        "2.1.2"
+      ],
+      "sourceIds": [
+        "ecma-bindings"
+      ],
+      "testId": "LAB-02-bindings",
+      "code": "\"use strict\";\nfunction f(){\n var a=1;let b=2;\n if(true){var a=3;let b=4;}\n console.log(a+\":\"+b);\n}\nf();",
+      "context": "各問を独立したstrict modeのclassic scriptとして実行します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "1:2"
+        },
+        {
+          "id": "b",
+          "text": "1:4"
+        },
+        {
+          "id": "c",
+          "text": "3:2"
+        },
+        {
+          "id": "d",
+          "text": "3:4"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "var aは同じ関数内の変数を更新します。",
+        "b": "内側のletは外側のbを変更しません。",
+        "c": "var aは3、外側のlet bは2です。",
+        "d": "ブロック内のlet bは外側のbとは別の変数です。"
+      }
+    },
+    {
+      "id": "QUIZ-02-q11",
+      "kind": "code",
+      "stem": "constの再代入とプロパティ変更の違いを選んでください。",
+      "scope": [
+        "2.1.2"
+      ],
+      "sourceIds": [
+        "ecma-bindings",
+        "ecma-types"
+      ],
+      "testId": "LAB-02-bindings",
+      "code": "\"use strict\";\nconst a={n:1};\na.n=4;\ntry{a={n:9};}catch(e){console.log(e.name);}\nconsole.log(a.n);",
+      "context": "各問を独立したstrict modeのclassic scriptとして実行します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "TypeError → 1"
+        },
+        {
+          "id": "b",
+          "text": "ReferenceError → 4"
+        },
+        {
+          "id": "c",
+          "text": "4のみ"
+        },
+        {
+          "id": "d",
+          "text": "TypeError → 4"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "rationales": {
+        "a": "プロパティ変更は成功しています。",
+        "b": "既に初期化されたconstへの再代入はTypeErrorです。",
+        "c": "再代入時に例外が発生します。",
+        "d": "プロパティは4へ変更され、再代入だけが失敗します。"
+      }
+    },
+    {
+      "id": "QUIZ-02-q12",
+      "kind": "code",
+      "stem": "var宣言の初期化時点を確認してください。",
+      "scope": [
+        "2.1.2"
+      ],
+      "sourceIds": [
+        "ecma-bindings"
+      ],
+      "testId": "LAB-02-bindings",
+      "code": "\"use strict\";\nfunction f(){\n console.log(String(a));\n var a=3;\n console.log(a);\n}\nf();",
+      "context": "各問を独立したstrict modeのclassic scriptとして実行します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "undefined → 3"
+        },
+        {
+          "id": "b",
+          "text": "ReferenceError"
+        },
+        {
+          "id": "c",
+          "text": "3 → 3"
+        },
+        {
+          "id": "d",
+          "text": "null → 3"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "varの名前は事前にundefinedで初期化され、代入に到達して3になります。",
+        "b": "varは初期化前のletとは異なります。",
+        "c": "初期化式は宣言文の実行時に評価されます。",
+        "d": "初期値はnullではありません。"
+      }
+    },
+    {
+      "id": "QUIZ-02-q13",
+      "kind": "short",
+      "stem": "次の出力を小文字の文字列として答えてください。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-types",
+        "ecma-expressions"
+      ],
+      "testId": "LAB-02-types",
+      "code": "\"use strict\";\nconsole.log(typeof 10n);",
+      "context": "各問を独立したstrict modeのclassic scriptとして実行します。",
+      "acceptedAnswers": [
+        "bigint"
+      ],
+      "normalization": "trim",
+      "explanation": "BigIntの値に対するtypeofの戻り値はbigintです。前後空白のみ除去します。"
+    },
+    {
+      "id": "QUIZ-02-q14",
+      "kind": "short",
+      "stem": "次のコードが表示する例外名を大文字小文字を区別して答えてください。",
+      "scope": [
+        "2.1.2"
+      ],
+      "sourceIds": [
+        "ecma-bindings",
+        "ecma-expressions"
+      ],
+      "testId": "LAB-02-bindings",
+      "code": "\"use strict\";\nfunction f(){\n try{console.log(typeof x);}catch(e){console.log(e.name);}\n let x=1;\n}\nf();",
+      "context": "各問を独立したstrict modeのclassic scriptとして実行します。",
+      "acceptedAnswers": [
+        "ReferenceError"
+      ],
+      "normalization": "trim",
+      "explanation": "letの初期化前の名前へのアクセスは、typeofでもReferenceErrorになります。前後空白のみ除去します。"
+    },
+    {
+      "id": "QUIZ-02-q15",
+      "kind": "multiple",
+      "stem": "実際に出力される文字列をすべて選んでください（集合を問います）。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-types",
+        "ecma-expressions",
+        "ecma-numbers"
+      ],
+      "testId": "LAB-02-types",
+      "code": "\"use strict\";\nconst a={n:1};\nconst b=a;\nif(a===b)console.log(\"shared\");\nif(typeof null===\"object\")console.log(\"null-type\");\nif(Number.isNaN(\"x\"))console.log(\"converted\");\nif(Array.isArray([]))console.log(\"array\");",
+      "context": "各問を独立したstrict modeのclassic scriptとして実行します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "shared"
+        },
+        {
+          "id": "b",
+          "text": "null-type"
+        },
+        {
+          "id": "c",
+          "text": "converted"
+        },
+        {
+          "id": "d",
+          "text": "array"
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "d"
+      ],
+      "rationales": {
+        "a": "同じオブジェクトなのでtrueです。",
+        "b": "typeof nullは歴史的にobjectです。",
+        "c": "Number.isNaNは文字列を変換しないのでfalseです。",
+        "d": "配列に対するArray.isArrayはtrueです。"
+      }
+    }
+  ]
+}
