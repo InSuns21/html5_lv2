@@ -1,0 +1,166 @@
+{
+  "id": "LAB-06",
+  "kind": "lab",
+  "title": "関数・スコープ・クロージャ",
+  "status": "draft",
+  "scope": [
+    "2.1.1",
+    "2.1.2"
+  ],
+  "prerequisites": [
+    "DAY-06"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-context",
+      "title": "ECMA-262 (2025) §9 Executable Code and Execution Contexts",
+      "url": "https://tc39.es/ecma262/2025/multipage/executable-code-and-execution-contexts.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-functions",
+      "title": "ECMA-262 (2025) §15 ECMAScript Language: Functions and Classes",
+      "url": "https://tc39.es/ecma262/2025/multipage/ecmascript-language-functions-and-classes.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-statements",
+      "title": "ECMA-262 (2025) §14 Statements and Declarations",
+      "url": "https://tc39.es/ecma262/2025/multipage/ecmascript-language-statements-and-declarations.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-fundamental",
+      "title": "ECMA-262 (2025) §20 Fundamental Objects",
+      "url": "https://tc39.es/ecma262/2025/multipage/fundamental-objects.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-memory",
+      "title": "ECMA-262 (2025) §10 Managing Memory",
+      "url": "https://tc39.es/ecma262/2025/multipage/managing-memory.html",
+      "checked": "2026-12-16"
+    }
+  ],
+  "examples": [
+    {
+      "id": "LAB-06-hoisting",
+      "title": "宣言・初期化とTDZの時点を観察する",
+      "context": "新規classic Workerのstrict script最上位。関数宣言とvarの初期化、letのTDZ、Workerのグローバルプロパティと束縛を比較します。WindowのDOM APIは使えません。",
+      "requirements": [
+        "最初の関数呼び出しが成功する理由とexprの呼び出しが失敗する理由を予測します。",
+        "var expr を let expr に変更すると最初のexpr参照で実行が中断されることを確認します。",
+        "ブロック内の let value の名前を innerValue に変更して、外側のvalueが参照できることを確認します。"
+      ],
+      "sourceRefs": [
+        "ecma-context",
+        "ecma-functions",
+        "ecma-statements"
+      ],
+      "expected": {
+        "logLines": [
+          "log: \"declared\" 7",
+          "log: \"var before\" undefined",
+          "log: \"call before\" \"TypeError\"",
+          "log: \"var after\" 8",
+          "log: \"TDZ\" \"ReferenceError\"",
+          "log: \"inner\" 20",
+          "log: \"outer\" 10",
+          "log: \"global properties\" true false"
+        ],
+        "reason": "関数宣言は実行前に関数で初期化され、varはundefinedから始まります。letは宣言まで未初期化で、同名の外側束縛を隠します。classic Workerの新規トップレベルvarはグローバルプロパティにもなり、letはなりません。"
+      },
+      "mode": "worker",
+      "reset": "停止または初期化でWorkerを破棄します。初期化するとコードとログが元に戻り、実行ごとに独立したWorkerが生成されます。",
+      "source": {
+        "js": "hoisting.js"
+      },
+      "test": {
+        "method": "Node vmのclassic scriptで固定ソースの全ログを照合し、Chromiumの隔離Worker実UI・編集・初期化・公開読解UIを検証",
+        "status": "pending"
+      }
+    },
+    {
+      "id": "LAB-06-closures",
+      "title": "独立したクロージャとループの束縛を比較する",
+      "context": "新規classic Workerのstrict script。関数生成時の環境、呼び出しごとの独立状態、反復ごとの束縛を観察します。参照が残ることを確認しますがGC時点は測定しません。",
+      "requirements": [
+        "2つのcounterが別の状態を持つと考えて出力を予測します。",
+        "for (var i を for (let i に変更し、共有側の出力が0,1,2に変化することを確認します。",
+        "makeCounter(2) を makeCounter(5) に変えて、firstの出力が変わらないことを確認します。"
+      ],
+      "sourceRefs": [
+        "ecma-context",
+        "ecma-functions",
+        "ecma-statements",
+        "ecma-memory"
+      ],
+      "expected": {
+        "logLines": [
+          "log: \"counters\" 1 2 2 3 4",
+          "log: \"var\" \"3,3,3\"",
+          "log: \"let\" \"0,1,2\"",
+          "log: \"retained\" 15"
+        ],
+        "reason": "外側の関数を呼ぶごとに別の環境が生成されます。varは単一の束縛、letは反復ごとの束縛を参照します。pairをnullにしてもreadからvalueへ到達できます。GCの回収時刻は保証されません。",
+        "alternatives": {
+          "letLoop": [
+            "log: \"counters\" 1 2 2 3 4",
+            "log: \"var\" \"0,1,2\"",
+            "log: \"let\" \"0,1,2\"",
+            "log: \"retained\" 15"
+          ]
+        }
+      },
+      "mode": "worker",
+      "reset": "停止または初期化でWorkerを破棄します。初期化するとコードとログが元に戻り、実行ごとに独立したWorkerが生成されます。",
+      "source": {
+        "js": "closures.js"
+      },
+      "test": {
+        "method": "Node vmのclassic scriptで固定ソースの全ログを照合し、Chromiumの隔離Worker実UI・編集・初期化・公開読解UIを検証",
+        "status": "pending"
+      }
+    },
+    {
+      "id": "LAB-06-legacy",
+      "title": "非厳格コードのwithと厳格モードの違い",
+      "context": "新規classic Workerの非厳格script。withは旧式構文で、strict関数の中では使用できません。固定オブジェクトのプロパティ変更を比較します。eval/Functionによる動的コード評価は使いません。",
+      "requirements": [
+        "boxにouterがあるときと削除した後の名前探索先を予測します。",
+        "boxのouterをotherに変更し、with内で外側のouterを読むことを確認します。",
+        "先頭に \"use strict\"; を追加するとwithを含むscript全体が解析時に拒否されることを確認します。"
+      ],
+      "sourceRefs": [
+        "ecma-context",
+        "ecma-statements",
+        "ecma-fundamental"
+      ],
+      "expected": {
+        "logLines": [
+          "log: \"with\" \"inside\"",
+          "log: \"outside\" \"outside\"",
+          "log: \"fallback\" \"outside\"",
+          "log: \"sloppy\" 1",
+          "log: \"strict\" \"TypeError\""
+        ],
+        "reason": "withは一時的にオブジェクト環境を追加するため、プロパティの削除で参照先が変わります。凍結されたプロパティへの代入は非厳格では無視され、厳格ではTypeErrorです。with自体は厳格コードでは構文エラーです。"
+      },
+      "mode": "worker",
+      "reset": "停止または初期化でWorkerを破棄します。初期化するとコードとログが元に戻り、実行ごとに独立したWorkerが生成されます。",
+      "source": {
+        "js": "legacy.js"
+      },
+      "test": {
+        "method": "Node vmのclassic scriptで固定ソースの全ログを照合し、Chromiumの隔離Worker実UI・編集・初期化・公開読解UIを検証",
+        "status": "pending"
+      }
+    }
+  ]
+}
