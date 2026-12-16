@@ -1,6 +1,6 @@
 # DAY-23 Web Storage
 
-状態: 未着手
+状態: 実装中（2026-12-16 JST）
 成果物: `content/days/23.json`
 依存: INFRA-SCHEMA
 対象: 2.5.1
