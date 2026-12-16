@@ -1,0 +1,203 @@
+{
+  "id": "LAB-08",
+  "kind": "lab",
+  "title": "ES2015以降の構文・クラス",
+  "status": "verified",
+  "scope": [
+    "2.1.2"
+  ],
+  "prerequisites": [
+    "DAY-08"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-expressions",
+      "title": "ECMA-262 (2025) ECMAScript Language: Expressions",
+      "url": "https://tc39.es/ecma262/2025/multipage/ecmascript-language-expressions.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-functions",
+      "title": "ECMA-262 (2025) ECMAScript Language: Functions and Classes",
+      "url": "https://tc39.es/ecma262/2025/multipage/ecmascript-language-functions-and-classes.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-statements",
+      "title": "ECMA-262 (2025) ECMAScript Language: Statements and Declarations",
+      "url": "https://tc39.es/ecma262/2025/multipage/ecmascript-language-statements-and-declarations.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-modules",
+      "title": "ECMA-262 (2025) ECMAScript Language: Scripts and Modules",
+      "url": "https://tc39.es/ecma262/2025/multipage/ecmascript-language-scripts-and-modules.html",
+      "checked": "2026-12-16"
+    }
+  ],
+  "examples": [
+    {
+      "id": "LAB-08-bindings",
+      "title": "let・var・constの束縛を観察する",
+      "context": "新規classic Workerのstrict script。ループ内のクロージャとconstの参照先を比較します。",
+      "requirements": [
+        "各コールバックが参照する束縛を予測します。",
+        "for (var j を for (let j に変更して実行し、二つ目のログを比較します。",
+        "constの参照先のプロパティ変更と変数の再代入を区別します。"
+      ],
+      "sourceRefs": [
+        "ecma-statements",
+        "ecma-functions"
+      ],
+      "expected": {
+        "logLines": [
+          "log: \"let\" \"0,1,2\"",
+          "log: \"var\" \"3,3,3\"",
+          "log: \"reassign\" \"TypeError\"",
+          "log: \"property\" 3"
+        ],
+        "reason": "letのループ変数は反復ごとに異なります。varでは同じ束縛を共有します。constの再代入は失敗しますが、通常オブジェクトのプロパティの変更は可能です。",
+        "alternatives": {
+          "letLoop": [
+            "log: \"let\" \"0,1,2\"",
+            "log: \"var\" \"0,1,2\"",
+            "log: \"reassign\" \"TypeError\"",
+            "log: \"property\" 3"
+          ]
+        }
+      },
+      "mode": "worker",
+      "reset": "停止または初期化でWorkerを破棄します。初期化するとコードとログが元に戻り、実行ごとに独立したWorkerが生成されます。",
+      "source": {
+        "js": "bindings.js"
+      },
+      "test": {
+        "method": "Node vmのclassic scriptとChromiumの隔離Worker実UIで全ログ・編集・停止・初期化・公開読解UIを検証",
+        "status": "passed",
+        "evidence": "初回CI Content validation 49755496747 / Browser shell 49755496790 成功。NodeとChromium隔離Workerで固定・編集後ログ、停止、初期化を検証。公開読解UIと講義リンクは完了状態の最終CIで再検証する。"
+      }
+    },
+    {
+      "id": "LAB-08-spread",
+      "title": "残余引数・展開・浅いコピーを比較する",
+      "context": "新規classic Workerのstrict script。残余引数による集約、スプレッドによる展開、テンプレートリテラル、分割代入（補足）を一つの値の流れで追います。",
+      "requirements": [
+        "summaryが受け取るlabelとvaluesを予測します。",
+        "const copy = [...input]; を const copy = input; に変更し、元配列の長さを比較します。",
+        "テンプレートのバッククォートを単引用符に変えたとき、式の評価が行われないことを確認します。"
+      ],
+      "sourceRefs": [
+        "ecma-expressions",
+        "ecma-functions"
+      ],
+      "expected": {
+        "logLines": [
+          "log: \"points:2,4\"",
+          "log: \"parts\" 2 \"4,6\"",
+          "log: \"original\" 2 false"
+        ],
+        "reason": "実引数のスプレッドは要素を展開し、restは余った引数を配列にします。配列リテラルのスプレッドで新しい配列が作られますが、代入のみでは同じ配列を共有します。分割代入の残余パターンは残りを配列に集約します。",
+        "alternatives": {
+          "alias": [
+            "log: \"points:2,4\"",
+            "log: \"parts\" 2 \"4,6\"",
+            "log: \"original\" 3 true"
+          ]
+        }
+      },
+      "mode": "worker",
+      "reset": "停止または初期化でWorkerを破棄します。初期化するとコードとログが元に戻り、実行ごとに独立したWorkerが生成されます。",
+      "source": {
+        "js": "spread.js"
+      },
+      "test": {
+        "method": "Node vmのclassic scriptとChromiumの隔離Worker実UIで全ログ・編集・停止・初期化・公開読解UIを検証",
+        "status": "passed",
+        "evidence": "初回CI Content validation 49755496747 / Browser shell 49755496790 成功。NodeとChromium隔離Workerで固定・編集後ログ、停止、初期化を検証。公開読解UIと講義リンクは完了状態の最終CIで再検証する。"
+      }
+    },
+    {
+      "id": "LAB-08-arrow",
+      "title": "アロー関数のthisと戻り値を比較する",
+      "context": "新規classic Workerのstrict script。アローのレキシカルthisと式本体・ブロック本体を区別します。",
+      "requirements": [
+        "f.callで渡したオブジェクトがthisになるか予測します。",
+        "() => this.n を function() { return this.n; } に変更して最初のログを比較します。",
+        "blockの本体にreturnを追加して、undefinedだった戻り値を確認します。"
+      ],
+      "sourceRefs": [
+        "ecma-functions"
+      ],
+      "expected": {
+        "logLines": [
+          "log: \"receiver\" 5",
+          "log: \"returns\" 6 undefined 3",
+          "log: \"new\" \"TypeError\""
+        ],
+        "reason": "アローはmakeのthisを参照し、callで変更できません。通常関数ならcallの引数がthisになります。式本体は結果を返しますが、ブロック本体にはreturnが必要です。",
+        "alternatives": {
+          "ordinary": [
+            "log: \"receiver\" 99",
+            "log: \"returns\" 6 undefined 3",
+            "log: \"new\" \"TypeError\""
+          ]
+        }
+      },
+      "mode": "worker",
+      "reset": "停止または初期化でWorkerを破棄します。初期化するとコードとログが元に戻り、実行ごとに独立したWorkerが生成されます。",
+      "source": {
+        "js": "arrow.js"
+      },
+      "test": {
+        "method": "Node vmのclassic scriptとChromiumの隔離Worker実UIで全ログ・編集・停止・初期化・公開読解UIを検証",
+        "status": "passed",
+        "evidence": "初回CI Content validation 49755496747 / Browser shell 49755496790 成功。NodeとChromium隔離Workerで固定・編集後ログ、停止、初期化を検証。公開読解UIと講義リンクは完了状態の最終CIで再検証する。"
+      }
+    },
+    {
+      "id": "LAB-08-classes",
+      "title": "superによる初期化とメソッド探索を観察する",
+      "context": "新規classic Workerのstrict script。派生クラスの初期化、super.method()のthis、インスタンスメソッドとstaticの探索を観察します。ES Modulesはclassic Workerにimport/exportを貼り付けると構文エラーになるためDAY-08の補足で扱います。",
+      "requirements": [
+        "Shapeの初期化直後とSquareの初期化後のnを予測します。",
+        "this.n += 1 を this.n += 2 に変更してmeasureの結果を比較します。",
+        "Square.kindとs.kindの探索先が異なる理由を説明します。"
+      ],
+      "sourceRefs": [
+        "ecma-functions",
+        "ecma-expressions"
+      ],
+      "expected": {
+        "logLines": [
+          "log: \"size\" 4 16 true",
+          "log: \"method\" false true",
+          "log: \"static\" \"base\" \"undefined\" false"
+        ],
+        "reason": "super(n)で親がインスタンスを初期化し、派生クラスがnを更新します。親メソッドも現在のインスタンスをthisとします。staticはクラス側のプロトタイプチェーンから継承され、インスタンス側とは別です。",
+        "alternatives": {
+          "larger": [
+            "log: \"size\" 5 25 true",
+            "log: \"method\" false true",
+            "log: \"static\" \"base\" \"undefined\" false"
+          ]
+        }
+      },
+      "mode": "worker",
+      "reset": "停止または初期化でWorkerを破棄します。初期化するとコードとログが元に戻り、実行ごとに独立したWorkerが生成されます。",
+      "source": {
+        "js": "classes.js"
+      },
+      "test": {
+        "method": "Node vmのclassic scriptとChromiumの隔離Worker実UIで全ログ・編集・停止・初期化・公開読解UIを検証",
+        "status": "passed",
+        "evidence": "初回CI Content validation 49755496747 / Browser shell 49755496790 成功。NodeとChromium隔離Workerで固定・編集後ログ、停止、初期化を検証。公開読解UIと講義リンクは完了状態の最終CIで再検証する。"
+      }
+    }
+  ]
+}
