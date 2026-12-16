@@ -1,0 +1,698 @@
+{
+  "id": "QUIZ-07",
+  "kind": "quiz",
+  "title": "オブジェクト・プロトタイプ・this",
+  "status": "draft",
+  "scope": [
+    "2.1.1",
+    "2.1.2"
+  ],
+  "prerequisites": [
+    "DAY-07",
+    "LAB-07"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-objects",
+      "title": "ECMA-262 (2025) Ordinary and Exotic Objects Behaviours",
+      "url": "https://tc39.es/ecma262/2025/multipage/ordinary-and-exotic-objects-behaviours.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-fundamental",
+      "title": "ECMA-262 (2025) Fundamental Objects",
+      "url": "https://tc39.es/ecma262/2025/multipage/fundamental-objects.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-expressions",
+      "title": "ECMA-262 (2025) ECMAScript Language: Expressions",
+      "url": "https://tc39.es/ecma262/2025/multipage/ecmascript-language-expressions.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-functions",
+      "title": "ECMA-262 (2025) ECMAScript Language: Functions and Classes",
+      "url": "https://tc39.es/ecma262/2025/multipage/ecmascript-language-functions-and-classes.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-context",
+      "title": "ECMA-262 (2025) Executable Code and Execution Contexts",
+      "url": "https://tc39.es/ecma262/2025/multipage/executable-code-and-execution-contexts.html",
+      "checked": "2026-12-16"
+    }
+  ],
+  "questions": [
+    {
+      "id": "QUIZ-07-q01",
+      "stem": "継承プロパティと自身のプロパティを比較してください。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-objects",
+        "ecma-fundamental",
+        "ecma-expressions"
+      ],
+      "testId": "LAB-07-prototype",
+      "kind": "code",
+      "code": "\"use strict\";\nconst base = { x: 2 };\nconst obj = Object.create(base);\nconsole.log([obj.x, \"x\" in obj, Object.hasOwn(obj, \"x\")].join(\"|\"));",
+      "context": "独立した関数本体として実行します。冒頭にstrict指令を含む例は厳格モードです。",
+      "options": [
+        {
+          "id": "a",
+          "text": "2|false|false"
+        },
+        {
+          "id": "b",
+          "text": "2|true|false"
+        },
+        {
+          "id": "c",
+          "text": "2|true|true"
+        },
+        {
+          "id": "d",
+          "text": "undefined|false|false"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "inは継承プロパティも検出します。",
+        "b": "xはbaseに存在し、obj自身にはありません。",
+        "c": "Object.hasOwnは継承先を調べません。",
+        "d": "obj.xはプロトタイプ探索によって2になります。"
+      }
+    },
+    {
+      "id": "QUIZ-07-q02",
+      "stem": "自身のプロパティ削除後の値を求めてください。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-objects",
+        "ecma-fundamental",
+        "ecma-expressions"
+      ],
+      "testId": "LAB-07-prototype",
+      "kind": "code",
+      "code": "\"use strict\";\nconst base = { x: 1 };\nconst obj = Object.create(base);\nobj.x = 9;\nbase.x = 3;\ndelete obj.x;\nconsole.log(String(obj.x));",
+      "context": "独立した関数本体として実行します。冒頭にstrict指令を含む例は厳格モードです。",
+      "options": [
+        {
+          "id": "a",
+          "text": "9"
+        },
+        {
+          "id": "b",
+          "text": "1"
+        },
+        {
+          "id": "c",
+          "text": "3"
+        },
+        {
+          "id": "d",
+          "text": "undefined"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "自身のxは削除されています。",
+        "b": "base.xは3に更新されています。",
+        "c": "削除後はbaseの現在の値を読みます。",
+        "d": "継承元にはxが残っています。"
+      }
+    },
+    {
+      "id": "QUIZ-07-q03",
+      "stem": "列挙可能なキーの違いを判断してください。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-objects",
+        "ecma-fundamental",
+        "ecma-expressions"
+      ],
+      "testId": "LAB-07-prototype",
+      "kind": "code",
+      "code": "\"use strict\";\nconst obj = Object.create({ a: 1 });\nObject.defineProperty(obj, \"b\", { value: 2 });\nobj.c = 3;\nconst names = [];\nfor (const key in obj) names.push(key);\nconsole.log(Object.keys(obj).join(\",\") + \"|\" + names.join(\",\"));",
+      "context": "独立した関数本体として実行します。冒頭にstrict指令を含む例は厳格モードです。",
+      "options": [
+        {
+          "id": "a",
+          "text": "c|c,a"
+        },
+        {
+          "id": "b",
+          "text": "b,c|b,c,a"
+        },
+        {
+          "id": "c",
+          "text": "a,c|a,c"
+        },
+        {
+          "id": "d",
+          "text": "c|c"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "Object.keysは自身の列挙可能なキー、for...inは継承された列挙可能なキーも含みます。",
+        "b": "definePropertyでenumerableを省略するとfalseです。",
+        "c": "Object.keysは継承されたaを含みません。",
+        "d": "for...inには継承されたaも含まれます。"
+      }
+    },
+    {
+      "id": "QUIZ-07-q04",
+      "stem": "newの戻り値について正しい出力を選んでください。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-functions",
+        "ecma-objects",
+        "ecma-expressions"
+      ],
+      "testId": "LAB-07-constructor",
+      "kind": "code",
+      "code": "\"use strict\";\nfunction A() { this.n = 2; return 8; }\nfunction B() { this.n = 3; return { n: 9 }; }\nconsole.log(new A().n + \"|\" + new B().n);",
+      "context": "独立した関数本体として実行します。冒頭にstrict指令を含む例は厳格モードです。",
+      "options": [
+        {
+          "id": "a",
+          "text": "8|9"
+        },
+        {
+          "id": "b",
+          "text": "2|3"
+        },
+        {
+          "id": "c",
+          "text": "8|3"
+        },
+        {
+          "id": "d",
+          "text": "2|9"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "rationales": {
+        "a": "プリミティブ戻り値8は無視されます。",
+        "b": "Bは明示的なオブジェクト戻り値を採用します。",
+        "c": "Aは2、Bは9になります。",
+        "d": "Aは作成したオブジェクト、Bは返されたオブジェクトが結果です。"
+      }
+    },
+    {
+      "id": "QUIZ-07-q05",
+      "stem": "prototypeを付け替えた後のinstanceofを判断してください。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-objects",
+        "ecma-fundamental",
+        "ecma-expressions"
+      ],
+      "testId": "LAB-07-constructor",
+      "kind": "code",
+      "code": "\"use strict\";\nfunction Box() {}\nconst a = new Box();\nBox.prototype = {};\nconst b = new Box();\nconsole.log((a instanceof Box) + \"|\" + (b instanceof Box));",
+      "context": "独立した関数本体として実行します。冒頭にstrict指令を含む例は厳格モードです。",
+      "options": [
+        {
+          "id": "a",
+          "text": "true|true"
+        },
+        {
+          "id": "b",
+          "text": "false|true"
+        },
+        {
+          "id": "c",
+          "text": "true|false"
+        },
+        {
+          "id": "d",
+          "text": "false|false"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "aのチェーンは旧prototypeを参照しています。",
+        "b": "現在のBox.prototypeを含むのはbだけです。",
+        "c": "判定対象は現在のprototypeです。",
+        "d": "bは新しいprototypeから作られています。"
+      }
+    },
+    {
+      "id": "QUIZ-07-q06",
+      "stem": "constructorプロパティの書き換えとinstanceofの関係を判断してください。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-objects",
+        "ecma-fundamental",
+        "ecma-expressions"
+      ],
+      "testId": "LAB-07-constructor",
+      "kind": "code",
+      "code": "\"use strict\";\nfunction Box() {}\nconst a = new Box();\na.constructor = Object;\nconsole.log((a.constructor === Box) + \"|\" + (a instanceof Box));",
+      "context": "独立した関数本体として実行します。冒頭にstrict指令を含む例は厳格モードです。",
+      "options": [
+        {
+          "id": "a",
+          "text": "false|true"
+        },
+        {
+          "id": "b",
+          "text": "true|true"
+        },
+        {
+          "id": "c",
+          "text": "false|false"
+        },
+        {
+          "id": "d",
+          "text": "true|false"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "constructorの代入は内部プロトタイプを変更しません。",
+        "b": "a自身のconstructorはObjectです。",
+        "c": "instanceofは通常constructorプロパティを参照しません。",
+        "d": "constructorの比較はfalse、instanceofはtrueです。"
+      }
+    },
+    {
+      "id": "QUIZ-07-q07",
+      "stem": "通常関数を異なるレシーバーで呼び出した場合の出力を選んでください。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-functions",
+        "ecma-context",
+        "ecma-fundamental"
+      ],
+      "testId": "LAB-07-receiver",
+      "kind": "code",
+      "code": "\"use strict\";\nconst a = { n: 4, read: function() { return this.n; } };\nconst b = { n: 7, read: a.read };\nconsole.log(a.read() + \"|\" + b.read());",
+      "context": "独立した関数本体として実行します。冒頭にstrict指令を含む例は厳格モードです。",
+      "options": [
+        {
+          "id": "a",
+          "text": "4|4"
+        },
+        {
+          "id": "b",
+          "text": "7|7"
+        },
+        {
+          "id": "c",
+          "text": "4|7"
+        },
+        {
+          "id": "d",
+          "text": "7|4"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "通常関数のthisは宣言元に固定されません。",
+        "b": "a.read()ではaがthisです。",
+        "c": "それぞれのメソッド呼び出しのレシーバーがthisになります。",
+        "d": "呼び出し順とレシーバーが逆です。"
+      }
+    },
+    {
+      "id": "QUIZ-07-q08",
+      "stem": "strict関数の単独呼び出しとcallを比較してください。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-functions",
+        "ecma-context",
+        "ecma-fundamental"
+      ],
+      "testId": "LAB-07-receiver",
+      "kind": "code",
+      "code": "\"use strict\";\nfunction read() { return this === undefined; }\nconsole.log(read() + \"|\" + read.call(null));",
+      "context": "独立した関数本体として実行します。冒頭にstrict指令を含む例は厳格モードです。",
+      "options": [
+        {
+          "id": "a",
+          "text": "false|false"
+        },
+        {
+          "id": "b",
+          "text": "true|true"
+        },
+        {
+          "id": "c",
+          "text": "false|true"
+        },
+        {
+          "id": "d",
+          "text": "true|false"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "rationales": {
+        "a": "単独呼び出しのthisはundefinedです。",
+        "b": "strict関数はnullをundefinedに変換しません。",
+        "c": "単独呼び出しと明示的nullの扱いが逆です。",
+        "d": "read()はundefined、call(null)はnullをthisにします。"
+      }
+    },
+    {
+      "id": "QUIZ-07-q09",
+      "stem": "bindで固定したthisと先頭引数について判断してください。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-functions",
+        "ecma-context",
+        "ecma-fundamental"
+      ],
+      "testId": "LAB-07-receiver",
+      "kind": "code",
+      "code": "\"use strict\";\nfunction sum(a, b) { return this.x + a + b; }\nconst f = sum.bind({ x: 5 }, 2);\nconsole.log(String(f.call({ x: 50 }, 3)));",
+      "context": "独立した関数本体として実行します。冒頭にstrict指令を含む例は厳格モードです。",
+      "options": [
+        {
+          "id": "a",
+          "text": "55"
+        },
+        {
+          "id": "b",
+          "text": "10"
+        },
+        {
+          "id": "c",
+          "text": "8"
+        },
+        {
+          "id": "d",
+          "text": "60"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "通常の呼び出しではbindしたthisをcallで変更できません。",
+        "b": "this.xは5、先頭引数は2、次の引数は3です。",
+        "c": "固定された引数2も加算されます。",
+        "d": "別のthisを採用せず、50は使われません。"
+      }
+    },
+    {
+      "id": "QUIZ-07-q10",
+      "stem": "applyの配列風オブジェクトを使った呼び出しを考えてください。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-functions",
+        "ecma-context",
+        "ecma-fundamental"
+      ],
+      "testId": "LAB-07-receiver",
+      "kind": "code",
+      "code": "\"use strict\";\nfunction f(a, b) { return this.n + a * b; }\nconsole.log(String(f.apply({ n: 1 }, { 0: 2, 1: 3, length: 2 })));",
+      "context": "独立した関数本体として実行します。冒頭にstrict指令を含む例は厳格モードです。",
+      "options": [
+        {
+          "id": "a",
+          "text": "7"
+        },
+        {
+          "id": "b",
+          "text": "6"
+        },
+        {
+          "id": "c",
+          "text": "TypeError"
+        },
+        {
+          "id": "d",
+          "text": "NaN"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "applyは配列風オブジェクトも引数列として扱い、1+2×3になります。",
+        "b": "this.nの1が加算されます。",
+        "c": "lengthと添字を持つオブジェクトを利用できます。",
+        "d": "aとbには2と3が渡されます。"
+      }
+    },
+    {
+      "id": "QUIZ-07-q11",
+      "stem": "アロー関数を別のオブジェクトで呼び出した場合を判断してください。",
+      "scope": [
+        "2.1.1",
+        "2.1.2"
+      ],
+      "sourceIds": [
+        "ecma-functions",
+        "ecma-context",
+        "ecma-fundamental"
+      ],
+      "testId": "LAB-07-receiver",
+      "kind": "code",
+      "code": "\"use strict\";\nconst a = { n: 2, make() { return () => this.n; } };\nconst f = a.make();\nconst b = { n: 9, f };\nconsole.log(String(b.f()));",
+      "context": "独立した関数本体として実行します。冒頭にstrict指令を含む例は厳格モードです。",
+      "options": [
+        {
+          "id": "a",
+          "text": "9"
+        },
+        {
+          "id": "b",
+          "text": "undefined"
+        },
+        {
+          "id": "c",
+          "text": "2"
+        },
+        {
+          "id": "d",
+          "text": "TypeError"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "アロー関数のthisはbに切り替わりません。",
+        "b": "a.make()のthisはaです。",
+        "c": "アローは外側のmakeのthisを参照します。",
+        "d": "必要なthisは保持されているため実行できます。"
+      }
+    },
+    {
+      "id": "QUIZ-07-q12",
+      "stem": "クラス継承とメソッド探索を判断してください。",
+      "scope": [
+        "2.1.1",
+        "2.1.2"
+      ],
+      "sourceIds": [
+        "ecma-functions",
+        "ecma-objects",
+        "ecma-expressions"
+      ],
+      "testId": "LAB-07-constructor",
+      "kind": "code",
+      "code": "\"use strict\";\nclass A { constructor(n) { this.n = n; } read() { return this.n; } }\nclass B extends A { read() { return super.read() + 3; } }\nconst b = new B(5);\nconsole.log(b.read() + \"|\" + (b instanceof A) + \"|\" + Object.hasOwn(b, \"read\"));",
+      "context": "独立した関数本体として実行します。冒頭にstrict指令を含む例は厳格モードです。",
+      "options": [
+        {
+          "id": "a",
+          "text": "8|true|true"
+        },
+        {
+          "id": "b",
+          "text": "5|true|false"
+        },
+        {
+          "id": "c",
+          "text": "8|false|false"
+        },
+        {
+          "id": "d",
+          "text": "8|true|false"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "rationales": {
+        "a": "インスタンスメソッドはB.prototypeにあります。",
+        "b": "B.readは親の結果に3を加算します。",
+        "c": "B.prototypeからA.prototypeへのチェーンがあります。",
+        "d": "親readを現在のthisで呼び、read自体は自身のプロパティではありません。"
+      }
+    },
+    {
+      "id": "QUIZ-07-q13",
+      "stem": "最後の出力を半角10進整数で答えてください。前後空白は無視します。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-objects",
+        "ecma-fundamental",
+        "ecma-expressions"
+      ],
+      "testId": "LAB-07-prototype",
+      "kind": "short",
+      "code": "\"use strict\";\nconst parent = { x: 6 };\nconst child = Object.create(parent);\nchild.x = 12;\ndelete child.x;\nparent.x += 4;\nconsole.log(child.x);",
+      "context": "独立した関数本体として実行します。冒頭にstrict指令を含む例は厳格モードです。",
+      "acceptedAnswers": [
+        "10"
+      ],
+      "normalization": "trim",
+      "explanation": "子のxは削除済みです。親のxが6から10になり、子は継承した10を読みます。"
+    },
+    {
+      "id": "QUIZ-07-q14",
+      "stem": "捕捉された例外のnameを大文字小文字も含めて答えてください。",
+      "scope": [
+        "2.1.2"
+      ],
+      "sourceIds": [
+        "ecma-functions",
+        "ecma-context",
+        "ecma-fundamental"
+      ],
+      "testId": "LAB-07-receiver",
+      "kind": "short",
+      "code": "\"use strict\";\nconst f = () => 4;\ntry { new f(); } catch (e) { console.log(e.name); }",
+      "context": "独立した関数本体として実行します。冒頭にstrict指令を含む例は厳格モードです。",
+      "acceptedAnswers": [
+        "TypeError"
+      ],
+      "normalization": "trim",
+      "explanation": "アロー関数にはコンストラクターとしての内部メソッドがないため、newで呼べません。"
+    },
+    {
+      "id": "QUIZ-07-q15",
+      "stem": "プロトタイプについて正しい説明をすべて選んでください。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-objects",
+        "ecma-fundamental",
+        "ecma-expressions"
+      ],
+      "testId": "LAB-07-prototype",
+      "kind": "multiple",
+      "options": [
+        {
+          "id": "a",
+          "text": "Object.create(null)は内部プロトタイプがnullのオブジェクトを作る。"
+        },
+        {
+          "id": "b",
+          "text": "Object.keysは継承された列挙可能なプロパティも必ず返す。"
+        },
+        {
+          "id": "c",
+          "text": "既存のインスタンスの内部プロトタイプは、生成元関数のprototypeプロパティを別オブジェクトに代入しただけでは変わらない。"
+        },
+        {
+          "id": "d",
+          "text": "constructorプロパティは変更できない内部スロットである。"
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "rationales": {
+        "a": "nullを指定することでチェーンを持たない通常オブジェクトを作れます。",
+        "b": "Object.keysは自身の列挙可能な文字列キーだけを返します。",
+        "c": "既存の内部プロトタイプ参照は付け替えによって変更されません。",
+        "d": "constructorは通常のプロパティとして扱われます。"
+      }
+    },
+    {
+      "id": "QUIZ-07-q16",
+      "stem": "アロー関数と通常関数について正しい説明を選んでください。",
+      "scope": [
+        "2.1.1",
+        "2.1.2"
+      ],
+      "sourceIds": [
+        "ecma-functions",
+        "ecma-context",
+        "ecma-fundamental"
+      ],
+      "testId": "LAB-07-receiver",
+      "kind": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "アロー関数のthisはcallで必ず書き換えられる。"
+        },
+        {
+          "id": "b",
+          "text": "アロー関数は独自のthisやarguments束縛を作らず、newによる生成には利用できない。"
+        },
+        {
+          "id": "c",
+          "text": "すべての通常関数のthisは定義時のオブジェクトに固定される。"
+        },
+        {
+          "id": "d",
+          "text": "bindは元の関数のthisを恒久的に変更する。"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "アローのthisは外側の環境から参照します。",
+        "b": "アローのthisとargumentsは外側の束縛を参照し、コンストラクターではありません。",
+        "c": "通常関数は呼び出し方によってthisを決めます。",
+        "d": "bindは新しい関数を返し、元の関数を変更しません。"
+      }
+    }
+  ]
+}
