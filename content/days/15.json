@@ -1,0 +1,543 @@
+{
+  "id": "DAY-15",
+  "kind": "lesson",
+  "title": "Window・ダイアログ・タイマー",
+  "status": "verified",
+  "scope": [
+    "2.2.3"
+  ],
+  "prerequisites": [
+    "DAY-09",
+    "DAY-13",
+    "DAY-14"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "html-window",
+      "title": "WHATWG HTML — Window and navigation APIs",
+      "url": "https://html.spec.whatwg.org/multipage/nav-history-apis.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "cssom",
+      "title": "CSSOM View Module",
+      "url": "https://www.w3.org/TR/cssom-view-1/",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "html-timers",
+      "title": "WHATWG HTML — Timers and user prompts",
+      "url": "https://html.spec.whatwg.org/multipage/timers-and-user-prompts.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "mdn-open",
+      "title": "MDN — Window.open()",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/open",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "mdn-close",
+      "title": "MDN — Window.close()",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/close",
+      "checked": "2026-12-16"
+    }
+  ],
+  "sections": [
+    {
+      "id": "DAY-15-s1",
+      "title": "WindowとDocumentの役割を区別する",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "ページの要素を操作するDocumentに対し、Windowは文書を表示する環境の操作を提供します。通常のブラウザのページでは window から document、location、画面情報、タイマーなどにアクセスできます。iframeにも独自のWindowに対応する環境があります。windowは厳密にはWindowProxyを経由する参照です。Workerのグローバル環境にはWindowがありません。",
+          "scopeDetailIds": [
+            "2.2.3-window"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html-window"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "種類",
+            "例",
+            "意味"
+          ],
+          "rows": [
+            [
+              "プロパティ",
+              "window.document / innerWidth",
+              "値や関連オブジェクトを取得"
+            ],
+            [
+              "メソッド",
+              "window.scrollTo() / setTimeout()",
+              "操作・処理予約"
+            ],
+            [
+              "イベントハンドラ",
+              "window.onresize",
+              "イベント発生時の処理"
+            ],
+            [
+              "コンストラクタ",
+              "window.URL / window.Event",
+              "オブジェクトの生成に使う関数。new Window()でタブを作ることはできません"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.2.3-window"
+          ],
+          "sourceIds": [
+            "html-window",
+            "cssom",
+            "html-timers"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "console.log(window.document === document);\nconsole.log(window.window === window);\nconsole.log(new window.URL('https://example.com/a').pathname);",
+          "context": "独立したブラウザclassic script。URLは文字列として解析するだけで通信しません。",
+          "labId": "LAB-15",
+          "scopeDetailIds": [
+            "2.2.3-window"
+          ],
+          "sourceIds": [
+            "html-window"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "予測結果は true、true、/a です。Window自身を生成するのではなく、URLなどWindowが公開するコンストラクタから別の種類のオブジェクトを生成しています。",
+          "scopeDetailIds": [
+            "2.2.3-window"
+          ],
+          "sourceIds": [
+            "html-window"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-15-s2",
+      "title": "画面・ウィンドウ・ビューポートの座標を分ける",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "ビューポートとは文書を表示する領域です。CSSピクセルで測る表示領域の大きさ、ウィンドウ全体の大きさ、画面上のウィンドウ位置、文書内のスクロール位置はそれぞれ基準が異なります。端末の物理画素数と同一とは限りません。",
+          "scopeDetailIds": [
+            "2.2.3-geometry"
+          ],
+          "sourceIds": [
+            "cssom"
+          ]
+        },
+        {
+          "type": "diagram",
+          "text": "画面（screen）\n  ┌ ウィンドウ全体（outerWidth / outerHeight）\n  │ ブラウザUIなど\n  │ ┌ ビューポート（innerWidth / innerHeight）\n  │ │ 表示中の文書\n  │ └\n  └\n画面原点 → screenX / screenY\n文書原点 → scrollX / scrollY",
+          "alt": "画面上のウィンドウ位置と、文書内の表示位置は独立しています。模式図であり実際のUI配置はブラウザに依存します。",
+          "scopeDetailIds": [
+            "2.2.3-geometry"
+          ],
+          "sourceIds": [
+            "cssom"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "プロパティ",
+            "基準"
+          ],
+          "rows": [
+            [
+              "innerWidth / innerHeight",
+              "ビューポートの幅・高さ（レンダリングされたスクロールバーを含む）"
+            ],
+            [
+              "outerWidth / outerHeight",
+              "ブラウザウィンドウの外側の寸法"
+            ],
+            [
+              "screenX / screenY",
+              "公開される画面座標に対するウィンドウ位置"
+            ],
+            [
+              "scrollX / scrollY",
+              "文書のスクロールオフセット。小数の場合もある"
+            ],
+            [
+              "screen.width / screen.height",
+              "画面の寸法"
+            ],
+            [
+              "document.documentElement.clientWidth",
+              "標準モードではビューポート幅（スクロールバーを除く）"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.2.3-geometry"
+          ],
+          "sourceIds": [
+            "cssom"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "console.log(typeof window.innerWidth);\nconsole.log(window.innerWidth >= document.documentElement.clientWidth);\nconsole.log(window.scrollY === window.pageYOffset);",
+          "context": "標準モードのトップレベルページで実行します。実寸値は環境依存なので固定せず、型・大小関係・別名を確認します。",
+          "labId": "LAB-15",
+          "scopeDetailIds": [
+            "2.2.3-geometry"
+          ],
+          "sourceIds": [
+            "cssom"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "予測結果は number、true、true です。例えば innerWidth が800で clientWidth が785なら、スクロールバー等を除いた幅との差は15 CSSピクセルです。画面幅から文書のスクロール位置を推測することはできません。",
+          "scopeDetailIds": [
+            "2.2.3-geometry"
+          ],
+          "sourceIds": [
+            "cssom"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-15-s3",
+      "title": "表示位置を変える操作を選ぶ",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "メソッド",
+            "指定する値"
+          ],
+          "rows": [
+            [
+              "scrollTo(x,y) / scroll(x,y)",
+              "文書内の絶対スクロール位置"
+            ],
+            [
+              "scrollBy(dx,dy)",
+              "現在位置からの相対移動量"
+            ],
+            [
+              "moveTo(x,y) / moveBy(dx,dy)",
+              "ウィンドウ自体の位置または移動量"
+            ],
+            [
+              "resizeTo(w,h) / resizeBy(dw,dh)",
+              "ウィンドウ自体の寸法または変更量"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.2.3-navigation"
+          ],
+          "sourceIds": [
+            "cssom"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "スクロールできる範囲は文書とビューポートの大きさで決まります。滑らかなスクロールでは呼び出し直後に目的位置に達するとは限りません。moveToやresizeToはブラウザが無視・制限することがあり、通常のタブを任意の位置や寸法に変更できるとは限りません。",
+          "scopeDetailIds": [
+            "2.2.3-navigation"
+          ],
+          "sourceIds": [
+            "cssom"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "const frame = document.createElement('iframe');\nframe.width = '200'; frame.height = '100';\nframe.style.cssText = 'position:fixed;top:0;left:0;';\ndocument.body.append(frame);\ntry {\n  const w = frame.contentWindow;\n  w.document.body.style.cssText = 'margin:0;height:1000px;';\n  w.scrollTo(0, 100);\n  w.scrollBy(0, 50);\n  console.log(w.scrollY);\n  w.scrollTo(0, 20);\n  console.log(w.scrollY);\n} finally { frame.remove(); }",
+          "context": "トップレベルのclassic scriptで、一時的な同一オリジンiframeに十分な高さの文書を作ります。スクロールは即時（既定のauto）です。元のページの位置は変更しません。",
+          "labId": "LAB-15",
+          "scopeDetailIds": [
+            "2.2.3-navigation"
+          ],
+          "sourceIds": [
+            "cssom"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "予測結果は150、20です。scrollByは100に50を加え、scrollToはそれまでの位置に関係なく20を指定します。scrollByの50を-50に変えると最初のログは50になります。",
+          "scopeDetailIds": [
+            "2.2.3-navigation"
+          ],
+          "sourceIds": [
+            "cssom"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-15-s4",
+      "title": "ダイアログの戻り値で分岐する",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "メソッド",
+            "用途",
+            "戻り値"
+          ],
+          "rows": [
+            [
+              "alert(message)",
+              "通知",
+              "undefined"
+            ],
+            [
+              "confirm(message)",
+              "確認",
+              "承認ならtrue、拒否ならfalse"
+            ],
+            [
+              "prompt(message, defaultValue)",
+              "文字入力",
+              "入力文字列、取り消しならnull"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.2.3-dialogs"
+          ],
+          "sourceIds": [
+            "html-timers"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "promptで空文字列を承認した場合は空文字列であり、取り消した場合のnullとは異なります。数値入力でも返るのは文字列なので、取り消し・空欄を区別してからNumberなどで変換します。単純ダイアログはブラウザが抑制する場合があり、隔離iframeではモーダルを許可しない設定があります。",
+          "scopeDetailIds": [
+            "2.2.3-dialogs"
+          ],
+          "sourceIds": [
+            "html-timers"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "const input = window.prompt('数量を入力', '3');\nif (input === null) console.log('cancel');\nelse if (input.trim() === '') console.log('empty');\nelse console.log(Number(input) * 2);",
+          "context": "通常のトップレベルページのclassic scriptで、ダイアログが許可された環境を使用します。3を承認すると6、空欄を承認するとempty、取り消すとcancelです。隔離ラボ内の実ダイアログを前提にしません。",
+          "labId": "LAB-15",
+          "scopeDetailIds": [
+            "2.2.3-dialogs"
+          ],
+          "sourceIds": [
+            "html-timers"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-15-s5",
+      "title": "別のタブ・ウィンドウを開閉する",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "window.open(url, target, features)は新しい表示先を開く、または名前のある既存の表示先を再利用します。targetに_blankを指定すると新しい表示先を要求しますが、タブか別ウィンドウかはブラウザ設定に依存します。通常はユーザー操作に応じて呼び出し、ブロックされてnullが返る可能性も扱います。noopener指定でもnullが返るため、nullは必ずしもブロックを意味しません。",
+          "scopeDetailIds": [
+            "2.2.3-navigation"
+          ],
+          "sourceIds": [
+            "html-window",
+            "mdn-open"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "openが参照を返した場合、close()でスクリプトが閉じられる表示先を閉じ、closedで閉じたか確認できます。ユーザーが普通に開いたタブを自由に閉じられるとは限りません。外部サイトにはnoopenerを利用し、元のページへの参照を渡さない設計を検討します。",
+          "scopeDetailIds": [
+            "2.2.3-navigation"
+          ],
+          "sourceIds": [
+            "html-window",
+            "mdn-close",
+            "mdn-open"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "const child = window.open('about:blank', '_blank');\nif (child === null) console.log('no reference');\nelse {\n  console.log(child.closed);\n  child.close();\n  console.log(child.closed);\n}",
+          "context": "通常のトップレベルページでクリックなどの操作から実行します。ポップアップ許可時はfalse、trueを想定します。ブロック時はno referenceです。外部サイトは開かず、同一オリジンの空文書を閉じます。",
+          "labId": "LAB-15",
+          "scopeDetailIds": [
+            "2.2.3-navigation"
+          ],
+          "sourceIds": [
+            "html-window",
+            "mdn-open",
+            "mdn-close"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "表示先の参照があっても別オリジンの文書を自由に読み書きできるわけではありません。ウィンドウ間のメッセージ通信はDAY-16で扱います。",
+          "scopeDetailIds": [
+            "2.2.3-navigation"
+          ],
+          "sourceIds": [
+            "html-window"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-15-s6",
+      "title": "タイマーは処理の実行を予約する",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "setTimeout(callback, delay, ...args)は一度、setInterval(callback, delay, ...args)は反復してコールバックを実行するよう予約し、解除用のIDを返します。delayはミリ秒であり、正確な実行時刻ではありません。同期処理、マイクロタスク、他のタスク、バックグラウンド制限などにより遅れます。",
+          "scopeDetailIds": [
+            "2.2.3-timers"
+          ],
+          "sourceIds": [
+            "html-timers"
+          ]
+        },
+        {
+          "type": "diagram",
+          "text": "現在のタスク: A → setTimeout登録 → B\n  ↓ 現在のタスク終了\nマイクロタスクの処理\n  ↓ タイマーのタスクが選ばれる\nコールバック: C",
+          "alt": "タイマーは登録時に実行されません。0ミリ秒でも現在の同期処理が終わってから実行されます。",
+          "scopeDetailIds": [
+            "2.2.3-timers"
+          ],
+          "sourceIds": [
+            "html-timers"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "console.log('A');\nsetTimeout(() => console.log('C'), 0);\nPromise.resolve().then(() => console.log('M'));\nconsole.log('B');",
+          "context": "独立したブラウザclassic script。すべてのログが揃うまで待ちます。実際の経過時間は測定対象にしません。",
+          "labId": "LAB-15",
+          "scopeDetailIds": [
+            "2.2.3-timers"
+          ],
+          "sourceIds": [
+            "html-timers"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "予測結果はA、B、M、Cです。setTimeoutの引数に関数の呼び出し結果ではなく、後で呼ぶ関数を渡します。例えば setTimeout(f(), 100) ではf自体はその場で実行されます。",
+          "scopeDetailIds": [
+            "2.2.3-timers"
+          ],
+          "sourceIds": [
+            "html-timers"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "let count = 0;\nconst cancelled = setTimeout(() => console.log('unexpected'), 0);\nclearTimeout(cancelled);\nconst id = setInterval(() => {\n  count++;\n  console.log(count);\n  if (count === 3) clearInterval(id);\n}, 10);",
+          "context": "ブラウザclassic script。3回のログを待ち、以後増えないことを確認します。",
+          "labId": "LAB-15",
+          "scopeDetailIds": [
+            "2.2.3-timers"
+          ],
+          "sourceIds": [
+            "html-timers"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "予測結果は1、2、3です。clearTimeoutとclearIntervalは同一グローバル内の共通のタイマーID集合に作用しますが、読みやすさのため予約と解除の名前を対応させます。解除は実行中のコールバックを途中で停止する機能ではありません。ネストの深いタイマーには最小遅延の制限があります。",
+          "scopeDetailIds": [
+            "2.2.3-timers"
+          ],
+          "sourceIds": [
+            "html-timers"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-15-s7",
+      "title": "Windowの状態変化をイベントで扱う",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "loadは文書の読み込み完了、resizeはビューポートの大きさの変化、scrollは文書のスクロールに応じて処理するイベントです。イベント発生時に必要なプロパティを再取得します。onresize等のプロパティに代入する方法とaddEventListenerによる登録を区別します。解除には登録時と同じ関数参照を使います。",
+          "scopeDetailIds": [
+            "2.2.3-events"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html-window",
+            "cssom"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "const report = () => console.log('resize:' + typeof innerWidth);\nwindow.addEventListener('resize', report);\nwindow.dispatchEvent(new Event('resize'));\nwindow.removeEventListener('resize', report);\nwindow.dispatchEvent(new Event('resize'));",
+          "context": "ブラウザclassic script。合成イベントで登録と解除を検証します。実際のウィンドウサイズは変更しません。",
+          "labId": "LAB-15",
+          "scopeDetailIds": [
+            "2.2.3-events"
+          ],
+          "sourceIds": [
+            "html-window",
+            "cssom"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "予測結果はresize:numberの1回だけです。実際のresizeやscrollは短時間に繰り返し発生することがあるため、重い処理を直接毎回実行するのではなく、必要に応じ処理頻度を調整します。",
+          "scopeDetailIds": [
+            "2.2.3-events"
+          ],
+          "sourceIds": [
+            "cssom"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-15-s8",
+      "title": "読み取る値・操作・実行時点を整理する",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "問題文を読むときは、操作対象が文書かウィンドウか、座標が絶対値か相対値か、関数が即時実行されるか予約されるかを順に確認します。ダイアログの取消値とタイマーのIDも別物です。",
+          "scopeDetailIds": [
+            "2.2.3-window"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html-window",
+            "html-timers"
+          ]
+        },
+        {
+          "type": "labLink",
+          "text": "LAB-15：Windowとタイマーの実験",
+          "labId": "LAB-15"
+        }
+      ]
+    }
+  ]
+}
