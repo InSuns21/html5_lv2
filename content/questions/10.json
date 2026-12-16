@@ -1,0 +1,648 @@
+{
+  "id": "QUIZ-10",
+  "kind": "quiz",
+  "title": "async/await・例外・総合読解",
+  "status": "verified",
+  "scope": [
+    "2.1.2",
+    "2.1.1"
+  ],
+  "prerequisites": [
+    "DAY-10",
+    "LAB-10"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-async",
+      "title": "ECMA-262 (2025) Async Function Definitions",
+      "url": "https://tc39.es/ecma262/2025/multipage/ecmascript-language-functions-and-classes.html#sec-async-function-definitions",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-promise",
+      "title": "ECMA-262 (2025) Promise Objects",
+      "url": "https://tc39.es/ecma262/2025/multipage/control-abstraction-objects.html#sec-promise-objects",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-control",
+      "title": "ECMA-262 (2025) Statements and Declarations",
+      "url": "https://tc39.es/ecma262/2025/multipage/ecmascript-language-statements-and-declarations.html#sec-try-statement",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-array",
+      "title": "ECMA-262 (2025) Array.prototype.forEach",
+      "url": "https://tc39.es/ecma262/2025/multipage/indexed-collections.html#sec-array.prototype.foreach",
+      "checked": "2026-12-16"
+    }
+  ],
+  "questions": [
+    {
+      "id": "QUIZ-10-q01",
+      "kind": "code",
+      "stem": "async関数が戻す値と呼び出し直後の状態を読み取ってください。",
+      "scope": [
+        "2.1.2"
+      ],
+      "sourceIds": [
+        "ecma-async",
+        "ecma-promise"
+      ],
+      "testId": "LAB-10-await",
+      "code": "\"use strict\";\nasync function price() { return 12; }\nconst result = price();\nconsole.log(String(result instanceof Promise));\nresult.then(v => console.log(String(v)));\nconsole.log('end');",
+      "context": "独立したブラウザclassic script、strict mode。各問を別々に実行し、console.logの出力を順に読みます。",
+      "options": [
+        {
+          "id": "a",
+          "text": "false → end → 12"
+        },
+        {
+          "id": "b",
+          "text": "true → end → 12"
+        },
+        {
+          "id": "c",
+          "text": "true → 12 → end"
+        },
+        {
+          "id": "d",
+          "text": "12 → end"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "async関数はPromiseを返すためfalseではありません。",
+        "b": "戻り値はPromiseで、thenは同期処理endより後に12を受け取ります。",
+        "c": "thenは現在の同期処理に割り込みません。",
+        "d": "instanceofのログが先に出ます。"
+      }
+    },
+    {
+      "id": "QUIZ-10-q02",
+      "kind": "code",
+      "stem": "数値に対するawaitの前後と呼び出し元の実行順を選んでください。",
+      "scope": [
+        "2.1.2"
+      ],
+      "sourceIds": [
+        "ecma-async"
+      ],
+      "testId": "LAB-10-await",
+      "code": "\"use strict\";\nasync function task() {\n console.log('start');\n const value = await 9;\n console.log(String(value));\n}\ntask();\nconsole.log('outside');",
+      "context": "独立したブラウザclassic script、strict mode。各問を別々に実行し、console.logの出力を順に読みます。",
+      "options": [
+        {
+          "id": "a",
+          "text": "outside → start → 9"
+        },
+        {
+          "id": "b",
+          "text": "start → 9 → outside"
+        },
+        {
+          "id": "c",
+          "text": "start → outside → 9"
+        },
+        {
+          "id": "d",
+          "text": "9 → start → outside"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "関数本体は最初のawaitまで同期的に動きます。",
+        "b": "数値でもawaitの後続は同期的に進みません。",
+        "c": "startは同期実行され、awaitで中断してoutsideの後に9が出ます。",
+        "d": "9はawait後なのでstartより先になりません。"
+      }
+    },
+    {
+      "id": "QUIZ-10-q03",
+      "kind": "code",
+      "stem": "async関数で例外を投げた場合、呼び出し元のtry/catchとPromiseの拒否はどうなりますか。",
+      "scope": [
+        "2.1.2",
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-async",
+        "ecma-promise",
+        "ecma-control"
+      ],
+      "testId": "LAB-10-catch",
+      "code": "\"use strict\";\nasync function load() { throw new Error('bad'); }\ntry {\n load().catch(e => console.log(e.message));\n console.log('after');\n} catch (e) { console.log('outer'); }",
+      "context": "独立したブラウザclassic script、strict mode。各問を別々に実行し、console.logの出力を順に読みます。",
+      "options": [
+        {
+          "id": "a",
+          "text": "outer"
+        },
+        {
+          "id": "b",
+          "text": "bad → after"
+        },
+        {
+          "id": "c",
+          "text": "after → outer"
+        },
+        {
+          "id": "d",
+          "text": "after → bad"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "rationales": {
+        "a": "async関数のthrowは呼び出し結果のPromiseを拒否します。",
+        "b": "catchハンドラーは同期処理の後です。",
+        "c": "呼び出し自体はPromiseを返すので外側のcatchは動きません。",
+        "d": "拒否はPromiseのcatchで受け取り、afterが先に出ます。"
+      }
+    },
+    {
+      "id": "QUIZ-10-q04",
+      "kind": "code",
+      "stem": "awaitしたPromiseが拒否されたとき、catchとfinallyの順を選んでください。",
+      "scope": [
+        "2.1.2",
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-async",
+        "ecma-promise",
+        "ecma-control"
+      ],
+      "testId": "LAB-10-catch",
+      "code": "\"use strict\";\nasync function run() {\n try { await Promise.reject('E'); console.log('skip'); }\n catch (e) { console.log(e); return 'R'; }\n finally { console.log('close'); }\n}\nrun().then(v => console.log(v));\nconsole.log('main');",
+      "context": "独立したブラウザclassic script、strict mode。各問を別々に実行し、console.logの出力を順に読みます。",
+      "options": [
+        {
+          "id": "a",
+          "text": "main → E → close → R"
+        },
+        {
+          "id": "b",
+          "text": "E → main → close → R"
+        },
+        {
+          "id": "c",
+          "text": "main → skip → close → R"
+        },
+        {
+          "id": "d",
+          "text": "main → E → R → close"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "awaitの拒否をcatchで捕捉し、finallyの後に戻り値Rで履行されます。",
+        "b": "拒否による再開は同期処理mainの後です。",
+        "c": "拒否されたawaitから通常の次の行には進みません。",
+        "d": "finallyは関数の完了より前に実行されます。"
+      }
+    },
+    {
+      "id": "QUIZ-10-q05",
+      "kind": "code",
+      "stem": "try内で拒否されたPromiseをawaitせず返す場合の出力を選んでください。",
+      "scope": [
+        "2.1.2",
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-async",
+        "ecma-promise",
+        "ecma-control"
+      ],
+      "testId": "LAB-10-catch",
+      "code": "\"use strict\";\nasync function f() {\n try { return Promise.reject('fail'); }\n catch (e) { return 'recovered'; }\n finally { console.log('cleanup'); }\n}\nf().then(v => console.log(v), e => console.log(e));\nconsole.log('caller');",
+      "context": "独立したブラウザclassic script、strict mode。各問を別々に実行し、console.logの出力を順に読みます。",
+      "options": [
+        {
+          "id": "a",
+          "text": "caller → cleanup → fail"
+        },
+        {
+          "id": "b",
+          "text": "cleanup → caller → fail"
+        },
+        {
+          "id": "c",
+          "text": "cleanup → caller → recovered"
+        },
+        {
+          "id": "d",
+          "text": "caller → recovered → cleanup"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "awaitがないためfinallyは呼び出し中に実行されます。",
+        "b": "try内で同期例外は発生せず、finallyの後で戻り値のPromiseが拒否されます。",
+        "c": "拒否はtry内でawaitされていないため内側のcatchには入りません。",
+        "d": "finallyは同期的にcallerより先に実行され、recoveredは返されません。"
+      }
+    },
+    {
+      "id": "QUIZ-10-q06",
+      "kind": "code",
+      "stem": "return awaitに変更した場合の出力を選んでください。",
+      "scope": [
+        "2.1.2",
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-async",
+        "ecma-promise",
+        "ecma-control"
+      ],
+      "testId": "LAB-10-catch",
+      "code": "\"use strict\";\nasync function f() {\n try { return await Promise.reject('fail'); }\n catch (e) { return 'recovered'; }\n finally { console.log('cleanup'); }\n}\nf().then(v => console.log(v), e => console.log(e));\nconsole.log('caller');",
+      "context": "独立したブラウザclassic script、strict mode。各問を別々に実行し、console.logの出力を順に読みます。",
+      "options": [
+        {
+          "id": "a",
+          "text": "cleanup → caller → fail"
+        },
+        {
+          "id": "b",
+          "text": "caller → fail → cleanup"
+        },
+        {
+          "id": "c",
+          "text": "caller → cleanup → recovered"
+        },
+        {
+          "id": "d",
+          "text": "cleanup → recovered → caller"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "awaitで中断するのでcallerが先になり、拒否は内側のcatchで捕捉されます。",
+        "b": "catchはrecoveredを返し、finallyは履行ハンドラーより先です。",
+        "c": "awaitが拒否を例外として伝え、catchの戻り値をfinallyの後に受け取ります。",
+        "d": "awaitの後続とthenは同期処理の後です。"
+      }
+    },
+    {
+      "id": "QUIZ-10-q07",
+      "kind": "code",
+      "stem": "finallyが別の値をreturnする場合、最終結果を選んでください。",
+      "scope": [
+        "2.1.2",
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-async",
+        "ecma-promise",
+        "ecma-control"
+      ],
+      "testId": "LAB-10-catch",
+      "code": "\"use strict\";\nasync function f() {\n try { return await Promise.resolve(2); }\n finally { return 5; }\n}\nf().then(v => console.log(String(v)));",
+      "context": "独立したブラウザclassic script、strict mode。各問を別々に実行し、console.logの出力を順に読みます。",
+      "options": [
+        {
+          "id": "a",
+          "text": "2"
+        },
+        {
+          "id": "b",
+          "text": "undefined"
+        },
+        {
+          "id": "c",
+          "text": "2 → 5"
+        },
+        {
+          "id": "d",
+          "text": "5"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "rationales": {
+        "a": "finallyのreturnがtryのreturnを上書きします。",
+        "b": "明示的なreturn 5があります。",
+        "c": "thenは一度、最終結果だけを受け取ります。",
+        "d": "finallyのreturn 5が優先され、Promiseは5で履行されます。"
+      }
+    },
+    {
+      "id": "QUIZ-10-q08",
+      "kind": "code",
+      "stem": "独立した二つの処理を順番にawaitした場合の開始・完了順を選んでください。",
+      "scope": [
+        "2.1.2"
+      ],
+      "sourceIds": [
+        "ecma-async",
+        "ecma-promise"
+      ],
+      "testId": "LAB-10-concurrency",
+      "code": "\"use strict\";\nfunction work(n) {\n console.log('s'+n);\n return Promise.resolve().then(() => console.log('e'+n));\n}\nasync function run() {\n await work(1);\n await work(2);\n}\nrun();",
+      "context": "独立したブラウザclassic script、strict mode。各問を別々に実行し、console.logの出力を順に読みます。",
+      "options": [
+        {
+          "id": "a",
+          "text": "s1 → e1 → s2 → e2"
+        },
+        {
+          "id": "b",
+          "text": "s1 → s2 → e1 → e2"
+        },
+        {
+          "id": "c",
+          "text": "s2 → s1 → e2 → e1"
+        },
+        {
+          "id": "d",
+          "text": "s1 → e2 → s2 → e1"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "1の完了後に2を開始するため、この順です。",
+        "b": "work(2)は最初のawaitが完了するまで呼ばれません。",
+        "c": "1が先に開始します。",
+        "d": "e2はs2より後に出ます。"
+      }
+    },
+    {
+      "id": "QUIZ-10-q09",
+      "kind": "code",
+      "stem": "両方の処理を先に開始してから待ったときの出力順を選んでください。",
+      "scope": [
+        "2.1.2"
+      ],
+      "sourceIds": [
+        "ecma-async",
+        "ecma-promise"
+      ],
+      "testId": "LAB-10-concurrency",
+      "code": "\"use strict\";\nfunction work(n) {\n console.log('s'+n);\n return Promise.resolve().then(() => console.log('e'+n));\n}\nasync function run() {\n const a = work(1), b = work(2);\n await Promise.all([a,b]);\n console.log('done');\n}\nrun();",
+      "context": "独立したブラウザclassic script、strict mode。各問を別々に実行し、console.logの出力を順に読みます。",
+      "options": [
+        {
+          "id": "a",
+          "text": "s1 → e1 → s2 → e2 → done"
+        },
+        {
+          "id": "b",
+          "text": "s1 → s2 → e1 → e2 → done"
+        },
+        {
+          "id": "c",
+          "text": "s1 → s2 → done → e1 → e2"
+        },
+        {
+          "id": "d",
+          "text": "s2 → s1 → e2 → e1 → done"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "両方のworkをawaitより前に呼びます。",
+        "b": "両方が同期的に開始され、登録順に反応が動いた後でallが履行されます。",
+        "c": "allは両方が履行されるまで待ちます。",
+        "d": "宣言の初期化は左から順に評価されます。"
+      }
+    },
+    {
+      "id": "QUIZ-10-q10",
+      "kind": "code",
+      "stem": "Promise.allの値の配列と、処理が完了する順序を区別してください。",
+      "scope": [
+        "2.1.2"
+      ],
+      "sourceIds": [
+        "ecma-promise"
+      ],
+      "testId": "LAB-10-all",
+      "code": "\"use strict\";\nlet finishX, finishY;\nconst x = new Promise(r => { finishX = r; });\nconst y = new Promise(r => { finishY = r; });\ny.then(v => console.log(v));\nx.then(v => console.log(v));\nPromise.all([x,y]).then(v => console.log(v.join('/')));\nfinishY('Y'); finishX('X');",
+      "context": "独立したブラウザclassic script、strict mode。各問を別々に実行し、console.logの出力を順に読みます。",
+      "options": [
+        {
+          "id": "a",
+          "text": "X → Y → X/Y"
+        },
+        {
+          "id": "b",
+          "text": "Y → X → Y/X"
+        },
+        {
+          "id": "c",
+          "text": "Y → X → X/Y"
+        },
+        {
+          "id": "d",
+          "text": "X/Y → Y → X"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "Yを先に履行しています。",
+        "b": "allの配列は完了順ではなく入力順です。",
+        "c": "個別のログはY、Xですが、allの入力順はx、yです。",
+        "d": "全件履行の後にallの反応が実行されます。"
+      }
+    },
+    {
+      "id": "QUIZ-10-q11",
+      "kind": "code",
+      "stem": "Promise.allが拒否された後、残りのPromiseはどうなるかを読み取ってください。",
+      "scope": [
+        "2.1.2"
+      ],
+      "sourceIds": [
+        "ecma-promise"
+      ],
+      "testId": "LAB-10-all",
+      "code": "\"use strict\";\nlet finish;\nconst slow = new Promise(r => { finish = r; });\nslow.then(v => console.log(v));\nPromise.all([slow, Promise.reject('error')]).catch(e => {\n console.log(e); finish('still');\n});",
+      "context": "独立したブラウザclassic script、strict mode。各問を別々に実行し、console.logの出力を順に読みます。",
+      "options": [
+        {
+          "id": "a",
+          "text": "error"
+        },
+        {
+          "id": "b",
+          "text": "still → error"
+        },
+        {
+          "id": "c",
+          "text": "still"
+        },
+        {
+          "id": "d",
+          "text": "error → still"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "rationales": {
+        "a": "allが拒否されてもslowは自動的には中止されません。",
+        "b": "finishはallのcatchで呼び出します。",
+        "c": "allの拒否ハンドラーも実行されます。",
+        "d": "allの拒否を処理した後でも個々のPromiseを履行できます。"
+      }
+    },
+    {
+      "id": "QUIZ-10-q12",
+      "kind": "code",
+      "stem": "forEachのasyncコールバックを呼んだ直後と、全コールバックの再開後のログを選んでください。",
+      "scope": [
+        "2.1.2"
+      ],
+      "sourceIds": [
+        "ecma-async",
+        "ecma-promise",
+        "ecma-array"
+      ],
+      "testId": "LAB-10-concurrency",
+      "code": "\"use strict\";\nconst items = [];\n[4,5].forEach(async n => { await 0; items.push(n); });\nconsole.log(String(items.length));\nPromise.resolve().then(() => console.log(items.join(',')));",
+      "context": "独立したブラウザclassic script、strict mode。各問を別々に実行し、console.logの出力を順に読みます。",
+      "options": [
+        {
+          "id": "a",
+          "text": "0 → 4,5"
+        },
+        {
+          "id": "b",
+          "text": "2 → 4,5"
+        },
+        {
+          "id": "c",
+          "text": "0 → 5,4"
+        },
+        {
+          "id": "d",
+          "text": "4,5 → 0"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "forEachはコールバックのPromiseを待たず、awaitの反応が登録順に動いた後にthenが配列を読みます。",
+        "b": "同期処理中にはまだpushされていません。",
+        "c": "4のawaitの反応が先に登録されます。",
+        "d": "lengthの同期ログが最初です。"
+      }
+    },
+    {
+      "id": "QUIZ-10-q13",
+      "kind": "short",
+      "stem": "次のコードが出力する整数を半角または全角数字で入力してください。",
+      "scope": [
+        "2.1.2"
+      ],
+      "sourceIds": [
+        "ecma-async",
+        "ecma-promise",
+        "ecma-array"
+      ],
+      "testId": "LAB-10-all",
+      "code": "\"use strict\";\nasync function sum() {\n const values = await Promise.all([2,3].map(async n => n * 4));\n return values[0] + values[1];\n}\nsum().then(v => console.log(String(v)));",
+      "context": "独立したブラウザclassic script、strict mode。各問を別々に実行し、console.logの出力を順に読みます。",
+      "acceptedAnswers": [
+        "20"
+      ],
+      "normalization": "nfkc-trim",
+      "explanation": "mapで8と12を履行値とするPromiseの配列を作り、allで両方の値を取得するため20です。前後空白と全角数字は正規化します。"
+    },
+    {
+      "id": "QUIZ-10-q14",
+      "kind": "short",
+      "stem": "次のコードが出力する整数を半角または全角数字で入力してください。",
+      "scope": [
+        "2.1.2",
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-async",
+        "ecma-control"
+      ],
+      "testId": "LAB-10-concurrency",
+      "code": "\"use strict\";\nasync function count() {\n let n = 0;\n for (const v of [2,4,6]) { n += await v; }\n return n;\n}\ncount().then(v => console.log(String(v)));",
+      "context": "独立したブラウザclassic script、strict mode。各問を別々に実行し、console.logの出力を順に読みます。",
+      "acceptedAnswers": [
+        "12"
+      ],
+      "normalization": "nfkc-trim",
+      "explanation": "for...ofの本体が各awaitの完了後に進むので、2+4+6=12です。前後空白と全角数字は正規化します。"
+    },
+    {
+      "id": "QUIZ-10-q15",
+      "kind": "multiple",
+      "stem": "次のコードで実際に出力される文字列をすべて選んでください（順序は問いません）。",
+      "scope": [
+        "2.1.2",
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-async",
+        "ecma-promise",
+        "ecma-control"
+      ],
+      "testId": "LAB-10-catch",
+      "code": "\"use strict\";\nasync function read() {\n console.log('start');\n await Promise.reject('missing');\n console.log('success');\n}\nread().catch(() => console.log('handled'));\nconsole.log('caller');",
+      "context": "独立したブラウザclassic script、strict mode。各問を別々に実行し、console.logの出力を順に読みます。",
+      "options": [
+        {
+          "id": "a",
+          "text": "start"
+        },
+        {
+          "id": "b",
+          "text": "success"
+        },
+        {
+          "id": "c",
+          "text": "handled"
+        },
+        {
+          "id": "d",
+          "text": "caller"
+        }
+      ],
+      "correct": [
+        "a",
+        "c",
+        "d"
+      ],
+      "rationales": {
+        "a": "関数は最初のawaitまで同期的に動きます。",
+        "b": "拒否されたawaitの後の通常処理は実行されません。",
+        "c": "readの戻り値のPromiseが拒否され、catchが実行されます。",
+        "d": "呼び出し元の同期処理は続行します。"
+      }
+    }
+  ]
+}
