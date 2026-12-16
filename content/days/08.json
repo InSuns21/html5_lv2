@@ -1,0 +1,545 @@
+{
+  "id": "DAY-08",
+  "kind": "lesson",
+  "title": "ES2015以降の構文・クラス",
+  "status": "draft",
+  "scope": [
+    "2.1.2"
+  ],
+  "prerequisites": [
+    "DAY-02",
+    "DAY-06",
+    "DAY-07"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-expressions",
+      "title": "ECMA-262 (2025) ECMAScript Language: Expressions",
+      "url": "https://tc39.es/ecma262/2025/multipage/ecmascript-language-expressions.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-functions",
+      "title": "ECMA-262 (2025) ECMAScript Language: Functions and Classes",
+      "url": "https://tc39.es/ecma262/2025/multipage/ecmascript-language-functions-and-classes.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-statements",
+      "title": "ECMA-262 (2025) ECMAScript Language: Statements and Declarations",
+      "url": "https://tc39.es/ecma262/2025/multipage/ecmascript-language-statements-and-declarations.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-modules",
+      "title": "ECMA-262 (2025) ECMAScript Language: Scripts and Modules",
+      "url": "https://tc39.es/ecma262/2025/multipage/ecmascript-language-scripts-and-modules.html",
+      "checked": "2026-12-16"
+    }
+  ],
+  "sections": [
+    {
+      "id": "DAY-08-s1",
+      "title": "変数の有効範囲と再代入",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "この講義では、ES2015以降の構文で「どの値が、いつ、どの変数や関数に渡るのか」を追います。DAY-02の型、DAY-06のスコープ、DAY-07のthisとプロトタイプを前提にします。var は関数単位、let と const はブロック単位で有効範囲を持ちます。const は変数への再代入を禁止しますが、参照先のオブジェクトを不変にするわけではありません。",
+          "sourceIds": [
+            "official-v25",
+            "ecma-statements"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-bindings"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "宣言",
+            "有効範囲（関数内）",
+            "再代入",
+            "宣言時の初期化"
+          ],
+          "rows": [
+            [
+              "var",
+              "関数",
+              "可",
+              "省略可"
+            ],
+            [
+              "let",
+              "ブロック",
+              "可",
+              "省略可"
+            ],
+            [
+              "const",
+              "ブロック",
+              "不可",
+              "必須（通常の宣言）"
+            ]
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "独立した関数本体（strict mode）。実行前にログを予測します。",
+          "code": "\"use strict\";\nlet n = 1;\nconst item = { count: 1 };\n{\n  let n = 2;\n  var tag = \"inside\";\n  console.log(n);\n}\nitem.count++;\ntry { item = {}; } catch (e) { console.log(e.name); }\nconsole.log(n, tag, item.count);",
+          "sourceIds": [
+            "official-v25",
+            "ecma-statements"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-bindings"
+          ],
+          "labId": "LAB-08"
+        },
+        {
+          "type": "paragraph",
+          "text": "内側の n は外側の n と別の束縛です。tag は関数全体で参照できます。item.count の更新は許されますが item 自体の再代入は TypeError です。",
+          "sourceIds": [
+            "official-v25",
+            "ecma-statements"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-bindings"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-08-s2",
+      "title": "初期化前の参照とループごとの束縛",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "let/const の宣言はブロックの先頭から有効ですが、初期化されるまでは参照できません。この期間を一時的デッドゾーン（TDZ）と呼びます。for の初期化部で let を宣言すると、この形式のループでは反復ごとに異なる束縛が作られます。クロージャは値のコピーではなく束縛を参照するため、var との違いが現れます。",
+          "sourceIds": [
+            "official-v25",
+            "ecma-statements"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-bindings"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "独立した関数本体（strict mode）。実行前にログを予測します。",
+          "code": "\"use strict\";\nlet x = 10;\n{\n  try { console.log(x); } catch (e) { console.log(e.name); }\n  let x = 20;\n  console.log(x);\n}\nconst a = [], b = [];\nfor (let i = 0; i < 3; i++) a.push(() => i);\nfor (var j = 0; j < 3; j++) b.push(() => j);\nconsole.log(a.map(f => f()).join(\",\"));\nconsole.log(b.map(f => f()).join(\",\"));",
+          "sourceIds": [
+            "official-v25",
+            "ecma-statements"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-bindings"
+          ],
+          "labId": "LAB-08"
+        },
+        {
+          "type": "paragraph",
+          "text": "ブロック内の x が外側の x を隠します。初期化前は ReferenceError です。let の各コールバックは別の i、var の各コールバックはループ終了時に3となった同じ j を参照します。条件変更：二つ目の for の var を let に変更すると両方とも 0,1,2 になります。",
+          "sourceIds": [
+            "official-v25",
+            "ecma-statements"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-bindings"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-08-s3",
+      "title": "テンプレートリテラルで文字列を組み立てる",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "バッククォートで囲むテンプレートリテラルでは、${式} を評価した結果を文字列に変換して埋め込めます。通常の引用符の文字列では同じ記述は単なる文字です。改行を直接含めることもできます。",
+          "sourceIds": [
+            "official-v25",
+            "ecma-expressions"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-template"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "独立した関数本体（strict mode）。実行前にログを予測します。",
+          "code": "\"use strict\";\nconst price = 120, count = 3;\nconsole.log(`${price} × ${count} = ${price * count}`);\nconsole.log('${price}');\nconsole.log(`A\nB`.split('\\n').length);",
+          "sourceIds": [
+            "official-v25",
+            "ecma-expressions"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-template"
+          ],
+          "labId": "LAB-08"
+        },
+        {
+          "type": "paragraph",
+          "text": "埋め込み式は文字列を作る時点で評価されます。単引用符では展開されません。改行を含む文字列を分割すると2要素です。テンプレートリテラルだけではHTMLのエスケープや安全性は保証されません。",
+          "sourceIds": [
+            "official-v25",
+            "ecma-expressions"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-template"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-08-s4",
+      "title": "残余引数とデフォルト引数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "関数が受け取る引数の数が一定でないとき、最後の仮引数を ...values と書くと残りの実引数を配列として受け取れます。これを rest（残余）引数と呼びます。デフォルト値は引数が省略された場合、または undefined の場合に使われ、null や 0 はそのまま渡されます。",
+          "sourceIds": [
+            "official-v25",
+            "ecma-functions"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-rest-spread"
+          ]
+        },
+        {
+          "type": "diagram",
+          "text": "total(10, 2, 3)\n  │   │  └─┐\n  │   └────┼─→ values = [2, 3]\n  └──────────→ start = 10",
+          "alt": "先頭の10はstart、残りの2と3はvalues配列に集約される。"
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "独立した関数本体（strict mode）。実行前にログを予測します。",
+          "code": "\"use strict\";\nfunction total(start = 0, ...values) {\n  return start + values.reduce((a, b) => a + b, 0);\n}\nconsole.log(total(10, 2, 3), total(), total(undefined, 4));\nfunction label(x = \"default\") { return String(x); }\nconsole.log(label(undefined), label(null), label(0));",
+          "sourceIds": [
+            "official-v25",
+            "ecma-functions"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-rest-spread"
+          ],
+          "labId": "LAB-08"
+        },
+        {
+          "type": "paragraph",
+          "text": "残余引数は実引数がなくても空配列です。rest は仮引数リストの最後に一つだけ置き、既定値を設定できません。arguments は通常関数で使える別の配列風オブジェクトで、rest のように通常の配列ではありません。",
+          "sourceIds": [
+            "official-v25",
+            "ecma-functions"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-rest-spread"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-08-s5",
+      "title": "スプレッド構文で要素を展開する",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "呼び出しの実引数や配列リテラルの位置で ... を使うと、反復可能（iterable）な値から要素を順に取り出します。残余引数は集約、スプレッド構文は展開です。配列のコピーは浅いコピーであり、内部オブジェクトへの参照は共有されます。",
+          "sourceIds": [
+            "official-v25",
+            "ecma-expressions"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-rest-spread"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "位置",
+            "意味"
+          ],
+          "rows": [
+            [
+              "function f(...xs)",
+              "残りを配列に集約"
+            ],
+            [
+              "f(...xs)",
+              "配列などを実引数に展開"
+            ],
+            [
+              "[...xs, 4]",
+              "配列などの要素を展開"
+            ]
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "独立した関数本体（strict mode）。実行前にログを予測します。",
+          "code": "\"use strict\";\nconst xs = [2, 5, 3];\nconsole.log(Math.max(...xs), [1, ...xs, 4].join(\",\"));\nconst original = [{ n: 1 }];\nconst copy = [...original];\ncopy[0].n = 9;\ncopy.push({ n: 2 });\nconsole.log(original === copy, original.length, original[0].n);",
+          "sourceIds": [
+            "official-v25",
+            "ecma-expressions"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-rest-spread"
+          ],
+          "labId": "LAB-08"
+        },
+        {
+          "type": "paragraph",
+          "text": "Math.max に3個の数値が渡ります。配列本体は別ですが内部オブジェクトは同じです。条件変更：copy[0] を新しいオブジェクトに置き換える場合は original[0] は変更されません。",
+          "sourceIds": [
+            "official-v25",
+            "ecma-expressions"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-rest-spread"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-08-s6",
+      "title": "オブジェクトのスプレッドと分割代入（補足）",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "ES2018で導入されたオブジェクトのスプレッドは、元の自身の列挙可能なプロパティを新しいオブジェクトへコピーします。配列スプレッドとは異なり反復可能性を必要としません。同名キーは後の記述で上書きされます。分割代入は配列要素やオブジェクトのプロパティを個々の変数へ取り出す構文です。",
+          "sourceIds": [
+            "official-v25",
+            "ecma-expressions"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-rest-spread"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "独立した関数本体（strict mode）。実行前にログを予測します。",
+          "code": "\"use strict\";\nconst base = { color: \"blue\", size: 2 };\nconst config = { ...base, size: 5 };\nconst { color, size: width, enabled = true } = config;\nconst [first, ...tail] = [10, 20, 30];\nconsole.log(color, width, enabled, base.size);\nconsole.log(first, tail.join(\",\"));",
+          "sourceIds": [
+            "official-v25",
+            "ecma-expressions"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-rest-spread"
+          ],
+          "labId": "LAB-08"
+        },
+        {
+          "type": "paragraph",
+          "text": "config.size は5ですが base.size は2です。size: width は新しい変数名 width に値を束縛します。配列の残余パターンは残った要素を集約します。分割代入は理解を助ける補足で、公式の独立項目としては扱いません。",
+          "sourceIds": [
+            "official-v25",
+            "ecma-expressions"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-rest-spread"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-08-s7",
+      "title": "アロー関数の戻り値とthis",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "アロー関数は短い関数式を記述する構文です。式本体では評価結果を返し、ブロック本体では return が必要です。オブジェクトリテラルを式本体で返すときは丸括弧で囲みます。通常関数と異なり、アロー関数は独自の this や arguments を持たず、定義位置を囲む環境を参照します。",
+          "sourceIds": [
+            "official-v25",
+            "ecma-functions"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-arrow"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "独立した関数本体（strict mode）。実行前にログを予測します。",
+          "code": "\"use strict\";\nconst twice = n => n * 2;\nconst noReturn = n => { n * 2; };\nconst make = n => ({ value: n });\nconst obj = {\n  value: 7,\n  method() {\n    const arrow = () => this.value;\n    return arrow.call({ value: 99 });\n  }\n};\nconsole.log(twice(3), String(noReturn(3)), make(3).value);\nconsole.log(obj.method());\ntry { new twice(3); } catch (e) { console.log(e.name); }",
+          "sourceIds": [
+            "official-v25",
+            "ecma-functions"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-arrow"
+          ],
+          "labId": "LAB-08"
+        },
+        {
+          "type": "paragraph",
+          "text": "ブロック本体の noReturn は undefined を返します。arrow は method の this を参照するため call で変更できません。アロー関数はコンストラクターとして利用できず new は TypeError です。",
+          "sourceIds": [
+            "official-v25",
+            "ecma-functions"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-arrow"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-08-s8",
+      "title": "classとインスタンス・staticメソッド",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "class はコンストラクターとメソッドをまとめる構文です。constructor は new で生成するときに初期化を行い、通常のインスタンスメソッドはクラスの prototype 上に置かれます。static メソッドはクラス自身に属します。クラス本体はstrict mode で動作し、クラスを new なしで呼び出すことはできません。",
+          "sourceIds": [
+            "official-v25",
+            "ecma-functions"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-classes"
+          ]
+        },
+        {
+          "type": "diagram",
+          "text": "Counter ── static unit()\n   │ prototype\n   ▼\nCounter.prototype ── add()\n   ▲ [[Prototype]]\n   │\nc { n: 1 }",
+          "alt": "staticメソッドはクラス自身、addはプロトタイプ、nは個別インスタンスに属する。"
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "独立した関数本体（strict mode）。実行前にログを予測します。",
+          "code": "\"use strict\";\nclass Counter {\n  constructor(n) { this.n = n; }\n  add() { return ++this.n; }\n  static unit() { return 1; }\n}\nconst c = new Counter(Counter.unit());\nconsole.log(c.add(), Object.hasOwn(c, \"add\"), typeof c.unit);\ntry { Counter(1); } catch (e) { console.log(e.name); }",
+          "sourceIds": [
+            "official-v25",
+            "ecma-functions"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-classes"
+          ],
+          "labId": "LAB-08"
+        },
+        {
+          "type": "paragraph",
+          "text": "add は Counter.prototype から取得されます。unit は Counter のプロパティで、c からは通常参照できません。new がない呼び出しは TypeError です。",
+          "sourceIds": [
+            "official-v25",
+            "ecma-functions"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-classes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-08-s9",
+      "title": "extendsとsuperで親の処理を再利用する",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "extends で派生クラスを定義すると、インスタンスメソッドの探索は親クラスの prototype へ続きます。派生コンストラクターでは通常 super(...) で親コンストラクターを呼んでから this を使います。super.method() は親側のメソッドを探しますが、そのメソッド内の this は現在のインスタンスです。",
+          "sourceIds": [
+            "official-v25",
+            "ecma-functions"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-classes"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "独立した関数本体（strict mode）。実行前にログを予測します。",
+          "code": "\"use strict\";\nclass Base {\n  constructor(n) { this.n = n; }\n  read() { return this.n; }\n}\nclass Child extends Base {\n  constructor(n) { super(n); this.n += 2; }\n  read() { return super.read() * 3; }\n}\nconst c = new Child(4);\nconsole.log(c.n, c.read(), c instanceof Base);\nclass Bad extends Base {\n  constructor() { this.n = 1; super(0); }\n}\ntry { new Bad(); } catch (e) { console.log(e.name); }",
+          "sourceIds": [
+            "official-v25",
+            "ecma-functions"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-classes"
+          ],
+          "labId": "LAB-08"
+        },
+        {
+          "type": "paragraph",
+          "text": "Base が n=4 を初期化し、Child が6に変更します。親の read でも this.n は6なので結果は18です。Bad は super より前に this を参照するため ReferenceError になります。派生クラスがコンストラクターを省略すれば引数を親に転送する既定のコンストラクターが使われます。",
+          "sourceIds": [
+            "official-v25",
+            "ecma-functions"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-classes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-08-s10",
+      "title": "モジュールとclassic script（補足）",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "ESモジュールはファイル単位で名前の有効範囲を持ち、import/export で他のモジュールと値の束縛を共有します。HTMLの script type=\"module\" で読み込めます。モジュールは自動的にstrict modeで、トップレベルのthisはundefinedです。classic script のトップレベルのthisとは異なります。",
+          "sourceIds": [
+            "ecma-modules"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "記述",
+            "意味"
+          ],
+          "rows": [
+            [
+              "export const rate = 2;",
+              "名前付きエクスポート"
+            ],
+            [
+              "import { rate } from './rate.js';",
+              "名前付きインポート"
+            ],
+            [
+              "export default value;",
+              "デフォルトエクスポート"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "この表はモジュールの構文例です。import/export 文をclassic scriptや関数本体に貼り付けても動作しません。実際には別ファイルとHTTPサーバーを用意します。静的importは読み取り専用の生きた束縛を作ります。モジュールは試験範囲の独立明細ではなく補足です。",
+          "sourceIds": [
+            "ecma-modules"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-08-s11",
+      "title": "次の講義に向けて",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "構文を読む際は、束縛の有効範囲、引数が集約されるか展開されるか、関数が何を返すか、thisの参照先、プロトタイプ探索の順序を区別します。次のDAY-09では、アロー関数をコールバックとして使い、Promiseが結果を返す時点を追います。DAY-10でasync/awaitを扱います。",
+          "sourceIds": [
+            "official-v25"
+          ]
+        },
+        {
+          "type": "labLink",
+          "text": "LAB-08：構文とクラスのログを実際に観察する",
+          "labId": "LAB-08"
+        }
+      ]
+    }
+  ]
+}
