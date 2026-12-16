@@ -1,0 +1,674 @@
+{
+  "id": "QUIZ-08",
+  "kind": "quiz",
+  "title": "ES2015以降の構文・クラス",
+  "status": "verified",
+  "scope": [
+    "2.1.2"
+  ],
+  "prerequisites": [
+    "DAY-08",
+    "LAB-08"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-expressions",
+      "title": "ECMA-262 (2025) ECMAScript Language: Expressions",
+      "url": "https://tc39.es/ecma262/2025/multipage/ecmascript-language-expressions.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-functions",
+      "title": "ECMA-262 (2025) ECMAScript Language: Functions and Classes",
+      "url": "https://tc39.es/ecma262/2025/multipage/ecmascript-language-functions-and-classes.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-statements",
+      "title": "ECMA-262 (2025) ECMAScript Language: Statements and Declarations",
+      "url": "https://tc39.es/ecma262/2025/multipage/ecmascript-language-statements-and-declarations.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-modules",
+      "title": "ECMA-262 (2025) ECMAScript Language: Scripts and Modules",
+      "url": "https://tc39.es/ecma262/2025/multipage/ecmascript-language-scripts-and-modules.html",
+      "checked": "2026-12-16"
+    }
+  ],
+  "questions": [
+    {
+      "id": "QUIZ-08-q01",
+      "stem": "出力される文字列はどれですか。",
+      "scope": [
+        "2.1.2"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "ecma-statements"
+      ],
+      "testId": "LAB-08-bindings",
+      "kind": "code",
+      "code": "\"use strict\";\nconst obj = { n: 2 };\nobj.n += 3;\nlet error = \"none\";\ntry { obj = { n: 9 }; } catch (e) { error = e.name; }\nconsole.log([obj.n, error].join(\"|\"));",
+      "context": "独立した関数本体（strict mode）。コードを実行せず、まず出力を予測してください。",
+      "options": [
+        {
+          "id": "a",
+          "text": "2|TypeError"
+        },
+        {
+          "id": "b",
+          "text": "5|TypeError"
+        },
+        {
+          "id": "c",
+          "text": "9|none"
+        },
+        {
+          "id": "d",
+          "text": "5|none"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "constは参照先の変更を禁止しません。nは5になります。",
+        "b": "プロパティ更新は成功し、objの再代入はTypeErrorです。",
+        "c": "objの再代入は許可されません。",
+        "d": "プロパティ更新は成功しますが、変数の再代入は失敗します。"
+      }
+    },
+    {
+      "id": "QUIZ-08-q02",
+      "stem": "内側のブロックで typeof を使うと何が起きますか。",
+      "scope": [
+        "2.1.2"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "ecma-statements"
+      ],
+      "testId": "LAB-08-bindings",
+      "kind": "code",
+      "code": "\"use strict\";\nlet score = 8;\n{\n  try { console.log(typeof score); }\n  catch (e) { console.log(e.name); }\n  let score = 3;\n}",
+      "context": "独立した関数本体（strict mode）。コードを実行せず、まず出力を予測してください。",
+      "options": [
+        {
+          "id": "a",
+          "text": "number"
+        },
+        {
+          "id": "b",
+          "text": "undefined"
+        },
+        {
+          "id": "c",
+          "text": "ReferenceError"
+        },
+        {
+          "id": "d",
+          "text": "TypeError"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "内側のlet宣言が外側のscoreを隠します。",
+        "b": "宣言されていない名前に対するtypeofとは異なり、TDZ中の名前へのアクセスは例外です。",
+        "c": "内側のscoreは初期化前であるため、typeofでもReferenceErrorです。",
+        "d": "値の型が不適切なのではなく、束縛が初期化されていません。"
+      }
+    },
+    {
+      "id": "QUIZ-08-q03",
+      "stem": "ループ終了後に関数を呼ぶと、どの文字列になりますか。",
+      "scope": [
+        "2.1.2"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "ecma-statements",
+        "ecma-functions"
+      ],
+      "testId": "LAB-08-bindings",
+      "kind": "code",
+      "code": "\"use strict\";\nconst f = [], g = [];\nfor (var i = 0; i < 2; i++) f.push(() => i);\nfor (let j = 0; j < 2; j++) g.push(() => j);\nconsole.log([...f.map(h => h()), ...g.map(h => h())].join(\"|\"));",
+      "context": "独立した関数本体（strict mode）。コードを実行せず、まず出力を予測してください。",
+      "options": [
+        {
+          "id": "a",
+          "text": "0|1|0|1"
+        },
+        {
+          "id": "b",
+          "text": "2|2|2|2"
+        },
+        {
+          "id": "c",
+          "text": "0|1|2|2"
+        },
+        {
+          "id": "d",
+          "text": "2|2|0|1"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "rationales": {
+        "a": "varのiは同じ束縛を参照するため2,2です。",
+        "b": "letのjは反復ごとに別の束縛になります。",
+        "c": "varとletの結果が逆です。",
+        "d": "varは終了時のi=2を共有し、letは各反復のj=0,1を参照します。"
+      }
+    },
+    {
+      "id": "QUIZ-08-q04",
+      "stem": "テンプレートリテラルと単引用符の違いを判断してください。",
+      "scope": [
+        "2.1.2"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "ecma-expressions"
+      ],
+      "testId": "LAB-08-spread",
+      "kind": "code",
+      "code": "\"use strict\";\nconst x = 4;\nconsole.log(`${x * 2}` + \"|\" + '${x * 2}');",
+      "context": "独立した関数本体（strict mode）。コードを実行せず、まず出力を予測してください。",
+      "options": [
+        {
+          "id": "a",
+          "text": "8|${x * 2}"
+        },
+        {
+          "id": "b",
+          "text": "8|8"
+        },
+        {
+          "id": "c",
+          "text": "${x * 2}|${x * 2}"
+        },
+        {
+          "id": "d",
+          "text": "4|${x * 2}"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "バッククォート内だけ式が評価されます。",
+        "b": "単引用符の文字列では式を展開しません。",
+        "c": "バッククォート内の式は8に評価されます。",
+        "d": "埋め込み式x * 2が評価されるので4ではありません。"
+      }
+    },
+    {
+      "id": "QUIZ-08-q05",
+      "stem": "作成済みの文字列は変数の更新によってどうなりますか。",
+      "scope": [
+        "2.1.2"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "ecma-expressions"
+      ],
+      "testId": "LAB-08-spread",
+      "kind": "code",
+      "code": "\"use strict\";\nlet n = 2;\nconst text = `n=${n}`;\nn = 7;\nconsole.log(text + '|' + `n=${n}`);",
+      "context": "独立した関数本体（strict mode）。コードを実行せず、まず出力を予測してください。",
+      "options": [
+        {
+          "id": "a",
+          "text": "n=7|n=7"
+        },
+        {
+          "id": "b",
+          "text": "n=2|n=7"
+        },
+        {
+          "id": "c",
+          "text": "n=2|n=2"
+        },
+        {
+          "id": "d",
+          "text": "n=${n}|n=${n}"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "最初の文字列は生成済みで、変数更新と連動しません。",
+        "b": "textの生成時に2が評価され、後のテンプレートは7で評価されます。",
+        "c": "二つ目はn更新後に生成されます。",
+        "d": "バッククォートでは埋め込み式を評価します。"
+      }
+    },
+    {
+      "id": "QUIZ-08-q06",
+      "stem": "デフォルト引数と残余引数の値を追ってください。",
+      "scope": [
+        "2.1.2"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "ecma-functions"
+      ],
+      "testId": "LAB-08-spread",
+      "kind": "code",
+      "code": "\"use strict\";\nfunction collect(a = 5, ...xs) {\n  return [a, xs.length, xs[0]].map(String).join(\"|\");\n}\nconsole.log(collect(undefined, 7, 9));",
+      "context": "独立した関数本体（strict mode）。コードを実行せず、まず出力を予測してください。",
+      "options": [
+        {
+          "id": "a",
+          "text": "undefined|2|7"
+        },
+        {
+          "id": "b",
+          "text": "5|3|undefined"
+        },
+        {
+          "id": "c",
+          "text": "5|2|7"
+        },
+        {
+          "id": "d",
+          "text": "5|1|9"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "undefinedを渡すとaのデフォルト値5が使われます。",
+        "b": "restにはaに対応した実引数は含まれません。",
+        "c": "a=5、xs=[7,9]なので長さ2、先頭7です。",
+        "d": "余った引数は7と9の両方です。"
+      }
+    },
+    {
+      "id": "QUIZ-08-q07",
+      "stem": "スプレッド構文を使った呼び出しと配列の結果はどれですか。",
+      "scope": [
+        "2.1.2"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "ecma-expressions"
+      ],
+      "testId": "LAB-08-spread",
+      "kind": "code",
+      "code": "\"use strict\";\nconst nums = [3, 8];\nconsole.log([Math.max(...nums), [1, ...nums, 2].join(\",\")].join(\"|\"));",
+      "context": "独立した関数本体（strict mode）。コードを実行せず、まず出力を予測してください。",
+      "options": [
+        {
+          "id": "a",
+          "text": "8|1,2,3,8"
+        },
+        {
+          "id": "b",
+          "text": "3|1,3,8,2"
+        },
+        {
+          "id": "c",
+          "text": "NaN|1,3,8,2"
+        },
+        {
+          "id": "d",
+          "text": "8|1,3,8,2"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "rationales": {
+        "a": "展開位置が配列中の順序を決めます。",
+        "b": "Math.maxは最大値8を返します。",
+        "c": "Math.maxに渡るのは配列ではなく3と8の個別引数です。",
+        "d": "最大値は8、配列では展開位置に3と8が挿入されます。"
+      }
+    },
+    {
+      "id": "QUIZ-08-q08",
+      "stem": "浅いコピー後に参照先を変更した結果はどれですか。",
+      "scope": [
+        "2.1.2"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "ecma-expressions"
+      ],
+      "testId": "LAB-08-spread",
+      "kind": "code",
+      "code": "\"use strict\";\nconst a = [{ x: 1 }];\nconst b = [...a];\nb[0].x = 6;\nb.push({ x: 2 });\nconsole.log([a.length, a[0].x, a === b].join(\"|\"));",
+      "context": "独立した関数本体（strict mode）。コードを実行せず、まず出力を予測してください。",
+      "options": [
+        {
+          "id": "a",
+          "text": "1|6|false"
+        },
+        {
+          "id": "b",
+          "text": "1|1|false"
+        },
+        {
+          "id": "c",
+          "text": "2|6|true"
+        },
+        {
+          "id": "d",
+          "text": "2|1|false"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "配列本体は別で、内部オブジェクトへの参照は共有されます。",
+        "b": "浅いコピーでは内部オブジェクトは複製されません。",
+        "c": "b.pushはaの長さを変更しません。",
+        "d": "配列長は1のままで、共有オブジェクトのxは6です。"
+      }
+    },
+    {
+      "id": "QUIZ-08-q09",
+      "stem": "オブジェクトスプレッドと分割代入（補足）の結果を選んでください。",
+      "scope": [
+        "2.1.2"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "ecma-expressions",
+        "ecma-statements"
+      ],
+      "testId": "LAB-08-spread",
+      "kind": "code",
+      "code": "\"use strict\";\nconst old = { x: 2, y: 4 };\nconst next = { ...old, x: 9 };\nconst { x: width, y, z = 5 } = next;\nconsole.log([width, y, z, old.x].join(\"|\"));",
+      "context": "独立した関数本体（strict mode）。コードを実行せず、まず出力を予測してください。",
+      "options": [
+        {
+          "id": "a",
+          "text": "2|4|5|2"
+        },
+        {
+          "id": "b",
+          "text": "9|4|5|2"
+        },
+        {
+          "id": "c",
+          "text": "9|4|undefined|9"
+        },
+        {
+          "id": "d",
+          "text": "9|undefined|5|2"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "同名xは後に書いた9で上書きされます。",
+        "b": "widthに9、yに4、未定義のzに既定値5が入り、old.xは2です。",
+        "c": "zの既定値が使われ、元オブジェクトは変更されません。",
+        "d": "yはoldからコピーされます。"
+      }
+    },
+    {
+      "id": "QUIZ-08-q10",
+      "stem": "アロー関数の式本体・ブロック本体を比較してください。",
+      "scope": [
+        "2.1.2"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "ecma-functions"
+      ],
+      "testId": "LAB-08-arrow",
+      "kind": "code",
+      "code": "\"use strict\";\nconst a = x => x + 1;\nconst b = x => { x + 1; };\nconst c = x => ({ n: x + 1 });\nconsole.log([a(3), String(b(3)), c(3).n].join(\"|\"));",
+      "context": "独立した関数本体（strict mode）。コードを実行せず、まず出力を予測してください。",
+      "options": [
+        {
+          "id": "a",
+          "text": "4|4|4"
+        },
+        {
+          "id": "b",
+          "text": "undefined|undefined|4"
+        },
+        {
+          "id": "c",
+          "text": "4|undefined|4"
+        },
+        {
+          "id": "d",
+          "text": "4|undefined|undefined"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "ブロック本体bにはreturnがありません。",
+        "b": "式本体aは式の値を返します。",
+        "c": "aは4、bはundefined、cはn=4のオブジェクトを返します。",
+        "d": "丸括弧で囲んだオブジェクトリテラルは式本体の戻り値です。"
+      }
+    },
+    {
+      "id": "QUIZ-08-q11",
+      "stem": "アロー関数をcallで呼び出したときの出力はどれですか。",
+      "scope": [
+        "2.1.2"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "ecma-functions"
+      ],
+      "testId": "LAB-08-arrow",
+      "kind": "code",
+      "code": "\"use strict\";\nconst obj = {\n  n: 4,\n  get() { return () => this.n; }\n};\nconst f = obj.get();\nconsole.log(String(f.call({ n: 10 })));",
+      "context": "独立した関数本体（strict mode）。コードを実行せず、まず出力を予測してください。",
+      "options": [
+        {
+          "id": "a",
+          "text": "10"
+        },
+        {
+          "id": "b",
+          "text": "undefined"
+        },
+        {
+          "id": "c",
+          "text": "TypeError"
+        },
+        {
+          "id": "d",
+          "text": "4"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "rationales": {
+        "a": "callではアロー関数のthisを変更できません。",
+        "b": "getはobjのメソッドとして呼ばれるためthisはobjです。",
+        "c": "fは有効な関数で、this.nを参照できます。",
+        "d": "fは定義を囲むgetのthis（obj）を参照します。"
+      }
+    },
+    {
+      "id": "QUIZ-08-q12",
+      "stem": "クラス自身のメソッドとインスタンスメソッドを区別してください。",
+      "scope": [
+        "2.1.2"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "ecma-functions"
+      ],
+      "testId": "LAB-08-classes",
+      "kind": "code",
+      "code": "\"use strict\";\nclass Box {\n  constructor(n) { this.n = n; }\n  read() { return this.n; }\n  static create() { return new Box(3); }\n}\nconst box = Box.create();\nconsole.log([box.read(), Object.hasOwn(box, \"read\"), typeof box.create].join(\"|\"));",
+      "context": "独立した関数本体（strict mode）。コードを実行せず、まず出力を予測してください。",
+      "options": [
+        {
+          "id": "a",
+          "text": "3|false|undefined"
+        },
+        {
+          "id": "b",
+          "text": "3|true|undefined"
+        },
+        {
+          "id": "c",
+          "text": "3|false|function"
+        },
+        {
+          "id": "d",
+          "text": "undefined|false|function"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "readはBox.prototype上、createはBox自身にあり、n=3です。",
+        "b": "通常のメソッドはインスタンス自身に作られません。",
+        "c": "staticメソッドは通常インスタンスから参照できません。",
+        "d": "constructorがnを3に初期化します。"
+      }
+    },
+    {
+      "id": "QUIZ-08-q13",
+      "stem": "最後の出力を半角10進整数で答えてください。前後空白は無視します。",
+      "scope": [
+        "2.1.2"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "ecma-functions"
+      ],
+      "testId": "LAB-08-classes",
+      "kind": "short",
+      "code": "\"use strict\";\nclass A {\n  constructor(n) { this.n = n; }\n  read() { return this.n * 2; }\n}\nclass B extends A {\n  constructor(n) { super(n); this.n += 3; }\n  read() { return super.read() + 1; }\n}\nconsole.log(new B(4).read());",
+      "context": "独立した関数本体（strict mode）。コードを実行せず、まず出力を予測してください。",
+      "acceptedAnswers": [
+        "15"
+      ],
+      "normalization": "trim",
+      "explanation": "親の初期化でn=4、子で7になります。親のreadも同じインスタンスをthisとするので14を返し、子のreadが1を加えます。"
+    },
+    {
+      "id": "QUIZ-08-q14",
+      "stem": "捕捉された例外のnameを大文字小文字を含めて答えてください。",
+      "scope": [
+        "2.1.2"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "ecma-functions"
+      ],
+      "testId": "LAB-08-classes",
+      "kind": "short",
+      "code": "\"use strict\";\nclass Base {}\nclass Child extends Base {\n  constructor() { this.value = 1; super(); }\n}\ntry { new Child(); } catch (e) { console.log(e.name); }",
+      "context": "独立した関数本体（strict mode）。コードを実行せず、まず出力を予測してください。",
+      "acceptedAnswers": [
+        "ReferenceError"
+      ],
+      "normalization": "trim",
+      "explanation": "派生コンストラクター内では通常superでthisを初期化してから使います。初期化前のthis参照はReferenceErrorです。"
+    },
+    {
+      "id": "QUIZ-08-q15",
+      "stem": "残余引数とスプレッド構文について正しい説明をすべて選んでください。",
+      "scope": [
+        "2.1.2"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "ecma-functions",
+        "ecma-expressions"
+      ],
+      "testId": "LAB-08-spread",
+      "kind": "multiple",
+      "options": [
+        {
+          "id": "a",
+          "text": "function f(...args) のargsは通常の配列です。"
+        },
+        {
+          "id": "b",
+          "text": "function f(...args, last) のように残余引数の後ろに仮引数を置けます。"
+        },
+        {
+          "id": "c",
+          "text": "f(...items) は反復可能なitemsを複数の実引数へ展開します。"
+        },
+        {
+          "id": "d",
+          "text": "[...items] は内部のオブジェクトまで再帰的に複製します。"
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "rationales": {
+        "a": "残余引数には余った実引数が配列として入ります。",
+        "b": "残余引数は最後に置く必要があり、後ろに仮引数を置くと構文エラーです。",
+        "c": "呼び出し位置のスプレッドは反復可能な値の要素を実引数に展開します。",
+        "d": "配列スプレッドは浅いコピーです。"
+      }
+    },
+    {
+      "id": "QUIZ-08-q16",
+      "stem": "ES Modulesの説明として正しいものを一つ選んでください（補足）。",
+      "scope": [
+        "2.1.2"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "ecma-modules"
+      ],
+      "kind": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "モジュールではstrict modeは無効です。"
+        },
+        {
+          "id": "b",
+          "text": "モジュールのトップレベルのthisはundefinedです。"
+        },
+        {
+          "id": "c",
+          "text": "静的import文はclassic scriptの関数本体内にそのまま書けます。"
+        },
+        {
+          "id": "d",
+          "text": "importした名前へ自由に再代入できます。"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "モジュールは自動的にstrict modeです。",
+        "b": "モジュールのトップレベルthisはundefinedになります。",
+        "c": "静的importはモジュールのトップレベル構文です。",
+        "d": "インポートされた名前は読み取り専用の生きた束縛です。"
+      }
+    }
+  ]
+}
