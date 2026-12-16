@@ -1,0 +1,207 @@
+{
+  "id": "LAB-02",
+  "kind": "lab",
+  "title": "値・型・変数・特殊数値",
+  "status": "verified",
+  "scope": [
+    "2.1.1",
+    "2.1.2"
+  ],
+  "prerequisites": [
+    "DAY-02"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-types",
+      "title": "ECMA-262 ECMAScript Data Types and Values",
+      "url": "https://tc39.es/ecma262/multipage/ecmascript-data-types-and-values.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-numbers",
+      "title": "ECMA-262 Numbers and Dates",
+      "url": "https://tc39.es/ecma262/multipage/numbers-and-dates.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-expressions",
+      "title": "ECMA-262 ECMAScript Language: Expressions",
+      "url": "https://tc39.es/ecma262/multipage/ecmascript-language-expressions.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-bindings",
+      "title": "ECMA-262 Statements and Declarations",
+      "url": "https://tc39.es/ecma262/multipage/ecmascript-language-statements-and-declarations.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "webidl",
+      "title": "WHATWG Web IDL Interfaces",
+      "url": "https://webidl.spec.whatwg.org/#idl-interfaces",
+      "checked": "2026-12-16"
+    }
+  ],
+  "examples": [
+    {
+      "id": "LAB-02-types",
+      "title": "値の型とtypeof",
+      "mode": "worker",
+      "source": {
+        "js": "types.js"
+      },
+      "context": "新規classic Workerのstrict script。型は値の性質です。typeofの結果と実際の型が異なるnullにも注目します。",
+      "requirements": [
+        "全値のtypeofを予測してから実行します。",
+        "xへの再代入をfalseに変更し、型と値を比べます。",
+        "配列を普通のオブジェクトと比較します。"
+      ],
+      "reset": "停止後に初期化を押して元のコードに戻します。実行ごとに新しいWorkerを生成します。",
+      "sourceRefs": [
+        "ecma-types",
+        "ecma-expressions"
+      ],
+      "expected": {
+        "logLines": [
+          "log: \"types\" \"undefined, object, boolean, number, string, symbol, bigint, object, object, function\"",
+          "log: \"before\" 4 \"number\"",
+          "log: \"after\" \"4\" \"string\"",
+          "log: \"array\" true false"
+        ],
+        "reason": "nullはプリミティブでもtypeofはobjectです。配列もobjectですが、Array.isArrayで区別できます。xには異なる型の値を再代入できます。",
+        "alternatives": {
+          "boolean": "x=falseなら after は false \"boolean\""
+        }
+      },
+      "test": {
+        "method": "Node vmで固定ソースの値を検証し、Chromiumの隔離Workerと実UIで全ログ・変更実験・初期化を照合。",
+        "status": "passed",
+        "evidence": "tests/lab-02.test.mjs と tests/browser/lab-02.spec.mjs のCI成功をマージ条件とする。"
+      }
+    },
+    {
+      "id": "LAB-02-references",
+      "title": "値のコピーとオブジェクトの共有",
+      "mode": "worker",
+      "source": {
+        "js": "references.js"
+      },
+      "context": "新規classic Workerのstrict script。プリミティブ値のコピーと、同じオブジェクトを指す値のコピーを比較します。",
+      "requirements": [
+        "bの再代入がaに影響するか予測します。",
+        "right.countの変更がleft.countに影響するか予測します。",
+        "let right=leftをlet right={count:left.count}に変更し、共有と別オブジェクトの違いを確認します。"
+      ],
+      "reset": "停止後に初期化を押して元のコードに戻します。実行ごとに新しいWorkerを生成します。",
+      "sourceRefs": [
+        "ecma-types",
+        "ecma-expressions"
+      ],
+      "expected": {
+        "logLines": [
+          "log: \"primitive\" 3 9",
+          "log: \"shared\" 5 5 true",
+          "log: \"rebound\" 5 7 false"
+        ],
+        "reason": "代入では値を渡します。同じオブジェクトを指す値をコピーした場合、プロパティの変更は共有されます。再代入は変数が指す値だけを変更します。",
+        "alternatives": {
+          "separate": [
+            "log: \"primitive\" 3 9",
+            "log: \"shared\" 1 5 false",
+            "log: \"rebound\" 1 7 false"
+          ]
+        }
+      },
+      "test": {
+        "method": "Node vmで固定ソースの値を検証し、Chromiumの隔離Workerと実UIで全ログ・変更実験・初期化を照合。",
+        "status": "passed",
+        "evidence": "tests/lab-02.test.mjs と tests/browser/lab-02.spec.mjs のCI成功をマージ条件とする。"
+      }
+    },
+    {
+      "id": "LAB-02-numbers",
+      "title": "特殊数値と境界",
+      "mode": "worker",
+      "source": {
+        "js": "numbers.js"
+      },
+      "context": "新規classic Workerのstrict script。Numberは特殊数値を含みます。等値判定、型判定、数値化の有無を区別します。",
+      "requirements": [
+        "0で割ったときの値を予測します。",
+        "Number.isNaNとisNaNの引数を数値や文字列に変更して比較します。",
+        "Number.MIN_VALUEの符号、Number.MAX_VALUEを2倍した結果を確認します。"
+      ],
+      "reset": "停止後に初期化を押して元のコードに戻します。実行ごとに新しいWorkerを生成します。",
+      "sourceRefs": [
+        "ecma-types",
+        "ecma-numbers",
+        "ecma-expressions"
+      ],
+      "expected": {
+        "logLines": [
+          "log: \"division\" Infinity -Infinity NaN",
+          "log: \"typeof\" \"number\" \"number\"",
+          "log: \"NaN\" false true false true",
+          "log: \"limits\" true true",
+          "log: \"zero\" true false -Infinity",
+          "log: \"missing\" false \"object\""
+        ],
+        "reason": "NaNとInfinityはNumber型です。Number.MIN_VALUEは最小の正の非ゼロ値です。Number.isNaNは型変換せず、isNaNは数値化して判定します。",
+        "alternatives": {
+          "zero": "1/-0の分母を0に変えるとInfinity"
+        }
+      },
+      "test": {
+        "method": "Node vmで固定ソースの値を検証し、Chromiumの隔離Workerと実UIで全ログ・変更実験・初期化を照合。",
+        "status": "passed",
+        "evidence": "tests/lab-02.test.mjs と tests/browser/lab-02.spec.mjs のCI成功をマージ条件とする。"
+      }
+    },
+    {
+      "id": "LAB-02-bindings",
+      "title": "宣言・初期化・再代入",
+      "mode": "worker",
+      "source": {
+        "js": "bindings.js"
+      },
+      "context": "新規classic Workerのstrict script。関数内のvarとブロック内のlet、constの初期化と再代入を観察します。",
+      "requirements": [
+        "宣言前の参照、ブロックの中と外の値を順に予測します。",
+        "内側のlet b=4をb=4に変更し、外側のbへの影響を調べます。",
+        "const objをlet objに変更し、プロパティ変更と再代入を比較します。"
+      ],
+      "reset": "停止後に初期化を押して元のコードに戻します。実行ごとに新しいWorkerを生成します。",
+      "sourceRefs": [
+        "ecma-bindings",
+        "ecma-expressions",
+        "ecma-types"
+      ],
+      "expected": {
+        "logLines": [
+          "log: \"var before\" undefined",
+          "log: \"let before\" \"ReferenceError\"",
+          "log: \"inside\" 3 4",
+          "log: \"outside\" 3 2",
+          "log: \"const\" \"TypeError\"",
+          "log: \"property\" 2"
+        ],
+        "reason": "varは関数内で共有され宣言前にundefinedです。letは初期化前に参照できず、内側ブロックの別の宣言は外側の変数に影響しません。constでもオブジェクトのプロパティは変更可能です。",
+        "alternatives": {
+          "letAssignment": "let b=4をb=4に変えると outside は3 4",
+          "letObject": "const objをlet objにするとTypeErrorは出ずpropertyは3"
+        }
+      },
+      "test": {
+        "method": "Node vmで固定ソースの値を検証し、Chromiumの隔離Workerと実UIで全ログ・変更実験・初期化を照合。",
+        "status": "passed",
+        "evidence": "tests/lab-02.test.mjs と tests/browser/lab-02.spec.mjs のCI成功をマージ条件とする。"
+      }
+    }
+  ]
+}
