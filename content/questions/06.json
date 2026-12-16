@@ -2,7 +2,7 @@
   "id": "QUIZ-06",
   "kind": "quiz",
   "title": "関数・スコープ・クロージャ",
-  "status": "draft",
+  "status": "verified",
   "scope": [
     "2.1.1",
     "2.1.2"
