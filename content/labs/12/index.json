@@ -1,0 +1,195 @@
+{
+  "id": "LAB-12",
+  "kind": "lab",
+  "title": "Selectors API・フォーム",
+  "status": "verified",
+  "scope": [
+    "2.2.4",
+    "2.2.2"
+  ],
+  "prerequisites": [
+    "DAY-12"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "dom-select",
+      "title": "WHATWG DOM Standard §4.2.6 ParentNode",
+      "url": "https://dom.spec.whatwg.org/#interface-parentnode",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "css-select",
+      "title": "CSS Selectors Level 4",
+      "url": "https://drafts.csswg.org/selectors/",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "html-document",
+      "title": "WHATWG HTML Standard §3.1.7 DOM tree accessors",
+      "url": "https://html.spec.whatwg.org/multipage/dom.html#dom-document-forms",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "html-forms",
+      "title": "WHATWG HTML Standard §4.10.3 The form element",
+      "url": "https://html.spec.whatwg.org/multipage/forms.html#the-form-element",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "html-constraints",
+      "title": "WHATWG HTML Standard §4.10.21–22 Constraints and form submission",
+      "url": "https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#constraints",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "html-input",
+      "title": "WHATWG HTML Standard §4.10.5 The input element",
+      "url": "https://html.spec.whatwg.org/multipage/input.html#the-input-element",
+      "checked": "2026-12-16"
+    }
+  ],
+  "examples": [
+    {
+      "id": "LAB-12-selectors",
+      "title": "検索起点とセレクターを変える",
+      "mode": "iframe",
+      "source": {
+        "html": "selectors.html",
+        "js": "selectors.js"
+      },
+      "context": "隔離された固定iframeのclassic script（strict mode）。HTML解析後の実際のDOMを操作します。",
+      "requirements": [
+        "初期状態で検索するを押し、最初の要素と全件を予測します。",
+        "検索方法をmenuの子孫、直接の子、一致なしへ順に変更し、各回検索します。"
+      ],
+      "reset": "初期化またはプレビューを閉じて再実行します。新しいiframeを生成してDOM・入力・ログを初期状態へ戻します。",
+      "sourceRefs": [
+        "dom-select",
+        "css-select"
+      ],
+      "expected": {
+        "logLines": [
+          "log: \"first\" \"北\"",
+          "log: \"all\" 3 \"北/東/南\""
+        ],
+        "reason": "DocumentとElementでは検索対象が異なります。:scope > は検索起点の直接の子を指定します。一致なしの場合、単一結果はnull、複数結果は空のNodeListです。",
+        "alternatives": {
+          "local": [
+            "log: \"first\" \"北\"",
+            "log: \"all\" 2 \"北/東\""
+          ],
+          "direct": [
+            "log: \"first\" \"北\"",
+            "log: \"all\" 1 \"北\""
+          ],
+          "missing": [
+            "log: \"first\" null",
+            "log: \"all\" 0 \"\""
+          ]
+        }
+      },
+      "test": {
+        "method": "Chromiumの隔離iframeで操作し、ログ全行・DOM状態・初期化・公開版を照合。Nodeは構文とソース契約を検証。",
+        "status": "passed",
+        "evidence": "tests/lab-12.test.mjs と tests/browser/lab-12.spec.mjs の成功を実装PRのマージ条件とする。"
+      }
+    },
+    {
+      "id": "LAB-12-collections",
+      "title": "静的NodeListとライブHTMLCollection",
+      "mode": "iframe",
+      "source": {
+        "html": "collections.html",
+        "js": "collections.js"
+      },
+      "context": "隔離された固定iframeのclassic script（strict mode）。HTML解析後の実際のDOMを操作します。",
+      "requirements": [
+        "件数を確認を押します。",
+        "Cを追加、Aの条件を変更、Aを削除を順に1回ずつ押します。",
+        "静的な集合の参照先のテキストが変わる理由を考えます。"
+      ],
+      "reset": "初期化またはプレビューを閉じて再実行します。新しいiframeを生成してDOM・入力・ログを初期状態へ戻します。",
+      "sourceRefs": [
+        "dom-select"
+      ],
+      "expected": {
+        "logLines": [
+          "log: \"counts\" 2 2",
+          "log: \"snapshot\" \"A/B\"",
+          "log: \"parent\" true"
+        ],
+        "reason": "querySelectorAllの結果集合は静的ですが、要素オブジェクトはコピーされません。ライブコレクションは現在の一致集合を反映します。削除後も取得済み参照は残ります。",
+        "alternatives": {
+          "added": [
+            "log: \"counts\" 2 3",
+            "log: \"snapshot\" \"A/B\"",
+            "log: \"parent\" true"
+          ],
+          "changed": [
+            "log: \"counts\" 2 2",
+            "log: \"snapshot\" \"X/B\"",
+            "log: \"parent\" true"
+          ],
+          "removed": [
+            "log: \"counts\" 2 2",
+            "log: \"snapshot\" \"X/B\"",
+            "log: \"parent\" false"
+          ]
+        }
+      },
+      "test": {
+        "method": "Chromiumの隔離iframeで操作し、ログ全行・DOM状態・初期化・公開版を照合。Nodeは構文とソース契約を検証。",
+        "status": "passed",
+        "evidence": "tests/lab-12.test.mjs と tests/browser/lab-12.spec.mjs の成功を実装PRのマージ条件とする。"
+      }
+    },
+    {
+      "id": "LAB-12-form",
+      "title": "フォームの値・制約検証・送信取り消しの模擬",
+      "mode": "iframe",
+      "source": {
+        "html": "form.html",
+        "js": "form.js"
+      },
+      "context": "隔離された固定iframeのclassic script（strict mode）。実際の入力と制約検証を操作します。sandboxにallow-formsはなく、送信イベントは合成のみで通信・ページ遷移はありません。",
+      "requirements": [
+        "初期値のまま検証して送信を模擬を押し、制約違反を確認します。",
+        "地名に北、件数に3を入力し、再び検証して送信を模擬を押します。",
+        "入力を初期値へ戻し、初期状態と比較します。"
+      ],
+      "reset": "初期化またはプレビューを閉じて再実行します。新しいiframeを生成してDOM・入力・ログを初期状態へ戻します。",
+      "sourceRefs": [
+        "html-document",
+        "html-forms",
+        "html-constraints",
+        "html-input"
+      ],
+      "expected": {
+        "logLines": [
+          "log: \"values\" \"\" \"8\" 8",
+          "log: \"constraints\" true true false"
+        ],
+        "reason": "checkValidityは本物のブラウザの制約検証です。送信はsandboxで禁止されているため、ここでは有効時に合成SubmitEventを配送するだけです。preventDefaultで取り消すとdispatchEventはfalseを返します。実際のrequestSubmitはDAY-12の通常のブラウザ文脈のコード例で確認します。",
+        "alternatives": {
+          "valid": [
+            "log: \"values\" \"北\" \"3\" 3",
+            "log: \"constraints\" false false true",
+            "log: \"simulated submit\" true",
+            "log: \"dispatch\" false"
+          ]
+        }
+      },
+      "test": {
+        "method": "Chromiumの隔離iframeで操作し、ログ全行・DOM状態・初期化・公開版を照合。Nodeは構文とソース契約を検証。",
+        "status": "passed",
+        "evidence": "tests/lab-12.test.mjs と tests/browser/lab-12.spec.mjs の成功を実装PRのマージ条件とする。"
+      }
+    }
+  ]
+}
