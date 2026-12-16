@@ -1,6 +1,6 @@
 # LAB-10 async/await・例外・総合読解
 
-状態: 未着手
+状態: 実施中（2026-12-16 JST）
 成果物: `content/labs/10/`
 依存: INFRA-SCHEMA, INFRA-PLAYGROUND
 対象: 2.1.2, 2.1.1
