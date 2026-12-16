@@ -542,6 +542,11 @@
         {
           "type": "note",
           "text": "実行結果は 5、undefined です。normal は外側の day06Private を参照しますが、dynamic は関数ローカルの名前を探索しません。"
+        },
+        {
+          "type": "labLink",
+          "labId": "LAB-06",
+          "text": "関連実験：関数・スコープ・クロージャ（未完成の場合は計画ページを表示）"
         }
       ]
     }
