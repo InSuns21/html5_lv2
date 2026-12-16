@@ -2,7 +2,7 @@
   "id": "LAB-10",
   "kind": "lab",
   "title": "async/await・例外・総合読解",
-  "status": "draft",
+  "status": "verified",
   "scope": [
     "2.1.2",
     "2.1.1"
@@ -77,8 +77,8 @@
       },
       "test": {
         "method": "Node vmとChromiumの隔離Worker実UIで固定・編集後ログ、停止、初期化、公開読解UIを検証",
-        "status": "pending",
-        "evidence": "実装PRのCIで確認する。"
+        "status": "passed",
+        "evidence": "初回CI Content validation 49758685633 / Browser shell 49758685506 成功。固定・編集後ログ、停止・初期化、隔離Workerを検証。公開読解UIは最終CIで再検証する。"
       }
     },
     {
@@ -117,8 +117,8 @@
       },
       "test": {
         "method": "Node vmとChromiumの隔離Worker実UIで固定・編集後ログ、停止、初期化、公開読解UIを検証",
-        "status": "pending",
-        "evidence": "実装PRのCIで確認する。"
+        "status": "passed",
+        "evidence": "初回CI Content validation 49758685633 / Browser shell 49758685506 成功。固定・編集後ログ、停止・初期化、隔離Workerを検証。公開読解UIは最終CIで再検証する。"
       }
     },
     {
@@ -159,8 +159,8 @@
       },
       "test": {
         "method": "Node vmとChromiumの隔離Worker実UIで固定・編集後ログ、停止、初期化、公開読解UIを検証",
-        "status": "pending",
-        "evidence": "実装PRのCIで確認する。"
+        "status": "passed",
+        "evidence": "初回CI Content validation 49758685633 / Browser shell 49758685506 成功。固定・編集後ログ、停止・初期化、隔離Workerを検証。公開読解UIは最終CIで再検証する。"
       }
     },
     {
@@ -196,8 +196,8 @@
       },
       "test": {
         "method": "Node vmとChromiumの隔離Worker実UIで固定・編集後ログ、停止、初期化、公開読解UIを検証",
-        "status": "pending",
-        "evidence": "実装PRのCIで確認する。"
+        "status": "passed",
+        "evidence": "初回CI Content validation 49758685633 / Browser shell 49758685506 成功。固定・編集後ログ、停止・初期化、隔離Workerを検証。公開読解UIは最終CIで再検証する。"
       }
     }
   ]
