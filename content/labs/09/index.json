@@ -1,0 +1,173 @@
+{
+  "id": "LAB-09",
+  "kind": "lab",
+  "title": "Promise・非同期処理",
+  "status": "verified",
+  "scope": [
+    "2.1.2",
+    "2.2.3"
+  ],
+  "prerequisites": [
+    "DAY-09"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-promise",
+      "title": "ECMA-262 (2025) §27.2 Promise Objects",
+      "url": "https://tc39.es/ecma262/2025/multipage/control-abstraction-objects.html#sec-promise-objects",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "html-loop",
+      "title": "WHATWG HTML Standard: Event loops",
+      "url": "https://html.spec.whatwg.org/multipage/webappapis.html#event-loops",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "html-timer",
+      "title": "WHATWG HTML Standard: Timers and microtask queuing",
+      "url": "https://html.spec.whatwg.org/multipage/timers-and-user-prompts.html",
+      "checked": "2026-12-16"
+    }
+  ],
+  "examples": [
+    {
+      "id": "LAB-09-resolve",
+      "title": "Promiseの状態と解決の委譲",
+      "mode": "worker",
+      "source": {
+        "js": "resolve.js"
+      },
+      "context": "新規classic Workerのstrict script。executorは同期実行されます。別のPromiseをresolveに渡す場合、解決と履行は同じ時点とは限りません。",
+      "requirements": [
+        "ログの順序を予測してから実行します。",
+        "finish(5)をfinish(9)に変えます。",
+        "reject(\"ignored\")が後から呼ばれても結果が変わらない理由を説明します。"
+      ],
+      "reset": "停止後に初期化を押して元のコードに戻す。実行ごとに新しいWorkerを作る。",
+      "sourceRefs": [
+        "ecma-promise",
+        "html-loop"
+      ],
+      "expected": {
+        "logLines": [
+          "log: \"start\"",
+          "log: \"executor\"",
+          "log: \"end\"",
+          "log: \"outer\" 5"
+        ],
+        "reason": "executorは同期実行。qはpの結果を採用するよう解決され、後続のrejectは無視されます。thenの反応はマイクロタスクとして同期処理の後に実行されます。"
+      },
+      "test": {
+        "method": "Node vmによる固定ソース検証とChromiumの隔離Worker実行・実UIログ全行一致",
+        "status": "passed",
+        "evidence": "tests/lab-09.test.mjs と tests/browser/lab-09.spec.mjs の成功を実装PRのマージ条件とする。"
+      }
+    },
+    {
+      "id": "LAB-09-chain",
+      "title": "then・catch・finallyの連鎖",
+      "mode": "worker",
+      "source": {
+        "js": "chain.js"
+      },
+      "context": "新規classic Workerのstrict script。各メソッドが返す新しいPromiseの履行値と拒否理由を追います。",
+      "requirements": [
+        "例外が発生した後の処理を予測します。",
+        "catchのreturn 7をreturn 8に変えます。",
+        "finallyのreturn 99が通常は履行値を置き換えない理由を確認します。"
+      ],
+      "reset": "停止後に初期化を押して元のコードに戻す。実行ごとに新しいWorkerを作る。",
+      "sourceRefs": [
+        "ecma-promise"
+      ],
+      "expected": {
+        "logLines": [
+          "log: \"value\" 2",
+          "log: \"caught\" \"fail\"",
+          "log: \"cleanup\"",
+          "log: \"result\" 7"
+        ],
+        "reason": "then内のthrowは返されたPromiseの拒否となります。catchの通常の戻り値7で履行に戻ります。finallyの正常完了は元の履行値を維持しますが、finallyが例外を投げる場合は拒否になります。"
+      },
+      "test": {
+        "method": "Node vmによる固定ソース検証とChromiumの隔離Worker実行・実UIログ全行一致",
+        "status": "passed",
+        "evidence": "tests/lab-09.test.mjs と tests/browser/lab-09.spec.mjs の成功を実装PRのマージ条件とする。"
+      }
+    },
+    {
+      "id": "LAB-09-loop",
+      "title": "タスクとマイクロタスクの実行順序",
+      "mode": "worker",
+      "source": {
+        "js": "loop.js"
+      },
+      "context": "新規classic Workerのstrict script。同じタスク内の同期処理、Promiseの反応、queueMicrotask、タイマーの順を観察します。",
+      "requirements": [
+        "6行の順序を紙に書いてから実行します。",
+        "queueMicrotaskの登録順を入れ替えて比較します。",
+        "0msは即時実行を保証しないことを説明します。"
+      ],
+      "reset": "停止後に初期化を押して元のコードに戻す。実行ごとに新しいWorkerを作る。",
+      "sourceRefs": [
+        "ecma-promise",
+        "html-loop",
+        "html-timer"
+      ],
+      "expected": {
+        "logLines": [
+          "log: \"start\"",
+          "log: \"end\"",
+          "log: \"promise\"",
+          "log: \"queued\"",
+          "log: \"nested\"",
+          "log: \"timer\""
+        ],
+        "reason": "同期処理の後、マイクロタスクキューを空になるまで処理します。処理中に追加されたnestedはqueuedの後に実行され、タイマータスクより先です。実際の待ち時間は環境依存です。"
+      },
+      "test": {
+        "method": "Node vmによる固定ソース検証とChromiumの隔離Worker実行・実UIログ全行一致",
+        "status": "passed",
+        "evidence": "tests/lab-09.test.mjs と tests/browser/lab-09.spec.mjs の成功を実装PRのマージ条件とする。"
+      }
+    },
+    {
+      "id": "LAB-09-timers",
+      "title": "タイマーの解除と繰り返し停止",
+      "mode": "worker",
+      "source": {
+        "js": "timers.js"
+      },
+      "context": "新規classic Workerのstrict script。タイマーIDを用いて未実行の処理と繰り返し処理を解除します。",
+      "requirements": [
+        "cancelledが出力されるか予測します。",
+        "count === 2をcount === 3に変え、出力回数を確認します。",
+        "停止・初期化で新しいWorkerになることを確認します。"
+      ],
+      "reset": "停止後に初期化を押して元のコードに戻す。実行ごとに新しいWorkerを作る。",
+      "sourceRefs": [
+        "html-loop",
+        "html-timer"
+      ],
+      "expected": {
+        "logLines": [
+          "log: \"tick\" 1",
+          "log: \"tick\" 2"
+        ],
+        "reason": "clearTimeoutは未実行のタイマーを解除します。clearIntervalは2回目のコールバックで以後の繰り返しを解除します。間隔の正確さは保証されません。"
+      },
+      "test": {
+        "method": "Node vmによる固定ソース検証とChromiumの隔離Worker実行・実UIログ全行一致",
+        "status": "passed",
+        "evidence": "tests/lab-09.test.mjs と tests/browser/lab-09.spec.mjs の成功を実装PRのマージ条件とする。"
+      }
+    }
+  ]
+}
