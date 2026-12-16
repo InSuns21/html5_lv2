@@ -1,6 +1,7 @@
 # QUIZ-07 オブジェクト・プロトタイプ・this
 
-状態: 未着手
+状態: 着手（2026-12-16 JST）
+担当: ChatGPT
 成果物: `content/questions/07.json`
 依存: INFRA-SCHEMA
 対象: 2.1.1, 2.1.2
