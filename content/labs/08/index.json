@@ -2,7 +2,7 @@
   "id": "LAB-08",
   "kind": "lab",
   "title": "ES2015以降の構文・クラス",
-  "status": "draft",
+  "status": "verified",
   "scope": [
     "2.1.2"
   ],
@@ -79,7 +79,8 @@
       },
       "test": {
         "method": "Node vmのclassic scriptとChromiumの隔離Worker実UIで全ログ・編集・停止・初期化・公開読解UIを検証",
-        "status": "pending"
+        "status": "passed",
+        "evidence": "初回CI Content validation 49755496747 / Browser shell 49755496790 成功。NodeとChromium隔離Workerで固定・編集後ログ、停止、初期化を検証。公開読解UIと講義リンクは完了状態の最終CIで再検証する。"
       }
     },
     {
@@ -117,7 +118,8 @@
       },
       "test": {
         "method": "Node vmのclassic scriptとChromiumの隔離Worker実UIで全ログ・編集・停止・初期化・公開読解UIを検証",
-        "status": "pending"
+        "status": "passed",
+        "evidence": "初回CI Content validation 49755496747 / Browser shell 49755496790 成功。NodeとChromium隔離Workerで固定・編集後ログ、停止、初期化を検証。公開読解UIと講義リンクは完了状態の最終CIで再検証する。"
       }
     },
     {
@@ -154,7 +156,8 @@
       },
       "test": {
         "method": "Node vmのclassic scriptとChromiumの隔離Worker実UIで全ログ・編集・停止・初期化・公開読解UIを検証",
-        "status": "pending"
+        "status": "passed",
+        "evidence": "初回CI Content validation 49755496747 / Browser shell 49755496790 成功。NodeとChromium隔離Workerで固定・編集後ログ、停止、初期化を検証。公開読解UIと講義リンクは完了状態の最終CIで再検証する。"
       }
     },
     {
@@ -192,7 +195,8 @@
       },
       "test": {
         "method": "Node vmのclassic scriptとChromiumの隔離Worker実UIで全ログ・編集・停止・初期化・公開読解UIを検証",
-        "status": "pending"
+        "status": "passed",
+        "evidence": "初回CI Content validation 49755496747 / Browser shell 49755496790 成功。NodeとChromium隔離Workerで固定・編集後ログ、停止、初期化を検証。公開読解UIと講義リンクは完了状態の最終CIで再検証する。"
       }
     }
   ]
