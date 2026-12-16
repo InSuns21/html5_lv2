@@ -1,0 +1,256 @@
+{
+  "id": "LAB-14",
+  "kind": "lab",
+  "title": "ページ読み込み・入力イベント",
+  "status": "verified",
+  "scope": [
+    "2.2.1"
+  ],
+  "prerequisites": [
+    "DAY-14"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "html-load",
+      "title": "WHATWG HTML Standard — document readiness and parsing",
+      "url": "https://html.spec.whatwg.org/multipage/parsing.html#the-end",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "html-script",
+      "title": "WHATWG HTML Standard — script element",
+      "url": "https://html.spec.whatwg.org/multipage/scripting.html#the-script-element",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "html-input",
+      "title": "WHATWG HTML Standard — input element",
+      "url": "https://html.spec.whatwg.org/multipage/input.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "html-form",
+      "title": "WHATWG HTML Standard — form control infrastructure",
+      "url": "https://html.spec.whatwg.org/multipage/form-control-infrastructure.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ui-events",
+      "title": "W3C UI Events",
+      "url": "https://www.w3.org/TR/uievents/",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "dom-events",
+      "title": "WHATWG DOM — Events",
+      "url": "https://dom.spec.whatwg.org/#events",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "html-drag",
+      "title": "WHATWG HTML Standard — Drag and drop",
+      "url": "https://html.spec.whatwg.org/multipage/dnd.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "touch-events",
+      "title": "W3C Touch Events",
+      "url": "https://www.w3.org/TR/touch-events/",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "screen-orientation",
+      "title": "W3C Screen Orientation",
+      "url": "https://w3c.github.io/screen-orientation/",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "legacy-forms",
+      "title": "W3C Web Forms 2.0 (2005 submission)",
+      "url": "https://www.w3.org/submissions/web-forms2/",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "legacy-key",
+      "title": "MDN keypress event (deprecated)",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Element/keypress_event",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "legacy-wheel",
+      "title": "MDN mousewheel event (deprecated)",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Element/mousewheel_event",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "legacy-orientation",
+      "title": "MDN orientationchange event (deprecated)",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/orientationchange_event",
+      "checked": "2026-12-16"
+    }
+  ],
+  "examples": [
+    {
+      "id": "LAB-14-keyboard",
+      "title": "キー操作・input・changeの発生時点",
+      "mode": "iframe",
+      "source": {
+        "html": "keyboard.html",
+        "js": "keyboard.js"
+      },
+      "context": "隔離iframeで実際のキーボード入力を行う固定実験です。IME・配列・ブラウザによってキー値や順序が異なる場合があります。",
+      "requirements": [
+        "文字入力欄に小文字aを1回入力し、入力を確定を押します。",
+        "値を代入を押し、input/changeが自動発火しないことを確認します。"
+      ],
+      "reset": "初期化またはプレビューを閉じて再実行します。新しいiframeを生成してDOM・入力・ログを初期状態へ戻します。",
+      "sourceRefs": [
+        "ui-events",
+        "html-input"
+      ],
+      "expected": {
+        "logLines": [
+          "log: \"keydown\" \"a\" \"KeyA\" false",
+          "log: \"input\" \"a\"",
+          "log: \"keyup\" \"a\" \"KeyA\" false",
+          "log: \"change\" \"a\""
+        ],
+        "reason": "キーの押下・解放と値の変更は別のイベントです。テキスト欄のchangeは値を変更して確定した時点で発生します。value代入のみではinput/changeは発火しません。",
+        "alternatives": {
+          "assigned": [
+            "log: \"assigned\" \"B\""
+          ]
+        }
+      },
+      "test": {
+        "method": "隔離Chromium iframeで入力・実ドラッグ・合成イベントを区別して実行し、期待ログと初期化、公開版表示を照合。Nodeは固定ソースと構文を検証。",
+        "status": "passed",
+        "evidence": "tests/lab-14.test.mjs と tests/browser/lab-14.spec.mjs の成功をマージ条件とする。"
+      }
+    },
+    {
+      "id": "LAB-14-mouse",
+      "title": "押下・解放・クリックとホイール",
+      "mode": "iframe",
+      "source": {
+        "html": "mouse.html",
+        "js": "mouse.js"
+      },
+      "context": "主ボタンクリックは実際のブラウザ操作、wheelは固定の合成イベントです。",
+      "requirements": [
+        "クリック対象を主ボタンで1回クリックします。",
+        "合成wheelを送るを押します。実際にスクロールさせる処理ではありません。"
+      ],
+      "reset": "初期化またはプレビューを閉じて再実行します。新しいiframeを生成してDOM・入力・ログを初期状態へ戻します。",
+      "sourceRefs": [
+        "ui-events",
+        "legacy-wheel",
+        "dom-events"
+      ],
+      "expected": {
+        "logLines": [
+          "log: \"mousedown\" 0",
+          "log: \"mouseup\" 0",
+          "log: \"click\" 0"
+        ],
+        "reason": "通常の主ボタンクリックは押下・解放・クリックの順です。wheelは入力操作の情報を表し、スクロール発生とは同義ではありません。",
+        "alternatives": {
+          "wheel": [
+            "log: \"wheel\" 3 1"
+          ]
+        }
+      },
+      "test": {
+        "method": "隔離Chromium iframeで入力・実ドラッグ・合成イベントを区別して実行し、期待ログと初期化、公開版表示を照合。Nodeは固定ソースと構文を検証。",
+        "status": "passed",
+        "evidence": "tests/lab-14.test.mjs と tests/browser/lab-14.spec.mjs の成功をマージ条件とする。"
+      }
+    },
+    {
+      "id": "LAB-14-drag",
+      "title": "ドラッグデータの受け渡しと取り消し",
+      "mode": "iframe",
+      "source": {
+        "html": "drag.html",
+        "js": "drag.js"
+      },
+      "context": "実際のHTML Drag and Dropと固定合成実験を比較します。合成ボタンでは物理ドラッグを行いません。",
+      "requirements": [
+        "移動元Aをドロップ先へドラッグします（ポインター対応環境）。",
+        "または合成ドラッグを実行を押し、dragoverの取り消しとデータを確認します。"
+      ],
+      "reset": "初期化またはプレビューを閉じて再実行します。新しいiframeを生成してDOM・入力・ログを初期状態へ戻します。",
+      "sourceRefs": [
+        "html-drag",
+        "dom-events"
+      ],
+      "expected": {
+        "logLines": [
+          "log: \"dragstart\"",
+          "log: \"drop\" \"A\"",
+          "log: \"dragend\""
+        ],
+        "reason": "dragstartでデータを書き、一般のドロップ先ではdragoverを取り消して受理可能にし、dropで読みます。合成版は手動でイベントを送るため実際のドラッグの保護モードや発生順の再現ではありません。",
+        "alternatives": {
+          "simulated": [
+            "log: \"dragstart\"",
+            "log: \"over accepted\" true",
+            "log: \"drop\" \"A\"",
+            "log: \"dragend\""
+          ]
+        }
+      },
+      "test": {
+        "method": "隔離Chromium iframeで入力・実ドラッグ・合成イベントを区別して実行し、期待ログと初期化、公開版表示を照合。Nodeは固定ソースと構文を検証。",
+        "status": "passed",
+        "evidence": "tests/lab-14.test.mjs と tests/browser/lab-14.spec.mjs の成功をマージ条件とする。"
+      }
+    },
+    {
+      "id": "LAB-14-touch",
+      "title": "合成タッチと独自イベント",
+      "mode": "iframe",
+      "source": {
+        "html": "touch.html",
+        "js": "touch.js"
+      },
+      "context": "ChromiumのTouchコンストラクターを用いる合成実験です。非対応時はunsupported。実機の接触・回転は未検証です。",
+      "requirements": [
+        "合成touchstart・touchendを押し、接触中と終了時の点の数を比較します。",
+        "独自イベントを送るを押してdetailを確認します。"
+      ],
+      "reset": "初期化またはプレビューを閉じて再実行します。新しいiframeを生成してDOM・入力・ログを初期状態へ戻します。",
+      "sourceRefs": [
+        "touch-events",
+        "dom-events",
+        "screen-orientation"
+      ],
+      "expected": {
+        "logLines": [
+          "log: \"touchstart\" 1 7",
+          "log: \"touchend\" 0 7"
+        ],
+        "reason": "touchendでは離れた点がtouchesから除かれてもchangedTouchesに残ります。CustomEvent.detailはアプリケーションが渡す値です。実機タッチや画面回転は再現しません。",
+        "alternatives": {
+          "custom": [
+            "log: \"detail\" 42"
+          ],
+          "unsupported": [
+            "log: \"unsupported\""
+          ]
+        }
+      },
+      "test": {
+        "method": "隔離Chromium iframeで入力・実ドラッグ・合成イベントを区別して実行し、期待ログと初期化、公開版表示を照合。Nodeは固定ソースと構文を検証。",
+        "status": "passed",
+        "evidence": "tests/lab-14.test.mjs と tests/browser/lab-14.spec.mjs の成功をマージ条件とする。"
+      }
+    }
+  ]
+}
