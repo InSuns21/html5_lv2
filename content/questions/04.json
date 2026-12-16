@@ -1,0 +1,643 @@
+{
+  "id": "QUIZ-04",
+  "kind": "quiz",
+  "title": "制御文・配列",
+  "status": "verified",
+  "scope": [
+    "2.1.1"
+  ],
+  "prerequisites": [
+    "DAY-04",
+    "LAB-04"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-statements",
+      "title": "ECMA-262 (2025) §14 Statements and Declarations",
+      "url": "https://tc39.es/ecma262/2025/multipage/ecmascript-language-statements-and-declarations.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-array",
+      "title": "ECMA-262 (2025) §23 Indexed Collections",
+      "url": "https://tc39.es/ecma262/2025/multipage/indexed-collections.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-array-object",
+      "title": "ECMA-262 (2025) §10.4.2 Array Exotic Objects",
+      "url": "https://tc39.es/ecma262/2025/multipage/ordinary-and-exotic-objects-behaviours.html#sec-array-exotic-objects",
+      "checked": "2026-12-16"
+    }
+  ],
+  "questions": [
+    {
+      "id": "QUIZ-04-q01",
+      "kind": "code",
+      "stem": "文字列と数値を if の条件にした場合の出力を選んでください。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-statements"
+      ],
+      "testId": "LAB-04-control",
+      "code": "\"use strict\";\nlet result = \"\";\nif (\"0\") result += \"A\";\nif (0) result += \"B\";\nelse result += \"C\";\nconsole.log(result);",
+      "context": "独立した classic script 相当の関数本体（strict mode）。各問題は別々に実行します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "AB"
+        },
+        {
+          "id": "b",
+          "text": "AC"
+        },
+        {
+          "id": "c",
+          "text": "BC"
+        },
+        {
+          "id": "d",
+          "text": "C"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "数値0は偽なのでBではなくCです。",
+        "b": "文字列\"0\"は空でないので真。数値0は偽なのでelseが実行されます。",
+        "c": "最初のifは真、2番目のifは偽です。",
+        "d": "文字列\"0\"も真なのでAが加わります。"
+      }
+    },
+    {
+      "id": "QUIZ-04-q02",
+      "kind": "code",
+      "stem": "次の switch が出力する文字列を選んでください。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-statements"
+      ],
+      "testId": "LAB-04-control",
+      "code": "\"use strict\";\nconst s = [];\nswitch (\"1\") {\n  case 1: s.push(\"N\"); break;\n  case \"1\": s.push(\"S\");\n  case \"2\": s.push(\"T\"); break;\n  default: s.push(\"D\");\n}\nconsole.log(s.join(\"\"));",
+      "context": "独立した classic script 相当の関数本体（strict mode）。各問題は別々に実行します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "N"
+        },
+        {
+          "id": "b",
+          "text": "S"
+        },
+        {
+          "id": "c",
+          "text": "SD"
+        },
+        {
+          "id": "d",
+          "text": "ST"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "rationales": {
+        "a": "case 1は型が異なるため一致しません。",
+        "b": "case \"1\"にはbreakがないため次の文も実行されます。",
+        "c": "後続のcase \"2\"の文は実行され、breakでdefaultに到達しません。",
+        "d": "厳密等価で文字列のcaseから開始し、breakまで後続の文を実行します。"
+      }
+    },
+    {
+      "id": "QUIZ-04-q03",
+      "kind": "code",
+      "stem": "for の更新式と continue、break の順序に注意して、出力を選んでください。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-statements"
+      ],
+      "testId": "LAB-04-control",
+      "code": "\"use strict\";\nlet n = 0;\nfor (let i = 0; i < 6; i++) {\n  if (i === 2) continue;\n  if (i === 5) break;\n  n += i;\n}\nconsole.log(String(n));",
+      "context": "独立した classic script 相当の関数本体（strict mode）。各問題は別々に実行します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "8"
+        },
+        {
+          "id": "b",
+          "text": "10"
+        },
+        {
+          "id": "c",
+          "text": "13"
+        },
+        {
+          "id": "d",
+          "text": "15"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "0+1+3+4=8です。i=2は加算せず、i=5は加算前に終了します。",
+        "b": "i=2はcontinueで飛ばすため含めません。",
+        "c": "i=5はbreakで終了するため加えません。",
+        "d": "2と5はいずれも加算されません。"
+      }
+    },
+    {
+      "id": "QUIZ-04-q04",
+      "kind": "code",
+      "stem": "条件判定を行う位置の違いに注目し、出力されるJSON文字列を選んでください。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-statements"
+      ],
+      "testId": "LAB-04-control",
+      "code": "\"use strict\";\nlet a = 3, b = 3;\nwhile (a < 3) { a++; }\ndo { b++; } while (b < 3);\nconsole.log(JSON.stringify([a, b]));",
+      "context": "独立した classic script 相当の関数本体（strict mode）。各問題は別々に実行します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "[4,4]"
+        },
+        {
+          "id": "b",
+          "text": "[3,3]"
+        },
+        {
+          "id": "c",
+          "text": "[3,4]"
+        },
+        {
+          "id": "d",
+          "text": "[4,3]"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "whileは最初の判定が偽なのでaは増えません。",
+        "b": "do...whileは本体を一度実行するのでbは4です。",
+        "c": "whileは0回、do...whileは1回実行されます。",
+        "d": "whileとdo...whileの条件判定位置が逆です。"
+      }
+    },
+    {
+      "id": "QUIZ-04-q05",
+      "kind": "code",
+      "stem": "ラベルを使わない break がどのループを終了するかを考え、出力を選んでください。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-statements"
+      ],
+      "testId": "LAB-04-control",
+      "code": "\"use strict\";\nlet n = 0;\nfor (let i = 0; i < 4; i++) {\n  for (let j = 0; j < 3; j++) {\n    if (j === 2) break;\n    n++;\n  }\n}\nconsole.log(String(n));",
+      "context": "独立した classic script 相当の関数本体（strict mode）。各問題は別々に実行します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "2"
+        },
+        {
+          "id": "b",
+          "text": "8"
+        },
+        {
+          "id": "c",
+          "text": "12"
+        },
+        {
+          "id": "d",
+          "text": "4"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "内側のループを抜けても外側のループは繰り返します。",
+        "b": "外側は4回、各回の内側ではj=0,1で加算します。4×2=8です。",
+        "c": "j=2のときは加算前にbreakします。",
+        "d": "各外側の反復で2回ずつ加算します。"
+      }
+    },
+    {
+      "id": "QUIZ-04-q06",
+      "kind": "code",
+      "stem": "配列の length と添字の存在判定の出力を選んでください。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-array",
+        "ecma-array-object"
+      ],
+      "testId": "LAB-04-sparse",
+      "code": "\"use strict\";\nconst a = [2, 4, 6];\ndelete a[1];\na[5] = 8;\nconsole.log(JSON.stringify([a.length, 1 in a, 4 in a, 5 in a]));",
+      "context": "独立した classic script 相当の関数本体（strict mode）。各問題は別々に実行します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "[4,false,false,true]"
+        },
+        {
+          "id": "b",
+          "text": "[6,true,false,true]"
+        },
+        {
+          "id": "c",
+          "text": "[6,false,true,true]"
+        },
+        {
+          "id": "d",
+          "text": "[6,false,false,true]"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "rationales": {
+        "a": "添字5への代入でlengthは6になります。",
+        "b": "deleteで添字1のプロパティはなくなります。",
+        "c": "離れた添字への代入で未作成の添字は穴のままです。",
+        "d": "deleteはlengthを変えず、添字5の代入でlengthが6になります。添字1と4は穴です。"
+      }
+    },
+    {
+      "id": "QUIZ-04-q07",
+      "kind": "code",
+      "stem": "穴と明示的な undefined の違いに注意して、出力されるJSON文字列を選んでください。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-array",
+        "ecma-array-object"
+      ],
+      "testId": "LAB-04-sparse",
+      "code": "\"use strict\";\nconst a = [, undefined];\nconsole.log(JSON.stringify([a[0] === a[1], Object.hasOwn(a, 0), Object.hasOwn(a, 1), a.length]));",
+      "context": "独立した classic script 相当の関数本体（strict mode）。各問題は別々に実行します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "[true,false,true,2]"
+        },
+        {
+          "id": "b",
+          "text": "[false,false,true,2]"
+        },
+        {
+          "id": "c",
+          "text": "[true,true,true,2]"
+        },
+        {
+          "id": "d",
+          "text": "[true,false,false,1]"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "通常どちらの読取値もundefinedですが、添字1だけが自身のプロパティとして存在します。lengthは2です。",
+        "b": "穴の読み取り値も通常undefinedなので等価です。",
+        "c": "添字0は穴なので自身のプロパティはありません。",
+        "d": "明示したundefinedは自身の要素であり、lengthは2です。"
+      }
+    },
+    {
+      "id": "QUIZ-04-q08",
+      "kind": "code",
+      "stem": "for...in が取得する値と型を考えてください。標準プロトタイプは変更されていません。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-statements",
+        "ecma-array",
+        "ecma-array-object"
+      ],
+      "testId": "LAB-04-sparse",
+      "code": "\"use strict\";\nconst a = [7, , 9];\na.name = \"sample\";\nconst out = [];\nfor (const k in a) out.push(k);\nconsole.log(JSON.stringify([out.join(\",\"), typeof out[0]]));",
+      "context": "独立した classic script 相当の関数本体（strict mode）。各問題は別々に実行します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "[\"7,9,sample\",\"number\"]"
+        },
+        {
+          "id": "b",
+          "text": "[\"0,1,2,name\",\"string\"]"
+        },
+        {
+          "id": "c",
+          "text": "[\"0,2,name\",\"string\"]"
+        },
+        {
+          "id": "d",
+          "text": "[\"0,2\",\"number\"]"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "for...inは要素の値ではなく列挙可能な文字列キーを取得します。",
+        "b": "穴の添字1には列挙するプロパティがありません。",
+        "c": "存在する添字0・2と独自のnameが列挙され、キーは文字列です。",
+        "d": "nameも列挙可能であり、添字も文字列キーです。"
+      }
+    },
+    {
+      "id": "QUIZ-04-q09",
+      "kind": "code",
+      "stem": "for...of と forEach の穴の扱いの違いを選んでください。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-statements",
+        "ecma-array",
+        "ecma-array-object"
+      ],
+      "testId": "LAB-04-sparse",
+      "code": "\"use strict\";\nconst a = [5, , 8];\nlet n = 0, m = 0;\nfor (const v of a) n++;\na.forEach(() => m++);\nconsole.log(JSON.stringify([n,m]));",
+      "context": "独立した classic script 相当の関数本体（strict mode）。各問題は別々に実行します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "[2,2]"
+        },
+        {
+          "id": "b",
+          "text": "[3,2]"
+        },
+        {
+          "id": "c",
+          "text": "[3,3]"
+        },
+        {
+          "id": "d",
+          "text": "[2,3]"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "for...ofは穴も値undefinedとして反復します。",
+        "b": "for...ofはlength分の3回、forEachは存在する添字0・2の2回です。",
+        "c": "forEachは通常の穴を飛ばします。",
+        "d": "穴の扱いが逆です。"
+      }
+    },
+    {
+      "id": "QUIZ-04-q10",
+      "kind": "code",
+      "stem": "二次元配列の各行の参照を考え、出力されるJSON文字列を選んでください。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-array",
+        "ecma-array-object"
+      ],
+      "testId": "LAB-04-nested-exception",
+      "code": "\"use strict\";\nconst a = new Array(3).fill([1, 2]);\na[0][1] = 9;\nconsole.log(JSON.stringify([a[1][1], a[2][1], a[0] === a[2]]));",
+      "context": "独立した classic script 相当の関数本体（strict mode）。各問題は別々に実行します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "[2,2,false]"
+        },
+        {
+          "id": "b",
+          "text": "[9,2,false]"
+        },
+        {
+          "id": "c",
+          "text": "[2,2,true]"
+        },
+        {
+          "id": "d",
+          "text": "[9,9,true]"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "rationales": {
+        "a": "fillは同じ配列参照を全要素に代入します。",
+        "b": "全行が同じ参照なので、3行目も変更を観測します。",
+        "c": "同一参照なので値も共通して変化します。",
+        "d": "同じ内側配列を3行が参照し、添字1の変更が全行から見えます。"
+      }
+    },
+    {
+      "id": "QUIZ-04-q11",
+      "kind": "code",
+      "stem": "throw によってどの文が飛ばされるかを考え、出力を選んでください。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-statements"
+      ],
+      "testId": "LAB-04-nested-exception",
+      "code": "\"use strict\";\nconst s = [];\ntry {\n  s.push(\"A\");\n  throw new Error(\"B\");\n  s.push(\"C\");\n} catch (e) {\n  s.push(e.message);\n} finally {\n  s.push(\"D\");\n}\ns.push(\"E\");\nconsole.log(s.join(\"\"));",
+      "context": "独立した classic script 相当の関数本体（strict mode）。各問題は別々に実行します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "ABDE"
+        },
+        {
+          "id": "b",
+          "text": "ABCDE"
+        },
+        {
+          "id": "c",
+          "text": "ADE"
+        },
+        {
+          "id": "d",
+          "text": "AB"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "throwでCは飛ばされ、catchでB、finallyでD、外側でEが追加されます。",
+        "b": "throwの後のCは実行されません。",
+        "c": "catchでエラーメッセージBが追加されます。",
+        "d": "finallyとtry文の後の処理も実行されます。"
+      }
+    },
+    {
+      "id": "QUIZ-04-q12",
+      "kind": "code",
+      "stem": "finally が元の return に与える影響を考え、出力を選んでください。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-statements"
+      ],
+      "testId": "LAB-04-nested-exception",
+      "code": "\"use strict\";\nfunction f() {\n  try { return \"A\"; }\n  finally { return \"B\"; }\n}\nconsole.log(f());",
+      "context": "独立した classic script 相当の関数本体（strict mode）。各問題は別々に実行します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "A"
+        },
+        {
+          "id": "b",
+          "text": "AB"
+        },
+        {
+          "id": "c",
+          "text": "B"
+        },
+        {
+          "id": "d",
+          "text": "undefined"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "finally自身のreturnが元のreturnを上書きします。",
+        "b": "returnは文字列連結を行いません。",
+        "c": "finallyのreturnが優先され、Bを返します。",
+        "d": "finallyで明示的にBを返します。"
+      }
+    },
+    {
+      "id": "QUIZ-04-q13",
+      "kind": "multiple",
+      "stem": "次の独立した式のうち、Boolean の true を返すものをすべて選んでください。標準プロトタイプは変更されていません。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-array",
+        "ecma-array-object"
+      ],
+      "testId": "LAB-04-sparse",
+      "options": [
+        {
+          "id": "a",
+          "text": "new Array(3).length === 3"
+        },
+        {
+          "id": "b",
+          "text": "0 in new Array(3)"
+        },
+        {
+          "id": "c",
+          "text": "Array.of(3).length === 1"
+        },
+        {
+          "id": "d",
+          "text": "Object.hasOwn([undefined], 0)"
+        }
+      ],
+      "correct": [
+        "a",
+        "c",
+        "d"
+      ],
+      "rationales": {
+        "a": "単一数値引数は長さを指定します。",
+        "b": "要素は未作成のため添字0は存在しません。",
+        "c": "Array.ofは引数を要素として格納するので1個です。",
+        "d": "undefinedを格納した要素は自身のプロパティです。"
+      }
+    },
+    {
+      "id": "QUIZ-04-q14",
+      "kind": "short",
+      "stem": "最後の console.log が出力する10進整数を半角数字で答えてください。前後空白は無視します。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-array",
+        "ecma-array-object"
+      ],
+      "testId": "LAB-04-sparse",
+      "code": "\"use strict\";\nconst a = [1, 2, 3, 4];\na.length = 2;\na[4] = 10;\nconsole.log(a.length);",
+      "context": "独立した classic script 相当の関数本体（strict mode）。各問題は別々に実行します。",
+      "acceptedAnswers": [
+        "5"
+      ],
+      "normalization": "trim",
+      "explanation": "lengthを2に縮めると添字2・3は消えます。その後、添字4に代入すると最大の添字4を含むためlengthは5になります。"
+    },
+    {
+      "id": "QUIZ-04-q15",
+      "kind": "multiple",
+      "stem": "次の独立した式のうち、Boolean の true を返すものをすべて選んでください。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-array",
+        "ecma-array-object"
+      ],
+      "testId": "LAB-04-nested-exception",
+      "options": [
+        {
+          "id": "a",
+          "text": "Array(2).fill([])[0] === Array(2).fill([])[1]"
+        },
+        {
+          "id": "b",
+          "text": "((a) => a[0] === a[1])(Array(2).fill([]))"
+        },
+        {
+          "id": "c",
+          "text": "((a) => a[0] === a[1])(Array.from({length: 2}, () => []))"
+        },
+        {
+          "id": "d",
+          "text": "Array.isArray([[1], [2]][0])"
+        }
+      ],
+      "correct": [
+        "b",
+        "d"
+      ],
+      "rationales": {
+        "a": "左右で別々の配列リテラル[]が評価され、別の内側配列が作られます。",
+        "b": "1回のfillに渡した同一配列が両方の要素に格納されます。",
+        "c": "各呼出しで新しい配列が作られるので別参照です。",
+        "d": "二次元配列の各行は配列なのでtrueです。"
+      }
+    }
+  ]
+}
