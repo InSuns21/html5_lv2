@@ -1,6 +1,6 @@
 # QUIZ-10 async/await・例外・総合読解
 
-状態: 未着手
+状態: 作業中（2026-12-16 JST）
 成果物: `content/questions/10.json`
 依存: INFRA-SCHEMA
 対象: 2.1.2, 2.1.1
