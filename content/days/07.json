@@ -2,7 +2,7 @@
   "id": "DAY-07",
   "kind": "lesson",
   "title": "オブジェクト・プロトタイプ・this",
-  "status": "draft",
+  "status": "verified",
   "scope": [
     "2.1.1",
     "2.1.2"
