@@ -21,7 +21,7 @@ test('LAB-10 isolated classic Worker logs, edits, reset and read-only publicatio
   await expect(section.locator('iframe')).toHaveCount(0);
   await section.getByRole('button',{name:'初期化',exact:true}).click();await expect(log).toBeEmpty();await expect(editor).toHaveValue(source);
  }
- const edits=[["await","const value = await 7;","const value = 7;","sync"],["catch","return await Promise.reject","return Promise.reject","direct"],["concurrency","const a = await start","const a = start","parallel"],["all","finishB(\\"B\\");\\nfinishA(\\"A\\");","finishA(\\"A\\");\\nfinishB(\\"B\\");","reverse"]];","const copy = input;","alias"],["arrow","() => this.n","function() { return this.n; }","ordinary"],["classes","this.n += 1","this.n += 2","larger"]];
+ const edits=[["await","const value = await 7;","const value = 7;","sync"],["catch","return await Promise.reject","return Promise.reject","direct"],["concurrency","const a = await start","const a = start","parallel"],["all","finishB(\"B\");\nfinishA(\"A\");","finishA(\"A\");\nfinishB(\"B\");","reverse"]];
  for(const [slug,from,to,key] of edits){
   const {example,source}=examples.find(x=>x.example.id==='LAB-10-'+slug);
   const section=page.locator('#'+example.id),editor=section.getByRole('textbox'),log=section.getByRole('log');
