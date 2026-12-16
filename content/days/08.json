@@ -2,7 +2,7 @@
   "id": "DAY-08",
   "kind": "lesson",
   "title": "ES2015以降の構文・クラス",
-  "status": "draft",
+  "status": "verified",
   "scope": [
     "2.1.2"
   ],
