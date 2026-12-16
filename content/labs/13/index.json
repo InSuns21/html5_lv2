@@ -1,0 +1,205 @@
+{
+  "id": "LAB-13",
+  "kind": "lab",
+  "title": "イベント登録・伝播・既定動作",
+  "status": "verified",
+  "scope": [
+    "2.2.1",
+    "2.2.2"
+  ],
+  "prerequisites": [
+    "DAY-13"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "dom-events",
+      "title": "WHATWG DOM Standard §2 Events",
+      "url": "https://dom.spec.whatwg.org/#events",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "html-forms",
+      "title": "WHATWG HTML Standard §4.10.22 Form submission",
+      "url": "https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#form-submission-algorithm",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "html-input",
+      "title": "WHATWG HTML Standard: Checkbox state",
+      "url": "https://html.spec.whatwg.org/multipage/input.html#checkbox-state-(type=checkbox)",
+      "checked": "2026-12-16"
+    }
+  ],
+  "examples": [
+    {
+      "id": "LAB-13-propagation",
+      "title": "伝播の順序と停止位置",
+      "mode": "iframe",
+      "source": {
+        "html": "propagation.html",
+        "js": "propagation.js"
+      },
+      "context": "隔離された固定iframe内のclassic script（strict mode）。親divの中の子buttonに実際のクリックイベントを発生させます。停止方法の選択欄は親divの外にあるので、選択操作は比較ログに入りません。",
+      "requirements": [
+        "初期状態で子ボタンを1回押し、各行のラベル、eventPhase、target.id、currentTarget.idを予測します。",
+        "停止方法をstopPropagationに変え、同じボタンを押します。",
+        "stopImmediatePropagationに変え、同じ対象に登録した2番目のリスナーが動くか確認します。"
+      ],
+      "reset": "プレビューを閉じる、または初期化して再実行します。新しいiframeを生成し、ログと入力状態を初期状態に戻します。",
+      "sourceRefs": [
+        "dom-events"
+      ],
+      "expected": {
+        "logLines": [
+          "log: \"parent capture\" 1 \"inner\" \"outer\"",
+          "log: \"child capture\" 2 \"inner\" \"inner\"",
+          "log: \"child first\" 2 \"inner\" \"inner\"",
+          "log: \"child second\" 2 \"inner\" \"inner\"",
+          "log: \"parent bubble\" 3 \"inner\" \"outer\""
+        ],
+        "reason": "キャプチャ→対象→バブリング。targetはinnerのまま、currentTargetは登録先に変わります。停止は子の非captureリスナーで行うので、先に実行したcaptureには影響しません。",
+        "alternatives": {
+          "stopPropagation": [
+            "log: \"parent capture\" 1 \"inner\" \"outer\"",
+            "log: \"child capture\" 2 \"inner\" \"inner\"",
+            "log: \"child first\" 2 \"inner\" \"inner\"",
+            "log: \"child second\" 2 \"inner\" \"inner\""
+          ],
+          "stopImmediatePropagation": [
+            "log: \"parent capture\" 1 \"inner\" \"outer\"",
+            "log: \"child capture\" 2 \"inner\" \"inner\"",
+            "log: \"child first\" 2 \"inner\" \"inner\""
+          ]
+        }
+      },
+      "test": {
+        "method": "Chromiumの隔離iframeで実操作し、Console全行・DOM状態・初期化を照合。Nodeは固定ソースの構文・契約検証。",
+        "status": "passed",
+        "evidence": "tests/lab-13.test.mjs と tests/browser/lab-13.spec.mjs の成功を実装PRのマージ条件とする。"
+      }
+    },
+    {
+      "id": "LAB-13-cancel",
+      "title": "取り消しとバブリングは別",
+      "mode": "iframe",
+      "source": {
+        "html": "cancel.html",
+        "js": "cancel.js"
+      },
+      "context": "隔離された固定iframe内のclassic script（strict mode）。ボタンのクリックからCustomEventを同期配送します。この独自イベントは実際の送信や通信を行いません。",
+      "requirements": [
+        "初期状態のままボタンを押し、親までイベントが届くか予測します。",
+        "チェックを外して再度押し、defaultPreventedとdispatchEventの戻り値がどう変わるか確認します。"
+      ],
+      "reset": "プレビューを閉じる、または初期化して再実行します。新しいiframeを生成し、ログと入力状態を初期状態に戻します。",
+      "sourceRefs": [
+        "dom-events"
+      ],
+      "expected": {
+        "logLines": [
+          "log: \"target\" 2 true",
+          "log: \"parent\" true",
+          "log: \"returned\" false"
+        ],
+        "reason": "preventDefaultは取り消し状態を設定するだけで、祖先への伝播を止めません。cancelableなイベントが取り消されるとdispatchEventはfalseを返します。",
+        "alternatives": {
+          "notCancelled": [
+            "log: \"target\" 2 false",
+            "log: \"parent\" false",
+            "log: \"returned\" true"
+          ]
+        }
+      },
+      "test": {
+        "method": "Chromiumの隔離iframeで実操作し、Console全行・DOM状態・初期化を照合。Nodeは固定ソースの構文・契約検証。",
+        "status": "passed",
+        "evidence": "tests/lab-13.test.mjs と tests/browser/lab-13.spec.mjs の成功を実装PRのマージ条件とする。"
+      }
+    },
+    {
+      "id": "LAB-13-registration",
+      "title": "登録・重複・once・解除",
+      "mode": "iframe",
+      "source": {
+        "html": "registration.html",
+        "js": "registration.js"
+      },
+      "context": "隔離された固定iframe内のclassic script（strict mode）。クリック操作と独自EventTargetを分離します。fnの同一性とonceの動作をログから確認します。",
+      "requirements": [
+        "通知するを2回押します。",
+        "別の関数で解除→通知するを押します。",
+        "同じ関数で解除→通知するを押し、ログが増えないことを確認します。",
+        "再登録→通知するを押します。"
+      ],
+      "reset": "プレビューを閉じる、または初期化して再実行します。新しいiframeを生成し、ログと入力状態を初期状態に戻します。",
+      "sourceRefs": [
+        "dom-events"
+      ],
+      "expected": {
+        "logLines": [
+          "log: \"hit\"",
+          "log: \"once\"",
+          "log: \"hit\"",
+          "log: \"different callback\"",
+          "log: \"hit\"",
+          "log: \"removed\"",
+          "log: \"registered\"",
+          "log: \"hit\""
+        ],
+        "reason": "同じtype・callback・captureの登録は重複しません。onceは初回だけで、別オブジェクトの関数を指定しても解除できません。元のfnを解除して再登録できます。",
+        "alternatives": {
+          "sequence": "上記の操作順で8行。解除後の通知は出力なし。"
+        }
+      },
+      "test": {
+        "method": "Chromiumの隔離iframeで実操作し、Console全行・DOM状態・初期化を照合。Nodeは固定ソースの構文・契約検証。",
+        "status": "passed",
+        "evidence": "tests/lab-13.test.mjs と tests/browser/lab-13.spec.mjs の成功を実装PRのマージ条件とする。"
+      }
+    },
+    {
+      "id": "LAB-13-checkbox",
+      "title": "実際の既定動作を取り消す",
+      "mode": "iframe",
+      "source": {
+        "html": "checkbox.html",
+        "js": "checkbox.js"
+      },
+      "context": "隔離された固定iframe内のclassic script（strict mode）。実際のチェックボックスのクリックを用います。フォーム送信・画面遷移・通信はありません。",
+      "requirements": [
+        "クリックを取り消すが選択済みのまま、チェック対象を1回クリックし、状態確認を押します。",
+        "クリックを取り消すを外して、チェック対象と状態確認を再度押します。",
+        "リスナー中のcheckedと配送後のcheckedが異なる場合がある理由を考えます。"
+      ],
+      "reset": "プレビューを閉じる、または初期化して再実行します。新しいiframeを生成し、ログと入力状態を初期状態に戻します。",
+      "sourceRefs": [
+        "dom-events",
+        "html-input"
+      ],
+      "expected": {
+        "logLines": [
+          "log: \"in listener\" true true",
+          "log: \"after\" false"
+        ],
+        "reason": "チェックボックスのクリックではリスナー実行前にcheckedが切り替わります。clickが取り消されると以前の状態に復元されるため、リスナー内ではtrueでも配送後はfalseです。",
+        "alternatives": {
+          "notCancelled": [
+            "log: \"in listener\" true false",
+            "log: \"after\" true"
+          ]
+        }
+      },
+      "test": {
+        "method": "Chromiumの隔離iframeで実操作し、Console全行・DOM状態・初期化を照合。Nodeは固定ソースの構文・契約検証。",
+        "status": "passed",
+        "evidence": "tests/lab-13.test.mjs と tests/browser/lab-13.spec.mjs の成功を実装PRのマージ条件とする。"
+      }
+    }
+  ]
+}
