@@ -1,0 +1,11 @@
+"use strict";
+let a=3;
+let b=a;
+b=9;
+console.log("primitive",a,b);
+let left={count:1};
+let right=left;
+right.count=5;
+console.log("shared",left.count,right.count,left===right);
+right={count:7};
+console.log("rebound",left.count,right.count,left===right);
