@@ -1,0 +1,614 @@
+{
+  "id": "QUIZ-03",
+  "kind": "quiz",
+  "title": "演算子・型変換・比較",
+  "status": "verified",
+  "scope": [
+    "2.1.1"
+  ],
+  "prerequisites": [
+    "DAY-03",
+    "LAB-03"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-expressions",
+      "title": "ECMA-262 (2025) §13 ECMAScript Language: Expressions",
+      "url": "https://tc39.es/ecma262/2025/multipage/ecmascript-language-expressions.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-conversion",
+      "title": "ECMA-262 (2025) §7 Abstract Operations",
+      "url": "https://tc39.es/ecma262/2025/multipage/abstract-operations.html",
+      "checked": "2026-12-16"
+    }
+  ],
+  "questions": [
+    {
+      "id": "QUIZ-03-q01",
+      "kind": "code",
+      "stem": "次のコードが出力するJSON文字列を選んでください。演算子の結合と関数の呼び出し順の両方に注意します。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-expressions",
+        "ecma-conversion"
+      ],
+      "testId": "LAB-03-conversion",
+      "code": "\"use strict\";\nconst seen = [];\nfunction mark(v) { seen.push(v); return v; }\nconsole.log(JSON.stringify([mark(2) + mark(3) * mark(4), seen.join(\",\")]));",
+      "context": "独立したclassic script相当、strict mode。各問題のコードは別々に実行します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "[14,\"3,4,2\"]"
+        },
+        {
+          "id": "b",
+          "text": "[20,\"2,3,4\"]"
+        },
+        {
+          "id": "c",
+          "text": "[14,\"2,3,4\"]"
+        },
+        {
+          "id": "d",
+          "text": "[20,\"3,4,2\"]"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "乗算の優先順位は高いですが、左側の mark(2) は先に評価されます。",
+        "b": "(2+3)*4 ではなく、2+(3*4) です。",
+        "c": "乗算が加算より強く結び付き、オペランドは左から評価されます。結果は14、呼び出し順は2,3,4です。",
+        "d": "式の結合と評価順の両方が違います。"
+      }
+    },
+    {
+      "id": "QUIZ-03-q02",
+      "kind": "code",
+      "stem": "加算・乗算・減算の結果を型も含めて選んでください。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-expressions",
+        "ecma-conversion"
+      ],
+      "testId": "LAB-03-conversion",
+      "code": "\"use strict\";\nconsole.log(JSON.stringify([\"3\" + 2 * 4, 3 + \"2\" + 4, \"8\" - 3]));",
+      "context": "独立したclassic script相当、strict mode。各問題のコードは別々に実行します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "[11,9,5]"
+        },
+        {
+          "id": "b",
+          "text": "[\"38\",\"324\",5]"
+        },
+        {
+          "id": "c",
+          "text": "[\"38\",\"36\",\"5\"]"
+        },
+        {
+          "id": "d",
+          "text": "[\"38\",9,5]"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "最初の加算と2つ目の加算は文字列連結になります。",
+        "b": "2*4は8、文字列との+は連結。3+\"2\"+4は左から連結し\"324\"。減算では数値に変換します。",
+        "c": "2つ目は\"32\"+4で\"324\"。減算の結果はNumberです。",
+        "d": "3+\"2\"が文字列\"32\"になるため、次も数値加算にはなりません。"
+      }
+    },
+    {
+      "id": "QUIZ-03-q03",
+      "kind": "code",
+      "stem": "前置・後置のインクリメントで、式の値と変数の値を追ってください。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-expressions",
+        "ecma-conversion"
+      ],
+      "code": "\"use strict\";\nlet n = 2;\nconsole.log(JSON.stringify([n++, ++n, n]));",
+      "context": "独立したclassic script相当、strict mode。各問題のコードは別々に実行します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "[3,4,4]"
+        },
+        {
+          "id": "b",
+          "text": "[2,3,4]"
+        },
+        {
+          "id": "c",
+          "text": "[2,4,3]"
+        },
+        {
+          "id": "d",
+          "text": "[2,4,4]"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "rationales": {
+        "a": "後置 n++ の式の値は更新前の2です。",
+        "b": "前置 ++n は先に増やしてから4を返します。",
+        "c": "前置の更新後はnも4です。",
+        "d": "後置は2を返してn=3、前置はn=4にして4を返します。最後も4です。"
+      }
+    },
+    {
+      "id": "QUIZ-03-q04",
+      "kind": "multiple",
+      "stem": "次の式のうち、結果が Boolean の true になるものをすべて選んでください。各式は独立して評価します。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-expressions",
+        "ecma-conversion"
+      ],
+      "testId": "LAB-03-conversion",
+      "options": [
+        {
+          "id": "a",
+          "text": "false == \"0\""
+        },
+        {
+          "id": "b",
+          "text": "null == 0"
+        },
+        {
+          "id": "c",
+          "text": "[] === 0"
+        },
+        {
+          "id": "d",
+          "text": "null == undefined"
+        }
+      ],
+      "correct": [
+        "a",
+        "d"
+      ],
+      "rationales": {
+        "a": "false は0へ、\"0\" も0へ変換されます。",
+        "b": "緩い等価においてnullと0を同じ数値として比較する規則はありません。",
+        "c": "厳密等価はオブジェクトとNumberという異なる型を等しいとは判定しません。",
+        "d": "nullとundefinedの組は緩い等価の特別な規則でtrueです。"
+      }
+    },
+    {
+      "id": "QUIZ-03-q05",
+      "kind": "code",
+      "stem": "次の大小比較の出力を選んでください。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-expressions",
+        "ecma-conversion"
+      ],
+      "testId": "LAB-03-conversion",
+      "code": "\"use strict\";\nconsole.log(JSON.stringify([\"20\" < \"3\", \"20\" < 3, null <= 0, NaN >= 0]));",
+      "context": "独立したclassic script相当、strict mode。各問題のコードは別々に実行します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "[false,false,false,false]"
+        },
+        {
+          "id": "b",
+          "text": "[true,true,true,false]"
+        },
+        {
+          "id": "c",
+          "text": "[true,false,true,false]"
+        },
+        {
+          "id": "d",
+          "text": "[true,false,false,true]"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "両方文字列なら辞書的に比較するため最初はtrueです。null<=0もtrueです。",
+        "b": "2番目は数値20と3の比較なのでfalseです。",
+        "c": "最初は文字列の先頭の符号単位を比較。2番目は数値比較、nullは0に変換、NaNの大小比較はfalseです。",
+        "d": "null<=0はtrue、NaN>=0はfalseです。"
+      }
+    },
+    {
+      "id": "QUIZ-03-q06",
+      "kind": "code",
+      "stem": "継承プロパティと値がundefinedのプロパティの判定結果を選んでください。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-expressions",
+        "ecma-conversion"
+      ],
+      "code": "\"use strict\";\nconst proto = {x: 1};\nconst obj = Object.create(proto);\nobj.y = undefined;\nconsole.log(JSON.stringify([\"x\" in obj, Object.hasOwn(obj, \"x\"), \"y\" in obj]));",
+      "context": "独立したclassic script相当、strict mode。各問題のコードは別々に実行します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "[true,false,true]"
+        },
+        {
+          "id": "b",
+          "text": "[false,false,false]"
+        },
+        {
+          "id": "c",
+          "text": "[true,true,false]"
+        },
+        {
+          "id": "d",
+          "text": "[false,true,true]"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "inは継承先も調べます。hasOwnは自身のみ。yは値がundefinedでも存在します。",
+        "b": "継承されたxと自身のyはinで見つかります。",
+        "c": "xは自身のプロパティではなく、yは存在します。",
+        "d": "inとhasOwnの範囲を取り違えています。"
+      }
+    },
+    {
+      "id": "QUIZ-03-q07",
+      "kind": "code",
+      "stem": "短絡評価によって関数が何回実行されるかを追ってください。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-expressions",
+        "ecma-conversion"
+      ],
+      "testId": "LAB-03-short-circuit",
+      "code": "\"use strict\";\nlet n = 0;\nconst next = () => ++n;\nconsole.log(JSON.stringify([0 && next(), \"yes\" || next(), false || next(), n]));",
+      "context": "独立したclassic script相当、strict mode。各問題のコードは別々に実行します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "[false,true,true,3]"
+        },
+        {
+          "id": "b",
+          "text": "[0,\"yes\",1,1]"
+        },
+        {
+          "id": "c",
+          "text": "[0,\"yes\",2,2]"
+        },
+        {
+          "id": "d",
+          "text": "[0,\"yes\",0,0]"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "論理演算子は常にBooleanを返すわけではなく、右辺の評価も省略されます。",
+        "b": "0はfalsy、\"yes\"はtruthyなので最初の2つでnextは呼ばれません。3つ目だけ呼ばれ、1を返します。",
+        "c": "最初の2つは両方とも短絡します。",
+        "d": "false || next() の右辺は評価されます。"
+      }
+    },
+    {
+      "id": "QUIZ-03-q08",
+      "kind": "multiple",
+      "stem": "既定値の指定を考えます。結果がNumberの9になる式をすべて選んでください。??はnullまたはundefinedだけを既定値の条件にします。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-expressions",
+        "ecma-conversion"
+      ],
+      "testId": "LAB-03-short-circuit",
+      "options": [
+        {
+          "id": "a",
+          "text": "0 || 9"
+        },
+        {
+          "id": "b",
+          "text": "0 ?? 9"
+        },
+        {
+          "id": "c",
+          "text": "null ?? 9"
+        },
+        {
+          "id": "d",
+          "text": "\"\" || 9"
+        }
+      ],
+      "correct": [
+        "a",
+        "c",
+        "d"
+      ],
+      "rationales": {
+        "a": "0はfalsyなので右辺の9を返します。",
+        "b": "0はnullishではないため0を返します。",
+        "c": "nullはnullishなので右辺の9を返します。",
+        "d": "空文字列はfalsyなので9を返します。"
+      }
+    },
+    {
+      "id": "QUIZ-03-q09",
+      "kind": "code",
+      "stem": "NumberのビットAND・OR・XOR・NOTの結果を選んでください。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-expressions",
+        "ecma-conversion"
+      ],
+      "testId": "LAB-03-bits",
+      "code": "\"use strict\";\nconsole.log(JSON.stringify([5 & 3, 5 | 3, 5 ^ 3, ~5]));",
+      "context": "独立したclassic script相当、strict mode。各問題のコードは別々に実行します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "[1,7,6,2]"
+        },
+        {
+          "id": "b",
+          "text": "[7,1,6,-6]"
+        },
+        {
+          "id": "c",
+          "text": "[1,7,4,-5]"
+        },
+        {
+          "id": "d",
+          "text": "[1,7,6,-6]"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "rationales": {
+        "a": "~は3ビットだけでなく32ビット全体を反転するので-6です。",
+        "b": "ANDとORの規則が逆です。",
+        "c": "101 XOR 011は110（6）、~5は-6です。",
+        "d": "101と011のANDは001、ORは111、XORは110。32ビットの~5は-6になります。"
+      }
+    },
+    {
+      "id": "QUIZ-03-q10",
+      "kind": "code",
+      "stem": "シフト量の変換と、符号付き・符号なし右シフトの結果を選んでください。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-expressions",
+        "ecma-conversion"
+      ],
+      "testId": "LAB-03-bits",
+      "code": "\"use strict\";\nconsole.log(JSON.stringify([1 << 33, -8 >> 1, -8 >>> 1]));",
+      "context": "独立したclassic script相当、strict mode。各問題のコードは別々に実行します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "[8589934592,-4,-4]"
+        },
+        {
+          "id": "b",
+          "text": "[2,-4,2147483644]"
+        },
+        {
+          "id": "c",
+          "text": "[2,2147483644,-4]"
+        },
+        {
+          "id": "d",
+          "text": "[0,-4,2147483648]"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "Numberのシフトは32ビットで、33は下位5ビットの1になります。>>>は符号なしです。",
+        "b": "1<<33は1<<1、>>は符号保持、>>>は上位を0で埋めた符号なし結果です。",
+        "c": ">>と>>>の結果を逆にしています。",
+        "d": "33は実効シフト量1であり、-8のビット列を1つ右へずらすと2147483644です。"
+      }
+    },
+    {
+      "id": "QUIZ-03-q11",
+      "kind": "short",
+      "stem": "次の出力を、引用符なしの英小文字で記入してください。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-expressions",
+        "ecma-conversion"
+      ],
+      "code": "\"use strict\";\nconsole.log(typeof null);",
+      "context": "独立したclassic script相当、strict mode。各問題のコードは別々に実行します。",
+      "acceptedAnswers": [
+        "object"
+      ],
+      "normalization": "trim",
+      "explanation": "typeof null は歴史的な仕様により文字列 \"object\" を返します。nullそのものはオブジェクトではなくNull型です。"
+    },
+    {
+      "id": "QUIZ-03-q12",
+      "kind": "code",
+      "stem": "voidとdeleteの処理結果を選んでください。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-expressions",
+        "ecma-conversion"
+      ],
+      "code": "\"use strict\";\nlet n = 0;\nconst a = [7, 8];\nconsole.log(JSON.stringify([String(void ++n), n, delete a[0], a.length, 0 in a]));",
+      "context": "独立したclassic script相当、strict mode。各問題のコードは別々に実行します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "[\"undefined\",0,true,1,false]"
+        },
+        {
+          "id": "b",
+          "text": "[\"1\",1,true,1,false]"
+        },
+        {
+          "id": "c",
+          "text": "[\"undefined\",1,true,2,false]"
+        },
+        {
+          "id": "d",
+          "text": "[\"undefined\",1,false,2,true]"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "voidでも++nは評価されます。配列要素のdeleteはlengthを縮めません。",
+        "b": "voidは評価結果を捨てundefinedを返し、deleteは配列長を維持します。",
+        "c": "++nを評価してからundefined、要素の削除はtrue、lengthは2、インデックス0は存在しません。",
+        "d": "通常の配列要素は削除でき、0 in aはfalseになります。"
+      }
+    },
+    {
+      "id": "QUIZ-03-q13",
+      "kind": "code",
+      "stem": "newとinstanceofによるインスタンス生成・継承判定の結果を選んでください。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-expressions",
+        "ecma-conversion"
+      ],
+      "code": "\"use strict\";\nfunction Box(v) { this.v = v; }\nconst b = new Box(4);\nconsole.log(JSON.stringify([b.v, b instanceof Box, b instanceof Object]));",
+      "context": "独立したclassic script相当、strict mode。各問題のコードは別々に実行します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "[4,true,true]"
+        },
+        {
+          "id": "b",
+          "text": "[4,true,false]"
+        },
+        {
+          "id": "c",
+          "text": "[4,false,true]"
+        },
+        {
+          "id": "d",
+          "text": "[null,false,false]"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "newは新規オブジェクトをthisとしてBoxを呼びます。Box.prototypeからObject.prototypeに続くため両方trueです。",
+        "b": "通常のBoxインスタンスはObject.prototypeもプロトタイプチェーンに持ちます。",
+        "c": "Box.prototypeがチェーンにあるためBoxの判定もtrueです。",
+        "d": "コンストラクターがv=4を設定するのでnullにはなりません。"
+      }
+    },
+    {
+      "id": "QUIZ-03-q14",
+      "kind": "short",
+      "stem": "符号なし右シフトの結果を、半角10進数字で記入してください（カンマなし）。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-expressions",
+        "ecma-conversion"
+      ],
+      "testId": "LAB-03-bits",
+      "code": "\"use strict\";\nconsole.log(String(-1 >>> 0));",
+      "context": "独立したclassic script相当、strict mode。各問題のコードは別々に実行します。",
+      "acceptedAnswers": [
+        "4294967295"
+      ],
+      "normalization": "trim",
+      "explanation": "-1の32ビット表現は全ビット1です。>>>0はシフト量0ですが、符号なし32ビット値として解釈するため2^32−1になります。"
+    },
+    {
+      "id": "QUIZ-03-q15",
+      "kind": "multiple",
+      "stem": "次の不等価比較で true になるものをすべて選んでください。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma-expressions",
+        "ecma-conversion"
+      ],
+      "testId": "LAB-03-conversion",
+      "options": [
+        {
+          "id": "a",
+          "text": "0 != false"
+        },
+        {
+          "id": "b",
+          "text": "0 !== false"
+        },
+        {
+          "id": "c",
+          "text": "\"3\" != 3"
+        },
+        {
+          "id": "d",
+          "text": "\"3\" !== 3"
+        }
+      ],
+      "correct": [
+        "b",
+        "d"
+      ],
+      "rationales": {
+        "a": "緩い等価の変換で0とfalseは等価になり、その否定はfalseです。",
+        "b": "NumberとBooleanは型が異なるため厳密等価ではなく、その否定はtrueです。",
+        "c": "文字列\"3\"を数値3に変換すると等価なのでfalseです。",
+        "d": "StringとNumberは異なる型なので厳密不等価はtrueです。"
+      }
+    }
+  ]
+}
