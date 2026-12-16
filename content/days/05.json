@@ -2,7 +2,7 @@
   "id": "DAY-05",
   "kind": "lesson",
   "title": "組み込みオブジェクト・関数",
-  "status": "draft",
+  "status": "verified",
   "scope": [
     "2.1.1"
   ],
@@ -925,6 +925,11 @@
             "2.1.1-builtins",
             "2.1.1-global-functions"
           ]
+        },
+        {
+          "type": "labLink",
+          "labId": "LAB-05",
+          "text": "関連実験：組み込みオブジェクト・関数（未完成の場合は計画ページを表示）"
         },
         {
           "type": "note",
