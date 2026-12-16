@@ -1,0 +1,178 @@
+{
+  "id": "LAB-07",
+  "kind": "lab",
+  "title": "オブジェクト・プロトタイプ・this",
+  "status": "draft",
+  "scope": [
+    "2.1.1",
+    "2.1.2"
+  ],
+  "prerequisites": [
+    "DAY-07"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-objects",
+      "title": "ECMA-262 (2025) Ordinary and Exotic Objects Behaviours",
+      "url": "https://tc39.es/ecma262/2025/multipage/ordinary-and-exotic-objects-behaviours.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-fundamental",
+      "title": "ECMA-262 (2025) Fundamental Objects",
+      "url": "https://tc39.es/ecma262/2025/multipage/fundamental-objects.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-expressions",
+      "title": "ECMA-262 (2025) ECMAScript Language: Expressions",
+      "url": "https://tc39.es/ecma262/2025/multipage/ecmascript-language-expressions.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-functions",
+      "title": "ECMA-262 (2025) ECMAScript Language: Functions and Classes",
+      "url": "https://tc39.es/ecma262/2025/multipage/ecmascript-language-functions-and-classes.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-context",
+      "title": "ECMA-262 (2025) Executable Code and Execution Contexts",
+      "url": "https://tc39.es/ecma262/2025/multipage/executable-code-and-execution-contexts.html",
+      "checked": "2026-12-16"
+    }
+  ],
+  "examples": [
+    {
+      "id": "LAB-07-prototype",
+      "title": "プロパティ探索と遮蔽を観察する",
+      "context": "新規classic Workerのstrict script。Object.createで作るプロトタイプチェーンと自身のプロパティを区別します。",
+      "requirements": [
+        "最初のcolorがどこから読まれるか予測します。",
+        "child.color = \"green\" を child.other = \"green\" に変更し、探索結果がどう変わるか確認します。",
+        "継承元の色を更新した場合と、自身の色を削除した場合を比較します。"
+      ],
+      "sourceRefs": [
+        "ecma-objects",
+        "ecma-fundamental",
+        "ecma-expressions"
+      ],
+      "expected": {
+        "logLines": [
+          "log: \"inherited\" \"blue\" true false",
+          "log: \"shadow\" \"green\" \"red\" true",
+          "log: \"deleted\" \"red\" false",
+          "log: \"chain\" true"
+        ],
+        "reason": "inはチェーン全体を探索し、Object.hasOwnは自身だけを調べます。子の同名プロパティが親を隠し、deleteで自身のプロパティを消すと親の値が再び見えます。",
+        "alternatives": {
+          "noShadow": [
+            "log: \"inherited\" \"blue\" true false",
+            "log: \"shadow\" \"red\" \"red\" false",
+            "log: \"deleted\" \"red\" false",
+            "log: \"chain\" true"
+          ]
+        }
+      },
+      "mode": "worker",
+      "reset": "停止または初期化でWorkerを破棄します。初期化するとコードとログが元に戻り、実行ごとに独立したWorkerが生成されます。",
+      "source": {
+        "js": "prototype.js"
+      },
+      "test": {
+        "method": "Node vmのclassic scriptで全ログを照合し、Chromiumの隔離Worker実UI・編集・初期化・公開読解UIを検証",
+        "status": "pending"
+      }
+    },
+    {
+      "id": "LAB-07-constructor",
+      "title": "newとプロトタイプの付け替えを比較する",
+      "context": "新規classic Workerのstrict script。通常のコンストラクター関数、newの戻り値、既存インスタンスの内部プロトタイプを観察します。",
+      "requirements": [
+        "newで作られるオブジェクトのxとreadの所有先を予測します。",
+        "return 7 を return { x: 7 } に変更してnewの戻り値を比較します。",
+        "Item.prototypeの付け替え前後のinstanceofを比較します。"
+      ],
+      "sourceRefs": [
+        "ecma-objects",
+        "ecma-fundamental",
+        "ecma-expressions",
+        "ecma-functions"
+      ],
+      "expected": {
+        "logLines": [
+          "log: \"created\" 4 false true",
+          "log: \"return\" 2",
+          "log: \"instanceof\" false true",
+          "log: \"chain\" \"function\" \"undefined\" \"new\""
+        ],
+        "reason": "newは通常関数のプリミティブ戻り値を無視しますが、オブジェクト戻り値を採用します。既存インスタンスの内部プロトタイプは関数のprototypeを付け替えても変わりません。",
+        "alternatives": {
+          "objectReturn": [
+            "log: \"created\" 4 false true",
+            "log: \"return\" 7",
+            "log: \"instanceof\" false true",
+            "log: \"chain\" \"function\" \"undefined\" \"new"
+          ]
+        }
+      },
+      "mode": "worker",
+      "reset": "停止または初期化でWorkerを破棄します。初期化するとコードとログが元に戻り、実行ごとに独立したWorkerが生成されます。",
+      "source": {
+        "js": "constructor.js"
+      },
+      "test": {
+        "method": "Node vmのclassic scriptで全ログを照合し、Chromiumの隔離Worker実UI・編集・初期化・公開読解UIを検証",
+        "status": "pending"
+      }
+    },
+    {
+      "id": "LAB-07-receiver",
+      "title": "通常関数・bind・アロー関数のthisを比較する",
+      "context": "新規classic Workerのstrict script。メソッド呼び出し、単独呼び出し、call/apply/bindとレキシカルthisを比較します。",
+      "requirements": [
+        "readをobjから取り出して呼び出すと何が起きるか予測します。",
+        "boundにcallで別のレシーバーを渡しても値が変わらないことを確認します。",
+        "obj.make内のアローを通常関数function() { return this.n; }に変更し、arrow.call(other)の出力を比較します。"
+      ],
+      "sourceRefs": [
+        "ecma-functions",
+        "ecma-fundamental",
+        "ecma-context",
+        "ecma-expressions"
+      ],
+      "expected": {
+        "logLines": [
+          "log: \"method\" 13 33 33",
+          "log: \"detached\" \"TypeError\"",
+          "log: \"bound\" 13 13",
+          "log: \"arrow\" 10 10"
+        ],
+        "reason": "通常関数は呼び出し時にthisを決定します。bindは通常の呼び出しで使うthisと先頭引数を固定します。アローはmakeのthisを参照するため、call/bindで別のthisを渡しても変化しません。",
+        "alternatives": {
+          "ordinary": [
+            "log: \"method\" 13 33 33",
+            "log: \"detached\" \"TypeError\"",
+            "log: \"bound\" 13 13",
+            "log: \"arrow\" 30 30"
+          ]
+        }
+      },
+      "mode": "worker",
+      "reset": "停止または初期化でWorkerを破棄します。初期化するとコードとログが元に戻り、実行ごとに独立したWorkerが生成されます。",
+      "source": {
+        "js": "receiver.js"
+      },
+      "test": {
+        "method": "Node vmのclassic scriptで全ログを照合し、Chromiumの隔離Worker実UI・編集・初期化・公開読解UIを検証",
+        "status": "pending"
+      }
+    }
+  ]
+}
