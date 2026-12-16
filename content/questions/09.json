@@ -1,0 +1,625 @@
+{
+  "id": "QUIZ-09",
+  "kind": "quiz",
+  "title": "Promise・非同期処理",
+  "status": "verified",
+  "scope": [
+    "2.1.2",
+    "2.2.3"
+  ],
+  "prerequisites": [
+    "DAY-09",
+    "LAB-09"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-promise",
+      "title": "ECMA-262 (2025) §27.2 Promise Objects",
+      "url": "https://tc39.es/ecma262/2025/multipage/control-abstraction-objects.html#sec-promise-objects",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "html-loop",
+      "title": "WHATWG HTML Standard: Event loops",
+      "url": "https://html.spec.whatwg.org/multipage/webappapis.html#event-loops",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "html-timer",
+      "title": "WHATWG HTML Standard: Timers and microtask queuing",
+      "url": "https://html.spec.whatwg.org/multipage/timers-and-user-prompts.html",
+      "checked": "2026-12-16"
+    }
+  ],
+  "questions": [
+    {
+      "id": "QUIZ-09-q01",
+      "kind": "code",
+      "stem": "executorの実行時点とthenの反応を区別して、出力順を選んでください。",
+      "scope": [
+        "2.1.2"
+      ],
+      "sourceIds": [
+        "ecma-promise"
+      ],
+      "testId": "LAB-09-resolve",
+      "code": "\"use strict\";\nconsole.log('A');\nconst p = new Promise(resolve => { console.log('B'); resolve(4); });\np.then(v => console.log(String(v)));\nconsole.log('C');",
+      "context": "独立したブラウザclassic script、strict mode。各問を別々に実行し、console.logの出力を順に読みます。",
+      "options": [
+        {
+          "id": "a",
+          "text": "A → B → 4 → C"
+        },
+        {
+          "id": "b",
+          "text": "A → B → C → 4"
+        },
+        {
+          "id": "c",
+          "text": "A → C → B → 4"
+        },
+        {
+          "id": "d",
+          "text": "B → A → C → 4"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "thenは同期実行されません。",
+        "b": "executorは生成時に同期実行され、thenの反応は現在の同期処理の後です。",
+        "c": "executorはCより先に実行されます。",
+        "d": "AはPromise生成より前に出力されます。"
+      }
+    },
+    {
+      "id": "QUIZ-09-q02",
+      "kind": "code",
+      "stem": "resolveに未確定のPromiseを渡した場合、後からrejectを呼ぶとどうなりますか。出力順を選んでください。",
+      "scope": [
+        "2.1.2"
+      ],
+      "sourceIds": [
+        "ecma-promise"
+      ],
+      "testId": "LAB-09-resolve",
+      "code": "\"use strict\";\nlet finish;\nconst inner = new Promise(r => { finish = r; });\nconst outer = new Promise((resolve, reject) => { resolve(inner); reject('bad'); });\nouter.then(v => console.log(v), e => console.log(e));\nconsole.log('waiting');\nfinish('ok');",
+      "context": "独立したブラウザclassic script、strict mode。各問を別々に実行し、console.logの出力を順に読みます。",
+      "options": [
+        {
+          "id": "a",
+          "text": "bad → waiting"
+        },
+        {
+          "id": "b",
+          "text": "waiting → bad"
+        },
+        {
+          "id": "c",
+          "text": "waiting → ok"
+        },
+        {
+          "id": "d",
+          "text": "ok → waiting"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "最初のresolveで結果の委譲が決まり、rejectは無視されます。",
+        "b": "後続のrejectは有効になりません。",
+        "c": "outerはinnerの結果を採用し、thenは同期処理終了後にokを受け取ります。",
+        "d": "thenは同期処理に割り込みません。"
+      }
+    },
+    {
+      "id": "QUIZ-09-q03",
+      "kind": "code",
+      "stem": "Promiseの状態と戻り値を追ってください。",
+      "scope": [
+        "2.1.2"
+      ],
+      "sourceIds": [
+        "ecma-promise"
+      ],
+      "testId": "LAB-09-chain",
+      "code": "\"use strict\";\nconst p = Promise.resolve(6);\nconst q = p.then(v => v / 2);\nconsole.log(String(p === q));\nq.then(v => console.log(String(v)));",
+      "context": "独立したブラウザclassic script、strict mode。各問を別々に実行し、console.logの出力を順に読みます。",
+      "options": [
+        {
+          "id": "a",
+          "text": "true → 3"
+        },
+        {
+          "id": "b",
+          "text": "false → 6"
+        },
+        {
+          "id": "c",
+          "text": "true → 6"
+        },
+        {
+          "id": "d",
+          "text": "false → 3"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "rationales": {
+        "a": "thenは別のPromiseを返します。",
+        "b": "qの履行値はハンドラーの戻り値3です。",
+        "c": "別のPromiseで、履行値も3です。",
+        "d": "pとqは別のオブジェクトで、qには3が渡ります。"
+      }
+    },
+    {
+      "id": "QUIZ-09-q04",
+      "kind": "code",
+      "stem": "波括弧付きのアロー関数でreturnを省略しました。次の出力を選んでください。",
+      "scope": [
+        "2.1.2"
+      ],
+      "sourceIds": [
+        "ecma-promise"
+      ],
+      "testId": "LAB-09-chain",
+      "code": "\"use strict\";\nPromise.resolve(5).then(v => { v + 2; }).then(v => console.log(String(v)));",
+      "context": "独立したブラウザclassic script、strict mode。各問を別々に実行し、console.logの出力を順に読みます。",
+      "options": [
+        {
+          "id": "a",
+          "text": "undefined"
+        },
+        {
+          "id": "b",
+          "text": "7"
+        },
+        {
+          "id": "c",
+          "text": "5"
+        },
+        {
+          "id": "d",
+          "text": "null"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "値を返さない関数の戻り値はundefinedで、次のPromiseはその値で履行されます。",
+        "b": "計算した7はreturnされていません。",
+        "c": "成功ハンドラーが実行されたため元の値をそのまま渡す規則は適用されません。",
+        "d": "undefinedとnullは異なる値です。"
+      }
+    },
+    {
+      "id": "QUIZ-09-q05",
+      "kind": "code",
+      "stem": "thenで投げた例外がcatchで処理された後の出力を選んでください。",
+      "scope": [
+        "2.1.2"
+      ],
+      "sourceIds": [
+        "ecma-promise"
+      ],
+      "testId": "LAB-09-chain",
+      "code": "\"use strict\";\nPromise.resolve(1)\n .then(() => { throw new Error('X'); })\n .then(() => console.log('skip'))\n .catch(e => { console.log(e.message); return 8; })\n .then(v => console.log(String(v)));",
+      "context": "独立したブラウザclassic script、strict mode。各問を別々に実行し、console.logの出力を順に読みます。",
+      "options": [
+        {
+          "id": "a",
+          "text": "skip → X → 8"
+        },
+        {
+          "id": "b",
+          "text": "X → 8"
+        },
+        {
+          "id": "c",
+          "text": "X"
+        },
+        {
+          "id": "d",
+          "text": "8 → X"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "拒否時は成功ハンドラーskipを実行しません。",
+        "b": "throwで拒否に変わり、catchが8を返すので後続は履行に戻ります。",
+        "c": "catchの正常な戻り値は次のthenに渡ります。",
+        "d": "catchのログが先です。"
+      }
+    },
+    {
+      "id": "QUIZ-09-q06",
+      "kind": "code",
+      "stem": "同じthenの第2引数と、そのthenの後ろのcatchの違いを確認します。出力を選んでください。",
+      "scope": [
+        "2.1.2"
+      ],
+      "sourceIds": [
+        "ecma-promise"
+      ],
+      "testId": "LAB-09-chain",
+      "code": "\"use strict\";\nPromise.resolve('ok')\n .then(() => { throw new Error('late'); }, () => console.log('same'))\n .catch(e => console.log(e.message));",
+      "context": "独立したブラウザclassic script、strict mode。各問を別々に実行し、console.logの出力を順に読みます。",
+      "options": [
+        {
+          "id": "a",
+          "text": "same"
+        },
+        {
+          "id": "b",
+          "text": "same → late"
+        },
+        {
+          "id": "c",
+          "text": "late"
+        },
+        {
+          "id": "d",
+          "text": "ok"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "第2引数は元のPromiseの拒否に対する処理です。",
+        "b": "元のPromiseは履行済みなのでsameは実行されません。",
+        "c": "成功ハンドラーが投げた例外はthenが返したPromiseを拒否し、後段のcatchが受け取ります。",
+        "d": "okを出力する処理はありません。"
+      }
+    },
+    {
+      "id": "QUIZ-09-q07",
+      "kind": "code",
+      "stem": "finallyが通常の値を返した場合の出力を選んでください。",
+      "scope": [
+        "2.1.2"
+      ],
+      "sourceIds": [
+        "ecma-promise"
+      ],
+      "testId": "LAB-09-chain",
+      "code": "\"use strict\";\nPromise.resolve('data')\n .finally(() => { console.log('close'); return 'other'; })\n .then(v => console.log(v));",
+      "context": "独立したブラウザclassic script、strict mode。各問を別々に実行し、console.logの出力を順に読みます。",
+      "options": [
+        {
+          "id": "a",
+          "text": "other → close"
+        },
+        {
+          "id": "b",
+          "text": "data → close"
+        },
+        {
+          "id": "c",
+          "text": "close → other"
+        },
+        {
+          "id": "d",
+          "text": "close → data"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "rationales": {
+        "a": "finallyの正常な戻り値は元の結果を置き換えません。",
+        "b": "finallyの完了後に次のthenが動きます。",
+        "c": "otherは後段の履行値になりません。",
+        "d": "finallyはcloseを出力して正常完了し、元の履行値dataを伝えます。"
+      }
+    },
+    {
+      "id": "QUIZ-09-q08",
+      "kind": "code",
+      "stem": "finally自体が失敗した場合、元の拒否理由はどうなりますか。",
+      "scope": [
+        "2.1.2"
+      ],
+      "sourceIds": [
+        "ecma-promise"
+      ],
+      "testId": "LAB-09-chain",
+      "code": "\"use strict\";\nPromise.reject('original')\n .finally(() => Promise.reject('cleanup'))\n .catch(e => console.log(e));",
+      "context": "独立したブラウザclassic script、strict mode。各問を別々に実行し、console.logの出力を順に読みます。",
+      "options": [
+        {
+          "id": "a",
+          "text": "cleanup"
+        },
+        {
+          "id": "b",
+          "text": "original"
+        },
+        {
+          "id": "c",
+          "text": "undefined"
+        },
+        {
+          "id": "d",
+          "text": "original → cleanup"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "finallyが拒否するPromiseを返すと、後段は新しい拒否理由cleanupで拒否されます。",
+        "b": "finallyの正常完了ならoriginalを引き継ぎますが、今回は失敗です。",
+        "c": "拒否理由は文字列cleanupです。",
+        "d": "catchは一度しか実行されません。"
+      }
+    },
+    {
+      "id": "QUIZ-09-q09",
+      "kind": "code",
+      "stem": "タイマーの待ち時間が0の場合も含めて、出力順を選んでください。",
+      "scope": [
+        "2.1.2",
+        "2.2.3"
+      ],
+      "sourceIds": [
+        "ecma-promise",
+        "html-loop",
+        "html-timer"
+      ],
+      "testId": "LAB-09-loop",
+      "code": "\"use strict\";\nconsole.log('first');\nsetTimeout(() => console.log('T'), 0);\nPromise.resolve().then(() => console.log('P'));\nconsole.log('last');",
+      "context": "独立したブラウザclassic script、strict mode。各問を別々に実行し、console.logの出力を順に読みます。",
+      "options": [
+        {
+          "id": "a",
+          "text": "first → T → P → last"
+        },
+        {
+          "id": "b",
+          "text": "first → last → P → T"
+        },
+        {
+          "id": "c",
+          "text": "first → last → T → P"
+        },
+        {
+          "id": "d",
+          "text": "first → P → last → T"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "タイマーは現在の処理を中断しません。",
+        "b": "同期処理が完了した後にPromise反応を処理し、次のタイマータスクが実行されます。",
+        "c": "この場合、登録済みのマイクロタスクが先です。",
+        "d": "thenは現在の同期処理に割り込みません。"
+      }
+    },
+    {
+      "id": "QUIZ-09-q10",
+      "kind": "code",
+      "stem": "マイクロタスクの実行中に新しいマイクロタスクを追加しました。出力順を選んでください。",
+      "scope": [
+        "2.1.2",
+        "2.2.3"
+      ],
+      "sourceIds": [
+        "ecma-promise",
+        "html-loop",
+        "html-timer"
+      ],
+      "testId": "LAB-09-loop",
+      "code": "\"use strict\";\nqueueMicrotask(() => { console.log('A'); queueMicrotask(() => console.log('C')); });\nPromise.resolve().then(() => console.log('B'));\nconsole.log('S');",
+      "context": "独立したブラウザclassic script、strict mode。各問を別々に実行し、console.logの出力を順に読みます。",
+      "options": [
+        {
+          "id": "a",
+          "text": "S → C → A → B"
+        },
+        {
+          "id": "b",
+          "text": "A → C → B → S"
+        },
+        {
+          "id": "c",
+          "text": "S → A → B → C"
+        },
+        {
+          "id": "d",
+          "text": "S → B → A → C"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "CはAの実行時に初めて登録されます。",
+        "b": "同期処理Sが先です。",
+        "c": "AがCをキュー末尾に追加するため、先に登録済みのBが先に動きます。",
+        "d": "AはBより先に登録されています。"
+      }
+    },
+    {
+      "id": "QUIZ-09-q11",
+      "kind": "code",
+      "stem": "タイマーの中でPromiseを履行する場合、出力順を選んでください。",
+      "scope": [
+        "2.1.2",
+        "2.2.3"
+      ],
+      "sourceIds": [
+        "ecma-promise",
+        "html-loop",
+        "html-timer"
+      ],
+      "testId": "LAB-09-loop",
+      "code": "\"use strict\";\nlet finish;\nconst p = new Promise(r => { finish = r; });\np.then(v => console.log(v));\nsetTimeout(() => { console.log('timer'); finish('done'); console.log('end timer'); }, 0);\nconsole.log('sync');",
+      "context": "独立したブラウザclassic script、strict mode。各問を別々に実行し、console.logの出力を順に読みます。",
+      "options": [
+        {
+          "id": "a",
+          "text": "sync → done → timer → end timer"
+        },
+        {
+          "id": "b",
+          "text": "sync → timer → done → end timer"
+        },
+        {
+          "id": "c",
+          "text": "timer → sync → end timer → done"
+        },
+        {
+          "id": "d",
+          "text": "sync → timer → end timer → done"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "rationales": {
+        "a": "pendingのPromiseはまだ反応を実行できません。",
+        "b": "resolveの呼び出し直後にthenが割り込むことはありません。",
+        "c": "現在の同期処理はタイマーより先です。",
+        "d": "タイマータスク内の同期処理が終了した後、履行反応が実行されます。"
+      }
+    },
+    {
+      "id": "QUIZ-09-q12",
+      "kind": "code",
+      "stem": "登録したタイマーの解除と繰り返し処理を追ってください。",
+      "scope": [
+        "2.2.3"
+      ],
+      "sourceIds": [
+        "html-timer"
+      ],
+      "testId": "LAB-09-timers",
+      "code": "\"use strict\";\nconst id = setTimeout(() => console.log('lost'), 0);\nclearTimeout(id);\nlet n = 0;\nconst repeat = setInterval(() => { console.log(String(++n)); if (n === 2) clearInterval(repeat); }, 0);",
+      "context": "独立したブラウザclassic script、strict mode。各問を別々に実行し、console.logの出力を順に読みます。",
+      "options": [
+        {
+          "id": "a",
+          "text": "1 → 2"
+        },
+        {
+          "id": "b",
+          "text": "lost → 1 → 2"
+        },
+        {
+          "id": "c",
+          "text": "1"
+        },
+        {
+          "id": "d",
+          "text": "1 → 2 → 3"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "最初のタイマーは未実行のうちに解除され、2回目の繰り返し処理でintervalも解除されます。",
+        "b": "clearTimeoutでlostは実行されません。",
+        "c": "nが2に達するまで繰り返します。",
+        "d": "2回目に解除するので3回目は実行されません。"
+      }
+    },
+    {
+      "id": "QUIZ-09-q13",
+      "kind": "short",
+      "stem": "次のコードの出力を、引用符なしの英小文字で記入してください。",
+      "scope": [
+        "2.1.2"
+      ],
+      "sourceIds": [
+        "ecma-promise"
+      ],
+      "testId": "LAB-09-chain",
+      "code": "\"use strict\";\nPromise.reject('bad').catch(() => 'recovered').then(v => console.log(v));",
+      "context": "独立したブラウザclassic script、strict mode。各問を別々に実行し、console.logの出力を順に読みます。",
+      "acceptedAnswers": [
+        "recovered"
+      ],
+      "normalization": "trim",
+      "explanation": "catchが通常の文字列recoveredを返すため、後続のthenはその値を受け取ります。前後の空白のみ許容します。"
+    },
+    {
+      "id": "QUIZ-09-q14",
+      "kind": "short",
+      "stem": "このコードの最後に出力される値を、10進数で入力してください。",
+      "scope": [
+        "2.1.2"
+      ],
+      "sourceIds": [
+        "ecma-promise"
+      ],
+      "testId": "LAB-09-chain",
+      "code": "\"use strict\";\nPromise.resolve(4).then(v => v + 2).then(v => v * 3).then(v => console.log(String(v)));",
+      "context": "独立したブラウザclassic script、strict mode。各問を別々に実行し、console.logの出力を順に読みます。",
+      "acceptedAnswers": [
+        "18",
+        "+18"
+      ],
+      "normalization": "trim",
+      "explanation": "4に2を足して6、次に3倍して18です。数値として同じ+18も受理します。前後空白のみ除去します。"
+    },
+    {
+      "id": "QUIZ-09-q15",
+      "kind": "multiple",
+      "stem": "以下のコードで実際に出力される文字列をすべて選んでください（順序ではなく集合を問います）。",
+      "scope": [
+        "2.1.2"
+      ],
+      "sourceIds": [
+        "ecma-promise"
+      ],
+      "testId": "LAB-09-chain",
+      "code": "\"use strict\";\nPromise.reject('bad')\n .then(() => console.log('success'))\n .catch(() => { console.log('caught'); return 1; })\n .finally(() => console.log('cleanup'))\n .then(() => console.log('next'));",
+      "context": "独立したブラウザclassic script、strict mode。各問を別々に実行し、console.logの出力を順に読みます。",
+      "options": [
+        {
+          "id": "a",
+          "text": "success"
+        },
+        {
+          "id": "b",
+          "text": "caught"
+        },
+        {
+          "id": "c",
+          "text": "cleanup"
+        },
+        {
+          "id": "d",
+          "text": "next"
+        }
+      ],
+      "correct": [
+        "b",
+        "c",
+        "d"
+      ],
+      "rationales": {
+        "a": "元のPromiseは拒否済みなので成功ハンドラーを飛ばします。",
+        "b": "catchが拒否を処理して出力します。",
+        "c": "catchが正常終了してもfinallyは実行されます。",
+        "d": "catchが1を返しfinallyも正常完了するので後段の成功ハンドラーが動きます。"
+      }
+    }
+  ]
+}
