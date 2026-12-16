@@ -1,0 +1,554 @@
+{
+  "id": "DAY-06",
+  "kind": "lesson",
+  "title": "関数・スコープ・クロージャ",
+  "status": "verified",
+  "scope": [
+    "2.1.1",
+    "2.1.2"
+  ],
+  "prerequisites": [
+    "DAY-02",
+    "DAY-03",
+    "DAY-04",
+    "DAY-05"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-context",
+      "title": "ECMA-262 (2025) §9 Executable Code and Execution Contexts",
+      "url": "https://tc39.es/ecma262/2025/multipage/executable-code-and-execution-contexts.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-functions",
+      "title": "ECMA-262 (2025) §15 ECMAScript Language: Functions and Classes",
+      "url": "https://tc39.es/ecma262/2025/multipage/ecmascript-language-functions-and-classes.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-statements",
+      "title": "ECMA-262 (2025) §14 Statements and Declarations",
+      "url": "https://tc39.es/ecma262/2025/multipage/ecmascript-language-statements-and-declarations.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-fundamental",
+      "title": "ECMA-262 (2025) §20 Fundamental Objects",
+      "url": "https://tc39.es/ecma262/2025/multipage/fundamental-objects.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-memory",
+      "title": "ECMA-262 (2025) §10 Managing Memory",
+      "url": "https://tc39.es/ecma262/2025/multipage/managing-memory.html",
+      "checked": "2026-12-16"
+    }
+  ],
+  "sections": [
+    {
+      "id": "DAY-06-s1",
+      "title": "関数は値として扱える",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "関数は処理をまとめた呼び出し可能なオブジェクトです。仮引数は関数内で使う名前、実引数は呼び出すときに渡す値です。return は呼び出し元へ値を返して処理を終えます。明示的に値を返さなければ undefined です。関数宣言、関数式、匿名関数は、関数を生成して名前や変数に結び付ける方法が異なります。",
+          "scopeDetailIds": [
+            "2.1.1-function"
+          ],
+          "sourceIds": [
+            "ecma-functions",
+            "ecma-fundamental"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "形式",
+            "例",
+            "特徴"
+          ],
+          "rows": [
+            [
+              "関数宣言",
+              "function f(x) { return x; }",
+              "本体実行前に関数が用意される"
+            ],
+            [
+              "関数式",
+              "const f = function(x) { return x; };",
+              "式を評価して関数を得る"
+            ],
+            [
+              "名前付き関数式",
+              "const f = function inner() {};",
+              "inner は関数内で参照できる"
+            ]
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "各例は独立した関数本体として実行します。冒頭の strict 指令の有無に注目してください。",
+          "code": "\"use strict\";\nfunction double(n) { return n * 2; }\nconst f = function(n) { return n + 1; };\nfunction noReturn() { 42; }\nconst alias = double;\nconsole.log(double(3), f(3), typeof alias);\nconsole.log(alias === double, String(noReturn()));",
+          "scopeDetailIds": [
+            "2.1.1-function"
+          ],
+          "sourceIds": [
+            "ecma-functions",
+            "ecma-fundamental"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "実行結果は 6, 4, function／true, undefined です。alias と double は同じ関数オブジェクトを参照します。return のない関数は最後の式の値を自動的には返しません。"
+        }
+      ]
+    },
+    {
+      "id": "DAY-06-s2",
+      "title": "巻き上げ：宣言と代入を分けて考える",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "巻き上げ（hoisting）はソースコードが物理的に移動することではありません。関数本体の実行前に宣言に対応する名前の束縛が準備されます。通常の関数本体直下の関数宣言は関数オブジェクトで初期化され、var は原則として undefined で初期化されます。var に書いた代入は文の実行時に行われます。関数式を代入する前に var の値を呼ぶと、undefined を呼び出すため TypeError になります。",
+          "scopeDetailIds": [
+            "2.1.1-function",
+            "2.1.2-bindings"
+          ],
+          "sourceIds": [
+            "ecma-context",
+            "ecma-functions",
+            "ecma-statements"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "各例は独立した関数本体として実行します。冒頭の strict 指令の有無に注目してください。",
+          "code": "\"use strict\";\nconsole.log(declared());\nconsole.log(String(expr));\ntry { expr(); } catch (e) { console.log(e.name); }\nfunction declared() { return 7; }\nvar expr = function() { return 8; };\nconsole.log(expr());",
+          "scopeDetailIds": [
+            "2.1.1-function",
+            "2.1.2-bindings"
+          ],
+          "sourceIds": [
+            "ecma-context",
+            "ecma-functions",
+            "ecma-statements"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "実行結果は順に 7、undefined、TypeError、8 です。declared は呼び出し前に初期化されますが、expr の代入は後です。var を let に変えると、初期化前の参照は ReferenceError になります。"
+        }
+      ]
+    },
+    {
+      "id": "DAY-06-s3",
+      "title": "ブロックスコープとTDZ",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "スコープは名前を参照できる範囲です。var は通常、関数全体またはスクリプトのグローバル範囲を持ち、let と const はブロック（波括弧で囲った文の範囲）にも従います。let/const の束縛はブロックに入ると作られますが、宣言を評価するまでは未初期化です。この区間を TDZ（Temporal Dead Zone、一時的デッドゾーン）と呼び、typeof でも参照すれば ReferenceError になります。外側に同名変数があっても未初期化の内側の束縛を飛ばしてはくれません。",
+          "scopeDetailIds": [
+            "2.1.2-bindings",
+            "2.1.1-scope"
+          ],
+          "sourceIds": [
+            "ecma-context",
+            "ecma-statements"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "宣言",
+            "範囲（通常）",
+            "初期化前の参照",
+            "再代入"
+          ],
+          "rows": [
+            [
+              "var",
+              "関数",
+              "undefined",
+              "可"
+            ],
+            [
+              "let",
+              "ブロック",
+              "ReferenceError",
+              "可"
+            ],
+            [
+              "const",
+              "ブロック",
+              "ReferenceError",
+              "不可"
+            ]
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "各例は独立した関数本体として実行します。冒頭の strict 指令の有無に注目してください。",
+          "code": "\"use strict\";\nlet value = 10;\n{\n  try { console.log(typeof value); } catch (e) { console.log(e.name); }\n  let value = 20;\n  var visible = 30;\n  console.log(value);\n}\nconsole.log(value, visible);\nconsole.log(typeof neverDeclared);",
+          "scopeDetailIds": [
+            "2.1.2-bindings",
+            "2.1.1-scope"
+          ],
+          "sourceIds": [
+            "ecma-context",
+            "ecma-statements"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "実行結果は ReferenceError、20、10 と 30、undefined です。内側の value は宣言まで未初期化です。visible は関数スコープなので外からも読めます。最後は未宣言名への typeof の特例です。"
+        }
+      ]
+    },
+    {
+      "id": "DAY-06-s4",
+      "title": "レキシカルスコープと名前探索",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "名前を解決する際は現在の環境から外側の環境へ順に探索します。このつながりをスコープチェーンと呼びます。通常の関数の外側の環境は呼び出した場所ではなく、関数を定義した場所に基づいて決まります（レキシカルスコープ）。同名の内側の束縛が外側を隠すことをシャドーイングと呼びます。",
+          "scopeDetailIds": [
+            "2.1.1-scope"
+          ],
+          "sourceIds": [
+            "ecma-context",
+            "ecma-functions"
+          ]
+        },
+        {
+          "type": "diagram",
+          "text": "read の環境 → 定義元の環境 (label = outer)\ncall の環境 (label = caller) → 定義元の環境\nread の名前探索は call の環境を経由しない",
+          "alt": "read と call は共通の外側環境を参照するが、read から call のローカル変数は探索されない。"
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "各例は独立した関数本体として実行します。冒頭の strict 指令の有無に注目してください。",
+          "code": "\"use strict\";\nconst label = \"outer\";\nfunction read() { return label; }\nfunction call() {\n  const label = \"caller\";\n  return read();\n}\nconsole.log(call());\n{\n  const label = \"block\";\n  console.log(label, read());\n}",
+          "scopeDetailIds": [
+            "2.1.1-scope"
+          ],
+          "sourceIds": [
+            "ecma-context",
+            "ecma-functions"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "実行結果は outer、次に block と outer です。read の名前探索は、呼び出し元の call やブロックのローカル変数を見に行きません。"
+        }
+      ]
+    },
+    {
+      "id": "DAY-06-s5",
+      "title": "クロージャ：呼び出し後も束縛を参照する",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "クロージャとは関数が生成時のレキシカル環境を参照し続ける仕組みです。外側の関数が終了しても、返された関数から必要な束縛に到達できます。値の固定コピーを保存するのではなく、束縛を参照するため、同じ環境を共有する関数による変更も観測できます。外側の関数を別々に呼ぶと独立した環境が生成されます。",
+          "scopeDetailIds": [
+            "2.1.1-scope",
+            "2.1.1-function"
+          ],
+          "sourceIds": [
+            "ecma-context",
+            "ecma-functions"
+          ]
+        },
+        {
+          "type": "diagram",
+          "text": "a → 関数A → counter の環境A (n)\nb → 関数B → counter の環境B (n)\nA と B の n は別の束縛",
+          "alt": "counter の呼び出しごとに異なる環境が生成され、返された関数がそれぞれ参照する。"
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "各例は独立した関数本体として実行します。冒頭の strict 指令の有無に注目してください。",
+          "code": "\"use strict\";\nfunction counter() {\n  let n = 0;\n  return function() { n += 1; return n; };\n}\nconst a = counter();\nconst b = counter();\nconsole.log(a(), a(), b(), a());\nconsole.log(b());",
+          "scopeDetailIds": [
+            "2.1.1-scope",
+            "2.1.1-function"
+          ],
+          "sourceIds": [
+            "ecma-context",
+            "ecma-functions"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "実行結果は 1, 2, 1, 3／2 です。a の3回の呼び出しと b の2回の呼び出しは別々に n を変更します。"
+        }
+      ]
+    },
+    {
+      "id": "DAY-06-s6",
+      "title": "ループとクロージャ：var と let の違い",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "for の初期化部に var を使うと、ここで生成される関数は同じ i を参照します。let を使う通常の for ループでは反復ごとの束縛が用意されます。関数を配列に保存した時点では戻り値は計算されません。ループ終了後に呼び出したとき、関数が参照する束縛の現在値を読みます。",
+          "scopeDetailIds": [
+            "2.1.1-scope",
+            "2.1.2-bindings"
+          ],
+          "sourceIds": [
+            "ecma-context",
+            "ecma-statements"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "条件変更：var のループ内で let snapshot = i; として snapshot を返す関数を作ると、ブロックごとの束縛を利用できます。"
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "各例は独立した関数本体として実行します。冒頭の strict 指令の有無に注目してください。",
+          "code": "\"use strict\";\nconst a = [], b = [];\nfor (var i = 0; i < 3; i++) a.push(function() { return i; });\nfor (let j = 0; j < 3; j++) b.push(function() { return j; });\nconsole.log(a.map(function(f) { return f(); }).join(\",\"));\nconsole.log(b.map(function(f) { return f(); }).join(\",\"));",
+          "scopeDetailIds": [
+            "2.1.1-scope",
+            "2.1.2-bindings"
+          ],
+          "sourceIds": [
+            "ecma-context",
+            "ecma-statements"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "実行結果は 3,3,3 と 0,1,2 です。var の i はループが終了した時点で 3、let の j は各反復の環境に残った 0、1、2 です。map は配列の各要素に関数を適用して結果の配列を作ります。"
+        }
+      ]
+    },
+    {
+      "id": "DAY-06-s7",
+      "title": "グローバルオブジェクトとグローバル変数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "グローバルオブジェクトは実行環境全体の組み込み機能などを持つオブジェクトです。globalThis は環境のグローバル this 値を参照し、通常のブラウザのページでは window と同じ値です。新しい名前をグローバルな classic script の最上位で var 宣言すると通常グローバルオブジェクトのプロパティにもなりますが、let/const はなりません。module の最上位宣言はモジュール内に属します。以下は関数本体の例なので var はローカルであり、グローバル script の例とは区別してください。",
+          "scopeDetailIds": [
+            "2.1.1-scope",
+            "2.1.2-bindings"
+          ],
+          "sourceIds": [
+            "ecma-context",
+            "ecma-fundamental"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "場所",
+            "var",
+            "let / const"
+          ],
+          "rows": [
+            [
+              "classic script 最上位",
+              "通常グローバルプロパティにもなる",
+              "グローバルの宣言的束縛"
+            ],
+            [
+              "module 最上位",
+              "モジュール内",
+              "モジュール内"
+            ],
+            [
+              "関数本体",
+              "関数内",
+              "宣言位置のブロック内"
+            ]
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "各例は独立した関数本体として実行します。冒頭の strict 指令の有無に注目してください。",
+          "code": "\"use strict\";\nvar day06LocalOnly = 1;\nconsole.log(day06LocalOnly, Object.hasOwn(globalThis, \"day06LocalOnly\"));\nconsole.log(typeof globalThis, typeof globalThis.Math);",
+          "scopeDetailIds": [
+            "2.1.1-scope",
+            "2.1.2-bindings"
+          ],
+          "sourceIds": [
+            "ecma-context",
+            "ecma-fundamental"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "実行結果は 1 と false、object と object です。関数内の var はグローバルプロパティを作りません。新規HTMLファイルの通常の script 要素内で var day06Global = 1; let day06Lexical = 2; を宣言すると、Object.hasOwn(window, \"day06Global\") は true、Object.hasOwn(window, \"day06Lexical\") は false です。type=\"module\" の script で新規名を同様に宣言すると両方 false です。"
+        }
+      ]
+    },
+    {
+      "id": "DAY-06-s8",
+      "title": "strict mode と sloppy mode",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "strict mode（厳格モード）は、誤りや曖昧な処理の一部を例外として扱う規則です。classic script または通常関数本体の先頭の指令プロローグに \"use strict\" と書いて有効にできます。module や class 本体は厳格モードです。通常の非厳格コード（sloppy mode）では単純な未宣言名への代入がグローバルプロパティを作る場合がありますが、strict mode では ReferenceError です。以下は書き換え不能なプロパティへの代入を比較します。",
+          "scopeDetailIds": [
+            "2.1.1-strict"
+          ],
+          "sourceIds": [
+            "ecma-functions",
+            "ecma-statements",
+            "ecma-context",
+            "ecma-fundamental"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "各例は独立した関数本体として実行します。冒頭の strict 指令の有無に注目してください。",
+          "code": "const obj = Object.freeze({x: 1});\nfunction sloppy(o) { o.x = 2; return o.x; }\nfunction strict(o) { \"use strict\"; o.x = 2; }\nconsole.log(sloppy(obj));\ntry { strict(obj); } catch (e) { console.log(e.name); }",
+          "scopeDetailIds": [
+            "2.1.1-strict"
+          ],
+          "sourceIds": [
+            "ecma-functions",
+            "ecma-statements",
+            "ecma-context",
+            "ecma-fundamental"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "実行結果は 1、TypeError です。Object.freeze により x は書き換え不能です。非厳格コードでは代入が無視され、厳格コードでは例外になります。"
+        }
+      ]
+    },
+    {
+      "id": "DAY-06-s9",
+      "title": "旧構文 with と名前解決",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "with 文は指定したオブジェクトのプロパティを一時的に名前探索の候補に加える旧構文です。プロパティの有無によって参照先が変化し、コードを読みづらくします。strict mode では構文エラーになるため、新規コードでは明示的なプロパティ参照や分割代入を使います。下の例は非厳格の関数本体として実行し、strict の構文エラーは Function コンストラクターによる解析時に捕捉します。任意入力のコード評価は行いません。",
+          "scopeDetailIds": [
+            "2.1.1-strict",
+            "2.1.1-scope"
+          ],
+          "sourceIds": [
+            "ecma-context",
+            "ecma-statements",
+            "ecma-fundamental"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "各例は独立した関数本体として実行します。冒頭の strict 指令の有無に注目してください。",
+          "code": "const x = 1;\nconst box = {x: 2};\nwith (box) { console.log(x); }\nconsole.log(x);\ntry { new Function('\"use strict\"; with ({}) {}'); } catch (e) { console.log(e.name); }\nconsole.log(box.x);",
+          "scopeDetailIds": [
+            "2.1.1-strict",
+            "2.1.1-scope"
+          ],
+          "sourceIds": [
+            "ecma-context",
+            "ecma-statements",
+            "ecma-fundamental"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "実行結果は 2、1、SyntaxError、2 です。with の内側だけ box.x が x の探索候補になります。box に x がなければ外側の x を読みます。厳格コードでは with を含むコードが実行前の解析段階で拒否されます。"
+        }
+      ]
+    },
+    {
+      "id": "DAY-06-s10",
+      "title": "ガーベージコレクションと参照の寿命",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "ガーベージコレクション（GC）は不要になったメモリを実行環境が回収する仕組みです。外側の関数が終了しただけでは、クロージャから到達可能な値が不要になったとは限りません。参照を保持する関数も不要になると、その環境に他から到達できなければ回収対象になり得ます。ただし回収時点や実装内部の保持方法はプログラムから確定できません。以下は参照の共有を確認する例であり、GC の発生を測定するものではありません。",
+          "scopeDetailIds": [
+            "2.1.1-scope"
+          ],
+          "sourceIds": [
+            "ecma-context",
+            "ecma-functions",
+            "ecma-memory"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "各例は独立した関数本体として実行します。冒頭の strict 指令の有無に注目してください。",
+          "code": "\"use strict\";\nfunction make() {\n  const data = {count: 0};\n  return {inc: function() { data.count++; }, read: function() { return data.count; }};\n}\nlet pair = make();\nconst read = pair.read;\npair.inc();\npair = null;\nconsole.log(read());",
+          "scopeDetailIds": [
+            "2.1.1-scope"
+          ],
+          "sourceIds": [
+            "ecma-context",
+            "ecma-functions",
+            "ecma-memory"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "実行結果は 1 です。pair を null にしても read が data に到達できるため、状態を引き続き読み出せます。参照の有無と実際の回収時刻は区別します。"
+        }
+      ]
+    },
+    {
+      "id": "DAY-06-s11",
+      "title": "Function コンストラクターと定義場所",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Function コンストラクターは文字列から関数を作る仕組みです。通常の関数式とは異なり、その呼び出し元のローカル環境を閉じ込めません。関数の本体はグローバル環境を外側として生成されます。動的コード評価には安全性や CSP の制限があるため、通常のアプリケーションでは関数宣言や関数式を優先します。次の例は固定文字列だけを解析します。",
+          "scopeDetailIds": [
+            "2.1.1-function",
+            "2.1.1-scope"
+          ],
+          "sourceIds": [
+            "ecma-context",
+            "ecma-fundamental",
+            "ecma-functions"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "各例は独立した関数本体として実行します。冒頭の strict 指令の有無に注目してください。",
+          "code": "\"use strict\";\nconst day06Private = 5;\nconst normal = function() { return day06Private; };\nconst dynamic = new Function(\"return typeof day06Private;\");\nconsole.log(normal(), dynamic());",
+          "scopeDetailIds": [
+            "2.1.1-function",
+            "2.1.1-scope"
+          ],
+          "sourceIds": [
+            "ecma-context",
+            "ecma-fundamental",
+            "ecma-functions"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "実行結果は 5、undefined です。normal は外側の day06Private を参照しますが、dynamic は関数ローカルの名前を探索しません。"
+        },
+        {
+          "type": "labLink",
+          "labId": "LAB-06",
+          "text": "関連実験：関数・スコープ・クロージャ（未完成の場合は計画ページを表示）"
+        }
+      ]
+    }
+  ]
+}
