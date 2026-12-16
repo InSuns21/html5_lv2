@@ -1,6 +1,6 @@
 # DAY-11 DOMツリー・要素操作
 
-状態: 未着手
+状態: 作業中（2026-12-16 JST）
 成果物: `content/days/11.json`
 依存: INFRA-SCHEMA
 対象: 2.2.2
