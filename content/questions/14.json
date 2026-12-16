@@ -1,0 +1,650 @@
+{
+  "id": "QUIZ-14",
+  "kind": "quiz",
+  "title": "ページ読み込み・入力イベント",
+  "status": "verified",
+  "scope": [
+    "2.2.1"
+  ],
+  "prerequisites": [
+    "DAY-14"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "html-load",
+      "title": "WHATWG HTML Standard — document readiness and parsing",
+      "url": "https://html.spec.whatwg.org/multipage/parsing.html#the-end",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "html-script",
+      "title": "WHATWG HTML Standard — script element",
+      "url": "https://html.spec.whatwg.org/multipage/scripting.html#the-script-element",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "html-input",
+      "title": "WHATWG HTML Standard — input element",
+      "url": "https://html.spec.whatwg.org/multipage/input.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "html-form",
+      "title": "WHATWG HTML Standard — form control infrastructure",
+      "url": "https://html.spec.whatwg.org/multipage/form-control-infrastructure.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ui-events",
+      "title": "W3C UI Events",
+      "url": "https://www.w3.org/TR/uievents/",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "dom-events",
+      "title": "WHATWG DOM — Events",
+      "url": "https://dom.spec.whatwg.org/#events",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "html-drag",
+      "title": "WHATWG HTML Standard — Drag and drop",
+      "url": "https://html.spec.whatwg.org/multipage/dnd.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "touch-events",
+      "title": "W3C Touch Events",
+      "url": "https://www.w3.org/TR/touch-events/",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "screen-orientation",
+      "title": "W3C Screen Orientation",
+      "url": "https://w3c.github.io/screen-orientation/",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "legacy-forms",
+      "title": "W3C Web Forms 2.0 (2005 submission)",
+      "url": "https://www.w3.org/submissions/web-forms2/",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "legacy-key",
+      "title": "MDN keypress event (deprecated)",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Element/keypress_event",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "legacy-wheel",
+      "title": "MDN mousewheel event (deprecated)",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Element/mousewheel_event",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "legacy-orientation",
+      "title": "MDN orientationchange event (deprecated)",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/orientationchange_event",
+      "checked": "2026-12-16"
+    }
+  ],
+  "questions": [
+    {
+      "id": "QUIZ-14-q01",
+      "kind": "code",
+      "stem": "プログラムからキーイベントを配送すると、どの値が出力されますか。",
+      "scope": [
+        "2.2.1"
+      ],
+      "sourceIds": [
+        "ui-events",
+        "dom-events"
+      ],
+      "testId": "LAB-14-keyboard",
+      "code": "\"use strict\";\nconst x=document.createElement('input');\nx.addEventListener('keydown',e=>console.log(e.key+'/'+e.code+'/'+e.repeat));\nx.dispatchEvent(new KeyboardEvent('keydown',{key:'A',code:'KeyA',repeat:true}));\nconsole.log(x.value||'空');",
+      "context": "Chromiumの独立したブラウザclassic script。合成イベントを明示的に配送し、実際の物理操作とは区別します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "a/KeyA/false → a"
+        },
+        {
+          "id": "b",
+          "text": "A/KeyA/true → 空"
+        },
+        {
+          "id": "c",
+          "text": "A/KeyA/false → A"
+        },
+        {
+          "id": "d",
+          "text": "KeyA/A/true → 空"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "keyにA、repeatにtrueを指定しています。",
+        "b": "指定したプロパティが読めますが、合成キーイベントで文字は自動入力されません。",
+        "c": "repeatはtrueです。",
+        "d": "keyとcodeの順が逆です。"
+      }
+    },
+    {
+      "id": "QUIZ-14-q02",
+      "kind": "single",
+      "stem": "通常のページでDOMContentLoadedとloadを使い分ける説明として正しいものはどれですか。",
+      "scope": [
+        "2.2.1"
+      ],
+      "sourceIds": [
+        "html-load",
+        "html-script"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "DOMContentLoadedはすべての画像の読み込みを必ず待つ。"
+        },
+        {
+          "id": "b",
+          "text": "loadはHTML解析完了より先に起こる。"
+        },
+        {
+          "id": "c",
+          "text": "DOMContentLoadedは通常のdeferスクリプトの実行を待つ。"
+        },
+        {
+          "id": "d",
+          "text": "asyncスクリプトは必ずDOMContentLoadedより後に実行される。"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "画像を必ず待つイベントではありません。",
+        "b": "通常の文書のloadは解析完了より後です。",
+        "c": "非asyncのdeferスクリプトなどの処理後に発生します。",
+        "d": "asyncは準備でき次第実行されるため前後は固定できません。"
+      }
+    },
+    {
+      "id": "QUIZ-14-q03",
+      "kind": "single",
+      "stem": "DOMContentLoadedを待つ必要があるかを判定する初期化処理として適切な説明はどれですか。",
+      "scope": [
+        "2.2.1"
+      ],
+      "sourceIds": [
+        "html-load"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "readyStateがloadingならイベントを待ち、それ以外ならDOM初期化処理を実行できる。"
+        },
+        {
+          "id": "b",
+          "text": "interactiveはDOMContentLoadedが必ず発生済みという意味である。"
+        },
+        {
+          "id": "c",
+          "text": "completeのときDOMにアクセスできない。"
+        },
+        {
+          "id": "d",
+          "text": "readyStateは画像要素の値である。"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "DOMが利用可能になった段階で初期化する設計です。",
+        "b": "interactiveにはdeferスクリプト処理中も含まれます。",
+        "c": "completeでは文書解析は完了しています。",
+        "d": "Documentの現在の準備状態を表します。"
+      }
+    },
+    {
+      "id": "QUIZ-14-q04",
+      "kind": "code",
+      "stem": "value代入と合成イベントを行ったときのログを選んでください。",
+      "scope": [
+        "2.2.1"
+      ],
+      "sourceIds": [
+        "html-input",
+        "dom-events"
+      ],
+      "testId": "LAB-14-keyboard",
+      "code": "\"use strict\";\nconst x=document.createElement('input');\nfor(const type of ['input','change'])x.addEventListener(type,e=>console.log(type+':'+e.target.value));\nx.value='甲';console.log('代入');\nx.dispatchEvent(new Event('input'));\nx.value='乙';x.dispatchEvent(new Event('change'));",
+      "context": "Chromiumの独立したブラウザclassic script。合成イベントを明示的に配送し、実際の物理操作とは区別します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "input:甲 → change:乙"
+        },
+        {
+          "id": "b",
+          "text": "input:甲 → 代入 → change:乙"
+        },
+        {
+          "id": "c",
+          "text": "代入 → input:甲 → change:乙"
+        },
+        {
+          "id": "d",
+          "text": "代入 → change:甲"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "代入という明示ログも出ます。",
+        "b": "value代入だけでinputは発生しません。",
+        "c": "代入後に明示したinputとchangeが順に配送されます。",
+        "d": "inputも明示的に配送しています。"
+      }
+    },
+    {
+      "id": "QUIZ-14-q05",
+      "kind": "single",
+      "stem": "フォーム・入力イベントの発生条件として正しいものはどれですか。",
+      "scope": [
+        "2.2.1"
+      ],
+      "sourceIds": [
+        "html-input",
+        "html-form",
+        "ui-events"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "selectはselect要素の値変更専用イベントである。"
+        },
+        {
+          "id": "b",
+          "text": "focusとblurは通常バブリングしない。"
+        },
+        {
+          "id": "c",
+          "text": "invalidは正常な値の確定時に発生する。"
+        },
+        {
+          "id": "d",
+          "text": "contextmenuはマウスの右ボタンでしか発生しない。"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "selectはテキスト選択に関するイベントです。",
+        "b": "focus/blurは通常バブリングせず、focusin/outとは異なります。",
+        "c": "制約検証の失敗時に発生します。",
+        "d": "キーボード操作などでも発生し得ます。"
+      }
+    },
+    {
+      "id": "QUIZ-14-q06",
+      "kind": "code",
+      "stem": "制約検証に失敗した場合の出力を選んでください。",
+      "scope": [
+        "2.2.1"
+      ],
+      "sourceIds": [
+        "html-form",
+        "dom-events"
+      ],
+      "testId": "LAB-14-keyboard",
+      "code": "\"use strict\";\nconst f=document.createElement('form');f.innerHTML='<input required>';\nf.addEventListener('invalid',()=>console.log('form'));\nf.firstElementChild.addEventListener('invalid',e=>console.log('input:'+e.bubbles));\nconsole.log(String(f.checkValidity()));",
+      "context": "Chromiumの独立したブラウザclassic script。合成イベントを明示的に配送し、実際の物理操作とは区別します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "form → false"
+        },
+        {
+          "id": "b",
+          "text": "input:true → form → false"
+        },
+        {
+          "id": "c",
+          "text": "input:false → true"
+        },
+        {
+          "id": "d",
+          "text": "input:false → false"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "rationales": {
+        "a": "invalidは通常バブリングせず、formの通常リスナーには届きません。",
+        "b": "invalidのbubblesはfalseです。",
+        "c": "必須値が空なのでcheckValidityはfalseです。",
+        "d": "入力欄のinvalidが発生し、検証結果はfalseです。"
+      }
+    },
+    {
+      "id": "QUIZ-14-q07",
+      "kind": "code",
+      "stem": "マウスイベントの伝播時、targetとcurrentTargetはどのようになりますか。",
+      "scope": [
+        "2.2.1"
+      ],
+      "sourceIds": [
+        "ui-events",
+        "dom-events"
+      ],
+      "testId": "LAB-14-mouse",
+      "code": "\"use strict\";\nconst p=document.createElement('div'),c=document.createElement('span');p.append(c);\np.addEventListener('mouseout',e=>console.log((e.target===c)+'/'+(e.currentTarget===p)));\nc.dispatchEvent(new MouseEvent('mouseout',{bubbles:true}));",
+      "context": "Chromiumの独立したブラウザclassic script。合成イベントを明示的に配送し、実際の物理操作とは区別します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "true/true"
+        },
+        {
+          "id": "b",
+          "text": "true/false"
+        },
+        {
+          "id": "c",
+          "text": "false/true"
+        },
+        {
+          "id": "d",
+          "text": "false/false"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "イベント発生元は子、リスナー登録先は親です。",
+        "b": "currentTargetは登録先の親です。",
+        "c": "targetは子です。",
+        "d": "両方とも条件に一致します。"
+      }
+    },
+    {
+      "id": "QUIZ-14-q08",
+      "kind": "code",
+      "stem": "WheelEventを合成配送したときのログを選んでください。",
+      "scope": [
+        "2.2.1"
+      ],
+      "sourceIds": [
+        "ui-events",
+        "dom-events"
+      ],
+      "testId": "LAB-14-mouse",
+      "code": "\"use strict\";\nconst x=document.createElement('div');\nx.addEventListener('scroll',()=>console.log('scroll'));\nx.addEventListener('wheel',e=>console.log('wheel:'+e.deltaY+'/'+e.deltaMode));\nx.dispatchEvent(new WheelEvent('wheel',{deltaY:12,deltaMode:0}));",
+      "context": "Chromiumの独立したブラウザclassic script。合成イベントを明示的に配送し、実際の物理操作とは区別します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "scroll → wheel:12/0"
+        },
+        {
+          "id": "b",
+          "text": "wheel:12/0"
+        },
+        {
+          "id": "c",
+          "text": "wheel:0/12"
+        },
+        {
+          "id": "d",
+          "text": "scroll"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "合成wheelで実際のスクロールは起こしていません。",
+        "b": "指定したdeltaYとdeltaModeが読み取れます。",
+        "c": "プロパティの順が逆です。",
+        "d": "wheelリスナーが動作します。"
+      }
+    },
+    {
+      "id": "QUIZ-14-q09",
+      "kind": "single",
+      "stem": "一般的なHTML Drag and Dropのデータ受け渡しとして正しい組み合わせはどれですか。",
+      "scope": [
+        "2.2.1"
+      ],
+      "sourceIds": [
+        "html-drag"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "dragendで最初にデータを書き込む。"
+        },
+        {
+          "id": "b",
+          "text": "dragoverでデータを常に自由に読み書きできる。"
+        },
+        {
+          "id": "c",
+          "text": "dragstartで書き込み、対象側のdragoverを取り消し、dropで読み取る。"
+        },
+        {
+          "id": "d",
+          "text": "dragleaveだけでドロップが完了する。"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "書き込みは通常dragstartです。",
+        "b": "実ドラッグのデータストアには保護モードがあります。",
+        "c": "一般のドロップ先を受理可能にする基本形です。",
+        "d": "dragleaveは候補から離れた時点です。"
+      }
+    },
+    {
+      "id": "QUIZ-14-q10",
+      "kind": "code",
+      "stem": "合成ドラッグでdragoverの取り消しとdropの値を確認します。出力を選んでください。",
+      "scope": [
+        "2.2.1"
+      ],
+      "sourceIds": [
+        "html-drag",
+        "dom-events"
+      ],
+      "testId": "LAB-14-drag",
+      "code": "\"use strict\";\nconst x=document.createElement('div');const data=new DataTransfer();data.setData('text/plain','X');\nx.addEventListener('dragover',e=>e.preventDefault());\nx.addEventListener('drop',e=>console.log(e.dataTransfer.getData('text/plain')||'空'));\nconsole.log(String(x.dispatchEvent(new DragEvent('dragover',{cancelable:true,dataTransfer:data}))));\nx.dispatchEvent(new DragEvent('drop',{dataTransfer:data}));",
+      "context": "Chromiumの独立したブラウザclassic script。合成イベントを明示的に配送し、実際の物理操作とは区別します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "true → X"
+        },
+        {
+          "id": "b",
+          "text": "false → 空"
+        },
+        {
+          "id": "c",
+          "text": "true → 空"
+        },
+        {
+          "id": "d",
+          "text": "false → X"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "rationales": {
+        "a": "取り消し可能なイベントをpreventDefaultするとdispatchEventはfalseです。",
+        "b": "同じ合成DataTransferにはXが入っています。",
+        "c": "取り消し結果とデータの両方が誤りです。",
+        "d": "取り消したdragoverはfalse、dropでXを読みます。"
+      }
+    },
+    {
+      "id": "QUIZ-14-q11",
+      "kind": "code",
+      "stem": "最後の指を離した状態を模擬した場合、touchesとchangedTouchesの点数はいくつですか。",
+      "scope": [
+        "2.2.1"
+      ],
+      "sourceIds": [
+        "touch-events",
+        "dom-events"
+      ],
+      "testId": "LAB-14-touch",
+      "code": "\"use strict\";\nconst x=document.createElement('div');const p=new Touch({identifier:9,target:x});\nx.addEventListener('touchend',e=>console.log(e.touches.length+'/'+e.changedTouches.length));\nx.dispatchEvent(new TouchEvent('touchend',{touches:[],changedTouches:[p]}));",
+      "context": "Chromiumの独立したブラウザclassic script。合成イベントを明示的に配送し、実際の物理操作とは区別します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "0/1"
+        },
+        {
+          "id": "b",
+          "text": "1/0"
+        },
+        {
+          "id": "c",
+          "text": "1/1"
+        },
+        {
+          "id": "d",
+          "text": "0/0"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "接触中の点は0、今回離れた点は1です。",
+        "b": "接触中と変化した点の意味が逆です。",
+        "c": "離れた点はtouchesから除かれます。",
+        "d": "changedTouchesには離れた点が含まれます。"
+      }
+    },
+    {
+      "id": "QUIZ-14-q12",
+      "kind": "single",
+      "stem": "画面の向きの変化を現在の対応ブラウザで検知する仕組みはどれですか。",
+      "scope": [
+        "2.2.1"
+      ],
+      "sourceIds": [
+        "screen-orientation",
+        "legacy-orientation"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "deviceorientationは画面の向きと常に同じ情報を返す。"
+        },
+        {
+          "id": "b",
+          "text": "screen.orientationのchangeを監視する。"
+        },
+        {
+          "id": "c",
+          "text": "orientationchangeはすべてのブラウザで推奨される。"
+        },
+        {
+          "id": "d",
+          "text": "resizeだけで画面の向きを常に厳密に特定できる。"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "端末の姿勢情報と画面の向きは別です。",
+        "b": "対応環境ではtypeやangleを参照できます。",
+        "c": "windowのorientationchangeは非推奨です。",
+        "d": "表示領域の寸法変化は画面の向きと同一ではありません。"
+      }
+    },
+    {
+      "id": "QUIZ-14-q13",
+      "kind": "multiple",
+      "stem": "現行開発での旧イベントの扱いとして正しい説明をすべて選んでください。",
+      "scope": [
+        "2.2.1"
+      ],
+      "sourceIds": [
+        "legacy-forms",
+        "legacy-key",
+        "legacy-wheel",
+        "legacy-orientation"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "onforminput/onformchangeは旧提案で、現行のinput/change等を検討する。"
+        },
+        {
+          "id": "b",
+          "text": "onkeypressは現行の推奨イベントであり、文字入力に必須である。"
+        },
+        {
+          "id": "c",
+          "text": "onmousewheelは非標準・非推奨で、wheelを検討する。"
+        },
+        {
+          "id": "d",
+          "text": "windowのorientationchangeは非推奨である。"
+        }
+      ],
+      "correct": [
+        "a",
+        "c",
+        "d"
+      ],
+      "rationales": {
+        "a": "旧Web Forms 2.0に由来し、現行標準として依存しません。",
+        "b": "keypressは非推奨です。",
+        "c": "現行のwheelが代替です。",
+        "d": "対応環境ではScreen Orientation APIを検討します。"
+      }
+    },
+    {
+      "id": "QUIZ-14-q14",
+      "kind": "short",
+      "stem": "次のコードで出力される数値を半角数字で答えてください。",
+      "scope": [
+        "2.2.1"
+      ],
+      "sourceIds": [
+        "dom-events"
+      ],
+      "testId": "LAB-14-touch",
+      "code": "\"use strict\";\nconst p=document.createElement('div'),c=document.createElement('span');p.append(c);\nlet value=0;p.addEventListener('app:done',e=>value+=e.detail.n);\nc.dispatchEvent(new CustomEvent('app:done',{bubbles:true,detail:{n:7}}));\nc.dispatchEvent(new CustomEvent('app:done',{detail:{n:3}}));\nconsole.log(value);",
+      "context": "独立したブラウザclassic script。CustomEventを同期配送します。",
+      "acceptedAnswers": [
+        "7"
+      ],
+      "normalization": "trim",
+      "explanation": "最初のイベントはbubbles:trueなので親で7を加えます。2回目はbubblesの既定値falseで親に届かず、結果は7です。"
+    }
+  ]
+}
