@@ -2,7 +2,7 @@
   "id": "DAY-10",
   "kind": "lesson",
   "title": "async/await・例外・総合読解",
-  "status": "draft",
+  "status": "verified",
   "scope": [
     "2.1.2",
     "2.1.1"
