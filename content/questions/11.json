@@ -1,0 +1,604 @@
+{
+  "id": "QUIZ-11",
+  "kind": "quiz",
+  "title": "DOMツリー・要素操作",
+  "status": "verified",
+  "scope": [
+    "2.2.2"
+  ],
+  "prerequisites": [
+    "DAY-11"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "dom-nodes",
+      "title": "WHATWG DOM Standard §4 Nodes",
+      "url": "https://dom.spec.whatwg.org/#nodes",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "html-markup",
+      "title": "WHATWG HTML Standard: innerHTML",
+      "url": "https://html.spec.whatwg.org/multipage/dynamic-markup-insertion.html#the-innerhtml-property",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "html-hidden",
+      "title": "WHATWG HTML Standard §6.1 The hidden attribute",
+      "url": "https://html.spec.whatwg.org/multipage/interaction.html#the-hidden-attribute",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "cssom",
+      "title": "CSS Object Model (CSSOM) Module Level 1",
+      "url": "https://drafts.csswg.org/cssom/#the-elementcssinlinestyle-mixin",
+      "checked": "2026-12-16"
+    }
+  ],
+  "questions": [
+    {
+      "id": "QUIZ-11-q01",
+      "kind": "code",
+      "stem": "IDで取得した要素と、存在しないIDの取得結果を選んでください。",
+      "scope": [
+        "2.2.2"
+      ],
+      "sourceIds": [
+        "dom-nodes"
+      ],
+      "testId": "LAB-11-tree",
+      "code": "\"use strict\";\nconst doc = document.implementation.createHTMLDocument();\ndoc.body.innerHTML = '<p id=\"north\">北</p>';\nconsole.log(doc.getElementById('north').tagName);\nconsole.log(String(doc.getElementById('south')));",
+      "context": "ブラウザclassic script（strict mode）。各問は独立に実行し、必要なDOMをコード内で生成します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "p → undefined"
+        },
+        {
+          "id": "b",
+          "text": "P → null"
+        },
+        {
+          "id": "c",
+          "text": "P → undefined"
+        },
+        {
+          "id": "d",
+          "text": "p → null"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "HTML要素のtagNameは大文字で、未取得はnullです。",
+        "b": "HTML文書ではP、該当なしはnullです。",
+        "c": "該当なしはundefinedではありません。",
+        "d": "HTML要素のtagNameはPです。"
+      }
+    },
+    {
+      "id": "QUIZ-11-q02",
+      "kind": "code",
+      "stem": "直接の子要素と子ノードの件数を選んでください。",
+      "scope": [
+        "2.2.2"
+      ],
+      "sourceIds": [
+        "dom-nodes"
+      ],
+      "testId": "LAB-11-tree",
+      "code": "\"use strict\";\nconst p = document.createElement('p');\np.innerHTML = 'A<i>B</i><!--note-->C';\nconsole.log(p.children.length + '/' + p.childNodes.length);",
+      "context": "ブラウザclassic script（strict mode）。各問は独立に実行し、必要なDOMをコード内で生成します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "1/3"
+        },
+        {
+          "id": "b",
+          "text": "4/4"
+        },
+        {
+          "id": "c",
+          "text": "1/4"
+        },
+        {
+          "id": "d",
+          "text": "2/4"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "コメントも子ノードなので4個です。",
+        "b": "childrenにはi要素だけが入ります。",
+        "c": "i要素1個、テキスト2個、コメント1個です。",
+        "d": "iの中のテキストは直接の子要素ではありません。"
+      }
+    },
+    {
+      "id": "QUIZ-11-q03",
+      "kind": "code",
+      "stem": "親がDocumentの場合のparentNodeとparentElementを選んでください。",
+      "scope": [
+        "2.2.2"
+      ],
+      "sourceIds": [
+        "dom-nodes"
+      ],
+      "testId": "LAB-11-tree",
+      "code": "\"use strict\";\nconst doc = document.implementation.createHTMLDocument();\nconst root = doc.documentElement;\nconsole.log(String(root.parentNode === doc));\nconsole.log(String(root.parentElement));",
+      "context": "ブラウザclassic script（strict mode）。各問は独立に実行し、必要なDOMをコード内で生成します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "true → null"
+        },
+        {
+          "id": "b",
+          "text": "true → [object Document]"
+        },
+        {
+          "id": "c",
+          "text": "false → null"
+        },
+        {
+          "id": "d",
+          "text": "false → undefined"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "html要素の親はDocumentですが、親はElementではありません。",
+        "b": "DocumentはElementではないためparentElementはnullです。",
+        "c": "html要素の親はDocumentです。",
+        "d": "parentNodeの比較はtrue、parentElementの該当なしはnullです。"
+      }
+    },
+    {
+      "id": "QUIZ-11-q04",
+      "kind": "code",
+      "stem": "取得済みのコレクションと削除した要素の参照を読んで、結果を選んでください。",
+      "scope": [
+        "2.2.2"
+      ],
+      "sourceIds": [
+        "dom-nodes"
+      ],
+      "testId": "LAB-11-tree",
+      "code": "\"use strict\";\nconst ul = document.createElement('ul');\nul.innerHTML = '<li>青</li><li>赤</li>';\nconst items = ul.children;\nconst old = items[0];\nul.removeChild(old);\nconsole.log(items.length + '/' + items[0].textContent);\nconsole.log(String(old.parentNode));",
+      "context": "ブラウザclassic script（strict mode）。各問は独立に実行し、必要なDOMをコード内で生成します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "2/青 → null"
+        },
+        {
+          "id": "b",
+          "text": "1/青 → null"
+        },
+        {
+          "id": "c",
+          "text": "1/赤 → undefined"
+        },
+        {
+          "id": "d",
+          "text": "1/赤 → null"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "rationales": {
+        "a": "childrenはライブなので削除済みの青は含みません。",
+        "b": "最初の要素は赤に変わります。",
+        "c": "親がないノードのparentNodeはnullです。",
+        "d": "ライブコレクションが更新され、old自体は残って親がnullになります。"
+      }
+    },
+    {
+      "id": "QUIZ-11-q05",
+      "kind": "code",
+      "stem": "属性がない状態と空文字列の属性がある状態を比較します。出力を選んでください。",
+      "scope": [
+        "2.2.2"
+      ],
+      "sourceIds": [
+        "dom-nodes"
+      ],
+      "testId": "LAB-11-mutation",
+      "code": "\"use strict\";\nconst e = document.createElement('div');\nconsole.log(String(e.getAttribute('data-key')));\ne.setAttribute('data-key', '');\nconsole.log(String(e.hasAttribute('data-key')));\nconsole.log(JSON.stringify(e.getAttribute('data-key')));",
+      "context": "ブラウザclassic script（strict mode）。各問は独立に実行し、必要なDOMをコード内で生成します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "null → false → null"
+        },
+        {
+          "id": "b",
+          "text": "null → true → \"\""
+        },
+        {
+          "id": "c",
+          "text": "undefined → true → \"\""
+        },
+        {
+          "id": "d",
+          "text": "\"\" → true → \"\""
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "空文字列でも属性は存在します。",
+        "b": "未設定はnull、設定後は存在がtrueで、値は空文字列です。",
+        "c": "getAttributeの未設定はundefinedではありません。",
+        "d": "未設定と空文字列は異なります。"
+      }
+    },
+    {
+      "id": "QUIZ-11-q06",
+      "kind": "code",
+      "stem": "生成したAttrの所有者が変わる時点を選んでください。",
+      "scope": [
+        "2.2.2"
+      ],
+      "sourceIds": [
+        "dom-nodes"
+      ],
+      "testId": "LAB-11-mutation",
+      "code": "\"use strict\";\nconst e = document.createElement('div');\nconst a = document.createAttribute('data-x');\na.value = '5';\nconsole.log(String(a.ownerElement === null));\ne.setAttributeNode(a);\nconsole.log(e.getAttribute('data-x'));\ne.removeAttribute('data-x');\nconsole.log(String(a.ownerElement === null));",
+      "context": "ブラウザclassic script（strict mode）。各問は独立に実行し、必要なDOMをコード内で生成します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "false → 5 → true"
+        },
+        {
+          "id": "b",
+          "text": "true → null → true"
+        },
+        {
+          "id": "c",
+          "text": "true → 5 → true"
+        },
+        {
+          "id": "d",
+          "text": "true → 5 → false"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "createAttributeだけでは所有要素はありません。",
+        "b": "setAttributeNode後は値5を取得できます。",
+        "c": "生成直後と属性を外した後はownerElementがnullです。",
+        "d": "removeAttributeでAttrの所有者がnullになります。"
+      }
+    },
+    {
+      "id": "QUIZ-11-q07",
+      "kind": "code",
+      "stem": "同じノードを再び挿入したときの順序と要素数を選んでください。",
+      "scope": [
+        "2.2.2"
+      ],
+      "sourceIds": [
+        "dom-nodes"
+      ],
+      "testId": "LAB-11-mutation",
+      "code": "\"use strict\";\nconst ul = document.createElement('ul');\nul.innerHTML = '<li>A</li><li>C</li>';\nconst b = document.createElement('li');\nb.textContent = 'B';\nul.insertBefore(b, ul.lastElementChild);\nul.appendChild(b);\nconsole.log(Array.from(ul.children, e => e.textContent).join(''));\nconsole.log(String(ul.children.length));",
+      "context": "ブラウザclassic script（strict mode）。各問は独立に実行し、必要なDOMをコード内で生成します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "ACB → 3"
+        },
+        {
+          "id": "b",
+          "text": "ABCB → 4"
+        },
+        {
+          "id": "c",
+          "text": "ABC → 3"
+        },
+        {
+          "id": "d",
+          "text": "ACB → 4"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "appendChildは既存ノードを末尾へ移動します。",
+        "b": "同じノードは複製されません。",
+        "c": "末尾への移動が行われます。",
+        "d": "移動なので要素数は3のままです。"
+      }
+    },
+    {
+      "id": "QUIZ-11-q08",
+      "kind": "code",
+      "stem": "insertBeforeの第2引数をnullにした場合の出力を選んでください。",
+      "scope": [
+        "2.2.2"
+      ],
+      "sourceIds": [
+        "dom-nodes"
+      ],
+      "testId": "LAB-11-mutation",
+      "code": "\"use strict\";\nconst p = document.createElement('div');\np.innerHTML = '<span>A</span>';\nconst b = document.createElement('span');\nb.textContent = 'B';\np.insertBefore(b, null);\nconsole.log(p.textContent);",
+      "context": "ブラウザclassic script（strict mode）。各問は独立に実行し、必要なDOMをコード内で生成します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "BA"
+        },
+        {
+          "id": "b",
+          "text": "A"
+        },
+        {
+          "id": "c",
+          "text": "例外"
+        },
+        {
+          "id": "d",
+          "text": "AB"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "rationales": {
+        "a": "nullは先頭ではなく末尾を意味します。",
+        "b": "Bは正常に追加されます。",
+        "c": "nullは有効な参照引数です。",
+        "d": "nullの場合は末尾へ挿入します。"
+      }
+    },
+    {
+      "id": "QUIZ-11-q09",
+      "kind": "code",
+      "stem": "removeChildに直接の子ではないノードを指定した場合、例外のnameを選んでください。",
+      "scope": [
+        "2.2.2"
+      ],
+      "sourceIds": [
+        "dom-nodes"
+      ],
+      "testId": "LAB-11-mutation",
+      "code": "\"use strict\";\nconst p = document.createElement('div');\np.innerHTML = '<span><b>X</b></span>';\ntry {\n  p.removeChild(p.firstElementChild.firstElementChild);\n} catch (e) {\n  console.log(e.name);\n}",
+      "context": "ブラウザclassic script（strict mode）。各問は独立に実行し、必要なDOMをコード内で生成します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "TypeError"
+        },
+        {
+          "id": "b",
+          "text": "NotFoundError"
+        },
+        {
+          "id": "c",
+          "text": "HierarchyRequestError"
+        },
+        {
+          "id": "d",
+          "text": "SyntaxError"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "引数はNodeなので型は適合します。",
+        "b": "削除対象の親がpではないためNotFoundErrorです。",
+        "c": "木構造への不正な挿入などとは異なる条件です。",
+        "d": "構文エラーではありません。"
+      }
+    },
+    {
+      "id": "QUIZ-11-q10",
+      "kind": "code",
+      "stem": "同じ文字列をtextContentとinnerHTMLに代入したときの出力を選んでください。",
+      "scope": [
+        "2.2.2"
+      ],
+      "sourceIds": [
+        "dom-nodes",
+        "html-markup"
+      ],
+      "testId": "LAB-11-content",
+      "code": "\"use strict\";\nconst box = document.createElement('div');\nbox.textContent = '<i>山</i>';\nconsole.log(box.children.length + '/' + box.textContent);\nbox.innerHTML = '<i>山</i>';\nconsole.log(box.children.length + '/' + box.textContent);",
+      "context": "ブラウザclassic script（strict mode）。各問は独立に実行し、必要なDOMをコード内で生成します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "1/山 → 1/山"
+        },
+        {
+          "id": "b",
+          "text": "0/山 → 1/山"
+        },
+        {
+          "id": "c",
+          "text": "0/<i>山</i> → 1/山"
+        },
+        {
+          "id": "d",
+          "text": "0/<i>山</i> → 0/<i>山</i>"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "textContentはマークアップとして解析しません。",
+        "b": "最初のtextContentはタグの文字も保持します。",
+        "c": "文字列として設定した後、HTMLとして解析してi要素が生成されます。",
+        "d": "innerHTMLはマークアップを解析します。"
+      }
+    },
+    {
+      "id": "QUIZ-11-q11",
+      "kind": "code",
+      "stem": "innerHTMLで子を上書きしたとき、元のノードの状態を選んでください。",
+      "scope": [
+        "2.2.2"
+      ],
+      "sourceIds": [
+        "dom-nodes",
+        "html-markup"
+      ],
+      "testId": "LAB-11-content",
+      "code": "\"use strict\";\nconst p = document.createElement('div');\np.innerHTML = '<span>A</span>';\nconst old = p.firstElementChild;\np.innerHTML = '<span>A</span>';\nconsole.log(String(old === p.firstElementChild));\nconsole.log(String(old.parentNode));",
+      "context": "ブラウザclassic script（strict mode）。各問は独立に実行し、必要なDOMをコード内で生成します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "false → null"
+        },
+        {
+          "id": "b",
+          "text": "true → null"
+        },
+        {
+          "id": "c",
+          "text": "false → [object HTMLDivElement]"
+        },
+        {
+          "id": "d",
+          "text": "true → [object HTMLDivElement]"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "同じマークアップでも新しい子が生成され、旧ノードは切り離されます。",
+        "b": "元と新しい子は別オブジェクトです。",
+        "c": "旧ノードはpの子ではなくなります。",
+        "d": "再利用されず、旧ノードの親はnullになります。"
+      }
+    },
+    {
+      "id": "QUIZ-11-q12",
+      "kind": "multiple",
+      "stem": "次のコードが出力する文字列をすべて選んでください（順序ではなく集合を問います）。",
+      "scope": [
+        "2.2.2"
+      ],
+      "sourceIds": [
+        "dom-nodes",
+        "html-hidden"
+      ],
+      "testId": "LAB-11-content",
+      "code": "\"use strict\";\nconst p = document.createElement('div');\nconst e = document.createElement('span');\np.appendChild(e);\ne.setAttribute('hidden', 'false');\nif (e.hidden) console.log('hidden');\nif (e.parentNode === p) console.log('child');\nif (p.children.length === 0) console.log('removed');\ne.hidden = false;\nif (!e.hasAttribute('hidden')) console.log('attribute removed');",
+      "context": "ブラウザclassic script（strict mode）。各問は独立に実行し、必要なDOMをコード内で生成します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "hidden"
+        },
+        {
+          "id": "b",
+          "text": "child"
+        },
+        {
+          "id": "c",
+          "text": "removed"
+        },
+        {
+          "id": "d",
+          "text": "attribute removed"
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "d"
+      ],
+      "rationales": {
+        "a": "hidden属性の値falseは通常のHidden状態です。",
+        "b": "非表示は木構造からの削除ではありません。",
+        "c": "子要素数は1のままです。",
+        "d": "hiddenプロパティへのfalse代入で属性を除去します。"
+      }
+    },
+    {
+      "id": "QUIZ-11-q13",
+      "kind": "code",
+      "stem": "displayを設定したときのインラインスタイルと親子関係を選んでください。",
+      "scope": [
+        "2.2.2"
+      ],
+      "sourceIds": [
+        "dom-nodes",
+        "cssom"
+      ],
+      "testId": "LAB-11-content",
+      "code": "\"use strict\";\nconst p = document.createElement('div');\nconst e = document.createElement('span');\np.appendChild(e);\ne.style.display = 'none';\nconsole.log(e.style.display + '/' + p.children.length);\ne.style.display = '';\nconsole.log(JSON.stringify(e.style.display));",
+      "context": "ブラウザclassic script（strict mode）。各問は独立に実行し、必要なDOMをコード内で生成します。",
+      "options": [
+        {
+          "id": "a",
+          "text": "none/0 → block"
+        },
+        {
+          "id": "b",
+          "text": "none/1 → \"\""
+        },
+        {
+          "id": "c",
+          "text": "none/1 → inline"
+        },
+        {
+          "id": "d",
+          "text": "none/0 → none"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "非表示でもDOMには残り、インライン指定の解除は空文字列です。",
+        "b": "displayはインライン指定であり、子は残ります。空文字列で指定を除去します。",
+        "c": "style.displayは計算済みスタイルではありません。",
+        "d": "display設定はノードの削除ではありません。"
+      }
+    },
+    {
+      "id": "QUIZ-11-q14",
+      "kind": "short",
+      "stem": "削除後に表示される子要素数を10進整数（符号なし・先頭ゼロなし）で入力してください。",
+      "scope": [
+        "2.2.2"
+      ],
+      "sourceIds": [
+        "dom-nodes"
+      ],
+      "testId": "LAB-11-tree",
+      "code": "\"use strict\";\nconst list = document.createElement('ul');\nlist.innerHTML = '<li>A</li><li>B</li><li>C</li><li>D</li>';\nconst elements = list.children;\nfor (let i = 0; i < elements.length; i++) {\n  list.removeChild(elements[i]);\n}\nconsole.log(String(list.children.length));",
+      "context": "ブラウザclassic script（strict mode）。各問は独立に実行し、必要なDOMをコード内で生成します。",
+      "acceptedAnswers": [
+        "2"
+      ],
+      "normalization": "trim",
+      "explanation": "i=0でAを削除しBが先頭へ移動します。i=1でCを削除し、残りはBとDです。次のi=2はlength=2なので終了します。指定形式の2を受理し、前後空白のみ除去します。"
+    }
+  ]
+}
