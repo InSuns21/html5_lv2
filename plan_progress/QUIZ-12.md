@@ -1,6 +1,6 @@
 # QUIZ-12 Selectors API・フォーム
 
-状態: 未着手
+状態: 進行中（2026-12-16 claim）
 成果物: `content/questions/12.json`
 依存: INFRA-SCHEMA
 対象: 2.2.4, 2.2.2
