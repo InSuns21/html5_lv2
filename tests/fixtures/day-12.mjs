@@ -1,0 +1,62 @@
+import {readFileSync} from 'node:fs';
+export const doc=JSON.parse(readFileSync(new URL('../../content/days/12.json',import.meta.url),'utf8'));
+export const examples=doc.sections.flatMap(s=>s.blocks.filter(b=>b.type==='code').map(b=>b.code));
+export const expected=[
+  [
+    "北",
+    "2",
+    "2",
+    "null"
+  ],
+  [
+    "3",
+    "2",
+    "1",
+    "null"
+  ],
+  [
+    "東",
+    "東",
+    "0",
+    "SyntaxError"
+  ],
+  [
+    "2/1",
+    "A/C",
+    "null",
+    "1"
+  ],
+  [
+    "2",
+    "0",
+    "A!B!"
+  ],
+  [
+    "1",
+    "さいたま",
+    "string",
+    "3"
+  ],
+  [
+    "北/南",
+    "true/false",
+    "北/true"
+  ],
+  [
+    "true/true",
+    "false",
+    "true",
+    "false",
+    "true"
+  ],
+  [
+    "invalid",
+    "submit:true"
+  ],
+  [
+    "false",
+    "2/0",
+    "true",
+    "入力済"
+  ]
+];
