@@ -1,0 +1,202 @@
+{
+  "id": "LAB-05",
+  "kind": "lab",
+  "title": "組み込みオブジェクト・関数",
+  "status": "verified",
+  "scope": [
+    "2.1.1"
+  ],
+  "prerequisites": [
+    "DAY-05"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-fundamental",
+      "title": "ECMA-262 (2025) §20 Fundamental Objects",
+      "url": "https://tc39.es/ecma262/2025/multipage/fundamental-objects.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-number-date",
+      "title": "ECMA-262 (2025) §21 Numbers and Dates",
+      "url": "https://tc39.es/ecma262/2025/multipage/numbers-and-dates.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-text",
+      "title": "ECMA-262 (2025) §22 Text Processing",
+      "url": "https://tc39.es/ecma262/2025/multipage/text-processing.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-json",
+      "title": "ECMA-262 (2025) §25 Structured Data",
+      "url": "https://tc39.es/ecma262/2025/multipage/structured-data.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-global",
+      "title": "ECMA-262 (2025) §19 Global Object",
+      "url": "https://tc39.es/ecma262/2025/multipage/global-object.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-legacy",
+      "title": "ECMA-262 (2025) Annex B Additional ECMAScript Features for Web Browsers",
+      "url": "https://tc39.es/ecma262/2025/multipage/additional-ecmascript-features-for-web-browsers.html",
+      "checked": "2026-12-16"
+    }
+  ],
+  "examples": [
+    {
+      "id": "LAB-05-conversion",
+      "title": "文字列の数値変換・真偽値・丸めを比較する",
+      "mode": "worker",
+      "source": {
+        "js": "conversion.js"
+      },
+      "context": "新規 classic Worker の strict script。入力文字列を数値へ変換する関数は、文字列全体を読むか、先頭から読める部分を読むかで結果が異なります。グローバル判定とNumberの判定、負数の丸め方向も比較します。",
+      "requirements": [
+        "input が \"12.5px\" のとき各関数の出力を予測します。",
+        "input を \"1e2\"、\"\"、\"0x10\" に順に変更し、数値変換とNaN判定を比較します。",
+        "負数の丸めを -2.5 に変更して Math.round の中間値の規則を確かめます。"
+      ],
+      "reset": "停止後に初期化を押すとコードとログが初期状態に戻ります。実行のたびに新しいWorkerを作ります。",
+      "sourceRefs": [
+        "ecma-global",
+        "ecma-number-date",
+        "ecma-fundamental",
+        "ecma-text"
+      ],
+      "expected": {
+        "logLines": [
+          "log: \"Number\" \"NaN\"",
+          "log: \"parse\" \"12\" \"12.5\"",
+          "log: \"NaN\" true false",
+          "log: \"finite\" true false",
+          "log: \"Boolean\" true true",
+          "log: \"round\" -3 -2 -2 -2",
+          "log: \"String\" \"Script\" 2 1"
+        ],
+        "reason": "Number は文字列全体を数値に変換し、parseInt / parseFloat は先頭から解釈します。isNaN / isFinite は暗黙変換を行い、Number の同名メソッドは行いません。空でない文字列とラッパーオブジェクトは真です。負数では floor と trunc の方向が異なります。"
+      },
+      "test": {
+        "method": "Node vmによる固定ソースの全ログ照合、Chromiumの隔離Worker・編集・初期化・公開版読解UIの検証",
+        "status": "passed",
+        "evidence": "初回CI Content validation 49724516401 / Browser shell 49724516519 成功。固定ソースの全期待ログと隔離Workerの実UIを照合。完了状態の公開用読解UIは最終CIで再検証する。"
+      }
+    },
+    {
+      "id": "LAB-05-regexp",
+      "title": "正規表現の検索位置と繰り返し判定",
+      "mode": "worker",
+      "source": {
+        "js": "regexp.js"
+      },
+      "context": "新規 classic Worker の strict script。g フラグを持つ正規表現は test / exec の呼び出しで lastIndex が変わります。入力が同じでも検索開始位置により結果が変わります。",
+      "requirements": [
+        "同じ re.test(\"a\") を3回呼んだ結果と lastIndex を予測します。",
+        "const re = /a/g; を const re = /a/; に変更し、3回の結果を比較します。",
+        "捕捉グループと置換結果を確認し、検索対象を \"AB-99\" に変更します。"
+      ],
+      "reset": "停止後に初期化を押すとコードとログが初期状態に戻ります。実行のたびに新しいWorkerを作ります。",
+      "sourceRefs": [
+        "ecma-text"
+      ],
+      "expected": {
+        "logLines": [
+          "log: \"first\" true 1",
+          "log: \"second\" false 0",
+          "log: \"third\" true 1",
+          "log: \"capture\" \"AB-12\" \"AB\" \"12\"",
+          "log: \"replace\" \"a#b#\"",
+          "log: \"constructor\" true"
+        ],
+        "reason": "g がある場合は一致の末尾から次の検索を始め、失敗時に lastIndex を0へ戻します。g がなければ通常は先頭から検索します。捕捉グループは一致配列の後続要素になり、g付きのreplaceは全一致を置換します。"
+      },
+      "test": {
+        "method": "Node vmによる固定ソースの全ログ照合、Chromiumの隔離Worker・編集・初期化・公開版読解UIの検証",
+        "status": "passed",
+        "evidence": "初回CI Content validation 49724516401 / Browser shell 49724516519 成功。固定ソースの全期待ログと隔離Workerの実UIを照合。完了状態の公開用読解UIは最終CIで再検証する。"
+      }
+    },
+    {
+      "id": "LAB-05-date-json",
+      "title": "UTC日時・参照共有・JSONの往復",
+      "mode": "worker",
+      "source": {
+        "js": "date-json.js"
+      },
+      "context": "新規 classic Worker の strict script。UTCを指定して固定した日時を使うため、ローカルタイムゾーンに依存しません。Object.assign の浅いコピーとJSON化における型・値の変化を観察します。",
+      "requirements": [
+        "月を0として作った日時が何月か、ISO文字列を予測します。",
+        "Date.UTC の月を1に変えて、ISO文字列の変化を確認します。",
+        "undefined・NaNの箇所を別の値に変更し、JSON化で省略される箇所とnullになる箇所を比較します。"
+      ],
+      "reset": "停止後に初期化を押すとコードとログが初期状態に戻ります。実行のたびに新しいWorkerを作ります。",
+      "sourceRefs": [
+        "ecma-number-date",
+        "ecma-fundamental",
+        "ecma-json"
+      ],
+      "expected": {
+        "logLines": [
+          "log: \"date\" \"2025-01-02T03:04:05.000Z\" 0",
+          "log: \"copy\" false true 9",
+          "log: \"json\" \"{\\\"date\\\":\\\"2025-01-02T03:04:05.000Z\\\",\\\"values\\\":[null,null,null]}\"",
+          "log: \"types\" \"string\" false true",
+          "log: \"invalid\" \"SyntaxError\"",
+          "log: \"invalid date\" \"RangeError\""
+        ],
+        "reason": "Date.UTC は月を0から数え、toISOString はUTCを表示します。Object.assign は入れ子の参照を共有します。JSONはDateを通常文字列へ変換し、undefinedのオブジェクトプロパティを省略、配列中のundefinedと非有限数をnullにします。"
+      },
+      "test": {
+        "method": "Node vmによる固定ソースの全ログ照合、Chromiumの隔離Worker・編集・初期化・公開版読解UIの検証",
+        "status": "passed",
+        "evidence": "初回CI Content validation 49724516401 / Browser shell 49724516519 成功。固定ソースの全期待ログと隔離Workerの実UIを照合。完了状態の公開用読解UIは最終CIで再検証する。"
+      }
+    },
+    {
+      "id": "LAB-05-uri",
+      "title": "URI全体・部品・旧式エスケープと例外",
+      "mode": "worker",
+      "source": {
+        "js": "uri.js"
+      },
+      "context": "新規 classic Worker の strict script。文字列のみを変換し、通信や外部アクセスは行いません。escape/unescape は旧式の関数として現行Chromiumの実装を確認します。eval は教材の固定例で読み、自由編集環境の動的コード実行制限は変更しません。",
+      "requirements": [
+        "予約文字 / と & がそれぞれどの関数で残るか予測します。",
+        "input を \"日本&地図\" に変更してエンコードの結果を確認します。",
+        "不正な %ZZ を %41 に変更し、例外ではなく A を返すことを確認します。"
+      ],
+      "reset": "停止後に初期化を押すとコードとログが初期状態に戻ります。実行のたびに新しいWorkerを作ります。",
+      "sourceRefs": [
+        "ecma-global",
+        "ecma-legacy",
+        "ecma-fundamental"
+      ],
+      "expected": {
+        "logLines": [
+          "log: \"URI\" \"a&b%20/%20c\"",
+          "log: \"component\" \"a%26b%20%2F%20c\"",
+          "log: \"decode\" \"a%26b\" \"a&b\"",
+          "log: \"UTF8\" \"%E6%97%A5\" \"日\"",
+          "log: \"legacy\" \"%u65E5\" \"日\"",
+          "log: \"error\" \"URIError\""
+        ],
+        "reason": "encodeURI はURIの構造を表す予約文字を一部残し、encodeURIComponent は値としてそれらも符号化します。escape/unescape はUTF-16コード単位を使う旧式関数でUTF-8のURI処理と互換ではありません。不正なURIエスケープはURIErrorです。"
+      },
+      "test": {
+        "method": "Node vmによる固定ソースの全ログ照合、Chromiumの隔離Worker・編集・初期化・公開版読解UIの検証",
+        "status": "passed",
+        "evidence": "初回CI Content validation 49724516401 / Browser shell 49724516519 成功。固定ソースの全期待ログと隔離Workerの実UIを照合。完了状態の公開用読解UIは最終CIで再検証する。"
+      }
+    }
+  ]
+}
