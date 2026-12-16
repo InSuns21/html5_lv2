@@ -3,5 +3,5 @@ export default defineConfig({
  testDir:'./tests/browser',timeout:30000,workers:2,
  use:{baseURL:'http://127.0.0.1:4173',trace:'retain-on-failure',screenshot:'only-on-failure'},
  projects:[{name:'chromium',use:{browserName:'chromium'}}],
- webServer:{command:'npm run preview',url:'http://127.0.0.1:4173',reuseExistingServer:!process.env.CI,timeout:30000}
+ webServer:[{command:'npm run preview',url:'http://127.0.0.1:4173',reuseExistingServer:!process.env.CI,timeout:30000},{command:'npm run preview:public',url:'http://127.0.0.1:4174/html5_lv2/',reuseExistingServer:!process.env.CI,timeout:30000}]
 });

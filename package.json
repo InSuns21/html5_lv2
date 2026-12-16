@@ -12,7 +12,9 @@
     "build:preview": "node scripts/build-preview.mjs",
     "preview": "npm run build:preview && node scripts/serve-preview.mjs",
     "test:browser": "playwright test",
-    "fixtures": "node fixtures/server.mjs"
+    "fixtures": "node fixtures/server.mjs",
+    "build": "node scripts/build.mjs",
+    "preview:public": "npm run build && node scripts/serve-dist.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.66.0",
