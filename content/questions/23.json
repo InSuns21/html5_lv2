@@ -1,0 +1,593 @@
+{
+  "id": "QUIZ-23",
+  "kind": "quiz",
+  "title": "Web Storage",
+  "status": "verified",
+  "scope": [
+    "2.5.1"
+  ],
+  "prerequisites": [
+    "DAY-23",
+    "LAB-23"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "html-storage",
+      "title": "WHATWG HTML Standard §12 Web storage",
+      "url": "https://html.spec.whatwg.org/multipage/webstorage.html",
+      "checked": "2026-12-16"
+    }
+  ],
+  "questions": [
+    {
+      "id": "QUIZ-23-q01",
+      "kind": "code",
+      "stem": "次の出力を選んでください。",
+      "scope": [
+        "2.5.1"
+      ],
+      "sourceIds": [
+        "html-storage"
+      ],
+      "testId": "LAB-23-crud",
+      "code": "\"use strict\";\nlocalStorage.setItem(\"q\", 7);\nconsole.log(localStorage.getItem(\"q\") + 2);\nlocalStorage.removeItem(\"q\");",
+      "context": "専用ローカル実験オリジンの空の保存領域で、各問を独立したブラウザclassic scriptとして実行します。保存が許可された環境を前提とします。",
+      "options": [
+        {
+          "id": "a",
+          "text": "9"
+        },
+        {
+          "id": "b",
+          "text": "72"
+        },
+        {
+          "id": "c",
+          "text": "7"
+        },
+        {
+          "id": "d",
+          "text": "NaN"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "保存値は数値型ではないため数値加算ではありません。",
+        "b": "getItemは文字列の7を返し、+で2と連結されます。",
+        "c": "2を連結した結果が出ます。",
+        "d": "文字列連結なのでNaNになりません。"
+      }
+    },
+    {
+      "id": "QUIZ-23-q02",
+      "kind": "code",
+      "stem": "存在しないキーとnullの保存結果を区別してください。",
+      "scope": [
+        "2.5.1"
+      ],
+      "sourceIds": [
+        "html-storage"
+      ],
+      "testId": "LAB-23-crud",
+      "code": "\"use strict\";\nconst s=sessionStorage;\nconsole.log(s.getItem(\"q\") === null);\ns.setItem(\"q\", null);\nconsole.log(s.getItem(\"q\") === null);\nconsole.log(s.getItem(\"q\") === \"null\");",
+      "context": "専用ローカル実験オリジンの空の保存領域で、各問を独立したブラウザclassic scriptとして実行します。保存が許可された環境を前提とします。",
+      "options": [
+        {
+          "id": "a",
+          "text": "true → true → false"
+        },
+        {
+          "id": "b",
+          "text": "false → false → true"
+        },
+        {
+          "id": "c",
+          "text": "true → false → true"
+        },
+        {
+          "id": "d",
+          "text": "true → false → false"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "nullを保存すると文字列になります。",
+        "b": "最初は未登録なのでnullです。",
+        "c": "未登録はnull、保存された値は文字列nullです。",
+        "d": "保存後の文字列nullとの比較はtrueです。"
+      }
+    },
+    {
+      "id": "QUIZ-23-q03",
+      "kind": "code",
+      "stem": "キーが既に存在するときのlengthと取得値を選んでください。",
+      "scope": [
+        "2.5.1"
+      ],
+      "sourceIds": [
+        "html-storage"
+      ],
+      "testId": "LAB-23-crud",
+      "code": "\"use strict\";\nconst s=localStorage;\ns.setItem(\"x\", \"a\");\ns.setItem(\"x\", \"b\");\nconsole.log(s.length);\nconsole.log(s.getItem(\"x\"));",
+      "context": "専用ローカル実験オリジンの空の保存領域で、各問を独立したブラウザclassic scriptとして実行します。保存が許可された環境を前提とします。",
+      "options": [
+        {
+          "id": "a",
+          "text": "2 → b"
+        },
+        {
+          "id": "b",
+          "text": "1 → a"
+        },
+        {
+          "id": "c",
+          "text": "2 → a"
+        },
+        {
+          "id": "d",
+          "text": "1 → b"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "rationales": {
+        "a": "同じキーの更新は項目数を増やしません。",
+        "b": "後の値で上書きされます。",
+        "c": "項目数も取得値も違います。",
+        "d": "1件のキーxが値bに更新されます。"
+      }
+    },
+    {
+      "id": "QUIZ-23-q04",
+      "kind": "code",
+      "stem": "オブジェクトの直接保存とJSON保存を比較してください。",
+      "scope": [
+        "2.5.1"
+      ],
+      "sourceIds": [
+        "html-storage"
+      ],
+      "testId": "LAB-23-crud",
+      "code": "\"use strict\";\nconst s=localStorage;\nconst item={score:4};\ns.setItem(\"q\", item);\nconsole.log(s.getItem(\"q\"));\ns.setItem(\"q\", JSON.stringify(item));\nconsole.log(JSON.parse(s.getItem(\"q\")).score);",
+      "context": "専用ローカル実験オリジンの空の保存領域で、各問を独立したブラウザclassic scriptとして実行します。保存が許可された環境を前提とします。",
+      "options": [
+        {
+          "id": "a",
+          "text": "[object Object] → 4"
+        },
+        {
+          "id": "b",
+          "text": "{\"score\":4} → 4"
+        },
+        {
+          "id": "c",
+          "text": "[object Object] → undefined"
+        },
+        {
+          "id": "d",
+          "text": "TypeError"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "通常のオブジェクトは直接渡すと文字列化され、JSON化すればscoreを復元できます。",
+        "b": "直接保存時にはJSON化されません。",
+        "c": "JSON.parse後のscoreは4です。",
+        "d": "この通常のオブジェクトでは例外は発生しません。"
+      }
+    },
+    {
+      "id": "QUIZ-23-q05",
+      "kind": "code",
+      "stem": "列挙順序に依存せず結果を判断してください。",
+      "scope": [
+        "2.5.1"
+      ],
+      "sourceIds": [
+        "html-storage"
+      ],
+      "testId": "LAB-23-crud",
+      "code": "\"use strict\";\nconst s=sessionStorage;\ns.setItem(\"b\",1); s.setItem(\"a\",2);\nconst keys=Array.from({length:s.length},(_,i)=>s.key(i));\nconsole.log(keys.sort().join(\",\"));\nconsole.log(s.key(s.length));",
+      "context": "専用ローカル実験オリジンの空の保存領域で、各問を独立したブラウザclassic scriptとして実行します。保存が許可された環境を前提とします。",
+      "options": [
+        {
+          "id": "a",
+          "text": "b,a → null"
+        },
+        {
+          "id": "b",
+          "text": "a,b → null"
+        },
+        {
+          "id": "c",
+          "text": "a,b → undefined"
+        },
+        {
+          "id": "d",
+          "text": "b,a → b"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "sortでキーを文字列順に並べ替えます。",
+        "b": "a,bの順にソートされ、範囲外のkeyはnullです。",
+        "c": "keyは範囲外でundefinedではなくnullです。",
+        "d": "ソート順と範囲外の値が違います。"
+      }
+    },
+    {
+      "id": "QUIZ-23-q06",
+      "kind": "code",
+      "stem": "同じキーを2つの保存領域に保存したときの結果を選んでください。",
+      "scope": [
+        "2.5.1"
+      ],
+      "sourceIds": [
+        "html-storage"
+      ],
+      "testId": "LAB-23-crud",
+      "code": "\"use strict\";\nlocalStorage.setItem(\"q\", \"L\");\nsessionStorage.setItem(\"q\", \"S\");\nlocalStorage.removeItem(\"q\");\nconsole.log(localStorage.getItem(\"q\"));\nconsole.log(sessionStorage.getItem(\"q\"));",
+      "context": "専用ローカル実験オリジンの空の保存領域で、各問を独立したブラウザclassic scriptとして実行します。保存が許可された環境を前提とします。",
+      "options": [
+        {
+          "id": "a",
+          "text": "L → S"
+        },
+        {
+          "id": "b",
+          "text": "null → null"
+        },
+        {
+          "id": "c",
+          "text": "null → S"
+        },
+        {
+          "id": "d",
+          "text": "S → S"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "localStorage側のキーは削除されました。",
+        "b": "異なるStorageを操作しているためsessionStorageは残ります。",
+        "c": "localStorageはnull、sessionStorageはSを返します。",
+        "d": "保存領域は独立しておりlocalStorage側は削除済みです。"
+      }
+    },
+    {
+      "id": "QUIZ-23-q07",
+      "kind": "code",
+      "stem": "空文字の保存と存在確認の結果を選んでください。",
+      "scope": [
+        "2.5.1"
+      ],
+      "sourceIds": [
+        "html-storage"
+      ],
+      "testId": "LAB-23-crud",
+      "code": "\"use strict\";\nsessionStorage.setItem(\"q\",\"\");\nconst x=sessionStorage.getItem(\"q\");\nconsole.log(Boolean(x));\nconsole.log(x === null);\nconsole.log(sessionStorage.length);",
+      "context": "専用ローカル実験オリジンの空の保存領域で、各問を独立したブラウザclassic scriptとして実行します。保存が許可された環境を前提とします。",
+      "options": [
+        {
+          "id": "a",
+          "text": "true → false → 1"
+        },
+        {
+          "id": "b",
+          "text": "false → true → 0"
+        },
+        {
+          "id": "c",
+          "text": "false → false → 0"
+        },
+        {
+          "id": "d",
+          "text": "false → false → 1"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "rationales": {
+        "a": "空文字の真偽値変換はfalseです。",
+        "b": "空文字は未登録ではありません。",
+        "c": "空文字でも1項目として保存されます。",
+        "d": "空文字はfalse相当ですがnullではなく、キーは存在します。"
+      }
+    },
+    {
+      "id": "QUIZ-23-q08",
+      "kind": "code",
+      "stem": "存在しないキーの削除と全削除を追ってください。",
+      "scope": [
+        "2.5.1"
+      ],
+      "sourceIds": [
+        "html-storage"
+      ],
+      "testId": "LAB-23-crud",
+      "code": "\"use strict\";\nconst s=localStorage;\ns.setItem(\"a\",\"1\"); s.setItem(\"b\",\"2\");\ns.removeItem(\"missing\");\nconsole.log(s.length);\ns.clear();\nconsole.log(s.length);",
+      "context": "専用ローカル実験オリジンの空の保存領域で、各問を独立したブラウザclassic scriptとして実行します。保存が許可された環境を前提とします。",
+      "options": [
+        {
+          "id": "a",
+          "text": "2 → 0"
+        },
+        {
+          "id": "b",
+          "text": "1 → 0"
+        },
+        {
+          "id": "c",
+          "text": "2 → 2"
+        },
+        {
+          "id": "d",
+          "text": "例外が発生する"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "存在しないキーの削除は何も変更せず、clearで全項目を消します。",
+        "b": "未登録のキーを削除しても件数は減りません。",
+        "c": "clear後は空です。",
+        "d": "存在しないキーを削除しても通常は例外になりません。"
+      }
+    },
+    {
+      "id": "QUIZ-23-q09",
+      "kind": "code",
+      "stem": "JSON.parseの例外処理を追ってください。",
+      "scope": [
+        "2.5.1"
+      ],
+      "sourceIds": [
+        "html-storage"
+      ],
+      "testId": "LAB-23-crud",
+      "code": "\"use strict\";\nlocalStorage.setItem(\"q\",\"not-json\");\ntry {\n console.log(JSON.parse(localStorage.getItem(\"q\")));\n} catch(e) { console.log(e.name); }",
+      "context": "専用ローカル実験オリジンの空の保存領域で、各問を独立したブラウザclassic scriptとして実行します。保存が許可された環境を前提とします。",
+      "options": [
+        {
+          "id": "a",
+          "text": "null"
+        },
+        {
+          "id": "b",
+          "text": "SyntaxError"
+        },
+        {
+          "id": "c",
+          "text": "TypeError"
+        },
+        {
+          "id": "d",
+          "text": "QuotaExceededError"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "JSONとして不正な文字列はnullに自動変換されません。",
+        "b": "JSON.parseは不正なJSON構文に対してSyntaxErrorを投げます。",
+        "c": "ここではJSON構文のエラーです。",
+        "d": "容量超過とは無関係です。"
+      }
+    },
+    {
+      "id": "QUIZ-23-q10",
+      "kind": "code",
+      "stem": "booleanを保存した後に条件を評価した結果を選んでください。",
+      "scope": [
+        "2.5.1"
+      ],
+      "sourceIds": [
+        "html-storage"
+      ],
+      "testId": "LAB-23-crud",
+      "code": "\"use strict\";\nsessionStorage.setItem(\"q\", false);\nconst x=sessionStorage.getItem(\"q\");\nconsole.log(x === false);\nconsole.log(Boolean(x));\nconsole.log(x === \"false\");",
+      "context": "専用ローカル実験オリジンの空の保存領域で、各問を独立したブラウザclassic scriptとして実行します。保存が許可された環境を前提とします。",
+      "options": [
+        {
+          "id": "a",
+          "text": "true → false → false"
+        },
+        {
+          "id": "b",
+          "text": "false → false → true"
+        },
+        {
+          "id": "c",
+          "text": "false → true → true"
+        },
+        {
+          "id": "d",
+          "text": "true → true → false"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "取得値は文字列でbooleanではありません。",
+        "b": "空でない文字列falseの真偽値変換はtrueです。",
+        "c": "取得値は文字列falseであり、空でないのでtrue相当です。",
+        "d": "文字列とbooleanは厳密等値ではありません。"
+      }
+    },
+    {
+      "id": "QUIZ-23-q11",
+      "kind": "single",
+      "stem": "同一オリジンの独立した2タブAとB、および別ポートCを開きます。Aで空のlocalStorageにqを保存したとき、通常のstorageイベントが届く文書はどれですか。",
+      "scope": [
+        "2.5.1"
+      ],
+      "sourceIds": [
+        "html-storage"
+      ],
+      "testId": "LAB-23-events",
+      "options": [
+        {
+          "id": "a",
+          "text": "Aだけ"
+        },
+        {
+          "id": "b",
+          "text": "AとB"
+        },
+        {
+          "id": "c",
+          "text": "BとC"
+        },
+        {
+          "id": "d",
+          "text": "Bだけ"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "rationales": {
+        "a": "変更元自身には通知されません。",
+        "b": "A自身には通知されません。Cは別オリジンです。",
+        "c": "Cは保存領域を共有しません。",
+        "d": "共有領域を持つ変更元以外の文書Bに配送されます。"
+      }
+    },
+    {
+      "id": "QUIZ-23-q12",
+      "kind": "single",
+      "stem": "Aで空のlocalStorageにqを1として保存→同値1で再設定→2に更新→qを削除します。他の共有文書Bが受信するイベントのoldValue/newValueを順に選んでください。",
+      "scope": [
+        "2.5.1"
+      ],
+      "sourceIds": [
+        "html-storage"
+      ],
+      "testId": "LAB-23-events",
+      "options": [
+        {
+          "id": "a",
+          "text": "null/1、1/2、2/null"
+        },
+        {
+          "id": "b",
+          "text": "null/1、1/1、1/2、2/null"
+        },
+        {
+          "id": "c",
+          "text": "null/1、null/2、null/null"
+        },
+        {
+          "id": "d",
+          "text": "1/null、2/1、null/2"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "同値再設定では変更が起こらず、新規・更新・削除の3回です。",
+        "b": "同値再設定のイベントは発生しません。",
+        "c": "更新時と削除時のoldValueには以前の文字列が入ります。",
+        "d": "oldValueとnewValueの順が逆です。"
+      }
+    },
+    {
+      "id": "QUIZ-23-q13",
+      "kind": "short",
+      "stem": "getItemが存在しないキーに対して返すJavaScriptの値を、小文字の識別子で答えてください。",
+      "scope": [
+        "2.5.1"
+      ],
+      "sourceIds": [
+        "html-storage"
+      ],
+      "testId": "LAB-23-crud",
+      "acceptedAnswers": [
+        "null"
+      ],
+      "normalization": "trim",
+      "explanation": "未登録はnullです。文字列のnullやundefinedではありません。前後の空白のみ除去します。",
+      "code": "\"use strict\";\nconsole.log(String(sessionStorage.getItem(\"missing\")));",
+      "context": "専用ローカル実験オリジンの空の保存領域で実行するブラウザclassic scriptです。"
+    },
+    {
+      "id": "QUIZ-23-q14",
+      "kind": "short",
+      "stem": "Storage.setItemが容量超過などで新しい値を保存できない場合のDOMException名を答えてください（大文字小文字を区別）。",
+      "scope": [
+        "2.5.1"
+      ],
+      "sourceIds": [
+        "html-storage"
+      ],
+      "testId": "LAB-23-crud",
+      "acceptedAnswers": [
+        "QuotaExceededError"
+      ],
+      "normalization": "trim",
+      "explanation": "setItemの保存失敗ではQuotaExceededErrorが起こり得ます。不透明オリジンなどでStorageを取得できない場合のSecurityErrorとは区別します。前後の空白のみ除去します。"
+    },
+    {
+      "id": "QUIZ-23-q15",
+      "kind": "multiple",
+      "stem": "Web Storageに関して正しいものをすべて選んでください。",
+      "scope": [
+        "2.5.1"
+      ],
+      "sourceIds": [
+        "html-storage"
+      ],
+      "testId": "LAB-23-events",
+      "options": [
+        {
+          "id": "a",
+          "text": "同じオリジンのJavaScriptから保存値にアクセスできるためXSSに注意する。"
+        },
+        {
+          "id": "b",
+          "text": "値はHTTPリクエストに自動で含まれる。"
+        },
+        {
+          "id": "c",
+          "text": "localStorageへのアクセス自体がSecurityErrorになる場合がある。"
+        },
+        {
+          "id": "d",
+          "text": "sessionStorageは独立した別タブと常に共有される。"
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "rationales": {
+        "a": "同一オリジンで実行される悪意あるスクリプトからもアクセスされ得ます。",
+        "b": "Cookieとは異なり自動付加されません。",
+        "c": "不透明オリジンや保存を禁止する設定などで発生し得ます。",
+        "d": "最上位閲覧コンテキストで分離されます。初期コピーがあってもその後は独立です。"
+      }
+    }
+  ]
+}
