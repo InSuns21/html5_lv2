@@ -1,0 +1,769 @@
+{
+  "id": "DAY-09",
+  "kind": "lesson",
+  "title": "Promise・非同期処理",
+  "status": "verified",
+  "scope": [
+    "2.1.2",
+    "2.2.3"
+  ],
+  "prerequisites": [
+    "DAY-06",
+    "DAY-08"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-promise",
+      "title": "ECMA-262 (2025) §27.2 Promise Objects",
+      "url": "https://tc39.es/ecma262/2025/multipage/control-abstraction-objects.html#sec-promise-objects",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "html-loop",
+      "title": "WHATWG HTML Standard: Event loops",
+      "url": "https://html.spec.whatwg.org/multipage/webappapis.html#event-loops",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "html-timer",
+      "title": "WHATWG HTML Standard: Timers and microtask queuing",
+      "url": "https://html.spec.whatwg.org/multipage/timers-and-user-prompts.html",
+      "checked": "2026-12-16"
+    }
+  ],
+  "sections": [
+    {
+      "id": "DAY-09-s1",
+      "title": "処理を待たずに次の行へ進む",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "なぜ Promise の then は、コードに書いた順番どおりに実行されないのでしょうか。この講義では、処理そのものを開始する時点と、結果を受け取る関数が実行される時点を分けて考えます。",
+          "sourceIds": [
+            "ecma-promise"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "前提：関数は呼び出されると本体を実行し、return で呼び出し元に値を返します。関数を引数として渡し、後で呼び出してもらうものをコールバックと呼びます。ここでは通信を行わず、固定値やタイマーで非同期処理を観察します。",
+          "sourceIds": [
+            "ecma-promise"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "処理",
+            "呼び出し元の動き"
+          ],
+          "rows": [
+            [
+              "同期処理",
+              "その処理が終わるまで次の文へ進まない"
+            ],
+            [
+              "非同期処理",
+              "結果の到着を待たずに次の文へ進める"
+            ],
+            [
+              "Promise",
+              "処理の最終的な値または失敗理由を表すオブジェクト"
+            ]
+          ],
+          "sourceIds": [
+            "ecma-promise"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "new Promise に渡す関数を executor（実行関数）と呼びます。executor 自体はコンストラクター呼び出し中に同期実行されます。then に渡す関数は、その Promise の結果を受け取るために後から実行されます。",
+          "sourceIds": [
+            "ecma-promise"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "独立したブラウザclassic script（strict mode）。各例は別々に実行。表示されるログの順序を予測します。",
+          "code": "\"use strict\";\nconsole.log(\"A\");\nconst p = new Promise(resolve => {\n  console.log(\"B\");\n  resolve(7);\n});\np.then(v => console.log(\"D\", v));\nconsole.log(\"C\");",
+          "sourceIds": [
+            "ecma-promise"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ],
+          "labId": "LAB-09"
+        },
+        {
+          "type": "paragraph",
+          "text": "ログは A → B → C → D 7 です。B は executor の同期実行です。resolve(7) により p は成功の状態になりますが、then のコールバックは現在の同期処理の途中には割り込まないため、C の後です。",
+          "sourceIds": [
+            "ecma-promise"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Promise を作っただけで計算が別スレッドに移るわけではありません。executor に重い同期処理を書けば、ブラウザの画面処理を妨げる場合があります。",
+          "sourceIds": [
+            "ecma-promise"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-09-s2",
+      "title": "Promiseの3つの状態",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Promise は処理の結果をまだ持っていない pending（保留）、成功した fulfilled、失敗した rejected のいずれかの状態を持ちます。成功値と失敗理由は、then などを通じて受け取ります。",
+          "sourceIds": [
+            "ecma-promise"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ]
+        },
+        {
+          "type": "diagram",
+          "text": "                 resolve(値)\npending ──────────────────→ fulfilled\n   │\n   └────── reject(理由) ───→ rejected\n\nfulfilled / rejected → settled",
+          "alt": "保留中から成功または失敗の状態に進み、成功と失敗を合わせて確定済みと呼びます。他のPromiseをresolveに渡す場合はその結果を待ちます。",
+          "sourceIds": [
+            "ecma-promise"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "用語",
+            "意味"
+          ],
+          "rows": [
+            [
+              "pending",
+              "まだ成功・失敗が確定していない"
+            ],
+            [
+              "fulfilled",
+              "成功値が確定"
+            ],
+            [
+              "rejected",
+              "失敗理由が確定"
+            ],
+            [
+              "settled",
+              "fulfilled または rejected"
+            ],
+            [
+              "resolved",
+              "確定済み、または他のPromiseなどの結果に従うことが決まっている"
+            ]
+          ],
+          "sourceIds": [
+            "ecma-promise"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "resolve に別の Promise を渡すと、外側の Promise はその結果に従うようになります。その時点で外側の行き先は決まりますが、内側が保留中なら外側もまだ pending です。resolved と fulfilled は同義ではありません。",
+          "sourceIds": [
+            "ecma-promise"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "独立したブラウザclassic script（strict mode）。各例は別々に実行。表示されるログの順序を予測します。",
+          "code": "\"use strict\";\nlet complete;\nconst inner = new Promise(resolve => {\n  complete = resolve;\n});\nconst outer = new Promise((resolve, reject) => {\n  resolve(inner);\n  reject(\"ignored\");\n});\nouter.then(v => console.log(\"outer\", v));\nconsole.log(\"before\");\ncomplete(9);\nconsole.log(\"after\");",
+          "sourceIds": [
+            "ecma-promise"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ],
+          "labId": "LAB-09"
+        },
+        {
+          "type": "paragraph",
+          "text": "外側は inner に従うようになったため、後の reject は状態を変更しません。inner に9を渡した後、outer のコールバックは非同期に実行されます。通常の Promise に対して結果を何度も上書きすることはできません。",
+          "sourceIds": [
+            "ecma-promise"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-09-s3",
+      "title": "thenで値を次の処理へ渡す",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "then は元の Promise を変更せず、次の処理の結果を表す新しい Promise を返します。複数の then をつなぐことを Promise チェーンと呼びます。",
+          "sourceIds": [
+            "ecma-promise"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "コールバック内で行うこと",
+            "thenが返すPromiseの結果"
+          ],
+          "rows": [
+            [
+              "値 x を return",
+              "x でfulfilled"
+            ],
+            [
+              "returnを書かない",
+              "undefined でfulfilled"
+            ],
+            [
+              "Promiseをreturn",
+              "そのPromiseの結果に従う"
+            ],
+            [
+              "例外をthrow",
+              "その例外でrejected"
+            ]
+          ],
+          "sourceIds": [
+            "ecma-promise"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ]
+        },
+        {
+          "type": "diagram",
+          "text": "Promise.resolve(2)\n  │ then(v => v + 3)\n  ▼ 5\n  │ then(v => Promise.resolve(v * 2))\n  ▼ 10",
+          "alt": "最初のPromiseが2を渡し、最初のthenが5を返し、次のthenが10で成功するPromiseを返すため、最後に10が渡ります。",
+          "sourceIds": [
+            "ecma-promise"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "独立したブラウザclassic script（strict mode）。各例は別々に実行。表示されるログの順序を予測します。",
+          "code": "\"use strict\";\nconst p = Promise.resolve(2);\nconst q = p.then(v => v + 3)\n           .then(v => Promise.resolve(v * 2));\nconsole.log(p === q);\nq.then(v => console.log(\"value\", v));",
+          "sourceIds": [
+            "ecma-promise"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ],
+          "labId": "LAB-09"
+        },
+        {
+          "type": "paragraph",
+          "text": "p と q は異なるオブジェクトです。最初の then が5を返し、次の then が10で成功する Promise を返すので、q の成功値は10になります。",
+          "sourceIds": [
+            "ecma-promise"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "独立したブラウザclassic script（strict mode）。各例は別々に実行。表示されるログの順序を予測します。",
+          "code": "\"use strict\";\nPromise.resolve(3)\n  .then(v => { v * 2; })\n  .then(v => console.log(String(v)));",
+          "sourceIds": [
+            "ecma-promise"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "波括弧付きのアロー関数では return が必要です。v * 2 を計算しても返さなければ、次の then には undefined が渡ります。条件変更：v => v * 2 または v => { return v * 2; } にすると出力は6になります。",
+          "sourceIds": [
+            "ecma-promise"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-09-s4",
+      "title": "エラー伝播とcatch",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Promise の失敗には、executor で例外が発生する場合、reject を呼ぶ場合、then のコールバックが例外を投げる場合などがあります。失敗した Promise に成功時の関数だけを登録しても、その関数は呼び出されません。失敗は次の Promise に引き継がれます。",
+          "sourceIds": [
+            "ecma-promise"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "記述",
+            "意味"
+          ],
+          "rows": [
+            [
+              "p.then(success, failure)",
+              "p の成功・失敗をそれぞれ処理する"
+            ],
+            [
+              "p.catch(failure)",
+              "p.then(undefined, failure) に相当"
+            ],
+            [
+              "p.then(success).catch(failure)",
+              "success 自身が投げた例外も後段で受け取れる"
+            ]
+          ],
+          "sourceIds": [
+            "ecma-promise"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "独立したブラウザclassic script（strict mode）。各例は別々に実行。表示されるログの順序を予測します。",
+          "code": "\"use strict\";\nPromise.resolve(2)\n  .then(() => { throw new Error(\"fail\"); })\n  .then(() => console.log(\"skip\"))\n  .catch(e => {\n    console.log(e.message);\n    return 5;\n  })\n  .then(v => console.log(v));",
+          "sourceIds": [
+            "ecma-promise"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ],
+          "labId": "LAB-09"
+        },
+        {
+          "type": "paragraph",
+          "text": "例外のため skip の行は実行されません。catch が失敗理由を受け取り、通常の値5を返したことで、チェーンの次の Promise は成功します。catch の中で再び throw すれば、失敗が続きます。",
+          "sourceIds": [
+            "ecma-promise"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "try { Promise.reject(...) } catch (...) のような同期 try/catch だけでは、その後の Promise の拒否を捕まえられません。拒否ハンドラーを登録するか、次講の await と try/catch を組み合わせます。未処理の拒否はブラウザの unhandledrejection などで報告されることがあります。",
+          "sourceIds": [
+            "ecma-promise"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-09-s5",
+      "title": "finallyと後片付け",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "finally は元の Promise が成功しても失敗しても、その結果が確定した後にコールバックを実行します。例えばローディング表示の終了など、成功と失敗の両方で必要な処理に使います。",
+          "sourceIds": [
+            "ecma-promise"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "finallyのコールバック",
+            "後段の結果"
+          ],
+          "rows": [
+            [
+              "通常の値を返す / returnなし",
+              "元の成功値または失敗理由を引き継ぐ"
+            ],
+            [
+              "成功するPromiseを返す",
+              "その確定を待って元の結果を引き継ぐ"
+            ],
+            [
+              "例外を投げる / 拒否するPromiseを返す",
+              "後段は新しい失敗理由でrejected"
+            ]
+          ],
+          "sourceIds": [
+            "ecma-promise"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "独立したブラウザclassic script（strict mode）。各例は別々に実行。表示されるログの順序を予測します。",
+          "code": "\"use strict\";\nPromise.resolve(\"ok\")\n  .finally(() => {\n    console.log(\"clean\");\n    return 99;\n  })\n  .then(v => console.log(v));",
+          "sourceIds": [
+            "ecma-promise"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "99 は後段の成功値にはなりません。finally の通常の戻り値を結果の置き換えに使わない点が then との違いです。",
+          "sourceIds": [
+            "ecma-promise"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "独立したブラウザclassic script（strict mode）。各例は別々に実行。表示されるログの順序を予測します。",
+          "code": "\"use strict\";\nPromise.resolve(\"ok\")\n  .finally(() => { throw new Error(\"cleanup\"); })\n  .catch(e => console.log(e.message));",
+          "sourceIds": [
+            "ecma-promise"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "後片付け自体が失敗した場合は、その失敗が後段に伝わります。finally は失敗を成功に変換する仕組みではありません。",
+          "sourceIds": [
+            "ecma-promise"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-09-s6",
+      "title": "イベントループ：タスクとマイクロタスク",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "ブラウザはスクリプトやタイマー、イベントなどの処理を実行する順序をイベントループで管理します。現在実行中のJavaScript処理を終えた後、Promise の反応などのマイクロタスクを処理する機会があり、その後に次のタスクへ進みます。",
+          "sourceIds": [
+            "ecma-promise",
+            "html-loop",
+            "html-timer"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise",
+            "2.2.3-timers"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "種類",
+            "例",
+            "扱い"
+          ],
+          "rows": [
+            [
+              "タスク",
+              "タイマーのコールバック、ユーザー操作イベント",
+              "実行可能なタスクをイベントループが選ぶ"
+            ],
+            [
+              "マイクロタスク",
+              "Promiseの反応、queueMicrotask",
+              "チェックポイントでキューが空になるまで処理"
+            ],
+            [
+              "同期処理",
+              "現在の関数内の式・文",
+              "現在の処理の中で順に評価"
+            ]
+          ],
+          "sourceIds": [
+            "ecma-promise",
+            "html-loop",
+            "html-timer"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise",
+            "2.2.3-timers"
+          ]
+        },
+        {
+          "type": "diagram",
+          "text": "現在のタスク: 同期処理\n           ↓ 終了\nマイクロタスク: P → Q → nested\n           ↓ 空になる\n次のタイマータスク: timer",
+          "alt": "同期処理の後、マイクロタスクPとQを実行。Pが追加したnestedも同じチェックポイントで実行し、その後タイマーのタスクが実行されます。",
+          "sourceIds": [
+            "ecma-promise",
+            "html-loop",
+            "html-timer"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise",
+            "2.2.3-timers"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "独立したブラウザclassic script（strict mode）。各例は別々に実行。表示されるログの順序を予測します。",
+          "code": "\"use strict\";\nconsole.log(\"start\");\nsetTimeout(() => console.log(\"timer\"), 0);\nPromise.resolve().then(() => {\n  console.log(\"P\");\n  queueMicrotask(() => console.log(\"nested\"));\n});\nqueueMicrotask(() => console.log(\"Q\"));\nconsole.log(\"end\");",
+          "sourceIds": [
+            "ecma-promise",
+            "html-loop",
+            "html-timer"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise",
+            "2.2.3-timers"
+          ],
+          "labId": "LAB-09"
+        },
+        {
+          "type": "list",
+          "items": [
+            "同期処理で start と end が出力されます。",
+            "確定済みPromiseの then と queueMicrotask が順にマイクロタスクとして登録されます。",
+            "P が実行されて nested がキューの末尾に追加されるので、Q の後に nested が実行されます。",
+            "マイクロタスクが空になった後、実行可能になったタイマーのコールバックが実行されます。"
+          ],
+          "sourceIds": [
+            "ecma-promise",
+            "html-loop",
+            "html-timer"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise",
+            "2.2.3-timers"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "イベントループには複数のタスクキューがあり、すべての種類のタスクについて単一のFIFO順を保証するわけではありません。また、まだpendingのPromiseは、タイマーより先に反応するとは限りません。",
+          "sourceIds": [
+            "ecma-promise",
+            "html-loop",
+            "html-timer"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise",
+            "2.2.3-timers"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-09-s7",
+      "title": "タイマーの登録と解除",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "setTimeout は指定時間が経過した後に一度だけ実行する処理を登録し、setInterval は繰り返しの処理を登録します。どちらもタイマーを識別するIDを返します。不要になったタイマーは解除します。",
+          "sourceIds": [
+            "html-loop",
+            "html-timer"
+          ],
+          "scopeDetailIds": [
+            "2.2.3-timers"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "API",
+            "主な使い方",
+            "注意"
+          ],
+          "rows": [
+            [
+              "setTimeout(fn, ms)",
+              "一度だけ登録",
+              "実行時刻を厳密に保証しない"
+            ],
+            [
+              "clearTimeout(id)",
+              "登録済みの単発タイマーを解除",
+              "既に実行した処理は取り消せない"
+            ],
+            [
+              "setInterval(fn, ms)",
+              "繰り返し登録",
+              "実行時間や環境により間隔はずれる"
+            ],
+            [
+              "clearInterval(id)",
+              "繰り返しを解除",
+              "登録したIDを保持する"
+            ]
+          ],
+          "sourceIds": [
+            "html-loop",
+            "html-timer"
+          ],
+          "scopeDetailIds": [
+            "2.2.3-timers"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "独立したブラウザclassic script（strict mode）。各例は別々に実行。表示されるログの順序を予測します。",
+          "code": "\"use strict\";\nconst cancelled = setTimeout(() => console.log(\"cancelled\"), 0);\nclearTimeout(cancelled);\nlet count = 0;\nconst id = setInterval(() => {\n  console.log(++count);\n  if (count === 2) clearInterval(id);\n}, 0);",
+          "sourceIds": [
+            "html-loop",
+            "html-timer"
+          ],
+          "scopeDetailIds": [
+            "2.2.3-timers"
+          ],
+          "labId": "LAB-09"
+        },
+        {
+          "type": "paragraph",
+          "text": "最初のタイマーは実行前に解除されたので出力されません。繰り返しのタイマーは1、2を出力して解除されます。0ミリ秒は同期実行や即時実行を意味しません。HTML仕様ではタイマーの入れ子レベルが5を超え、指定時間が4ミリ秒未満なら4ミリ秒に調整します。ブラウザや非表示タブの制御でさらに遅くなることがあります。",
+          "sourceIds": [
+            "html-loop",
+            "html-timer"
+          ],
+          "scopeDetailIds": [
+            "2.2.3-timers"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "タイマーには関数を渡すのが原則です。setTimeout(fn(), 100) と書くと fn() をその場で評価してしまいます。setTimeout(fn, 100) と区別しましょう。",
+          "sourceIds": [
+            "html-loop",
+            "html-timer"
+          ],
+          "scopeDetailIds": [
+            "2.2.3-timers"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-09-s8",
+      "title": "確認問題：値と順序を別々に考える",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "問い",
+            "答えと根拠"
+          ],
+          "rows": [
+            [
+              "executorは非同期？",
+              "同期実行。thenの反応が非同期"
+            ],
+            [
+              "resolvedは常にfulfilled？",
+              "いいえ。他のPromiseの結果を待つ場合はpending"
+            ],
+            [
+              "thenでreturnしなかったら？",
+              "後段の成功値はundefined"
+            ],
+            [
+              "catchで値を返したら？",
+              "失敗から成功へ回復できる"
+            ],
+            [
+              "finallyで通常の値を返したら？",
+              "元の結果を維持"
+            ],
+            [
+              "setTimeout(fn,0)はすぐ実行？",
+              "現在の同期処理やマイクロタスクの途中には割り込まない"
+            ]
+          ],
+          "sourceIds": [
+            "ecma-promise",
+            "html-loop",
+            "html-timer"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise",
+            "2.2.3-timers"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "コード読解では、まず同期処理の出力を書き出し、次にどの Promise がいつ確定するかを追い、マイクロタスクとタイマーの順序を整理します。次講では async/await を使って同じ非同期処理を記述する方法と、並行実行・例外処理を学びます。",
+          "sourceIds": [
+            "ecma-promise",
+            "html-loop",
+            "html-timer"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise",
+            "2.2.3-timers"
+          ]
+        },
+        {
+          "type": "labLink",
+          "labId": "LAB-09",
+          "text": "関連実験：Promise・非同期処理（実行環境はローカル、公開版は読解）"
+        }
+      ]
+    }
+  ]
+}
