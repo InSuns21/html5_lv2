@@ -1,0 +1,617 @@
+{
+  "id": "QUIZ-13",
+  "kind": "quiz",
+  "title": "イベント登録・伝播・既定動作",
+  "status": "verified",
+  "scope": [
+    "2.2.1",
+    "2.2.2"
+  ],
+  "prerequisites": [
+    "DAY-13",
+    "LAB-13"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "dom-events",
+      "title": "WHATWG DOM Standard §2 Events",
+      "url": "https://dom.spec.whatwg.org/#events",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "html-forms",
+      "title": "WHATWG HTML Standard §4.10.22 Form submission",
+      "url": "https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#form-submission-algorithm",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "html-input",
+      "title": "WHATWG HTML Standard: Checkbox state",
+      "url": "https://html.spec.whatwg.org/multipage/input.html#checkbox-state-(type=checkbox)",
+      "checked": "2026-12-16"
+    }
+  ],
+  "questions": [
+    {
+      "id": "QUIZ-13-q01",
+      "kind": "code",
+      "stem": "イベント登録と配送が行われる時点を考え、出力順を選んでください。",
+      "scope": [
+        "2.2.1"
+      ],
+      "sourceIds": [
+        "dom-events"
+      ],
+      "testId": "LAB-13-registration",
+      "code": "\"use strict\";\nconst t = new EventTarget();\nt.addEventListener('ping', () => console.log('B'));\nconsole.log('A');\nt.dispatchEvent(new Event('ping'));\nconsole.log('C');",
+      "context": "ブラウザclassic script（strict mode）。各問は独立に実行します。必要なDOM要素はコード内で生成し、document.bodyが存在する状態です。",
+      "options": [
+        {
+          "id": "a",
+          "text": "B → A → C"
+        },
+        {
+          "id": "b",
+          "text": "A → B → C"
+        },
+        {
+          "id": "c",
+          "text": "A → C → B"
+        },
+        {
+          "id": "d",
+          "text": "A → C"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "登録時には関数は呼び出されません。",
+        "b": "dispatchEventが同期的にBを出力してからCに進みます。",
+        "c": "配送は現在の同期処理内で行われます。",
+        "d": "pingの種類が一致するためBが実行されます。"
+      }
+    },
+    {
+      "id": "QUIZ-13-q02",
+      "kind": "code",
+      "stem": "子で非captureリスナーを先に登録しました。実際の出力順を選んでください。",
+      "scope": [
+        "2.2.1"
+      ],
+      "sourceIds": [
+        "dom-events"
+      ],
+      "testId": "LAB-13-propagation",
+      "code": "\"use strict\";\nconst p = document.createElement('div');\nconst c = document.createElement('button');\np.append(c);\nc.addEventListener('x', e => console.log('child:' + e.eventPhase));\np.addEventListener('x', () => console.log('parent-bubble'));\nc.addEventListener('x', e => console.log('child-cap:' + e.eventPhase), true);\np.addEventListener('x', () => console.log('parent-cap'), true);\nc.dispatchEvent(new Event('x', {bubbles:true}));",
+      "context": "ブラウザclassic script（strict mode）。各問は独立に実行します。必要なDOM要素はコード内で生成し、document.bodyが存在する状態です。",
+      "options": [
+        {
+          "id": "a",
+          "text": "child:2 → parent-bubble → child-cap:2 → parent-cap"
+        },
+        {
+          "id": "b",
+          "text": "parent-cap → child:2 → child-cap:2 → parent-bubble"
+        },
+        {
+          "id": "c",
+          "text": "parent-cap → child-cap:2 → child:2 → parent-bubble"
+        },
+        {
+          "id": "d",
+          "text": "parent-cap → child-cap:1 → child:3 → parent-bubble"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "登録順よりも伝播経路と段階を先に判断します。",
+        "b": "対象のcaptureリスナーは非capture側より先です。",
+        "c": "祖先のcapture、対象capture、対象非capture、祖先bubbleの順です。対象では両方eventPhase=2です。",
+        "d": "対象自身の段階は1や3ではなく2です。"
+      }
+    },
+    {
+      "id": "QUIZ-13-q03",
+      "kind": "code",
+      "stem": "祖先のリスナーでtargetとcurrentTargetを確認します。出力を選んでください。",
+      "scope": [
+        "2.2.1"
+      ],
+      "sourceIds": [
+        "dom-events"
+      ],
+      "testId": "LAB-13-propagation",
+      "code": "\"use strict\";\nconst p = document.createElement('div'); p.id = 'list';\nconst c = document.createElement('span'); c.id = 'item';\np.append(c);\np.addEventListener('x', e => console.log(e.target.id + '/' + e.currentTarget.id));\nc.dispatchEvent(new Event('x', {bubbles:true}));",
+      "context": "ブラウザclassic script（strict mode）。各問は独立に実行します。必要なDOM要素はコード内で生成し、document.bodyが存在する状態です。",
+      "options": [
+        {
+          "id": "a",
+          "text": "list/list"
+        },
+        {
+          "id": "b",
+          "text": "list/item"
+        },
+        {
+          "id": "c",
+          "text": "item/item"
+        },
+        {
+          "id": "d",
+          "text": "item/list"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "rationales": {
+        "a": "targetは配送対象の子です。",
+        "b": "targetとcurrentTargetが逆です。",
+        "c": "現在のリスナーは親に登録されています。",
+        "d": "targetはitem、currentTargetはlistです。"
+      }
+    },
+    {
+      "id": "QUIZ-13-q04",
+      "kind": "code",
+      "stem": "bubbles:falseの場合に呼び出されるリスナーを追ってください。",
+      "scope": [
+        "2.2.1"
+      ],
+      "sourceIds": [
+        "dom-events"
+      ],
+      "testId": "LAB-13-propagation",
+      "code": "\"use strict\";\nconst p = document.createElement('div');\nconst c = document.createElement('span');\np.append(c);\np.addEventListener('x', () => console.log('P1'), true);\nc.addEventListener('x', () => console.log('C'));\np.addEventListener('x', () => console.log('P2'));\nc.dispatchEvent(new Event('x', {bubbles:false}));",
+      "context": "ブラウザclassic script（strict mode）。各問は独立に実行します。必要なDOM要素はコード内で生成し、document.bodyが存在する状態です。",
+      "options": [
+        {
+          "id": "a",
+          "text": "P1 → C"
+        },
+        {
+          "id": "b",
+          "text": "C"
+        },
+        {
+          "id": "c",
+          "text": "P1 → C → P2"
+        },
+        {
+          "id": "d",
+          "text": "P2 → C"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "祖先captureと対象は実行されます。祖先bubbleは行われません。",
+        "b": "bubbles:falseでもcaptureは実行されます。",
+        "c": "祖先の非captureリスナーは実行されません。",
+        "d": "P2は祖先bubbleのリスナーです。"
+      }
+    },
+    {
+      "id": "QUIZ-13-q05",
+      "kind": "code",
+      "stem": "stopPropagationが同じ対象の他のリスナーに与える影響を選んでください。",
+      "scope": [
+        "2.2.1"
+      ],
+      "sourceIds": [
+        "dom-events"
+      ],
+      "testId": "LAB-13-propagation",
+      "code": "\"use strict\";\nconst p = document.createElement('div');\nconst c = document.createElement('button');\np.append(c);\np.addEventListener('x', () => console.log('P'));\nc.addEventListener('x', e => { console.log('C1'); e.stopPropagation(); });\nc.addEventListener('x', () => console.log('C2'));\nc.dispatchEvent(new Event('x', {bubbles:true}));",
+      "context": "ブラウザclassic script（strict mode）。各問は独立に実行します。必要なDOM要素はコード内で生成し、document.bodyが存在する状態です。",
+      "options": [
+        {
+          "id": "a",
+          "text": "C1"
+        },
+        {
+          "id": "b",
+          "text": "C1 → C2"
+        },
+        {
+          "id": "c",
+          "text": "C1 → C2 → P"
+        },
+        {
+          "id": "d",
+          "text": "P → C1 → C2"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "同じ対象の現在の段階の後続リスナーは止まりません。",
+        "b": "C2は実行されますが、親へのバブリングは止まります。",
+        "c": "親Pへは伝播しません。",
+        "d": "Pは祖先の非captureリスナーなので対象より先ではありません。"
+      }
+    },
+    {
+      "id": "QUIZ-13-q06",
+      "kind": "code",
+      "stem": "stopImmediatePropagationを呼ぶ位置に注意して出力順を選んでください。",
+      "scope": [
+        "2.2.1"
+      ],
+      "sourceIds": [
+        "dom-events"
+      ],
+      "testId": "LAB-13-propagation",
+      "code": "\"use strict\";\nconst p = document.createElement('div');\nconst c = document.createElement('button');\np.append(c);\np.addEventListener('x', () => console.log('capture'), true);\np.addEventListener('x', () => console.log('bubble'));\nc.addEventListener('x', e => { console.log('first'); e.stopImmediatePropagation(); });\nc.addEventListener('x', () => console.log('second'));\nc.dispatchEvent(new Event('x', {bubbles:true}));",
+      "context": "ブラウザclassic script（strict mode）。各問は独立に実行します。必要なDOM要素はコード内で生成し、document.bodyが存在する状態です。",
+      "options": [
+        {
+          "id": "a",
+          "text": "first"
+        },
+        {
+          "id": "b",
+          "text": "capture → first → second"
+        },
+        {
+          "id": "c",
+          "text": "capture → first"
+        },
+        {
+          "id": "d",
+          "text": "capture → first → bubble"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "対象の処理前に祖先captureはすでに実行されています。",
+        "b": "同じ対象の後続secondも停止します。",
+        "c": "captureは実行済みで、firstの後は同じ対象のsecondと祖先bubbleが止まります。",
+        "d": "祖先への伝播も停止します。"
+      }
+    },
+    {
+      "id": "QUIZ-13-q07",
+      "kind": "code",
+      "stem": "cancelableとpreventDefaultを確認します。各配送の出力を選んでください。",
+      "scope": [
+        "2.2.1"
+      ],
+      "sourceIds": [
+        "dom-events"
+      ],
+      "testId": "LAB-13-cancel",
+      "code": "\"use strict\";\nconst t = new EventTarget();\nt.addEventListener('x', e => e.preventDefault());\nfor (const cancelable of [true,false]) {\n  const e = new Event('x', {cancelable});\n  const result = t.dispatchEvent(e);\n  console.log(e.defaultPrevented + '/' + result);\n}",
+      "context": "ブラウザclassic script（strict mode）。各問は独立に実行します。必要なDOM要素はコード内で生成し、document.bodyが存在する状態です。",
+      "options": [
+        {
+          "id": "a",
+          "text": "true/true → false/false"
+        },
+        {
+          "id": "b",
+          "text": "true/false → true/false"
+        },
+        {
+          "id": "c",
+          "text": "false/true → true/false"
+        },
+        {
+          "id": "d",
+          "text": "true/false → false/true"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "rationales": {
+        "a": "取り消された場合dispatchEventはfalseです。",
+        "b": "cancelable:falseでは取り消し状態は設定されません。",
+        "c": "trueのケースを先に実行しています。",
+        "d": "取り消し可能な1回目はdefaultPrevented=trueで戻り値false、2回目は逆です。"
+      }
+    },
+    {
+      "id": "QUIZ-13-q08",
+      "kind": "code",
+      "stem": "passiveリスナーでpreventDefaultを呼んだ場合の出力を選んでください。",
+      "scope": [
+        "2.2.1"
+      ],
+      "sourceIds": [
+        "dom-events"
+      ],
+      "testId": "LAB-13-cancel",
+      "code": "\"use strict\";\nconst t = document.createElement('div');\nt.addEventListener('x', e => e.preventDefault(), {passive:true});\nconst e = new Event('x', {cancelable:true});\nconsole.log(String(t.dispatchEvent(e)));\nconsole.log(String(e.defaultPrevented));",
+      "context": "ブラウザclassic script（strict mode）。各問は独立に実行します。必要なDOM要素はコード内で生成し、document.bodyが存在する状態です。",
+      "options": [
+        {
+          "id": "a",
+          "text": "true → false"
+        },
+        {
+          "id": "b",
+          "text": "false → true"
+        },
+        {
+          "id": "c",
+          "text": "true → true"
+        },
+        {
+          "id": "d",
+          "text": "false → false"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "passive:trueのリスナー内のpreventDefaultは取り消しフラグを設定しないため、配送結果true、defaultPrevented=falseです。",
+        "b": "cancelableであってもpassiveの制約があります。",
+        "c": "取り消されていないのでdefaultPreventedはfalseです。",
+        "d": "取り消されていない配送はtrueを返します。"
+      }
+    },
+    {
+      "id": "QUIZ-13-q09",
+      "kind": "code",
+      "stem": "removeEventListenerの関数の同一性とcaptureを確認します。",
+      "scope": [
+        "2.2.1"
+      ],
+      "sourceIds": [
+        "dom-events"
+      ],
+      "testId": "LAB-13-registration",
+      "code": "\"use strict\";\nconst t = document.createElement('div');\nconst fn = () => console.log('hit');\nt.addEventListener('x', fn, true);\nt.addEventListener('x', fn, true);\nt.removeEventListener('x', () => console.log('hit'), true);\nt.removeEventListener('x', fn, false);\nt.dispatchEvent(new Event('x'));\nt.removeEventListener('x', fn, true);\nt.dispatchEvent(new Event('x'));\nconsole.log('end');",
+      "context": "ブラウザclassic script（strict mode）。各問は独立に実行します。必要なDOM要素はコード内で生成し、document.bodyが存在する状態です。",
+      "options": [
+        {
+          "id": "a",
+          "text": "end"
+        },
+        {
+          "id": "b",
+          "text": "hit → end"
+        },
+        {
+          "id": "c",
+          "text": "hit → hit → end"
+        },
+        {
+          "id": "d",
+          "text": "hit → hit → hit → end"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "別の関数や異なるcapture値では登録を解除できません。",
+        "b": "重複登録は1件にまとまり、最初だけhit。正しい解除後は呼び出されません。",
+        "c": "同一登録の重複は抑止されます。",
+        "d": "正しいcaptureと関数で解除されるため2回目は出ません。"
+      }
+    },
+    {
+      "id": "QUIZ-13-q10",
+      "kind": "code",
+      "stem": "onceのリスナーが実行中に同じ種類の別イベントを配送します。出力順を選んでください。",
+      "scope": [
+        "2.2.1"
+      ],
+      "sourceIds": [
+        "dom-events"
+      ],
+      "testId": "LAB-13-registration",
+      "code": "\"use strict\";\nconst t = new EventTarget();\nt.addEventListener('x', () => {\n  console.log('once');\n  t.dispatchEvent(new Event('x'));\n}, {once:true});\nt.addEventListener('x', () => console.log('normal'));\nt.dispatchEvent(new Event('x'));",
+      "context": "ブラウザclassic script（strict mode）。各問は独立に実行します。必要なDOM要素はコード内で生成し、document.bodyが存在する状態です。",
+      "options": [
+        {
+          "id": "a",
+          "text": "once → once → normal"
+        },
+        {
+          "id": "b",
+          "text": "normal → once → normal"
+        },
+        {
+          "id": "c",
+          "text": "once → normal → normal"
+        },
+        {
+          "id": "d",
+          "text": "once → normal"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "onceは最初の呼び出し前に登録から除去されるため、再入しても実行されません。",
+        "b": "外側のonceが先に登録されています。",
+        "c": "外側onceから内側配送のnormal、その後外側配送のnormalが実行されます。",
+        "d": "normalは2回の配送それぞれで実行されます。"
+      }
+    },
+    {
+      "id": "QUIZ-13-q11",
+      "kind": "code",
+      "stem": "初期状態が未チェックのチェックボックスをclick()で操作します。出力を選んでください。",
+      "scope": [
+        "2.2.2"
+      ],
+      "sourceIds": [
+        "dom-events",
+        "html-input"
+      ],
+      "testId": "LAB-13-checkbox",
+      "code": "\"use strict\";\nconst box = document.createElement('input');\nbox.type = 'checkbox';\nbox.addEventListener('click', e => {\n  console.log(String(box.checked));\n  e.preventDefault();\n});\nbox.click();\nconsole.log(String(box.checked));",
+      "context": "ブラウザclassic script（strict mode）。各問は独立に実行します。必要なDOM要素はコード内で生成し、document.bodyが存在する状態です。",
+      "options": [
+        {
+          "id": "a",
+          "text": "false → false"
+        },
+        {
+          "id": "b",
+          "text": "false → true"
+        },
+        {
+          "id": "c",
+          "text": "true → true"
+        },
+        {
+          "id": "d",
+          "text": "true → false"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "rationales": {
+        "a": "clickのリスナー実行前にcheckedはtrueになります。",
+        "b": "取り消したので以前の状態に復元されます。",
+        "c": "リスナー時点はtrueですが配送後はfalseに戻ります。",
+        "d": "事前の活性化でtrue、clickの取り消しによって以前のfalseへ戻ります。"
+      }
+    },
+    {
+      "id": "QUIZ-13-q12",
+      "kind": "code",
+      "stem": "フォームの制約検証とsubmitイベントを追ってください。コードは送信を取り消します。",
+      "scope": [
+        "2.2.2"
+      ],
+      "sourceIds": [
+        "dom-events",
+        "html-forms"
+      ],
+      "testId": "LAB-13-cancel",
+      "code": "\"use strict\";\nconst form = document.createElement('form');\nconst input = document.createElement('input');\ninput.required = true;\nform.append(input);\ndocument.body.append(form);\ntry {\n  form.addEventListener('submit', e => {\n    e.preventDefault();\n    console.log('submit:' + e.defaultPrevented);\n  });\n  console.log(String(form.checkValidity()));\n  form.requestSubmit();\n  input.value = 'x';\n  form.requestSubmit();\n} finally { form.remove(); }",
+      "context": "ブラウザclassic script（strict mode）。各問は独立に実行します。必要なDOM要素はコード内で生成し、document.bodyが存在する状態です。",
+      "options": [
+        {
+          "id": "a",
+          "text": "false → submit:true"
+        },
+        {
+          "id": "b",
+          "text": "false → submit:true → submit:true"
+        },
+        {
+          "id": "c",
+          "text": "true → submit:true"
+        },
+        {
+          "id": "d",
+          "text": "false"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "空欄は制約違反なので最初のrequestSubmitはsubmitまで進まず、入力後の2回目はsubmitが発生して取り消されます。",
+        "b": "空の必須入力で最初の送信は成立しません。",
+        "c": "空欄の必須入力は無効です。",
+        "d": "入力後は制約を満たすのでsubmitイベントが発生します。"
+      }
+    },
+    {
+      "id": "QUIZ-13-q13",
+      "kind": "short",
+      "stem": "配送終了後のcurrentTargetの値を、引用符なしで入力してください。",
+      "scope": [
+        "2.2.1"
+      ],
+      "sourceIds": [
+        "dom-events"
+      ],
+      "testId": "LAB-13-propagation",
+      "code": "\"use strict\";\nconst t = document.createElement('div');\nconst e = new Event('x');\nt.addEventListener('x', () => {});\nt.dispatchEvent(e);\nconsole.log(String(e.currentTarget));",
+      "context": "ブラウザclassic script（strict mode）。各問は独立に実行します。必要なDOM要素はコード内で生成し、document.bodyが存在する状態です。",
+      "acceptedAnswers": [
+        "null"
+      ],
+      "normalization": "trim",
+      "explanation": "currentTargetは配送中に現在のリスナー登録先を示し、配送終了後はnullに戻ります。前後空白のみ除去します。"
+    },
+    {
+      "id": "QUIZ-13-q14",
+      "kind": "short",
+      "stem": "CustomEventのdetailを参照した出力を、10進整数（符号・先頭ゼロなし）で入力してください。",
+      "scope": [
+        "2.2.1"
+      ],
+      "sourceIds": [
+        "dom-events"
+      ],
+      "testId": "LAB-13-cancel",
+      "code": "\"use strict\";\nconst t = document.createElement('div');\nt.addEventListener('total', e => console.log(String(e.detail.a + e.detail.b)));\nt.dispatchEvent(new CustomEvent('total', {detail:{a:4,b:7}}));",
+      "context": "ブラウザclassic script（strict mode）。各問は独立に実行します。必要なDOM要素はコード内で生成し、document.bodyが存在する状態です。",
+      "acceptedAnswers": [
+        "11"
+      ],
+      "normalization": "trim",
+      "explanation": "detailは渡したオブジェクトです。数値4と7の和は11。指定形式の11を受理し、前後空白のみ除去します。"
+    },
+    {
+      "id": "QUIZ-13-q15",
+      "kind": "multiple",
+      "stem": "次のコードで実際に出力される文字列をすべて選んでください（順序ではなく集合を問います）。",
+      "scope": [
+        "2.2.1"
+      ],
+      "sourceIds": [
+        "dom-events"
+      ],
+      "testId": "LAB-13-cancel",
+      "code": "\"use strict\";\nconst p = document.createElement('div');\nconst c = document.createElement('span');\np.append(c);\np.addEventListener('x', () => console.log('capture'), true);\nc.addEventListener('x', e => { e.preventDefault(); console.log('target'); });\np.addEventListener('x', () => console.log('bubble'));\nif (c.dispatchEvent(new Event('x', {bubbles:true,cancelable:true}))) console.log('not-cancelled');",
+      "context": "ブラウザclassic script（strict mode）。各問は独立に実行します。必要なDOM要素はコード内で生成し、document.bodyが存在する状態です。",
+      "options": [
+        {
+          "id": "a",
+          "text": "capture"
+        },
+        {
+          "id": "b",
+          "text": "target"
+        },
+        {
+          "id": "c",
+          "text": "bubble"
+        },
+        {
+          "id": "d",
+          "text": "not-cancelled"
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "c"
+      ],
+      "rationales": {
+        "a": "祖先captureは実行されます。",
+        "b": "対象リスナーで取り消してログを出します。",
+        "c": "preventDefaultは伝播を止めません。",
+        "d": "配送結果はfalseなのでifの本体は実行されません。"
+      }
+    }
+  ]
+}
