@@ -1,0 +1,646 @@
+{
+  "id": "DAY-13",
+  "kind": "lesson",
+  "title": "イベント登録・伝播・既定動作",
+  "status": "verified",
+  "scope": [
+    "2.2.1",
+    "2.2.2"
+  ],
+  "prerequisites": [
+    "DAY-11",
+    "DAY-12"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "dom-events",
+      "title": "WHATWG DOM Standard §2 Events",
+      "url": "https://dom.spec.whatwg.org/#events",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "html-forms",
+      "title": "WHATWG HTML Standard §4.10.22 Form submission",
+      "url": "https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#form-submission-algorithm",
+      "checked": "2026-12-16"
+    }
+  ],
+  "sections": [
+    {
+      "id": "DAY-13-s1",
+      "title": "イベントが届く仕組み",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "親のdivと子のbuttonの両方にクリック処理を登録すると、ボタンを押したときにどちらの関数が動くのでしょうか。また、リンクやフォームの通常動作を止めるには、イベントの伝播も止める必要があるのでしょうか。この講義では、イベントの発生・通知・伝播・既定動作を別々に追います。",
+          "sourceIds": [
+            "dom-events"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-propagation"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "DOMは文書を木構造のノードとして表したものです。親要素は子要素を含み、子要素から祖先をたどれます。EventTargetはイベントを受け取る仕組みを持つインターフェイスで、Element、Document、Windowなどがその機能を備えています。Eventはイベントの種類・発生対象・伝播や取り消しの状態を持つオブジェクトです。",
+          "sourceIds": [
+            "dom-events"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-registration"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "用語",
+            "役割"
+          ],
+          "rows": [
+            [
+              "イベントの種類",
+              "click、submitなど。独自の名前も使用可能。"
+            ],
+            [
+              "リスナー",
+              "イベントが届いたときに呼び出す関数など。"
+            ],
+            [
+              "イベントの配送（dispatch）",
+              "対象と経路に従ってリスナーを呼び出す処理。"
+            ],
+            [
+              "既定動作",
+              "フォーム送信など、ブラウザがイベントに関連して行う処理。"
+            ]
+          ],
+          "sourceIds": [
+            "dom-events"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-registration",
+            "2.2.1-propagation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-13-s2",
+      "title": "リスナーの登録とイベントの発行",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "addEventListener(type, callback, options) は指定した種類のイベントに処理を登録します。callbackに関数を渡し、実行結果を渡さないようにします。実行時には関数の第1引数にEventが渡されます。dispatchEvent(event) は指定したEventを同期的に配送します。イベントハンドラーの中で別のイベントを配送することもできます。",
+          "sourceIds": [
+            "dom-events"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-registration"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "\"use strict\";\nconst target = new EventTarget();\nfunction handler(e) { console.log(e.type); }\ntarget.addEventListener('ready', handler);\nconsole.log('before');\ntarget.dispatchEvent(new Event('ready'));\nconsole.log('after');",
+          "context": "独立したブラウザclassic script（strict mode）。HTML要素不要。配送の前後を含めてログを予測します。",
+          "labId": "LAB-13",
+          "sourceIds": [
+            "dom-events"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-registration"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "before、ready、afterの順です。addEventListenerは登録するだけでhandlerを呼び出しません。dispatchEventはリスナーを呼び出してから戻ります。readyを別の名前にして登録名と一致しなくすると、readyの出力はなくなります。",
+          "sourceIds": [
+            "dom-events"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-registration"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "指定方法",
+            "特徴"
+          ],
+          "rows": [
+            [
+              "element.onclick = f",
+              "click用のイベントハンドラープロパティ。再代入で置き換えます。"
+            ],
+            [
+              "addEventListener('click', f)",
+              "同じ種類に異なる関数を複数登録できます。"
+            ],
+            [
+              "dispatchEvent(new Event('click'))",
+              "自分でイベントを配送します。実際のユーザー操作と同一とは限りません。"
+            ]
+          ],
+          "sourceIds": [
+            "dom-events"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-registration"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "event.isTrustedは通常ブラウザ自身が配送したイベントでtrue、dispatchEventによる配送ではfalseです。合成イベントだけでユーザーの実操作や権限が必要なAPIを再現できるとは限りません。",
+          "sourceIds": [
+            "dom-events"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-registration"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-13-s3",
+      "title": "キャプチャ・ターゲット・バブリング",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "一般的なDOMツリー（Shadow DOMなし）では、イベントを配送する対象をtargetと呼びます。まず祖先を対象へ向かってたどるキャプチャ段階、次に対象自身の段階、bubblesがtrueなら祖先へ戻るバブリング段階があります。addEventListenerのcaptureオプションをtrueにするとキャプチャ側で処理します。既定値はfalseです。対象自身では両方のリスナーが対象段階（eventPhase=2）で呼ばれます。",
+          "sourceIds": [
+            "dom-events"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-propagation"
+          ]
+        },
+        {
+          "type": "diagram",
+          "text": "祖先 div\n  │ ↓ capture (1)\n  ▼\n子 button ← target (2)\n  │ ↑ bubble (3)\n  ▲\n祖先 div",
+          "alt": "祖先からボタンへ向かうキャプチャ、ボタン自身の対象段階、祖先へ戻るバブリングの順。",
+          "sourceIds": [
+            "dom-events"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-propagation"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "\"use strict\";\nconst parent = document.createElement('div');\nconst child = document.createElement('button');\nparent.append(child);\nparent.addEventListener('sample', e => console.log('parent capture:' + e.eventPhase), true);\nparent.addEventListener('sample', e => console.log('parent bubble:' + e.eventPhase));\nchild.addEventListener('sample', e => console.log('child bubble:' + e.eventPhase));\nchild.addEventListener('sample', e => console.log('child capture:' + e.eventPhase), true);\nchild.dispatchEvent(new Event('sample', {bubbles:true}));",
+          "context": "独立したブラウザclassic script（strict mode）。コード内で親divと子buttonを作るため、事前のHTMLは不要です。ツリーは画面に追加しません。",
+          "labId": "LAB-13",
+          "sourceIds": [
+            "dom-events"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-propagation"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "祖先のcapture、対象のcapture、対象の非capture、祖先の非captureの順です。対象ではcaptureのリスナーもeventPhaseは2です。bubblesをfalseにすると最後のparent bubbleだけが消えます。キャプチャまでなくなるわけではありません。",
+          "sourceIds": [
+            "dom-events"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-propagation"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "\"use strict\";\nconst outer = document.createElement('div');\nconst inner = document.createElement('span');\nouter.append(inner);\nouter.addEventListener('sample', () => console.log('capture'), true);\ninner.addEventListener('sample', () => console.log('target'));\nouter.addEventListener('sample', () => console.log('bubble'));\ninner.dispatchEvent(new Event('sample'));",
+          "context": "独立したブラウザclassic script（strict mode）。独立した親div・子spanを生成します。Eventのbubbles既定値はfalseです。",
+          "labId": "LAB-13",
+          "sourceIds": [
+            "dom-events"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-propagation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-13-s4",
+      "title": "targetとcurrentTarget：委譲",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "targetはイベントが配送された対象、currentTargetは現在実行しているリスナーが登録されたEventTargetです。普通のDOMツリーでは、同じイベントが祖先へ届いてもtargetは子のまま、currentTargetは祖先へ変化します。Shadow DOM境界のretargetingは補足であり、この例の前提には含めません。",
+          "sourceIds": [
+            "dom-events"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-propagation"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "プロパティ",
+            "親リスナーから見た値"
+          ],
+          "rows": [
+            [
+              "event.target",
+              "実際に配送対象となった子button"
+            ],
+            [
+              "event.currentTarget",
+              "リスナーを登録した親div"
+            ],
+            [
+              "event.eventPhase",
+              "キャプチャなら1、対象なら2、バブリングなら3"
+            ],
+            [
+              "event.bubbles",
+              "祖先のバブリング段階へ進むか"
+            ]
+          ],
+          "sourceIds": [
+            "dom-events"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-propagation"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "\"use strict\";\nconst panel = document.createElement('div');\npanel.id = 'panel';\nconst button = document.createElement('button');\nbutton.id = 'save';\npanel.append(button);\npanel.addEventListener('click', e => {\n  console.log(e.target.id + '/' + e.currentTarget.id);\n});\nbutton.dispatchEvent(new MouseEvent('click', {bubbles:true}));",
+          "context": "独立したブラウザclassic script（strict mode）。ボタンを親divの子にします。実際のクリックの代わりにMouseEventを同期配送します。",
+          "labId": "LAB-13",
+          "sourceIds": [
+            "dom-events"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-propagation"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "親に1個のリスナーを置き、event.targetを手掛かりに子の操作を処理する方法をイベント委譲と呼びます。動的に追加する子にも対応しやすくなります。実際のクリック対象がボタン内のspanになる場合もあるため、実装ではElementかどうかを確認し、closest('button')などで目的の要素を探し、委譲先の範囲内か確認します。currentTargetは配送中の値で、配送後はnullになります。",
+          "sourceIds": [
+            "dom-events"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-propagation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-13-s5",
+      "title": "伝播停止と既定動作の取り消し",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "イベントの伝播を止めることと、そのイベントに関連するブラウザの既定動作を止めることは別です。例えばフォーム送信を止めたい場合には、送信イベントの伝播ではなく、既定動作の取り消しを考えます。",
+          "sourceIds": [
+            "dom-events"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-propagation"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "メソッド",
+            "対象と効果"
+          ],
+          "rows": [
+            [
+              "stopPropagation()",
+              "後続の別の伝播対象への配送を止めます。同じ対象の現在のリスナー群の後続処理は原則止めません。"
+            ],
+            [
+              "stopImmediatePropagation()",
+              "同じ対象の後続リスナーも止め、以後の伝播も止めます。"
+            ],
+            [
+              "preventDefault()",
+              "cancelableがtrueでpassiveリスナーでない場合に取り消し状態を設定します。伝播は止めません。"
+            ]
+          ],
+          "sourceIds": [
+            "dom-events"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-propagation"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "\"use strict\";\nconst parent = document.createElement('div');\nconst child = document.createElement('button');\nparent.append(child);\nparent.addEventListener('x', () => console.log('parent'));\nchild.addEventListener('x', e => { console.log('first'); e.stopPropagation(); });\nchild.addEventListener('x', () => console.log('second'));\nchild.dispatchEvent(new Event('x', {bubbles:true}));",
+          "context": "独立したブラウザclassic script（strict mode）。親div・子buttonを作り、子に2個の非captureリスナーを登録します。",
+          "labId": "LAB-13",
+          "sourceIds": [
+            "dom-events"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-propagation"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "stopPropagationでparentは呼ばれませんが、同じ対象・同じ段階のsecondは呼ばれます。stopImmediatePropagationに変更するとfirstだけになります。なおキャプチャ段階など、停止を呼び出す位置によって到達できる対象は変わります。",
+          "sourceIds": [
+            "dom-events"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-propagation"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "\"use strict\";\nconst target = new EventTarget();\ntarget.addEventListener('save', e => e.preventDefault());\nfor (const cancelable of [false,true]) {\n  const e = new Event('save', {cancelable});\n  const result = target.dispatchEvent(e);\n  console.log(String(e.defaultPrevented) + '/' + result);\n}",
+          "context": "独立したブラウザclassic script（strict mode）。HTML要素不要。取り消し可能かどうかを切り替えます。",
+          "labId": "LAB-13",
+          "sourceIds": [
+            "dom-events"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-propagation"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "cancelable=falseのイベントにはpreventDefaultが効きません。trueの場合はdefaultPreventedがtrue、dispatchEventの戻り値はfalseです。合成した独自イベントに実際のブラウザ既定動作がなくても、取り消し状態はこのように観察できます。passive:trueを指定したリスナーではpreventDefaultによる取り消しはできません。スクロール関連のイベントではブラウザのpassive既定値にも注意します。",
+          "sourceIds": [
+            "dom-events"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-propagation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-13-s6",
+      "title": "解除・once・オプション",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "removeEventListenerでは登録時と同じ種類、同じ関数オブジェクト、同じcapture値を指定します。見た目が同じ無名関数を新しく作っても、元の関数とは別物です。onceやpassiveは解除時の照合条件ではありません。登録時もtype・callback・captureが同じなら重複登録しません。",
+          "sourceIds": [
+            "dom-events"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-registration"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "\"use strict\";\nconst button = document.createElement('button');\nconst fn = () => console.log('hit');\nbutton.addEventListener('x', fn, true);\nbutton.addEventListener('x', fn, true);\nbutton.addEventListener('x', fn, false);\nbutton.removeEventListener('x', fn);\nbutton.dispatchEvent(new Event('x'));\nbutton.removeEventListener('x', fn, true);\nbutton.dispatchEvent(new Event('x'));",
+          "context": "独立したブラウザclassic script（strict mode）。独立したbuttonにcaptureと非captureを登録します。",
+          "labId": "LAB-13",
+          "sourceIds": [
+            "dom-events"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-registration"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "最初の2回の登録は重複するのでcaptureは1件だけです。最初のremoveEventListenerはcapture既定値falseの登録を消します。最初の配送ではcapture側が1回だけ動き、次の解除でcapture側も消えるため、2回目の配送では何も出ません。",
+          "sourceIds": [
+            "dom-events"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-registration"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "オプション",
+            "効果"
+          ],
+          "rows": [
+            [
+              "capture:true",
+              "キャプチャ側で処理します。"
+            ],
+            [
+              "once:true",
+              "そのリスナーを最初の呼び出しで解除します。"
+            ],
+            [
+              "passive:true",
+              "リスナーが既定動作を取り消さないことを示します。"
+            ],
+            [
+              "signal: controller.signal",
+              "AbortControllerのabort()で登録を解除できます（現代の追加機能）。"
+            ]
+          ],
+          "sourceIds": [
+            "dom-events"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-registration"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "\"use strict\";\nconst target = new EventTarget();\ntarget.addEventListener('x', () => console.log('once'), {once:true});\nconst controller = new AbortController();\ntarget.addEventListener('x', () => console.log('abortable'), {signal:controller.signal});\ntarget.dispatchEvent(new Event('x'));\ncontroller.abort();\ntarget.dispatchEvent(new Event('x'));",
+          "context": "独立したブラウザclassic script（strict mode）。HTML要素不要。2回配送します。signalは現代仕様の補足です。",
+          "labId": "LAB-13",
+          "sourceIds": [
+            "dom-events"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-registration"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-13-s7",
+      "title": "CustomEventで独自データを通知する",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "CustomEventはEventの機能に加えdetailという任意の値を持ちます。例えば入力が確定したことを独自イベントとして通知し、別の処理が詳細情報を受け取れます。CustomEventのコンストラクターは種類と設定オブジェクトを受け取ります。bubbles、cancelableなども指定できますが、既定ではfalseです。",
+          "sourceIds": [
+            "dom-events"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-registration"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "\"use strict\";\nconst target = document.createElement('div');\ntarget.addEventListener('saved', e => console.log(e.detail.id + ':' + e.detail.count));\ntarget.dispatchEvent(new CustomEvent('saved', {detail:{id:'A', count:3}}));",
+          "context": "独立したブラウザclassic script（strict mode）。独立したdivを生成します。detailのオブジェクトを変更して結果を比較します。",
+          "labId": "LAB-13",
+          "sourceIds": [
+            "dom-events"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-registration"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "detailを{ id:'B', count:5 }に変えるとB:5になります。独自イベントは通信そのものではなく、EventTarget上の通知です。dispatchEventは同期処理なので、PromiseやsetTimeoutの実行時点とは区別します。",
+          "sourceIds": [
+            "dom-events"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-registration"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-13-s8",
+      "title": "フォーム送信を止める",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "HTMLのform要素は入力項目をまとめ、送信時に通常は入力値の検証とsubmitイベントの配送を行います。送信を取り消したい場合はsubmitイベントのリスナーでpreventDefaultを同期的に呼びます。form.checkValidity()は制約を満たすかを調べるAPIで、submitイベントを自分で配送するだけでは実際のフォーム送信アルゴリズムを再現できません。",
+          "sourceIds": [
+            "dom-events",
+            "html-forms"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-forms"
+          ]
+        },
+        {
+          "type": "diagram",
+          "text": "送信ボタン / requestSubmit()\n       ↓\n入力制約の検証\n       ↓ 有効\nsubmitイベント（cancelable）\n       ↓ 取り消されていない\nブラウザの送信処理",
+          "alt": "通常の送信では制約検証後にsubmitイベントが発生し、取り消されなければ送信処理に進みます。",
+          "sourceIds": [
+            "dom-events"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-forms"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "\"use strict\";\nconst form = document.createElement('form');\nconst input = document.createElement('input');\ninput.required = true;\nform.append(input);\ndocument.body.append(form);\ntry {\n  form.addEventListener('submit', e => {\n    e.preventDefault();\n    console.log('submit:' + e.defaultPrevented);\n  });\n  console.log(String(form.checkValidity()));\n  input.value = 'ok';\n  console.log(String(form.checkValidity()));\n  form.requestSubmit();\n} finally {\n  form.remove();\n}",
+          "context": "独立したブラウザclassic script（strict mode）。document.bodyが存在するブラウザで実行。formと必須入力欄を生成し、送信は同期的に取り消し、最後に要素を除去します。",
+          "labId": "LAB-13",
+          "sourceIds": [
+            "dom-events",
+            "html-forms"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-forms"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "最初は必須欄が空なのでfalse、入力後はtrueです。requestSubmitでsubmitイベントが発生し、preventDefaultにより送信を取り消してsubmit:trueを出力します。入力を空に戻すと制約検証に失敗し、通常の送信ではsubmitイベントまで進みません。",
+          "sourceIds": [
+            "dom-events",
+            "html-forms"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-forms"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "API・操作",
+            "検証 / submitイベント"
+          ],
+          "rows": [
+            [
+              "ユーザーが送信ボタンを押す",
+              "通常は検証後、submitイベントを配送。"
+            ],
+            [
+              "form.requestSubmit()",
+              "送信ボタンに相当。通常は検証とsubmitイベント。"
+            ],
+            [
+              "form.submit()",
+              "制約検証とsubmitイベントを経由しない送信方法。"
+            ],
+            [
+              "dispatchEvent(new Event('submit', ...))",
+              "合成イベントの配送。実際の送信を開始するAPIではない。"
+            ]
+          ],
+          "sourceIds": [
+            "dom-events",
+            "html-forms"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-forms"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "リスナーをasyncにしてawaitの後でpreventDefaultを呼んでも、通常の同期配送はそのPromiseを待ちません。先に取り消してから非同期処理を開始する設計が必要です。",
+          "sourceIds": [
+            "dom-events",
+            "html-forms"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-forms"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-13-s9",
+      "title": "試験での判断手順",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "イベントの種類・配送対象・bubbles・cancelableを確認する。",
+            "リスナーの登録先とcapture値から、祖先→対象→祖先の順に並べる。",
+            "targetとcurrentTargetを区別し、eventPhaseを確かめる。",
+            "stopPropagation・stopImmediatePropagation・preventDefaultを別々に評価する。",
+            "removeEventListenerは関数の同一性とcapture値を確認する。",
+            "フォームは制約検証、submitイベント、取り消し、実際の送信を区別する。"
+          ],
+          "sourceIds": [
+            "dom-events",
+            "html-forms"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-registration",
+            "2.2.1-propagation",
+            "2.2.2-forms"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "例題を読むときは、リスナーを登録した順番だけで出力順を決めず、伝播段階を先に書き出します。DAY-14ではページ読み込みや入力デバイスに応じたイベントの種類とタイミングを学びます。",
+          "sourceIds": [
+            "dom-events"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-propagation"
+          ]
+        }
+      ]
+    }
+  ]
+}
