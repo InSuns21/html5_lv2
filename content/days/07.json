@@ -1,0 +1,537 @@
+{
+  "id": "DAY-07",
+  "kind": "lesson",
+  "title": "オブジェクト・プロトタイプ・this",
+  "status": "verified",
+  "scope": [
+    "2.1.1",
+    "2.1.2"
+  ],
+  "prerequisites": [
+    "DAY-02",
+    "DAY-03",
+    "DAY-05",
+    "DAY-06"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-objects",
+      "title": "ECMA-262 (2025) Ordinary and Exotic Objects Behaviours",
+      "url": "https://tc39.es/ecma262/2025/multipage/ordinary-and-exotic-objects-behaviours.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-fundamental",
+      "title": "ECMA-262 (2025) Fundamental Objects",
+      "url": "https://tc39.es/ecma262/2025/multipage/fundamental-objects.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-expressions",
+      "title": "ECMA-262 (2025) ECMAScript Language: Expressions",
+      "url": "https://tc39.es/ecma262/2025/multipage/ecmascript-language-expressions.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-functions",
+      "title": "ECMA-262 (2025) ECMAScript Language: Functions and Classes",
+      "url": "https://tc39.es/ecma262/2025/multipage/ecmascript-language-functions-and-classes.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "ecma-context",
+      "title": "ECMA-262 (2025) Executable Code and Execution Contexts",
+      "url": "https://tc39.es/ecma262/2025/multipage/executable-code-and-execution-contexts.html",
+      "checked": "2026-12-16"
+    }
+  ],
+  "sections": [
+    {
+      "id": "DAY-07-s1",
+      "title": "プロパティへのアクセスと追加",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "オブジェクトは名前（プロパティキー）と値の組を保持します。ドット記法の右辺は固定の名前、ブラケット記法の内部は評価される式です。代入で既存プロパティを更新したり、新しいプロパティを追加したりできます。存在しないプロパティを普通に読むと undefined です。",
+          "scopeDetailIds": [
+            "2.1.1-prototype"
+          ],
+          "sourceIds": [
+            "ecma-expressions",
+            "ecma-objects"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "書き方",
+            "参照先"
+          ],
+          "rows": [
+            [
+              "point.x",
+              "名前 x"
+            ],
+            [
+              "point[key]",
+              "変数 key の値で決まる名前"
+            ],
+            [
+              "point[\"display name\"]",
+              "空白を含む名前"
+            ]
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "各例は独立した関数本体として実行します。strict 指令の有無はコードを確認してください。",
+          "code": "\"use strict\";\nconst point = { x: 2, y: 3 };\nconst key = \"x\";\npoint[key] += 4;\npoint[\"display name\"] = \"A\";\nconsole.log(point.x, String(point.key), point[\"display name\"]);",
+          "scopeDetailIds": [
+            "2.1.1-prototype"
+          ],
+          "sourceIds": [
+            "ecma-expressions",
+            "ecma-objects"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "出力は 6、undefined、A です。point.key は文字列 key という名前を探すため、変数 key の値 x を参照しません。"
+        }
+      ]
+    },
+    {
+      "id": "DAY-07-s2",
+      "title": "プロトタイプをたどる探索",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "各通常オブジェクトは内部の [[Prototype]] に別のオブジェクトまたは null を保持します。プロパティ読み取りではまず自身を調べ、なければプロトタイプを順にたどります。Object.create(proto) は proto を直接のプロトタイプとする新しいオブジェクトを作ります。継承元のプロパティをすべてコピーするわけではありません。",
+          "scopeDetailIds": [
+            "2.1.1-prototype"
+          ],
+          "sourceIds": [
+            "ecma-objects",
+            "ecma-fundamental"
+          ]
+        },
+        {
+          "type": "diagram",
+          "text": "child { size: 3 }\n  ↓ [[Prototype]]\nbase { color: 'red' }\n  ↓ [[Prototype]]\nObject.prototype\n  ↓ [[Prototype]]\nnull",
+          "alt": "child から base、Object.prototype、null へ探索するプロトタイプチェーン"
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "各例は独立した関数本体として実行します。strict 指令の有無はコードを確認してください。",
+          "code": "\"use strict\";\nconst base = { color: \"blue\" };\nconst child = Object.create(base);\nchild.size = 3;\nconsole.log(child.color, child.size);\nbase.color = \"red\";\nconsole.log(child.color, Object.getPrototypeOf(child) === base);",
+          "scopeDetailIds": [
+            "2.1.1-prototype"
+          ],
+          "sourceIds": [
+            "ecma-objects",
+            "ecma-fundamental"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "出力は blue、3／red、true です。child.color は自身にないため、base の変更後の値を読み取ります。"
+        }
+      ]
+    },
+    {
+      "id": "DAY-07-s3",
+      "title": "自身のプロパティと継承プロパティ",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "in 演算子は自身と継承先の両方を探索します。Object.hasOwn は自身のプロパティだけを調べます。継承元に書き込み可能な通常のデータプロパティがあるとき、子に同名の値を代入すると子自身のプロパティが作られ、継承元を隠します。delete は対象の自身のプロパティを削除するため、隠されていた継承値が再び見えることがあります。",
+          "scopeDetailIds": [
+            "2.1.1-prototype"
+          ],
+          "sourceIds": [
+            "ecma-objects",
+            "ecma-fundamental",
+            "ecma-expressions"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "各例は独立した関数本体として実行します。strict 指令の有無はコードを確認してください。",
+          "code": "\"use strict\";\nconst base = { level: 1 };\nconst child = Object.create(base);\nconsole.log(\"level\" in child, Object.hasOwn(child, \"level\"));\nchild.level = 2;\nconsole.log(child.level, base.level, Object.hasOwn(child, \"level\"));\ndelete child.level;\nconsole.log(child.level, Object.hasOwn(child, \"level\"));",
+          "scopeDetailIds": [
+            "2.1.1-prototype"
+          ],
+          "sourceIds": [
+            "ecma-objects",
+            "ecma-fundamental",
+            "ecma-expressions"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "出力は true、false／2、1、true／1、false です。delete child.level は base.level を削除しません。"
+        }
+      ]
+    },
+    {
+      "id": "DAY-07-s4",
+      "title": "プロパティの属性と列挙",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "データプロパティには value のほか writable（代入可能）、enumerable（列挙対象）、configurable（削除や属性変更が可能）が存在します。Object.defineProperty で属性を明示できます。Object.keys は自身の列挙可能な文字列キー、for...in は継承された列挙可能な文字列キーも対象とします。",
+          "scopeDetailIds": [
+            "2.1.1-prototype"
+          ],
+          "sourceIds": [
+            "ecma-objects",
+            "ecma-fundamental"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "各例は独立した関数本体として実行します。strict 指令の有無はコードを確認してください。",
+          "code": "\"use strict\";\nconst base = { inherited: 1 };\nconst obj = Object.create(base);\nObject.defineProperty(obj, \"fixed\", { value: 9, writable: false, enumerable: false, configurable: false });\nobj.visible = 2;\nconsole.log(Object.keys(obj).join(\",\"));\nconst keys = [];\nfor (const k in obj) keys.push(k);\nconsole.log(keys.join(\",\"));\ntry { obj.fixed = 3; } catch (e) { console.log(e.name); }\nconsole.log(obj.fixed);",
+          "scopeDetailIds": [
+            "2.1.1-prototype"
+          ],
+          "sourceIds": [
+            "ecma-objects",
+            "ecma-fundamental"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "出力は visible／visible,inherited／TypeError／9 です。strict mode では書き込み不可のプロパティへの代入が例外になります。"
+        }
+      ]
+    },
+    {
+      "id": "DAY-07-s5",
+      "title": "コンストラクターと new",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "コンストラクターとして利用できる通常関数を new で呼ぶと、原則として新しいオブジェクトが作られ、その内部プロトタイプは関数の prototype プロパティの値に基づいて設定されます。関数内の this は新しいオブジェクトを参照します。関数がオブジェクトを明示的に返した場合はその値が結果となり、プリミティブを返した場合は作成したオブジェクトが結果になります。",
+          "scopeDetailIds": [
+            "2.1.1-prototype"
+          ],
+          "sourceIds": [
+            "ecma-expressions",
+            "ecma-functions",
+            "ecma-objects"
+          ]
+        },
+        {
+          "type": "diagram",
+          "text": "Point（関数）\n  ├ prototype → Point.prototype { read }\n  └ new Point(7) → p { x: 7 }\n                       ↓ [[Prototype]]\n                   Point.prototype",
+          "alt": "コンストラクターの prototype を new で生成されたインスタンスが内部プロトタイプとして参照する"
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "各例は独立した関数本体として実行します。strict 指令の有無はコードを確認してください。",
+          "code": "\"use strict\";\nfunction Point(x) { this.x = x; }\nPoint.prototype.read = function() { return this.x; };\nconst p = new Point(7);\nconsole.log(p.read(), Object.hasOwn(p, \"read\"));\nfunction Primitive() { this.x = 1; return 9; }\nfunction Replacement() { this.x = 1; return { x: 8 }; }\nconsole.log(new Primitive().x, new Replacement().x);",
+          "scopeDetailIds": [
+            "2.1.1-prototype"
+          ],
+          "sourceIds": [
+            "ecma-expressions",
+            "ecma-functions",
+            "ecma-objects"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "出力は 7、false／1、8 です。read は各インスタンス自身ではなく Point.prototype に置かれています。"
+        }
+      ]
+    },
+    {
+      "id": "DAY-07-s6",
+      "title": "prototype と constructor と instanceof",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "関数の prototype プロパティと、関数自身の内部プロトタイプは異なります。通常関数の初期 prototype オブジェクトには constructor プロパティがあり、その関数を参照します。constructor は通常のプロパティであり、書き換えや隠蔽が可能です。通常の instanceof は右辺の現在の prototype オブジェクトが左辺のプロトタイプチェーンに存在するかを判定します。",
+          "scopeDetailIds": [
+            "2.1.1-prototype"
+          ],
+          "sourceIds": [
+            "ecma-fundamental",
+            "ecma-expressions",
+            "ecma-objects"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "各例は独立した関数本体として実行します。strict 指令の有無はコードを確認してください。",
+          "code": "\"use strict\";\nfunction Item() {}\nconst old = new Item();\nconsole.log(old.constructor === Item, old instanceof Item);\nconsole.log(Object.getPrototypeOf(Item) === Function.prototype);\nItem.prototype = {};\nconst fresh = new Item();\nconsole.log(old instanceof Item, fresh instanceof Item, fresh.constructor === Object);",
+          "scopeDetailIds": [
+            "2.1.1-prototype"
+          ],
+          "sourceIds": [
+            "ecma-fundamental",
+            "ecma-expressions",
+            "ecma-objects"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "出力は true、true／true／false、true、true です。prototype の付け替えによって既存インスタンスのチェーンは変更されません。Symbol.hasInstance による独自判定は別の仕組みです。"
+        }
+      ]
+    },
+    {
+      "id": "DAY-07-s7",
+      "title": "通常関数の this は呼び出し方で決まる",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "通常関数の this は、どこで関数が宣言されたかではなく、どのように呼び出されたかで決まります。obj.method() の形では obj がレシーバーになります。メソッドを変数に取り出し単独で呼ぶと、そのレシーバーは失われます。strict mode の単独呼び出しの this は undefined です。",
+          "scopeDetailIds": [
+            "2.1.1-receiver"
+          ],
+          "sourceIds": [
+            "ecma-expressions",
+            "ecma-functions",
+            "ecma-context"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "各例は独立した関数本体として実行します。strict 指令の有無はコードを確認してください。",
+          "code": "\"use strict\";\nconst obj = { n: 4, read: function() { return this?.n; } };\nconst other = { n: 9, read: obj.read };\nconst fn = obj.read;\nconsole.log(obj.read(), other.read(), String(fn()));\nfunction sloppy() { return this === globalThis; }\nconsole.log(sloppy());",
+          "scopeDetailIds": [
+            "2.1.1-receiver"
+          ],
+          "sourceIds": [
+            "ecma-expressions",
+            "ecma-functions",
+            "ecma-context"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "出力は 4、9、undefined／false です。sloppy という名前でも、外側が strict mode なので関数も strict です。次節では非 strict 関数と比較します。"
+        }
+      ]
+    },
+    {
+      "id": "DAY-07-s8",
+      "title": "strict mode と非 strict の this",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "非 strict の通常関数では、this に undefined や null が渡されると、その関数のレルムのグローバル this に置換されます。プリミティブもラッパーオブジェクトに変換されます。strict の通常関数ではこの変換が行われません。ブラウザの classic script と module の違いも踏まえ、関数本体の strict 指令を確認します。",
+          "scopeDetailIds": [
+            "2.1.1-receiver"
+          ],
+          "sourceIds": [
+            "ecma-functions",
+            "ecma-context"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "各例は独立した関数本体として実行します。strict 指令の有無はコードを確認してください。",
+          "code": "function normal() { return this === globalThis; }\nfunction strict() { \"use strict\"; return this === undefined; }\nfunction value() { \"use strict\"; return typeof this; }\nfunction boxed() { return typeof this; }\nconsole.log(normal(), strict());\nconsole.log(value.call(3), boxed.call(3));",
+          "scopeDetailIds": [
+            "2.1.1-receiver"
+          ],
+          "sourceIds": [
+            "ecma-functions",
+            "ecma-context"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "出力は true、true／number、object です。この例全体は非 strict の独立した関数本体として実行します。strict 指令は指定した関数に適用されます。"
+        }
+      ]
+    },
+    {
+      "id": "DAY-07-s9",
+      "title": "call・apply・bind の違い",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "call と apply は通常関数を指定した this で直ちに呼び出します。call は引数を個別に渡し、apply は配列などの配列風オブジェクトで渡します。bind は this と先頭の引数を固定した新しい関数を返し、その時点では元の関数を実行しません。",
+          "scopeDetailIds": [
+            "2.1.1-receiver"
+          ],
+          "sourceIds": [
+            "ecma-fundamental",
+            "ecma-functions"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "メソッド",
+            "引数指定",
+            "結果"
+          ],
+          "rows": [
+            [
+              "call",
+              "個別に指定",
+              "呼び出し結果"
+            ],
+            [
+              "apply",
+              "配列風オブジェクト",
+              "呼び出し結果"
+            ],
+            [
+              "bind",
+              "先頭の引数を個別に指定",
+              "新しい関数"
+            ]
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "各例は独立した関数本体として実行します。strict 指令の有無はコードを確認してください。",
+          "code": "\"use strict\";\nfunction add(a, b) { return this.base + a + b; }\nconst obj = { base: 10 };\nconsole.log(add.call(obj, 2, 3), add.apply(obj, [2, 3]));\nconst bound = add.bind(obj, 2);\nconsole.log(bound(3), bound.call({ base: 100 }, 3));",
+          "scopeDetailIds": [
+            "2.1.1-receiver"
+          ],
+          "sourceIds": [
+            "ecma-fundamental",
+            "ecma-functions"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "出力は 15、15／15、15 です。bound を call で呼び出しても通常の呼び出しでは bind した this を上書きできません。"
+        }
+      ]
+    },
+    {
+      "id": "DAY-07-s10",
+      "title": "アロー関数の this は外側から取得する",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "アロー関数は独自の this を束縛せず、定義された場所を囲む環境の this を参照します。メソッドの中でアロー関数を作ると、メソッドが呼ばれたときの this を保持できます。アロー関数に call・apply・bind で this を渡しても、その参照先は変更されません。",
+          "scopeDetailIds": [
+            "2.1.1-receiver",
+            "2.1.2-arrow"
+          ],
+          "sourceIds": [
+            "ecma-functions",
+            "ecma-context"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "各例は独立した関数本体として実行します。strict 指令の有無はコードを確認してください。",
+          "code": "\"use strict\";\nconst obj = { n: 5, make: function() { return () => this.n; } };\nconst arrow = obj.make();\nconst other = { n: 8, arrow };\nconsole.log(arrow(), other.arrow(), arrow.call(other));\nconsole.log(arrow.bind(other)());",
+          "scopeDetailIds": [
+            "2.1.1-receiver",
+            "2.1.2-arrow"
+          ],
+          "sourceIds": [
+            "ecma-functions",
+            "ecma-context"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "出力は 5、5、5／5 です。arrow は obj.make() の呼び出しで得た this を参照します。オブジェクトリテラル自身は this の新しい束縛を作りません。"
+        }
+      ]
+    },
+    {
+      "id": "DAY-07-s11",
+      "title": "通常関数とアロー関数の制約",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "アロー関数には自身の arguments 束縛がなく、new でコンストラクターとして呼び出すこともできません。必要な引数は仮引数や残余引数で受け取ります。式本体のアロー関数は式の結果を返し、ブロック本体では明示的な return が必要です。",
+          "scopeDetailIds": [
+            "2.1.2-arrow"
+          ],
+          "sourceIds": [
+            "ecma-functions",
+            "ecma-expressions"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "各例は独立した関数本体として実行します。strict 指令の有無はコードを確認してください。",
+          "code": "\"use strict\";\nfunction outer(value) { return () => arguments[0]; }\nconst f = outer(6);\nconst g = x => x * 2;\nconst h = x => { x * 2; };\nconsole.log(f(9), g(3), String(h(3)));\ntry { new g(3); } catch (e) { console.log(e.name); }\nconsole.log(Object.hasOwn(g, \"prototype\"));",
+          "scopeDetailIds": [
+            "2.1.2-arrow"
+          ],
+          "sourceIds": [
+            "ecma-functions",
+            "ecma-expressions"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "出力は 6、6、undefined／TypeError／false です。f の arguments は outer の引数であり、f 自身の引数ではありません。"
+        }
+      ]
+    },
+    {
+      "id": "DAY-07-s12",
+      "title": "class 構文と継承への接続",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "class はプロトタイプに基づくオブジェクト生成とメソッド定義をまとめる構文です。インスタンスメソッドは通常 prototype に配置されます。extends は親クラスを継承し、派生コンストラクターで this を使う前に super() で親の初期化を行います。super.method() は親のメソッドを現在の this で呼び出します。DAY-08 でクラス構文をさらに扱います。",
+          "scopeDetailIds": [
+            "2.1.1-prototype",
+            "2.1.2-classes"
+          ],
+          "sourceIds": [
+            "ecma-functions",
+            "ecma-objects"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "context": "各例は独立した関数本体として実行します。strict 指令の有無はコードを確認してください。",
+          "code": "\"use strict\";\nclass Base {\n  constructor(n) { this.n = n; }\n  read() { return this.n; }\n}\nclass Child extends Base {\n  constructor(n) { super(n); }\n  read() { return super.read() * 2; }\n}\nconst c = new Child(4);\nconsole.log(c.read(), c instanceof Base, c instanceof Child);\nconsole.log(Object.getPrototypeOf(Child.prototype) === Base.prototype);\nconsole.log(Object.hasOwn(c, \"read\"));",
+          "scopeDetailIds": [
+            "2.1.1-prototype",
+            "2.1.2-classes"
+          ],
+          "sourceIds": [
+            "ecma-functions",
+            "ecma-objects"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "出力は 8、true、true／true／false です。Child.prototype から Base.prototype へチェーンが続きます。"
+        },
+        {
+          "type": "labLink",
+          "labId": "LAB-07",
+          "text": "関連実験：オブジェクト・プロトタイプ・this（未完成の場合は計画ページを表示）"
+        }
+      ]
+    }
+  ]
+}
