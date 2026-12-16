@@ -2,7 +2,7 @@
   "id": "QUIZ-07",
   "kind": "quiz",
   "title": "オブジェクト・プロトタイプ・this",
-  "status": "draft",
+  "status": "verified",
   "scope": [
     "2.1.1",
     "2.1.2"
