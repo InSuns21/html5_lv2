@@ -1,6 +1,6 @@
 # QUIZ-08 ES2015以降の構文・クラス
 
-状態: 未着手
+状態: 実施中（2026-12-16 JST）
 成果物: `content/questions/08.json`
 依存: INFRA-SCHEMA
 対象: 2.1.2
