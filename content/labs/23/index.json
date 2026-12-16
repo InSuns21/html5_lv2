@@ -1,0 +1,152 @@
+{
+  "id": "LAB-23",
+  "kind": "lab",
+  "title": "Web Storage",
+  "status": "verified",
+  "scope": [
+    "2.5.1"
+  ],
+  "prerequisites": [
+    "DAY-23"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "html-storage",
+      "title": "WHATWG HTML Standard §12 Web storage",
+      "url": "https://html.spec.whatwg.org/multipage/webstorage.html",
+      "checked": "2026-12-16"
+    }
+  ],
+  "examples": [
+    {
+      "mode": "local",
+      "source": {
+        "html": "index.html",
+        "js": "storage.js",
+        "frame": "frame.html",
+        "server": "server.mjs",
+        "instructions": "README.md"
+      },
+      "sourceRefs": [
+        "html-storage"
+      ],
+      "test": {
+        "method": "Chromiumで専用2オリジンの実文書・別タブ・同一オリジンiframeを操作し、実StorageとStorageEventの内容を照合。Nodeでサーバーの固定ルート・Host検証・構文を確認。",
+        "status": "passed",
+        "evidence": "tests/lab-23.test.mjs と tests/browser/lab-23.spec.mjs のCI成功をマージ条件とする。"
+      },
+      "id": "LAB-23-crud",
+      "title": "文字列化・JSON・キー列挙・保存範囲",
+      "context": "リポジトリルートで node content/labs/23/server.mjs を実行し、専用ブラウザプロファイルで http://127.0.0.1:4182/ を開きます。4183は別オリジンです。学習サイト本体・他のサイトでは実行しません。ブラウザの保存が許可された環境を前提にします。",
+      "requirements": [
+        "localStorageを選び、専用の空の領域で全消去→数値保存→状態取得を押します。キーと値の型を予測します。",
+        "JSON保存を押し、状態取得でJSON文字列を確認します。開発者ツールで JSON.parse(localStorage.getItem('lab23:json')) の結果を確認します。",
+        "更新→削除を押し、状態取得で値とlengthを比較します。",
+        "同じタブでsessionStorageを選んで数値保存し、ページを再読込してからsessionStorageに切り替えます。別タブ・別ポートの値と比較します。"
+      ],
+      "reset": "専用ブラウザプロファイルで、選んだ保存領域の全消去を押します。別ポートや別タブのsessionStorageは必要に応じて各文書で初期化します。ログ消去は保存領域を変更しません。終了時は全実験タブを閉じ、サーバーをCtrl+Cで停止します。",
+      "expected": {
+        "afterNumber": {
+          "length": 1,
+          "keys": [
+            "lab23:value"
+          ],
+          "value": "7",
+          "json": null,
+          "valueType": "string"
+        },
+        "afterJSON": {
+          "length": 2,
+          "keys": [
+            "lab23:json",
+            "lab23:value"
+          ],
+          "value": "7",
+          "json": "{\"name\":\"A\",\"score\":3}",
+          "valueType": "string"
+        },
+        "afterDelete": {
+          "length": 1,
+          "keys": [
+            "lab23:json"
+          ],
+          "value": null,
+          "json": "{\"name\":\"A\",\"score\":3}",
+          "valueType": "null"
+        },
+        "reason": "Storageのキーと値は文字列です。未登録はnull。列挙順序に依存しないようキーをソートします。同一オリジンのlocalStorageは別タブに共有されますが、独立して開いた別タブのsessionStorageとは分離されます。"
+      }
+    },
+    {
+      "mode": "local",
+      "source": {
+        "html": "index.html",
+        "js": "storage.js",
+        "frame": "frame.html",
+        "server": "server.mjs",
+        "instructions": "README.md"
+      },
+      "sourceRefs": [
+        "html-storage"
+      ],
+      "test": {
+        "method": "Chromiumで専用2オリジンの実文書・別タブ・同一オリジンiframeを操作し、実StorageとStorageEventの内容を照合。Nodeでサーバーの固定ルート・Host検証・構文を確認。",
+        "status": "passed",
+        "evidence": "tests/lab-23.test.mjs と tests/browser/lab-23.spec.mjs のCI成功をマージ条件とする。"
+      },
+      "id": "LAB-23-events",
+      "title": "変更通知とオリジン・タブの境界",
+      "context": "リポジトリルートで node content/labs/23/server.mjs を実行し、専用ブラウザプロファイルで http://127.0.0.1:4182/ を開きます。4183は別オリジンです。学習サイト本体・他のサイトでは実行しません。ブラウザの保存が許可された環境を前提にします。",
+      "requirements": [
+        "同じ4182のページを別タブで直接開きます（openerによるsessionStorage初期コピーを避けるため、新しいタブにURLを入力します）。4183も別タブに開きます。",
+        "両方の4182タブのログを空にし、変更元でlocalStorageを選び、空の領域から数値保存→同値設定→更新→削除→数値保存→全消去を実行します。",
+        "受信側のkey、oldValue、newValue、url、areaを比較します。変更元自身と4183の文書には通知されません。",
+        "sessionStorageを選んで数値保存します。変更元と同じタブ内のiframeには通知されますが、独立した別タブには通知されません。"
+      ],
+      "reset": "専用ブラウザプロファイルで、選んだ保存領域の全消去を押します。別ポートや別タブのsessionStorageは必要に応じて各文書で初期化します。ログ消去は保存領域を変更しません。終了時は全実験タブを閉じ、サーバーをCtrl+Cで停止します。",
+      "expected": {
+        "localEvents": [
+          {
+            "key": "lab23:value",
+            "oldValue": null,
+            "newValue": "7",
+            "area": "localStorage"
+          },
+          {
+            "key": "lab23:value",
+            "oldValue": "7",
+            "newValue": "8",
+            "area": "localStorage"
+          },
+          {
+            "key": "lab23:value",
+            "oldValue": "8",
+            "newValue": null,
+            "area": "localStorage"
+          },
+          {
+            "key": "lab23:value",
+            "oldValue": null,
+            "newValue": "7",
+            "area": "localStorage"
+          },
+          {
+            "key": null,
+            "oldValue": null,
+            "newValue": null,
+            "area": "localStorage"
+          }
+        ],
+        "url": "変更元のURL（通常 http://127.0.0.1:4182/ ）",
+        "sessionEvents": "同じタブ内の同一オリジンiframeに配送され、areaはsessionStorage。独立した別タブには配送されない。",
+        "reason": "同値のsetItem、存在しないキーのremoveItem、空のclearは変更ではないためイベントを発生させません。実際に変更された他の共有文書へ非同期配送されます。"
+      }
+    }
+  ]
+}
