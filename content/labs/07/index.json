@@ -118,7 +118,7 @@
             "log: \"created\" 4 false true",
             "log: \"return\" 7",
             "log: \"instanceof\" false true",
-            "log: \"chain\" \"function\" \"undefined\" \"new"
+            "log: \"chain\" \"function\" \"undefined\" \"new\""
           ]
         }
       },
