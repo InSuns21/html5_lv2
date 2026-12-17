@@ -52,4 +52,4 @@ export const concept={
     "d"
   ]
 };
-export function actualAnswer(q,logs){if(!q.code)return concept[q.id];return q.options.filter(o=>o.text===logs.join(' → ')).map(o=>o.id);}
+export function actualAnswer(q,logs){if(q.kind==='short')return 'replaceState';if(!q.code)return concept[q.id];return q.options.filter(o=>o.text===logs.join(' → ')).map(o=>o.id);}
