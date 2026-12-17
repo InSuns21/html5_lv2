@@ -9,9 +9,9 @@ for (const key of ['href','protocol','host','hostname','port','pathname','search
 }
 const button = id => document.getElementById(id);
 button('assign').disabled = page !== 'A';
-button('href').disabled = page !== 'A';
+button('assign-href').disabled = page !== 'A';
 button('replace').disabled = page !== 'B';
 button('assign').addEventListener('click', () => location.assign('/location-b?q=7#target'));
-button('href').addEventListener('click', () => { location.href = '/location-b?q=7#target'; });
+button('assign-href').addEventListener('click', () => { location.href = '/location-b?q=7#target'; });
 button('replace').addEventListener('click', () => location.replace('/location-c?q=9#end'));
 button('reload').addEventListener('click', () => location.reload());
