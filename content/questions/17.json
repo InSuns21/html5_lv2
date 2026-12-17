@@ -69,7 +69,7 @@
         "d": "hostnameにはポートを含みません。"
       },
       "code": "const u = new URL('https://example.test:8443/map?q=3#north');\nconsole.log(u.host);\nconsole.log(u.hostname);\nconsole.log(u.port);",
-      "context": "独立した通常のHTTP(S)ブラウザページのclassic script。現在の履歴項目が末尾にあり、各例は専用タブで独立して実行します。",
+      "context": "独立したclassic script。URLオブジェクトで文字列を解析し、ページ移動は発生しません。",
       "testId": "LAB-17"
     },
     {
@@ -111,7 +111,7 @@
         "d": "pathnameとhashが不正です。"
       },
       "code": "const u = new URL('https://example.test:8443/map?q=3#north');\nconsole.log(u.pathname);\nconsole.log(u.search);\nconsole.log(u.hash);",
-      "context": "独立した通常のHTTP(S)ブラウザページのclassic script。現在の履歴項目が末尾にあり、各例は専用タブで独立して実行します。",
+      "context": "独立したclassic script。URLオブジェクトで文字列を解析し、ページ移動は発生しません。",
       "testId": "LAB-17"
     },
     {
@@ -479,7 +479,7 @@
         "d": "protocolのコロンが欠けています。"
       },
       "code": "const u = new URL('https://example.test:443/');\nconsole.log(u.protocol);\nconsole.log(u.port || 'empty');\nconsole.log(u.host);",
-      "context": "独立した通常のHTTP(S)ブラウザページのclassic script。現在の履歴項目が末尾にあり、各例は専用タブで独立して実行します。",
+      "context": "独立したclassic script。URLオブジェクトで文字列を解析し、ページ移動は発生しません。",
       "testId": "LAB-17"
     },
     {
@@ -521,8 +521,28 @@
         "d": "状態とURLは移動先のものです。"
       },
       "code": "history.replaceState({n:0}, '', '#zero');\nhistory.pushState({n:1}, '', '#one');\nhistory.pushState({n:2}, '', '#two');\nwindow.addEventListener('popstate', e => {\n  console.log(e.state.n + ':' + location.hash);\n}, {once:true});\nhistory.back();",
-      "context": "独立した通常のHTTP(S)ブラウザページのclassic script。現在の履歴項目が末尾にあり、各例は専用タブで独立して実行します。",
+      "context": "独立した通常のHTTP(S)ブラウザページのclassic script。現在の履歴項目が末尾にあり、各例は専用タブで独立して実行します。先にページ内をクリックしてから実行し、popstateを待ちます。",
       "testId": "LAB-17"
+    },
+    {
+      "id": "QUIZ-17-q13",
+      "kind": "short",
+      "stem": "現在の文書を維持したまま、履歴項目を追加せずにその状態とURLを書き換えるHistoryのメソッド名を答えてください。",
+      "scope": [
+        "2.2.5"
+      ],
+      "sourceIds": [
+        "html-history",
+        "official-v25"
+      ],
+      "acceptedAnswers": [
+        "replaceState",
+        "replaceState()",
+        "history.replaceState",
+        "history.replaceState()"
+      ],
+      "normalization": "trim",
+      "explanation": "replaceStateは現在項目の状態とURLを書き換えます。pushStateは新しい項目を追加します。メソッド名とhistory付きの表記を受理します。"
     }
   ]
 }
