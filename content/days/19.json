@@ -1,0 +1,403 @@
+{
+  "id": "DAY-19",
+  "kind": "lesson",
+  "title": "Canvas 2D 基本描画",
+  "status": "verified",
+  "scope": [
+    "2.3.1"
+  ],
+  "prerequisites": [
+    "DAY-13"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "canvas",
+      "title": "WHATWG HTML — The canvas element",
+      "url": "https://html.spec.whatwg.org/multipage/canvas.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "svg",
+      "title": "W3C SVG 2 — Document Structure",
+      "url": "https://www.w3.org/TR/SVG2/struct.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "mdn",
+      "title": "MDN — CanvasRenderingContext2D",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D",
+      "checked": "2026-12-18"
+    }
+  ],
+  "sections": [
+    {
+      "id": "DAY-19-s1",
+      "title": "描画面と座標を理解する",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Canvasはビットマップへの描画面を提供するHTML要素です。getContext('2d')は2D描画コンテキストを取得します。対応しない場合などはnullを返すため確認します。widthとheightの属性は描画面の大きさを指定し、CSSによる表示サイズとは区別します。",
+          "scopeDetailIds": [
+            "2.3.1-context"
+          ],
+          "sourceIds": [
+            "canvas",
+            "official-v25"
+          ]
+        },
+        {
+          "type": "diagram",
+          "text": "(0,0) ─────────→ x\n  │  (10,10) ■\n  │\n  ↓ y\n初期座標: 右が正のx、下が正のy",
+          "alt": "Canvasの初期座標系では左上が原点で右方向と下方向が正です。",
+          "scopeDetailIds": [
+            "2.3.1-context"
+          ],
+          "sourceIds": [
+            "canvas"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Canvasでは描画命令でビットマップを更新します。SVGは図形を要素として表現し、要素ごとに属性やイベントを扱えます。CanvasでもDOM上のcanvas要素にはイベントを登録できますが、描画した矩形が個別のDOM要素になるわけではありません。",
+          "scopeDetailIds": [
+            "2.3.1-context"
+          ],
+          "sourceIds": [
+            "canvas",
+            "svg"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-19-s2",
+      "title": "矩形を直接描画する",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "メソッド",
+            "意味"
+          ],
+          "rows": [
+            [
+              "fillRect(x,y,w,h)",
+              "内部をfillStyleで塗る"
+            ],
+            [
+              "strokeRect(x,y,w,h)",
+              "輪郭をstrokeStyle・lineWidthで描く"
+            ],
+            [
+              "clearRect(x,y,w,h)",
+              "指定範囲を消去する"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.3.1-rectangles"
+          ],
+          "sourceIds": [
+            "canvas"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "const canvas = document.createElement('canvas');\ncanvas.width = 120;\ncanvas.height = 100;\nconst ctx = canvas.getContext('2d');\nif (!ctx) throw new Error('Canvas 2D unavailable');\nctx.fillStyle = '#ff0000';\nctx.fillRect(10, 10, 40, 30);\nctx.clearRect(20, 20, 10, 10);\nctx.strokeStyle = '#0000ff';\nctx.lineWidth = 4;\nctx.strokeRect(60, 10, 30, 30);\nconsole.log(Array.from(ctx.getImageData(15, 15, 1, 1).data));\nconsole.log(Array.from(ctx.getImageData(25, 25, 1, 1).data));",
+          "context": "独立したブラウザのclassic script。120×100の新しいCanvasを生成します。描画を見たい場合は専用ページのbodyにcanvasを追加してください。",
+          "labId": "LAB-19",
+          "scopeDetailIds": [
+            "2.3.1-rectangles"
+          ],
+          "sourceIds": [
+            "canvas"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "初期の通常の透過可能な2Dコンテキストでは、塗った内部の(15,15)は赤のRGBA [255,0,0,255]、消した(25,25)は透明黒 [0,0,0,0]になります。clearRectは白く塗る操作ではありません。上の数値は描画境界から離れた画素で確認しています。",
+          "scopeDetailIds": [
+            "2.3.1-rectangles"
+          ],
+          "sourceIds": [
+            "canvas"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "fillStyleやstrokeStyleには色文字列などを設定できます。lineWidthは線幅です。指定した線はパスの中心を基準に両側に描かれるので、境界の画素はアンチエイリアスの影響を受ける場合があります。",
+          "scopeDetailIds": [
+            "2.3.1-rectangles"
+          ],
+          "sourceIds": [
+            "canvas"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-19-s3",
+      "title": "パスの構築と描画を区別する",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "操作",
+            "役割"
+          ],
+          "rows": [
+            [
+              "beginPath()",
+              "現在のパスを空にする"
+            ],
+            [
+              "moveTo(x,y)",
+              "新しいサブパスの始点"
+            ],
+            [
+              "lineTo(x,y)",
+              "直線を追加"
+            ],
+            [
+              "rect(x,y,w,h)",
+              "閉じた矩形のサブパスを追加"
+            ],
+            [
+              "closePath()",
+              "現在のサブパスを閉じる"
+            ],
+            [
+              "fill()",
+              "パスの内部を塗る"
+            ],
+            [
+              "stroke()",
+              "パスの輪郭を描く"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.3.1-paths"
+          ],
+          "sourceIds": [
+            "canvas"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "const canvas = document.createElement('canvas');\ncanvas.width = 120;\ncanvas.height = 100;\nconst ctx = canvas.getContext('2d');\nif (!ctx) throw new Error('Canvas 2D unavailable');\nctx.beginPath();\nctx.moveTo(10, 10);\nctx.lineTo(70, 10);\nctx.lineTo(10, 70);\nctx.closePath();\nctx.fillStyle = '#008000';\nctx.fill();\nctx.strokeStyle = '#000000';\nctx.lineWidth = 2;\nctx.stroke();\nconsole.log(ctx.isPointInPath(20, 20));\nconsole.log(ctx.isPointInPath(90, 90));",
+          "context": "独立したブラウザのclassic script。120×100の新しいCanvasを生成します。描画を見たい場合は専用ページのbodyにcanvasを追加してください。",
+          "labId": "LAB-19",
+          "scopeDetailIds": [
+            "2.3.1-paths"
+          ],
+          "sourceIds": [
+            "canvas"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "三角形内部の(20,20)はtrue、外側の(90,90)はfalseです。fillは開いたサブパスも塗りの計算上は閉じますが、strokeで閉じた輪郭を描くにはclosePathなどで閉じる必要があります。isPointInPathはここでは補助的な確認用です。",
+          "scopeDetailIds": [
+            "2.3.1-paths"
+          ],
+          "sourceIds": [
+            "canvas"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "const canvas = document.createElement('canvas');\ncanvas.width = 120;\ncanvas.height = 100;\nconst ctx = canvas.getContext('2d');\nif (!ctx) throw new Error('Canvas 2D unavailable');\nctx.beginPath();\nctx.rect(10, 10, 30, 30);\nctx.fillRect(70, 10, 20, 20);\nctx.clearRect(0, 0, 120, 100);\nctx.fillStyle = '#ff0000';\nctx.fill();\nconsole.log(ctx.isPointInPath(20, 20));\nconsole.log(ctx.isPointInPath(75, 15));",
+          "context": "独立したブラウザのclassic script。120×100の新しいCanvasを生成します。描画を見たい場合は専用ページのbodyにcanvasを追加してください。",
+          "labId": "LAB-19",
+          "scopeDetailIds": [
+            "2.3.1-paths"
+          ],
+          "sourceIds": [
+            "canvas"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "rectで作ったパスはfillRectやclearRectでは変更されません。消去後にfillするとrectの範囲が赤で描き直されます。結果はtrue、falseです。beginPathはパスを空にしますが描画済み画素は消しません。",
+          "scopeDetailIds": [
+            "2.3.1-paths"
+          ],
+          "sourceIds": [
+            "canvas"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-19-s4",
+      "title": "円弧と曲線の指定方法",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "メソッド",
+            "指定"
+          ],
+          "rows": [
+            [
+              "arc(x,y,r,start,end,counterclockwise)",
+              "中心、半径、角度（ラジアン）、方向"
+            ],
+            [
+              "arcTo(x1,y1,x2,y2,r)",
+              "現在点と2点から接する円弧を作る"
+            ],
+            [
+              "quadraticCurveTo(cpx,cpy,x,y)",
+              "制御点1つと終点"
+            ],
+            [
+              "bezierCurveTo(cp1x,cp1y,cp2x,cp2y,x,y)",
+              "制御点2つと終点"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.3.1-curves"
+          ],
+          "sourceIds": [
+            "canvas"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "角度0は初期座標系の右方向です。正の角度は時計回りの方向に増えます。既定では時計回り、counterclockwiseをtrueにすると反時計回りに進みます。Math.PIは180度、2*Math.PIは360度に相当します。",
+          "scopeDetailIds": [
+            "2.3.1-curves"
+          ],
+          "sourceIds": [
+            "canvas"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "const canvas = document.createElement('canvas');\ncanvas.width = 120;\ncanvas.height = 100;\nconst ctx = canvas.getContext('2d');\nif (!ctx) throw new Error('Canvas 2D unavailable');\nctx.beginPath();\nctx.arc(40, 40, 20, 0, Math.PI * 2);\nctx.fillStyle = '#0000ff';\nctx.fill();\nconsole.log(ctx.isPointInPath(40, 40));\nconsole.log(ctx.isPointInPath(65, 40));\ntry { ctx.arc(40, 40, -1, 0, Math.PI); }\ncatch (e) { console.log(e.name); }",
+          "context": "独立したブラウザのclassic script。120×100の新しいCanvasを生成します。描画を見たい場合は専用ページのbodyにcanvasを追加してください。",
+          "labId": "LAB-19",
+          "scopeDetailIds": [
+            "2.3.1-curves"
+          ],
+          "sourceIds": [
+            "canvas"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "円の中心は内部、(65,40)は外側です。負の半径はIndexSizeErrorになります。既存のサブパスにarcを追加すると始点への直線が加わる場合があるので、独立した円はbeginPathで分けます。",
+          "scopeDetailIds": [
+            "2.3.1-curves"
+          ],
+          "sourceIds": [
+            "canvas"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "const canvas = document.createElement('canvas');\ncanvas.width = 120;\ncanvas.height = 100;\nconst ctx = canvas.getContext('2d');\nif (!ctx) throw new Error('Canvas 2D unavailable');\nctx.beginPath();\nctx.moveTo(10, 30);\nctx.arcTo(50, 30, 50, 70, 12);\nctx.lineTo(50, 70);\nctx.stroke();\nctx.beginPath();\nctx.moveTo(10, 80);\nctx.quadraticCurveTo(35, 20, 60, 80);\nctx.bezierCurveTo(75, 95, 95, 20, 110, 80);\nctx.strokeStyle = '#0000ff';\nctx.stroke();",
+          "context": "独立したブラウザのclassic script。120×100の新しいCanvasを生成します。描画を見たい場合は専用ページのbodyにcanvasを追加してください。",
+          "labId": "LAB-19",
+          "scopeDetailIds": [
+            "2.3.1-curves"
+          ],
+          "sourceIds": [
+            "canvas"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "arcToは折れ曲がる直線に接する円弧を作ります。指定点を必ず通る曲線ではありません。ベジェ曲線の制御点も原則として通過点ではなく、曲線の形を制御する点です。",
+          "scopeDetailIds": [
+            "2.3.1-curves"
+          ],
+          "sourceIds": [
+            "canvas"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-19-s5",
+      "title": "文字を描画して幅を測る",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "API",
+            "役割"
+          ],
+          "rows": [
+            [
+              "font",
+              "文字描画時のフォントを指定"
+            ],
+            [
+              "measureText(text)",
+              "TextMetricsを取得しwidthなどを読む"
+            ],
+            [
+              "fillText(text,x,y)",
+              "文字内部を塗る"
+            ],
+            [
+              "strokeText(text,x,y)",
+              "文字輪郭を描く"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.3.1-text"
+          ],
+          "sourceIds": [
+            "canvas"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "const canvas = document.createElement('canvas');\ncanvas.width = 120;\ncanvas.height = 100;\nconst ctx = canvas.getContext('2d');\nif (!ctx) throw new Error('Canvas 2D unavailable');\nctx.font = '20px sans-serif';\nctx.fillStyle = '#000000';\nconst width = ctx.measureText('Map').width;\nctx.fillText('Map', 10, 30);\nctx.strokeText('Map', 10, 70);\nconsole.log(width > 0);\nconsole.log(ctx.font.includes('20px'));",
+          "context": "独立したブラウザのclassic script。120×100の新しいCanvasを生成します。描画を見たい場合は専用ページのbodyにcanvasを追加してください。",
+          "labId": "LAB-19",
+          "scopeDetailIds": [
+            "2.3.1-text"
+          ],
+          "sourceIds": [
+            "canvas"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "widthは現在のfontなどに基づいた文字幅です。フォントや環境で値が異なるため固定値にせず、ここでは正の幅を確認します。既定のtextBaselineはalphabeticなのでyは文字の上端ではなく基準線です。fillTextやstrokeTextは現在のパスを変更しません。",
+          "scopeDetailIds": [
+            "2.3.1-text"
+          ],
+          "sourceIds": [
+            "canvas"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "描画結果を予測するには、座標と描画状態を先に読み、次にパスを構築する操作と画素を変える操作を分けて追います。次のDAY-20では描画状態や変換、画像処理へ進みます。",
+          "scopeDetailIds": [
+            "2.3.1-context"
+          ],
+          "sourceIds": [
+            "canvas"
+          ]
+        }
+      ]
+    }
+  ]
+}
