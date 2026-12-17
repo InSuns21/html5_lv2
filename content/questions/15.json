@@ -1,0 +1,494 @@
+{
+  "id": "QUIZ-15",
+  "kind": "quiz",
+  "title": "Window・ダイアログ・タイマー",
+  "status": "verified",
+  "scope": [
+    "2.2.3"
+  ],
+  "prerequisites": [
+    "DAY-15"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-17"
+    },
+    {
+      "id": "html-window",
+      "title": "WHATWG HTML — Window and navigation APIs",
+      "url": "https://html.spec.whatwg.org/multipage/nav-history-apis.html",
+      "checked": "2026-12-17"
+    },
+    {
+      "id": "cssom",
+      "title": "CSSOM View Module",
+      "url": "https://www.w3.org/TR/cssom-view-1/",
+      "checked": "2026-12-17"
+    },
+    {
+      "id": "html-timers",
+      "title": "WHATWG HTML — Timers and user prompts",
+      "url": "https://html.spec.whatwg.org/multipage/timers-and-user-prompts.html",
+      "checked": "2026-12-17"
+    }
+  ],
+  "questions": [
+    {
+      "id": "QUIZ-15-q01",
+      "kind": "code",
+      "stem": "通常のブラウザページで、Windowが公開する値を確認します。出力を選んでください。",
+      "scope": [
+        "2.2.3"
+      ],
+      "sourceIds": [
+        "html-window"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "false/true"
+        },
+        {
+          "id": "b",
+          "text": "true/true"
+        },
+        {
+          "id": "c",
+          "text": "true/false"
+        },
+        {
+          "id": "d",
+          "text": "false/false"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "documentはwindow.documentと同じ参照です。",
+        "b": "両方とも同じページのオブジェクトへの参照です。",
+        "c": "window.windowは同じWindowProxyです。",
+        "d": "どちらも同一参照です。"
+      },
+      "code": "console.log((window.document===document)+'/'+(window.window===window));",
+      "context": "独立したブラウザclassic script。",
+      "testId": "LAB-15"
+    },
+    {
+      "id": "QUIZ-15-q02",
+      "kind": "multiple",
+      "stem": "ブラウザの寸法・座標について正しい説明をすべて選んでください。",
+      "scope": [
+        "2.2.3"
+      ],
+      "sourceIds": [
+        "cssom"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "innerWidthはビューポート幅を表す。"
+        },
+        {
+          "id": "b",
+          "text": "screenXは文書の水平スクロール量を表す。"
+        },
+        {
+          "id": "c",
+          "text": "outerWidthはウィンドウ外側の幅を表す。"
+        },
+        {
+          "id": "d",
+          "text": "scrollYは文書の垂直スクロール位置を表す。"
+        }
+      ],
+      "correct": [
+        "a",
+        "c",
+        "d"
+      ],
+      "rationales": {
+        "a": "スクロールバーを含むビューポート幅です。",
+        "b": "画面上のウィンドウ位置であり、文書のスクロール量はscrollXです。",
+        "c": "ブラウザの外側の寸法です。",
+        "d": "文書の垂直方向のオフセットで、小数になることもあります。"
+      }
+    },
+    {
+      "id": "QUIZ-15-q03",
+      "kind": "single",
+      "stem": "標準モードのページで innerWidth が800、document.documentElement.clientWidth が785でした。確実に言えることはどれですか。",
+      "scope": [
+        "2.2.3"
+      ],
+      "sourceIds": [
+        "cssom"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "物理画素数は800である。"
+        },
+        {
+          "id": "b",
+          "text": "画面全体の幅は785である。"
+        },
+        {
+          "id": "c",
+          "text": "両者の幅の差は15 CSSピクセルである。"
+        },
+        {
+          "id": "d",
+          "text": "文書は横に15ピクセルスクロールされている。"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "CSSピクセルと物理画素は一致するとは限りません。",
+        "b": "clientWidthは画面全体ではなくビューポートの幅です。",
+        "c": "800−785=15で、スクロールバーを含むかどうかなどの違いを反映します。",
+        "d": "水平スクロール位置はscrollXで確認します。"
+      }
+    },
+    {
+      "id": "QUIZ-15-q04",
+      "kind": "code",
+      "stem": "十分な高さの文書を持つiframeでスクロールします。出力を選んでください。",
+      "scope": [
+        "2.2.3"
+      ],
+      "sourceIds": [
+        "cssom"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "40 → 60"
+        },
+        {
+          "id": "b",
+          "text": "100 → 40"
+        },
+        {
+          "id": "c",
+          "text": "140 → 40"
+        },
+        {
+          "id": "d",
+          "text": "140 → 180"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "scrollByは現在位置からの加算です。",
+        "b": "最初の相対移動40が反映されます。",
+        "c": "100+40=140、次は絶対位置40に移動します。",
+        "d": "最後のscrollToは相対移動ではありません。"
+      },
+      "code": "const f=document.createElement('iframe');f.width='200';f.height='100';f.style.cssText='position:fixed;top:0;left:0';document.body.append(f);\ntry{const w=f.contentWindow;w.document.body.style.cssText='margin:0;height:1000px';w.scrollTo(0,100);w.scrollBy(0,40);console.log(w.scrollY);w.scrollTo(0,40);console.log(w.scrollY);}finally{f.remove();}",
+      "context": "独立したブラウザclassic script。既定の即時スクロール、同一オリジンiframe、十分なスクロール可能範囲を前提とします。",
+      "testId": "LAB-15"
+    },
+    {
+      "id": "QUIZ-15-q05",
+      "kind": "single",
+      "stem": "confirmとpromptの戻り値の組み合わせとして正しいものはどれですか。",
+      "scope": [
+        "2.2.3"
+      ],
+      "sourceIds": [
+        "html-timers"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "confirmは文字列、promptは真偽値。"
+        },
+        {
+          "id": "b",
+          "text": "confirmは真偽値、promptは文字列またはnull。"
+        },
+        {
+          "id": "c",
+          "text": "どちらも常にundefined。"
+        },
+        {
+          "id": "d",
+          "text": "promptで空文字を確定すると必ずnull。"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "戻り値の種類が逆です。",
+        "b": "confirmは承認の真偽、promptは入力文字列またはキャンセル時のnullを返します。",
+        "c": "undefinedを返す単純ダイアログはalertです。",
+        "d": "空文字の確定とキャンセルは別です。"
+      }
+    },
+    {
+      "id": "QUIZ-15-q06",
+      "kind": "code",
+      "stem": "タイマーを登録した同じタスク内で解除します。最初のログと後続のログを選んでください。",
+      "scope": [
+        "2.2.3"
+      ],
+      "sourceIds": [
+        "html-timers"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "A → X → B"
+        },
+        {
+          "id": "b",
+          "text": "A → B → X"
+        },
+        {
+          "id": "c",
+          "text": "A → B → C"
+        },
+        {
+          "id": "d",
+          "text": "A → C → B"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "コールバックは同期実行されません。",
+        "b": "Xのタイマーは解除済みです。",
+        "c": "AとBは同期処理、残ったタイマーがCを出します。",
+        "d": "Cは現在のタスクの後で実行されます。"
+      },
+      "code": "console.log('A');const id=setTimeout(()=>console.log('X'),0);clearInterval(id);setTimeout(()=>console.log('C'),0);console.log('B');",
+      "context": "独立したブラウザclassic script。タイマーのコールバックが実行されるまで観察します。",
+      "testId": "LAB-15"
+    },
+    {
+      "id": "QUIZ-15-q07",
+      "kind": "code",
+      "stem": "同期処理、Promiseの反応、タイマーの実行順を選んでください。",
+      "scope": [
+        "2.2.3"
+      ],
+      "sourceIds": [
+        "html-timers"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "A → T → M → B"
+        },
+        {
+          "id": "b",
+          "text": "A → B → T → M"
+        },
+        {
+          "id": "c",
+          "text": "A → M → B → T"
+        },
+        {
+          "id": "d",
+          "text": "A → B → M → T"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "rationales": {
+        "a": "タイマーは現在のタスクの途中で割り込みません。",
+        "b": "この場合はマイクロタスクが次のタイマータスクより先です。",
+        "c": "同期処理Bがマイクロタスクより先です。",
+        "d": "同期処理の後でマイクロタスクが実行され、次にタイマーです。"
+      },
+      "code": "console.log('A');setTimeout(()=>console.log('T'),0);Promise.resolve().then(()=>console.log('M'));console.log('B');",
+      "context": "独立したブラウザclassic script。他の処理のログは対象外とし、タイマー完了まで観察します。",
+      "testId": "LAB-15"
+    },
+    {
+      "id": "QUIZ-15-q08",
+      "kind": "multiple",
+      "stem": "window.openとwindow.closeの使用上の注意として正しいものをすべて選んでください。",
+      "scope": [
+        "2.2.3"
+      ],
+      "sourceIds": [
+        "html-window"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "ポップアップの生成はブラウザに制限され得る。"
+        },
+        {
+          "id": "b",
+          "text": "openの戻り値は必ず操作可能なWindowProxyである。"
+        },
+        {
+          "id": "c",
+          "text": "通常のユーザーが開いたタブをスクリプトで常に閉じられるわけではない。"
+        },
+        {
+          "id": "d",
+          "text": "noopenerを指定すると、新規コンテキストが開いても戻り値がnullになり得る。"
+        }
+      ],
+      "correct": [
+        "a",
+        "c",
+        "d"
+      ],
+      "rationales": {
+        "a": "ユーザー操作などの条件やブラウザの設定に左右されます。",
+        "b": "生成が拒否された場合やnoopener指定時などはnullになり得ます。",
+        "c": "スクリプトによる閉鎖可能性には制約があります。",
+        "d": "noopenerは新しいコンテキストとopenerの参照を切り離します。"
+      }
+    },
+    {
+      "id": "QUIZ-15-q09",
+      "kind": "single",
+      "stem": "setTimeout(fn, 100)について正しい説明はどれですか。",
+      "scope": [
+        "2.2.3"
+      ],
+      "sourceIds": [
+        "html-timers"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "必ず登録から正確に100ms後に実行する。"
+        },
+        {
+          "id": "b",
+          "text": "fnの戻り値をタイマーIDとして返す。"
+        },
+        {
+          "id": "c",
+          "text": "現在のJavaScript処理を100ms停止する。"
+        },
+        {
+          "id": "d",
+          "text": "指定時間を経過して実行可能になっても、他のタスクやブラウザの制限によって遅れることがある。"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "rationales": {
+        "a": "実際の実行時刻を保証しません。",
+        "b": "ブラウザではタイマーを識別するIDを返します。",
+        "c": "処理を予約して現在のコードは継続します。",
+        "d": "タイマーはタスクとして実行され、待ち時間は実行時刻の保証ではありません。"
+      }
+    },
+    {
+      "id": "QUIZ-15-q10",
+      "kind": "short",
+      "stem": "次のコードでタイマー解除直前に表示される数値を半角数字で答えてください。",
+      "scope": [
+        "2.2.3"
+      ],
+      "sourceIds": [
+        "html-timers"
+      ],
+      "testId": "LAB-15",
+      "code": "let n=0;const id=setInterval(()=>{n+=2;if(n===6){console.log(n);clearInterval(id);}},0);",
+      "context": "独立したブラウザclassic script。3回目のコールバックが実行されるまで観察します。",
+      "acceptedAnswers": [
+        "6"
+      ],
+      "normalization": "trim",
+      "explanation": "コールバックごとに2を加算し、2、4、6の順に変化します。6でログを出して同じタイマーを解除します。"
+    },
+    {
+      "id": "QUIZ-15-q11",
+      "kind": "single",
+      "stem": "ページのビューポート寸法の変化を検知したい場合、適切な方法はどれですか。",
+      "scope": [
+        "2.2.3"
+      ],
+      "sourceIds": [
+        "cssom",
+        "html-window"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "window.addEventListener('resize', handler)"
+        },
+        {
+          "id": "b",
+          "text": "window.addEventListener('scroll', handler)"
+        },
+        {
+          "id": "c",
+          "text": "document.addEventListener('click', handler)"
+        },
+        {
+          "id": "d",
+          "text": "window.open()を一定間隔で呼ぶ。"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "Windowのresizeイベントで表示領域の寸法変化を監視できます。",
+        "b": "scrollはスクロール位置の変化を扱います。",
+        "c": "clickはクリックイベントです。",
+        "d": "別のコンテキストを開く操作であり寸法変化の検知ではありません。"
+      }
+    },
+    {
+      "id": "QUIZ-15-q12",
+      "kind": "single",
+      "stem": "ウィンドウ自体の位置を変更するmoveToと文書の位置を変えるscrollToについて正しいものはどれですか。",
+      "scope": [
+        "2.2.3"
+      ],
+      "sourceIds": [
+        "cssom"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "両者は同じ操作の別名である。"
+        },
+        {
+          "id": "b",
+          "text": "moveToはウィンドウ位置を対象とし、ブラウザに無視される場合がある。"
+        },
+        {
+          "id": "c",
+          "text": "scrollToは画面上のウィンドウを移動する。"
+        },
+        {
+          "id": "d",
+          "text": "resizeByは常にビューポートを指定した絶対幅にする。"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "操作対象が異なります。",
+        "b": "ウィンドウ操作にはブラウザの制約があります。",
+        "c": "文書内のスクロール位置を指定します。",
+        "d": "resizeByは相対的な寸法変更を要求し、制限される場合があります。"
+      }
+    }
+  ]
+}
