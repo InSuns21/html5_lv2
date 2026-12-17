@@ -1,0 +1,573 @@
+{
+  "id": "QUIZ-18",
+  "kind": "quiz",
+  "title": "テスト・デバッグ",
+  "status": "verified",
+  "scope": [
+    "2.2.1",
+    "2.2.6"
+  ],
+  "prerequisites": [
+    "DAY-18"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "console",
+      "title": "WHATWG Console Standard",
+      "url": "https://console.spec.whatwg.org/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "dom",
+      "title": "WHATWG DOM — Events",
+      "url": "https://dom.spec.whatwg.org/#events",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "mdn-profile",
+      "title": "MDN — console.profile()",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/console/profile_static",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "mdn-profile-end",
+      "title": "MDN — console.profileEnd()",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/console/profileEnd_static",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "devtools-break",
+      "title": "Chrome DevTools — Breakpoints",
+      "url": "https://developer.chrome.com/docs/devtools/javascript/breakpoints",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "devtools-perf",
+      "title": "Chrome DevTools — Performance",
+      "url": "https://developer.chrome.com/docs/devtools/performance/",
+      "checked": "2026-12-18"
+    }
+  ],
+  "questions": [
+    {
+      "id": "QUIZ-18-q01",
+      "kind": "code",
+      "stem": "console.logの出力だけを順に取り出すとどれですか。",
+      "scope": [
+        "2.2.6"
+      ],
+      "sourceIds": [
+        "console",
+        "official-v25"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "A → C"
+        },
+        {
+          "id": "b",
+          "text": "A"
+        },
+        {
+          "id": "c",
+          "text": "B → C"
+        },
+        {
+          "id": "d",
+          "text": "C"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "errorは診断出力であり例外を投げないためAとCが出ます。",
+        "b": "errorの後も処理は続きます。",
+        "c": "Bはerrorの引数でありlogの出力ではありません。",
+        "d": "Aも出力されます。"
+      },
+      "code": "console.log('A');\nconsole.error('B');\nconsole.log('C');",
+      "context": "独立した通常のブラウザページでclassic scriptとして実行します。",
+      "testId": "LAB-18"
+    },
+    {
+      "id": "QUIZ-18-q02",
+      "kind": "code",
+      "stem": "アサーション診断を除いたconsole.logの出力はどれですか。",
+      "scope": [
+        "2.2.6"
+      ],
+      "sourceIds": [
+        "console",
+        "official-v25"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "1"
+        },
+        {
+          "id": "b",
+          "text": "2"
+        },
+        {
+          "id": "c",
+          "text": "3"
+        },
+        {
+          "id": "d",
+          "text": "出力されない"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "両方の加算が評価されます。",
+        "b": "条件の真偽とは別に引数は評価され、2になります。",
+        "c": "加算は2回だけです。",
+        "d": "偽のassertも通常は例外を投げません。"
+      },
+      "code": "let n = 0;\nconsole.assert(++n === 1, 'first');\nconsole.assert(++n === 3, 'second');\nconsole.log(n);",
+      "context": "独立した通常のブラウザページでclassic scriptとして実行します。",
+      "testId": "LAB-18"
+    },
+    {
+      "id": "QUIZ-18-q03",
+      "kind": "multiple",
+      "stem": "Consoleの標準メソッドについて正しいものをすべて選んでください。",
+      "scope": [
+        "2.2.6"
+      ],
+      "sourceIds": [
+        "console",
+        "official-v25"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "debugは詳細な診断情報の出力に使える。"
+        },
+        {
+          "id": "b",
+          "text": "warnは警告レベルの出力に使える。"
+        },
+        {
+          "id": "c",
+          "text": "errorは常にJavaScript例外を投げる。"
+        },
+        {
+          "id": "d",
+          "text": "infoは情報レベルの出力に使える。"
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "d"
+      ],
+      "rationales": {
+        "a": "debugはデバッグ用のログレベルです。",
+        "b": "warnは警告レベルです。",
+        "c": "errorは例外を投げる操作ではありません。",
+        "d": "infoは情報の出力に利用できます。"
+      }
+    },
+    {
+      "id": "QUIZ-18-q04",
+      "kind": "single",
+      "stem": "DOM要素を可能ならXML/HTML風に表示するメソッドはどれですか。",
+      "scope": [
+        "2.2.6"
+      ],
+      "sourceIds": [
+        "console",
+        "mdn-profile-end",
+        "official-v25"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "console.trace()"
+        },
+        {
+          "id": "b",
+          "text": "console.dirxml()"
+        },
+        {
+          "id": "c",
+          "text": "console.profileEnd()"
+        },
+        {
+          "id": "d",
+          "text": "console.assert()"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "traceは呼出しスタックを出力します。",
+        "b": "dirxmlは可能であればXML/HTML風の表示を行います。",
+        "c": "profileEndは非標準のプロファイル終了操作です。",
+        "d": "assertは条件が偽のときに診断を出力します。"
+      }
+    },
+    {
+      "id": "QUIZ-18-q05",
+      "kind": "single",
+      "stem": "関数がどこから呼び出されたかを調べるためのConsoleメソッドはどれですか。",
+      "scope": [
+        "2.2.6"
+      ],
+      "sourceIds": [
+        "console",
+        "official-v25"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "console.info()"
+        },
+        {
+          "id": "b",
+          "text": "console.warn()"
+        },
+        {
+          "id": "c",
+          "text": "console.trace()"
+        },
+        {
+          "id": "d",
+          "text": "console.timeEnd()"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "infoは情報出力です。",
+        "b": "warnは警告出力です。",
+        "c": "traceは現在の呼出し経路の診断に使います。",
+        "d": "timeEndは区間時間計測を終了します。"
+      }
+    },
+    {
+      "id": "QUIZ-18-q06",
+      "kind": "code",
+      "stem": "親子要素のイベント診断です。console.logの出力順はどれですか。",
+      "scope": [
+        "2.2.1",
+        "2.2.6"
+      ],
+      "sourceIds": [
+        "dom",
+        "console",
+        "official-v25"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "child:true → parent:true"
+        },
+        {
+          "id": "b",
+          "text": "parent:true → child:true"
+        },
+        {
+          "id": "c",
+          "text": "child:false → parent:true"
+        },
+        {
+          "id": "d",
+          "text": "parent:false"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "子リスナーの後にバブリングで親が処理し、両方の比較が真になります。",
+        "b": "captureを指定していないため親が先ではありません。",
+        "c": "子のcurrentTargetは子です。",
+        "d": "親と子の両方にリスナーがあります。"
+      },
+      "code": "const parent = document.createElement('div');\nconst child = document.createElement('button');\nparent.append(child);\nparent.addEventListener('click', e => console.log('parent:' + (e.target === child)));\nchild.addEventListener('click', e => console.log('child:' + (e.currentTarget === child)));\nchild.click();",
+      "context": "独立した通常のブラウザページでclassic scriptとして実行します。",
+      "testId": "LAB-18"
+    },
+    {
+      "id": "QUIZ-18-q07",
+      "kind": "single",
+      "stem": "ブレークポイントで停止中、現在の関数内の変数を確認するのに適した表示はどれですか。",
+      "scope": [
+        "2.2.6"
+      ],
+      "sourceIds": [
+        "devtools-break",
+        "official-v25"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Scope"
+        },
+        {
+          "id": "b",
+          "text": "Network"
+        },
+        {
+          "id": "c",
+          "text": "CSSの色設定"
+        },
+        {
+          "id": "d",
+          "text": "プロファイルの記録時間のみ"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "Scopeは現在の実行位置で参照できる変数を調べるために使います。",
+        "b": "Networkは主に通信を調べます。",
+        "c": "変数の観測とは異なります。",
+        "d": "記録時間だけでは変数値は確認できません。"
+      }
+    },
+    {
+      "id": "QUIZ-18-q08",
+      "kind": "code",
+      "stem": "デバッガを接続せずに実行した場合、console.logの出力はどれですか。",
+      "scope": [
+        "2.2.6"
+      ],
+      "sourceIds": [
+        "devtools-break",
+        "console",
+        "official-v25"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "1"
+        },
+        {
+          "id": "b",
+          "text": "2"
+        },
+        {
+          "id": "c",
+          "text": "例外が発生する"
+        },
+        {
+          "id": "d",
+          "text": "3"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "rationales": {
+        "a": "加算がまだ反映されていません。",
+        "b": "加算後の値は3です。",
+        "c": "debuggerはデバッグ機能が利用できない場合には通常の実行を中断しません。",
+        "d": "1に2を加えた結果が出力されます。"
+      },
+      "code": "let value = 1;\nvalue += 2;\ndebugger;\nconsole.log(value);",
+      "context": "デバッグ機能を有効化していないブラウザの独立したclassic scriptです。",
+      "testId": "LAB-18"
+    },
+    {
+      "id": "QUIZ-18-q09",
+      "kind": "single",
+      "stem": "console.profileとconsole.profileEndに関して適切な説明はどれですか。",
+      "scope": [
+        "2.2.6"
+      ],
+      "sourceIds": [
+        "console",
+        "mdn-profile",
+        "mdn-profile-end",
+        "official-v25"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "WHATWG Console Standardの必須メソッドである。"
+        },
+        {
+          "id": "b",
+          "text": "すべてのブラウザで同じサンプル数を返す。"
+        },
+        {
+          "id": "c",
+          "text": "非標準で、対応するデバッグ機能の記録開始・終了に使う。"
+        },
+        {
+          "id": "d",
+          "text": "JavaScriptの計算を自動で高速化する。"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "WHATWG Console Standardには規定されていません。",
+        "b": "サンプル数や記録形式は実装・環境に依存します。",
+        "c": "非標準のプロファイル操作で、利用可能性や記録の確認方法は実装に依存します。",
+        "d": "観測用の操作であり自動最適化を保証しません。"
+      }
+    },
+    {
+      "id": "QUIZ-18-q10",
+      "kind": "multiple",
+      "stem": "処理時間を調査する際の適切な行動をすべて選んでください。",
+      "scope": [
+        "2.2.6"
+      ],
+      "sourceIds": [
+        "console",
+        "devtools-perf",
+        "official-v25"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "同じ入力・条件で複数回測定する。"
+        },
+        {
+          "id": "b",
+          "text": "タイムラインや関数の呼出し構造を確認する。"
+        },
+        {
+          "id": "c",
+          "text": "一回の計測値が別端末でも必ず再現すると考える。"
+        },
+        {
+          "id": "d",
+          "text": "time/timeEndによる区間時間とプロファイル記録を区別する。"
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "d"
+      ],
+      "rationales": {
+        "a": "環境や偶然による変動の影響を減らすために比較します。",
+        "b": "どの処理が時間を消費したか調べます。",
+        "c": "端末や負荷により時間は変わります。",
+        "d": "区間時間だけでは関数別の内訳は分かりません。"
+      }
+    },
+    {
+      "id": "QUIZ-18-q11",
+      "kind": "code",
+      "stem": "console.errorとthrowを区別します。console.logの出力順はどれですか。",
+      "scope": [
+        "2.2.6"
+      ],
+      "sourceIds": [
+        "console",
+        "official-v25"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "before → after → done"
+        },
+        {
+          "id": "b",
+          "text": "before → caught → done"
+        },
+        {
+          "id": "c",
+          "text": "before → done"
+        },
+        {
+          "id": "d",
+          "text": "caught → after"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "throw以後のafterは実行されません。",
+        "b": "errorでは継続し、throwでcatchへ移動し、その後doneが出ます。",
+        "c": "catchのログも出ます。",
+        "d": "beforeが最初で、afterは実行されません。"
+      },
+      "code": "try {\n  console.log('before');\n  console.error('diagnostic');\n  throw new Error('stop');\n  console.log('after');\n} catch (e) { console.log('caught'); }\nconsole.log('done');",
+      "context": "独立した通常のブラウザページでclassic scriptとして実行します。",
+      "testId": "LAB-18"
+    },
+    {
+      "id": "QUIZ-18-q12",
+      "kind": "short",
+      "stem": "コード上でデバッグ機能が利用可能な場合に実行を停止するためのJavaScript文のキーワードを答えてください。",
+      "scope": [
+        "2.2.6"
+      ],
+      "sourceIds": [
+        "devtools-break",
+        "official-v25"
+      ],
+      "acceptedAnswers": [
+        "debugger",
+        "debugger;"
+      ],
+      "normalization": "trim",
+      "explanation": "debugger文はデバッグ機能が利用可能な場合に処理を停止するために使えます。キーワードのみとセミコロン付き表記を受理します。"
+    },
+    {
+      "id": "QUIZ-18-q13",
+      "kind": "single",
+      "stem": "クリックがリスナーに届いたか分からないときの適切な調べ方はどれですか。",
+      "scope": [
+        "2.2.1",
+        "2.2.6"
+      ],
+      "sourceIds": [
+        "devtools-break",
+        "dom",
+        "official-v25"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "すぐにすべての変数をグローバル変数にする。"
+        },
+        {
+          "id": "b",
+          "text": "イベントリスナーブレークポイントやリスナー内のログで観測する。"
+        },
+        {
+          "id": "c",
+          "text": "console.profileEndを繰り返すだけで原因が特定できる。"
+        },
+        {
+          "id": "d",
+          "text": "常にブラウザを再インストールする。"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "スコープ変更は観測ではなく別の問題を生み得ます。",
+        "b": "イベントの到達とリスナー内部の処理を直接調べられます。",
+        "c": "profileEndはイベント到達を示すものではありません。",
+        "d": "再現条件や原因の特定を先に行います。"
+      }
+    }
+  ]
+}
