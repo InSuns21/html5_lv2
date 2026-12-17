@@ -1,0 +1,458 @@
+{
+  "id": "DAY-16",
+  "kind": "lesson",
+  "title": "ウィンドウ間通信",
+  "status": "verified",
+  "scope": [
+    "2.2.3",
+    "2.9.1"
+  ],
+  "prerequisites": [
+    "DAY-09",
+    "DAY-13",
+    "DAY-15"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-17"
+    },
+    {
+      "id": "html-message",
+      "title": "WHATWG HTML — Web messaging",
+      "url": "https://html.spec.whatwg.org/multipage/web-messaging.html",
+      "checked": "2026-12-17"
+    },
+    {
+      "id": "html-origin",
+      "title": "WHATWG HTML — Origins",
+      "url": "https://html.spec.whatwg.org/multipage/browsers.html#origins",
+      "checked": "2026-12-17"
+    },
+    {
+      "id": "html-clone",
+      "title": "WHATWG HTML — Safe passing of structured data",
+      "url": "https://html.spec.whatwg.org/multipage/structured-data.html",
+      "checked": "2026-12-17"
+    },
+    {
+      "id": "mdn-sop",
+      "title": "MDN — Same-origin policy",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Same-origin_policy",
+      "checked": "2026-12-17"
+    },
+    {
+      "id": "mdn-open",
+      "title": "MDN — Window.open()",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/open",
+      "checked": "2026-12-17"
+    },
+    {
+      "id": "mdn-message",
+      "title": "MDN — Window.postMessage()",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage",
+      "checked": "2026-12-17"
+    }
+  ],
+  "sections": [
+    {
+      "id": "DAY-16-s1",
+      "title": "オリジンとアクセス権を区別する",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "親ページとiframeは互いにウィンドウの参照を持てます。しかし、参照があることと相手のDOMを読み書きできることは別です。同一オリジンポリシーによって、別オリジンの文書への直接アクセスは制限されます。HTTP(S)のオリジンはスキーム・ホスト・ポートの組であり、パスは含みません。",
+          "scopeDetailIds": [
+            "2.2.3-messaging",
+            "2.9.1-origin"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html-origin",
+            "mdn-sop"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "比較元 https://example.test/a",
+            "同一？",
+            "理由"
+          ],
+          "rows": [
+            [
+              "https://example.test/b",
+              "○",
+              "パスだけ異なる"
+            ],
+            [
+              "https://example.test:443/b",
+              "○",
+              "HTTPSの既定ポート"
+            ],
+            [
+              "http://example.test/b",
+              "×",
+              "スキームが異なる"
+            ],
+            [
+              "https://example.test:444/b",
+              "×",
+              "ポートが異なる"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.9.1-origin"
+          ],
+          "sourceIds": [
+            "html-origin"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "const a = new URL('https://example.test/a');\nconsole.log(a.origin === new URL('https://example.test:443/b').origin);\nconsole.log(a.origin === new URL('http://example.test/b').origin);\nconsole.log(a.origin === new URL('https://example.test:444/b').origin);",
+          "context": "URLの文字列解析のみ。通信は発生しません。",
+          "labId": "LAB-16",
+          "scopeDetailIds": [
+            "2.9.1-origin"
+          ],
+          "sourceIds": [
+            "html-origin"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "予測結果は true、false、false です。通信先のパスが異なるだけでは別オリジンになりません。sandboxで同一オリジンを許可していないiframeなどは不透明なオリジンを持ち、その文字列表現 null を通常の信頼済みオリジンと見なせません。",
+          "scopeDetailIds": [
+            "2.2.3-messaging",
+            "2.9.1-origin"
+          ],
+          "sourceIds": [
+            "html-origin",
+            "mdn-sop"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-16-s2",
+      "title": "相手のウィンドウ参照を得る",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "参照",
+            "意味",
+            "注意"
+          ],
+          "rows": [
+            [
+              "window.parent",
+              "親ウィンドウ",
+              "最上位では自身"
+            ],
+            [
+              "iframe.contentWindow",
+              "iframeのWindowProxy",
+              "別オリジンのDOMアクセスは制限"
+            ],
+            [
+              "window.opener",
+              "開いた側の参照",
+              "noopenerなどではnull"
+            ],
+            [
+              "window.open(...)",
+              "開いた側から相手への参照",
+              "ブロックやnoopenerなどでnullになり得る"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.2.3-messaging"
+          ],
+          "sourceIds": [
+            "mdn-sop",
+            "mdn-open"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "window.openはユーザー操作に関連する呼出しでもブラウザ設定などで制限されます。外部ページを開く際にopenerへのアクセスが不要ならnoopenerを検討します。相手の文書がナビゲーションで入れ替わっても参照が維持される場合があるため、参照だけで相手の安全性を判定してはいけません。",
+          "scopeDetailIds": [
+            "2.2.3-messaging"
+          ],
+          "sourceIds": [
+            "mdn-open",
+            "html-message",
+            "mdn-sop"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-16-s3",
+      "title": "postMessageの非同期配送",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "相手のWindowProxyに postMessage(message, targetOrigin) を呼ぶと、メッセージを非同期に配送できます。targetOriginは送信先に期待するオリジンです。受信側は message イベントで受け取り、event.originは送信時点の送信元オリジン、event.sourceは送信元のウィンドウ参照、event.dataはデータです。戻り値で応答を受け取るAPIではありません。",
+          "scopeDetailIds": [
+            "2.2.3-messaging"
+          ],
+          "sourceIds": [
+            "html-message"
+          ]
+        },
+        {
+          "type": "diagram",
+          "text": "送信側 A                    受信側 B\n  postMessage(data, B) ──→ 配送タスク\n  同期処理を継続             ↓\n                          messageイベント\n                          origin = A\n                          source = Aの参照\n                          data = 複製データ",
+          "alt": "送信側で指定するBと受信側で確認するAを逆にしない。",
+          "scopeDetailIds": [
+            "2.2.3-messaging"
+          ],
+          "sourceIds": [
+            "html-message"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "function receive(e) {\n  if (e.origin !== location.origin || e.source !== window ||\n      e.data?.kind !== 'day16-self') return;\n  console.log('receive:' + e.data.value);\n  window.removeEventListener('message', receive);\n}\nwindow.addEventListener('message', receive);\nconsole.log('before');\nwindow.postMessage({kind:'day16-self', value:7}, location.origin);\nconsole.log('after');",
+          "context": "独立した通常のHTTP(S)ページのclassic scriptまたは開発者ツール。トップレベルの不透明でないオリジンで実行します。教材本体の隔離iframeではなく、ローカルの検証用ページを使います。",
+          "labId": "LAB-16",
+          "scopeDetailIds": [
+            "2.2.3-messaging"
+          ],
+          "sourceIds": [
+            "html-message"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "予測結果は before → after → receive:7 です。自分宛ての送信でもイベントは同期実行されません。実際の別ウィンドウへの配送も同じAPIを使います。",
+          "scopeDetailIds": [
+            "2.2.3-messaging"
+          ],
+          "sourceIds": [
+            "html-message"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-16-s4",
+      "title": "データの複製と送信先の指定",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "通常のオブジェクトは構造化複製されます。送信直後に元の値を書き換えても複製済みの値は変わりません。関数など複製できない値ではDataCloneErrorが発生します。転送可能なオブジェクトをtransferに指定する場合は所有権移動があり、通常の複製とは区別します。",
+          "scopeDetailIds": [
+            "2.2.3-messaging"
+          ],
+          "sourceIds": [
+            "html-clone",
+            "html-message"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "function receive(e) {\n  if (e.origin !== location.origin || e.source !== window ||\n      e.data?.kind !== 'day16-clone') return;\n  console.log('received:' + e.data.value);\n  window.removeEventListener('message', receive);\n}\nwindow.addEventListener('message', receive);\nconst payload = {kind:'day16-clone', value:7};\nwindow.postMessage(payload, location.origin);\npayload.value = 9;\nconsole.log('local:' + payload.value);\ntry { window.postMessage(() => {}, location.origin); }\ncatch (e) { console.log(e.name); }",
+          "context": "独立した通常のHTTP(S)ページのclassic scriptまたは開発者ツール。トップレベルの不透明でないオリジンで実行します。教材本体の隔離iframeではなく、ローカルの検証用ページを使います。",
+          "labId": "LAB-16",
+          "scopeDetailIds": [
+            "2.2.3-messaging"
+          ],
+          "sourceIds": [
+            "html-clone",
+            "html-message"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "予測結果は local:9 → DataCloneError → received:7 です。複製失敗は同期的に例外となりますが、正常なメッセージのイベントは後で処理されます。",
+          "scopeDetailIds": [
+            "2.2.3-messaging"
+          ],
+          "sourceIds": [
+            "html-clone",
+            "html-message"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "function receive(e) {\n  if (e.origin !== location.origin || e.source !== window ||\n      e.data?.kind !== 'day16-target') return;\n  console.log(e.data.value);\n  if (e.data.value === 'right')\n    window.removeEventListener('message', receive);\n}\nwindow.addEventListener('message', receive);\nwindow.postMessage({kind:'day16-target', value:'wrong'}, 'https://example.invalid');\nwindow.postMessage({kind:'day16-target', value:'right'}, location.origin);\nconsole.log('sent');",
+          "context": "独立した通常のHTTP(S)ページのclassic scriptまたは開発者ツール。トップレベルの不透明でないオリジンで実行します。教材本体の隔離iframeではなく、ローカルの検証用ページを使います。",
+          "labId": "LAB-16",
+          "scopeDetailIds": [
+            "2.2.3-messaging"
+          ],
+          "sourceIds": [
+            "html-message"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "予測結果は sent → right です。期待する送信先オリジンが一致しないメッセージは配送されません。URL文字列は通信要求ではなく送信先の制約として用いています。targetOrigin省略時は同一オリジン宛てが既定となります。",
+          "scopeDetailIds": [
+            "2.2.3-messaging"
+          ],
+          "sourceIds": [
+            "html-message",
+            "mdn-message"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-16-s5",
+      "title": "受信側で三つの条件を検証する",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "検証",
+            "確認する内容"
+          ],
+          "rows": [
+            [
+              "event.origin",
+              "信頼する送信元オリジンとの完全一致"
+            ],
+            [
+              "event.source",
+              "期待するWindowProxyとの一致"
+            ],
+            [
+              "event.data",
+              "型・必須項目・許容値・処理種別"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.2.3-messaging"
+          ],
+          "sourceIds": [
+            "html-message",
+            "mdn-message"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "送信側でも正確なtargetOriginを指定します。*は全ウィンドウに配信する指定ではなく、対象ウィンドウのオリジン制約を外します。不透明なオリジン宛てなど正確な指定ができない場面では必要な場合がありますが、秘密情報を送らない設計にします。nullという文字列だけで送信元を認証せず、受信データをHTMLやコードとして実行しません。",
+          "scopeDetailIds": [
+            "2.2.3-messaging"
+          ],
+          "sourceIds": [
+            "html-message",
+            "mdn-message"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "受信側はoriginとsourceが一致しても、データの型や値が不適切なら処理を中止します。またナビゲーション後に相手のオリジンが変化し得るため、応答時にも期待オリジンを指定します。",
+          "scopeDetailIds": [
+            "2.2.3-messaging"
+          ],
+          "sourceIds": [
+            "html-message"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-16-s6",
+      "title": "別ポートのiframeで実際に確認する",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "既存のローカル通信fixtureを起動します（リポジトリ直下で node fixtures/server.mjs）。http://127.0.0.1:4180/ と 4181 はポートが違うので別オリジンです。受信側の固定スクリプトは親のオリジン・source・文字列 fixture-ping を確認し、fixture-pong を返します。",
+          "scopeDetailIds": [
+            "2.2.3-messaging",
+            "2.9.1-origin"
+          ],
+          "sourceIds": [
+            "html-origin",
+            "mdn-sop",
+            "html-message"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "const peer = document.querySelector('meta[name=\"peer\"]').content;\nconst frame = document.createElement('iframe');\nframe.title = '通信実験';\nfunction receive(e) {\n  if (e.origin !== peer || e.source !== frame.contentWindow ||\n      e.data !== 'fixture-pong') return;\n  console.log('reply:' + e.data);\n  window.removeEventListener('message', receive);\n  frame.remove();\n}\nwindow.addEventListener('message', receive);\nframe.addEventListener('load', () => {\n  try { void frame.contentWindow.document; console.log('unexpected'); }\n  catch (e) { console.log(e.name); }\n  frame.contentWindow.postMessage('fixture-ping', peer);\n}, {once:true});\nframe.src = peer + '/frame';\ndocument.body.append(frame);",
+          "context": "起動した4180のfixtureページの開発者ツールで実行します。iframeのload後に送信するのは固定受信スクリプトがその時点で準備済みだからです。外部サイトには接続しません。",
+          "labId": "LAB-16",
+          "scopeDetailIds": [
+            "2.2.3-messaging",
+            "2.9.1-origin"
+          ],
+          "sourceIds": [
+            "html-message",
+            "mdn-sop"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "予測結果は SecurityError → reply:fixture-pong です。相手のDOMは読めなくてもpostMessageは使えます。応答がなければ再読み込みで初期化します。一般のアプリケーションでは受信準備完了の通知（ハンドシェイク）を行い、タイムアウトや後片付けも設計します。CORSによるHTTP応答の読み取り許可とは別の仕組みです。",
+          "scopeDetailIds": [
+            "2.2.3-messaging",
+            "2.9.1-origin"
+          ],
+          "sourceIds": [
+            "html-message",
+            "mdn-sop"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-16-s7",
+      "title": "試験で区別するポイント",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "問い",
+            "判断"
+          ],
+          "rows": [
+            [
+              "別ポートでDOMを直接読める？",
+              "原則不可"
+            ],
+            [
+              "postMessageの戻り値は応答？",
+              "いいえ、応答も別のメッセージ"
+            ],
+            [
+              "送信元の判定はtargetOrigin？",
+              "いいえ、受信イベントのoriginとsourceなど"
+            ],
+            [
+              "CORSが必要？",
+              "postMessage自体はCORSとは別"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.2.3-messaging",
+            "2.9.1-origin"
+          ],
+          "sourceIds": [
+            "html-message",
+            "html-origin",
+            "mdn-sop"
+          ]
+        },
+        {
+          "type": "labLink",
+          "text": "LAB-16 ウィンドウ間通信の実験（別計画）",
+          "labId": "LAB-16"
+        }
+      ]
+    }
+  ]
+}
