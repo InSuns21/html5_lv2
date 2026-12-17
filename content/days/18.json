@@ -1,0 +1,474 @@
+{
+  "id": "DAY-18",
+  "kind": "lesson",
+  "title": "テスト・デバッグ",
+  "status": "verified",
+  "scope": [
+    "2.2.6",
+    "2.2.1"
+  ],
+  "prerequisites": [
+    "DAY-13",
+    "DAY-14"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "console",
+      "title": "WHATWG Console Standard",
+      "url": "https://console.spec.whatwg.org/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "dom",
+      "title": "WHATWG DOM — Events",
+      "url": "https://dom.spec.whatwg.org/#events",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "mdn-profile",
+      "title": "MDN — console.profile()",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/console/profile_static",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "mdn-profile-end",
+      "title": "MDN — console.profileEnd()",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/console/profileEnd_static",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "devtools-break",
+      "title": "Chrome DevTools — Breakpoints",
+      "url": "https://developer.chrome.com/docs/devtools/javascript/breakpoints",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "devtools-perf",
+      "title": "Chrome DevTools — Performance",
+      "url": "https://developer.chrome.com/docs/devtools/performance/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "devtools-console",
+      "title": "Chrome DevTools — Console API reference",
+      "url": "https://developer.chrome.com/docs/devtools/console/api",
+      "checked": "2026-12-18"
+    }
+  ],
+  "sections": [
+    {
+      "id": "DAY-18-s1",
+      "title": "何を観測するかを決める",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "デバッグでは、再現条件を固定し、期待した結果と実際の結果の差を観測します。たとえばボタンを押しても表示が変わらない場合は、イベントが届いたか、分岐条件が正しいか、処理が例外で止まったかを切り分けます。処理が遅い場合は、正しさと実行時間を別々に調べます。",
+          "scopeDetailIds": [
+            "2.2.6-console",
+            "2.2.6-profiling",
+            "2.2.1-registration",
+            "2.2.1-propagation",
+            "2.2.1-mouse"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "console",
+            "devtools-break",
+            "devtools-perf",
+            "dom"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "手段",
+            "答えたい問い",
+            "観測対象"
+          ],
+          "rows": [
+            [
+              "Console",
+              "何がどの順に起きたか",
+              "ログ・警告・スタック"
+            ],
+            [
+              "ブレークポイント",
+              "その瞬間の値は何か",
+              "変数・スコープ・呼出し元"
+            ],
+            [
+              "プロファイラ",
+              "どこで時間を消費したか",
+              "実行時間・呼出し構造"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.2.6-console",
+            "2.2.6-profiling"
+          ],
+          "sourceIds": [
+            "console",
+            "devtools-break",
+            "devtools-perf"
+          ]
+        },
+        {
+          "type": "diagram",
+          "text": "再現条件 → 期待と実際の比較 → 仮説\n   ↑                         ↓\n   └── 修正後の再テスト ← 観測・原因特定",
+          "alt": "再現、比較、仮説、観測、修正、再テストを繰り返すデバッグの流れ。",
+          "scopeDetailIds": [
+            "2.2.6-console"
+          ],
+          "sourceIds": [
+            "devtools-break",
+            "console"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-18-s2",
+      "title": "Consoleで処理の経過を観測する",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "consoleはブラウザのデバッグ用インターフェースです。メッセージを開発者向けに出力しますが、通常のDOMへの文字表示とは異なります。レベルによって開発者ツールでフィルターできます。表示形式や色は実装に依存します。",
+          "scopeDetailIds": [
+            "2.2.6-console"
+          ],
+          "sourceIds": [
+            "console"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "メソッド",
+            "用途"
+          ],
+          "rows": [
+            [
+              "console.log(...data)",
+              "一般的な値・処理経過"
+            ],
+            [
+              "console.debug(...data)",
+              "詳細なデバッグ情報"
+            ],
+            [
+              "console.info(...data)",
+              "情報レベルのメッセージ"
+            ],
+            [
+              "console.warn(...data)",
+              "警告"
+            ],
+            [
+              "console.error(...data)",
+              "エラー情報（例外を投げる操作ではない）"
+            ],
+            [
+              "console.assert(condition, ...data)",
+              "条件が偽の場合に診断情報を出力"
+            ],
+            [
+              "console.trace(...data)",
+              "呼出しスタックを診断する"
+            ],
+            [
+              "console.dirxml(...data)",
+              "DOM要素などを可能ならXML/HTML風に表示する"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.2.6-console"
+          ],
+          "sourceIds": [
+            "console"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "console.log('start');\nconsole.debug('detail');\nconsole.info('loaded');\nconsole.warn('retry');\nconsole.error('failed');\nconsole.log('end');",
+          "context": "通常のブラウザの独立したclassic scriptとして実行します。Consoleで全レベルを表示してください。",
+          "labId": "LAB-18",
+          "scopeDetailIds": [
+            "2.2.6-console"
+          ],
+          "sourceIds": [
+            "console"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "順にstart、detail、loaded、retry、failed、endが呼び出されます。console.errorはエラー情報の出力であり、throwとは異なります。たとえばdebugがフィルターで非表示でも、その呼出しが省略されたとは限りません。",
+          "scopeDetailIds": [
+            "2.2.6-console"
+          ],
+          "sourceIds": [
+            "console"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "console.assert(2 + 2 === 4, 'correct');\nconsole.assert(2 + 2 === 5, 'wrong');\nconsole.log('continued');",
+          "context": "通常のブラウザで実行します。アサーション失敗の表示文言はブラウザ依存です。",
+          "labId": "LAB-18",
+          "scopeDetailIds": [
+            "2.2.6-console"
+          ],
+          "sourceIds": [
+            "console"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "correctのアサーションは出力されません。wrongの診断は出力され、その後continuedも出力されます。console.assertはテスト用ライブラリの例外を投げるassertと同じではありません。テスト失敗として扱うには別途失敗判定が必要です。",
+          "scopeDetailIds": [
+            "2.2.6-console"
+          ],
+          "sourceIds": [
+            "console"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-18-s3",
+      "title": "DOMと呼出し元を調べる",
+      "blocks": [
+        {
+          "type": "code",
+          "language": "js",
+          "code": "const node = document.createElement('button');\nnode.textContent = 'Save';\nconsole.dirxml(node);\nfunction outer() { inner(); }\nfunction inner() { console.trace('path'); }\nouter();",
+          "context": "DOMを利用できるブラウザの独立したclassic script。生成する要素はDOMに追加しません。",
+          "labId": "LAB-18",
+          "scopeDetailIds": [
+            "2.2.6-console"
+          ],
+          "sourceIds": [
+            "console"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "dirxmlはDOM要素を確認する手掛かりです。実装がXML/HTML風の表示に対応しなければ別形式で表示されることがあります。traceではinnerからouterへの呼出し経路を確認できます。スタックの文字列や行番号を固定の結果として覚える必要はありません。",
+          "scopeDetailIds": [
+            "2.2.6-console"
+          ],
+          "sourceIds": [
+            "console"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "const button = document.createElement('button');\nbutton.addEventListener('click', event => {\n  console.log(event.type);\n  console.log(event.currentTarget === button);\n});\nbutton.click();",
+          "context": "DOMを利用できるブラウザの独立したclassic script。button.click()でイベントを発生させます。物理的なクリックの入力イベント列全体を再現する例ではありません。",
+          "labId": "LAB-18",
+          "scopeDetailIds": [
+            "2.2.1-registration",
+            "2.2.1-propagation",
+            "2.2.1-mouse"
+          ],
+          "sourceIds": [
+            "dom",
+            "console"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "clickとtrueを確認します。リスナーが登録されているか、対象が意図した要素かを観測できます。親子要素の伝播を調べる場合はtargetとcurrentTargetを比較します。DOMへの表示更新を追加する前にイベント到達を確かめると、問題の切り分けが容易になります。",
+          "scopeDetailIds": [
+            "2.2.1-registration",
+            "2.2.1-propagation",
+            "2.2.1-mouse"
+          ],
+          "sourceIds": [
+            "dom",
+            "console"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-18-s4",
+      "title": "ブレークポイントで状態を調べる",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Sourcesなどのデバッガで行ブレークポイントを設定すると、その行を実行する直前に処理を停止して変数を調べられます。debugger文でも、デバッグ機能が利用可能なら停止できます。停止しない環境では通常そのまま後続処理へ進みます。",
+          "scopeDetailIds": [
+            "2.2.6-console"
+          ],
+          "sourceIds": [
+            "devtools-break"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "function subtotal(price, count) {\n  const amount = price * count;\n  debugger;\n  return amount;\n}\nconsole.log(subtotal(120, 3));",
+          "context": "独立したブラウザページで開発者ツールを開き実行します。停止時はprice=120、count=3、amount=360をScopeで確認して再開してください。デバッガ未接続の場合はそのまま360が表示されます。",
+          "labId": "LAB-18",
+          "scopeDetailIds": [
+            "2.2.6-console"
+          ],
+          "sourceIds": [
+            "devtools-break",
+            "console"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "操作",
+            "調べ方"
+          ],
+          "rows": [
+            [
+              "Step over",
+              "現在行を実行して次の行へ"
+            ],
+            [
+              "Step into",
+              "呼び出す関数の内部を調べる"
+            ],
+            [
+              "Step out",
+              "現在の関数を抜けるまで進める"
+            ],
+            [
+              "Resume",
+              "次の停止条件まで再開"
+            ],
+            [
+              "Call stack / Scope",
+              "呼出し経路と現在の変数を確認"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.2.6-console"
+          ],
+          "sourceIds": [
+            "devtools-break"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "イベントがどこで処理されるか分からないときは、対応するイベントリスナーブレークポイント（例: click）も利用できます。条件付きブレークポイントは特定の値のときだけ止めたい場合に便利です。開発者ツールの名称・配置は製品や版に依存します。",
+          "scopeDetailIds": [
+            "2.2.1-registration",
+            "2.2.1-propagation",
+            "2.2.1-mouse"
+          ],
+          "sourceIds": [
+            "devtools-break",
+            "dom"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-18-s5",
+      "title": "プロファイルで処理時間の偏りを調べる",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "JavaScript profilerは実行中の関数や呼出し構造を記録し、時間を消費した処理の候補を調べる仕組みです。console.profile()とconsole.profileEnd()は試験範囲に含まれますが、WHATWG Console Standardには規定されていない非標準メソッドです。利用可否と記録の確認方法はブラウザ・開発者ツールによって異なります。",
+          "scopeDetailIds": [
+            "2.2.6-profiling"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "console",
+            "mdn-profile",
+            "mdn-profile-end",
+            "devtools-perf"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "const supported = typeof console.profile === 'function' &&\n  typeof console.profileEnd === 'function';\nif (supported) console.profile('sum');\ntry {\n  let sum = 0;\n  for (let i = 1; i <= 1000; i++) sum += i;\n  console.log(sum);\n} finally {\n  if (supported) console.profileEnd('sum');\n}",
+          "context": "独立したブラウザページで実行します。対応する開発者ツールを開いている場合はプロファイル記録も確認します。",
+          "labId": "LAB-18",
+          "scopeDetailIds": [
+            "2.2.6-profiling"
+          ],
+          "sourceIds": [
+            "mdn-profile",
+            "mdn-profile-end",
+            "devtools-perf"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "計算結果は500500です。記録機能の有無で計算結果を変えません。finallyで開始に対応する終了を呼びますが、profile/profileEndが存在することだけでは記録の取得を保証しません。時間やサンプル数は環境や負荷に依存するため固定値を期待しないでください。",
+          "scopeDetailIds": [
+            "2.2.6-profiling"
+          ],
+          "sourceIds": [
+            "mdn-profile",
+            "mdn-profile-end",
+            "devtools-perf"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "現行Chromeの開発者ツールではPerformanceパネルなどで記録を開始し、対象操作を行って停止し、タイムラインと関数の処理時間を調べられます。実行時間の簡易計測には標準のconsole.time/timeEndも使えますが、区間の時間だけではどの関数が重いかは分かりません。複数回計測し、処理条件をそろえて比較します。",
+          "scopeDetailIds": [
+            "2.2.6-profiling"
+          ],
+          "sourceIds": [
+            "console",
+            "devtools-perf"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "混同しやすい点",
+            "正しい整理"
+          ],
+          "rows": [
+            [
+              "console.error と throw",
+              "出力と制御の中断は別"
+            ],
+            [
+              "assert とブレークポイント",
+              "条件の診断出力と処理停止は別"
+            ],
+            [
+              "trace と profiler",
+              "現在の呼出しスタックと時間の記録は別"
+            ],
+            [
+              "profile と time",
+              "プロファイル記録と区間時間は別"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.2.6-console",
+            "2.2.6-profiling"
+          ],
+          "sourceIds": [
+            "console",
+            "mdn-profile",
+            "devtools-break",
+            "devtools-perf"
+          ]
+        }
+      ]
+    }
+  ]
+}
