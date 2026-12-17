@@ -1,0 +1,118 @@
+{
+  "id": "LAB-17",
+  "kind": "lab",
+  "title": "History API・Location",
+  "status": "verified",
+  "scope": [
+    "2.2.5"
+  ],
+  "prerequisites": [
+    "DAY-17"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "html-history",
+      "title": "WHATWG HTML — APIs related to navigation and session history",
+      "url": "https://html.spec.whatwg.org/multipage/nav-history-apis.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "url",
+      "title": "WHATWG URL Standard",
+      "url": "https://url.spec.whatwg.org/",
+      "checked": "2026-12-18"
+    }
+  ],
+  "examples": [
+    {
+      "mode": "local",
+      "sourceRefs": [
+        "html-history",
+        "url",
+        "official-v25"
+      ],
+      "test": {
+        "method": "Chromiumの実ブラウザで履歴と文書を確認し、Nodeでソースと固定ルート、Host、CSPを検証。",
+        "status": "passed",
+        "evidence": "tests/lab-17.test.mjs と tests/browser/lab-17.spec.mjs のCI成功をマージ条件とする。"
+      },
+      "reset": "専用タブを閉じ、現在項目が末尾の新規タブで開始URLを開き直します。終了時はCtrl+Cでサーバーを停止します。",
+      "id": "LAB-17-history",
+      "title": "履歴項目の追加・置換・移動と状態の復元",
+      "source": {
+        "html": "history.html",
+        "js": "history.js",
+        "server": "server.mjs",
+        "instructions": "README.md"
+      },
+      "context": "リポジトリルートで node content/labs/17/server.mjs を起動し、専用の新規タブで http://127.0.0.1:4187/history を開きます。現在の履歴項目が末尾にあることが前提です。教材本体では実行しません。",
+      "requirements": [
+        "初期状態を設定、項目1を追加、項目2を追加、項目2を3で置換を順に押します。状態の複製、履歴長の増分、文書の同一性を予測します。",
+        "1つ戻る、1つ進む、2つ戻るを順に押し、各popstateで移動先の状態とURLを確認します。",
+        "例外を確認を押します。別オリジンへの書換えと関数の状態保存が失敗する理由を説明します。"
+      ],
+      "expected": {
+        "lines": [
+          "init: state=0; hash=#zero; delta=0; same=true",
+          "push: state=1; hash=#one; delta=1; same=true",
+          "push: state=2; hash=#two; delta=2; same=true",
+          "replace: state=3; hash=#three; delta=2; same=true",
+          "popstate: state=1; hash=#one; delta=2; same=true",
+          "popstate: state=3; hash=#three; delta=2; same=true",
+          "popstate: state=0; hash=#zero; delta=2; same=true",
+          "SecurityError",
+          "DataCloneError"
+        ],
+        "reason": "pushStateは履歴を追加しreplaceStateは現在の項目を置換します。状態は保存用に複製され、両操作自体ではpopstateは発生しません。移動しても履歴総数は減りません。"
+      }
+    },
+    {
+      "mode": "local",
+      "sourceRefs": [
+        "html-history",
+        "url",
+        "official-v25"
+      ],
+      "test": {
+        "method": "Chromiumの実ブラウザで履歴と文書を確認し、Nodeでソースと固定ルート、Host、CSPを検証。",
+        "status": "passed",
+        "evidence": "tests/lab-17.test.mjs と tests/browser/lab-17.spec.mjs のCI成功をマージ条件とする。"
+      },
+      "reset": "専用タブを閉じ、現在項目が末尾の新規タブで開始URLを開き直します。終了時はCtrl+Cでサーバーを停止します。",
+      "id": "LAB-17-location",
+      "title": "Locationによるナビゲーション・置換・再読み込み",
+      "source": {
+        "html": "location.html",
+        "js": "location.js",
+        "server": "server.mjs",
+        "instructions": "README.md"
+      },
+      "context": "同じサーバーを起動し、別の専用新規タブで http://127.0.0.1:4187/location-a を開きます。固定の同一オリジンページだけを移動します。",
+      "requirements": [
+        "AのURL各部を確認し、assignでBへを押します。Bのpathname・search・hashを予測します。",
+        "replaceでCへを押し、CのURLとreload後のURLを確認します。ブラウザの戻る操作でAに戻ります。",
+        "新規タブでhrefでBへを試し、assignと比較します。"
+      ],
+      "expected": {
+        "B": {
+          "pathname": "/location-b",
+          "search": "?q=7",
+          "hash": "#target"
+        },
+        "C": {
+          "pathname": "/location-c",
+          "search": "?q=9",
+          "hash": "#end"
+        },
+        "back": "/location-a",
+        "reason": "assignとhref設定は通常のナビゲーション、replaceは現在の項目を置換し、reloadは現在文書の再読み込みです。Bは置換されるためCから戻るとAになります。"
+      }
+    }
+  ]
+}
