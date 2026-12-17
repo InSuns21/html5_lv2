@@ -1,0 +1,522 @@
+{
+  "id": "QUIZ-16",
+  "kind": "quiz",
+  "title": "ウィンドウ間通信",
+  "status": "verified",
+  "scope": [
+    "2.2.3",
+    "2.9.1"
+  ],
+  "prerequisites": [
+    "DAY-16"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-17"
+    },
+    {
+      "id": "html-message",
+      "title": "WHATWG HTML — Web messaging",
+      "url": "https://html.spec.whatwg.org/multipage/web-messaging.html",
+      "checked": "2026-12-17"
+    },
+    {
+      "id": "html-origin",
+      "title": "WHATWG HTML — Origins",
+      "url": "https://html.spec.whatwg.org/multipage/browsers.html#origins",
+      "checked": "2026-12-17"
+    },
+    {
+      "id": "html-clone",
+      "title": "WHATWG HTML — Safe passing of structured data",
+      "url": "https://html.spec.whatwg.org/multipage/structured-data.html",
+      "checked": "2026-12-17"
+    },
+    {
+      "id": "mdn-sop",
+      "title": "MDN — Same-origin policy",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Same-origin_policy",
+      "checked": "2026-12-17"
+    },
+    {
+      "id": "mdn-open",
+      "title": "MDN — Window.open()",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/open",
+      "checked": "2026-12-17"
+    },
+    {
+      "id": "mdn-message",
+      "title": "MDN — Window.postMessage()",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage",
+      "checked": "2026-12-17"
+    }
+  ],
+  "questions": [
+    {
+      "id": "QUIZ-16-q01",
+      "kind": "code",
+      "stem": "通常のブラウザページで次のコードを実行した場合、ログの順序はどれですか。",
+      "scope": [
+        "2.2.3"
+      ],
+      "sourceIds": [
+        "html-message"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "X → M → Y"
+        },
+        {
+          "id": "b",
+          "text": "X → Y → M"
+        },
+        {
+          "id": "c",
+          "text": "M → X → Y"
+        },
+        {
+          "id": "d",
+          "text": "X → Y"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "messageイベントは同期実行ではありません。",
+        "b": "送信後に同期ログYを出してから配送タスクでMが出ます。",
+        "c": "送信前のXより先に配送されません。",
+        "d": "送信先は自身の正しいオリジンなのでMも出ます。"
+      },
+      "code": "function receive(e) {\n if (e.origin !== location.origin || e.source !== window || e.data !== 'quiz16-one') return;\n console.log('M');\n window.removeEventListener('message',receive);\n}\nwindow.addEventListener('message',receive);\nconsole.log('X');\nwindow.postMessage('quiz16-one',location.origin);\nconsole.log('Y');",
+      "context": "独立した通常のHTTP(S)ブラウザページのclassic script。各コードは別々に実行します。",
+      "testId": "LAB-16"
+    },
+    {
+      "id": "QUIZ-16-q02",
+      "kind": "multiple",
+      "stem": "https://sample.test/a から見て同一オリジンになるURLをすべて選んでください。",
+      "scope": [
+        "2.9.1"
+      ],
+      "sourceIds": [
+        "html-origin",
+        "mdn-sop"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "https://sample.test/b"
+        },
+        {
+          "id": "b",
+          "text": "http://sample.test/a"
+        },
+        {
+          "id": "c",
+          "text": "https://sample.test:443/c"
+        },
+        {
+          "id": "d",
+          "text": "https://sample.test:8443/a"
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "rationales": {
+        "a": "パスの変更はオリジンに影響しません。",
+        "b": "スキームが異なります。",
+        "c": "HTTPSの既定ポートと同じです。",
+        "d": "ポートが異なります。"
+      }
+    },
+    {
+      "id": "QUIZ-16-q03",
+      "kind": "single",
+      "stem": "親Aが別オリジンの子BのWindowProxyにpostMessage(data, Bのオリジン)を呼びます。Bのmessageイベントで確認するoriginはどれですか。",
+      "scope": [
+        "2.2.3"
+      ],
+      "sourceIds": [
+        "html-message"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Bのオリジン"
+        },
+        {
+          "id": "b",
+          "text": "Aのオリジン"
+        },
+        {
+          "id": "c",
+          "text": "常にnull"
+        },
+        {
+          "id": "d",
+          "text": "dataに含まれるURL"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "Bは送信先であり受信イベントのoriginではありません。",
+        "b": "originは送信時点の送信元Aを表します。",
+        "c": "通常のHTTP(S)の送信元ではnullではありません。",
+        "d": "originはブラウザが設定し、データ内の値とは独立しています。"
+      }
+    },
+    {
+      "id": "QUIZ-16-q04",
+      "kind": "code",
+      "stem": "構造化複製と元データの変更を確認します。ログの順序と値はどれですか。",
+      "scope": [
+        "2.2.3"
+      ],
+      "sourceIds": [
+        "html-message",
+        "html-clone"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "9 → 9"
+        },
+        {
+          "id": "b",
+          "text": "4 → 9"
+        },
+        {
+          "id": "c",
+          "text": "9 → 4"
+        },
+        {
+          "id": "d",
+          "text": "4 → 4"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "送信時点の複製は後の変更に追随しません。",
+        "b": "同期ログは変更後の9です。",
+        "c": "同期処理で9、配送イベントで複製された4が出ます。",
+        "d": "同期ログは4ではありません。"
+      },
+      "code": "const value={tag:'quiz16-four', nested:{n:4}};\nfunction receive(e){\n if(e.origin!==location.origin || e.source!==window || e.data?.tag!=='quiz16-four')return;\n console.log(e.data.nested.n);\n window.removeEventListener('message',receive);\n}\nwindow.addEventListener('message',receive);\nwindow.postMessage(value,location.origin);\nvalue.nested.n=9;\nconsole.log(value.nested.n);",
+      "context": "独立した通常のHTTP(S)ブラウザページのclassic script。各コードは別々に実行します。",
+      "testId": "LAB-16"
+    },
+    {
+      "id": "QUIZ-16-q05",
+      "kind": "multiple",
+      "stem": "信頼済みiframeからのメッセージを処理する前に行うべき検証をすべて選んでください。",
+      "scope": [
+        "2.2.3"
+      ],
+      "sourceIds": [
+        "html-message",
+        "mdn-message"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "event.originと期待するオリジンの完全一致"
+        },
+        {
+          "id": "b",
+          "text": "event.sourceとiframe.contentWindowの一致"
+        },
+        {
+          "id": "c",
+          "text": "event.dataの型・必須項目・許容値の検証"
+        },
+        {
+          "id": "d",
+          "text": "event.dataにtrusted:trueがあるだけで送信元を信頼する"
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "c"
+      ],
+      "rationales": {
+        "a": "ブラウザが設定した送信元を確認します。",
+        "b": "同じオリジンの別ウィンドウを区別できます。",
+        "c": "正しい送信元でも不適切なデータは拒否します。",
+        "d": "データ内の自己申告は送信元認証にはなりません。"
+      }
+    },
+    {
+      "id": "QUIZ-16-q06",
+      "kind": "code",
+      "stem": "targetOriginによる配送の制約を確認します。ログはどれですか。",
+      "scope": [
+        "2.2.3"
+      ],
+      "sourceIds": [
+        "html-message"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "A → B → S"
+        },
+        {
+          "id": "b",
+          "text": "S → A → B"
+        },
+        {
+          "id": "c",
+          "text": "S → B"
+        },
+        {
+          "id": "d",
+          "text": "S → A"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "配送は非同期です。不一致のAも配送されません。",
+        "b": "不一致のAは配送されません。",
+        "c": "同期ログSの後、一致したBだけが配送されます。",
+        "d": "一致したBが配送されます。"
+      },
+      "code": "function receive(e){\n if(e.origin!==location.origin || e.source!==window || e.data?.tag!=='quiz16-six')return;\n console.log(e.data.value);\n if(e.data.value==='B')window.removeEventListener('message',receive);\n}\nwindow.addEventListener('message',receive);\nwindow.postMessage({tag:'quiz16-six',value:'A'},'https://example.invalid');\nwindow.postMessage({tag:'quiz16-six',value:'B'},location.origin);\nconsole.log('S');",
+      "context": "独立した通常のHTTP(S)ブラウザページのclassic script。各コードは別々に実行します。",
+      "testId": "LAB-16"
+    },
+    {
+      "id": "QUIZ-16-q07",
+      "kind": "single",
+      "stem": "別オリジンiframeとの通信について正しい説明はどれですか。",
+      "scope": [
+        "2.2.3",
+        "2.9.1"
+      ],
+      "sourceIds": [
+        "html-message",
+        "mdn-sop"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "iframe.contentWindowを取得できれば必ず相手のdocumentを読める。"
+        },
+        {
+          "id": "b",
+          "text": "postMessageを使うにはCORSのレスポンスヘッダーが必須である。"
+        },
+        {
+          "id": "c",
+          "text": "相手のDOMを直接読み取れなくてもpostMessageでメッセージを送れる。"
+        },
+        {
+          "id": "d",
+          "text": "同一オリジンポリシーを無効化しない限り別オリジンと一切通信できない。"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "WindowProxyへの参照とDOMアクセス権は別です。",
+        "b": "CORSはHTTP応答の読み取り許可の仕組みです。",
+        "c": "postMessageは制限されたウィンドウ間通信を提供します。",
+        "d": "postMessageなど許可された仕組みがあります。"
+      }
+    },
+    {
+      "id": "QUIZ-16-q08",
+      "kind": "single",
+      "stem": "targetOriginに * を指定する意味として正しいものはどれですか。",
+      "scope": [
+        "2.2.3"
+      ],
+      "sourceIds": [
+        "html-message",
+        "mdn-message"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "すべてのタブに一斉送信する。"
+        },
+        {
+          "id": "b",
+          "text": "対象ウィンドウのオリジン制約を外す。"
+        },
+        {
+          "id": "c",
+          "text": "受信側のoriginが必ず * になる。"
+        },
+        {
+          "id": "d",
+          "text": "構造化複製を行わなくなる。"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "対象は呼び出したウィンドウ参照です。",
+        "b": "対象の現在のオリジンによる配送制限を外します。",
+        "c": "originは送信元を表します。",
+        "d": "複製処理とは独立した指定です。"
+      }
+    },
+    {
+      "id": "QUIZ-16-q09",
+      "kind": "single",
+      "stem": "window.openとopenerについて正しい説明はどれですか。",
+      "scope": [
+        "2.2.3"
+      ],
+      "sourceIds": [
+        "mdn-open",
+        "mdn-sop"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "window.openはどんな状況でも成功する。"
+        },
+        {
+          "id": "b",
+          "text": "noopenerを指定すると開かれた側は通常openerへの参照を持たない。"
+        },
+        {
+          "id": "c",
+          "text": "openerがあると別オリジンのDOMを自由に書き換えられる。"
+        },
+        {
+          "id": "d",
+          "text": "openの戻り値nullは必ずネットワークエラーを表す。"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "ブラウザ設定やユーザー操作との関係で制限されます。",
+        "b": "noopenerは開いた側への参照を持たせない指定です。",
+        "c": "同一オリジンポリシーは引き続き適用されます。",
+        "d": "ポップアップのブロックやnoopener指定でもnullになり得ます。"
+      }
+    },
+    {
+      "id": "QUIZ-16-q10",
+      "kind": "short",
+      "stem": "次のコードで受信した値として出力される数値を半角数字で答えてください。",
+      "scope": [
+        "2.2.3"
+      ],
+      "sourceIds": [
+        "html-clone",
+        "html-message"
+      ],
+      "testId": "LAB-16",
+      "code": "const value={tag:'quiz16-ten',a:[2,3]};\nfunction receive(e){\n if(e.origin!==location.origin || e.source!==window || e.data?.tag!=='quiz16-ten')return;\n console.log(e.data.a[0]+e.data.a[1]);\n window.removeEventListener('message',receive);\n}\nwindow.addEventListener('message',receive);\nwindow.postMessage(value,location.origin);\nvalue.a[1]=8;",
+      "context": "独立した通常のHTTP(S)ブラウザページのclassic script。各コードは別々に実行します。",
+      "acceptedAnswers": [
+        "5"
+      ],
+      "normalization": "trim",
+      "explanation": "通常の配列を含むオブジェクトは送信時に構造化複製されます。受信側は元の2と3を加算します。"
+    },
+    {
+      "id": "QUIZ-16-q11",
+      "kind": "code",
+      "stem": "postMessageに関数を渡す場合、ログはどれですか。",
+      "scope": [
+        "2.2.3"
+      ],
+      "sourceIds": [
+        "html-clone",
+        "html-message"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "ok"
+        },
+        {
+          "id": "b",
+          "text": "TypeError"
+        },
+        {
+          "id": "c",
+          "text": "DataCloneError"
+        },
+        {
+          "id": "d",
+          "text": "SecurityError"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "関数は構造化複製できません。",
+        "b": "この失敗はDataCloneErrorとして通知されます。",
+        "c": "関数の構造化複製に失敗して同期例外になります。",
+        "d": "オリジンのアクセス拒否ではなく複製の失敗です。"
+      },
+      "code": "try {\n window.postMessage(function(){return 1;},location.origin);\n console.log('ok');\n} catch(e) {\n console.log(e.name);\n}",
+      "context": "独立した通常のHTTP(S)ブラウザページのclassic script。各コードは別々に実行します。",
+      "testId": "LAB-16"
+    },
+    {
+      "id": "QUIZ-16-q12",
+      "kind": "single",
+      "stem": "相手のiframeが別ページへナビゲーションする可能性があります。応答を送信する際の適切な設計はどれですか。",
+      "scope": [
+        "2.2.3"
+      ],
+      "sourceIds": [
+        "html-message",
+        "mdn-message",
+        "html-origin"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "WindowProxyが同じなら新しい文書も同じオリジンとみなす。"
+        },
+        {
+          "id": "b",
+          "text": "応答するたびにtargetOriginを * にする。"
+        },
+        {
+          "id": "c",
+          "text": "期待するオリジンをtargetOriginに指定し、送信元とデータも検証する。"
+        },
+        {
+          "id": "d",
+          "text": "event.originがnullならすべて信頼済みとする。"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "参照が維持されても文書のオリジンは変わり得ます。",
+        "b": "意図しないオリジンへ配送される可能性を高めます。",
+        "c": "送受信両側で相手を制約し、データも確認します。",
+        "d": "不透明なオリジンの文字列表現であり、信頼を保証しません。"
+      }
+    }
+  ]
+}
