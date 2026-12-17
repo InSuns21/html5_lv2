@@ -1,0 +1,8 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import {request} from 'node:http';
+import {examples} from './fixtures/lab-16.mjs';
+import {startMessagingLab} from '../content/labs/16/server.mjs';
+for(const {example,source} of examples)test(example.id+' source contract',()=>{assert.equal(example.mode,'local');for(const value of Object.values(source))assert.ok(value.length>0);new vm.Script(source.js);new vm.Script(source.childScript);});
+test('LAB-16 separate loopback origins, routes and security policy',async()=>{const lab=await startMessagingLab({portA:0,portB:0});try{assert.notEqual(lab.originA,lab.originB);const main=await fetch(lab.originA);assert.equal(main.status,200);assert.match(main.headers.get('content-security-policy'),/connect-src 'none'/);assert.ok(main.headers.get('content-security-policy').includes('frame-src '+lab.originB));assert.ok((await main.text()).includes(lab.originB));const child=await fetch(lab.originB+'/child');assert.equal(child.status,200);assert.ok(child.headers.get('content-security-policy').includes('frame-ancestors '+lab.originA));assert.equal((await fetch(lab.originB+'/popup')).status,200);for(const url of [lab.originA+'/child',lab.originB+'/',lab.originA+'/server.mjs',lab.originA+'/parent.js?x=1'])assert.equal((await fetch(url)).status,404);assert.equal((await fetch(lab.originA,{method:'POST'})).status,405);const status=await new Promise((resolve,reject)=>{const req=request(lab.originA,{headers:{Host:'untrusted.test'}},res=>{res.resume();resolve(res.statusCode);});req.on('error',reject);req.end();});assert.equal(status,421);}finally{await lab.close();}});

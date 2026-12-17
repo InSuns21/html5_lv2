@@ -1,0 +1,141 @@
+{
+  "id": "LAB-16",
+  "kind": "lab",
+  "title": "ウィンドウ間通信",
+  "status": "verified",
+  "scope": [
+    "2.2.3",
+    "2.9.1"
+  ],
+  "prerequisites": [
+    "DAY-16"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-17"
+    },
+    {
+      "id": "html-message",
+      "title": "WHATWG HTML — Web messaging",
+      "url": "https://html.spec.whatwg.org/multipage/web-messaging.html",
+      "checked": "2026-12-17"
+    },
+    {
+      "id": "html-origin",
+      "title": "WHATWG HTML — Origins",
+      "url": "https://html.spec.whatwg.org/multipage/browsers.html#origins",
+      "checked": "2026-12-17"
+    },
+    {
+      "id": "html-clone",
+      "title": "WHATWG HTML — Safe passing of structured data",
+      "url": "https://html.spec.whatwg.org/multipage/structured-data.html",
+      "checked": "2026-12-17"
+    },
+    {
+      "id": "mdn-sop",
+      "title": "MDN — Same-origin policy",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Same-origin_policy",
+      "checked": "2026-12-17"
+    },
+    {
+      "id": "mdn-open",
+      "title": "MDN — Window.open()",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/open",
+      "checked": "2026-12-17"
+    },
+    {
+      "id": "mdn-message",
+      "title": "MDN — Window.postMessage()",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage",
+      "checked": "2026-12-17"
+    }
+  ],
+  "examples": [
+    {
+      "mode": "local",
+      "source": {
+        "html": "parent.html",
+        "js": "parent.js",
+        "child": "child.html",
+        "childScript": "child.js",
+        "server": "server.mjs",
+        "instructions": "README.md"
+      },
+      "sourceRefs": [
+        "html-message",
+        "html-origin",
+        "mdn-sop",
+        "mdn-open"
+      ],
+      "test": {
+        "method": "Chromiumの実際の別オリジン通信、受信条件、ウィンドウ参照、初期化を検証。Nodeで固定ルートとHost/CSPを確認。",
+        "status": "passed",
+        "evidence": "tests/lab-16.test.mjs と tests/browser/lab-16.spec.mjs のCI成功をマージ条件とする。"
+      },
+      "id": "LAB-16-frame",
+      "title": "別オリジンiframeの受信条件と配送先",
+      "context": "リポジトリルートで node content/labs/16/server.mjs を起動し、専用ブラウザプロファイルで http://127.0.0.1:4185/ を開きます。4186の子ページとは別オリジンです。教材本体の隔離iframeの権限は変更しません。",
+      "requirements": [
+        "iframe準備を押して2つの固定iframeを読み込みます。DOMアクセス確認を押し、SecurityErrorを予測します。",
+        "送信元不一致、source不一致、データ不一致、正常送信を順に押し、拒否理由と正常な応答を確認します。",
+        "送信先不一致を押すと不一致のメッセージに続けて正しいオリジン宛ての確認用メッセージを送ります。後者の応答だけが届くことを確認します。"
+      ],
+      "reset": "初期化でiframeとログを削除します。実験後は専用タブを閉じ、サーバーをCtrl+Cで停止します。",
+      "expected": {
+        "lines": [
+          "DOM: SecurityError",
+          "拒否: origin",
+          "拒否: source",
+          "拒否: data",
+          "受理: 7",
+          "受理: 9"
+        ],
+        "reason": "originが同じでも別のiframeからの応答はsourceが異なります。正しい送信元でもデータの形を検証します。targetOriginが不一致のメッセージは配送されず、正しいtargetOriginの確認用メッセージだけが応答します。"
+      }
+    },
+    {
+      "mode": "local",
+      "source": {
+        "html": "parent.html",
+        "js": "parent.js",
+        "child": "child.html",
+        "childScript": "child.js",
+        "server": "server.mjs",
+        "instructions": "README.md"
+      },
+      "sourceRefs": [
+        "html-message",
+        "html-origin",
+        "mdn-sop",
+        "mdn-open"
+      ],
+      "test": {
+        "method": "Chromiumの実際の別オリジン通信、受信条件、ウィンドウ参照、初期化を検証。Nodeで固定ルートとHost/CSPを確認。",
+        "status": "passed",
+        "evidence": "tests/lab-16.test.mjs と tests/browser/lab-16.spec.mjs のCI成功をマージ条件とする。"
+      },
+      "id": "LAB-16-popup",
+      "title": "別オリジンポップアップと応答",
+      "context": "リポジトリルートで node content/labs/16/server.mjs を起動し、専用ブラウザプロファイルで http://127.0.0.1:4185/ を開きます。4186の子ページとは別オリジンです。教材本体の隔離iframeの権限は変更しません。",
+      "requirements": [
+        "初期化してから子ウィンドウを開くを押します。許可される環境では子ページから準備完了が通知されます。",
+        "ポップアップへ送信を押し、期待するoriginとsourceの応答だけを受理します。閉じるを押して終了します。",
+        "ブラウザ設定によって生成が拒否されれば開く処理はnullとなり、通信は開始しません。opener参照を不要とする外部リンクにはnoopenerを検討します。"
+      ],
+      "reset": "閉じるまたは初期化で開いた子ウィンドウを閉じます。実験後は専用タブとサーバーを終了します。",
+      "expected": {
+        "lines": [
+          "ポップアップ: ready",
+          "受理: 7",
+          "ポップアップ: close"
+        ],
+        "blocked": "ポップアップ: blocked",
+        "reason": "クリックから開いた参照をsourceと照合します。別オリジンでもpostMessageで通信できますが、生成や閉鎖はブラウザ設定に依存します。"
+      }
+    }
+  ]
+}

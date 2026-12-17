@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="peer" content="__PEER__"><title>ウィンドウ間通信実験</title></head><body>
+<h1>ウィンドウ間通信実験</h1><p>固定の別オリジン: <span id="peer"></span></p>
+<h2>iframe</h2><button id="prepare">iframe準備</button><div id="frames"></div>
+<p id="state" role="status">未実行</p><button id="dom" data-frame disabled>DOMアクセス確認</button>
+<button id="origin" data-frame disabled>送信元不一致</button><button id="source" data-frame disabled>source不一致</button>
+<button id="data" data-frame disabled>データ不一致</button><button id="good" data-frame disabled>正常送信</button><button id="target" data-frame disabled>送信先不一致</button>
+<h2>ポップアップ</h2><button id="open">子ウィンドウを開く</button><button id="ping" disabled>ポップアップへ送信</button><button id="close" disabled>閉じる</button>
+<p><button id="reset">初期化</button></p><pre id="output" role="log"></pre><script src="/parent.js"></script></body></html>
