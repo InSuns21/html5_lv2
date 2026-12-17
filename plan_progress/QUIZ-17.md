@@ -1,6 +1,8 @@
 # QUIZ-17 History API・Location
 
-状態: 未着手
+状態: 着手中（2026-12-18 JST）
+担当: ChatGPT
+開始: 07:07:52 JST
 成果物: `content/questions/17.json`
 依存: INFRA-SCHEMA
 対象: 2.2.5
