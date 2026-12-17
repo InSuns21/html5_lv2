@@ -1,0 +1,197 @@
+{
+  "id": "LAB-15",
+  "kind": "lab",
+  "title": "Window・ダイアログ・タイマー",
+  "status": "verified",
+  "scope": [
+    "2.2.3"
+  ],
+  "prerequisites": [
+    "DAY-15"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-17"
+    },
+    {
+      "id": "html-window",
+      "title": "WHATWG HTML — Window and navigation APIs",
+      "url": "https://html.spec.whatwg.org/multipage/nav-history-apis.html",
+      "checked": "2026-12-17"
+    },
+    {
+      "id": "cssom",
+      "title": "CSSOM View Module",
+      "url": "https://www.w3.org/TR/cssom-view-1/",
+      "checked": "2026-12-17"
+    },
+    {
+      "id": "html-timers",
+      "title": "WHATWG HTML — Timers and user prompts",
+      "url": "https://html.spec.whatwg.org/multipage/timers-and-user-prompts.html",
+      "checked": "2026-12-17"
+    }
+  ],
+  "examples": [
+    {
+      "id": "LAB-15-geometry",
+      "title": "ビューポート・画面・文書のスクロール位置",
+      "mode": "iframe",
+      "source": {
+        "html": "geometry.html",
+        "css": "geometry.css",
+        "js": "geometry.js"
+      },
+      "context": "隔離iframe自身のWindowを使う固定実験です。文書に十分な高さを設け、即時スクロールに固定します。画面座標や実寸値は環境依存です。親ページの位置やサイズは変更しません。",
+      "requirements": [
+        "寸法を確認を押し、Windowが持つ寸法と座標の種類を確認します。",
+        "スクロールを実行を押す前に、100→相対40→絶対20という移動の各位置を予測します。",
+        "ログの数値とscrollイベントで更新される表示位置を比較します。"
+      ],
+      "reset": "初期化でiframeを破棄し、新規実行すると文書のスクロール位置とログが初期状態に戻ります。",
+      "sourceRefs": [
+        "cssom",
+        "html-window"
+      ],
+      "expected": {
+        "logLines": [
+          "log: \"geometry\" true true true true",
+          "log: \"absolute\" 100",
+          "log: \"relative\" 140",
+          "log: \"absolute\" 20"
+        ],
+        "reason": "innerWidthはビューポート幅、outerWidthはウィンドウ外側の幅、screenXは画面上の位置、scrollYは文書内の位置です。scrollByは相対値、scrollToは絶対値を指定します。イベントは非同期に配送されるため途中のイベント回数は固定しません。",
+        "eventPosition": "20"
+      },
+      "test": {
+        "method": "Chromiumの隔離iframeで寸法型・実スクロール・scrollイベント・初期化を検証。",
+        "status": "passed",
+        "evidence": "tests/lab-15.test.mjs と tests/browser/lab-15.spec.mjs のCI成功をマージ条件とする。"
+      }
+    },
+    {
+      "id": "LAB-15-timers",
+      "title": "同期・マイクロタスク・タイマー・解除",
+      "mode": "iframe",
+      "source": {
+        "html": "timers.html",
+        "js": "timers.js"
+      },
+      "context": "隔離iframeの実タイマーを使用します。0ms指定は即時実行を保証しません。並行実行を防ぐため処理中は操作ボタンを無効にします。",
+      "requirements": [
+        "順序を実行を押し、同期ログ・Promiseの反応・タイマーの順を確認します。Xは同じタスク内で解除します。",
+        "反復を実行を押し、3回目にclearIntervalで終了することを確認します。",
+        "初期化してログを消し、同じ結果を再現します。"
+      ],
+      "reset": "初期化でiframeを破棄し、タイマーとログを終了します。反復タイマーは3回で自動解除します。",
+      "sourceRefs": [
+        "html-timers"
+      ],
+      "expected": {
+        "logLines": [
+          "log: \"A\"",
+          "log: \"B\"",
+          "log: \"M\"",
+          "log: \"T\""
+        ],
+        "alternatives": {
+          "interval": [
+            "log: 1",
+            "log: 2",
+            "log: 3"
+          ]
+        },
+        "reason": "現在のタスクが終了してからマイクロタスクを処理し、タイマーのタスクを処理します。clearTimeoutとclearIntervalは同じID集合を扱い、反復は明示的に解除できます。"
+      },
+      "test": {
+        "method": "Chromiumで同期・マイクロタスク・実タイマーのログ順、解除、再実行を確認。",
+        "status": "passed",
+        "evidence": "tests/lab-15.test.mjs と tests/browser/lab-15.spec.mjs のCI成功をマージ条件とする。"
+      }
+    },
+    {
+      "id": "LAB-15-dialogs",
+      "title": "実ダイアログとスクリプトで開いたウィンドウ",
+      "mode": "local",
+      "source": {
+        "html": "local.html",
+        "js": "local.js",
+        "popup": "popup.html",
+        "server": "server.mjs",
+        "instructions": "README.md"
+      },
+      "context": "リポジトリルートで node content/labs/15/server.mjs を実行し、専用ブラウザプロファイルで http://127.0.0.1:4184/ を開きます。教材の隔離iframeではモーダルとポップアップを許可しないため、専用localhostの通常ページでのみ実行します。",
+      "requirements": [
+        "通知を押してalertを閉じます。確認を押してOKとキャンセルを比較します。",
+        "入力を押し、文字列・空文字・キャンセルを順に試します。",
+        "ウィンドウを開くを押し、状態を確認を押します。ウィンドウを閉じるで閉じた後、再度状態を確認します。拒否された場合はnullの結果を確認します。"
+      ],
+      "reset": "初期化を押してスクリプトで開いた子ウィンドウとログを消去します。実験用の全タブを閉じ、サーバーをCtrl+Cで停止します。",
+      "sourceRefs": [
+        "html-window",
+        "html-timers"
+      ],
+      "expected": {
+        "alert": {
+          "kind": "alert",
+          "value": "undefined"
+        },
+        "confirm": [
+          {
+            "kind": "confirm",
+            "value": true
+          },
+          {
+            "kind": "confirm",
+            "value": false
+          }
+        ],
+        "prompt": [
+          {
+            "kind": "prompt",
+            "value": "3"
+          },
+          {
+            "kind": "prompt",
+            "value": ""
+          },
+          {
+            "kind": "prompt",
+            "value": null
+          }
+        ],
+        "popup": [
+          {
+            "kind": "open",
+            "value": true
+          },
+          {
+            "kind": "closed",
+            "value": false
+          },
+          {
+            "kind": "close-requested",
+            "value": true
+          },
+          {
+            "kind": "closed",
+            "value": true
+          }
+        ],
+        "blocked": {
+          "kind": "open",
+          "value": false
+        },
+        "reason": "alertは値を返さず、confirmは真偽値、promptは文字列またはnullです。スクリプトで開いたウィンドウの参照からclosedを確認しcloseできますが、生成・表示や閉鎖はブラウザの制限に依存します。"
+      },
+      "test": {
+        "method": "専用loopbackサーバーでChromiumの実ダイアログ・実ポップアップの戻り値と閉鎖を確認し、Nodeで固定ルート・Host・CSPを検証。",
+        "status": "passed",
+        "evidence": "tests/lab-15.test.mjs と tests/browser/lab-15.spec.mjs のCI成功をマージ条件とする。"
+      }
+    }
+  ]
+}
