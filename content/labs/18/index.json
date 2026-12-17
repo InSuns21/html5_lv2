@@ -1,0 +1,165 @@
+{
+  "id": "LAB-18",
+  "kind": "lab",
+  "title": "テスト・デバッグ",
+  "status": "verified",
+  "scope": [
+    "2.2.6",
+    "2.2.1"
+  ],
+  "prerequisites": [
+    "DAY-18"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "console",
+      "title": "WHATWG Console Standard",
+      "url": "https://console.spec.whatwg.org/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "dom",
+      "title": "WHATWG DOM — Events",
+      "url": "https://dom.spec.whatwg.org/#events",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "mdn-profile",
+      "title": "MDN — console.profile()",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/console/profile_static",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "mdn-profile-end",
+      "title": "MDN — console.profileEnd()",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/console/profileEnd_static",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "devtools-break",
+      "title": "Chrome DevTools — Breakpoints",
+      "url": "https://developer.chrome.com/docs/devtools/javascript/breakpoints",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "devtools-perf",
+      "title": "Chrome DevTools — Performance",
+      "url": "https://developer.chrome.com/docs/devtools/performance/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "cdp-debugger",
+      "title": "Chrome DevTools Protocol — Debugger",
+      "url": "https://chromedevtools.github.io/devtools-protocol/tot/Debugger/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "cdp-profiler",
+      "title": "Chrome DevTools Protocol — Profiler",
+      "url": "https://chromedevtools.github.io/devtools-protocol/tot/Profiler/",
+      "checked": "2026-12-18"
+    }
+  ],
+  "examples": [
+    {
+      "mode": "local",
+      "reset": "停止中は再開してから専用タブをリロードし、必要に応じてConsoleをクリアします。終了後はCtrl+Cでサーバーを停止します。",
+      "test": {
+        "method": "Chromium実Console/CDP・実デバッガ停止・CPUプロファイル記録と固定ソースを照合。Nodeで固定ルート・Host・CSPを確認。",
+        "status": "passed",
+        "evidence": "tests/lab-18.test.mjs と tests/browser/lab-18.spec.mjs のCI成功をマージ条件とする。"
+      },
+      "id": "LAB-18-console",
+      "title": "Consoleのレベル・アサーション・イベントとスタック",
+      "source": {
+        "html": "console.html",
+        "js": "console.js",
+        "server": "server.mjs",
+        "instructions": "README.md"
+      },
+      "context": "リポジトリ直下で node content/labs/18/server.mjs を起動し http://127.0.0.1:4188/console を専用タブで開き、開発者ツールのConsoleを表示します。教材本体では実行しません。",
+      "requirements": [
+        "ログレベルを比較を押して全レベルとendを確認します。",
+        "アサーションを比較を押して診断とn=2を確認します。",
+        "イベントとスタックを確認を押し、typeとcurrentTarget、dirxml、traceを調べます。"
+      ],
+      "sourceRefs": [
+        "official-v25",
+        "console",
+        "dom"
+      ],
+      "expected": {
+        "levels": [
+          "log:start",
+          "debug:detail",
+          "info:info",
+          "warning:warning",
+          "error:error",
+          "log:end"
+        ],
+        "assertion": {
+          "diagnostics": 1,
+          "result": "n=2"
+        },
+        "event": {
+          "type": "click",
+          "currentTarget": true,
+          "stack": [
+            "tracePath",
+            "report"
+          ]
+        },
+        "reason": "実際のConsoleの各メソッドは診断用途です。errorと偽のassertは通常の処理を中断しません。traceは呼出し経路を示し、dirxmlの表示形式は実装依存です。"
+      }
+    },
+    {
+      "mode": "local",
+      "reset": "停止中は再開してから専用タブをリロードし、必要に応じてConsoleをクリアします。終了後はCtrl+Cでサーバーを停止します。",
+      "test": {
+        "method": "Chromium実Console/CDP・実デバッガ停止・CPUプロファイル記録と固定ソースを照合。Nodeで固定ルート・Host・CSPを確認。",
+        "status": "passed",
+        "evidence": "tests/lab-18.test.mjs と tests/browser/lab-18.spec.mjs のCI成功をマージ条件とする。"
+      },
+      "id": "LAB-18-debug",
+      "title": "デバッガ停止時の変数と実プロファイル",
+      "source": {
+        "html": "debug.html",
+        "js": "debug.js",
+        "server": "server.mjs",
+        "instructions": "README.md"
+      },
+      "context": "同じサーバーの http://127.0.0.1:4188/debug を別の専用タブで開き、開発者ツールを利用します。非標準profile APIの対応や手動UIの配置はブラウザ依存です。",
+      "requirements": [
+        "停止して変数を調べるを押し、subtotalでprice・count・amountを確認して再開します。",
+        "計算をプロファイルするを押し、記録機能と計算結果を区別します。非対応時も合計は同じです。",
+        "時間の内訳は開発者ツールで観測し、具体的な時間を固定値として覚えないでください。"
+      ],
+      "sourceRefs": [
+        "official-v25",
+        "devtools-break",
+        "devtools-perf",
+        "mdn-profile",
+        "mdn-profile-end",
+        "cdp-debugger",
+        "cdp-profiler"
+      ],
+      "expected": {
+        "paused": {
+          "function": "subtotal",
+          "price": 120,
+          "count": 3,
+          "amount": 360
+        },
+        "subtotal": 360,
+        "sum": 500000500000,
+        "reason": "debuggerで停止できる環境では実行中の値を調べられます。非標準profile/profileEndは対応実装で記録を開始・終了します。CIではChromiumのCDPで実際の停止とプロファイルを取得します。手動DevToolsのUIや他ブラウザの記録取得は未検証です。"
+      }
+    }
+  ]
+}
