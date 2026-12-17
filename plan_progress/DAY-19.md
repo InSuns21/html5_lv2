@@ -1,6 +1,6 @@
 # DAY-19 Canvas 2D 基本描画
 
-状態: 未着手
+状態: 着手中（2026-12-18 JST、担当: ChatGPT）
 成果物: `content/days/19.json`
 依存: INFRA-SCHEMA
 対象: 2.3.1
