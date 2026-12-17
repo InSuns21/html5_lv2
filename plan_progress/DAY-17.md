@@ -1,6 +1,6 @@
 # DAY-17 History API・Location
 
-状態: 未着手
+状態: 進行中（2026-12-17 23:54 JST、ChatGPT）
 成果物: `content/days/17.json`
 依存: INFRA-SCHEMA
 対象: 2.2.5
