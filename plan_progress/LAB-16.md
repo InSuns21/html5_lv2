@@ -1,6 +1,6 @@
 # LAB-16 ウィンドウ間通信
 
-状態: 未着手
+状態: 進行中（2026-12-17 23:49 JST、ChatGPT）
 成果物: `content/labs/16/`
 依存: INFRA-SCHEMA, INFRA-PLAYGROUND, INFRA-FIXTURES
 対象: 2.2.3, 2.9.1
