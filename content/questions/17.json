@@ -1,0 +1,548 @@
+{
+  "id": "QUIZ-17",
+  "kind": "quiz",
+  "title": "History API・Location",
+  "status": "verified",
+  "scope": [
+    "2.2.5"
+  ],
+  "prerequisites": [
+    "DAY-17"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "html-history",
+      "title": "WHATWG HTML — Navigation and session history APIs",
+      "url": "https://html.spec.whatwg.org/multipage/nav-history-apis.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "url",
+      "title": "WHATWG URL Standard",
+      "url": "https://url.spec.whatwg.org/",
+      "checked": "2026-12-18"
+    }
+  ],
+  "questions": [
+    {
+      "id": "QUIZ-17-q01",
+      "kind": "code",
+      "stem": "次のURLから得られるログの順序はどれですか。",
+      "scope": [
+        "2.2.5"
+      ],
+      "sourceIds": [
+        "url",
+        "official-v25"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "example.test:8443 → example.test → 8443"
+        },
+        {
+          "id": "b",
+          "text": "example.test → example.test:8443 → 8443"
+        },
+        {
+          "id": "c",
+          "text": "example.test → example.test → :8443"
+        },
+        {
+          "id": "d",
+          "text": "example.test:8443 → example.test:8443 → 8443"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "hostは非既定ポートを含み、hostnameは含まず、portは数字の文字列です。",
+        "b": "hostとhostnameが逆です。",
+        "c": "portにはコロンを含みません。",
+        "d": "hostnameにはポートを含みません。"
+      },
+      "code": "const u = new URL('https://example.test:8443/map?q=3#north');\nconsole.log(u.host);\nconsole.log(u.hostname);\nconsole.log(u.port);",
+      "context": "独立したclassic script。URLオブジェクトで文字列を解析し、ページ移動は発生しません。",
+      "testId": "LAB-17"
+    },
+    {
+      "id": "QUIZ-17-q02",
+      "kind": "code",
+      "stem": "同じURLのパス、クエリー、フラグメントを取得します。ログはどれですか。",
+      "scope": [
+        "2.2.5"
+      ],
+      "sourceIds": [
+        "url",
+        "official-v25"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "map → q=3 → north"
+        },
+        {
+          "id": "b",
+          "text": "/map → ?q=3 → #north"
+        },
+        {
+          "id": "c",
+          "text": "/map → q=3 → #north"
+        },
+        {
+          "id": "d",
+          "text": "map → ?q=3 → north"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "区切り文字が欠けています。",
+        "b": "pathnameは先頭のスラッシュを、searchとhashは区切り文字を含みます。",
+        "c": "searchは空でなければ?を含みます。",
+        "d": "pathnameとhashが不正です。"
+      },
+      "code": "const u = new URL('https://example.test:8443/map?q=3#north');\nconsole.log(u.pathname);\nconsole.log(u.search);\nconsole.log(u.hash);",
+      "context": "独立したclassic script。URLオブジェクトで文字列を解析し、ページ移動は発生しません。",
+      "testId": "LAB-17"
+    },
+    {
+      "id": "QUIZ-17-q03",
+      "kind": "single",
+      "stem": "現在の文書を指定URLの文書に切り替え、通常の履歴項目を追加せず現在の項目を置換する操作はどれですか。",
+      "scope": [
+        "2.2.5"
+      ],
+      "sourceIds": [
+        "html-history",
+        "official-v25"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "location.assign(url)"
+        },
+        {
+          "id": "b",
+          "text": "history.pushState({}, '', url)"
+        },
+        {
+          "id": "c",
+          "text": "location.replace(url)"
+        },
+        {
+          "id": "d",
+          "text": "location.reload()"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "通常は新しい履歴項目を追加します。",
+        "b": "同じ文書の履歴項目を追加する操作です。",
+        "c": "指定URLへのナビゲーションで現在項目を置換します。",
+        "d": "現在の文書を再読み込みします。"
+      }
+    },
+    {
+      "id": "QUIZ-17-q04",
+      "kind": "multiple",
+      "stem": "History APIの履歴移動について正しい説明をすべて選んでください。",
+      "scope": [
+        "2.2.5"
+      ],
+      "sourceIds": [
+        "html-history",
+        "official-v25"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "back()はgo(-1)に相当する。"
+        },
+        {
+          "id": "b",
+          "text": "forward()はgo(1)に相当する。"
+        },
+        {
+          "id": "c",
+          "text": "go(0)は現在ページの再読み込みを行う。"
+        },
+        {
+          "id": "d",
+          "text": "lengthは現在の履歴項目の添字を返す。"
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "c"
+      ],
+      "rationales": {
+        "a": "1項目戻る操作です。",
+        "b": "1項目進む操作です。",
+        "c": "相対移動0は再読み込みです。",
+        "d": "lengthは履歴項目数であり現在の位置ではありません。"
+      }
+    },
+    {
+      "id": "QUIZ-17-q05",
+      "kind": "code",
+      "stem": "新しい履歴項目を追加した後に置換します。ログはどれですか。",
+      "scope": [
+        "2.2.5"
+      ],
+      "sourceIds": [
+        "html-history",
+        "official-v25"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "1 → 2 → #third"
+        },
+        {
+          "id": "b",
+          "text": "1 → 1 → #third"
+        },
+        {
+          "id": "c",
+          "text": "0 → 0 → #second"
+        },
+        {
+          "id": "d",
+          "text": "1 → 1 → #second"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "replaceStateで履歴項目数は増えません。",
+        "b": "pushStateで1項目増え、replaceStateで現在のURLだけを変更します。",
+        "c": "pushStateで項目は増えます。",
+        "d": "最後のURLは#thirdです。"
+      },
+      "code": "const n = history.length;\nhistory.pushState({step:2}, '', '#second');\nconsole.log(history.length - n);\nhistory.replaceState({step:3}, '', '#third');\nconsole.log(history.length - n);\nconsole.log(location.hash);",
+      "context": "独立した通常のHTTP(S)ブラウザページのclassic script。現在の履歴項目が末尾にあり、各例は専用タブで独立して実行します。",
+      "testId": "LAB-17"
+    },
+    {
+      "id": "QUIZ-17-q06",
+      "kind": "code",
+      "stem": "保存用の状態データと元のオブジェクトの関係を確認します。ログはどれですか。",
+      "scope": [
+        "2.2.5"
+      ],
+      "sourceIds": [
+        "html-history",
+        "official-v25"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "9 → 9"
+        },
+        {
+          "id": "b",
+          "text": "9 → 2"
+        },
+        {
+          "id": "c",
+          "text": "2 → 2"
+        },
+        {
+          "id": "d",
+          "text": "2 → 9"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "状態は元オブジェクトの変更に追随しません。",
+        "b": "元オブジェクトは9になりますが保存時の複製は2です。",
+        "c": "元オブジェクトは変更されています。",
+        "d": "両方の値が逆です。"
+      },
+      "code": "const model = {count:2};\nhistory.replaceState(model, '', '#quiz17');\nmodel.count = 9;\nconsole.log(model.count);\nconsole.log(history.state.count);",
+      "context": "独立した通常のHTTP(S)ブラウザページのclassic script。現在の履歴項目が末尾にあり、各例は専用タブで独立して実行します。",
+      "testId": "LAB-17"
+    },
+    {
+      "id": "QUIZ-17-q07",
+      "kind": "single",
+      "stem": "現在のURLを変えずに文書を再読み込みするLocationのメソッドはどれですか。",
+      "scope": [
+        "2.2.5"
+      ],
+      "sourceIds": [
+        "html-history",
+        "official-v25"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "location.reload()"
+        },
+        {
+          "id": "b",
+          "text": "location.replace()"
+        },
+        {
+          "id": "c",
+          "text": "location.assign()"
+        },
+        {
+          "id": "d",
+          "text": "location.search()"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "現在の文書の再読み込みです。",
+        "b": "URL引数が必要で指定先へ置換ナビゲーションします。",
+        "c": "URL引数が必要で指定先へナビゲーションします。",
+        "d": "searchはメソッドではなくURLのクエリー部分を表すプロパティです。"
+      }
+    },
+    {
+      "id": "QUIZ-17-q08",
+      "kind": "code",
+      "stem": "pushStateとreplaceStateはそれだけでpopstateを発生させるでしょうか。次のログはどれですか。",
+      "scope": [
+        "2.2.5"
+      ],
+      "sourceIds": [
+        "html-history",
+        "official-v25"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "P → P → end"
+        },
+        {
+          "id": "b",
+          "text": "P → end"
+        },
+        {
+          "id": "c",
+          "text": "end"
+        },
+        {
+          "id": "d",
+          "text": "end → P → P"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "これらのメソッドの呼び出し自体はpopstateを発生させません。",
+        "b": "同じ理由でPは出ません。",
+        "c": "履歴項目を操作するだけではpopstateは発生しません。",
+        "d": "非同期配送も行われません。"
+      },
+      "code": "function onPop() { console.log('P'); }\nwindow.addEventListener('popstate', onPop);\nhistory.pushState({n:1}, '', '#one');\nhistory.replaceState({n:2}, '', '#two');\nconsole.log('end');\nsetTimeout(() => window.removeEventListener('popstate', onPop), 50);",
+      "context": "独立した通常のHTTP(S)ブラウザページのclassic script。現在の履歴項目が末尾にあり、各例は専用タブで独立して実行します。",
+      "testId": "LAB-17"
+    },
+    {
+      "id": "QUIZ-17-q09",
+      "kind": "code",
+      "stem": "同一オリジン制約と状態の直列化に関する例外を確認します。ログはどれですか。",
+      "scope": [
+        "2.2.5"
+      ],
+      "sourceIds": [
+        "html-history",
+        "official-v25"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "TypeError → TypeError"
+        },
+        {
+          "id": "b",
+          "text": "SecurityError → DataCloneError"
+        },
+        {
+          "id": "c",
+          "text": "DataCloneError → SecurityError"
+        },
+        {
+          "id": "d",
+          "text": "成功 → 成功"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "どちらもこの場合の例外名ではありません。",
+        "b": "別オリジンのURL書換えはSecurityError、関数の状態保存はDataCloneErrorです。",
+        "c": "例外の順序が逆です。",
+        "d": "どちらも失敗します。"
+      },
+      "code": "try { history.pushState({}, '', 'https://example.invalid/'); }\ncatch(e) { console.log(e.name); }\ntry { history.replaceState(() => 1, '', '#bad'); }\ncatch(e) { console.log(e.name); }",
+      "context": "独立した通常のHTTP(S)ブラウザページのclassic script。現在の履歴項目が末尾にあり、各例は専用タブで独立して実行します。",
+      "testId": "LAB-17"
+    },
+    {
+      "id": "QUIZ-17-q10",
+      "kind": "single",
+      "stem": "SPAでpushStateにより表示中のURLを/items/3にした場合の説明として正しいものはどれですか。",
+      "scope": [
+        "2.2.5"
+      ],
+      "sourceIds": [
+        "html-history",
+        "official-v25"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "直ちに/items/3へのHTTP取得要求が必ず発生する。"
+        },
+        {
+          "id": "b",
+          "text": "自動的にHTMLが別の文書に切り替わる。"
+        },
+        {
+          "id": "c",
+          "text": "URLを書き換えると必ずpopstateが発生する。"
+        },
+        {
+          "id": "d",
+          "text": "その場では文書を取得しないが、後の再読み込みに備え配信先の対応が必要である。"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "rationales": {
+        "a": "pushStateは同一文書の履歴操作です。",
+        "b": "DOMの描画更新はアプリケーション側の責務です。",
+        "c": "呼び出し自体ではpopstateは発生しません。",
+        "d": "後からそのURLが読み込まれる可能性があるためサーバーの配信設計が必要です。"
+      }
+    },
+    {
+      "id": "QUIZ-17-q11",
+      "kind": "code",
+      "stem": "HTTPSの既定ポートを含むURLを解析します。ログはどれですか。",
+      "scope": [
+        "2.2.5"
+      ],
+      "sourceIds": [
+        "url",
+        "official-v25"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "https → 443 → example.test:443"
+        },
+        {
+          "id": "b",
+          "text": "https: → 443 → example.test:443"
+        },
+        {
+          "id": "c",
+          "text": "https: → empty → example.test"
+        },
+        {
+          "id": "d",
+          "text": "https → empty → example.test"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "protocolはコロンを含み、既定ポートは省略されます。",
+        "b": "既定ポートは正規化で省略されます。",
+        "c": "protocolはhttps:、portは空文字、hostはポートを含みません。",
+        "d": "protocolのコロンが欠けています。"
+      },
+      "code": "const u = new URL('https://example.test:443/');\nconsole.log(u.protocol);\nconsole.log(u.port || 'empty');\nconsole.log(u.host);",
+      "context": "独立したclassic script。URLオブジェクトで文字列を解析し、ページ移動は発生しません。",
+      "testId": "LAB-17"
+    },
+    {
+      "id": "QUIZ-17-q12",
+      "kind": "code",
+      "stem": "ユーザー操作済みの専用タブで実行します。戻る操作に伴うpopstateのログはどれですか。",
+      "scope": [
+        "2.2.5"
+      ],
+      "sourceIds": [
+        "html-history",
+        "official-v25"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "2:#two"
+        },
+        {
+          "id": "b",
+          "text": "1:#one"
+        },
+        {
+          "id": "c",
+          "text": "0:#zero"
+        },
+        {
+          "id": "d",
+          "text": "1:#two"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "移動前の項目ではありません。",
+        "b": "1つ戻った項目に保存された状態とURLです。",
+        "c": "2項目戻る処理ではありません。",
+        "d": "状態とURLは移動先のものです。"
+      },
+      "code": "history.replaceState({n:0}, '', '#zero');\nhistory.pushState({n:1}, '', '#one');\nhistory.pushState({n:2}, '', '#two');\nwindow.addEventListener('popstate', e => {\n  console.log(e.state.n + ':' + location.hash);\n}, {once:true});\nhistory.back();",
+      "context": "独立した通常のHTTP(S)ブラウザページのclassic script。現在の履歴項目が末尾にあり、各例は専用タブで独立して実行します。先にページ内をクリックしてから実行し、popstateを待ちます。",
+      "testId": "LAB-17"
+    },
+    {
+      "id": "QUIZ-17-q13",
+      "kind": "short",
+      "stem": "現在の文書を維持したまま、履歴項目を追加せずにその状態とURLを書き換えるHistoryのメソッド名を答えてください。",
+      "scope": [
+        "2.2.5"
+      ],
+      "sourceIds": [
+        "html-history",
+        "official-v25"
+      ],
+      "acceptedAnswers": [
+        "replaceState",
+        "replaceState()",
+        "history.replaceState",
+        "history.replaceState()"
+      ],
+      "normalization": "trim",
+      "explanation": "replaceStateは現在項目の状態とURLを書き換えます。pushStateは新しい項目を追加します。メソッド名とhistory付きの表記を受理します。"
+    }
+  ]
+}
