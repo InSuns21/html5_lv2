@@ -1,0 +1,493 @@
+{
+  "id": "DAY-17",
+  "kind": "lesson",
+  "title": "History API・Location",
+  "status": "verified",
+  "scope": [
+    "2.2.5"
+  ],
+  "prerequisites": [
+    "DAY-15",
+    "DAY-16"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-17"
+    },
+    {
+      "id": "html-history",
+      "title": "WHATWG HTML — Navigation and session history APIs",
+      "url": "https://html.spec.whatwg.org/multipage/nav-history-apis.html",
+      "checked": "2026-12-17"
+    },
+    {
+      "id": "html-navigation",
+      "title": "WHATWG HTML — Browsing the web",
+      "url": "https://html.spec.whatwg.org/multipage/browsing-the-web.html",
+      "checked": "2026-12-17"
+    },
+    {
+      "id": "url",
+      "title": "WHATWG URL Standard",
+      "url": "https://url.spec.whatwg.org/",
+      "checked": "2026-12-17"
+    },
+    {
+      "id": "mdn-location",
+      "title": "MDN — Location",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Location",
+      "checked": "2026-12-17"
+    },
+    {
+      "id": "mdn-history",
+      "title": "MDN — Working with the History API",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/History_API/Working_with_the_History_API",
+      "checked": "2026-12-17"
+    },
+    {
+      "id": "mdn-pop",
+      "title": "MDN — popstate event",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/popstate_event",
+      "checked": "2026-12-17"
+    }
+  ],
+  "sections": [
+    {
+      "id": "DAY-17-s1",
+      "title": "現在のURLと履歴の役割を区別する",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "ブラウザの戻る・進むは、現在のURL文字列だけでは説明できません。Locationは現在の文書のURLを参照・変更するAPI、Historyはその閲覧環境のセッション履歴を操作するAPIです。履歴項目はURLだけでなく文書や状態データに関連づけられます。",
+          "scopeDetailIds": [
+            "2.2.5-history",
+            "2.2.5-location-parts"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html-history",
+            "mdn-history"
+          ]
+        },
+        {
+          "type": "diagram",
+          "text": "セッション履歴の模式図\n [A] ─ [B: 現在] ─ [C]\n  ↑ 戻る             進む ↑\n Location: 現在のBのURL\n History: 履歴項目と移動",
+          "alt": "現在の項目Bから過去や未来の項目へ移動できます。",
+          "scopeDetailIds": [
+            "2.2.5-history",
+            "2.2.5-location-parts"
+          ],
+          "sourceIds": [
+            "html-history",
+            "html-navigation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-17-s2",
+      "title": "LocationからURLの構成要素を読む",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "プロパティ",
+            "例（https://example.test:8443/items?q=7#top）"
+          ],
+          "rows": [
+            [
+              "href",
+              "URL全体"
+            ],
+            [
+              "protocol",
+              "https:"
+            ],
+            [
+              "host",
+              "example.test:8443"
+            ],
+            [
+              "hostname",
+              "example.test"
+            ],
+            [
+              "port",
+              "8443"
+            ],
+            [
+              "pathname",
+              "/items"
+            ],
+            [
+              "search",
+              "?q=7"
+            ],
+            [
+              "hash",
+              "#top"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.2.5-location-parts"
+          ],
+          "sourceIds": [
+            "html-history",
+            "url",
+            "mdn-location"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "const u = new URL('https://example.test:8443/items?q=7#top');\nfor (const key of ['href','protocol','host','hostname','port','pathname','search','hash'])\n  console.log(u[key]);",
+          "context": "独立したclassic script。URLオブジェクトによる文字列解析であり、ネットワーク通信やページ移動は発生しません。Locationにも対応するURL構成要素があります。",
+          "labId": "LAB-17",
+          "scopeDetailIds": [
+            "2.2.5-location-parts"
+          ],
+          "sourceIds": [
+            "url",
+            "mdn-location"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "予測結果は表の順です。hostはポートを含み得ますがhostnameにはポートを含みません。既定ポートはURLの正規化で省略されるためportが空文字になる場合があります。searchとhashは値がある場合、それぞれ?と#を含みます。",
+          "scopeDetailIds": [
+            "2.2.5-location-parts"
+          ],
+          "sourceIds": [
+            "url",
+            "mdn-location"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "console.log(location.pathname);\nconsole.log(location.hash);\nconsole.log(location.host === new URL(location.href).host);",
+          "context": "node fixtures/server.mjs をリポジトリ直下で実行し、専用タブで http://127.0.0.1:4180/#initial を開き、開発者ツールで各例を独立して実行します。教材本体では履歴を変更しません。",
+          "labId": "LAB-17",
+          "scopeDetailIds": [
+            "2.2.5-location-parts"
+          ],
+          "sourceIds": [
+            "mdn-location"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "この初期URLでの結果は /、#initial、true です。実際のlocationは現在の文書と結びつき、new URLで独立に作った値とは異なり、書き換えるとナビゲーションが起き得ます。",
+          "scopeDetailIds": [
+            "2.2.5-location-parts",
+            "2.2.5-location-nav"
+          ],
+          "sourceIds": [
+            "html-history",
+            "mdn-location"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-17-s3",
+      "title": "Locationで移動・置換・再読み込みを行う",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "操作",
+            "結果",
+            "履歴の扱い"
+          ],
+          "rows": [
+            [
+              "location.href = URL / assign(URL)",
+              "指定URLへナビゲーション",
+              "通常は新しい項目"
+            ],
+            [
+              "replace(URL)",
+              "指定URLへナビゲーション",
+              "現在項目を置換"
+            ],
+            [
+              "reload()",
+              "現在の文書を再読み込み",
+              "通常は新しい項目を追加しない"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.2.5-location-nav"
+          ],
+          "sourceIds": [
+            "html-history",
+            "html-navigation",
+            "mdn-location"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "location.assign('/frame');",
+          "context": "node fixtures/server.mjs をリポジトリ直下で実行し、専用タブで http://127.0.0.1:4180/#initial を開き、開発者ツールで各例を独立して実行します。教材本体では履歴を変更しません。 ここでは固定の同一オリジン/frameへ移動します。",
+          "labId": "LAB-17",
+          "scopeDetailIds": [
+            "2.2.5-location-nav"
+          ],
+          "sourceIds": [
+            "html-history"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "URLは/frameとなり、固定フレーム用文書が読み込まれます。通常のページ移動では戻る操作で直前の項目へ移動できます。ただし同一文書内のフラグメント変更や特殊な初期履歴などでは挙動が異なります。",
+          "scopeDetailIds": [
+            "2.2.5-location-nav"
+          ],
+          "sourceIds": [
+            "html-history",
+            "html-navigation"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "location.replace('/#replacement');",
+          "context": "前の例で移動した/frameの開発者ツールから続けて実行します。",
+          "labId": "LAB-17",
+          "scopeDetailIds": [
+            "2.2.5-location-nav"
+          ],
+          "sourceIds": [
+            "html-history"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "現在項目のURLは/#replacementとなり、/frameを置換します。この実験の履歴では戻ると/#initialへ移動でき、置換された/frameには戻りません。",
+          "scopeDetailIds": [
+            "2.2.5-history",
+            "2.2.5-location-nav"
+          ],
+          "sourceIds": [
+            "html-history",
+            "html-navigation"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "location.reload();",
+          "context": "専用タブの固定fixtureページで実行します。",
+          "labId": "LAB-17",
+          "scopeDetailIds": [
+            "2.2.5-location-nav"
+          ],
+          "sourceIds": [
+            "html-history"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "現在のページを再読み込みします。JavaScriptの一時変数などは再構築されます。キャッシュやネットワークの利用はブラウザの方針に従い、reloadが必ずキャッシュを無視するとはいえません。",
+          "scopeDetailIds": [
+            "2.2.5-location-nav"
+          ],
+          "sourceIds": [
+            "html-history",
+            "mdn-location"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-17-s4",
+      "title": "履歴項目を相対的に移動する",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "メンバー",
+            "役割"
+          ],
+          "rows": [
+            [
+              "history.length",
+              "現在の項目を含む履歴項目数"
+            ],
+            [
+              "history.back()",
+              "1つ戻る（go(-1)に相当）"
+            ],
+            [
+              "history.forward()",
+              "1つ進む（go(1)に相当）"
+            ],
+            [
+              "history.go(n)",
+              "相対n項目へ移動。0は現在ページの再読み込み"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.2.5-history"
+          ],
+          "sourceIds": [
+            "html-history"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "履歴数は現在のタブの経緯で変わるため、常に1から始まるとは限りません。移動先がなければ何も起きない場合があります。移動は非同期で、呼び出した直後のURLを移動後のURLとみなさないようにします。履歴を自由に一覧取得するAPIでもありません。",
+          "scopeDetailIds": [
+            "2.2.5-history"
+          ],
+          "sourceIds": [
+            "html-history"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-17-s5",
+      "title": "文書を再読み込みせずURLと状態を更新する",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "同じ文書で表示内容だけを切り替える場合、pushStateで新しい履歴項目を作り、replaceStateで現在の項目を更新できます。第1引数の状態データは保存用に複製され、第2引数は歴史的な未使用引数なので空文字を渡します。第3引数のURLは省略可能で、通常のHTTP(S)ページでは同一オリジンのURLを指定します。",
+          "scopeDetailIds": [
+            "2.2.5-state"
+          ],
+          "sourceIds": [
+            "html-history",
+            "mdn-history"
+          ]
+        },
+        {
+          "type": "diagram",
+          "text": "初期: [zero]\n pushState → [zero] [one: 現在]\n replaceState → [zero] [two: 現在]\n 文書は同じ。oneをtwoに置き換える。",
+          "alt": "pushは項目を追加し、replaceは現在項目を置換するため、この例の項目数増分は1のままです。",
+          "scopeDetailIds": [
+            "2.2.5-state",
+            "2.2.5-history"
+          ],
+          "sourceIds": [
+            "html-history",
+            "html-navigation"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "history.replaceState({step:0}, '', '#zero');\nconst before = history.length;\nconst originalDocument = document;\nconst state = {step:1};\nhistory.pushState(state, '', '#one');\nstate.step = 99;\nconsole.log(history.state.step);\nconsole.log(history.length - before);\nhistory.replaceState({step:2}, '', '#two');\nconsole.log(history.state.step);\nconsole.log(history.length - before);\nconsole.log(document === originalDocument);",
+          "context": "node fixtures/server.mjs をリポジトリ直下で実行し、専用タブで http://127.0.0.1:4180/#initial を開き、開発者ツールで各例を独立して実行します。教材本体では履歴を変更しません。 新規タブの現在項目が末尾であることを前提とします。",
+          "labId": "LAB-17",
+          "scopeDetailIds": [
+            "2.2.5-state",
+            "2.2.5-history"
+          ],
+          "sourceIds": [
+            "html-history"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "予測結果は1、1、2、1、trueです。元オブジェクトを書き換えても保存された状態の値は変わりません。pushStateで1項目増え、replaceStateでは増えず、Documentの参照は同じです。URLが変わってもその場で指定先のサーバーへ取得要求を行いません。後から再読み込みされる可能性はあるため、実サービスではそのURLに対応する配信も設計します。",
+          "scopeDetailIds": [
+            "2.2.5-state",
+            "2.2.5-history"
+          ],
+          "sourceIds": [
+            "html-history",
+            "mdn-history"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-17-s6",
+      "title": "popstateで履歴移動後の状態を復元する",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "pushStateやreplaceStateを呼ぶだけではpopstateイベントは発生しません。作成した履歴項目へ戻る・進むなどで移動すると、PopStateEvent.stateから移動先の状態を取得できます。イベントの発生はユーザー操作などの条件に依存する場合があるため、独立したタブで操作して観察します。",
+          "scopeDetailIds": [
+            "2.2.5-state",
+            "2.2.5-history"
+          ],
+          "sourceIds": [
+            "html-history",
+            "mdn-pop"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "history.replaceState({step:0}, '', '#zero');\nhistory.pushState({step:1}, '', '#one');\nhistory.pushState({step:2}, '', '#two');\nlet count = 0;\nfunction onPop(e) {\n  console.log(e.state.step + ':' + location.hash);\n  if (++count === 1) history.go(-1);\n  else if (count === 2) history.forward();\n  else window.removeEventListener('popstate', onPop);\n}\nwindow.addEventListener('popstate', onPop);\nhistory.back();",
+          "context": "node fixtures/server.mjs をリポジトリ直下で実行し、専用タブで http://127.0.0.1:4180/#initial を開き、開発者ツールで各例を独立して実行します。教材本体では履歴を変更しません。 先にページ内をクリックし、ユーザー操作を行ってから実行します。3回の履歴移動を待ちます。",
+          "labId": "LAB-17",
+          "scopeDetailIds": [
+            "2.2.5-state",
+            "2.2.5-history"
+          ],
+          "sourceIds": [
+            "html-history",
+            "mdn-pop"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "この条件で予測されるログは1:#one → 0:#zero → 1:#oneです。back、go(-1)、forwardの順に移動し、各popstateで移動先の状態とURLを読んでいます。実アプリケーションではpopstateのハンドラで表示内容を復元します。URLに応じた初期表示も別に必要です。",
+          "scopeDetailIds": [
+            "2.2.5-state",
+            "2.2.5-history"
+          ],
+          "sourceIds": [
+            "html-history",
+            "mdn-history",
+            "mdn-pop"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-17-s7",
+      "title": "例外と利用条件を確認する",
+      "blocks": [
+        {
+          "type": "code",
+          "language": "js",
+          "code": "try { history.pushState({}, '', 'https://example.invalid/'); }\ncatch (e) { console.log(e.name); }\ntry { history.pushState(() => {}, '', '#invalid'); }\ncatch (e) { console.log(e.name); }",
+          "context": "node fixtures/server.mjs をリポジトリ直下で実行し、専用タブで http://127.0.0.1:4180/#initial を開き、開発者ツールで各例を独立して実行します。教材本体では履歴を変更しません。",
+          "labId": "LAB-17",
+          "scopeDetailIds": [
+            "2.2.5-state"
+          ],
+          "sourceIds": [
+            "html-history"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "予測結果はSecurityErrorとDataCloneErrorです。別オリジンへのURL書換えや、保存用に複製できない関数を状態データとして渡すことはできません。状態サイズや呼出頻度にもブラウザ依存の制限があります。URLを変更するLocationと、同一文書の履歴項目を更新するHistoryを混同しないことが重要です。",
+          "scopeDetailIds": [
+            "2.2.5-state",
+            "2.2.5-location-nav"
+          ],
+          "sourceIds": [
+            "html-history",
+            "mdn-history"
+          ]
+        },
+        {
+          "type": "labLink",
+          "text": "LAB-17 History API・Locationの実験（別計画）",
+          "labId": "LAB-17"
+        }
+      ]
+    }
+  ]
+}
