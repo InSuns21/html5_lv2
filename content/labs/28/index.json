@@ -2,7 +2,7 @@
   "id": "LAB-28",
   "kind": "lab",
   "title": "WebSocket",
-  "status": "draft",
+  "status": "verified",
   "scope": [
     "2.6.1"
   ],
@@ -47,7 +47,8 @@
       ],
       "test": {
         "method": "Nodeでループバック・固定経路・Host/Origin・メッセージ制限・構文を検証し、Chromiumで実際の接続状態、送受信、切断、例外、初期化、表示を検証します。",
-        "status": "pending"
+        "status": "passed",
+        "evidence": "初回CI Content validation 50249428251 / Browser shell 50249428310 成功。Nodeで固定経路・Host/Origin・許可データ・サイズ制限、Chromiumで正常・拒否接続、実バイナリ、切断例外、初期化、360/1280px幅を確認。公開用読解表示・講義リンクは最終CIで確認します。"
       },
       "id": "LAB-28-lifecycle",
       "title": "接続・送信・正常切断",
@@ -91,7 +92,8 @@
       ],
       "test": {
         "method": "Nodeでループバック・固定経路・Host/Origin・メッセージ制限・構文を検証し、Chromiumで実際の接続状態、送受信、切断、例外、初期化、表示を検証します。",
-        "status": "pending"
+        "status": "passed",
+        "evidence": "初回CI Content validation 50249428251 / Browser shell 50249428310 成功。Nodeで固定経路・Host/Origin・許可データ・サイズ制限、Chromiumで正常・拒否接続、実バイナリ、切断例外、初期化、360/1280px幅を確認。公開用読解表示・講義リンクは最終CIで確認します。"
       },
       "id": "LAB-28-binary",
       "title": "受信形式・例外・再初期化",
