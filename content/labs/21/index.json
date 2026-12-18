@@ -1,0 +1,168 @@
+{
+  "id": "LAB-21",
+  "kind": "lab",
+  "title": "SVG・requestAnimationFrame",
+  "status": "verified",
+  "scope": [
+    "2.3.2",
+    "2.3.3"
+  ],
+  "prerequisites": [
+    "DAY-21"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "svg-structure",
+      "title": "W3C SVG 2 — Document Structure",
+      "url": "https://www.w3.org/TR/SVG2/struct.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "svg-coords",
+      "title": "W3C SVG 2 — Coordinate Systems, Transformations and Units",
+      "url": "https://www.w3.org/TR/SVG2/coords.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "namespace",
+      "title": "MDN — Document.createElementNS()",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Document/createElementNS",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "frames",
+      "title": "WHATWG HTML — Animation frames",
+      "url": "https://html.spec.whatwg.org/multipage/imagebitmap-and-animations.html#animation-frames",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "mdn-raf",
+      "title": "MDN — Window.requestAnimationFrame()",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame",
+      "checked": "2026-12-18"
+    }
+  ],
+  "examples": [
+    {
+      "id": "LAB-21-svg",
+      "title": "図形の同一性・名前空間・座標系",
+      "mode": "iframe",
+      "source": {
+        "html": "svg.html",
+        "js": "svg.js"
+      },
+      "context": "隔離iframe内の固定classic script（strict mode）。外部通信・親ページへのアクセスなし。表示中のiframeで実行します。viewBoxは80×40、表示は初期160×80 CSS pxです。矩形にはstrokeやCSS変換を指定しません。",
+      "requirements": [
+        "矩形の幅がユーザー座標で20、CSSピクセルで40になる理由を予測します。",
+        "xを40にして更新し、同一のDOM要素が移動することを確認します。",
+        "表示倍率を1倍にし、getBBoxの幅は変わらず表示幅だけが変わることを確認します。"
+      ],
+      "reset": "初期化でiframeとログを破棄し、再実行で初期入力・図形・予約状態に戻ります。",
+      "sourceRefs": [
+        "official-v25",
+        "svg-structure",
+        "svg-coords",
+        "namespace"
+      ],
+      "expected": {
+        "logLines": [
+          "log: \"svg\" true true 10 20 40"
+        ],
+        "reason": "SVGの属性を変更しても要素自体は同一です。createElementNSでSVG名前空間の円を作ります。viewBoxから表示領域への倍率が2なら矩形の20ユーザー単位は40 CSS pxになります。",
+        "alternatives": {
+          "move": [
+            "log: \"svg\" true true 40 20 40"
+          ],
+          "oneToOne": [
+            "log: \"svg\" true true 40 20 20"
+          ]
+        }
+      },
+      "test": {
+        "method": "Node固定ソース契約・構文とChromium隔離iframe上の操作・実測・初期化を検証。",
+        "status": "passed",
+        "evidence": "tests/lab-21.test.mjs と tests/browser/lab-21.spec.mjs のCI成功をマージ条件とする。"
+      }
+    },
+    {
+      "id": "LAB-21-time",
+      "title": "経過時間に基づくアニメーション",
+      "mode": "iframe",
+      "source": {
+        "html": "time.html",
+        "js": "time.js"
+      },
+      "context": "隔離iframe内の固定classic script（strict mode）。外部通信・親ページへのアクセスなし。表示中のiframeで実行します。最初のrAF時刻を原点とし、100ユーザー単位/秒で移動します。フレーム間隔や回数は固定しません。非表示状態では遅延・停止することがあります。",
+      "requirements": [
+        "20単位の移動に必要な最小経過時間と最後のcxを予測します。",
+        "完了後に40を選び、移動開始を押して終点と最小経過時間の判定を比較します。",
+        "更新間隔が変わっても終点は同じであり、固定の完了時刻は保証されないことを説明します。"
+      ],
+      "reset": "初期化でiframeとログを破棄し、再実行で初期入力・図形・予約状態に戻ります。",
+      "sourceRefs": [
+        "official-v25",
+        "frames",
+        "mdn-raf"
+      ],
+      "expected": {
+        "logLines": [
+          "log: \"motion\" 20 30 true"
+        ],
+        "reason": "移動量は時刻差×速度で求め、Math.minで距離を上限とします。20単位は200ms以上、40単位は400ms以上を必要とします。",
+        "alternatives": {
+          "longer": [
+            "log: \"motion\" 40 50 true"
+          ]
+        }
+      },
+      "test": {
+        "method": "Node固定ソース契約・構文とChromium隔離iframe上の操作・実測・初期化を検証。",
+        "status": "passed",
+        "evidence": "tests/lab-21.test.mjs と tests/browser/lab-21.spec.mjs のCI成功をマージ条件とする。"
+      }
+    },
+    {
+      "id": "LAB-21-cancel",
+      "title": "一度限りの予約と次回予約の取消",
+      "mode": "iframe",
+      "source": {
+        "html": "cancel.html",
+        "js": "cancel.js"
+      },
+      "context": "隔離iframe内の固定classic script（strict mode）。外部通信・親ページへのアクセスなし。表示中のiframeで実行します。予約の有無を次の描画更新の観測用コールバックで確認します。タイマーの秒数や予約IDの数値には依存しません。",
+      "requirements": [
+        "取消を選択した場合のcountを予測します。",
+        "チェックを外して実行し、次回コールバックが実行されるとcountが2になることを確認します。",
+        "既に実行された最初のコールバックは取消によって元に戻らないことを確認します。"
+      ],
+      "reset": "初期化でiframeとログを破棄し、再実行で初期入力・図形・予約状態に戻ります。",
+      "sourceRefs": [
+        "official-v25",
+        "frames",
+        "mdn-raf"
+      ],
+      "expected": {
+        "logLines": [
+          "log: \"cancel\" true 1"
+        ],
+        "reason": "rAFは一度限りの予約です。最初のコールバックは既に実行され、次の予約のみ取り消されます。観測用の予約は別IDなので実行されます。",
+        "alternatives": {
+          "notCancelled": [
+            "log: \"cancel\" false 2"
+          ]
+        }
+      },
+      "test": {
+        "method": "Node固定ソース契約・構文とChromium隔離iframe上の操作・実測・初期化を検証。",
+        "status": "passed",
+        "evidence": "tests/lab-21.test.mjs と tests/browser/lab-21.spec.mjs のCI成功をマージ条件とする。"
+      }
+    }
+  ]
+}
