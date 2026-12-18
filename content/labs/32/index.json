@@ -2,7 +2,7 @@
   "id": "LAB-32",
   "kind": "lab",
   "title": "計測・可視性",
-  "status": "draft",
+  "status": "verified",
   "scope": [
     "2.8.2",
     "2.8.4",
@@ -70,7 +70,8 @@
       "reset": "初期化（再読み込み）で更新・表示・画像読み込み状態をリセットします。更新を停止してタブを閉じ、Ctrl+Cでサーバーを停止します。",
       "test": {
         "method": "Nodeで構文・固定経路・通信遮断、Chromiumで実APIと表示・隔離を検証します。",
-        "status": "pending"
+        "status": "passed",
+        "evidence": "2026-12-18: Content validation 50272837217（Node 665/665、失敗0）、Browser shell 50272837214（Chromium 199/199）。ローカル実API・計算・画像ロード・状態通知ハンドラー・停止・初期化・幅360/1280px・通信隔離を検証。実際のタブ切替は手動手順として残し、合成イベントと区別。"
       },
       "id": "LAB-32-clock-visibility",
       "title": "操作・計算時間と可視状態",
@@ -108,7 +109,8 @@
       "reset": "初期化（再読み込み）で更新・表示・画像読み込み状態をリセットします。更新を停止してタブを閉じ、Ctrl+Cでサーバーを停止します。",
       "test": {
         "method": "Nodeで構文・固定経路・通信遮断、Chromiumで実APIと表示・隔離を検証します。",
-        "status": "pending"
+        "status": "passed",
+        "evidence": "2026-12-18: Content validation 50272837217（Node 665/665、失敗0）、Browser shell 50272837214（Chromium 199/199）。ローカル実API・計算・画像ロード・状態通知ハンドラー・停止・初期化・幅360/1280px・通信隔離を検証。実際のタブ切替は手動手順として残し、合成イベントと区別。"
       },
       "id": "LAB-32-navigation-resource",
       "title": "主文書と画像の読み込み時間",
