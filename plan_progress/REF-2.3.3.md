@@ -1,6 +1,8 @@
 # REF-2.3.3 フレーム制御
 
-状態: 未着手
+状態: 着手中
+担当: ChatGPT
+着手: 2026-12-19 05:36 JST
 成果物: `content/reference/2.3.3.json`
 依存: INFRA-SCHEMA
 対象: 2.3.3
