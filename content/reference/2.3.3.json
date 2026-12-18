@@ -1,0 +1,328 @@
+{
+  "id": "REF-2.3.3",
+  "kind": "reference",
+  "title": "フレーム制御（requestAnimationFrame）",
+  "status": "verified",
+  "scope": [
+    "2.3.3"
+  ],
+  "prerequisites": [
+    "DAY-21"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "frames",
+      "title": "WHATWG HTML — Animation frames",
+      "url": "https://html.spec.whatwg.org/multipage/imagebitmap-and-animations.html#animation-frames",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "timers",
+      "title": "WHATWG HTML — Timers",
+      "url": "https://html.spec.whatwg.org/multipage/timers-and-user-prompts.html#timers",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "mdn",
+      "title": "MDN — Window.requestAnimationFrame()",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame",
+      "checked": "2026-12-19"
+    }
+  ],
+  "sections": [
+    {
+      "id": "REF-2.3.3-s1",
+      "title": "画面の更新に合わせる",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "requestAnimationFrame（rAF）は、ブラウザが描画を更新する機会に合わせてJavaScriptコールバックを予約するAPIです。更新ごとに表示位置・色・図形を計算する処理に適しています。公式範囲はタイマーとの差、リフレッシュレート、予約と取り消しです。",
+          "scopeDetailIds": [
+            "2.3.3-frame"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "frames",
+            "mdn"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "比較",
+            "requestAnimationFrame",
+            "setInterval"
+          ],
+          "rows": [
+            [
+              "予約",
+              "1回。継続には再予約",
+              "解除されるまで繰り返し"
+            ],
+            [
+              "契機",
+              "描画更新の機会",
+              "指定した時間間隔を基準とするタイマー"
+            ],
+            [
+              "解除",
+              "cancelAnimationFrame(id)",
+              "clearInterval(id)"
+            ],
+            [
+              "間隔",
+              "リフレッシュレート・負荷・ページ状態に依存",
+              "指定値での実行は保証されない"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.3.3-frame",
+            "2.3.3-cancel"
+          ],
+          "sourceIds": [
+            "frames",
+            "timers",
+            "mdn"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "60Hzの画面では更新間隔の目安は1000/60 ≒ 16.7ms、120Hzでは約8.3msです。処理が長ければ更新の機会を逃す場合があります。rAFは60回/秒を保証せず、バックグラウンド文書では一時停止や抑制される場合もあります。",
+          "scopeDetailIds": [
+            "2.3.3-frame"
+          ],
+          "sourceIds": [
+            "frames",
+            "mdn"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REF-2.3.3-s2",
+      "title": "予約・コールバック・取り消しの契約",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "API・型",
+            "入力",
+            "出力・意味"
+          ],
+          "rows": [
+            [
+              "requestAnimationFrame(callback)",
+              "FrameRequestCallback型の関数",
+              "予約ID（unsigned long、JSのnumber）"
+            ],
+            [
+              "FrameRequestCallback(time)",
+              "DOMHighResTimeStamp（ms）",
+              "戻り値は利用されない"
+            ],
+            [
+              "cancelAnimationFrame(id)",
+              "同じ提供元の未実行の予約ID",
+              "undefined。指定予約を取り消す"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.3.3-frame",
+            "2.3.3-cancel"
+          ],
+          "sourceIds": [
+            "frames",
+            "mdn"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "予約IDは経過時間やフレーム番号ではありません。0を無効IDと決めつけず、未予約状態にはnullなどを使います。実行済みまたは存在しないIDの取り消しは、通常のWindowでは予約を追加したり効果を元に戻したりしません。対応していないAnimationFrameProviderではNotSupportedErrorが規定されますが、Windowは対応対象です。",
+          "scopeDetailIds": [
+            "2.3.3-frame",
+            "2.3.3-cancel"
+          ],
+          "sourceIds": [
+            "frames",
+            "mdn"
+          ]
+        },
+        {
+          "type": "diagram",
+          "text": "予約 → 次の更新機会 → 1回実行 → 必要なら新たに予約\n  └ 未実行のうちに取消 → 実行しない",
+          "alt": "予約を取り消すには実行前にIDを指定し、連続処理には再予約します。",
+          "scopeDetailIds": [
+            "2.3.3-frame",
+            "2.3.3-cancel"
+          ],
+          "sourceIds": [
+            "frames",
+            "mdn"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "同一の描画更新で実行されるコールバックには同じタイムスタンプが渡されます。コールバック内で次回を予約しても、その更新の実行対象には追加されません。",
+          "scopeDetailIds": [
+            "2.3.3-frame"
+          ],
+          "sourceIds": [
+            "frames",
+            "mdn"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REF-2.3.3-s3",
+      "title": "実ブラウザで予約と取消を観測する",
+      "blocks": [
+        {
+          "type": "code",
+          "language": "js",
+          "code": "(async () => {\n  let count = 0;\n  let firstTime;\n  const skipped = requestAnimationFrame(() => { count += 100; });\n  console.log(cancelAnimationFrame(skipped) === undefined);\n  await new Promise(resolve => {\n    requestAnimationFrame(time => {\n      count++;\n      firstTime = time;\n    });\n    requestAnimationFrame(time => {\n      console.log(firstTime === time);\n      requestAnimationFrame(nextTime => {\n        count++;\n        console.log(count, Number.isFinite(nextTime), nextTime >= time);\n        resolve();\n      });\n    });\n  });\n})();",
+          "context": "独立した表示中のブラウザ文書で実行します。非表示状態ではフレームが来ず完了まで待つことがあります。",
+          "labId": "LAB-21",
+          "scopeDetailIds": [
+            "2.3.3-frame",
+            "2.3.3-cancel"
+          ],
+          "sourceIds": [
+            "frames",
+            "mdn"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "出力順",
+            "値・理由"
+          ],
+          "rows": [
+            [
+              "1",
+              "true：cancelAnimationFrameの戻り値はundefined"
+            ],
+            [
+              "2",
+              "true：同じ更新機会のコールバック時刻が等しい"
+            ],
+            [
+              "3",
+              "2 true true：取消対象は呼ばれず、次回の時刻は有限かつ前回以上"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.3.3-frame",
+            "2.3.3-cancel"
+          ],
+          "sourceIds": [
+            "frames",
+            "mdn"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "3行目までの実時間や更新間隔は固定しません。実行済みコールバックの作用をキャンセルすることはできません。継続処理を止めるには、再予約するたびに最新のIDを保存し、停止時にそのIDを取り消します。",
+          "scopeDetailIds": [
+            "2.3.3-frame",
+            "2.3.3-cancel"
+          ],
+          "sourceIds": [
+            "frames",
+            "mdn"
+          ]
+        },
+        {
+          "type": "labLink",
+          "labId": "LAB-21",
+          "text": "LAB-21：SVG・Canvas・アニメーションの実験"
+        }
+      ]
+    },
+    {
+      "id": "REF-2.3.3-s4",
+      "title": "時刻差から描画位置を計算する",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "1フレームごとに同じ距離を移動させると、更新頻度に応じて速度が変わります。一定速度を表すには開始タイムスタンプとの差（ミリ秒）を秒へ換算し、速度を掛けます。",
+          "scopeDetailIds": [
+            "2.3.3-frame"
+          ],
+          "sourceIds": [
+            "frames",
+            "mdn"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "更新頻度（毎回実行できる仮定）",
+            "1回2pxの移動速度"
+          ],
+          "rows": [
+            [
+              "60Hz",
+              "120px/s"
+            ],
+            [
+              "120Hz",
+              "240px/s"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.3.3-frame"
+          ],
+          "sourceIds": [
+            "frames",
+            "mdn"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "(() => {\n  const speed = 120; // px/s\n  const start = 1000;\n  for (const time of [1000, 1250, 1500, 2000, 2300]) {\n    const x = Math.min(120, speed * (time - start) / 1000);\n    console.log(x);\n  }\n})();",
+          "context": "固定タイムスタンプを用いた算術例です。実際のフレーム間隔や画面描画の実測ではありません。",
+          "labId": "LAB-21",
+          "scopeDetailIds": [
+            "2.3.3-frame"
+          ],
+          "sourceIds": [
+            "frames",
+            "mdn"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "固定例の出力は0、30、60、120、120です。Math.minで終点を超えないようにします。実際にはコールバックで同じ式を使ってtransformやSVG属性、Canvasの描画座標を更新し、終点に達したら再予約を止めます。",
+          "scopeDetailIds": [
+            "2.3.3-frame"
+          ],
+          "sourceIds": [
+            "frames",
+            "mdn"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "停止・再開を実装するときは、休止中の経過時間を含めるか除外するかを要件で決めます。Canvasでは前フレームの描画を消すなどの処理も必要になる場合があります。rAFは描画の予約であり、図形の消去や移動を自動で行うAPIではありません。",
+          "scopeDetailIds": [
+            "2.3.3-frame",
+            "2.3.3-cancel"
+          ],
+          "sourceIds": [
+            "frames",
+            "mdn"
+          ]
+        }
+      ]
+    }
+  ]
+}
