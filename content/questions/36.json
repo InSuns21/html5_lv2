@@ -861,8 +861,7 @@
       ],
       "acceptedAnswers": [
         "close",
-        "close()",
-        "EventSource.close()"
+        "close()"
       ],
       "normalization": "trim",
       "explanation": "EventSourceインスタンスのclose()です。接続を閉じ再接続を停止します。前後空白と括弧の有無を許容します。"
@@ -1162,7 +1161,7 @@
     {
       "id": "QUIZ-36-q28",
       "kind": "single",
-      "stem": "HTTPSのページがHTTPの外部JavaScriptを読み込もうとしています。通常の安全設定ではどのように扱われますか。",
+      "stem": "HTTPSのページが通常の非信頼HTTPオリジン（localhostなどの例外ではない）から外部JavaScriptを読み込もうとしています。CSPによるアップグレードや明示的な上書き設定がない場合、どのように扱われますか。",
       "scope": [
         "2.9.2"
       ],
