@@ -1,6 +1,7 @@
 # QUIZ-01 診断・HTML/CSSとブラウザの前提
 
-状態: 未着手
+状態: 実装中
+着手: 2026-12-18 21:18 JST（ChatGPT）
 成果物: `content/questions/01.json`
 依存: INFRA-SCHEMA
 対象: 横断/総合
