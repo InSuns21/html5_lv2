@@ -1,6 +1,8 @@
 # LAB-32 計測・可視性
 
-状態: 未着手
+状態: 作業中
+担当: ChatGPT
+着手: 2026-12-18 19:04 JST
 成果物: `content/labs/32/`
 依存: INFRA-SCHEMA, INFRA-PLAYGROUND, INFRA-FIXTURES
 対象: 2.8.2, 2.8.4, 2.8.5
