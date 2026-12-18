@@ -1,0 +1,195 @@
+{
+  "id": "LAB-26",
+  "kind": "lab",
+  "title": "ArrayBuffer・TypedArray・DataView",
+  "status": "draft",
+  "scope": [
+    "2.5.4"
+  ],
+  "prerequisites": [
+    "DAY-26"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "ecma-structured",
+      "title": "ECMA-262 — Structured Data",
+      "url": "https://tc39.es/ecma262/2026/multipage/structured-data.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "ecma-indexed",
+      "title": "ECMA-262 — Indexed Collections",
+      "url": "https://tc39.es/ecma262/2026/multipage/indexed-collections.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "file-api",
+      "title": "W3C File API",
+      "url": "https://w3c.github.io/FileAPI/",
+      "checked": "2026-12-18"
+    }
+  ],
+  "examples": [
+    {
+      "id": "LAB-26-views",
+      "title": "共有ビューとコピーを区別する",
+      "context": "新しいclassic Workerのstrict scriptです。固定長ArrayBufferを使用します。",
+      "requirements": [
+        "変更前に共有される領域を予測します。",
+        "const copy = bytes.slice(1, 3); を const copy = bytes.subarray(1, 3); に変更し、元のbytesとcopyがどう変わるか観察します。"
+      ],
+      "sourceRefs": [
+        "ecma-structured",
+        "ecma-indexed"
+      ],
+      "expected": {
+        "logLines": [
+          "log: \"bytes\" \"10,9,30,40\"",
+          "log: \"shared\" \"9,30\" true",
+          "log: \"copy\" \"20,8\" false",
+          "log: \"length\" 2 2 1"
+        ],
+        "reason": "subarrayは同じバッファを参照し、sliceは要素をコピーします。copyをsubarrayに変更すると二つの部分ビューの変更が元配列と相互に反映されます。Uint8Arrayは1要素1バイトなのでlengthとbyteLengthが一致しますが、他の型では一般に一致しません。",
+        "alternatives": {
+          "sharedCopy": [
+            "log: \"bytes\" \"10,9,8,40\"",
+            "log: \"shared\" \"9,8\" true",
+            "log: \"copy\" \"9,8\" true",
+            "log: \"length\" 2 2 1"
+          ]
+        }
+      },
+      "mode": "worker",
+      "reset": "停止または初期化で隔離Workerを破棄します。初期化でソースとログが元に戻り、実行ごとに独立したWorkerを作成します。",
+      "source": {
+        "js": "views.js"
+      },
+      "test": {
+        "method": "Nodeの固定・編集ソース出力とChromiumの実際の隔離Worker UI、停止・初期化・公開読解UIを検証。",
+        "status": "pending"
+      }
+    },
+    {
+      "id": "LAB-26-endian",
+      "title": "同じバイト列を異なるバイト順で読む",
+      "context": "新しいclassic Workerのstrict scriptです。DataViewにバイト順を明示して、実装固有のエンディアンに依存しない結果を観察します。",
+      "requirements": [
+        "0x01, 0x02をリトルエンディアンで解釈した値を予測します。",
+        "const little = true; を const little = false; に変更し、読み取り値と書き込み後のバイト列を比較します。"
+      ],
+      "sourceRefs": [
+        "ecma-structured",
+        "ecma-indexed"
+      ],
+      "expected": {
+        "logLines": [
+          "log: \"read\" 513",
+          "log: \"bytes\" \"1,52,18,0\"",
+          "log: \"boundary\" \"RangeError\"",
+          "log: \"alignment\" \"RangeError\""
+        ],
+        "reason": "trueでは下位バイトを先に、falseでは上位バイトを先に解釈します。DataViewは非整列位置からアクセスできますが、ビューの範囲を越えるとRangeErrorです。Uint16ArrayのbyteOffsetには2の倍数が必要です。",
+        "alternatives": {
+          "bigEndian": [
+            "log: \"read\" 258",
+            "log: \"bytes\" \"1,18,52,0\"",
+            "log: \"boundary\" \"RangeError\"",
+            "log: \"alignment\" \"RangeError\""
+          ]
+        }
+      },
+      "mode": "worker",
+      "reset": "停止または初期化で隔離Workerを破棄します。初期化でソースとログが元に戻り、実行ごとに独立したWorkerを作成します。",
+      "source": {
+        "js": "endian.js"
+      },
+      "test": {
+        "method": "Nodeの固定・編集ソース出力とChromiumの実際の隔離Worker UI、停止・初期化・公開読解UIを検証。",
+        "status": "pending"
+      }
+    },
+    {
+      "id": "LAB-26-convert",
+      "title": "整数型の変換とクランプの違い",
+      "context": "新しいclassic Workerのstrict scriptです。Numberを8ビット整数型に変換します。",
+      "requirements": [
+        "-1、256、2.5、3.5の各変換結果を予測します。",
+        "入力を [0, 255, 1.5, 2.5] に変更し、中間の丸め方を比較します。"
+      ],
+      "sourceRefs": [
+        "ecma-structured",
+        "ecma-indexed"
+      ],
+      "expected": {
+        "logLines": [
+          "log: \"uint8\" \"255,0,2,3\"",
+          "log: \"clamped\" \"0,255,2,4\"",
+          "log: \"int8\" \"-1,0,2,3\""
+        ],
+        "reason": "通常の8ビット整数型は小数部を切り捨て、256を法として値を変換します。Int8Arrayでは128以上のビットパターンは負の値として解釈します。Uint8ClampedArrayは0〜255に制限し、ちょうど中間なら偶数に丸めます。",
+        "alternatives": {
+          "ties": [
+            "log: \"uint8\" \"0,255,1,2\"",
+            "log: \"clamped\" \"0,255,2,2\"",
+            "log: \"int8\" \"0,-1,1,2\""
+          ]
+        }
+      },
+      "mode": "worker",
+      "reset": "停止または初期化で隔離Workerを破棄します。初期化でソースとログが元に戻り、実行ごとに独立したWorkerを作成します。",
+      "source": {
+        "js": "convert.js"
+      },
+      "test": {
+        "method": "Nodeの固定・編集ソース出力とChromiumの実際の隔離Worker UI、停止・初期化・公開読解UIを検証。",
+        "status": "pending"
+      }
+    },
+    {
+      "id": "LAB-26-blob",
+      "title": "Blobは元のバイト列の変更に追従しない",
+      "context": "新しいclassic Workerのstrict scriptです。合成Blobだけを使用します。隔離環境ではfetchによるBlob URL参照は試さず、URLの生成・解除とBlob本体の読取を分けて観察します。",
+      "requirements": [
+        "Blobを生成した後で元のTypedArrayを書き換えると、Blobのテキストが変化するか予測します。",
+        "bytes.subarray(1) を bytes.subarray(0) に変更し、サイズとテキストを比較します。",
+        "URLの具体的な文字列は環境依存です。生成したURLはfinallyで解放し、Blob本体を再度読みます。"
+      ],
+      "sourceRefs": [
+        "file-api",
+        "ecma-indexed"
+      ],
+      "expected": {
+        "logLines": [
+          "log: \"blob\" 2 \"BC\"",
+          "log: \"bytes\" \"65,90,67\"",
+          "log: \"url\" true",
+          "log: \"after revoke\" \"BC\""
+        ],
+        "reason": "Blobの生成時に指定ビューのバイト列がコピーされ、後の配列の変更に追従しません。Blob URLはBlobへの参照であり、解除後もBlobオブジェクトそのものは読み取れます。URLの再取得が失敗することの実測は通常のブラウザページを使用するDAY-26の回帰テストで確認します。",
+        "alternatives": {
+          "whole": [
+            "log: \"blob\" 3 \"ABC\"",
+            "log: \"bytes\" \"65,90,67\"",
+            "log: \"url\" true",
+            "log: \"after revoke\" \"ABC\""
+          ]
+        }
+      },
+      "mode": "worker",
+      "reset": "停止または初期化で隔離Workerを破棄します。初期化でソースとログが元に戻り、実行ごとに独立したWorkerを作成します。",
+      "source": {
+        "js": "blob.js"
+      },
+      "test": {
+        "method": "Nodeの固定・編集ソース出力とChromiumの実際の隔離Worker UI、停止・初期化・公開読解UIを検証。",
+        "status": "pending"
+      }
+    }
+  ]
+}

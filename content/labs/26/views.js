@@ -1,0 +1,10 @@
+"use strict";
+const bytes = new Uint8Array([10, 20, 30, 40]);
+const shared = bytes.subarray(1, 3);
+const copy = bytes.slice(1, 3);
+shared[0] = 9;
+copy[1] = 8;
+console.log("bytes", bytes.join(","));
+console.log("shared", shared.join(","), shared.buffer === bytes.buffer);
+console.log("copy", copy.join(","), copy.buffer === bytes.buffer);
+console.log("length", shared.length, shared.byteLength, shared.byteOffset);
