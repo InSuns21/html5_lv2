@@ -1,0 +1,612 @@
+{
+  "id": "QUIZ-27",
+  "kind": "quiz",
+  "title": "XMLHttpRequest・HTTP",
+  "status": "verified",
+  "scope": [
+    "2.6.2",
+    "2.9.1"
+  ],
+  "prerequisites": [
+    "DAY-27"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "xhr-spec",
+      "title": "WHATWG XMLHttpRequest Standard",
+      "url": "https://xhr.spec.whatwg.org/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "fetch-spec",
+      "title": "WHATWG Fetch Standard",
+      "url": "https://fetch.spec.whatwg.org/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "http-cache",
+      "title": "RFC 9111 — HTTP Caching",
+      "url": "https://www.rfc-editor.org/rfc/rfc9111.html",
+      "checked": "2026-12-18"
+    }
+  ],
+  "questions": [
+    {
+      "id": "QUIZ-27-q01",
+      "kind": "multiple",
+      "stem": "非同期XMLHttpRequestの要求について正しいものをすべて選んでください。",
+      "scope": [
+        "2.6.2"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "xhr-spec"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "open()の後、send()の前にsetRequestHeader()で要求ヘッダーを設定できる。"
+        },
+        {
+          "id": "b",
+          "text": "open()を呼ぶとHTTP応答の受信が完了する。"
+        },
+        {
+          "id": "c",
+          "text": "GETでsend()の引数に渡した本文は送信されない。"
+        },
+        {
+          "id": "d",
+          "text": "同名のヘッダーを2回設定すると必ず後の値だけになる。"
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "rationales": {
+        "a": "openで要求を初期化した後にヘッダーを設定します。",
+        "b": "openは初期化であり送信・応答完了ではありません。",
+        "c": "GET・HEADの場合、sendの本文は無視されます。",
+        "d": "設定可能な同名ヘッダーの値は結合されます。"
+      }
+    },
+    {
+      "id": "QUIZ-27-q02",
+      "kind": "code",
+      "stem": "通信を開始する前の状態について、ログはどれですか。",
+      "scope": [
+        "2.6.2"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "xhr-spec"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "0 → 1 0"
+        },
+        {
+          "id": "b",
+          "text": "0 → 2 200"
+        },
+        {
+          "id": "c",
+          "text": "1 → 4 200"
+        },
+        {
+          "id": "d",
+          "text": "0 → 0 0"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "生成直後はUNSENT、open後はOPENEDでstatusは0です。",
+        "b": "openだけでは応答ヘッダーを受信しません。",
+        "c": "生成直後は1ではなく、応答受信も完了していません。",
+        "d": "openは状態を1に変更します。"
+      },
+      "code": "(() => {\n  const x = new XMLHttpRequest();\n  console.log(x.readyState);\n  x.open('GET', '/api/json');\n  console.log(x.readyState, x.status);\n})();",
+      "context": "専用ローカル通信fixture（npm run fixtures、http://127.0.0.1:4180/）のブラウザclassic scriptで独立に実行します。合成データだけを使用し、非同期処理は完了まで待ちます。公開隔離エディターではネットワーク通信を許可していません。",
+      "testId": "LAB-27"
+    },
+    {
+      "id": "QUIZ-27-q03",
+      "kind": "single",
+      "stem": "readyStateとHTTPステータスの関係について正しい説明はどれですか。",
+      "scope": [
+        "2.6.2"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "xhr-spec"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "readyStateが4なら必ずHTTP 200である。"
+        },
+        {
+          "id": "b",
+          "text": "statusが0ならHTTP 204の別名である。"
+        },
+        {
+          "id": "c",
+          "text": "readyStateは通信状態、statusはHTTP結果を表し、別々に判断する。"
+        },
+        {
+          "id": "d",
+          "text": "statusTextは常に英語の成功理由句を返す。"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "DONEはネットワークエラーでも到達し得ます。",
+        "b": "0は未受信やネットワークエラーなどを示し、204とは異なります。",
+        "c": "HTTP結果とライフサイクルは独立した概念です。",
+        "d": "HTTP/2などでは理由句がない場合があります。"
+      }
+    },
+    {
+      "id": "QUIZ-27-q04",
+      "kind": "code",
+      "stem": "サーバーは固定のHTTP 404応答を返します。ログはどれですか。",
+      "scope": [
+        "2.6.2"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "xhr-spec"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "error 0"
+        },
+        {
+          "id": "b",
+          "text": "load 404"
+        },
+        {
+          "id": "c",
+          "text": "error 404"
+        },
+        {
+          "id": "d",
+          "text": "load 200"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "HTTP応答が受信できるため通常errorにはなりません。",
+        "b": "HTTPエラー応答も受信できればloadが発生し、statusは404です。",
+        "c": "404自体は通信レベルの失敗ではありません。",
+        "d": "サーバーは404を返す設定です。"
+      },
+      "code": "(async () => {\n  const x = new XMLHttpRequest();\n  x.open('GET', '/api/status/404');\n  const end = new Promise(resolve => {\n    x.onload = () => resolve('load');\n    x.onerror = () => resolve('error');\n  });\n  x.send();\n  console.log(await end, x.status);\n})();",
+      "context": "専用ローカル通信fixture（npm run fixtures、http://127.0.0.1:4180/）のブラウザclassic scriptで独立に実行します。合成データだけを使用し、非同期処理は完了まで待ちます。公開隔離エディターではネットワーク通信を許可していません。",
+      "testId": "LAB-27"
+    },
+    {
+      "id": "QUIZ-27-q05",
+      "kind": "multiple",
+      "stem": "応答形式について正しいものをすべて選んでください。",
+      "scope": [
+        "2.6.2"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "xhr-spec"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "responseType='json'のresponseは解析済みのJSON値を返す。"
+        },
+        {
+          "id": "b",
+          "text": "responseType='arraybuffer'のresponseはバイト列を表すArrayBufferになる。"
+        },
+        {
+          "id": "c",
+          "text": "responseType='blob'でもresponseTextで常に文字列を取得できる。"
+        },
+        {
+          "id": "d",
+          "text": "overrideMimeType()はサーバーが送ったContent-Typeヘッダー自体を書き換える。"
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "rationales": {
+        "a": "JSON解析できなければnullになる場合があります。",
+        "b": "バイナリの取得に利用できます。",
+        "c": "responseTextは空文字列またはtextのresponseTypeで利用します。",
+        "d": "本文の解釈を上書きするもので、受信ヘッダーを変更しません。"
+      }
+    },
+    {
+      "id": "QUIZ-27-q06",
+      "kind": "code",
+      "stem": "固定fixtureからJSONを取得します。ログはどれですか。",
+      "scope": [
+        "2.6.2"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "xhr-spec"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "string 42 → undefined"
+        },
+        {
+          "id": "b",
+          "text": "object 42 → InvalidStateError"
+        },
+        {
+          "id": "c",
+          "text": "object 42 → SyntaxError"
+        },
+        {
+          "id": "d",
+          "text": "string 0 → TypeError"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "responseTypeがjsonなので文字列ではなく解析済みのオブジェクトです。",
+        "b": "オブジェクトのvalueは42、responseTextアクセスはInvalidStateErrorです。",
+        "c": "responseTextの型制約によるDOMExceptionです。",
+        "d": "データは固定のJSONオブジェクトです。"
+      },
+      "code": "(async () => {\n  const x = new XMLHttpRequest();\n  x.open('GET', '/api/json');\n  x.responseType = 'json';\n  const done = new Promise((resolve, reject) => {\n    x.onload = resolve;\n    x.onerror = reject;\n  });\n  x.send();\n  await done;\n  console.log(typeof x.response, x.response.value);\n  try { console.log(x.responseText); }\n  catch (e) { console.log(e.name); }\n})();",
+      "context": "専用ローカル通信fixture（npm run fixtures、http://127.0.0.1:4180/）のブラウザclassic scriptで独立に実行します。合成データだけを使用し、非同期処理は完了まで待ちます。公開隔離エディターではネットワーク通信を許可していません。",
+      "testId": "LAB-27"
+    },
+    {
+      "id": "QUIZ-27-q07",
+      "kind": "multiple",
+      "stem": "応答ヘッダーとMIME型について正しいものをすべて選んでください。",
+      "scope": [
+        "2.6.2"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "xhr-spec"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "getResponseHeader()で存在しない参照可能な応答ヘッダーを尋ねるとnullになる。"
+        },
+        {
+          "id": "b",
+          "text": "getAllResponseHeaders()で取得するのは要求ヘッダーである。"
+        },
+        {
+          "id": "c",
+          "text": "responseXMLはresponseTypeが空文字列またはdocumentの場合に利用できる。"
+        },
+        {
+          "id": "d",
+          "text": "getResponseHeader('Set-Cookie')でHttpOnly Cookieを自由に取得できる。"
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "rationales": {
+        "a": "存在しないか公開されていないヘッダーはnullです。",
+        "b": "取得するのは参照可能な応答ヘッダーです。",
+        "c": "解析された文書がなければnullになります。",
+        "d": "Set-CookieはJavaScriptに公開されない応答ヘッダーです。"
+      }
+    },
+    {
+      "id": "QUIZ-27-q08",
+      "kind": "code",
+      "stem": "通信を開始した直後に中断した場合、ログはどれですか。",
+      "scope": [
+        "2.6.2"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "xhr-spec"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "abort,loadend → 0"
+        },
+        {
+          "id": "b",
+          "text": "load,loadend → 4"
+        },
+        {
+          "id": "c",
+          "text": "error,loadend → 4"
+        },
+        {
+          "id": "d",
+          "text": "abort → 1"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "進行中のabortはabortとloadendを通知し、呼び出しから戻るとUNSENTになります。",
+        "b": "即時中断したためloadは発生しません。",
+        "c": "abortとerrorは別の終了イベントです。",
+        "d": "loadendも通知され、readyStateは0になります。"
+      },
+      "code": "(() => {\n  const x = new XMLHttpRequest();\n  x.open('GET', '/api/sse');\n  const events = [];\n  x.onabort = () => events.push('abort');\n  x.onload = () => events.push('load');\n  x.onerror = () => events.push('error');\n  x.onloadend = () => events.push('loadend');\n  x.send();\n  x.abort();\n  console.log(events.join(','));\n  console.log(x.readyState);\n})();",
+      "context": "専用ローカル通信fixture（npm run fixtures、http://127.0.0.1:4180/）のブラウザclassic scriptで独立に実行します。合成データだけを使用し、非同期処理は完了まで待ちます。公開隔離エディターではネットワーク通信を許可していません。",
+      "testId": "LAB-27"
+    },
+    {
+      "id": "QUIZ-27-q09",
+      "kind": "multiple",
+      "stem": "XHRのイベントと進捗について正しいものをすべて選んでください。",
+      "scope": [
+        "2.6.2"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "xhr-spec"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "ダウンロードのprogressはXHR本体で監視する。"
+        },
+        {
+          "id": "b",
+          "text": "アップロードのprogressはxhr.uploadで監視できる。"
+        },
+        {
+          "id": "c",
+          "text": "lengthComputableがfalseでもtotalを分母にして必ず進捗率を計算できる。"
+        },
+        {
+          "id": "d",
+          "text": "非同期XHRのtimeout=0は時間制限なしを表す。"
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "d"
+      ],
+      "rationales": {
+        "a": "XHR本体で応答受信の進捗を観察します。",
+        "b": "要求本文の送信進捗はupload側です。",
+        "c": "全体量が利用できないため不定の進捗にします。",
+        "d": "0はタイムアウトによる時間制限を設けない指定です。"
+      }
+    },
+    {
+      "id": "QUIZ-27-q10",
+      "kind": "code",
+      "stem": "別ポートのfixtureのうちCORS許可側と拒否側にGETします。ログはどれですか。",
+      "scope": [
+        "2.6.2",
+        "2.9.1"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "xhr-spec",
+        "fetch-spec"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "load 200 → load 200"
+        },
+        {
+          "id": "b",
+          "text": "error 0 → error 0"
+        },
+        {
+          "id": "c",
+          "text": "load 200 → error 0"
+        },
+        {
+          "id": "d",
+          "text": "load 200 → error 403"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "拒否側は応答をスクリプトに公開しません。",
+        "b": "許可側はCORS応答条件を満たします。",
+        "c": "許可された応答は読め、拒否された通信はXHR上でerror、status 0です。",
+        "d": "CORS拒否は必ずHTTP 403を返すわけではありません。"
+      },
+      "code": "(async () => {\n  const peer = document.querySelector('meta[name=\"peer\"]').content;\n  for (const path of ['/api/cors/allow', '/api/cors/deny']) {\n    const x = new XMLHttpRequest();\n    x.open('GET', peer + path);\n    const done = new Promise(resolve => {\n      x.onload = () => resolve('load');\n      x.onerror = () => resolve('error');\n    });\n    x.send();\n    console.log(await done, x.status);\n  }\n})();",
+      "context": "専用ローカル通信fixture（npm run fixtures、http://127.0.0.1:4180/）のブラウザclassic scriptで独立に実行します。合成データだけを使用し、非同期処理は完了まで待ちます。公開隔離エディターではネットワーク通信を許可していません。",
+      "testId": "LAB-27"
+    },
+    {
+      "id": "QUIZ-27-q11",
+      "kind": "single",
+      "stem": "別オリジンに資格情報付きXHRを送る条件として適切なのはどれですか。",
+      "scope": [
+        "2.6.2",
+        "2.9.1"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "xhr-spec",
+        "fetch-spec"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "withCredentialsをtrueにすればサーバーの許可は不要になる。"
+        },
+        {
+          "id": "b",
+          "text": "Access-Control-Allow-Origin: *だけで資格情報付き応答を読み取れる。"
+        },
+        {
+          "id": "c",
+          "text": "CORSの許可は不要だが、応答のstatusが200である必要がある。"
+        },
+        {
+          "id": "d",
+          "text": "withCredentialsをtrueに設定し、許可オリジンと資格情報の許可などのCORS条件を満たす。"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "rationales": {
+        "a": "ブラウザ側の指定だけでは読み取りを許可できません。",
+        "b": "資格情報付きではワイルドカードは使えません。",
+        "c": "HTTP 200でもCORS条件を満たさなければ読めません。",
+        "d": "具体的な許可オリジンとAccess-Control-Allow-Credentials: trueなどが必要です。Cookieポリシーも適用されます。"
+      }
+    },
+    {
+      "id": "QUIZ-27-q12",
+      "kind": "multiple",
+      "stem": "HTTPキャッシュについて正しいものをすべて選んでください。",
+      "scope": [
+        "2.6.2"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "http-cache",
+        "fetch-spec"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "応答のCache-Control: no-storeはキャッシュに保存しない指示である。"
+        },
+        {
+          "id": "b",
+          "text": "no-cacheは保存を禁止する指示である。"
+        },
+        {
+          "id": "c",
+          "text": "毎回異なるクエリを付ける方法は、キャッシュへの保存そのものを禁止する保証にはならない。"
+        },
+        {
+          "id": "d",
+          "text": "XHRのopen()は常にキャッシュを消去する。"
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "rationales": {
+        "a": "通常の準拠キャッシュには保存しないことを要求します。",
+        "b": "保存禁止ではなく再利用前の検証を要求します。",
+        "c": "URLを変更して別のキャッシュキーにする方法であり、保存禁止の指示ではありません。",
+        "d": "openは要求初期化で、キャッシュ消去ではありません。"
+      }
+    },
+    {
+      "id": "QUIZ-27-q13",
+      "kind": "code",
+      "stem": "補足問題：FetchでHTTP 404応答を受信した場合、ログはどれですか。",
+      "scope": [
+        "2.6.2"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "fetch-spec"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "rejected"
+        },
+        {
+          "id": "b",
+          "text": "true 404"
+        },
+        {
+          "id": "c",
+          "text": "false 404"
+        },
+        {
+          "id": "d",
+          "text": "false 0"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "404は正常に受信できたHTTP応答で、Promiseは通常拒否されません。",
+        "b": "okは2xxでtrueになります。",
+        "c": "404ではokがfalse、statusは404です。",
+        "d": "HTTP応答のステータスは404です。"
+      },
+      "code": "(async () => {\n  try {\n    const r = await fetch('/api/status/404');\n    console.log(r.ok, r.status);\n  } catch (e) {\n    console.log('rejected');\n  }\n})();",
+      "context": "専用ローカル通信fixture（npm run fixtures、http://127.0.0.1:4180/）のブラウザclassic scriptで独立に実行します。合成データだけを使用し、非同期処理は完了まで待ちます。公開隔離エディターではネットワーク通信を許可していません。",
+      "testId": "LAB-27"
+    },
+    {
+      "id": "QUIZ-27-q14",
+      "kind": "short",
+      "stem": "XHRで通信ライフサイクルの状態（0〜4）を取得するプロパティ名を答えてください。",
+      "scope": [
+        "2.6.2"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "xhr-spec"
+      ],
+      "acceptedAnswers": [
+        "readyState"
+      ],
+      "normalization": "trim",
+      "explanation": "readyStateはUNSENTからDONEまでの状態です。HTTPステータスはstatusで確認します。"
+    },
+    {
+      "id": "QUIZ-27-q15",
+      "kind": "short",
+      "stem": "要求が制限時間を超過した場合に発生するイベントの、onを付けないイベント名またはイベントハンドラープロパティ名を答えてください。",
+      "scope": [
+        "2.6.2"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "xhr-spec"
+      ],
+      "acceptedAnswers": [
+        "timeout",
+        "ontimeout"
+      ],
+      "normalization": "trim",
+      "explanation": "timeoutイベントは設定時間を超過した場合に通知されます。xhr.timeoutは時間制限の設定プロパティ、xhr.ontimeoutはハンドラーです。"
+    }
+  ]
+}
