@@ -1,0 +1,559 @@
+{
+  "id": "QUIZ-28",
+  "kind": "quiz",
+  "title": "WebSocket",
+  "status": "verified",
+  "scope": [
+    "2.6.1"
+  ],
+  "prerequisites": [
+    "DAY-28"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "ws-spec",
+      "title": "WHATWG WebSockets Standard",
+      "url": "https://websockets.spec.whatwg.org/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "rfc6455",
+      "title": "RFC 6455 — The WebSocket Protocol",
+      "url": "https://www.rfc-editor.org/rfc/rfc6455.html",
+      "checked": "2026-12-18"
+    }
+  ],
+  "questions": [
+    {
+      "id": "QUIZ-28-q01",
+      "kind": "multiple",
+      "stem": "WebSocketの通信方式について正しい説明をすべて選んでください。",
+      "scope": [
+        "2.6.1"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "ws-spec"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "接続中はサーバーとクライアントの双方からメッセージを送れる。"
+        },
+        {
+          "id": "b",
+          "text": "受信するたびにクライアントが新しいHTTP GETを送る必要がある。"
+        },
+        {
+          "id": "c",
+          "text": "切断後の再接続や未送信データの扱いはアプリケーションで考慮する必要がある。"
+        },
+        {
+          "id": "d",
+          "text": "HTTP要求と異なり、通信量や接続資源を考慮する必要がない。"
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "rationales": {
+        "a": "接続を維持して双方向のメッセージを交換できます。",
+        "b": "ポーリングの説明であり、WebSocketは各受信のために要求を繰り返しません。",
+        "c": "WebSocketオブジェクトは自動的に再接続しません。",
+        "d": "持続する接続や待ちデータにも資源が必要です。"
+      }
+    },
+    {
+      "id": "QUIZ-28-q02",
+      "kind": "code",
+      "stem": "コンストラクター直後に同期的に実行するコードです。出力はどれですか。",
+      "scope": [
+        "2.6.1"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "ws-spec"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "0 → InvalidStateError"
+        },
+        {
+          "id": "b",
+          "text": "1 → undefined"
+        },
+        {
+          "id": "c",
+          "text": "0 → SyntaxError"
+        },
+        {
+          "id": "d",
+          "text": "2 → InvalidStateError"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "生成直後はCONNECTING（0）で、この時点のsendはInvalidStateErrorです。",
+        "b": "openイベント前にOPENとは限りません。",
+        "c": "送信時の状態に関する例外はSyntaxErrorではありません。",
+        "d": "2はCLOSINGで、接続開始直後ではありません。"
+      },
+      "code": "(async () => {\n  const ws = new WebSocket(location.origin.replace(/^http/, 'ws') + '/ws');\n  console.log(ws.readyState);\n  try { ws.send('before'); } catch (e) { console.log(e.name); }\n  await new Promise((resolve, reject) => {\n    ws.onerror = reject;\n    ws.onopen = () => ws.close();\n    ws.onclose = resolve;\n  });\n})();",
+      "context": "npm run fixtures で起動した http://127.0.0.1:4180/ のブラウザclassic scriptで独立に実行します。/wsはローカルのエコーサーバーです。非同期処理の終了まで待ちます。公開隔離エディターは通信不可です。",
+      "testId": "LAB-28"
+    },
+    {
+      "id": "QUIZ-28-q03",
+      "kind": "single",
+      "stem": "readyStateの値と意味の正しい組み合わせはどれですか。",
+      "scope": [
+        "2.6.1"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "ws-spec"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "0: CLOSED、1: CONNECTING、2: OPEN、3: CLOSING"
+        },
+        {
+          "id": "b",
+          "text": "0: CONNECTING、1: OPEN、2: CLOSING、3: CLOSED"
+        },
+        {
+          "id": "c",
+          "text": "0: OPEN、1: CLOSED、2: CONNECTING、3: CLOSING"
+        },
+        {
+          "id": "d",
+          "text": "0: UNSENT、1: OPENED、2: HEADERS_RECEIVED、3: LOADING"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "CLOSEDは3です。",
+        "b": "WebSocketの状態定数と一致します。",
+        "c": "OPENは1です。",
+        "d": "これはXHRの状態の一部であり、WebSocketには適用できません。"
+      }
+    },
+    {
+      "id": "QUIZ-28-q04",
+      "kind": "code",
+      "stem": "接続確立後に文字列を送り、エコーを受信して正常切断します。出力はどれですか。",
+      "scope": [
+        "2.6.1"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "ws-spec"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "open 1 → echo 42 → closing 2 → close 3 1000"
+        },
+        {
+          "id": "b",
+          "text": "open 0 → echo 42 → close 2 1000"
+        },
+        {
+          "id": "c",
+          "text": "open 1 → echo undefined → closing 3 → close 3 1000"
+        },
+        {
+          "id": "d",
+          "text": "open 2 → echo 42 → closing 1 → close 0 1000"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "openで送信し、messageのdataを取得し、closeイベントでCLOSEDを確認します。",
+        "b": "open時点はOPENで、closeイベントではCLOSEDになります。",
+        "c": "dataにはエコーされた文字列が入り、close呼び出し直後はCLOSINGです。",
+        "d": "状態の順序が逆です。"
+      },
+      "code": "(async () => {\n  const ws = new WebSocket(location.origin.replace(/^http/, 'ws') + '/ws');\n  await new Promise((resolve, reject) => {\n    ws.onerror = reject;\n    ws.onopen = () => { console.log('open', ws.readyState); ws.send('42'); };\n    ws.onmessage = e => { console.log('echo', e.data); ws.close(1000); console.log('closing', ws.readyState); };\n    ws.onclose = e => { console.log('close', ws.readyState, e.code); resolve(); };\n  });\n})();",
+      "context": "npm run fixtures で起動した http://127.0.0.1:4180/ のブラウザclassic scriptで独立に実行します。/wsはローカルのエコーサーバーです。非同期処理の終了まで待ちます。公開隔離エディターは通信不可です。",
+      "testId": "LAB-28"
+    },
+    {
+      "id": "QUIZ-28-q05",
+      "kind": "multiple",
+      "stem": "イベントと処理の対応について正しいものをすべて選んでください。",
+      "scope": [
+        "2.6.1"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "ws-spec"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "onopenで送信開始の処理を行える。"
+        },
+        {
+          "id": "b",
+          "text": "onmessageで受信データをevent.dataから取得できる。"
+        },
+        {
+          "id": "c",
+          "text": "oncloseでは必ずHTTPステータスが200になる。"
+        },
+        {
+          "id": "d",
+          "text": "onerrorで通信エラーを扱えるが詳細なネットワーク原因は常に取得できるとは限らない。"
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "d"
+      ],
+      "rationales": {
+        "a": "接続が確立してからopenが発生します。",
+        "b": "受信データはMessageEventのdataに格納されます。",
+        "c": "CloseEventのcodeはWebSocketの切断コードでありHTTPステータスではありません。",
+        "d": "エラーイベントからすべての失敗原因を判別することはできません。"
+      }
+    },
+    {
+      "id": "QUIZ-28-q06",
+      "kind": "code",
+      "stem": "open直後、他の送信は行っていません。同じタスク内で次のコードを実行した場合、出力はどれですか。",
+      "scope": [
+        "2.6.1"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "ws-spec"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "2"
+        },
+        {
+          "id": "b",
+          "text": "6"
+        },
+        {
+          "id": "c",
+          "text": "0"
+        },
+        {
+          "id": "d",
+          "text": "12"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "文字数ではなくUTF-8のバイト数です。",
+        "b": "「地図」は各3バイトのため6バイト増加します。",
+        "c": "同じタスク内でsendしたデータも計上されます。",
+        "d": "UTF-8ではこの2文字は合計6バイトです。"
+      },
+      "code": "(async () => {\n  const ws = new WebSocket(location.origin.replace(/^http/, 'ws') + '/ws');\n  await new Promise((resolve, reject) => { ws.onopen = resolve; ws.onerror = reject; });\n  ws.send('地図');\n  console.log(ws.bufferedAmount);\n  const closed = new Promise(resolve => { ws.onclose = resolve; });\n  ws.close(1000);\n  await closed;\n})();",
+      "context": "npm run fixtures で起動した http://127.0.0.1:4180/ のブラウザclassic scriptで独立に実行します。/wsはローカルのエコーサーバーです。非同期処理の終了まで待ちます。公開隔離エディターは通信不可です。",
+      "testId": "LAB-28"
+    },
+    {
+      "id": "QUIZ-28-q07",
+      "kind": "multiple",
+      "stem": "bufferedAmountについて正しい説明をすべて選んでください。",
+      "scope": [
+        "2.6.1"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "ws-spec"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "送信待ちのアプリケーションデータのバイト数を表す。"
+        },
+        {
+          "id": "b",
+          "text": "値が0ならサーバーのアプリケーションが処理済みであると保証される。"
+        },
+        {
+          "id": "c",
+          "text": "送信速度の調整に利用できる。"
+        },
+        {
+          "id": "d",
+          "text": "WebSocketフレームのヘッダーやOSのバッファーをすべて含む。"
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "rationales": {
+        "a": "sendで待ち行列に入ったデータ量を表します。",
+        "b": "相手側での受信・処理完了の確認とは異なります。",
+        "c": "連続送信時に待ちデータ量を監視できます。",
+        "d": "プロトコルのフレーミングやOS側のバッファーは含みません。"
+      }
+    },
+    {
+      "id": "QUIZ-28-q08",
+      "kind": "code",
+      "stem": "バイナリのエコーを受け取ります。出力はどれですか。",
+      "scope": [
+        "2.6.1"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "ws-spec"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "true 2 → true 7,8"
+        },
+        {
+          "id": "b",
+          "text": "false 2 → false 7,8"
+        },
+        {
+          "id": "c",
+          "text": "true 4 → true 7,8"
+        },
+        {
+          "id": "d",
+          "text": "true 2 → true 0,0"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "既定の受信型はBlobで、arraybufferに変えるとArrayBufferを受け取ります。",
+        "b": "いずれも指定の受信型に合致します。",
+        "c": "最初のUint8Arrayは2バイトです。",
+        "d": "エコーは送信バイト列を保持します。"
+      },
+      "code": "(async () => {\n  const ws = new WebSocket(location.origin.replace(/^http/, 'ws') + '/ws');\n  await new Promise((resolve, reject) => { ws.onopen = resolve; ws.onerror = reject; });\n  const receive = () => new Promise(resolve => { ws.onmessage = e => resolve(e.data); });\n  let next = receive();\n  ws.send(new Uint8Array([1, 2]));\n  const first = await next;\n  console.log(first instanceof Blob, first.size);\n  ws.binaryType = 'arraybuffer';\n  next = receive();\n  ws.send(new Uint8Array([7, 8]));\n  const second = await next;\n  console.log(second instanceof ArrayBuffer, [...new Uint8Array(second)].join(','));\n  const closed = new Promise(resolve => { ws.onclose = resolve; });\n  ws.close();\n  await closed;\n})();",
+      "context": "npm run fixtures で起動した http://127.0.0.1:4180/ のブラウザclassic scriptで独立に実行します。/wsはローカルのエコーサーバーです。非同期処理の終了まで待ちます。公開隔離エディターは通信不可です。",
+      "testId": "LAB-28"
+    },
+    {
+      "id": "QUIZ-28-q09",
+      "kind": "single",
+      "stem": "wssについて正しい説明はどれですか。",
+      "scope": [
+        "2.6.1"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "ws-spec",
+        "rfc6455"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "wsと同じくTLSを利用しない。"
+        },
+        {
+          "id": "b",
+          "text": "サーバーとのTLSで保護されたWebSocket接続を表す。"
+        },
+        {
+          "id": "c",
+          "text": "すべての接続エラーを防止する。"
+        },
+        {
+          "id": "d",
+          "text": "受信側だけ暗号化され、送信側は常に平文である。"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "wssはTLSを利用します。",
+        "b": "通信路をTLSで保護する方式です。",
+        "c": "証明書や接続先の状態によって失敗することがあります。",
+        "d": "TLSは双方向の通信を保護します。"
+      }
+    },
+    {
+      "id": "QUIZ-28-q10",
+      "kind": "code",
+      "stem": "OPEN時にJavaScriptから送信できない切断コード1006を指定します。出力はどれですか。",
+      "scope": [
+        "2.6.1"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "ws-spec"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "InvalidAccessError → 1"
+        },
+        {
+          "id": "b",
+          "text": "SyntaxError → 3"
+        },
+        {
+          "id": "c",
+          "text": "InvalidStateError → 2"
+        },
+        {
+          "id": "d",
+          "text": "TypeError → 0"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "1006は異常切断を示す予約値で、closeの引数には指定できません。状態はOPENのままです。",
+        "b": "コードの範囲違反はInvalidAccessErrorです。",
+        "c": "接続はOPENであり、呼び出しは切断を開始しません。",
+        "d": "数値の型ではなく、コードの値に関する制約です。"
+      },
+      "code": "(async () => {\n  const ws = new WebSocket(location.origin.replace(/^http/, 'ws') + '/ws');\n  await new Promise((resolve, reject) => { ws.onopen = resolve; ws.onerror = reject; });\n  try { ws.close(1006); } catch (e) { console.log(e.name); }\n  console.log(ws.readyState);\n  const closed = new Promise(resolve => { ws.onclose = resolve; });\n  ws.close(1000);\n  await closed;\n})();",
+      "context": "npm run fixtures で起動した http://127.0.0.1:4180/ のブラウザclassic scriptで独立に実行します。/wsはローカルのエコーサーバーです。非同期処理の終了まで待ちます。公開隔離エディターは通信不可です。",
+      "testId": "LAB-28"
+    },
+    {
+      "id": "QUIZ-28-q11",
+      "kind": "multiple",
+      "stem": "正常に開いた接続をclose(1000, 'done')で終了するとき、正しい説明をすべて選んでください。",
+      "scope": [
+        "2.6.1"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "ws-spec"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "1000は正常切断を表すコードです。"
+        },
+        {
+          "id": "b",
+          "text": "close()は呼び出した瞬間に必ずcloseイベントを同期発火します。"
+        },
+        {
+          "id": "c",
+          "text": "CLOSINGとCLOSEDは異なる状態です。"
+        },
+        {
+          "id": "d",
+          "text": "同じWebSocketインスタンスでopen()を呼べば再接続できます。"
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "rationales": {
+        "a": "正常終了を表すコードです。",
+        "b": "切断の完了は後でcloseイベントとして通知されます。",
+        "c": "2は切断処理中、3は切断済みです。",
+        "d": "WebSocketにopen()メソッドはなく、再接続には新しいインスタンスが必要です。"
+      }
+    },
+    {
+      "id": "QUIZ-28-q12",
+      "kind": "single",
+      "stem": "WebSocketオブジェクトのプロパティ名として、接続に使用するURLを取得する正しい識別子はどれですか。",
+      "scope": [
+        "2.6.1"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "ws-spec"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "URL"
+        },
+        {
+          "id": "b",
+          "text": "href"
+        },
+        {
+          "id": "c",
+          "text": "url"
+        },
+        {
+          "id": "d",
+          "text": "responseURL"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "公式資料の表記はURLですが、JavaScriptのIDL属性名は小文字です。",
+        "b": "Locationなどの属性名であり、WebSocketではありません。",
+        "c": "WebSocket.urlは接続に使用するURLを返します。",
+        "d": "XMLHttpRequestの属性名です。"
+      }
+    },
+    {
+      "id": "QUIZ-28-q13",
+      "kind": "short",
+      "stem": "受信したWebSocketのメッセージイベントで本文を取得するプロパティ名を答えてください。",
+      "scope": [
+        "2.6.1"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "ws-spec"
+      ],
+      "acceptedAnswers": [
+        "data",
+        "event.data"
+      ],
+      "normalization": "trim",
+      "explanation": "MessageEventのdataに文字列または設定に応じたバイナリデータが入ります。"
+    },
+    {
+      "id": "QUIZ-28-q14",
+      "kind": "short",
+      "stem": "送信待ちのアプリケーションデータのバイト数を確認するWebSocketのプロパティ名を答えてください。",
+      "scope": [
+        "2.6.1"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "ws-spec"
+      ],
+      "acceptedAnswers": [
+        "bufferedAmount",
+        "ws.bufferedAmount"
+      ],
+      "normalization": "trim",
+      "explanation": "bufferedAmountは相手の処理完了ではなく、未送信データ量の指標です。"
+    }
+  ]
+}
