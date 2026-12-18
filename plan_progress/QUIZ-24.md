@@ -1,6 +1,8 @@
 # QUIZ-24 IndexedDB
 
-状態: 未着手
+状態: 進行中
+担当: ChatGPT
+開始: 2026-12-18 14:18:35 JST
 成果物: `content/questions/24.json`
 依存: INFRA-SCHEMA
 対象: 2.5.2
