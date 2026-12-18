@@ -1,0 +1,559 @@
+{
+  "id": "QUIZ-33",
+  "kind": "quiz",
+  "title": "オフライン・キャッシュ",
+  "status": "verified",
+  "scope": [
+    "2.8.3"
+  ],
+  "prerequisites": [
+    "DAY-33"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "appcache2014",
+      "title": "W3C HTML5 Recommendation (2014) — Offline Web applications",
+      "url": "https://www.w3.org/TR/2014/REC-html5-20141028/browsers.html#offline",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "removal",
+      "title": "Chromium / web.dev — Preparing for AppCache removal",
+      "url": "https://web.dev/articles/appcache-removal",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "online",
+      "title": "WHATWG HTML — Browser state",
+      "url": "https://html.spec.whatwg.org/multipage/system-state.html#dom-navigator-online",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "sw",
+      "title": "W3C Service Workers — Editor's Draft",
+      "url": "https://w3c.github.io/ServiceWorker/",
+      "checked": "2026-12-18"
+    }
+  ],
+  "questions": [
+    {
+      "id": "QUIZ-33-q01",
+      "kind": "multiple",
+      "stem": "旧ApplicationCacheのマニフェストに関して正しい説明をすべて選んでください。",
+      "scope": [
+        "2.8.3"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "appcache2014",
+        "removal"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "HTMLのmanifest属性で関連付ける。"
+        },
+        {
+          "id": "b",
+          "text": "CACHE:は明示的なキャッシュ対象を記述する。"
+        },
+        {
+          "id": "c",
+          "text": "NETWORK:は指定された通信を許可する区分である。"
+        },
+        {
+          "id": "d",
+          "text": "現行Chromiumで同じ仕組みを新規採用できる。"
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "c"
+      ],
+      "rationales": {
+        "a": "旧仕様はhtml要素のmanifest属性でマニフェストを参照します。",
+        "b": "CACHE:に列挙したURLは明示的キャッシュ資源です。",
+        "c": "NETWORK:は旧方式のオンライン許可リストです。",
+        "d": "AppCacheは現行Chromiumで削除されました。"
+      }
+    },
+    {
+      "id": "QUIZ-33-q02",
+      "kind": "code",
+      "stem": "旧仕様の状態番号を表に対応させる固定モデルです。出力はどれですか。",
+      "scope": [
+        "2.8.3"
+      ],
+      "sourceIds": [
+        "appcache2014"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "CHECKING → UPDATEREADY"
+        },
+        {
+          "id": "b",
+          "text": "DOWNLOADING → IDLE"
+        },
+        {
+          "id": "c",
+          "text": "DOWNLOADING → UPDATEREADY"
+        },
+        {
+          "id": "d",
+          "text": "CHECKING → OBSOLETE"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "CHECKINGは2です。",
+        "b": "IDLEは1です。",
+        "c": "DOWNLOADINGは3、UPDATEREADYは4です。",
+        "d": "OBSOLETEは5です。"
+      },
+      "code": "(() => {\n  const states = ['UNCACHED', 'IDLE', 'CHECKING',\n    'DOWNLOADING', 'UPDATEREADY', 'OBSOLETE'];\n  console.log(states[3]);\n  console.log(states[4]);\n})();",
+      "context": "旧仕様を読解する固定入力のJavaScriptモデルです。実際のApplicationCache API・キャッシュ操作は発生しません。classic scriptとして単独実行します。",
+      "testId": "LAB-33"
+    },
+    {
+      "id": "QUIZ-33-q03",
+      "kind": "short",
+      "stem": "旧ApplicationCacheオブジェクトの現在の状態を数値で返すプロパティ名を答えてください。",
+      "scope": [
+        "2.8.3"
+      ],
+      "sourceIds": [
+        "appcache2014"
+      ],
+      "acceptedAnswers": [
+        "status",
+        "applicationCache.status",
+        "window.applicationCache.status"
+      ],
+      "normalization": "trim",
+      "explanation": "statusです。前後の空白のみ除去し、大文字小文字は区別します。"
+    },
+    {
+      "id": "QUIZ-33-q04",
+      "kind": "single",
+      "stem": "旧仕様で、ページが関連付けられたキャッシュは最新でなく、新しい完全な版が存在し、更新処理はidleです。グループは廃止状態ではありません。このときのstatusはどれですか。",
+      "scope": [
+        "2.8.3"
+      ],
+      "sourceIds": [
+        "appcache2014"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "UNCACHED (0)"
+        },
+        {
+          "id": "b",
+          "text": "IDLE (1)"
+        },
+        {
+          "id": "c",
+          "text": "DOWNLOADING (3)"
+        },
+        {
+          "id": "d",
+          "text": "UPDATEREADY (4)"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "rationales": {
+        "a": "関連付け済みなのでUNCACHEDではありません。",
+        "b": "現在の版が最新ではないのでIDLEではありません。",
+        "c": "取得処理はすでに終了しています。",
+        "d": "新しい完全な版があり、古い版に関連付けられた状態です。"
+      }
+    },
+    {
+      "id": "QUIZ-33-q05",
+      "kind": "multiple",
+      "stem": "旧APIのupdate()とswapCache()について正しい説明をすべて選んでください。",
+      "scope": [
+        "2.8.3"
+      ],
+      "sourceIds": [
+        "appcache2014"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "update()はバックグラウンドで更新処理を開始する。"
+        },
+        {
+          "id": "b",
+          "text": "swapCache()は取得済みの新しい完全な版への切替に用いられる。"
+        },
+        {
+          "id": "c",
+          "text": "swapCache()を実行すると現在のJavaScriptが必ず最初から再実行される。"
+        },
+        {
+          "id": "d",
+          "text": "キャッシュに未関連付けならupdate()はInvalidStateErrorになる。"
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "d"
+      ],
+      "rationales": {
+        "a": "update()は更新の開始であり、即時切替ではありません。",
+        "b": "関連付けを新しい完全な版へ変更できます。",
+        "c": "読み込み済みの資源を自動的に再実行する操作ではありません。",
+        "d": "関連するキャッシュが存在しない条件では旧仕様上例外になります。"
+      }
+    },
+    {
+      "id": "QUIZ-33-q06",
+      "kind": "code",
+      "stem": "swapCache()の旧仕様上の判定を文字列で表したモデルです。出力はどれですか。",
+      "scope": [
+        "2.8.3"
+      ],
+      "sourceIds": [
+        "appcache2014"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "switch → detach → error"
+        },
+        {
+          "id": "b",
+          "text": "error → switch → detach"
+        },
+        {
+          "id": "c",
+          "text": "detach → error → switch"
+        },
+        {
+          "id": "d",
+          "text": "switch → error → error"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "最初は廃止状態の関連付け解除です。",
+        "b": "2番目は新しい完全な版がないためerrorです。",
+        "c": "廃止状態ならdetach、非廃止で新版なしならerror、新版ありならswitchです。",
+        "d": "廃止状態の判定が最初に成立し、3番目では切替できます。"
+      },
+      "code": "(() => {\n  function decide(obsolete, newerComplete) {\n    if (obsolete) return 'detach';\n    return newerComplete ? 'switch' : 'error';\n  }\n  console.log(decide(true, false));\n  console.log(decide(false, false));\n  console.log(decide(false, true));\n})();",
+      "context": "関連するキャッシュが存在する前提の2014年仕様モデルです。errorはInvalidStateErrorを表す固定文字列で、実際の例外や通信は発生しません。classic scriptとして単独実行します。",
+      "testId": "LAB-33"
+    },
+    {
+      "id": "QUIZ-33-q07",
+      "kind": "single",
+      "stem": "旧ApplicationCacheでマニフェストの確認後、変更がなく更新対象がない場合の代表的なイベントはどれですか。",
+      "scope": [
+        "2.8.3"
+      ],
+      "sourceIds": [
+        "appcache2014"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "noupdate"
+        },
+        {
+          "id": "b",
+          "text": "cached"
+        },
+        {
+          "id": "c",
+          "text": "obsolete"
+        },
+        {
+          "id": "d",
+          "text": "updateready"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "マニフェストに変更がないことを通知します。",
+        "b": "初回キャッシュ作成完了です。",
+        "c": "既存キャッシュグループの廃止に関する通知です。",
+        "d": "新しい完全な版が取得済みであることを通知します。"
+      }
+    },
+    {
+      "id": "QUIZ-33-q08",
+      "kind": "code",
+      "stem": "旧イベント名を固定入力として分類します。出力はどれですか。",
+      "scope": [
+        "2.8.3"
+      ],
+      "sourceIds": [
+        "appcache2014"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "new → first → failed"
+        },
+        {
+          "id": "b",
+          "text": "first → new → failed"
+        },
+        {
+          "id": "c",
+          "text": "first → failed → new"
+        },
+        {
+          "id": "d",
+          "text": "failed → new → first"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "cachedは初回の完了です。",
+        "b": "cachedはfirst、updatereadyはnew、errorはfailedになります。",
+        "c": "2番目は更新完了です。",
+        "d": "最初の入力は失敗を表すerrorではありません。"
+      },
+      "code": "(() => {\n  const label = {cached: 'first', updateready: 'new', error: 'failed'};\n  for (const event of ['cached', 'updateready', 'error']) {\n    console.log(label[event]);\n  }\n})();",
+      "context": "旧仕様を読解する固定入力のJavaScriptモデルです。実際のApplicationCache API・キャッシュ操作は発生しません。classic scriptとして単独実行します。",
+      "testId": "LAB-33"
+    },
+    {
+      "id": "QUIZ-33-q09",
+      "kind": "multiple",
+      "stem": "旧ApplicationCacheのイベントについて正しい説明をすべて選んでください。",
+      "scope": [
+        "2.8.3"
+      ],
+      "sourceIds": [
+        "appcache2014"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "checkingは更新確認の開始を通知する。"
+        },
+        {
+          "id": "b",
+          "text": "progressは資源取得の進捗を示す。"
+        },
+        {
+          "id": "c",
+          "text": "downloadingは取得処理の開始に対応する。"
+        },
+        {
+          "id": "d",
+          "text": "既存キャッシュのマニフェストが404になった場合は必ずcachedが通知される。"
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "c"
+      ],
+      "rationales": {
+        "a": "マニフェストの取得・確認開始を通知します。",
+        "b": "ProgressEventのloadedやtotalを使えます。",
+        "c": "初回または更新時の資源取得開始です。",
+        "d": "既存グループではobsoleteにつながり、cachedではありません。"
+      }
+    },
+    {
+      "id": "QUIZ-33-q10",
+      "kind": "short",
+      "stem": "旧ApplicationCacheで、新しい完全な版が準備されたことを通知するイベント名を答えてください。",
+      "scope": [
+        "2.8.3"
+      ],
+      "sourceIds": [
+        "appcache2014"
+      ],
+      "acceptedAnswers": [
+        "updateready"
+      ],
+      "normalization": "trim",
+      "explanation": "updatereadyです。status定数UPDATEREADYではなく、小文字のイベント名を答えます。"
+    },
+    {
+      "id": "QUIZ-33-q11",
+      "kind": "multiple",
+      "stem": "navigator.onLineについて正しい説明をすべて選んでください。",
+      "scope": [
+        "2.8.3"
+      ],
+      "sourceIds": [
+        "online"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "真偽値を返す。"
+        },
+        {
+          "id": "b",
+          "text": "trueは特定のサーバーへのHTTP通信の成功を保証する。"
+        },
+        {
+          "id": "c",
+          "text": "接続状態の変化はWindowのonline・offlineイベントで観測できる。"
+        },
+        {
+          "id": "d",
+          "text": "通信失敗やHTTPエラーは別に扱う必要がある。"
+        }
+      ],
+      "correct": [
+        "a",
+        "c",
+        "d"
+      ],
+      "rationales": {
+        "a": "booleanのプロパティです。",
+        "b": "trueはオンラインの可能性を示すだけです。",
+        "c": "値が変化すると対応するイベントが通知されます。",
+        "d": "接続状態と対象サーバーの応答・認証などは別です。"
+      }
+    },
+    {
+      "id": "QUIZ-33-q12",
+      "kind": "code",
+      "stem": "現行ブラウザで、navigator.onLineがfalseの状態を前提とします。次の出力はどれですか。",
+      "scope": [
+        "2.8.3"
+      ],
+      "sourceIds": [
+        "online"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "boolean → online"
+        },
+        {
+          "id": "b",
+          "text": "boolean → offline"
+        },
+        {
+          "id": "c",
+          "text": "number → offline"
+        },
+        {
+          "id": "d",
+          "text": "string → offline"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "falseなので条件式はoffline側を選択します。",
+        "b": "値はboolean、falseのためofflineです。",
+        "c": "戻り値は数値ではありません。",
+        "d": "戻り値は文字列ではありません。"
+      },
+      "code": "(() => {\n  console.log(typeof navigator.onLine);\n  console.log(navigator.onLine ? 'online' : 'offline');\n})();",
+      "context": "専用HTTPローカルページでclassic scriptとして単独実行します。Chromiumのオフライン設定でnavigator.onLineがfalseの状態を作ります。",
+      "testId": "LAB-33"
+    },
+    {
+      "id": "QUIZ-33-q13",
+      "kind": "single",
+      "stem": "現代のService Workerと旧ApplicationCacheについて適切な説明はどれですか。",
+      "scope": [
+        "2.8.3"
+      ],
+      "sourceIds": [
+        "sw",
+        "removal"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Service Workerは旧ApplicationCacheの別名である。"
+        },
+        {
+          "id": "b",
+          "text": "Cache APIはlocalStorageと同じく文字列だけを保存する。"
+        },
+        {
+          "id": "c",
+          "text": "Service Workerではfetchイベントなどを利用し、資源の取得・キャッシュ方針を設計できる。"
+        },
+        {
+          "id": "d",
+          "text": "現行のオフライン設計には旧swapCache()が必須である。"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "両者は異なる仕様です。",
+        "b": "Cache APIはRequestとResponseの組を扱います。",
+        "c": "現行方式では取得方針をスクリプトで制御できます。",
+        "d": "旧AppCacheは廃止され、現行方式に旧swapCache()は不要です。"
+      }
+    },
+    {
+      "id": "QUIZ-33-q14",
+      "kind": "single",
+      "stem": "旧AppCacheで資源ファイルの内容だけを更新したが、マニフェストの内容は変更していません。旧キャッシュを利用するページに関する適切な説明はどれですか。",
+      "scope": [
+        "2.8.3"
+      ],
+      "sourceIds": [
+        "appcache2014"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "資源の更新だけで必ず直ちに新しい版へ切り替わる。"
+        },
+        {
+          "id": "b",
+          "text": "マニフェストが同じなら更新されない場合がある。"
+        },
+        {
+          "id": "c",
+          "text": "navigator.onLineがtrueなら旧キャッシュを必ず削除する。"
+        },
+        {
+          "id": "d",
+          "text": "マニフェストを変更するたびにstatusは必ずOBSOLETEになる。"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "旧方式の更新確認はマニフェストを基準とします。",
+        "b": "マニフェストに変更がなければ既存キャッシュが維持される場合があります。",
+        "c": "ネットワーク状態と旧キャッシュ削除は別の処理です。",
+        "d": "マニフェスト変更による更新とグループ廃止は異なる事象です。"
+      }
+    }
+  ]
+}
