@@ -1,0 +1,625 @@
+{
+  "id": "DAY-22",
+  "kind": "lesson",
+  "title": "audio/video・メディアAPI",
+  "status": "verified",
+  "scope": [
+    "2.4.1"
+  ],
+  "prerequisites": [
+    "DAY-09",
+    "DAY-13",
+    "DAY-20",
+    "DAY-21"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "media",
+      "title": "WHATWG HTML — Media elements",
+      "url": "https://html.spec.whatwg.org/multipage/media.html#media-elements",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "autoplay",
+      "title": "MDN — Autoplay guide for media and Web Audio APIs",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Autoplay",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "canvas",
+      "title": "WHATWG HTML — Canvas image sources and drawing images",
+      "url": "https://html.spec.whatwg.org/multipage/canvas.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "capture",
+      "title": "MDN — HTMLCanvasElement.captureStream()",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/captureStream",
+      "checked": "2026-12-18"
+    }
+  ],
+  "sections": [
+    {
+      "id": "DAY-22-s1",
+      "title": "音声と動画を共通のインターフェイスで操作する",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "ブラウザに音声ファイルや動画ファイルを読み込ませた後、JavaScriptから再生・停止・状態を制御できます。audio要素とvideo要素はそれぞれHTMLAudioElementとHTMLVideoElementであり、どちらもHTMLMediaElementを継承します。そのため同じplay()、pause()、currentTimeなどを利用できます。マークアップの詳細はレベル1の範囲であり、ここではAPIの動作を扱います。",
+          "scopeDetailIds": [
+            "2.4.1-playback"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "media"
+          ]
+        },
+        {
+          "type": "diagram",
+          "text": "HTMLMediaElement\n  ├ HTMLAudioElement（audio）\n  └ HTMLVideoElement（video）\n共通: 再生・一時停止・時刻・読込状態・イベント",
+          "alt": "音声と動画は共通のメディア要素インターフェイスを持ちます。",
+          "scopeDetailIds": [
+            "2.4.1-playback"
+          ],
+          "sourceIds": [
+            "media"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "プロパティ",
+            "意味・操作"
+          ],
+          "rows": [
+            [
+              "controls",
+              "標準の再生操作UIの表示を指示する真偽値"
+            ],
+            [
+              "autoplay",
+              "自動再生を希望する真偽値。許可は保証しない"
+            ],
+            [
+              "loop",
+              "末尾到達後に繰り返す設定"
+            ],
+            [
+              "paused",
+              "一時停止状態を表す読取専用の真偽値"
+            ],
+            [
+              "ended",
+              "再生が終端に達したかを示す読取専用の真偽値"
+            ],
+            [
+              "currentTime",
+              "現在の再生位置（秒）。設定するとシークする"
+            ],
+            [
+              "played",
+              "通常再生で通過した区間を表すTimeRanges"
+            ],
+            [
+              "duration（補足）",
+              "メディアの長さ（秒）。不明ならNaN、有限でない場合はInfinity"
+            ],
+            [
+              "volume / muted（補足）",
+              "音量0〜1 / 消音。mutedはvolume値と独立"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.4.1-playback"
+          ],
+          "sourceIds": [
+            "media"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "一時停止中にcurrentTimeを変更しても、それだけでは再生を始めません。playedは単一の経過時間ではなく区間の集合であり、飛び越えた未再生部分まで再生済みになるわけではありません。TimeRanges.lengthは区間数で、start(i)、end(i)は各区間の開始秒・終了秒を返します。区間がない場合は0番を読めません。bufferedはバッファにある区間、seekableはシーク可能な区間であり、playedとは異なります。",
+          "scopeDetailIds": [
+            "2.4.1-playback"
+          ],
+          "sourceIds": [
+            "media"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "const audio = document.createElement('audio');\nconst video = document.createElement('video');\naudio.controls = true;\naudio.autoplay = false;\naudio.loop = true;\naudio.volume = 0.25;\naudio.muted = true;\nconsole.log(audio instanceof HTMLMediaElement);\nconsole.log(video instanceof HTMLMediaElement);\nconsole.log(audio.paused, audio.ended, audio.currentTime);\nconsole.log(audio.played.length, audio.networkState, audio.readyState);\nconsole.log(audio.controls, audio.autoplay, audio.loop);\nconsole.log(audio.volume, audio.muted);",
+          "context": "通常のブラウザの独立したHTMLページ。bodyが存在する状態でclassic scriptとして実行します。",
+          "labId": "LAB-22",
+          "scopeDetailIds": [
+            "2.4.1-playback",
+            "2.4.1-loading"
+          ],
+          "sourceIds": [
+            "media"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "出力はtrue、true、true false 0、0 0 0、true false true、0.25 trueです。リソース未設定の要素は初期状態で停止中（pausedがtrue）ですが、終端到達（ended）はfalseです。音量を0.25に設定してからmutedをtrueにしても音量の値は0.25のままです。",
+          "scopeDetailIds": [
+            "2.4.1-playback",
+            "2.4.1-loading"
+          ],
+          "sourceIds": [
+            "media"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "公式出題範囲の表記にはautopkay、currenttime、ontime、onupdateがありますが、実際のAPIの識別子はautoplay、currentTime、ontimeupdateです。JavaScriptでは大文字・小文字が区別されます。",
+          "scopeDetailIds": [
+            "2.4.1-playback",
+            "2.4.1-events"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "media"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-22-s2",
+      "title": "再生要求と一時停止、読込の初期化を区別する",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "メソッド",
+            "呼出し後の意味"
+          ],
+          "rows": [
+            [
+              "play()",
+              "再生を要求し、再生開始が成功するとPromiseが履行される。拒否もあり得る"
+            ],
+            [
+              "pause()",
+              "一時停止する。戻り値はundefined。通常は再生位置を保持"
+            ],
+            [
+              "load()",
+              "現在の読込・再生を初期化し、リソースを選び直す。戻り値はundefined"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.4.1-playback",
+            "2.4.1-loading"
+          ],
+          "sourceIds": [
+            "media"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "HTMLMediaElementにstop()メソッドはありません。有限のファイルを停止して先頭に戻すUIは、一般にpause()に続けてcurrentTime = 0を設定します。ただしシークできる範囲はリソースに依存します。load()は同じ停止操作ではなく、進行中の読込を中断して再選択を開始する処理です。再生位置・既再生区間なども初期化され、未解決のplay()のPromiseがAbortErrorで拒否される場合があります。",
+          "scopeDetailIds": [
+            "2.4.1-playback",
+            "2.4.1-loading"
+          ],
+          "sourceIds": [
+            "media"
+          ]
+        },
+        {
+          "type": "diagram",
+          "text": "ユーザー操作 → play() → Promise待機\n  ├ 再生開始 → 履行 → 再生中\n  └ ポリシー・未対応形式等 → 拒否 → UIに理由を表示\n再生中 → pause() → 一時停止（位置を保持）\nload() → リソース選択のやり直し",
+          "alt": "play()の要求と成功を分け、pause()とload()の意味を比較します。",
+          "scopeDetailIds": [
+            "2.4.1-playback",
+            "2.4.1-loading"
+          ],
+          "sourceIds": [
+            "media",
+            "autoplay"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "autoplayをtrueにしても、ブラウザが利用者の操作なしの音声付き再生を許可するとは限りません。play()はPromiseを返すため、awaitまたはthen/catchで成功と失敗を処理します。NotAllowedErrorは自動再生方針・権限などによる拒否、NotSupportedErrorは対応しないメディアなどを示します。無音・消音動画は許可されやすいものの、必ず成功するわけではありません。ユーザーの再生ボタンを用意し、拒否時に再操作できるようにします。",
+          "scopeDetailIds": [
+            "2.4.1-playback"
+          ],
+          "sourceIds": [
+            "media",
+            "autoplay"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "次の例は外部ファイルを使わず、先頭44バイトにWAVのヘッダを設定して残りを0のままにすることで3秒の無音音声を作ります。バイナリ生成は実験の準備（DAY-26で詳述）です。注目するのは、play()の成功を待ち、timeupdateで再生位置が進んだことを観測し、pause()してからload()を呼ぶ処理です。",
+          "scopeDetailIds": [
+            "2.4.1-playback",
+            "2.4.1-loading",
+            "2.4.1-events"
+          ],
+          "sourceIds": [
+            "media"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "void (async () => {\n  const audio = document.createElement('audio');\n  // 準備: 3秒の無音PCM WAVをメモリ内で作る。\n  const rate = 8000, samples = rate * 3;\n  const bytes = new ArrayBuffer(44 + samples * 2);\n  const view = new DataView(bytes);\n  const tag = (offset, text) =>\n    [...text].forEach((c, i) => view.setUint8(offset + i, c.charCodeAt(0)));\n  tag(0, 'RIFF'); view.setUint32(4, bytes.byteLength - 8, true);\n  tag(8, 'WAVE'); tag(12, 'fmt '); view.setUint32(16, 16, true);\n  view.setUint16(20, 1, true); view.setUint16(22, 1, true);\n  view.setUint32(24, rate, true); view.setUint32(28, rate * 2, true);\n  view.setUint16(32, 2, true); view.setUint16(34, 16, true);\n  tag(36, 'data'); view.setUint32(40, samples * 2, true);\n  const url = URL.createObjectURL(new Blob([bytes], {type: 'audio/wav'}));\n  const once = name => new Promise(resolve =>\n    audio.addEventListener(name, resolve, {once: true}));\n  const events = [];\n  audio.onplay = () => events.push('play');\n  audio.onplaying = () => events.push('playing');\n  audio.onpause = () => events.push('pause');\n  audio.muted = true;\n  try {\n    audio.src = url;\n    document.body.append(audio);\n    const moved = new Promise(resolve => {\n      function observe() {\n        if (audio.currentTime >= 0.1) {\n          audio.removeEventListener('timeupdate', observe);\n          resolve();\n        }\n      }\n      audio.addEventListener('timeupdate', observe);\n    });\n    await audio.play();\n    const active = !audio.paused;\n    await moved;\n    const paused = once('pause');\n    audio.pause();\n    await paused;\n    console.log(audio.duration, active, audio.paused);\n    console.log(audio.currentTime > 0, audio.played.length > 0);\n    console.log(events.join(','));\n    // 読込を初期化し、同じリソースを選び直す。\n    const metadata = once('loadedmetadata');\n    audio.load();\n    await metadata;\n    console.log(audio.paused, audio.currentTime, audio.played.length);\n  } catch (error) {\n    console.log('再生または読込失敗', error.name);\n  } finally {\n    audio.removeAttribute('src');\n    audio.load();\n    URL.revokeObjectURL(url);\n    audio.remove();\n  }\n})();",
+          "context": "通常のブラウザの独立したHTMLページ。bodyが存在する状態でclassic scriptとして実行します。 生成したWAVをBlob URLで読み込みます。表示中のChromiumで消音再生を許可する環境を想定し、再生失敗はcatchで扱います。外部通信はありません。",
+          "labId": "LAB-22",
+          "scopeDetailIds": [
+            "2.4.1-playback",
+            "2.4.1-loading",
+            "2.4.1-events"
+          ],
+          "sourceIds": [
+            "media",
+            "autoplay"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Chromiumでの成功時の出力は「3 true true」「true true」「play,playing,pause」「true 0 0」です。実際の再生位置やtimeupdateの回数・間隔は一定ではないため、0より大きいかを観測しています。pause()後も再生位置と既再生区間は残りますが、load()後のloadedmetadataでは先頭の位置と空の既再生区間を確認できます。",
+          "scopeDetailIds": [
+            "2.4.1-playback",
+            "2.4.1-loading",
+            "2.4.1-events"
+          ],
+          "sourceIds": [
+            "media"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-22-s3",
+      "title": "データ取得状態と再生準備状態を分ける",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "networkStateはメディアリソースの取得状態を、readyStateは現在の再生位置付近で利用できるデータの程度を表します。どちらも読取専用ですが観測対象が違います。取得を停止していても、既に保持しているデータを再生できる場合があります。",
+          "scopeDetailIds": [
+            "2.4.1-loading"
+          ],
+          "sourceIds": [
+            "media"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "networkState",
+            "値",
+            "意味"
+          ],
+          "rows": [
+            [
+              "NETWORK_EMPTY",
+              "0",
+              "リソース情報がまだ初期化されていない"
+            ],
+            [
+              "NETWORK_IDLE",
+              "1",
+              "リソース選択済みだが現在は取得していない"
+            ],
+            [
+              "NETWORK_LOADING",
+              "2",
+              "取得中"
+            ],
+            [
+              "NETWORK_NO_SOURCE",
+              "3",
+              "適切なリソースが見つかっていない"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.4.1-loading"
+          ],
+          "sourceIds": [
+            "media"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "readyState",
+            "値",
+            "意味"
+          ],
+          "rows": [
+            [
+              "HAVE_NOTHING",
+              "0",
+              "リソース情報がまだない"
+            ],
+            [
+              "HAVE_METADATA",
+              "1",
+              "長さや寸法などのメタデータを取得した"
+            ],
+            [
+              "HAVE_CURRENT_DATA",
+              "2",
+              "現在位置のデータを利用できる"
+            ],
+            [
+              "HAVE_FUTURE_DATA",
+              "3",
+              "現在位置と少し先のデータを利用できる"
+            ],
+            [
+              "HAVE_ENOUGH_DATA",
+              "4",
+              "停止せず終端まで再生できると見込まれる等、十分なデータがある"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.4.1-loading"
+          ],
+          "sourceIds": [
+            "media"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "readyStateは単調増加を保証しません。シークやバッファ不足で下がることもあります。HAVE_ENOUGH_DATAは将来の通信速度まで保証する値ではありません。preloadは事前取得方針のヒントです。noneは事前取得を抑える、metadataはメタデータ中心、autoは積極的な取得を許す意味です。利用者の設定やautoplay、通信状況によって実際の取得は変わり、noneでも再生要求後の取得まで禁止するものではありません。",
+          "scopeDetailIds": [
+            "2.4.1-loading"
+          ],
+          "sourceIds": [
+            "media"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-22-s4",
+      "title": "イベントとMediaErrorから原因を区別する",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "イベントは状態が変わった時に通知されます。addEventListener('play', fn)で登録するか、onplayプロパティに関数を設定します。onplayとonplayingは別のイベントです。前者はpausedがfalseになったこと、後者は再生を開始・再開できたことを示します。イベント発生時刻を固定ミリ秒で予測せず、処理を必要な通知に結び付けます。",
+          "scopeDetailIds": [
+            "2.4.1-events"
+          ],
+          "sourceIds": [
+            "media"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "イベント名",
+            "ハンドラプロパティ",
+            "観測する変化"
+          ],
+          "rows": [
+            [
+              "play",
+              "onplay",
+              "pausedがfalseになった"
+            ],
+            [
+              "playing",
+              "onplaying",
+              "再生開始・再開できる状態になった"
+            ],
+            [
+              "timeupdate",
+              "ontimeupdate",
+              "再生位置の変化。一定周期を保証しない"
+            ],
+            [
+              "pause",
+              "onpause",
+              "一時停止状態になった"
+            ],
+            [
+              "waiting",
+              "onwaiting",
+              "次のデータがなく再生が待機した"
+            ],
+            [
+              "stalled",
+              "onstalled",
+              "取得を試みているがデータが届かない"
+            ],
+            [
+              "ended",
+              "onended",
+              "再生が終端に達した"
+            ],
+            [
+              "error",
+              "onerror",
+              "取得・デコード・形式などのエラー"
+            ],
+            [
+              "abort",
+              "onabort",
+              "取得がエラー以外の理由で中断された"
+            ],
+            [
+              "loadedmetadata（補足）",
+              "onloadedmetadata",
+              "長さ・寸法などのメタデータが利用可能"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.4.1-events",
+            "2.4.1-loading"
+          ],
+          "sourceIds": [
+            "media"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "waitingは再生側の待機、stalledは取得側でデータが来ないことを表します。どちらも必ずerrorに至るわけではありません。loopが有効で非負の再生速度なら通常は終端から繰り返すのでendedイベントは発生しません。errorプロパティはエラーがなければnull、あればMediaErrorオブジェクトを返します。play()のPromise拒否とは別の観測点です。",
+          "scopeDetailIds": [
+            "2.4.1-events",
+            "2.4.1-playback"
+          ],
+          "sourceIds": [
+            "media"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "MediaError.code",
+            "定数名",
+            "意味"
+          ],
+          "rows": [
+            [
+              "1",
+              "MEDIA_ERR_ABORTED",
+              "利用者の要求で取得を中断"
+            ],
+            [
+              "2",
+              "MEDIA_ERR_NETWORK",
+              "使用可能と判明した後にネットワークエラー"
+            ],
+            [
+              "3",
+              "MEDIA_ERR_DECODE",
+              "使用可能と判明した後にデコードエラー"
+            ],
+            [
+              "4",
+              "MEDIA_ERR_SRC_NOT_SUPPORTED",
+              "リソースが適切でない・対応していない"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.4.1-events"
+          ],
+          "sourceIds": [
+            "media"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "void (async () => {\n  const audio = document.createElement('audio');\n  const url = URL.createObjectURL(\n    new Blob(['not a valid audio file'], {type: 'audio/wav'})\n  );\n  try {\n    console.log(audio.error === null);\n    const failure = new Promise(resolve =>\n      audio.addEventListener('error', resolve, {once: true}));\n    audio.src = url;\n    audio.load();\n    await failure;\n    console.log(audio.error.code);\n    console.log(audio.readyState === audio.HAVE_NOTHING);\n  } finally {\n    audio.removeAttribute('src');\n    audio.load();\n    URL.revokeObjectURL(url);\n  }\n})();",
+          "context": "通常のブラウザの独立したHTMLページ。bodyが存在する状態でclassic scriptとして実行します。 意図的に不正な内容のBlobを音声として読み込ませます。実験終了時にURLを破棄します。",
+          "labId": "LAB-22",
+          "scopeDetailIds": [
+            "2.4.1-loading",
+            "2.4.1-events"
+          ],
+          "sourceIds": [
+            "media"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Chromiumではtrue、4、trueと出力されます。形式の確認段階で拒否されたため、デコード中の障害（3）ではなくリソース非対応（4）です。エラーのmessageはブラウザによって異なるため固定文字列を前提にしません。",
+          "scopeDetailIds": [
+            "2.4.1-events",
+            "2.4.1-loading"
+          ],
+          "sourceIds": [
+            "media"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-22-s5",
+      "title": "現在の動画フレームをCanvasへ描画する",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "DAY-20のdrawImage()は画像だけでなくvideo要素も入力にできます。呼出し時点の再生位置に対応する動画フレームをCanvasの画素に描きます。動画を参照し続ける仕組みではないため、動く映像として表示するには新しいフレームでdrawImage()を繰り返す必要があります。",
+          "scopeDetailIds": [
+            "2.4.1-video-canvas"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "canvas"
+          ]
+        },
+        {
+          "type": "diagram",
+          "text": "video（現在のフレーム） → drawImage(video, x, y, w, h) → Canvasの画素\n次のフレームへ進む → 再度drawImage()",
+          "alt": "一回のdrawImageは呼出し時点の動画フレームを描きます。",
+          "scopeDetailIds": [
+            "2.4.1-video-canvas"
+          ],
+          "sourceIds": [
+            "canvas"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "readyStateがHAVE_CURRENT_DATA以上になった状態で描画します。videoWidthとvideoHeightは動画の自然寸法であり、HTMLの表示寸法とは異なります。別オリジンの映像にCORS許可がない場合、描画できてもCanvasの画素読み取りに制限がかかります（DAY-20）。",
+          "scopeDetailIds": [
+            "2.4.1-video-canvas",
+            "2.4.1-loading"
+          ],
+          "sourceIds": [
+            "canvas",
+            "media"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "void (async () => {\n  // 準備: 外部ファイルの代わりに赤い映像を生成する。\n  const source = document.createElement('canvas');\n  source.width = source.height = 32;\n  const s = source.getContext('2d');\n  s.fillStyle = 'rgb(255,0,0)';\n  s.fillRect(0, 0, 32, 32);\n  document.body.append(source);\n  const stream = source.captureStream(15);\n  const video = document.createElement('video');\n  video.muted = true;\n  video.srcObject = stream;\n  document.body.append(video);\n  const redraw = setInterval(() => s.fillRect(0, 0, 32, 32), 70);\n  try {\n    await video.play();\n    const dest = document.createElement('canvas');\n    dest.width = dest.height = 32;\n    document.body.append(dest);\n    const ctx = dest.getContext('2d');\n    if (video.readyState >= video.HAVE_CURRENT_DATA) {\n      ctx.drawImage(video, 0, 0, 32, 32);\n      const [r, g, b, a] = ctx.getImageData(16, 16, 1, 1).data;\n      console.log(video.videoWidth, video.videoHeight);\n      console.log(r > 200 && g < 30 && b < 30 && a === 255);\n    }\n  } catch (error) {\n    console.log('動画の再生失敗', error.name);\n  } finally {\n    clearInterval(redraw);\n    video.pause();\n    video.srcObject = null;\n    stream.getTracks().forEach(track => track.stop());\n    video.remove();\n    source.remove();\n  }\n})();",
+          "context": "通常のブラウザの独立したHTMLページ。bodyが存在する状態でclassic scriptとして実行します。 captureStream()で自作CanvasからMediaStreamを生成する補足的な準備を行います。外部ファイル・実機カメラは不要です。Chromiumで消音再生を許可する環境を想定します。",
+          "labId": "LAB-22",
+          "scopeDetailIds": [
+            "2.4.1-video-canvas",
+            "2.4.1-playback",
+            "2.4.1-loading"
+          ],
+          "sourceIds": [
+            "canvas",
+            "media",
+            "capture"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Chromiumでの出力は32 32、trueです。再生中のvideoをdrawImage()に渡し、中央画素が赤に近いことを確認しています。映像変換の丸め誤差を考慮してRGB値そのものは固定しません。captureStream()とsetInterval()は実験用映像の生成に使うだけであり、この小項目の中心は動画フレームの描画です。終了時にはタイマーとMediaStreamのトラックを停止します。",
+          "scopeDetailIds": [
+            "2.4.1-video-canvas"
+          ],
+          "sourceIds": [
+            "canvas",
+            "capture"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "実際に動画を連続描画する場合はDAY-21のrequestAnimationFrameなどから、準備できたフレームを繰り返し描画します。DAY-22の要点は、再生要求と実際の開始、pausedとended、取得状態と準備状態、停止と再読込、動画と描画済み画素を区別することです。次はDAY-23で保存領域を学びます。",
+          "scopeDetailIds": [
+            "2.4.1-playback",
+            "2.4.1-loading",
+            "2.4.1-events",
+            "2.4.1-video-canvas"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "media",
+            "canvas"
+          ]
+        }
+      ]
+    }
+  ]
+}
