@@ -23,3 +23,4 @@ jobs:
       - run: npm run validate
       - run: npm run build:index
       - run: npm run build
+      - run: npm run build:lab-candidate

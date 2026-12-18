@@ -14,7 +14,9 @@
     "test:browser": "playwright test",
     "fixtures": "node fixtures/server.mjs",
     "build": "node scripts/build.mjs",
-    "preview:public": "npm run build && node scripts/serve-dist.mjs"
+    "preview:public": "npm run build && node scripts/serve-dist.mjs",
+    "build:lab-candidate": "node scripts/build-lab-candidate.mjs",
+    "preview:lab-candidate": "npm run build:lab-candidate && node scripts/serve-lab-candidate.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.66.0",

@@ -1,0 +1,20 @@
+import {normalizeSource} from './model.js';
+// Local candidate only. These values never come from query strings or learner storage.
+export const CANDIDATE_PARENT='http://127.0.0.1:4175';
+export const CANDIDATE_PREFIX='/html5_lv2/';
+export const CANDIDATE_RUNNER='http://127.0.0.2:4176/worker.html';
+export const POLICY_VERSION='worker-candidate-v1';
+export function isCandidateLocation(location){
+ return location?.origin===CANDIDATE_PARENT&&typeof location.pathname==='string'&&location.pathname.startsWith(CANDIDATE_PREFIX);
+}
+export function candidateWorkerAllowed(policy,doc,example,raw,location){
+ if(!isCandidateLocation(location)||doc?.status!=='verified'||doc.kind!=='lab'||example?.mode!=='worker'||!policy||!Object.hasOwn(policy,example.id))return false;
+ const entry=policy[example.id];
+ if(!entry||entry.docId!==doc.id||entry.version!==POLICY_VERSION||typeof entry.sha256!=='string'||!/^[0-9a-f]{64}$/.test(entry.sha256))return false;
+ try{
+  const source=normalizeSource('worker',raw);
+  // The build independently verifies a pinned SHA-256. Exact original source equality
+  // is synchronous and fail-closed even if the fetched JSON is changed.
+  return source.html===entry.source.html&&source.css===entry.source.css&&source.js===entry.source.js;
+ }catch{return false;}
+}
