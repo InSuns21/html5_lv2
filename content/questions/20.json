@@ -1,0 +1,529 @@
+{
+  "id": "QUIZ-20",
+  "kind": "quiz",
+  "title": "Canvas 2D 画像・変換・状態",
+  "status": "verified",
+  "scope": [
+    "2.3.1"
+  ],
+  "prerequisites": [
+    "DAY-20"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "canvas",
+      "title": "WHATWG HTML — The canvas element",
+      "url": "https://html.spec.whatwg.org/multipage/canvas.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "mdn",
+      "title": "MDN — CanvasRenderingContext2D",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "cors-image",
+      "title": "MDN — Use cross-origin images in a canvas",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/How_to/CORS_enabled_image",
+      "checked": "2026-12-18"
+    }
+  ],
+  "questions": [
+    {
+      "id": "QUIZ-20-q01",
+      "kind": "multiple",
+      "stem": "save()で保存され、対応するrestore()で復元されるものをすべて選んでください。",
+      "scope": [
+        "2.3.1"
+      ],
+      "sourceIds": [
+        "canvas",
+        "official-v25"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "既に描画されたビットマップ"
+        },
+        {
+          "id": "b",
+          "text": "現在の変換行列"
+        },
+        {
+          "id": "c",
+          "text": "クリッピング領域"
+        },
+        {
+          "id": "d",
+          "text": "現在のデフォルトパス"
+        }
+      ],
+      "correct": [
+        "b",
+        "c"
+      ],
+      "rationales": {
+        "a": "描画済み画素は状態スタックに保存されません。",
+        "b": "現在の変換行列は描画状態の一部です。",
+        "c": "クリッピング領域も描画状態の一部です。",
+        "d": "現在のデフォルトパスは描画状態の一部ではありません。"
+      }
+    },
+    {
+      "id": "QUIZ-20-q02",
+      "kind": "code",
+      "stem": "2回の出力はどうなりますか。",
+      "scope": [
+        "2.3.1"
+      ],
+      "sourceIds": [
+        "canvas",
+        "official-v25"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "0 → 0"
+        },
+        {
+          "id": "b",
+          "text": "255 → 255"
+        },
+        {
+          "id": "c",
+          "text": "0 → 255"
+        },
+        {
+          "id": "d",
+          "text": "255 → 0"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "先に描いた青い画素は残り、次の赤い画素も描かれます。",
+        "b": "restoreは青い画素を消さず、fillStyleを赤に戻すので両方255です。",
+        "c": "最初の青成分も255です。",
+        "d": "restore後の描画色は赤なので2回目も255です。"
+      },
+      "code": "const canvas = document.createElement('canvas');\ncanvas.width = 100;\ncanvas.height = 100;\nconst ctx = canvas.getContext('2d');\nif (!ctx) throw new Error('Canvas 2D unavailable');\nctx.fillStyle = '#ff0000';\nctx.save();\nctx.fillStyle = '#0000ff';\nctx.fillRect(0,0,20,20);\nctx.restore();\nctx.fillRect(30,0,20,20);\nconsole.log(ctx.getImageData(10,10,1,1).data[2]);\nconsole.log(ctx.getImageData(40,10,1,1).data[0]);",
+      "context": "独立したブラウザのclassic script。100×100の新しい透過可能なCanvasを使用し、初期描画状態から開始します。",
+      "testId": "LAB-20"
+    },
+    {
+      "id": "QUIZ-20-q03",
+      "kind": "code",
+      "stem": "clip()後にbeginPath()を呼び出したとき、指定2点のアルファ値はどうなりますか。",
+      "scope": [
+        "2.3.1"
+      ],
+      "sourceIds": [
+        "canvas",
+        "official-v25"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "0 → 255"
+        },
+        {
+          "id": "b",
+          "text": "255 → 255"
+        },
+        {
+          "id": "c",
+          "text": "255 → 0"
+        },
+        {
+          "id": "d",
+          "text": "0 → 0"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "内側は描画され、外側はクリップされます。",
+        "b": "beginPathはクリッピング領域を初期化しません。",
+        "c": "クリッピング領域内の画素のみ描画されます。",
+        "d": "矩形の内側は描画可能です。"
+      },
+      "code": "const canvas = document.createElement('canvas');\ncanvas.width = 100;\ncanvas.height = 100;\nconst ctx = canvas.getContext('2d');\nif (!ctx) throw new Error('Canvas 2D unavailable');\nctx.beginPath();\nctx.rect(0,0,20,20);\nctx.clip();\nctx.beginPath();\nctx.fillRect(0,0,60,60);\nconsole.log(ctx.getImageData(10,10,1,1).data[3]);\nconsole.log(ctx.getImageData(40,40,1,1).data[3]);",
+      "context": "独立したブラウザのclassic script。100×100の新しい透過可能なCanvasを使用し、初期描画状態から開始します。",
+      "testId": "LAB-20"
+    },
+    {
+      "id": "QUIZ-20-q04",
+      "kind": "code",
+      "stem": "指定の点を変換行列で変換した結果をx、yの順で出力するとどうなりますか。",
+      "scope": [
+        "2.3.1"
+      ],
+      "sourceIds": [
+        "canvas",
+        "official-v25"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "20 → 32"
+        },
+        {
+          "id": "b",
+          "text": "30 → 72"
+        },
+        {
+          "id": "c",
+          "text": "15 → 24"
+        },
+        {
+          "id": "d",
+          "text": "30 → 24"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "平行移動の成分にも拡大率が作用します。",
+        "b": "行列はS×Tなので(5+10,4+20)を(2,3)倍して(30,72)です。",
+        "c": "これは平行移動だけの結果です。",
+        "d": "y方向にも3倍が作用します。"
+      },
+      "code": "const canvas = document.createElement('canvas');\ncanvas.width = 100;\ncanvas.height = 100;\nconst ctx = canvas.getContext('2d');\nif (!ctx) throw new Error('Canvas 2D unavailable');\nctx.scale(2,3);\nctx.translate(10,20);\nconst p = ctx.getTransform().transformPoint(new DOMPoint(5,4));\nconsole.log(p.x);\nconsole.log(p.y);",
+      "context": "独立したブラウザのclassic script。100×100の新しい透過可能なCanvasを使用し、初期描画状態から開始します。",
+      "testId": "LAB-20"
+    },
+    {
+      "id": "QUIZ-20-q05",
+      "kind": "code",
+      "stem": "変換を置き換えるsetTransform()の後、点の変換結果はどうなりますか。",
+      "scope": [
+        "2.3.1"
+      ],
+      "sourceIds": [
+        "canvas",
+        "official-v25"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "63 → 75"
+        },
+        {
+          "id": "b",
+          "text": "8 → 18"
+        },
+        {
+          "id": "c",
+          "text": "13 → 25"
+        },
+        {
+          "id": "d",
+          "text": "55 → 57"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "先のtranslateはsetTransformで置き換わります。",
+        "b": "指定行列の平行移動成分5と7を加える必要があります。",
+        "c": "x=2×4+5、y=3×6+7です。",
+        "d": "元の点の座標が反映されていません。"
+      },
+      "code": "const canvas = document.createElement('canvas');\ncanvas.width = 100;\ncanvas.height = 100;\nconst ctx = canvas.getContext('2d');\nif (!ctx) throw new Error('Canvas 2D unavailable');\nctx.translate(50,50);\nctx.setTransform(2,0,0,3,5,7);\nconst p = ctx.getTransform().transformPoint(new DOMPoint(4,6));\nconsole.log(p.x);\nconsole.log(p.y);",
+      "context": "独立したブラウザのclassic script。100×100の新しい透過可能なCanvasを使用し、初期描画状態から開始します。",
+      "testId": "LAB-20"
+    },
+    {
+      "id": "QUIZ-20-q06",
+      "kind": "single",
+      "stem": "globalCompositeOperation='destination-over'で新たに不透明な図形を描画するとき、既存の不透明な画素との重なりはどうなりますか。",
+      "scope": [
+        "2.3.1"
+      ],
+      "sourceIds": [
+        "canvas",
+        "official-v25"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "新しい図形が手前に表示される。"
+        },
+        {
+          "id": "b",
+          "text": "既存の画素が重なり部分の手前に残る。"
+        },
+        {
+          "id": "c",
+          "text": "既存の画素がすべて消える。"
+        },
+        {
+          "id": "d",
+          "text": "描画面全体が透明になる。"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "新しい図形を手前に重ねるのは通常source-overです。",
+        "b": "destination-overは既存の画素を手前に合成します。",
+        "c": "既存画素の消去を行う演算ではありません。",
+        "d": "透明になるという規則はありません。"
+      }
+    },
+    {
+      "id": "QUIZ-20-q07",
+      "kind": "code",
+      "stem": "不透明な図形をdestination-outで重ねた後のアルファ値を予測してください。",
+      "scope": [
+        "2.3.1"
+      ],
+      "sourceIds": [
+        "canvas",
+        "official-v25"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "255 → 255"
+        },
+        {
+          "id": "b",
+          "text": "255 → 0"
+        },
+        {
+          "id": "c",
+          "text": "0 → 0"
+        },
+        {
+          "id": "d",
+          "text": "0 → 255"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "rationales": {
+        "a": "重なった部分は消えます。",
+        "b": "重なり内部は消え、外部は残ります。",
+        "c": "新しい図形の外の画素は影響を受けません。",
+        "d": "不透明なsourceが重なったdestinationを消去します。"
+      },
+      "code": "const canvas = document.createElement('canvas');\ncanvas.width = 100;\ncanvas.height = 100;\nconst ctx = canvas.getContext('2d');\nif (!ctx) throw new Error('Canvas 2D unavailable');\nctx.fillRect(0,0,60,60);\nctx.globalCompositeOperation = 'destination-out';\nctx.fillRect(20,20,20,20);\nconsole.log(ctx.getImageData(30,30,1,1).data[3]);\nconsole.log(ctx.getImageData(10,10,1,1).data[3]);",
+      "context": "独立したブラウザのclassic script。100×100の新しい透過可能なCanvasを使用し、初期描画状態から開始します。",
+      "testId": "LAB-20"
+    },
+    {
+      "id": "QUIZ-20-q08",
+      "kind": "single",
+      "stem": "drawImage(image, sx, sy, sw, sh, dx, dy, dw, dh)のswとdwの意味として正しいものはどれですか。",
+      "scope": [
+        "2.3.1"
+      ],
+      "sourceIds": [
+        "canvas",
+        "official-v25"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "swは元画像から切り出す幅、dwは描画先の幅"
+        },
+        {
+          "id": "b",
+          "text": "swは描画先の幅、dwは元画像から切り出す幅"
+        },
+        {
+          "id": "c",
+          "text": "どちらも元画像全体の幅"
+        },
+        {
+          "id": "d",
+          "text": "swは描画先のx座標、dwは描画先のy座標"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "sはsource、dはdestinationです。",
+        "b": "意味が逆です。",
+        "c": "それぞれ別の矩形の幅です。",
+        "d": "位置はsxやdxなどで指定します。"
+      }
+    },
+    {
+      "id": "QUIZ-20-q09",
+      "kind": "code",
+      "stem": "ImageDataの長さと、幅3の画像における座標(1,1)のR成分の添字はどうなりますか。",
+      "scope": [
+        "2.3.1"
+      ],
+      "sourceIds": [
+        "canvas",
+        "official-v25"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "6 → 4"
+        },
+        {
+          "id": "b",
+          "text": "24 → 4"
+        },
+        {
+          "id": "c",
+          "text": "24 → 16"
+        },
+        {
+          "id": "d",
+          "text": "12 → 16"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "1画素に4成分あるため長さは24です。",
+        "b": "2行目の画素も含めて添字を計算します。",
+        "c": "3×2×4=24、4×(1×3+1)=16です。",
+        "d": "長さは3×2×4です。"
+      },
+      "code": "const canvas = document.createElement('canvas');\ncanvas.width = 100;\ncanvas.height = 100;\nconst ctx = canvas.getContext('2d');\nif (!ctx) throw new Error('Canvas 2D unavailable');\nconst image = ctx.createImageData(3,2);\nconsole.log(image.data.length);\nconsole.log(4 * (1 * image.width + 1));",
+      "context": "独立したブラウザのclassic script。100×100の新しい透過可能なCanvasを使用し、初期描画状態から開始します。",
+      "testId": "LAB-20"
+    },
+    {
+      "id": "QUIZ-20-q10",
+      "kind": "code",
+      "stem": "globalAlpha=0かつ座標変換中にputImageDataを呼び出した場合、2点のアルファ値はどうなりますか。",
+      "scope": [
+        "2.3.1"
+      ],
+      "sourceIds": [
+        "canvas",
+        "official-v25"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "0 → 0"
+        },
+        {
+          "id": "b",
+          "text": "255 → 0"
+        },
+        {
+          "id": "c",
+          "text": "0 → 255"
+        },
+        {
+          "id": "d",
+          "text": "255 → 255"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "putImageDataはglobalAlphaの影響を受けません。",
+        "b": "変換もglobalAlphaも無視してビットマップ座標(10,10)に書き込みます。",
+        "c": "座標変換はputImageDataに作用しません。",
+        "d": "書き込みは1画素のみです。"
+      },
+      "code": "const canvas = document.createElement('canvas');\ncanvas.width = 100;\ncanvas.height = 100;\nconst ctx = canvas.getContext('2d');\nif (!ctx) throw new Error('Canvas 2D unavailable');\nconst data = ctx.createImageData(1,1);\ndata.data.set([255,0,0,255]);\nctx.translate(30,0);\nctx.globalAlpha = 0;\nctx.putImageData(data,10,10);\nconsole.log(ctx.getImageData(10,10,1,1).data[3]);\nconsole.log(ctx.getImageData(40,10,1,1).data[3]);",
+      "context": "独立したブラウザのclassic script。100×100の新しい透過可能なCanvasを使用し、初期描画状態から開始します。",
+      "testId": "LAB-20"
+    },
+    {
+      "id": "QUIZ-20-q11",
+      "kind": "multiple",
+      "stem": "CORS許可なしで読み込んだ別オリジン画像をCanvasへ描いた結果、origin-cleanがfalseになりました。正しい説明をすべて選んでください。",
+      "scope": [
+        "2.3.1"
+      ],
+      "sourceIds": [
+        "canvas",
+        "cors-image",
+        "official-v25"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "画像を描けた場合でもgetImageDataがSecurityErrorを投げることがある。"
+        },
+        {
+          "id": "b",
+          "text": "clearRectだけでorigin-cleanをtrueに戻せる。"
+        },
+        {
+          "id": "c",
+          "text": "CORSモードでの画像読込みには配信元の適切な許可が必要である。"
+        },
+        {
+          "id": "d",
+          "text": "crossOriginを指定すれば配信元の許可は不要になる。"
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "rationales": {
+        "a": "描画と画素の読み取りは別の制約です。",
+        "b": "画素を消すだけではorigin-cleanは復元されません。",
+        "c": "CORS要求に対する許可応答が必要です。",
+        "d": "属性だけでアクセス許可を得られるわけではありません。"
+      }
+    },
+    {
+      "id": "QUIZ-20-q12",
+      "kind": "short",
+      "stem": "透明黒で初期化された新しいImageDataを幅と高さから作るメソッド名を答えてください。",
+      "scope": [
+        "2.3.1"
+      ],
+      "sourceIds": [
+        "canvas",
+        "official-v25"
+      ],
+      "acceptedAnswers": [
+        "createImageData",
+        "createImageData()"
+      ],
+      "normalization": "trim",
+      "explanation": "createImageData(w,h)は指定寸法の新しいImageDataを生成します。名前のみと括弧付き表記を受理します。"
+    },
+    {
+      "id": "QUIZ-20-q13",
+      "kind": "short",
+      "stem": "origin-cleanがfalseのCanvasでgetImageData()を呼び出した際のDOMExceptionのnameを答えてください。",
+      "scope": [
+        "2.3.1"
+      ],
+      "sourceIds": [
+        "canvas",
+        "cors-image",
+        "official-v25"
+      ],
+      "acceptedAnswers": [
+        "SecurityError"
+      ],
+      "normalization": "trim",
+      "explanation": "SecurityErrorです。別オリジン画像からの無許可の画素読取りを防止します。"
+    }
+  ]
+}
