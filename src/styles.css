@@ -143,13 +143,14 @@ button:disabled{opacity:.6;cursor:not-allowed}
 
 
 /* Native textarea + inert Prism mirror. No syntax markup is interpreted as HTML. */
-.lab-editor-box{position:relative;min-width:0}
+.lab-editor-box{position:relative;min-width:0;overflow:clip}
+.lab-editor-box .lab-editor:focus-visible{outline-offset:-3px}
 .lab-editor-box .lab-editor,.lab-editor-mirror,.lab-editor-mirror code{
  font:normal .9rem/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;
  font-variant-ligatures:none;letter-spacing:normal;tab-size:2;white-space:pre;overflow-wrap:normal;word-break:normal;
 }
 .lab-editor-box .lab-editor{position:relative;z-index:1}
-.lab-editor-mirror{position:absolute;inset:1px auto auto 1px;margin:0;padding:.75rem;border:0;border-radius:0;max-width:none;overflow:hidden;pointer-events:none;background:var(--code);display:none}
+.lab-editor-mirror{position:absolute;inset:1px auto auto 1px;margin:0;padding:.75rem;border:0;border-radius:0;max-width:calc(100% - 2px);max-height:calc(100% - 2px);overflow:hidden;pointer-events:none;background:var(--code);display:none}
 .lab-editor-mirror .syntax-code span{font-weight:normal;font-style:normal}
 .lab-color-active .lab-editor-mirror{display:block}
 .lab-color-active .lab-editor{background:transparent;color:transparent;-webkit-text-fill-color:transparent;caret-color:var(--fg)}
