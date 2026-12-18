@@ -78,12 +78,13 @@ async function walk(dir,prefix=''){
 }
 const inside=(base,file)=>{const rel=relative(base,file);return rel&&!rel.startsWith('..')&&!isAbsolute(rel);};
 const csp="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; frame-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'";
-export async function build(){
+export async function build({candidateBase=false}={}){
+ if(typeof candidateBase!=='boolean')throw Error('Invalid build target');
  const corpus=await loadCorpus(),errors=validateCorpus(corpus);
  if(corpus.details)errors.push(...validateScopeDetail(corpus.details,corpus.coverage,corpus.tasks));
  if(corpus.states['AUDIT-SECURITY']!=='plan_done'||!corpus.details)errors.push('Public build requires security audit and scope ledger');
  if(errors.length)throw Error(errors.join('\n'));
- const {verified,catalog}=publicData(corpus),expected=expectedPublicPaths(verified),out=resolve(root,'dist');
+ const {verified,catalog}=publicData(corpus),expected=expectedPublicPaths(verified),out=resolve(root,candidateBase?'dist-lab-candidate':'dist');
  const realRoot=await realpath(root);
  await rm(out,{recursive:true,force:true});await mkdir(out,{recursive:true});
  const write=async(path,data)=>{const target=resolve(out,path);if(!inside(out,target))throw Error('Unsafe output path');await mkdir(resolve(target,'..'),{recursive:true});await writeFile(target,data);};

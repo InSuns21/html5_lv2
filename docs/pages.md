@@ -18,3 +18,4 @@
 ## 公開実行候補（設計段階）
 LAB-PUBLIC-02以降では候補を通常のdistと別ディレクトリ・明示コマンド・localhost別ポートに分離する予定です。通常のPages workflowはdistだけをアップロードし、LAB-PUBLIC-07の独立監査と明示承認まではread-only/CSP/runner非配布の契約を維持します。候補コマンドはLAB-PUBLIC-01では未実装です。受入条件と読解専用への復旧手順は `plan/PLAYGROUND.md` の公開実行v2設計を参照してください。
 
+LAB-PUBLIC-02で候補コマンド `npm run build:lab-candidate` / `npm run preview:lab-candidate` を追加しました。候補は `dist-lab-candidate`、通常は `dist` です。Pages workflowのupload pathは引き続きdistのみです。候補で必要な固定別ホストと応答ヘッダーは本番に存在すると仮定しません。

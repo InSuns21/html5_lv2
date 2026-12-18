@@ -1,7 +1,8 @@
 import {LIMITS,normalizeSource,isRunnerEvent,isLoopback,formatValue} from './model.js';
+import {workerMain} from './worker-runtime.js';
 const CSP="default-src 'none'; script-src 'unsafe-inline' blob:; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; worker-src blob:; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'";
 // Fixed bootstrap only. Source strings are delivered by postMessage, not interpolated into srcdoc.
-function frameMain(parentOrigin,runId,mode,limits,format){
+function frameMain(parentOrigin,runId,mode,limits,format,workerMain){
  const send=parent.postMessage.bind(parent);
  let worker=null,logCount=0,limited=false,urls=[];
  function cleanup(){
@@ -23,24 +24,6 @@ function frameMain(parentOrigin,runId,mode,limits,format){
   }
  }
  // This is executed inside a fresh worker, not the frame or the learner's page.
- function workerMain(sourceUrl,runId,limits,format){
-  const post=self.postMessage.bind(self);let count=0,limited=false;
-  const emit=(kind,text='')=>{
-   if(limited)return;
-   if(kind==='log'||kind==='error'){
-    if(count>=limits.logs){limited=true;post({runId,kind:'limit',text:'ログ上限に達しました'});return;}
-    count++;
-   }
-   post({runId,kind,text:String(text).slice(0,limits.line)});
-  };
-  for(const level of ['log','info','warn','error','debug'])console[level]=(...args)=>emit('log',level+': '+args.slice(0,16).map(format).join(' '));
-  self.addEventListener('unhandledrejection',e=>{e.preventDefault();emit('error','未処理の拒否: '+format(e.reason));});
-  try{
-   // Separate classic script: its directive prologue and global declarations are preserved.
-   importScripts(sourceUrl);
-   emit('status','同期処理終了・時間上限まで非同期ログを収集');
-  }catch(e){emit('error',format(e));}
- }
  function runWorker(source){
   const userUrl=URL.createObjectURL(new Blob([source.js],{type:'text/javascript'}));urls.push(userUrl);
   const script='('+workerMain.toString()+')('+JSON.stringify(userUrl)+','+JSON.stringify(runId)+','+JSON.stringify(limits)+',('+format.toString()+'));';
@@ -89,7 +72,7 @@ export function createRunner({mount,mode,source,onEvent}){
  iframe.hidden=mode==='worker';
  iframe.className='lab-preview';
  const args=JSON.stringify([location.origin,runId,mode,LIMITS]).replace(/</g,'\\u003c');
- const boot='('+frameMain.toString()+')(...'+args+',('+formatValue.toString()+'));';
+ const boot='('+frameMain.toString()+')(...'+args+',('+formatValue.toString()+'),('+workerMain.toString()+'));';
  iframe.srcdoc='<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="'+CSP+'"><title>隔離実行</title></head><body><script>'+boot+'<\/script></body></html>';
  let active=true,started=false,timer=null,received=0;
  function stop(reason='停止しました'){
