@@ -1,0 +1,556 @@
+{
+  "id": "QUIZ-31",
+  "kind": "quiz",
+  "title": "Web Workers",
+  "status": "verified",
+  "scope": [
+    "2.8.1"
+  ],
+  "prerequisites": [
+    "DAY-31"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "html-worker",
+      "title": "WHATWG HTML Standard — Web workers",
+      "url": "https://html.spec.whatwg.org/multipage/workers.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "html-clone",
+      "title": "WHATWG HTML Standard — Safe passing of structured data",
+      "url": "https://html.spec.whatwg.org/multipage/structured-data.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "html-error",
+      "title": "WHATWG HTML Standard — Runtime script errors",
+      "url": "https://html.spec.whatwg.org/multipage/webappapis.html#runtime-script-errors",
+      "checked": "2026-12-18"
+    }
+  ],
+  "questions": [
+    {
+      "id": "QUIZ-31-q01",
+      "kind": "multiple",
+      "stem": "Web Workersの利点・制約として正しいものをすべて選んでください。",
+      "scope": [
+        "2.8.1"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "html-worker"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "重い計算を画面の処理と別の実行環境に移せる。"
+        },
+        {
+          "id": "b",
+          "text": "Workerは作成元のDOMノードを直接変更できる。"
+        },
+        {
+          "id": "c",
+          "text": "Workerの生成やメッセージの受け渡しにもコストがある。"
+        },
+        {
+          "id": "d",
+          "text": "どの計算も必ずメイン側で実行するより高速になる。"
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "rationales": {
+        "a": "入力や描画のためのメイン側の処理を長時間占有しない設計にできます。",
+        "b": "Dedicated WorkerはDocumentを持たず、メイン側に結果を通知します。",
+        "c": "生成・複製・転送などのコストを考慮します。",
+        "d": "計算規模、通信量、実装に依存します。"
+      }
+    },
+    {
+      "id": "QUIZ-31-q02",
+      "kind": "code",
+      "stem": "Workerの応答を待つとき、出力はどれですか。",
+      "scope": [
+        "2.8.1"
+      ],
+      "sourceIds": [
+        "html-worker"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "12 → queued"
+        },
+        {
+          "id": "b",
+          "text": "queued → 12"
+        },
+        {
+          "id": "c",
+          "text": "queued → 8"
+        },
+        {
+          "id": "d",
+          "text": "queued → undefined"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "メイン側の同期処理が先です。",
+        "b": "送信直後にqueued、その後で12を受け取ります。",
+        "c": "Workerは4を足しています。",
+        "d": "結果はmessageイベントのdataとして受信します。"
+      },
+      "code": "(async () => {\n  const url = URL.createObjectURL(new Blob([\n    \"self.onmessage = e => self.postMessage(e.data + 4);\"\n  ], {type: \"text/javascript\"}));\n  const w = new Worker(url);\n  try {\n    const reply = new Promise((resolve, reject) => {\n      w.onmessage = e => resolve(e.data);\n      w.onerror = reject;\n    });\n    w.postMessage(8);\n    console.log('queued');\n    console.log(await reply);\n  } finally {\n    w.terminate();\n    URL.revokeObjectURL(url);\n  }\n})();",
+      "context": "専用空白ローカルページでclassic scriptとして単独実行します。固定Blob URLのDedicated Workerを利用し、終了とURL解放を行います。公開サイトで自由実行しません。",
+      "testId": "LAB-31"
+    },
+    {
+      "id": "QUIZ-31-q03",
+      "kind": "single",
+      "stem": "Dedicated Workerの処理をメイン側から強制終了する操作はどれですか。",
+      "scope": [
+        "2.8.1"
+      ],
+      "sourceIds": [
+        "html-worker"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "w.close()"
+        },
+        {
+          "id": "b",
+          "text": "w.postMessage(null)"
+        },
+        {
+          "id": "c",
+          "text": "w.terminate()"
+        },
+        {
+          "id": "d",
+          "text": "URL.revokeObjectURL(url)"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "self.close()はWorker側からの終了要求です。",
+        "b": "nullの送信は通常のメッセージです。",
+        "c": "作成側のWorkerオブジェクトのterminate()で終了させます。",
+        "d": "Blob URLの解放とWorkerの終了は別です。"
+      }
+    },
+    {
+      "id": "QUIZ-31-q04",
+      "kind": "code",
+      "stem": "通常の構造化複製でオブジェクトを送信した場合、出力はどれですか。",
+      "scope": [
+        "2.8.1"
+      ],
+      "sourceIds": [
+        "html-worker",
+        "html-clone"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "12 12"
+        },
+        {
+          "id": "b",
+          "text": "10 30"
+        },
+        {
+          "id": "c",
+          "text": "10 12"
+        },
+        {
+          "id": "d",
+          "text": "4 12"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "Worker側の変更は元のinputには反映されません。",
+        "b": "送信後の10ではなく、送信時点の4が渡ります。",
+        "c": "元は10へ変更され、Workerは4を3倍します。",
+        "d": "メイン側で10へ変更しています。"
+      },
+      "code": "(async () => {\n  const url = URL.createObjectURL(new Blob([\n    \"self.onmessage = e => { e.data.n *= 3; self.postMessage(e.data); };\"\n  ], {type: \"text/javascript\"}));\n  const w = new Worker(url);\n  try {\n    const reply = new Promise((resolve, reject) => {\n      w.onmessage = e => resolve(e.data);\n      w.onerror = reject;\n    });\n    const input = {n: 4};\n    w.postMessage(input);\n    input.n = 10;\n    const result = await reply;\n    console.log(input.n, result.n);\n  } finally {\n    w.terminate();\n    URL.revokeObjectURL(url);\n  }\n})();",
+      "context": "専用空白ローカルページでclassic scriptとして単独実行します。固定Blob URLのDedicated Workerを利用し、終了とURL解放を行います。公開サイトで自由実行しません。",
+      "testId": "LAB-31"
+    },
+    {
+      "id": "QUIZ-31-q05",
+      "kind": "multiple",
+      "stem": "構造化複製について正しいものをすべて選んでください。",
+      "scope": [
+        "2.8.1"
+      ],
+      "sourceIds": [
+        "html-clone"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "循環参照を含む対応オブジェクトも複製できる。"
+        },
+        {
+          "id": "b",
+          "text": "関数の実行環境やクロージャもそのまま複製できる。"
+        },
+        {
+          "id": "c",
+          "text": "通常のオブジェクトは送信元と受信側で独立する。"
+        },
+        {
+          "id": "d",
+          "text": "JSON.stringify()と完全に同じ対象・結果である。"
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "rationales": {
+        "a": "構造化複製は循環構造を処理できます。",
+        "b": "関数は複製不可でDataCloneErrorになります。",
+        "c": "通常の複製では同じオブジェクト参照を共有しません。",
+        "d": "Map、Date、循環参照などでJSONと異なります。"
+      }
+    },
+    {
+      "id": "QUIZ-31-q06",
+      "kind": "code",
+      "stem": "ArrayBufferを転送リストなしで送信します。出力はどれですか。",
+      "scope": [
+        "2.8.1"
+      ],
+      "sourceIds": [
+        "html-worker",
+        "html-clone"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "0 → 16"
+        },
+        {
+          "id": "b",
+          "text": "16 → 0"
+        },
+        {
+          "id": "c",
+          "text": "0 → 0"
+        },
+        {
+          "id": "d",
+          "text": "16 → 16"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "rationales": {
+        "a": "転送リストを指定していないので元のバッファは切り離されません。",
+        "b": "受信側も16バイトのバッファを得ます。",
+        "c": "複製により両方で16バイトです。",
+        "d": "通常の構造化複製なので双方のbyteLengthは16です。"
+      },
+      "code": "(async () => {\n  const url = URL.createObjectURL(new Blob([\n    \"self.onmessage = e => self.postMessage(e.data.byteLength);\"\n  ], {type: \"text/javascript\"}));\n  const w = new Worker(url);\n  try {\n    const reply = new Promise((resolve, reject) => {\n      w.onmessage = e => resolve(e.data);\n      w.onerror = reject;\n    });\n    const b = new ArrayBuffer(16);\n    w.postMessage(b);\n    console.log(b.byteLength);\n    console.log(await reply);\n  } finally {\n    w.terminate();\n    URL.revokeObjectURL(url);\n  }\n})();",
+      "context": "専用空白ローカルページでclassic scriptとして単独実行します。固定Blob URLのDedicated Workerを利用し、終了とURL解放を行います。公開サイトで自由実行しません。",
+      "testId": "LAB-31"
+    },
+    {
+      "id": "QUIZ-31-q07",
+      "kind": "code",
+      "stem": "ArrayBufferを転送リストに含めた場合の出力はどれですか。",
+      "scope": [
+        "2.8.1"
+      ],
+      "sourceIds": [
+        "html-worker",
+        "html-clone"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "2 → 9"
+        },
+        {
+          "id": "b",
+          "text": "0 → 3"
+        },
+        {
+          "id": "c",
+          "text": "0 → 9"
+        },
+        {
+          "id": "d",
+          "text": "2 → 3"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "転送後の元バッファは切り離されます。",
+        "b": "添字1は2番目の値9です。",
+        "c": "送信側のbyteLengthは0、受信側では添字1の9を読みます。",
+        "d": "元の長さと添字の双方が誤っています。"
+      },
+      "code": "(async () => {\n  const url = URL.createObjectURL(new Blob([\n    \"self.onmessage = e => self.postMessage(new Uint8Array(e.data)[1]);\"\n  ], {type: \"text/javascript\"}));\n  const w = new Worker(url);\n  try {\n    const reply = new Promise((resolve, reject) => {\n      w.onmessage = e => resolve(e.data);\n      w.onerror = reject;\n    });\n    const b = new Uint8Array([3, 9]).buffer;\n    w.postMessage(b, [b]);\n    console.log(b.byteLength);\n    console.log(await reply);\n  } finally {\n    w.terminate();\n    URL.revokeObjectURL(url);\n  }\n})();",
+      "context": "専用空白ローカルページでclassic scriptとして単独実行します。固定Blob URLのDedicated Workerを利用し、終了とURL解放を行います。公開サイトで自由実行しません。",
+      "testId": "LAB-31"
+    },
+    {
+      "id": "QUIZ-31-q08",
+      "kind": "multiple",
+      "stem": "Workerに大きなデータを渡すときの判断として正しいものをすべて選んでください。",
+      "scope": [
+        "2.8.1"
+      ],
+      "sourceIds": [
+        "html-clone"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "通常の複製はメモリや処理時間の追加コストを生じ得る。"
+        },
+        {
+          "id": "b",
+          "text": "転送リストでArrayBufferを転送すれば元もそのまま利用できる。"
+        },
+        {
+          "id": "c",
+          "text": "転送はデータ領域の所有権を移す方式である。"
+        },
+        {
+          "id": "d",
+          "text": "SharedArrayBufferは通常のArrayBuffer転送と同じ意味である。"
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "rationales": {
+        "a": "データのサイズ・実装によって複製コストが変化します。",
+        "b": "元のArrayBufferは切り離されます。",
+        "c": "受信側にデータ領域を渡し、元のバッファは切り離されます。",
+        "d": "共有メモリは別の仕組みで、同期・利用条件があります。"
+      }
+    },
+    {
+      "id": "QUIZ-31-q09",
+      "kind": "single",
+      "stem": "Dedicated Worker内のグローバル環境に関する正しい説明はどれですか。",
+      "scope": [
+        "2.8.1"
+      ],
+      "sourceIds": [
+        "html-worker"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "documentとwindowが常に作成元ページを参照する。"
+        },
+        {
+          "id": "b",
+          "text": "documentは利用できないが、selfやpostMessageなどが利用できる。"
+        },
+        {
+          "id": "c",
+          "text": "一切のイベント処理ができない。"
+        },
+        {
+          "id": "d",
+          "text": "Workerは必ずメイン側の変数を直接参照できる。"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "作成元のWindowとDocumentはWorkerに存在しません。",
+        "b": "WorkerGlobalScopeに固有のAPIが用意されています。",
+        "c": "Workerはmessageなどのイベントを扱います。",
+        "d": "別の実行環境なので通常の変数参照を共有しません。"
+      }
+    },
+    {
+      "id": "QUIZ-31-q10",
+      "kind": "code",
+      "stem": "関数をWorkerへ送ろうとした場合の出力はどれですか。",
+      "scope": [
+        "2.8.1"
+      ],
+      "sourceIds": [
+        "html-worker",
+        "html-clone"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "sent → number"
+        },
+        {
+          "id": "b",
+          "text": "DataCloneError → number"
+        },
+        {
+          "id": "c",
+          "text": "TypeError → number"
+        },
+        {
+          "id": "d",
+          "text": "DataCloneError → function"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "関数を送る段階で例外になります。",
+        "b": "同期的なDataCloneErrorを捕捉し、次の数値メッセージは正常に受信されます。",
+        "c": "関数の構造化複製失敗はDataCloneErrorです。",
+        "d": "2回目に送る値は数値です。"
+      },
+      "code": "(async () => {\n  const url = URL.createObjectURL(new Blob([\n    \"self.onmessage = e => self.postMessage(typeof e.data);\"\n  ], {type: \"text/javascript\"}));\n  const w = new Worker(url);\n  try {\n    try {\n      w.postMessage(function f() {});\n      console.log('sent');\n    } catch (e) {\n      console.log(e.name);\n    }\n    const reply = new Promise((resolve, reject) => {\n      w.onmessage = e => resolve(e.data);\n      w.onerror = reject;\n    });\n    w.postMessage(42);\n    console.log(await reply);\n  } finally {\n    w.terminate();\n    URL.revokeObjectURL(url);\n  }\n})();",
+      "context": "専用空白ローカルページでclassic scriptとして単独実行します。固定Blob URLのDedicated Workerを利用し、終了とURL解放を行います。公開サイトで自由実行しません。",
+      "testId": "LAB-31"
+    },
+    {
+      "id": "QUIZ-31-q11",
+      "kind": "code",
+      "stem": "Worker内の未捕捉例外をメイン側のイベントで観測します。固定例の出力はどれですか。",
+      "scope": [
+        "2.8.1"
+      ],
+      "sourceIds": [
+        "html-worker",
+        "html-error"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "true true"
+        },
+        {
+          "id": "b",
+          "text": "false true"
+        },
+        {
+          "id": "c",
+          "text": "true false"
+        },
+        {
+          "id": "d",
+          "text": "false false"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "この同一オリジンの固定コードではmessageに指定した文字列を含み、行番号は正です。",
+        "b": "エラー文字列calc-errorを含みます。",
+        "c": "この固定実行例では行番号が報告されます。",
+        "d": "固定例では両条件とも成立します。"
+      },
+      "code": "(async () => {\n  const url = URL.createObjectURL(new Blob([\n    \"self.onmessage = () => { throw new Error('calc-error'); };\"\n  ], {type: \"text/javascript\"}));\n  const w = new Worker(url);\n  try {\n    const reply = new Promise(resolve => {\n      w.onerror = e => {\n        e.preventDefault();\n        resolve([e.message.includes('calc-error'), e.lineno > 0]);\n      };\n    });\n    w.postMessage(null);\n    console.log((await reply).join(' '));\n  } finally {\n    w.terminate();\n    URL.revokeObjectURL(url);\n  }\n})();",
+      "context": "専用空白ローカルページでclassic scriptとして単独実行します。固定Blob URLのDedicated Workerを利用し、終了とURL解放を行います。公開サイトで自由実行しません。",
+      "testId": "LAB-31"
+    },
+    {
+      "id": "QUIZ-31-q12",
+      "kind": "single",
+      "stem": "Worker内部で後から発生する未捕捉例外について適切な処理はどれですか。",
+      "scope": [
+        "2.8.1"
+      ],
+      "sourceIds": [
+        "html-worker",
+        "html-error"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "postMessage()をtry/catchで囲めば必ずWorker内部の例外を捕捉できる。"
+        },
+        {
+          "id": "b",
+          "text": "onmessageだけで必ず例外を受け取れる。"
+        },
+        {
+          "id": "c",
+          "text": "メイン側のWorkerのerrorイベントを監視する。"
+        },
+        {
+          "id": "d",
+          "text": "errorイベントのpreventDefault()を呼ぶと失敗した計算が自動再開する。"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "送信時の同期例外と別環境の後続例外は別です。",
+        "b": "messageイベントは通常のメッセージ通知です。",
+        "c": "onerrorやaddEventListener('error', ...)で観測します。",
+        "d": "既定のエラー報告を抑える操作で、再開はしません。"
+      }
+    },
+    {
+      "id": "QUIZ-31-q13",
+      "kind": "short",
+      "stem": "Workerオブジェクトをメイン側から終了するメソッド名を、括弧なしで記入してください。",
+      "scope": [
+        "2.8.1"
+      ],
+      "sourceIds": [
+        "html-worker"
+      ],
+      "acceptedAnswers": [
+        "terminate"
+      ],
+      "normalization": "trim",
+      "explanation": "w.terminate()でWorkerを終了します。終了後の処理完了は保証されません。"
+    },
+    {
+      "id": "QUIZ-31-q14",
+      "kind": "short",
+      "stem": "ErrorEventでエラーに関連するスクリプトの行番号を表すプロパティ名を記入してください。",
+      "scope": [
+        "2.8.1"
+      ],
+      "sourceIds": [
+        "html-error"
+      ],
+      "acceptedAnswers": [
+        "lineno"
+      ],
+      "normalization": "trim",
+      "explanation": "linenoは行番号です。情報が得られない場合もあります。"
+    }
+  ]
+}
