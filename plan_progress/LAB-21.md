@@ -1,6 +1,8 @@
 # LAB-21 SVG・requestAnimationFrame
 
-状態: 未着手
+状態: 進行中
+担当: ChatGPT
+開始: 2026-12-18 13:53:29 JST
 成果物: `content/labs/21/`
 依存: INFRA-SCHEMA, INFRA-PLAYGROUND
 対象: 2.3.2, 2.3.3
