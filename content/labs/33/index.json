@@ -2,7 +2,7 @@
   "id": "LAB-33",
   "kind": "lab",
   "title": "オフライン・キャッシュ",
-  "status": "draft",
+  "status": "verified",
   "scope": [
     "2.8.3"
   ],
@@ -127,7 +127,7 @@
       "test": {
         "method": "Node・Chromiumで読解モデルを検証します。旧APIは現行Chromiumで利用できないため実行対象外です。",
         "status": "unavailable",
-        "evidence": "ChromiumのAppCache廃止告知および2014年仕様に基づく読解代替。モデル検証CIは実装PRで実施します。"
+        "evidence": "PR #235 初回CI Content validation #50365162932 / Browser shell #50365162896 成功。現行ChromiumのapplicationCache非公開と固定モデルを検証。旧APIの実動作は対象外。"
       }
     },
     {
@@ -189,8 +189,8 @@
       },
       "test": {
         "method": "Nodeでモデル・固定HTTPルート・隔離を検証し、Chromiumで実状態、HTTP応答、オフラインエミュレーション、Cache API、初期化、公開境界を検証します。",
-        "status": "pending",
-        "evidence": "実装PRのCIで検証予定。"
+        "status": "passed",
+        "evidence": "PR #235 初回CI Content validation #50365162932（Node 786件）/ Browser shell #50365162896（Chromium 225件）成功。実HTTP 200/503、オフラインイベント、通信拒否、Cache API読取・削除を検証。公開境界は完了移動後のCIで確認。"
       }
     }
   ]
