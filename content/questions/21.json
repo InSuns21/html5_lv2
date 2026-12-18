@@ -1,0 +1,556 @@
+{
+  "id": "QUIZ-21",
+  "kind": "quiz",
+  "title": "SVG・requestAnimationFrame",
+  "status": "verified",
+  "scope": [
+    "2.3.2",
+    "2.3.3"
+  ],
+  "prerequisites": [
+    "DAY-21"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "svg-structure",
+      "title": "W3C SVG 2 — Document Structure",
+      "url": "https://www.w3.org/TR/SVG2/struct.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "svg-coords",
+      "title": "W3C SVG 2 — Coordinate Systems, Transformations and Units",
+      "url": "https://www.w3.org/TR/SVG2/coords.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "namespace",
+      "title": "MDN — Document.createElementNS()",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Document/createElementNS",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "canvas",
+      "title": "WHATWG HTML — The canvas element",
+      "url": "https://html.spec.whatwg.org/multipage/canvas.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "frames",
+      "title": "WHATWG HTML — Animation frames",
+      "url": "https://html.spec.whatwg.org/multipage/imagebitmap-and-animations.html#animation-frames",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "timers",
+      "title": "WHATWG HTML — Timers",
+      "url": "https://html.spec.whatwg.org/multipage/timers-and-user-prompts.html#timers",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "mdn-raf",
+      "title": "MDN — Window.requestAnimationFrame()",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame",
+      "checked": "2026-12-18"
+    }
+  ],
+  "questions": [
+    {
+      "id": "QUIZ-21-q01",
+      "kind": "single",
+      "stem": "SVGのベクター図形について正しい説明はどれですか。",
+      "scope": [
+        "2.3.2"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "svg-structure",
+        "svg-coords"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "すべての図形は固定解像度の画素だけで保存される。"
+        },
+        {
+          "id": "b",
+          "text": "線や曲線などの幾何情報から描画できる。"
+        },
+        {
+          "id": "c",
+          "text": "SVG内に含まれるラスター画像も自動でベクターに変換される。"
+        },
+        {
+          "id": "d",
+          "text": "SVG要素はHTML文書のDOMに含められない。"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "これはビットマップの説明に近いものです。",
+        "b": "幾何情報に基づいて描画するため拡大に適しています。",
+        "c": "埋め込んだラスター画像自体がベクター化されるわけではありません。",
+        "d": "HTMLにインラインSVGを含め、DOMとして操作できます。"
+      }
+    },
+    {
+      "id": "QUIZ-21-q02",
+      "kind": "multiple",
+      "stem": "インラインSVGとCanvas 2Dの比較として正しいものをすべて選んでください。",
+      "scope": [
+        "2.3.2"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "svg-structure",
+        "canvas"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "SVGの個々の図形要素にイベントリスナーを設定できる。"
+        },
+        {
+          "id": "b",
+          "text": "CanvasでfillRectした矩形は自動的に独立したDOM要素になる。"
+        },
+        {
+          "id": "c",
+          "text": "SVGはCanvasより常に高速である。"
+        },
+        {
+          "id": "d",
+          "text": "Canvasの図形を個別に移動するには、通常アプリ側で位置情報を管理して再描画する。"
+        }
+      ],
+      "correct": [
+        "a",
+        "d"
+      ],
+      "rationales": {
+        "a": "SVGの図形もDOM要素です。",
+        "b": "描画命令は画素を変更し、矩形要素を追加しません。",
+        "c": "性能は図形数や更新頻度などに依存します。",
+        "d": "Canvas自体は描画済みの矩形をDOM要素として管理しません。"
+      }
+    },
+    {
+      "id": "QUIZ-21-q03",
+      "kind": "single",
+      "stem": "HTML文書にJavaScriptでSVGのcircle要素を直接生成する方法として適切なのはどれですか。",
+      "scope": [
+        "2.3.2"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "namespace",
+        "svg-structure"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "document.createElement('circle')"
+        },
+        {
+          "id": "b",
+          "text": "document.createElementNS('http://www.w3.org/2000/svg','circle')"
+        },
+        {
+          "id": "c",
+          "text": "document.createTextNode('circle')"
+        },
+        {
+          "id": "d",
+          "text": "document.querySelector('circle')"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "HTML文書のcreateElementはSVG名前空間を指定しません。",
+        "b": "SVG名前空間とローカル名を指定して生成します。",
+        "c": "テキストノードを作成するメソッドです。",
+        "d": "既存の要素を検索するメソッドです。"
+      }
+    },
+    {
+      "id": "QUIZ-21-q04",
+      "kind": "single",
+      "stem": "requestAnimationFrameの戻り値は何に用いますか。",
+      "scope": [
+        "2.3.3"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "frames"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "画面のリフレッシュレートの取得"
+        },
+        {
+          "id": "b",
+          "text": "コールバックの経過秒数の取得"
+        },
+        {
+          "id": "c",
+          "text": "未実行の予約の識別と取消"
+        },
+        {
+          "id": "d",
+          "text": "描画された画素数の取得"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "戻り値から更新頻度を取得する仕様ではありません。",
+        "b": "時刻はコールバックの引数として受け取ります。",
+        "c": "予約IDをcancelAnimationFrameに渡せます。",
+        "d": "画素数を返すものではありません。"
+      }
+    },
+    {
+      "id": "QUIZ-21-q05",
+      "kind": "code",
+      "stem": "コールバックを再予約しない場合の出力はどうなりますか。",
+      "scope": [
+        "2.3.3"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "frames"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "0"
+        },
+        {
+          "id": "b",
+          "text": "3"
+        },
+        {
+          "id": "c",
+          "text": "6"
+        },
+        {
+          "id": "d",
+          "text": "9"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "最初の予約は取消されていません。",
+        "b": "最初のコールバックは1回だけ実行され、nは3です。",
+        "c": "自動的に繰り返し実行されません。",
+        "d": "再予約なしで3回実行されることはありません。"
+      },
+      "code": "let n = 0;\nrequestAnimationFrame(() => n += 3);\nrequestAnimationFrame(() => {\n  requestAnimationFrame(() => console.log(n));\n});",
+      "context": "独立したブラウザのHTMLページでbodyが存在する状態のclassic script。ページは表示状態とし、非同期コールバックの実行まで待ちます。",
+      "testId": "LAB-21"
+    },
+    {
+      "id": "QUIZ-21-q06",
+      "kind": "code",
+      "stem": "同期処理とフレームコールバックによる出力順を選んでください。",
+      "scope": [
+        "2.3.3"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "frames"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "A → B → C"
+        },
+        {
+          "id": "b",
+          "text": "B → A → C"
+        },
+        {
+          "id": "c",
+          "text": "A → C → B"
+        },
+        {
+          "id": "d",
+          "text": "C → B → A"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "予約したコールバックは同期処理の途中で即座に呼び出されません。",
+        "b": "Aは予約より先に実行されます。",
+        "c": "同期処理のAとCの後に、描画更新に向けたBが実行されます。",
+        "d": "同期処理は記述順にA、Cです。"
+      },
+      "code": "console.log('A');\nrequestAnimationFrame(() => console.log('B'));\nconsole.log('C');",
+      "context": "独立したブラウザのHTMLページでbodyが存在する状態のclassic script。ページは表示状態とし、非同期コールバックの実行まで待ちます。",
+      "testId": "LAB-21"
+    },
+    {
+      "id": "QUIZ-21-q07",
+      "kind": "code",
+      "stem": "同じ描画更新の機会に実行される2つのコールバックについて、出力はどうなりますか。",
+      "scope": [
+        "2.3.3"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "frames",
+        "mdn-raf"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "true"
+        },
+        {
+          "id": "b",
+          "text": "false"
+        },
+        {
+          "id": "c",
+          "text": "undefined"
+        },
+        {
+          "id": "d",
+          "text": "TypeError"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "同じフレームで呼び出されるコールバックには同じタイムスタンプが渡されます。",
+        "b": "コールバックの処理順が異なっても引数の時刻は同じです。",
+        "c": "等値比較の結果はbooleanです。",
+        "d": "タイムスタンプの比較は正常に行えます。"
+      },
+      "code": "let first;\nrequestAnimationFrame(t => { first = t; });\nrequestAnimationFrame(t => console.log(t === first));",
+      "context": "独立したブラウザのHTMLページでbodyが存在する状態のclassic script。ページは表示状態とし、非同期コールバックの実行まで待ちます。",
+      "testId": "LAB-21"
+    },
+    {
+      "id": "QUIZ-21-q08",
+      "kind": "multiple",
+      "stem": "requestAnimationFrameとsetIntervalについて正しい説明をすべて選んでください。",
+      "scope": [
+        "2.3.3"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "frames",
+        "timers",
+        "mdn-raf"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "requestAnimationFrameは表示更新の機会に合わせてコールバックを予約する。"
+        },
+        {
+          "id": "b",
+          "text": "setInterval(fn,16)は常に正確に16ms間隔で実行する。"
+        },
+        {
+          "id": "c",
+          "text": "高リフレッシュレートの環境では固定移動量方式の速度が変わる場合がある。"
+        },
+        {
+          "id": "d",
+          "text": "requestAnimationFrameの更新頻度はどのページ状態でも一定である。"
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "rationales": {
+        "a": "画面更新に同期させる用途に向きます。",
+        "b": "実際の実行間隔は負荷やブラウザの制約などで変わります。",
+        "c": "1フレームあたりの移動量が同じなら、フレーム頻度によって速度が変わります。",
+        "d": "ページの表示状態や負荷などで頻度は変わります。"
+      }
+    },
+    {
+      "id": "QUIZ-21-q09",
+      "kind": "code",
+      "stem": "速度80px/秒、上限50pxの移動について、経過時間250msと1000msでの位置を順に求めます。出力はどうなりますか。",
+      "scope": [
+        "2.3.3"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "mdn-raf"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "20 → 80"
+        },
+        {
+          "id": "b",
+          "text": "50 → 50"
+        },
+        {
+          "id": "c",
+          "text": "20 → 50"
+        },
+        {
+          "id": "d",
+          "text": "0.02 → 0.08"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "1秒後は上限50pxに制限されます。",
+        "b": "250msでは20pxで、まだ上限に達しません。",
+        "c": "250ms=0.25秒なので20px、1秒では上限50pxです。",
+        "d": "経過時間をミリ秒から秒に変換するのは1回です。"
+      },
+      "code": "function position(elapsed) {\n  return Math.min(50, 80 * elapsed / 1000);\n}\nconsole.log(position(250));\nconsole.log(position(1000));",
+      "context": "独立したブラウザのHTMLページでbodyが存在する状態のclassic script。ページは表示状態とし、非同期コールバックの実行まで待ちます。",
+      "testId": "LAB-21"
+    },
+    {
+      "id": "QUIZ-21-q10",
+      "kind": "code",
+      "stem": "予約の一部を取り消したとき、出力はどうなりますか。",
+      "scope": [
+        "2.3.3"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "frames"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "0"
+        },
+        {
+          "id": "b",
+          "text": "2"
+        },
+        {
+          "id": "c",
+          "text": "10"
+        },
+        {
+          "id": "d",
+          "text": "12"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "2を加算する別の予約は残ります。",
+        "b": "10を加算する予約だけを取り消したのでnは2です。",
+        "c": "10を加算する予約は実行されません。",
+        "d": "両方が実行されるわけではありません。"
+      },
+      "code": "let n = 0;\nconst id = requestAnimationFrame(() => { n += 10; });\nrequestAnimationFrame(() => { n += 2; });\ncancelAnimationFrame(id);\nrequestAnimationFrame(() => console.log(n));",
+      "context": "独立したブラウザのHTMLページでbodyが存在する状態のclassic script。ページは表示状態とし、非同期コールバックの実行まで待ちます。",
+      "testId": "LAB-21"
+    },
+    {
+      "id": "QUIZ-21-q11",
+      "kind": "code",
+      "stem": "フレームコールバックの再予約後、最新IDを取り消すとどうなりますか。",
+      "scope": [
+        "2.3.3"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "frames"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "0"
+        },
+        {
+          "id": "b",
+          "text": "1"
+        },
+        {
+          "id": "c",
+          "text": "2"
+        },
+        {
+          "id": "d",
+          "text": "3"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "最初のstepは取り消されていません。",
+        "b": "stepが1回実行され、次のstepの予約だけが取り消されます。",
+        "c": "再予約は実行前に取り消されています。",
+        "d": "3回実行される予約はありません。"
+      },
+      "code": "let n = 0;\nlet id;\nfunction step() {\n  n++;\n  id = requestAnimationFrame(step);\n  cancelAnimationFrame(id);\n  requestAnimationFrame(() => console.log(n));\n}\nid = requestAnimationFrame(step);",
+      "context": "独立したブラウザのHTMLページでbodyが存在する状態のclassic script。ページは表示状態とし、非同期コールバックの実行まで待ちます。",
+      "testId": "LAB-21"
+    },
+    {
+      "id": "QUIZ-21-q12",
+      "kind": "short",
+      "stem": "SVG要素を名前空間付きで生成するDocumentのメソッド名を答えてください。",
+      "scope": [
+        "2.3.2"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "namespace"
+      ],
+      "acceptedAnswers": [
+        "createElementNS",
+        "createElementNS()"
+      ],
+      "normalization": "trim",
+      "explanation": "SVGの名前空間URIと要素名をcreateElementNSへ渡します。名前のみと括弧付き表記を受理します。"
+    },
+    {
+      "id": "QUIZ-21-q13",
+      "kind": "short",
+      "stem": "requestAnimationFrameで取得した予約IDを指定して、まだ実行されていないコールバックを取り消すWindowのメソッド名を答えてください。",
+      "scope": [
+        "2.3.3"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "frames"
+      ],
+      "acceptedAnswers": [
+        "cancelAnimationFrame",
+        "cancelAnimationFrame()"
+      ],
+      "normalization": "trim",
+      "explanation": "cancelAnimationFrame(id)です。実行済みの処理を巻き戻すのではなく、予約の取消を行います。名前のみと括弧付き表記を受理します。"
+    }
+  ]
+}
