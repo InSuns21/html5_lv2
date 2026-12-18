@@ -38,7 +38,7 @@ export function renderExample(example,rawSource,localEnabled,runnerFactory,safet
  const run=button('実行',()=>{
   stop();logs.textContent='';mount.replaceChildren();edits[current]=area.value;status.textContent='起動中';
   try{
-   runner=runnerFactory({mount,mode:example.mode,source:edits,onEvent:event=>{
+   runner=runnerFactory({mount,mode:example.mode,exampleId:example.id,source:edits,onEvent:event=>{
     if(event.kind==='log'||event.kind==='error'){
      logs.append((event.kind==='error'?'例外: ':'')+event.text+'\n');
      logs.scrollTop=logs.scrollHeight;
