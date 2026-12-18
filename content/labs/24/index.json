@@ -1,0 +1,154 @@
+{
+  "id": "LAB-24",
+  "kind": "lab",
+  "title": "IndexedDB",
+  "status": "verified",
+  "scope": [
+    "2.5.2"
+  ],
+  "prerequisites": [
+    "DAY-24"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "idb-spec",
+      "title": "W3C — Indexed Database API",
+      "url": "https://w3c.github.io/IndexedDB/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "idb-guide",
+      "title": "MDN — Using IndexedDB",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API/Using_IndexedDB",
+      "checked": "2026-12-18"
+    }
+  ],
+  "examples": [
+    {
+      "mode": "local",
+      "source": {
+        "html": "index.html",
+        "js": "idb.js",
+        "server": "server.mjs",
+        "instructions": "README.md"
+      },
+      "sourceRefs": [
+        "official-v25",
+        "idb-spec",
+        "idb-guide"
+      ],
+      "context": "リポジトリルートで node content/labs/24/server.mjs を実行し、専用ブラウザプロファイルで http://127.0.0.1:4184/ を開きます。通常オリジンのclassic scriptです。隔離iframeや学習サイトのDBは使用しません。各実験はランダム名のDBに固定教材値だけを保存し、終了時に削除します。",
+      "reset": "完了を待つと実験DBは削除され、ログ消去・再実行ができます。実行中はページを閉じないでください。途中で閉じた場合は専用プロファイルのデータを必要に応じて削除します。実験終了後はCtrl+Cでサーバーを停止します。",
+      "test": {
+        "method": "Nodeで固定ソース・構文・サーバー境界を確認。Chromiumの専用オリジンで実際の要求、イベント順、コミット・ロールバック、版変更、削除を確認。",
+        "status": "passed",
+        "evidence": "tests/lab-24.test.mjs と tests/browser/lab-24.spec.mjs のCI成功をマージ条件とする。"
+      },
+      "id": "LAB-24-transaction",
+      "title": "要求成功とトランザクションの確定",
+      "requirements": [
+        "既定動作（中断）で実験1を実行し、putとaddの成功後に重複キーが失敗する順序を予測します。",
+        "read A undefined undefinedとなる理由を確認します。個々の要求が成功してもトランザクション全体の更新は取り消されます。",
+        "preventDefault()（継続）に変更して再実行します。エラーの既定動作を止めると、先行した更新が確定します。"
+      ],
+      "expected": {
+        "logLines": [
+          "open pending",
+          "upgradeneeded 0 1 versionchange",
+          "opened done 1",
+          "add key 1",
+          "initial complete",
+          "put success",
+          "second success",
+          "request error ConstraintError",
+          "transaction abort ConstraintError",
+          "read A undefined undefined",
+          "deleted"
+        ],
+        "alternatives": {
+          "recover": [
+            "open pending",
+            "upgradeneeded 0 1 versionchange",
+            "opened done 1",
+            "add key 1",
+            "initial complete",
+            "put success",
+            "second success",
+            "request error ConstraintError",
+            "preventDefault",
+            "transaction complete",
+            "read B C undefined",
+            "deleted"
+          ]
+        },
+        "reason": "addは既存キーと重複するとConstraintErrorです。エラーイベントの既定動作はトランザクションの中断であり、成功済みの要求も取り消されます。preventDefault()で既定動作を取り消した場合は、この例の他の要求が成功して更新が確定します。"
+      }
+    },
+    {
+      "mode": "local",
+      "source": {
+        "html": "index.html",
+        "js": "idb.js",
+        "server": "server.mjs",
+        "instructions": "README.md"
+      },
+      "sourceRefs": [
+        "official-v25",
+        "idb-spec",
+        "idb-guide"
+      ],
+      "context": "リポジトリルートで node content/labs/24/server.mjs を実行し、専用ブラウザプロファイルで http://127.0.0.1:4184/ を開きます。通常オリジンのclassic scriptです。隔離iframeや学習サイトのDBは使用しません。各実験はランダム名のDBに固定教材値だけを保存し、終了時に削除します。",
+      "reset": "完了を待つと実験DBは削除され、ログ消去・再実行ができます。実行中はページを閉じないでください。途中で閉じた場合は専用プロファイルのデータを必要に応じて削除します。実験終了後はCtrl+Cでサーバーを停止します。",
+      "test": {
+        "method": "Nodeで固定ソース・構文・サーバー境界を確認。Chromiumの専用オリジンで実際の要求、イベント順、コミット・ロールバック、版変更、削除を確認。",
+        "status": "passed",
+        "evidence": "tests/lab-24.test.mjs と tests/browser/lab-24.spec.mjs のCI成功をマージ条件とする。"
+      },
+      "id": "LAB-24-version",
+      "title": "版変更・接続・blocked",
+      "requirements": [
+        "versionchangeで閉じる設定で実験2を実行し、旧接続への通知と新接続のupgradeneededを区別します。",
+        "blockedまで保持する設定で再実行し、旧接続が閉じるまで新しい版の要求が待つことを確認します。",
+        "版2で追加したextraストアと版1で保存した値Aを確認します。版1を指定し直すとVersionErrorになります。"
+      ],
+      "expected": {
+        "logLines": [
+          "open pending",
+          "upgradeneeded 0 1 versionchange",
+          "opened done 1",
+          "add key 1",
+          "initial complete",
+          "versionchange 1 2",
+          "upgradeneeded 1 2 versionchange",
+          "opened done 2 extra,items",
+          "read A undefined undefined",
+          "lower version VersionError",
+          "deleted"
+        ],
+        "alternatives": {
+          "blocked": [
+            "open pending",
+            "upgradeneeded 0 1 versionchange",
+            "opened done 1",
+            "add key 1",
+            "initial complete",
+            "versionchange 1 2",
+            "blocked 1 2",
+            "upgradeneeded 1 2 versionchange",
+            "opened done 2 extra,items",
+            "read A undefined undefined",
+            "lower version VersionError",
+            "deleted"
+          ]
+        },
+        "reason": "旧接続にversionchangeが通知され、閉じれば版変更が進みます。閉じなければ要求側でblockedが通知されます。実験ではblockedハンドラーで閉じるため待機を解消します。版2は既存itemsを保持し、追加したextraを持ちます。低い版を指定する要求は失敗します。"
+      }
+    }
+  ]
+}

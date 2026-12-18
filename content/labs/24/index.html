@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>IndexedDB 専用実験</title></head>
+<body>
+<h1>IndexedDB 専用実験</h1>
+<p>専用オリジンとブラウザプロファイルを使用します。実行ごとにランダム名の実験用DBを作成し、固定教材値だけを保存して終了時に削除します。</p>
+<h2>実験1: 要求とトランザクション</h2>
+<label for="policy">重複キーのエラー処理</label>
+<select id="policy"><option value="abort">既定動作（中断）</option><option value="recover">preventDefault()（継続）</option></select>
+<button id="crud">実験1を実行</button>
+<h2>実験2: 版変更と接続</h2>
+<label for="hold">旧接続の閉じ方</label>
+<select id="hold"><option value="close">versionchangeで閉じる</option><option value="block">blockedまで保持する</option></select>
+<button id="upgrade">実験2を実行</button>
+<h2>実測ログ</h2><pre id="log" role="log" aria-live="polite"></pre>
+<p id="status" role="status">待機中</p>
+<button id="clear">ログ消去</button>
+<script src="/idb.js"></script>
+</body></html>
