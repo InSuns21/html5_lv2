@@ -1,0 +1,402 @@
+{
+  "id": "REF-2.7.2",
+  "kind": "reference",
+  "title": "Device Orientation / Motion（端末の姿勢・運動）",
+  "status": "verified",
+  "scope": [
+    "2.7.2"
+  ],
+  "prerequisites": [
+    "DAY-30"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "orientation",
+      "title": "W3C Device Orientation and Motion — Candidate Recommendation Draft (2026-11-18)",
+      "url": "https://www.w3.org/TR/2026/CRD-orientation-event-20261118/",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "mdn-orientation",
+      "title": "MDN — DeviceOrientationEvent",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/DeviceOrientationEvent",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "mdn-motion",
+      "title": "MDN — DeviceMotionEvent",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/DeviceMotionEvent",
+      "checked": "2026-12-19"
+    }
+  ],
+  "sections": [
+    {
+      "id": "REF-2.7.2-s1",
+      "title": "姿勢と運動を使い分ける",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Device Orientation and Motionは、端末の姿勢や運動をイベントで受け取るAPIです。公式範囲には方位・傾き、加速度・回転速度の取得と各インターフェースが含まれます。GPSなどで地理的な位置を求めるGeolocationとは目的が異なります。",
+          "scopeDetailIds": [
+            "2.7.2-orientation",
+            "2.7.2-motion"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "orientation"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "イベント（Window）",
+            "イベント型",
+            "主な値"
+          ],
+          "rows": [
+            [
+              "deviceorientation",
+              "DeviceOrientationEvent",
+              "alpha / beta / gamma、absolute"
+            ],
+            [
+              "deviceorientationabsolute",
+              "DeviceOrientationEvent",
+              "地球を基準とする姿勢（対応状況に注意）"
+            ],
+            [
+              "devicemotion",
+              "DeviceMotionEvent",
+              "acceleration、accelerationIncludingGravity、rotationRate、interval"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.7.2-orientation",
+            "2.7.2-motion"
+          ],
+          "sourceIds": [
+            "orientation"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "姿勢角は向き、角速度は向きの変化率です。端末の静止中にも重力を含む加速度は観測され得ます。測定不能のnullと、有効な測定値0を区別します。",
+          "scopeDetailIds": [
+            "2.7.2-orientation",
+            "2.7.2-motion"
+          ],
+          "sourceIds": [
+            "orientation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REF-2.7.2-s2",
+      "title": "姿勢角の軸・単位・基準",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "端末座標の自然な向きでは、画面の右がX、上がY、画面から手前へ出る向きがZです。CSS上の画面座標（下向きが正のY）とは区別します。姿勢はZ、回転後のX、さらに回転後のYの順で定義されます。",
+          "scopeDetailIds": [
+            "2.7.2-orientation"
+          ],
+          "sourceIds": [
+            "orientation"
+          ]
+        },
+        {
+          "type": "diagram",
+          "text": "          +Y（端末上）\n           ↑\n           └────→ +X（端末右）\n          ⊙ +Z（画面から手前）\n  alpha: Z → beta: X' → gamma: Y''",
+          "alt": "端末の自然な向きの座標軸と、Z、回転後のX、回転後のYの回転順です。",
+          "scopeDetailIds": [
+            "2.7.2-orientation"
+          ],
+          "sourceIds": [
+            "orientation"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "プロパティ",
+            "意味",
+            "範囲・型"
+          ],
+          "rows": [
+            [
+              "alpha",
+              "Z軸周りの回転角",
+              "0以上360未満の度、またはnull"
+            ],
+            [
+              "beta",
+              "回転後のX軸周りの回転角",
+              "-180以上180未満の度、またはnull"
+            ],
+            [
+              "gamma",
+              "回転後のY軸周りの回転角",
+              "-90以上90未満の度、またはnull"
+            ],
+            [
+              "absolute",
+              "地球座標系に対する絶対姿勢かどうか",
+              "boolean"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.7.2-orientation"
+          ],
+          "sourceIds": [
+            "orientation"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "absoluteがfalseなら任意の基準に対する相対的な姿勢であり、alphaを北からの方位と見なせません。地球基準では東・北・上の座標系を使います。画面を上にして水平に置き、absoluteがtrueでbetaとgammaが0なら、端末上端の時計回り方位を(360 - alpha) % 360で求められます。傾いた場合や表示の回転を扱う場合にはこの単純式を一般化できません。",
+          "scopeDetailIds": [
+            "2.7.2-orientation"
+          ],
+          "sourceIds": [
+            "orientation"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "(() => {\n  const flatHeading = ({alpha, beta, gamma, absolute}) =>\n    absolute && Number.isFinite(alpha) &&\n    beta === 0 && gamma === 0\n      ? (360 - alpha) % 360 : null;\n  console.log(flatHeading({alpha:90,beta:0,gamma:0,absolute:true}));\n  console.log(flatHeading({alpha:0,beta:0,gamma:0,absolute:true}));\n  console.log(flatHeading({alpha:90,beta:0,gamma:0,absolute:false}));\n  console.log(flatHeading({alpha:null,beta:0,gamma:0,absolute:true}));\n  console.log(flatHeading({alpha:90,beta:10,gamma:0,absolute:true}));\n})();",
+          "context": "固定データの計算例です。センサーを使わず、水平・絶対姿勢という条件の下だけで方位を計算します。",
+          "labId": "LAB-30",
+          "scopeDetailIds": [
+            "2.7.2-orientation"
+          ],
+          "sourceIds": [
+            "orientation"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "結果は270、0、null、null、nullです。北を表す0と取得不能のnullを混同しません。",
+          "scopeDetailIds": [
+            "2.7.2-orientation"
+          ],
+          "sourceIds": [
+            "orientation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REF-2.7.2-s3",
+      "title": "加速度・回転速度・計測間隔",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "DeviceMotionEventの値",
+            "内容",
+            "単位"
+          ],
+          "rows": [
+            [
+              "acceleration",
+              "重力成分を除いた加速度（x, y, z）",
+              "m/s²"
+            ],
+            [
+              "accelerationIncludingGravity",
+              "重力成分を含めた加速度（x, y, z）",
+              "m/s²"
+            ],
+            [
+              "rotationRate",
+              "端末座標系の角速度（alpha, beta, gamma）",
+              "度/s"
+            ],
+            [
+              "interval",
+              "センサー値の取得間隔",
+              "ms"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.7.2-motion"
+          ],
+          "sourceIds": [
+            "orientation"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "公式範囲にあるDeviceAcceleration、DeviceRotationRateは旧資料の名称です。現行仕様の対応する型はDeviceMotionEventAcceleration、DeviceMotionEventRotationRateです。値が取得不能ならオブジェクトや個々の成分がnullになることがあります。",
+          "scopeDetailIds": [
+            "2.7.2-motion"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "orientation"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "水平な机に静止する端末では、重力を除いた加速度はおおむね0、重力を含む加速度の大きさはおおむね9.8 m/s²です。自由落下では後者はおおむね0になります。端末の向き、センサー精度、実装によって各成分は変わります。",
+          "scopeDetailIds": [
+            "2.7.2-motion"
+          ],
+          "sourceIds": [
+            "orientation"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "参照したW3C草案のDeviceMotionEventRotationRateの属性定義はalphaをX、betaをY、gammaをZ周りの角速度としています。姿勢角の軸順や一部の旧資料・実装の説明とは異なります。実機で軸を確認し、合成イベントだけで物理軸を検証したと判断しないでください。",
+          "scopeDetailIds": [
+            "2.7.2-motion"
+          ],
+          "sourceIds": [
+            "orientation",
+            "mdn-motion"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "例えば、角速度90度/sが20ms続くと、その区間の回転角の近似は90 × 20 / 1000 = 1.8度です。intervalは秒ではありません。また、角速度を単純に積算するだけでは一般の三次元姿勢を正しく復元できません。",
+          "scopeDetailIds": [
+            "2.7.2-motion"
+          ],
+          "sourceIds": [
+            "orientation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REF-2.7.2-s4",
+      "title": "イベントで取得した値を確認する",
+      "blocks": [
+        {
+          "type": "code",
+          "language": "js",
+          "code": "(() => {\n  const handler = e => console.log(e.alpha, e.beta, e.gamma,\n                                   e.absolute, e.isTrusted);\n  window.addEventListener('deviceorientation', handler);\n  try {\n    window.dispatchEvent(new DeviceOrientationEvent('deviceorientation',\n      {alpha:90,beta:0,gamma:0,absolute:true}));\n    window.dispatchEvent(new DeviceOrientationEvent('deviceorientation'));\n  } finally {\n    window.removeEventListener('deviceorientation', handler);\n  }\n})();",
+          "context": "LAB-30の専用ローカルページでclassic scriptとして実行します。合成イベントであり、実機センサー値ではありません。",
+          "labId": "LAB-30",
+          "scopeDetailIds": [
+            "2.7.2-orientation"
+          ],
+          "sourceIds": [
+            "orientation"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "固定例は90 0 0 true false、null null null false falseです。isTrustedがfalseなのはスクリプトがイベントを生成・送出したためです。実際の端末ではイベントが届くこと自体を保証できません。",
+          "scopeDetailIds": [
+            "2.7.2-orientation"
+          ],
+          "sourceIds": [
+            "orientation"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "(() => {\n  const handler = e => {\n    console.log(e.acceleration?.x, e.acceleration?.y,\n                e.accelerationIncludingGravity?.z);\n    console.log(e.rotationRate?.alpha, e.interval, e.isTrusted);\n  };\n  window.addEventListener('devicemotion', handler);\n  try {\n    window.dispatchEvent(new DeviceMotionEvent('devicemotion',{\n      acceleration:{x:0,y:null,z:2},\n      accelerationIncludingGravity:{x:0,y:0,z:9.8},\n      rotationRate:{alpha:15,beta:0,gamma:null},\n      interval:20\n    }));\n  } finally {\n    window.removeEventListener('devicemotion', handler);\n  }\n})();",
+          "context": "LAB-30の専用ローカルページで実行します。測定値ではなく、DeviceMotionEventInitに渡した固定値を検証します。",
+          "labId": "LAB-30",
+          "scopeDetailIds": [
+            "2.7.2-motion"
+          ],
+          "sourceIds": [
+            "orientation"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "固定例は0 null 9.8、15 20 falseです。オプショナルチェーンはオブジェクトがnullの場合の参照エラーを防ぎますが、取得不能な成分を0に変換しません。",
+          "scopeDetailIds": [
+            "2.7.2-motion"
+          ],
+          "sourceIds": [
+            "orientation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REF-2.7.2-s5",
+      "title": "利用者の許可・非対応・後処理",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "確認項目",
+            "判断"
+          ],
+          "rows": [
+            [
+              "安全なコンテキスト",
+              "HTTPSや信頼できるローカル環境で利用する"
+            ],
+            [
+              "Permissions Policy",
+              "accelerometer、gyroscope、絶対姿勢ではmagnetometerも確認する"
+            ],
+            [
+              "requestPermission()",
+              "対応ブラウザではユーザー操作から呼び出し、granted / deniedを処理する"
+            ],
+            [
+              "実装差",
+              "APIが存在しても物理センサーやイベントが利用できるとは限らない"
+            ],
+            [
+              "終了時",
+              "removeEventListenerで解除し、不要な記録や送信をしない"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.7.2-orientation",
+            "2.7.2-motion"
+          ],
+          "sourceIds": [
+            "orientation"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "現行草案ではDeviceOrientationEvent.requestPermission(absolute = false)およびDeviceMotionEvent.requestPermission()がPromiseを返します。絶対姿勢の許可要求では磁気センサーも対象になります。許可の状態がpromptで利用者の一時的な操作がない場合はNotAllowedErrorとなり得ます。文書が完全にアクティブでない場合も拒否され得ます。メソッドの有無・許可拒否・例外・タイムアウトをそれぞれ考慮します。",
+          "scopeDetailIds": [
+            "2.7.2-orientation",
+            "2.7.2-motion"
+          ],
+          "sourceIds": [
+            "orientation"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "requestPermissionやdeviceorientationabsoluteの対応には差があり、草案上でも一部機能はat riskです。実機確認は許可された端末上で行います。CIのChromiumでは合成イベントの型と固定値を検証し、物理センサーの精度や許可ダイアログは検証対象外とします。",
+          "scopeDetailIds": [
+            "2.7.2-orientation",
+            "2.7.2-motion"
+          ],
+          "sourceIds": [
+            "orientation"
+          ]
+        },
+        {
+          "type": "labLink",
+          "labId": "LAB-30",
+          "text": "LAB-30：端末情報、合成イベントと実機確認"
+        }
+      ]
+    }
+  ]
+}
