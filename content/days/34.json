@@ -1,0 +1,539 @@
+{
+  "id": "DAY-34",
+  "kind": "lesson",
+  "title": "同一オリジン・CORS",
+  "status": "verified",
+  "scope": [
+    "2.9.1"
+  ],
+  "prerequisites": [
+    "DAY-11",
+    "DAY-16",
+    "DAY-17",
+    "DAY-27"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "url",
+      "title": "WHATWG URL Standard — Origin",
+      "url": "https://url.spec.whatwg.org/#origin",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "fetch",
+      "title": "WHATWG Fetch Standard — CORS protocol",
+      "url": "https://fetch.spec.whatwg.org/#http-cors-protocol",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "xhr",
+      "title": "WHATWG XMLHttpRequest Standard",
+      "url": "https://xhr.spec.whatwg.org/",
+      "checked": "2026-12-18"
+    }
+  ],
+  "sections": [
+    {
+      "id": "DAY-34-s1",
+      "title": "なぜ別サイトの応答を自由に読めないのか",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "ブラウザで動くJavaScriptには、利用者のログイン状態で通信できる場面があります。別のサイトを開いただけで、そのサイトのスクリプトがログイン先の応答を読めると、個人情報などが漏れる可能性があります。同一オリジンポリシーは、異なるオリジン間のDOMや通信応答などへのアクセスを制約する仕組みです。",
+          "scopeDetailIds": [
+            "2.9.1-origin"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "fetch"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "HTTP・HTTPSのオリジンはスキーム、ホスト、実効ポートの組です。パス、クエリ、フラグメントはオリジンの比較に関係しません。省略した標準ポートはHTTPなら80、HTTPSなら443です。",
+          "scopeDetailIds": [
+            "2.9.1-origin"
+          ],
+          "sourceIds": [
+            "url"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "比較対象（基準は https://example.test/a）",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "https://example.test/b?x=1",
+              "同一",
+              "パスとクエリだけが異なる"
+            ],
+            [
+              "https://example.test:443/b",
+              "同一",
+              "標準ポートが同じ"
+            ],
+            [
+              "http://example.test/b",
+              "別",
+              "スキームが異なる"
+            ],
+            [
+              "https://api.example.test/b",
+              "別",
+              "ホストが異なる"
+            ],
+            [
+              "https://example.test:444/b",
+              "別",
+              "ポートが異なる"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.9.1-origin"
+          ],
+          "sourceIds": [
+            "url"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "(() => {\n  const base = new URL('https://example.test/a');\n  for (const url of [\n    'https://example.test:443/b?q=1',\n    'http://example.test/b',\n    'https://api.example.test/b',\n    'https://example.test:444/b'\n  ]) {\n    console.log(new URL(url).origin === base.origin);\n  }\n})();",
+          "context": "ブラウザのURL APIを用いるclassic scriptです。ネットワーク通信は発生しません。",
+          "labId": "LAB-34",
+          "scopeDetailIds": [
+            "2.9.1-origin"
+          ],
+          "sourceIds": [
+            "url"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "出力はtrue、false、false、falseです。第1のURLはポートを443から444に変えるとfalseになります。なおdata: URLなどは不透明なオリジンを持つ場合があります。originの文字列がnullと表示されても、二つの不透明なオリジンが同一であるとは判定できません。上の比較はHTTP・HTTPSの例に限ります。",
+          "scopeDetailIds": [
+            "2.9.1-origin"
+          ],
+          "sourceIds": [
+            "url",
+            "fetch"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "制約はすべての別オリジン通信を禁止するものではありません。画像の埋め込みやフォーム送信などは可能な場合がありますが、別オリジンのDOMや応答本文の読み取りは別の問題です。CORSはHTTPを通して別オリジンの応答共有をサーバーが許可する仕組みで、iframeのDOM操作権限を与えるものではありません。",
+          "scopeDetailIds": [
+            "2.9.1-origin",
+            "2.9.1-allow"
+          ],
+          "sourceIds": [
+            "fetch"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-34-s2",
+      "title": "Originと応答の許可を区別する",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "CORS（Cross-Origin Resource Sharing）では、ブラウザが要求元オリジンを伝え、サーバーが共有を許可する条件を応答ヘッダーで示します。ブラウザが条件を照合します。Originは通常ブラウザが設定し、JavaScriptから任意の値に書き換えることはできません。",
+          "scopeDetailIds": [
+            "2.9.1-request",
+            "2.9.1-allow"
+          ],
+          "sourceIds": [
+            "fetch"
+          ]
+        },
+        {
+          "type": "diagram",
+          "text": "ページ A ── GET /api + Origin: A ──→ サーバー B\nページ A ←─ 200 + Allow-Origin: A ── サーバー B\n  ブラウザが許可を確認 → JavaScriptに応答を渡す",
+          "alt": "別オリジンへの要求にはOriginが付き、応答のAccess-Control-Allow-Originでブラウザが共有可否を判断します。",
+          "scopeDetailIds": [
+            "2.9.1-request",
+            "2.9.1-allow"
+          ],
+          "sourceIds": [
+            "fetch"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "応答のAccess-Control-Allow-Origin",
+            "認証情報を含めない場合"
+          ],
+          "rows": [
+            [
+              "要求元と一致する単一のオリジン",
+              "読取可（ほかの条件も満たす場合）"
+            ],
+            [
+              "*",
+              "読取可"
+            ],
+            [
+              "ヘッダーなし / 不一致",
+              "読取不可"
+            ],
+            [
+              "複数オリジンのカンマ区切り",
+              "無効"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.9.1-allow"
+          ],
+          "sourceIds": [
+            "fetch"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "サーバーが200を返してもCORS条件を満たさなければJavaScriptは応答を読めません。fetchはネットワークエラー相当としてPromiseを拒否し、XHRではerrorイベントやstatus=0となります。サーバー上の処理が実行されなかったとは限りません。",
+          "scopeDetailIds": [
+            "2.9.1-allow"
+          ],
+          "sourceIds": [
+            "fetch",
+            "xhr"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "(async () => {\n  const peer = document.querySelector('meta[name=\"peer\"]').content;\n  for (const path of ['/api/cors/allow', '/api/cors/deny']) {\n    try {\n      const response = await fetch(peer + path);\n      console.log(response.status, (await response.json()).value);\n    } catch (error) {\n      console.log(error.name);\n    }\n  }\n})();",
+          "context": "npm run fixtures で起動した http://127.0.0.1:4180 のページで classic script として単独実行します。meta要素に記録された別ポートのURLを使用します。専用プロファイルを使用し、公開ページからは実行しません。",
+          "labId": "LAB-34",
+          "scopeDetailIds": [
+            "2.9.1-allow",
+            "2.9.1-request"
+          ],
+          "sourceIds": [
+            "fetch"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "出力は200 42、TypeErrorです。Network欄では拒否側にもHTTP 200が返ることを確認できます。許可側と拒否側の違いは、サーバーの応答に許可ヘッダーが存在するかどうかです。",
+          "scopeDetailIds": [
+            "2.9.1-allow"
+          ],
+          "sourceIds": [
+            "fetch"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-34-s3",
+      "title": "プリフライトで要求の条件を先に確認する",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "GET、HEAD、POSTで、スクリプトが設定するヘッダーなどもCORSのセーフリストの条件を満たす場合、通常は事前確認なしに本要求を送ります。例えばContent-Typeの許容されるMIME型はapplication/x-www-form-urlencoded、multipart/form-data、text/plainです。ヘッダー値にも条件があります。JSONのContent-Type、PUTや独自の要求ヘッダーなどは通常プリフライトが必要です。XHRのuploadイベントリスナーなど、別の条件で必要になる場合もあります。",
+          "scopeDetailIds": [
+            "2.9.1-request"
+          ],
+          "sourceIds": [
+            "fetch",
+            "xhr"
+          ]
+        },
+        {
+          "type": "diagram",
+          "text": "ブラウザ ── OPTIONS + Origin + Request-Method + Request-Headers ──→ API\nブラウザ ←─ 204 + Allow-Origin + Allow-Methods + Allow-Headers ── API\n       許可条件を満たす → 本要求 GET + X-Fixture を送信\n       満たさない → 本要求を送信しない",
+          "alt": "事前確認が必要な場合、OPTIONS応答の許可を判定してから本要求を送ります。",
+          "scopeDetailIds": [
+            "2.9.1-request",
+            "2.9.1-allow"
+          ],
+          "sourceIds": [
+            "fetch"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "ヘッダー",
+            "方向・用途"
+          ],
+          "rows": [
+            [
+              "Origin",
+              "要求: 呼出元"
+            ],
+            [
+              "Access-Control-Request-Method",
+              "OPTIONS要求: 本要求のメソッド"
+            ],
+            [
+              "Access-Control-Request-Headers",
+              "OPTIONS要求: 本要求の非セーフリストヘッダー名（必要な場合）"
+            ],
+            [
+              "Access-Control-Allow-Origin",
+              "応答: 許可するオリジン"
+            ],
+            [
+              "Access-Control-Allow-Methods",
+              "OPTIONS応答: 許可するメソッド"
+            ],
+            [
+              "Access-Control-Allow-Headers",
+              "OPTIONS応答: 許可する要求ヘッダー名"
+            ],
+            [
+              "Access-Control-Max-Age",
+              "OPTIONS応答: 事前確認結果のキャッシュ期間（秒）"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.9.1-request",
+            "2.9.1-allow"
+          ],
+          "sourceIds": [
+            "fetch"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "(async () => {\n  const peer = document.querySelector('meta[name=\"peer\"]').content;\n  const response = await fetch(peer + '/api/cors/allow', {\n    headers: { 'X-Fixture': 'demo' }\n  });\n  console.log(response.status);\n  console.log(response.headers.get('X-Fixture'));\n  console.log(response.headers.get('Content-Type'));\n})();",
+          "context": "npm run fixtures で起動した http://127.0.0.1:4180 のページで classic script として単独実行します。meta要素に記録された別ポートのURLを使用します。専用プロファイルを使用し、公開ページからは実行しません。",
+          "labId": "LAB-34",
+          "scopeDetailIds": [
+            "2.9.1-request",
+            "2.9.1-allow",
+            "2.9.1-expose"
+          ],
+          "sourceIds": [
+            "fetch"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "出力は200、fixed、application/json; charset=utf-8です。Network欄でOPTIONSの後にGETが出ることを確認します。このサーバーはキャッシュ期間を0に設定しています。ヘッダーX-Fixtureを送信する指定を削ると通常はOPTIONSが不要になります。本応答でもAccess-Control-Allow-Originなどの検証が必要です。",
+          "scopeDetailIds": [
+            "2.9.1-request",
+            "2.9.1-allow",
+            "2.9.1-expose"
+          ],
+          "sourceIds": [
+            "fetch"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Allow-MethodsはHTTPのAllowヘッダーとは異なります。Allow-Headersは送信する要求ヘッダーについての許可であり、読み取れる応答ヘッダーの指定ではありません。",
+          "scopeDetailIds": [
+            "2.9.1-allow",
+            "2.9.1-expose"
+          ],
+          "sourceIds": [
+            "fetch"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-34-s4",
+      "title": "応答ヘッダーと認証情報の条件",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "CORSで共有が許可されても、JavaScriptがすべての応答ヘッダーを読めるわけではありません。Cache-Control、Content-Language、Content-Length、Content-Type、Expires、Last-Modified、Pragmaは標準で読める応答ヘッダーです。独自のX-Fixtureなどを公開するにはAccess-Control-Expose-Headersに名前を指定します。Set-CookieはJavaScriptの応答ヘッダーAPIから読めません。",
+          "scopeDetailIds": [
+            "2.9.1-expose"
+          ],
+          "sourceIds": [
+            "fetch"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "fetchのcredentialsはomit（認証情報を含めない）、same-origin（既定、同一オリジンに限る）、include（別オリジンも対象）のいずれかです。XHRではwithCredentials=trueで別オリジンの認証情報を許可する設定にします。Cookieなどの実送信にはSameSite属性やブラウザの方針などの別条件もあります。",
+          "scopeDetailIds": [
+            "2.9.1-expose"
+          ],
+          "sourceIds": [
+            "fetch",
+            "xhr"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "credentials: include の要求に対する応答",
+            "共有の判定"
+          ],
+          "rows": [
+            [
+              "Allow-Origin: * / Allow-Credentials: true",
+              "不可"
+            ],
+            [
+              "Allow-Origin: 要求元 / Allow-Credentialsなし",
+              "不可"
+            ],
+            [
+              "Allow-Origin: 要求元 / Allow-Credentials: true",
+              "可（他の条件も満たす場合）"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.9.1-allow",
+            "2.9.1-expose"
+          ],
+          "sourceIds": [
+            "fetch"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Access-Control-Allow-Credentialsは値true（小文字）が必要です。プリフライト自体はCookieなどの認証情報を含まず、本要求が認証情報付きの場合は事前確認の応答でも許可条件を示します。要求がincludeであれば、実際にCookieがないときもワイルドカードの制約は適用されます。",
+          "scopeDetailIds": [
+            "2.9.1-expose",
+            "2.9.1-allow"
+          ],
+          "sourceIds": [
+            "fetch"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "(async () => {\n  const peer = document.querySelector('meta[name=\"peer\"]').content;\n  for (const credentials of ['omit', 'include']) {\n    try {\n      const response = await fetch(peer + '/api/cors/allow', {\n        credentials\n      });\n      console.log(credentials, response.status);\n    } catch (error) {\n      console.log(credentials, error.name);\n    }\n  }\n})();",
+          "context": "npm run fixtures で起動した http://127.0.0.1:4180 のページで classic script として単独実行します。meta要素に記録された別ポートのURLを使用します。専用プロファイルを使用し、公開ページからは実行しません。",
+          "labId": "LAB-34",
+          "scopeDetailIds": [
+            "2.9.1-allow",
+            "2.9.1-expose"
+          ],
+          "sourceIds": [
+            "fetch"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "出力はomit 200、include TypeErrorです。実験用サーバーは認証情報付きのCORSを許可しません。これはCookieを付けずに実行した場合にも確認できます。認証情報付きの成功パターンは上の表で読解し、このサーバーの安全設定は変更しません。",
+          "scopeDetailIds": [
+            "2.9.1-expose",
+            "2.9.1-allow"
+          ],
+          "sourceIds": [
+            "fetch"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-34-s5",
+      "title": "失敗時にどの境界を確認するか",
+      "blocks": [
+        {
+          "type": "code",
+          "language": "js",
+          "code": "(async () => {\n  const peer = document.querySelector('meta[name=\"peer\"]').content;\n  const response = await fetch(peer + '/api/cors/deny', {\n    mode: 'no-cors'\n  });\n  console.log(response.type, response.status);\n  console.log(response.headers.get('X-Fixture'));\n})();",
+          "context": "npm run fixtures で起動した http://127.0.0.1:4180 のページで classic script として単独実行します。meta要素に記録された別ポートのURLを使用します。専用プロファイルを使用し、公開ページからは実行しません。",
+          "labId": "LAB-34",
+          "scopeDetailIds": [
+            "2.9.1-allow",
+            "2.9.1-expose"
+          ],
+          "sourceIds": [
+            "fetch"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "出力はopaque 0、nullです。no-corsを指定しても応答本文やヘッダーを自由に読めるようにはなりません。限定された要求を送り、不透明な応答を受け取るモードです。一般のAPI通信でのCORSエラー解決手段ではありません。",
+          "scopeDetailIds": [
+            "2.9.1-allow",
+            "2.9.1-expose"
+          ],
+          "sourceIds": [
+            "fetch"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "観測結果",
+            "確認する点"
+          ],
+          "rows": [
+            [
+              "OPTIONSが失敗、本要求がない",
+              "許可オリジン・メソッド・要求ヘッダー・HTTP状態"
+            ],
+            [
+              "GETは200、fetchが拒否される",
+              "本応答のAllow-Origin、認証情報の条件"
+            ],
+            [
+              "本文は読めるが独自ヘッダーがnull",
+              "Expose-Headers"
+            ],
+            [
+              "HTTP 404が読める",
+              "CORSは成立。HTTPのエラーは別の判断"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.9.1-request",
+            "2.9.1-allow",
+            "2.9.1-expose"
+          ],
+          "sourceIds": [
+            "fetch"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "CORSはブラウザが応答を共有するための規則で、API認証・認可やCSRF対策の代替ではありません。サーバーは操作を認可し、Originを動的に許可するなら許可リストとVary: Originを適切に扱います。Originだけを認証情報として信頼してはいけません。",
+          "scopeDetailIds": [
+            "2.9.1-origin",
+            "2.9.1-allow",
+            "2.9.1-expose"
+          ],
+          "sourceIds": [
+            "fetch"
+          ]
+        },
+        {
+          "type": "labLink",
+          "text": "LAB-34：別オリジン通信の許可・拒否と事前確認",
+          "labId": "LAB-34"
+        },
+        {
+          "type": "paragraph",
+          "text": "復習では、URLの三要素を比較し、要求と応答のヘッダーを方向別に整理してください。プリフライトの有無、認証情報の設定、応答本文とヘッダーの読取可否を個別に判断できれば、この講義の中心課題を説明できます。",
+          "scopeDetailIds": [
+            "2.9.1-origin",
+            "2.9.1-request",
+            "2.9.1-allow",
+            "2.9.1-expose"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "url",
+            "fetch"
+          ]
+        }
+      ]
+    }
+  ]
+}
