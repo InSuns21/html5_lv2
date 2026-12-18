@@ -1,6 +1,8 @@
 # LAB-22 audio/video・メディアAPI
 
-状態: 未着手
+状態: 進行中
+担当: ChatGPT
+開始: 2026-12-18 14:08:31 JST
 成果物: `content/labs/22/`
 依存: INFRA-SCHEMA, INFRA-PLAYGROUND
 対象: 2.4.1
