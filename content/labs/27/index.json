@@ -1,0 +1,154 @@
+{
+  "id": "LAB-27",
+  "kind": "lab",
+  "title": "XMLHttpRequest・HTTP",
+  "status": "draft",
+  "scope": [
+    "2.6.2",
+    "2.9.1"
+  ],
+  "prerequisites": [
+    "DAY-27"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "xhr-spec",
+      "title": "WHATWG XMLHttpRequest Standard",
+      "url": "https://xhr.spec.whatwg.org/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "fetch-spec",
+      "title": "WHATWG Fetch Standard",
+      "url": "https://fetch.spec.whatwg.org/",
+      "checked": "2026-12-18"
+    }
+  ],
+  "examples": [
+    {
+      "mode": "local",
+      "source": {
+        "html": "index.html",
+        "js": "xhr.js",
+        "css": "style.css",
+        "server": "server.mjs",
+        "instructions": "README.md"
+      },
+      "context": "リポジトリルートで node content/labs/27/server.mjs を実行し、専用ブラウザプロファイルで http://127.0.0.1:4190/ を開きます。4191は別オリジンです。classic scriptで動く固定UIであり、学習サイト本体や外部サイトでは実行しません。",
+      "reset": "初期化を押すと通信を中断し、ログと状態を消去します。終了時は実験タブを閉じ、Ctrl+Cでサーバーを停止します。",
+      "sourceRefs": [
+        "xhr-spec",
+        "fetch-spec"
+      ],
+      "test": {
+        "method": "Nodeで固定ルート・Host/Origin・入力制限・CSPを検証。Chromiumで実際のXHR/Fetch、イベント、送信量、CORS、初期化、画面幅を検証する。",
+        "status": "pending"
+      },
+      "id": "LAB-27-lifecycle",
+      "title": "HTTP結果と通信終了条件",
+      "requirements": [
+        "JSON取得・バイナリ取得・HTTP 404を実行し、status・response・readyStateを比較します。",
+        "タイムアウト・中断で終了イベントと終了後readyStateを比較します。",
+        "Fetch 404を押し、Promiseの結果とokを比較します。"
+      ],
+      "expected": {
+        "json": {
+          "outcome": "load",
+          "status": 200,
+          "readyState": 4,
+          "response": {
+            "value": 42
+          },
+          "header": "fixed"
+        },
+        "binary": {
+          "bytes": 12,
+          "value": 42
+        },
+        "http404": {
+          "outcome": "load",
+          "status": 404
+        },
+        "timeout": {
+          "outcome": "timeout",
+          "status": 0,
+          "readyState": 4
+        },
+        "abort": {
+          "outcome": "abort",
+          "status": 0,
+          "readyState": 4,
+          "afterEndReadyState": 0
+        },
+        "fetch404": {
+          "outcome": "fulfilled",
+          "status": 404,
+          "ok": false
+        },
+        "reason": "HTTP 404は応答を受信した結果なのでloadです。タイムアウト・中断は異なる終端イベントです。abortのイベント中はDONE、呼び出し後はUNSENTに戻ります。FetchのHTTP 404は通常Promiseの拒否ではありません。"
+      }
+    },
+    {
+      "mode": "local",
+      "source": {
+        "html": "index.html",
+        "js": "xhr.js",
+        "css": "style.css",
+        "server": "server.mjs",
+        "instructions": "README.md"
+      },
+      "context": "リポジトリルートで node content/labs/27/server.mjs を実行し、専用ブラウザプロファイルで http://127.0.0.1:4190/ を開きます。4191は別オリジンです。classic scriptで動く固定UIであり、学習サイト本体や外部サイトでは実行しません。",
+      "reset": "初期化を押すと通信を中断し、ログと状態を消去します。終了時は実験タブを閉じ、Ctrl+Cでサーバーを停止します。",
+      "sourceRefs": [
+        "xhr-spec",
+        "fetch-spec"
+      ],
+      "test": {
+        "method": "Nodeで固定ルート・Host/Origin・入力制限・CSPを検証。Chromiumで実際のXHR/Fetch、イベント、送信量、CORS、初期化、画面幅を検証する。",
+        "status": "pending"
+      },
+      "id": "LAB-27-progress-cors",
+      "title": "送受信進捗とCORS",
+      "requirements": [
+        "アップロードを押し、合成4096バイトの送信完了時のloaded/totalを確認します。応答本文の受信量と区別します。",
+        "CORS許可・拒否を押し、status、response、X-Labヘッダーを比較します。",
+        "実行直後の初期化も試し、古い通信結果が画面に残らないことを確認します。"
+      ],
+      "expected": {
+        "upload": {
+          "outcome": "load",
+          "status": 200,
+          "response": {
+            "bytes": 4096
+          },
+          "upload": {
+            "loaded": 4096,
+            "total": 4096,
+            "lengthComputable": true
+          }
+        },
+        "allow": {
+          "outcome": "load",
+          "status": 200,
+          "header": "fixed",
+          "response": {
+            "value": 42
+          }
+        },
+        "deny": {
+          "outcome": "error",
+          "status": 0,
+          "header": null,
+          "response": null
+        },
+        "reason": "xhr.uploadは要求本文、XHR本体は応答本文の進捗です。送信完了時の量は固定しますが、progressの回数は固定しません。CORS拒否側でもサーバーはHTTP 200を返しますが、応答はスクリプトに公開されません。"
+      }
+    }
+  ]
+}
