@@ -1,6 +1,8 @@
 # LAB-PUBLIC-03 sandbox iframeによるHTML・CSS・DOM実験
 
-状態: 未着手
+状態: 進行中
+担当: ChatGPT
+着手: 2026-12-19 08:03 JST
 成果物: `src/playground/ui.js`
 依存: plan/tasks.json参照
 対象: 公開実験基盤・既存教材横断
