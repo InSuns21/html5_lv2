@@ -1,6 +1,7 @@
 # QUIZ-21 SVG・requestAnimationFrame
 
-状態: 未着手
+状態: 進行中
+担当: ChatGPT（2026-12-18 13:24 JST）
 成果物: `content/questions/21.json`
 依存: INFRA-SCHEMA
 対象: 2.3.2, 2.3.3
