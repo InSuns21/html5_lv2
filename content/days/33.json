@@ -1,0 +1,507 @@
+{
+  "id": "DAY-33",
+  "kind": "lesson",
+  "title": "オフライン・キャッシュ",
+  "status": "verified",
+  "scope": [
+    "2.8.3"
+  ],
+  "prerequisites": [
+    "DAY-13",
+    "DAY-14",
+    "DAY-23",
+    "DAY-27"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "appcache2014",
+      "title": "W3C HTML5 Recommendation (2014) — Offline Web applications",
+      "url": "https://www.w3.org/TR/2014/REC-html5-20141028/browsers.html#offline",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "removal",
+      "title": "Chromium / web.dev — Preparing for AppCache removal",
+      "url": "https://web.dev/articles/appcache-removal",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "online",
+      "title": "WHATWG HTML — Browser state",
+      "url": "https://html.spec.whatwg.org/multipage/system-state.html#dom-navigator-online",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "sw",
+      "title": "W3C Service Workers — Editor's Draft",
+      "url": "https://w3c.github.io/ServiceWorker/",
+      "checked": "2026-12-18"
+    }
+  ],
+  "sections": [
+    {
+      "id": "DAY-33-s1",
+      "title": "オフラインで何が動くのか",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "通信が途切れても、すでに端末にあるHTML・CSS・JavaScriptなどを使って画面を表示できることがあります。一方、サーバー上の新しいデータの取得や送信は別の処理です。オフライン対応では、画面を構成するファイルの保持、更新の検知、通信の失敗時の対応を分けて考えます。",
+          "scopeDetailIds": [
+            "2.8.3-appcache",
+            "2.8.3-online"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "appcache2014",
+            "online"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "試験の2.8.3（重要度3）は知識問題とコードリーディング問題を対象にし、歴史的なApplicationCache（AppCache）の仕様を明示しています。現在のChromiumではこの機能は削除されているため、新規開発には使用しません。この講義では2014年のHTML5仕様を読解する部分と現行APIの実行を分けます。",
+          "scopeDetailIds": [
+            "2.8.3-appcache"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "appcache2014",
+            "removal"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "仕組み",
+            "主な役割",
+            "注意点"
+          ],
+          "rows": [
+            [
+              "HTTPキャッシュ",
+              "HTTPの応答を再利用する",
+              "HTTPヘッダーなどに従う"
+            ],
+            [
+              "ApplicationCache（旧）",
+              "マニフェストに基づいてアプリ用の資源を管理する",
+              "廃止済み。現行Chromiumで実行不可"
+            ],
+            [
+              "Web Storage / IndexedDB",
+              "アプリがデータを保存する",
+              "画面の資源を自動でオフライン配信する仕組みではない"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.8.3-appcache"
+          ],
+          "sourceIds": [
+            "appcache2014",
+            "removal",
+            "official-v25"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-33-s2",
+      "title": "旧マニフェストと更新条件",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "旧仕様ではHTMLのhtml要素にmanifest属性を付け、キャッシュマニフェストのURLを指定しました。例として <html manifest=\"app.appcache\"> という指定です。マニフェストはUTF-8のテキストで、text/cache-manifestとして提供し、先頭行にCACHE MANIFESTを記述します。次の表は代表的な区分です。現行ブラウザでこのHTMLを開いてもAppCacheの動作は再現できません。",
+          "scopeDetailIds": [
+            "2.8.3-appcache"
+          ],
+          "sourceIds": [
+            "appcache2014",
+            "removal"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "区分",
+            "記述例",
+            "旧仕様での役割"
+          ],
+          "rows": [
+            [
+              "CACHE:",
+              "app.js",
+              "明示的にキャッシュ対象とする"
+            ],
+            [
+              "NETWORK:",
+              "/api/",
+              "キャッシュ対象外のネットワーク利用を許可する"
+            ],
+            [
+              "FALLBACK:",
+              "/docs/ /offline.html",
+              "指定範囲の取得に失敗した際の代替資源を指定する"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.8.3-appcache"
+          ],
+          "sourceIds": [
+            "appcache2014"
+          ]
+        },
+        {
+          "type": "diagram",
+          "text": "初回訪問 → マニフェスト取得 → 資源の取得・保存\n再訪問 → 既存キャッシュで表示 → マニフェストを確認\n          ├ 変更なし → 現在の版を維持\n          └ 変更あり → 新しい版を取得 → 切替",
+          "alt": "旧仕様では既存の資源で表示しながら更新確認を行い、新しい版を取得してから切り替えます。",
+          "scopeDetailIds": [
+            "2.8.3-appcache",
+            "2.8.3-state"
+          ],
+          "sourceIds": [
+            "appcache2014"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "資源の内容だけを変更しても、マニフェストが変わらなければ更新されない場合があります。旧方式ではマニフェストの版を変更して再取得を促します。取得に失敗した資源があると新しい版の更新が成立しないことがあり、単に通信できたことと更新の完了は同じではありません。",
+          "scopeDetailIds": [
+            "2.8.3-appcache",
+            "2.8.3-events"
+          ],
+          "sourceIds": [
+            "appcache2014"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-33-s3",
+      "title": "statusとupdate・swapCacheを読み分ける",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "旧仕様のwindow.applicationCacheはApplicationCacheオブジェクトです。statusは現在の状態を表す数値で、状態はキャッシュとの関連付けや更新処理の段階によって決まります。次の定数名と数値を対応付けてください。",
+          "scopeDetailIds": [
+            "2.8.3-state"
+          ],
+          "sourceIds": [
+            "appcache2014",
+            "official-v25"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "定数",
+            "値",
+            "状態"
+          ],
+          "rows": [
+            [
+              "UNCACHED",
+              "0",
+              "キャッシュに関連付けられていない"
+            ],
+            [
+              "IDLE",
+              "1",
+              "最新のキャッシュに関連付けられ、更新処理なし"
+            ],
+            [
+              "CHECKING",
+              "2",
+              "更新の有無を確認中"
+            ],
+            [
+              "DOWNLOADING",
+              "3",
+              "資源を取得中"
+            ],
+            [
+              "UPDATEREADY",
+              "4",
+              "完全な新しい版があり、ページは古い版を参照中"
+            ],
+            [
+              "OBSOLETE",
+              "5",
+              "関連するキャッシュグループが廃止状態"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.8.3-state"
+          ],
+          "sourceIds": [
+            "appcache2014"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "update()は関連するグループの更新処理をバックグラウンドで始める操作で、呼び出し直後に新しい版へ切り替えるわけではありません。キャッシュと未関連付け、またはグループが廃止状態ならInvalidStateErrorです。swapCache()は取得済みの完全な新しい版に関連付けを変更します。すでに読み込まれたHTMLや実行中のJavaScriptを自動的に再読み込みする操作ではありません。旧仕様では廃止状態でswapCache()を呼ぶと関連付けが解除され、通常のネットワーク取得へ戻ります。未関連付け、または廃止状態でなく新しい完全な版がないときはInvalidStateErrorになります。",
+          "scopeDetailIds": [
+            "2.8.3-state"
+          ],
+          "sourceIds": [
+            "appcache2014"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "(() => {\n  const names = ['UNCACHED', 'IDLE', 'CHECKING',\n    'DOWNLOADING', 'UPDATEREADY', 'OBSOLETE'];\n  const status = 4;\n  console.log(names[status]);\n  console.log(status === 4 ? 'swap' : 'wait');\n})();",
+          "context": "旧仕様の定数と読解用の固定入力を使うJavaScriptモデルです。現行ブラウザのApplicationCacheを呼び出すものではありません。classic scriptとして単独実行します。",
+          "labId": "LAB-33",
+          "scopeDetailIds": [
+            "2.8.3-state"
+          ],
+          "sourceIds": [
+            "appcache2014"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "出力はUPDATEREADY、swapです。入力を3に変えるとDOWNLOADING、waitになります。この分岐は新しい版の切替を待つ一般的な例に限定しており、全例外条件やキャッシュ処理そのものを再現するものではありません。",
+          "scopeDetailIds": [
+            "2.8.3-state"
+          ],
+          "sourceIds": [
+            "appcache2014"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "(() => {\n  function swapAction(associated, obsolete, newerComplete) {\n    if (!associated) return 'InvalidStateError';\n    if (obsolete) return 'detach';\n    if (!newerComplete) return 'InvalidStateError';\n    return 'switch';\n  }\n  console.log(swapAction(true, false, true));\n  console.log(swapAction(true, true, false));\n  console.log(swapAction(false, false, false));\n  console.log(swapAction(true, false, false));\n})();",
+          "context": "2014年仕様のswapCache()の判断条件だけを文字列に置き換えたモデルです。実例外・ネットワーク・キャッシュ操作は発生しません。classic scriptとして単独実行します。",
+          "labId": "LAB-33",
+          "scopeDetailIds": [
+            "2.8.3-state"
+          ],
+          "sourceIds": [
+            "appcache2014"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "出力はswitch、detach、InvalidStateError、InvalidStateErrorの順です。新しい完全な版への関連付け、廃止グループからの解除、操作できない条件を区別します。旧ブラウザのコードではwindow.applicationCache.swapCache()を呼び出しますが、現行Chromium向けの実装には含めません。",
+          "scopeDetailIds": [
+            "2.8.3-state"
+          ],
+          "sourceIds": [
+            "appcache2014",
+            "removal"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-33-s4",
+      "title": "イベントから更新処理を追う",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "旧ApplicationCacheのイベントは更新処理の段階を知るための通知です。checkingから始まり、マニフェストや資源の取得結果によって分岐します。イベント名とstatusの定数名は異なる概念です。",
+          "scopeDetailIds": [
+            "2.8.3-events",
+            "2.8.3-state"
+          ],
+          "sourceIds": [
+            "appcache2014"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "イベント",
+            "意味"
+          ],
+          "rows": [
+            [
+              "checking",
+              "マニフェスト取得・変更確認を開始"
+            ],
+            [
+              "noupdate",
+              "マニフェストに変更なし"
+            ],
+            [
+              "downloading",
+              "初回取得または新しい版の資源を取得開始"
+            ],
+            [
+              "progress",
+              "資源取得の進捗。ProgressEventのloaded / totalで確認"
+            ],
+            [
+              "cached",
+              "初回のキャッシュ作成完了"
+            ],
+            [
+              "updateready",
+              "新しい完全な版が利用可能"
+            ],
+            [
+              "obsolete",
+              "既存グループが廃止状態になった"
+            ],
+            [
+              "error",
+              "マニフェスト・資源の取得などで更新が失敗した"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.8.3-events"
+          ],
+          "sourceIds": [
+            "appcache2014"
+          ]
+        },
+        {
+          "type": "diagram",
+          "text": "checking ──→ noupdate\n    ├────→ obsolete / error\n    └────→ downloading → progress（繰返し）\n                    ├→ cached（初回）\n                    ├→ updateready（更新）\n                    └→ error",
+          "alt": "旧仕様の代表的なイベント系列です。進捗通知の回数は固定ではありません。",
+          "scopeDetailIds": [
+            "2.8.3-events"
+          ],
+          "sourceIds": [
+            "appcache2014"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "既存のキャッシュグループがある状態でマニフェストが404または410になるとobsoleteにつながります。初回の取得でマニフェストが見つからない場合や資源の取得に失敗した場合はerrorになる場合があります。updatereadyで新しい版が準備されても、直ちにページ内の実行済みコードが置き換わるわけではありません。旧実装ではwindow.applicationCache.addEventListener('updateready', handler)などで通知を受け、切替や再読み込みを判断しました。",
+          "scopeDetailIds": [
+            "2.8.3-events",
+            "2.8.3-state"
+          ],
+          "sourceIds": [
+            "appcache2014"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "(() => {\n  const first = ['checking', 'downloading', 'progress', 'cached'];\n  const update = ['checking', 'downloading', 'progress', 'updateready'];\n  function classify(events) {\n    const last = events[events.length - 1];\n    return last === 'cached' ? 'initial' :\n      last === 'updateready' ? 'new-version' : 'other';\n  }\n  console.log(classify(first));\n  console.log(classify(update));\n})();",
+          "context": "代表的なイベント列を固定入力として読み解くモデルです。旧APIから通知を発生させる実験ではありません。classic scriptとして単独実行します。",
+          "labId": "LAB-33",
+          "scopeDetailIds": [
+            "2.8.3-events"
+          ],
+          "sourceIds": [
+            "appcache2014"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "出力はinitial、new-versionです。例えばupdateの末尾をerrorに変更するとotherになります。実際のイベント列を生成するのではなく、受け取った通知の意味を区別する練習です。",
+          "scopeDetailIds": [
+            "2.8.3-events"
+          ],
+          "sourceIds": [
+            "appcache2014"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-33-s5",
+      "title": "現行ブラウザの接続状態を確認する",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Navigatorオブジェクトのnavigator.onLineは真偽値を返します。falseはブラウザがオフラインと判断している状態です。trueはネットワークを利用できる可能性を示すだけで、特定のWebサーバーへの到達や認証の成功を保証しません。LANに接続されていてもインターネットへ出られない場合があります。",
+          "scopeDetailIds": [
+            "2.8.3-online"
+          ],
+          "sourceIds": [
+            "online",
+            "official-v25"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "(() => {\n  console.log(typeof navigator.onLine);\n  console.log(navigator.onLine ? 'possibly-online' : 'offline');\n})();",
+          "context": "専用HTTPローカルページでclassic scriptとして単独実行します。実際のブラウザ状態を参照します。",
+          "labId": "LAB-33",
+          "scopeDetailIds": [
+            "2.8.3-online"
+          ],
+          "sourceIds": [
+            "online"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "最初の出力はboolean、2番目は状態に応じてpossibly-onlineまたはofflineです。接続状態が変化するとWindowのonline・offlineイベントが通知されます。次のコードは初期値と通知時の値を読み、最後にリスナーを解除します。",
+          "scopeDetailIds": [
+            "2.8.3-online"
+          ],
+          "sourceIds": [
+            "online"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "(() => {\n  const show = () => console.log(navigator.onLine ? 'online' : 'offline');\n  window.addEventListener('online', show);\n  window.addEventListener('offline', show);\n  show();\n  window.dispatchEvent(new Event('offline'));\n  window.removeEventListener('online', show);\n  window.removeEventListener('offline', show);\n})();",
+          "context": "専用HTTPローカルページでclassic scriptとして単独実行します。合成offlineイベントはリスナーの確認だけで、ネットワーク状態を変更しません。",
+          "labId": "LAB-33",
+          "scopeDetailIds": [
+            "2.8.3-online"
+          ],
+          "sourceIds": [
+            "online"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "2行とも実際の状態に応じた同じ値になります（実状態が途中で変わらない場合）。実アプリでは通知をきっかけに表示を更新し、サーバー通信そのものの失敗やHTTPエラーも個別に扱います。onLineだけを根拠に保存済みデータを削除したり、送信成功と判断したりしないようにします。",
+          "scopeDetailIds": [
+            "2.8.3-online"
+          ],
+          "sourceIds": [
+            "online"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-33-s6",
+      "title": "補足：現代のオフライン設計",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "現在の新規開発ではService WorkerとCache APIを用いる方式があります。Service Workerはページとは別の実行環境でfetchイベントなどを処理し、Cache APIはRequestとResponseの組を保存・検索できます。キャッシュを使う条件や更新方針を開発者が設計します。一般に安全なコンテキストが必要で、適用範囲や登録解除、古いキャッシュの削除も考慮します。これは旧ApplicationCacheのstatusやswapCache()をそのまま置換するAPIではありません。",
+          "scopeDetailIds": [
+            "2.8.3-appcache"
+          ],
+          "sourceIds": [
+            "sw",
+            "removal"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "試験の詳細範囲として明記されているのは旧ApplicationCacheとNavigator.onLineです。現行の代替技術は補足として位置付け、旧APIは仕様読解・固定モデルで、接続状態は現行ブラウザの実APIで学習します。",
+          "scopeDetailIds": [
+            "2.8.3-appcache",
+            "2.8.3-online"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "removal",
+            "online",
+            "sw"
+          ]
+        }
+      ]
+    }
+  ]
+}
