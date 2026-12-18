@@ -1,0 +1,538 @@
+{
+  "id": "DAY-32",
+  "kind": "lesson",
+  "title": "計測・可視性",
+  "status": "verified",
+  "scope": [
+    "2.8.2",
+    "2.8.4",
+    "2.8.5"
+  ],
+  "prerequisites": [
+    "DAY-09",
+    "DAY-14",
+    "DAY-15"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "hr",
+      "title": "W3C High Resolution Time",
+      "url": "https://www.w3.org/TR/hr-time-3/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "visibility",
+      "title": "WHATWG HTML — Page visibility",
+      "url": "https://html.spec.whatwg.org/multipage/interaction.html#page-visibility",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "nt1",
+      "title": "W3C Navigation Timing (2012)",
+      "url": "https://www.w3.org/TR/navigation-timing/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "nt2",
+      "title": "W3C Navigation Timing Level 2",
+      "url": "https://www.w3.org/TR/navigation-timing-2/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "rt",
+      "title": "W3C Resource Timing",
+      "url": "https://www.w3.org/TR/resource-timing/",
+      "checked": "2026-12-18"
+    }
+  ],
+  "sections": [
+    {
+      "id": "DAY-32-s1",
+      "title": "処理時間を測る時計",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "画面の反応が遅いとき、まず計測したい対象を決めます。JavaScriptの処理時間、文書の読み込み時間、個々の画像の読み込み時間は異なる指標です。画面が見えていない間の不要な処理を減らすには、時間の計測だけでなく文書の可視状態も利用します。",
+          "scopeDetailIds": [
+            "2.8.2-clock",
+            "2.8.4-visibility",
+            "2.8.5-action-resource"
+          ],
+          "sourceIds": [
+            "official-v25"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "API",
+            "基準・単位",
+            "用途"
+          ],
+          "rows": [
+            [
+              "Date.now()",
+              "Unixエポックからのミリ秒（整数）",
+              "日時の記録。システム時計補正の影響を受ける"
+            ],
+            [
+              "performance.now()",
+              "time originからのミリ秒（小数になり得る）",
+              "同一実行環境での経過時間"
+            ],
+            [
+              "performance.timeOrigin",
+              "Unixエポックを基準とする時刻（ms）",
+              "異なる時間基準を対応付ける"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.8.2-clock"
+          ],
+          "sourceIds": [
+            "hr"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "単調時計は時計の手動変更などで逆行しない時間軸です。performance.now()はこの時間軸に基づくため、終了値から開始値を引けば経過時間を求められます。分解能はセキュリティ対策や環境によって制限されます。短い計算では差が0になることもあり、常にナノ秒精度になるわけではありません。",
+          "scopeDetailIds": [
+            "2.8.2-clock"
+          ],
+          "sourceIds": [
+            "hr"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "(() => {\n  const start = performance.now();\n  let sum = 0;\n  for (let i = 1; i <= 10000; i++) sum += i;\n  const end = performance.now();\n  console.log(sum);\n  console.log(Number.isFinite(end - start), end >= start);\n})();",
+          "context": "読み込み完了後の専用ローカルページでclassic scriptとして単独実行します。",
+          "labId": "LAB-32",
+          "scopeDetailIds": [
+            "2.8.2-clock"
+          ],
+          "sourceIds": [
+            "hr"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "出力は50005000、true trueです。経過時間そのものは実行環境で変わります。ループを増やしたり複数回測定したりすると比較できますが、JIT最適化や他の処理も測定結果に影響します。Date.now()とperformance.now()の値を直接引いてはいけません。",
+          "scopeDetailIds": [
+            "2.8.2-clock"
+          ],
+          "sourceIds": [
+            "hr"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-32-s2",
+      "title": "見えていないページの処理を減らす",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Page VisibilityはDocumentの可視状態を観測する仕組みです。別タブへの切替やウィンドウ最小化などでhiddenになる場合があります。ウィンドウのfocus/blurは入力フォーカスの変化であり、可視性とは異なります。要素のhidden属性とも別の概念です。",
+          "scopeDetailIds": [
+            "2.8.4-visibility"
+          ],
+          "sourceIds": [
+            "visibility"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "API",
+            "意味"
+          ],
+          "rows": [
+            [
+              "document.hidden",
+              "文書がhiddenならtrue"
+            ],
+            [
+              "document.visibilityState",
+              "visibleまたはhidden"
+            ],
+            [
+              "visibilitychange",
+              "文書の可視状態が変化した際にDocumentへ通知"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.8.4-visibility"
+          ],
+          "sourceIds": [
+            "visibility"
+          ]
+        },
+        {
+          "type": "diagram",
+          "text": "visible → visibilitychange → hidden\n   ↑                             ↓\n   └──── visibilitychange ───────┘",
+          "alt": "表示状態の変化を受け、現在値を読み直します。",
+          "scopeDetailIds": [
+            "2.8.4-visibility"
+          ],
+          "sourceIds": [
+            "visibility"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "(() => {\n  function read() {\n    console.log(document.visibilityState === 'hidden' ? 'pause' : 'resume');\n  }\n  document.addEventListener('visibilitychange', read);\n  console.log(document.hidden === (document.visibilityState === 'hidden'));\n  document.dispatchEvent(new Event('visibilitychange'));\n  document.removeEventListener('visibilitychange', read);\n})();",
+          "context": "読み込み完了後の専用ローカルページでclassic scriptとして単独実行します。 合成イベントはリスナーの動作を確認するだけで、タブの実際の可視状態を変更しません。",
+          "labId": "LAB-32",
+          "scopeDetailIds": [
+            "2.8.4-visibility"
+          ],
+          "sourceIds": [
+            "visibility"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "最初の出力はtrue、次は実際の状態に応じてpauseまたはresumeです。実際のアプリでは初期状態も読み、hiddenなら更新用タイマーを停止し、visibleなら必要に応じて再開します。再開時に同じタイマーを多重登録しないようにし、終了時にはリスナーも解除します。ブラウザによるバックグラウンドのタイマー抑制だけに依存しない設計が重要です。",
+          "scopeDetailIds": [
+            "2.8.4-visibility"
+          ],
+          "sourceIds": [
+            "visibility"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-32-s3",
+      "title": "文書の読み込みを時間軸で分解する",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Navigation Timingは文書のナビゲーションに関する時刻を提供します。旧仕様のwindow.performance.timingはPerformanceTiming、window.performance.navigationはPerformanceNavigationを返します。旧APIは非推奨ですが試験範囲なので、現行APIと区別して理解します。",
+          "scopeDetailIds": [
+            "2.8.5-legacy"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "nt1",
+            "nt2"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "旧API",
+            "現行API"
+          ],
+          "rows": [
+            [
+              "performance.timing",
+              "performance.getEntriesByType('navigation')[0]（PerformanceNavigationTiming）"
+            ],
+            [
+              "各時刻はUnixエポック基準のms",
+              "各時刻はtime origin基準のms"
+            ],
+            [
+              "performance.navigation.type（数値）",
+              "entry.type（navigate / reload / back_forwardなど）"
+            ],
+            [
+              "performance.navigation.redirectCount",
+              "entry.redirectCount"
+            ],
+            [
+              "navigationStart",
+              "startTime（通常0）"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.8.5-legacy"
+          ],
+          "sourceIds": [
+            "nt1",
+            "nt2"
+          ]
+        },
+        {
+          "type": "diagram",
+          "text": "navigationStart → fetchStart → DNS → connect → requestStart\n                                 → responseStart → responseEnd\nDOM解析（ネットワークと並行する場合あり） → DOMContentLoaded → load",
+          "alt": "主文書のネットワーク区間と文書イベントの区間は一部重なり得ます。",
+          "scopeDetailIds": [
+            "2.8.5-network",
+            "2.8.5-document"
+          ],
+          "sourceIds": [
+            "nt1",
+            "nt2"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "旧プロパティ",
+            "観測する時点・区間"
+          ],
+          "rows": [
+            [
+              "navigationStart",
+              "ナビゲーションの開始基準"
+            ],
+            [
+              "unloadEventStart / unloadEventEnd",
+              "前文書のunloadイベント開始・終了"
+            ],
+            [
+              "redirectStart / redirectEnd",
+              "リダイレクト区間の開始・終了"
+            ],
+            [
+              "fetchStart",
+              "リソース取得処理開始"
+            ],
+            [
+              "domainLookupStart / domainLookupEnd",
+              "DNS名前解決の開始・終了"
+            ],
+            [
+              "connectStart / connectEnd",
+              "接続の開始・確立"
+            ],
+            [
+              "secureConnectionStart",
+              "TLSハンドシェイクの開始（利用可能な場合）"
+            ],
+            [
+              "requestStart",
+              "要求送信の開始"
+            ],
+            [
+              "responseStart / responseEnd",
+              "応答先頭の受信・応答完了"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.8.5-network"
+          ],
+          "sourceIds": [
+            "nt1"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "DNS時間はdomainLookupEnd − domainLookupStart、接続時間はconnectEnd − connectStart、応答待ち時間の目安はresponseStart − requestStartです。応答受信時間はresponseEnd − responseStartです。接続再利用やキャッシュで開始値と終了値が同じになることがあります。TLS時間はsecureConnectionStartが利用可能な場合にconnectEndとの差を求めます。0は未発生・取得制約・未確定を表すこともあり、単純に全区間を加算してはいけません。",
+          "scopeDetailIds": [
+            "2.8.5-network"
+          ],
+          "sourceIds": [
+            "nt1",
+            "nt2"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "(() => {\n  const t = {domainLookupStart: 1010, domainLookupEnd: 1025,\n    connectStart: 1025, connectEnd: 1060, secureConnectionStart: 1035,\n    requestStart: 1060, responseStart: 1140, responseEnd: 1180};\n  console.log(t.domainLookupEnd - t.domainLookupStart);\n  console.log(t.connectEnd - t.connectStart, t.connectEnd - t.secureConnectionStart);\n  console.log(t.responseStart - t.requestStart, t.responseEnd - t.responseStart);\n})();",
+          "context": "読み込み完了後の専用ローカルページでclassic scriptとして単独実行します。 固定時刻を使った計算例であり、実際のネットワーク測定ではありません。",
+          "labId": "LAB-32",
+          "scopeDetailIds": [
+            "2.8.5-network"
+          ],
+          "sourceIds": [
+            "nt1"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "固定例の出力は15、35 25、80 40です（ms）。TLSの25msは接続35msに含まれるので両方を合算しません。",
+          "scopeDetailIds": [
+            "2.8.5-network"
+          ],
+          "sourceIds": [
+            "nt1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-32-s4",
+      "title": "DOM解析とloadの完了を区別する",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "旧プロパティ",
+            "意味"
+          ],
+          "rows": [
+            [
+              "domLoading",
+              "文書のreadyStateがloadingになる直前（旧APIのみ）"
+            ],
+            [
+              "domInteractive",
+              "readyStateがinteractiveになる直前"
+            ],
+            [
+              "domContentLoadedEventStart / End",
+              "DOMContentLoadedイベントの開始・終了（正式名はdomContentLoadedEventStart / domContentLoadedEventEnd）"
+            ],
+            [
+              "domComplete",
+              "readyStateがcompleteになる直前"
+            ],
+            [
+              "loadEventStart / loadEventEnd",
+              "loadイベントの開始・終了"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.8.5-document"
+          ],
+          "sourceIds": [
+            "nt1",
+            "nt2"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "DOMContentLoadedは文書の解析と必要なスクリプト処理を終えた段階のイベントです。画像などの読み込み完了をすべて待つloadとは別です。loadEventEndはloadリスナーの実行中にはまだ確定しないため、完了後に取得します。旧APIの読み込み総時間はloadEventEnd − navigationStart、現行APIはloadEventEnd − startTimeで求められます。",
+          "scopeDetailIds": [
+            "2.8.5-document",
+            "2.8.5-legacy"
+          ],
+          "sourceIds": [
+            "nt1",
+            "nt2"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "(() => {\n  const n = performance.getEntriesByType('navigation')[0];\n  console.log(n.entryType, n.startTime);\n  console.log(n.responseEnd >= n.responseStart);\n  console.log(n.domContentLoadedEventEnd >= n.domContentLoadedEventStart);\n  console.log(n.loadEventEnd >= n.loadEventStart);\n})();",
+          "context": "読み込み完了後の専用ローカルページでclassic scriptとして単独実行します。 通常のHTTP文書のナビゲーションエントリが存在する環境で、load終了後に実行します。",
+          "labId": "LAB-32",
+          "scopeDetailIds": [
+            "2.8.5-legacy",
+            "2.8.5-document"
+          ],
+          "sourceIds": [
+            "nt2"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "出力はnavigation 0、true、true、trueです。実測値はページによって異なります。未確定値が0になることもあるので、性能の集計では観測時点を揃えます。performance.navigation.typeの代表値は0（通常）、1（再読み込み）、2（履歴移動）、255（その他）です。現行entry.typeは文字列であり、旧値と混同しません。",
+          "scopeDetailIds": [
+            "2.8.5-legacy",
+            "2.8.5-document"
+          ],
+          "sourceIds": [
+            "nt1",
+            "nt2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-32-s5",
+      "title": "ユーザー操作と画像の読み込みを測る",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Navigation Timingは主文書の読み込みを対象にします。個別の画像・CSSなどはResource TimingのPerformanceResourceTimingで計測します。ユーザー操作後の処理時間はperformance.now()の差を利用できます。イベントの発生時刻を示すEvent.timeStampは現行仕様では時間基準に対する値ですが、古い実装で基準が異なることがある点に注意します。",
+          "scopeDetailIds": [
+            "2.8.5-action-resource",
+            "2.8.2-clock"
+          ],
+          "sourceIds": [
+            "rt",
+            "hr"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "対象",
+            "取得例",
+            "計算例"
+          ],
+          "rows": [
+            [
+              "操作ハンドラー",
+              "開始・終了のperformance.now()",
+              "終了 − 開始"
+            ],
+            [
+              "主文書",
+              "getEntriesByType('navigation')",
+              "loadEventEnd − startTime"
+            ],
+            [
+              "画像など",
+              "getEntriesByType('resource')",
+              "duration（responseEnd − startTime）"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.8.5-action-resource",
+            "2.8.5-legacy"
+          ],
+          "sourceIds": [
+            "rt",
+            "nt2"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "(() => {\n  const entries = performance.getEntriesByType('resource');\n  const images = entries.filter(e => e.initiatorType === 'img');\n  console.log(Array.isArray(entries));\n  console.log(images.every(e => e.duration >= 0));\n})();",
+          "context": "読み込み完了後の専用ローカルページでclassic scriptとして単独実行します。 画像がない場合も配列を返します。実画像の観測はLAB-32で扱います。",
+          "labId": "LAB-32",
+          "scopeDetailIds": [
+            "2.8.5-action-resource"
+          ],
+          "sourceIds": [
+            "rt"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "出力はtrue、trueです。実際に画像を配置すると対象エントリを確認できます。別オリジンのリソースではTiming-Allow-Originの許可がなければDNSや接続などの詳細値が制限されます。CORSによる応答本文の読み取り許可とは別です。エントリの有無、測定時点、キャッシュ、通信条件を確認してから結果を比較します。",
+          "scopeDetailIds": [
+            "2.8.5-action-resource"
+          ],
+          "sourceIds": [
+            "rt"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "整理すると、処理時間にはHigh Resolution Time、表示状態にはPage Visibility、主文書にはNavigation Timing、個別リソースにはResource Timingを使います。旧Navigation Timingの値と現行の値を直接引かず、同じ基準・同じ計測対象を比較することが重要です。",
+          "scopeDetailIds": [
+            "2.8.2-clock",
+            "2.8.4-visibility",
+            "2.8.5-legacy",
+            "2.8.5-action-resource"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "hr",
+            "visibility",
+            "nt2",
+            "rt"
+          ]
+        }
+      ]
+    }
+  ]
+}
