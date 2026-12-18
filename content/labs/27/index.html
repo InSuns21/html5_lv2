@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="peer" content="{{PEER}}">
+<title>XHR 専用実験</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/xhr.js" defer></script>
+</head>
+<body>
+<main>
+<h1>XHR 専用実験</h1>
+<p>固定データだけを使い、HTTP結果と通信イベントを比較します。</p>
+<p>別オリジンへの通信先: <code id="peer"></code></p>
+<section><h2>応答・終了条件</h2>
+<div class="actions">
+<button data-action="json">JSON取得</button><button data-action="binary">バイナリ取得</button><button data-action="http404">HTTP 404</button><button data-action="timeout">タイムアウト</button><button data-action="abort">中断</button><button data-action="fetch404">Fetch 404</button>
+</div></section>
+<section><h2>進捗・オリジン</h2>
+<div class="actions"><button data-action="upload">アップロード</button><button data-action="allow">CORS許可</button><button data-action="deny">CORS拒否</button></div>
+</section>
+<button id="reset">初期化</button>
+<p id="state" role="status">未実行</p>
+<h2>終了時の観測値</h2><pre id="output"></pre>
+<h2>イベントの観測順</h2><pre id="events"></pre>
+</main>
+</body></html>
