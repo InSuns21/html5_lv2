@@ -1,0 +1,138 @@
+{
+  "id": "LAB-25",
+  "kind": "lab",
+  "title": "File API・Blob・FileReader",
+  "status": "verified",
+  "scope": [
+    "2.5.3"
+  ],
+  "prerequisites": [
+    "DAY-25"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "file-spec",
+      "title": "W3C — File API",
+      "url": "https://w3c.github.io/FileAPI/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "html-input",
+      "title": "WHATWG HTML — File Upload state",
+      "url": "https://html.spec.whatwg.org/multipage/input.html#file-upload-state-(type=file)",
+      "checked": "2026-12-18"
+    }
+  ],
+  "examples": [
+    {
+      "id": "LAB-25-selection",
+      "title": "FileList・Fileと明示選択",
+      "mode": "iframe",
+      "source": {
+        "html": "selection.html",
+        "js": "selection.js"
+      },
+      "context": "隔離iframe内の固定classic script（strict mode）。外部通信なし。教材データをセットするとメモリ内にFileを2件生成します。利用者が提供する場合も個人情報を含まない小さな教材ファイルに限り、先頭1件・1 KiB以下をテキストとしてプレビューします。ファイル名・内容は親ログへ転送せず、iframe内のtextContentに表示します。",
+      "requirements": [
+        "実行直後のlength、範囲外itemと添字アクセスを予測します。",
+        "教材データをセットし、a.txtのsizeが文字数3ではなく5バイトであることを確認します。",
+        "先頭を読み取り、AあBが表示されることを確認します。選択を解除し初期状態と比較します。",
+        "個人情報を含まない小さな.txtを任意で選択し、同じ仕組みで読めることを確認します。1 KiBを超えるものは読みません。"
+      ],
+      "reset": "初期化でiframe・選択されたFile参照・ログを破棄します。再実行で未選択または未実行の状態に戻ります。",
+      "sourceRefs": [
+        "official-v25",
+        "file-spec",
+        "html-input"
+      ],
+      "expected": {
+        "logLines": [
+          "log: \"selection\" 0 true true"
+        ],
+        "reason": "FileList.lengthは件数、item(length)はnull、添字アクセスはundefinedです。UTF-8でAあBは5バイトです。ファイル内容は明示読み取り後にiframe内に表示されます。",
+        "alternatives": {
+          "sample": [
+            "log: \"selection\" 2 true true"
+          ],
+          "read": [
+            "log: \"read end\" 2 true"
+          ],
+          "clear": [
+            "log: \"selection\" 0 true true"
+          ]
+        }
+      },
+      "test": {
+        "method": "Nodeで固定ソース契約と構文を確認し、Chromiumで隔離iframeの選択・読み取り・形式変更・中断・初期化を実測します。",
+        "status": "passed",
+        "evidence": "tests/lab-25.test.mjs と tests/browser/lab-25.spec.mjs のCI成功をマージ条件とする。"
+      }
+    },
+    {
+      "id": "LAB-25-reader",
+      "title": "FileReaderの読み取り形式・競合・中断",
+      "mode": "iframe",
+      "source": {
+        "html": "reader.html",
+        "js": "reader.js"
+      },
+      "context": "隔離iframe内の固定classic script（strict mode）。メモリ内のBlob('AB')のみを使い、外部通信や実ファイルへのアクセスはありません。FileReaderは1インスタンスを再使用し、各回のloadendを待って次を開始します。",
+      "requirements": [
+        "初期状態と読み取り開始直後のreadyStateを予測します。",
+        "文字列、ArrayBuffer、Data URLを順に選び、AB、65,66、data:text/plain;base64,QUI=を比較します。",
+        "読み取り中に同じReaderをもう一度呼ぶ設定でInvalidStateErrorを観測します。",
+        "開始直後に中断を押し、loadではなくabortが発生しresultがnullになることを確認します。"
+      ],
+      "reset": "初期化でiframe・選択されたFile参照・ログを破棄します。再実行で未選択または未実行の状態に戻ります。",
+      "sourceRefs": [
+        "official-v25",
+        "file-spec"
+      ],
+      "expected": {
+        "logLines": [
+          "log: \"initial\" 0 true true"
+        ],
+        "reason": "読み取り開始直後はLOADING、終了時はDONEです。同じReaderへの並行開始は同期例外となります。DONEは成功だけではなく中断や失敗も含みます。",
+        "alternatives": {
+          "text": [
+            "log: \"start\" 1 true",
+            "log: \"load\" 2 \"AB\"",
+            "log: \"end\" 2 false"
+          ],
+          "buffer": [
+            "log: \"start\" 1 true",
+            "log: \"load\" 2 \"65,66\"",
+            "log: \"end\" 2 false"
+          ],
+          "dataURL": [
+            "log: \"start\" 1 true",
+            "log: \"load\" 2 \"data:text/plain;base64,QUI=\"",
+            "log: \"end\" 2 false"
+          ],
+          "collision": [
+            "log: \"start\" 1 true",
+            "log: \"collision\" \"InvalidStateError\"",
+            "log: \"load\" 2 \"AB\"",
+            "log: \"end\" 2 false"
+          ],
+          "abort": [
+            "log: \"start\" 1 true",
+            "log: \"abort\" 2 true",
+            "log: \"end\" 2 true"
+          ]
+        }
+      },
+      "test": {
+        "method": "Nodeで固定ソース契約と構文を確認し、Chromiumで隔離iframeの選択・読み取り・形式変更・中断・初期化を実測します。",
+        "status": "passed",
+        "evidence": "tests/lab-25.test.mjs と tests/browser/lab-25.spec.mjs のCI成功をマージ条件とする。"
+      }
+    }
+  ]
+}
