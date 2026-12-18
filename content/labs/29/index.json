@@ -1,0 +1,133 @@
+{
+  "id": "LAB-29",
+  "kind": "lab",
+  "title": "Server-Sent Events・通信比較",
+  "status": "draft",
+  "scope": [
+    "2.6.3",
+    "2.6.1",
+    "2.6.2"
+  ],
+  "prerequisites": [
+    "DAY-29"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "html-sse",
+      "title": "WHATWG HTML Standard — Server-sent events",
+      "url": "https://html.spec.whatwg.org/multipage/server-sent-events.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "ws-spec",
+      "title": "WHATWG WebSockets Standard",
+      "url": "https://websockets.spec.whatwg.org/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "xhr-spec",
+      "title": "WHATWG XMLHttpRequest Standard",
+      "url": "https://xhr.spec.whatwg.org/",
+      "checked": "2026-12-18"
+    }
+  ],
+  "examples": [
+    {
+      "mode": "local",
+      "source": {
+        "html": "index.html",
+        "js": "events.js",
+        "css": "style.css",
+        "server": "server.mjs",
+        "instructions": "README.md"
+      },
+      "context": "リポジトリルートで node content/labs/29/server.mjs を実行し、専用ブラウザプロファイルで http://127.0.0.1:4193/ を開きます。固定データを返すループバック専用HTTPサーバーとclassic scriptです。学習サイト本体や外部サイトでは実行しません。",
+      "reset": "初期化でEventSourceをclose()、進行中のXHRをabort()し、古いイベントを無視してログを消去します。タブを閉じ、Ctrl+Cでサーバーを停止します。",
+      "sourceRefs": [
+        "html-sse",
+        "xhr-spec",
+        "ws-spec"
+      ],
+      "test": {
+        "method": "Nodeで構文・固定経路・Host/Origin・ヘッダーと応答を検証し、Chromiumで実SSEの解析・再接続・204停止・XHR比較・初期化を確認します。",
+        "status": "pending",
+        "evidence": "初回CI完了後に実測結果を記録します。"
+      },
+      "id": "LAB-29-format",
+      "title": "イベント形式とXHRでの読み方",
+      "requirements": [
+        "同じHTTP応答をSSEとXHRで読み、イベント形式の解析と生のテキストを比較します。",
+        "コメント、複数data行、event名、idの継承と空idによる消去、空行のない末尾を確認します。"
+      ],
+      "expected": {
+        "format": [
+          "connecting 0",
+          "open 1",
+          "message \"7\" \"地図\\n更新\"",
+          "progress \"7\" \"42\"",
+          "message \"\" \"reset\"",
+          "eof 0",
+          "closed 2"
+        ],
+        "xhr": [
+          "load 200 text/event-stream",
+          "raw true true true",
+          "done 4"
+        ],
+        "reason": "EventSourceは空行でイベントを確定し、名前付きイベントは対応するリスナーへ配信します。XHRは同じ応答をテキストとして扱います。WebSocketは別の双方向メッセージ方式です。"
+      }
+    },
+    {
+      "mode": "local",
+      "source": {
+        "html": "index.html",
+        "js": "events.js",
+        "css": "style.css",
+        "server": "server.mjs",
+        "instructions": "README.md"
+      },
+      "context": "リポジトリルートで node content/labs/29/server.mjs を実行し、専用ブラウザプロファイルで http://127.0.0.1:4193/ を開きます。固定データを返すループバック専用HTTPサーバーとclassic scriptです。学習サイト本体や外部サイトでは実行しません。",
+      "reset": "初期化でEventSourceをclose()、進行中のXHRをabort()し、古いイベントを無視してログを消去します。タブを閉じ、Ctrl+Cでサーバーを停止します。",
+      "sourceRefs": [
+        "html-sse",
+        "xhr-spec",
+        "ws-spec"
+      ],
+      "test": {
+        "method": "Nodeで構文・固定経路・Host/Origin・ヘッダーと応答を検証し、Chromiumで実SSEの解析・再接続・204停止・XHR比較・初期化を確認します。",
+        "status": "pending",
+        "evidence": "初回CI完了後に実測結果を記録します。"
+      },
+      "id": "LAB-29-resume",
+      "title": "再接続・Last-Event-ID・停止",
+      "requirements": [
+        "自動再接続を実行し、最初のイベントIDが次の要求ヘッダーに引き継がれたときだけ次の固定イベントを返すサーバーで順序を確認します。",
+        "2件目受信後はサーバーがHTTP 204を返すので再接続が停止することを確認します。",
+        "JSON応答への接続失敗と初期化による明示停止も確認します。"
+      ],
+      "expected": {
+        "resume": [
+          "connecting 0",
+          "open 1",
+          "message \"1\" \"first\"",
+          "error 0",
+          "open 1",
+          "message \"2\" \"resumed after 1\"",
+          "error 0",
+          "error 2"
+        ],
+        "invalid": [
+          "connecting 0",
+          "error 2"
+        ],
+        "reason": "再接続時のLast-Event-IDが1なら2件目を送り、2なら204を返します。ヘッダーをサーバーが利用することで再開位置を制御できます。retry値は待ち時間の指定ですが、実時間はブラウザの実装や負荷に依存します。"
+      }
+    }
+  ]
+}
