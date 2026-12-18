@@ -17,3 +17,19 @@ export const CANDIDATE_PINS=Object.freeze({
  'LAB-10-concurrency':{docId:'LAB-10',sha256:'f4b899efee96efadc3b8a22dbe13a0691f108daec116b49f8eeacb58d53c141d'},
  'LAB-10-all':{docId:'LAB-10',sha256:'1681d6f92f0f1faaf2c89957a2a3cce3a27f97498491ffcf6436bf07cabfb533'}
 });
+
+export const DOM_PINS=Object.freeze({
+ 'LAB-11-tree':{docId:'LAB-11',sha256:'02d3b45f68672dc2f3900d0597d1db0d859bfe1a679e39fe45b89f0d69e56733'},
+ 'LAB-11-mutation':{docId:'LAB-11',sha256:'6916e959ccad874947f369fd1ce960bfe14becb8ab77fa616b990729dd50ddcd'},
+ 'LAB-11-content':{docId:'LAB-11',sha256:'aa178477ebcc735049a5b2ca5786f7313f1252db452540971d7c75a56f22fd61'},
+ 'LAB-13-propagation':{docId:'LAB-13',sha256:'047dbaeac0ddf8b88405d926a852543a833342122414b2fa1280806ade410e91'},
+ 'LAB-13-cancel':{docId:'LAB-13',sha256:'194b3bedc6df1c02d81ed10e717f698b75e997d8d542773408d507d5bc7be049'},
+ 'LAB-13-registration':{docId:'LAB-13',sha256:'5f7fe23144f9dcb043fb908b46f5e2a834bf47a878ebac1def67beb63de6864a'},
+ 'LAB-13-checkbox':{docId:'LAB-13',sha256:'0e82f93e0c750baa7441eab8fcabf70a9aba81eaa2e21c5fcde40e0f34a114d4'},
+ 'LAB-19-rectangles':{docId:'LAB-19',sha256:'9f8d157202692252b9de0e094e71586ff2ebbe28cda4694007d9b6f9193fb525'},
+ 'LAB-19-curves':{docId:'LAB-19',sha256:'32202121790df07a65e75f692d113d3eaf09a0ca2287f4d2b2d1dcf7659f5cba'},
+ 'LAB-19-text':{docId:'LAB-19',sha256:'15118443c6e1a11f175b441aaa60a62e7cd52f6ce1b33c1cb59332f56fb20e22'},
+ 'LAB-21-svg':{docId:'LAB-21',sha256:'7aeda642bce9cdad2b920d9fcb078518ef14e760a2bb3aca4c069e30d988d6b7'},
+ 'LAB-21-time':{docId:'LAB-21',sha256:'7efd2b930f3c69f006fe687fbeb293a2cd94b6897a4a763465e8f699f2a373f7'},
+ 'LAB-21-cancel':{docId:'LAB-21',sha256:'c955c87e03c6b0e8e0cacf9b4d42979245d4d4134e9c608847f86c935ebafd3f'}
+});

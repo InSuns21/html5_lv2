@@ -64,8 +64,8 @@ test('candidate allowlist, one active run, direct frame and normal artifact sepa
  await expect(first.getByRole('status')).toHaveText('実行中');
  await second.getByRole('button',{name:'実行',exact:true}).click();
  await expect(first.locator('iframe')).toHaveCount(0);await expect(page.locator('iframe')).toHaveCount(1);
- await page.goto(root+'#lab-11');
- await expect(page.getByRole('heading',{level:1})).toContainText('LAB-11');
+ await page.goto(root+'#lab-12');
+ await expect(page.getByRole('heading',{level:1})).toContainText('LAB-12');
  await expect(page.getByRole('button',{name:'実行',exact:true})).toHaveCount(0);
  await page.route('**/data/lab-sources/LAB-02.json',async route=>{
   const response=await route.fetch(),data=await response.json();data.examples['LAB-02-types'].js='console.log("altered");';await route.fulfill({json:data});

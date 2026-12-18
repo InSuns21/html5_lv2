@@ -18,3 +18,19 @@ export function candidateWorkerAllowed(policy,doc,example,raw,location){
   return source.html===entry.source.html&&source.css===entry.source.css&&source.js===entry.source.js;
  }catch{return false;}
 }
+
+export const DOM_POLICY_VERSION='fixed-dom-candidate-v1';
+export function domRunnerUrl(id){
+ if(typeof id!=='string'||!/^LAB-\d{2}-[a-z0-9-]+$/.test(id))throw Error('固定DOM例IDが不正です');
+ return new URL('/dom/'+id+'.html',CANDIDATE_RUNNER).href;
+}
+export function candidateDomAllowed(policy,doc,example,raw,location){
+ if(!isCandidateLocation(location)||doc?.status!=='verified'||doc.kind!=='lab'||example?.mode!=='iframe'||!policy||!Object.hasOwn(policy,example.id))return false;
+ const entry=policy[example.id];
+ if(!entry||entry.docId!==doc.id||entry.version!==DOM_POLICY_VERSION||typeof entry.sha256!=='string'||!/^[0-9a-f]{64}$/.test(entry.sha256))return false;
+ try{
+  if(entry.url!==domRunnerUrl(example.id))return false;
+  const source=normalizeSource('iframe',raw);
+  return source.html===entry.source.html&&source.css===entry.source.css&&source.js===entry.source.js;
+ }catch{return false;}
+}
