@@ -1,0 +1,3 @@
+'use strict';
+self.postMessage({kind:'ready',documentType:typeof document,windowType:typeof window,selfType:typeof self});
+self.onmessage=event=>{const {kind,value}=event.data;if(kind==='sum'){let sum=0;for(let i=1;i<=100000;i++)sum+=i;self.postMessage({kind,sum});}if(kind==='clone'){value.x+=1;self.postMessage({kind,x:value.x});}if(kind==='transfer')self.postMessage({kind,bytes:Array.from(new Uint8Array(value))});if(kind==='error')throw new Error('worker-lab-error');};

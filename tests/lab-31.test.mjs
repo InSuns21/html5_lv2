@@ -1,0 +1,9 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {request} from 'node:http';
+import vm from 'node:vm';
+import {startWorkerLab} from '../content/labs/31/server.mjs';
+const root=new URL('../content/labs/31/',import.meta.url);
+test('LAB-31 fixed sources, syntax and expected data',()=>{const doc=JSON.parse(readFileSync(new URL('index.json',root),'utf8'));assert.equal(doc.examples.length,2);for(const e of doc.examples)for(const p of Object.values(e.source))assert.ok(readFileSync(new URL(p,root)).length);for(const p of ['app.js','worker.js'])new vm.Script(readFileSync(new URL(p,root),'utf8'));assert.equal(doc.examples[0].expected.sum,100000*100001/2);});
+test('LAB-31 loopback, fixed assets and request isolation',async()=>{const lab=await startWorkerLab({port:0});try{const a=lab.origin;const p=await fetch(a);assert.equal(p.status,200);assert.match(await p.text(),/Web Workers 専用実験/);const csp=p.headers.get('content-security-policy');assert.match(csp,/connect-src 'none'/);assert.match(csp,/worker-src 'self'/);assert.match(csp,/frame-ancestors 'none'/);assert.equal(p.headers.get('cache-control'),'no-store');const js=await fetch(a+'/worker.js');assert.equal(js.status,200);assert.match(await js.text(),/self.onmessage/);for(const path of ['/server.mjs','/worker.js?x=1','/README.md','/index.json'])assert.equal((await fetch(a+path)).status,404);assert.equal((await fetch(a,{method:'POST'})).status,405);assert.equal((await fetch(a,{headers:{Origin:'https://untrusted.test'}})).status,403);for(const [headers,status] of [[{Host:'untrusted.test'},421],[{'Sec-Fetch-Site':'cross-site'},403]])assert.equal(await new Promise((resolve,reject)=>{const q=request(a,{headers},res=>{res.resume();resolve(res.statusCode);});q.on('error',reject);q.end();}),status);}finally{await lab.close();}});
