@@ -12,7 +12,7 @@ test('REF-2.9.2 actual browser values, code text and reciprocal links',async({pa
  await expect(page.getByRole('navigation',{name:'関連API・用語'}).getByRole('link',{name:/REF-2.9.2/})).toBeVisible();
  await page.getByRole('navigation',{name:'関連API・用語'}).getByRole('link',{name:/REF-2.9.2/}).click();
  await expect(page.getByRole('heading',{level:1})).toContainText('REF-2.9.2');
- await expect(page.locator('#REF-2.9.2-s4 pre code')).toHaveText(example);
+ await expect(page.locator('[id="REF-2.9.2-s4"] pre code')).toHaveText(example);
  await expect(page.locator('main')).toHaveAttribute('aria-busy','false');
  for(const width of [360,1280]){
   await page.setViewportSize({width,height:900});
