@@ -1,0 +1,617 @@
+{
+  "id": "QUIZ-26",
+  "kind": "quiz",
+  "title": "ArrayBuffer・TypedArray・DataView",
+  "status": "verified",
+  "scope": [
+    "2.5.4"
+  ],
+  "prerequisites": [
+    "DAY-26"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "ecma-structured",
+      "title": "ECMA-262 — Structured Data",
+      "url": "https://tc39.es/ecma262/2026/multipage/structured-data.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "ecma-indexed",
+      "title": "ECMA-262 — Indexed Collections",
+      "url": "https://tc39.es/ecma262/2026/multipage/indexed-collections.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "file-api",
+      "title": "W3C — File API",
+      "url": "https://w3c.github.io/FileAPI/",
+      "checked": "2026-12-18"
+    }
+  ],
+  "questions": [
+    {
+      "id": "QUIZ-26-q01",
+      "kind": "multiple",
+      "stem": "ArrayBufferとビューについて正しいものをすべて選んでください。",
+      "scope": [
+        "2.5.4"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "ecma-structured",
+        "ecma-indexed"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "ArrayBufferはバイト列の記憶領域を表す。"
+        },
+        {
+          "id": "b",
+          "text": "ArrayBufferの添字アクセスはTypedArrayと同じようにバイトを読み取る。"
+        },
+        {
+          "id": "c",
+          "text": "同じArrayBufferに対して異なる型のビューを作成できる。"
+        },
+        {
+          "id": "d",
+          "text": "DataViewのオフセット指定は常に要素単位である。"
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "rationales": {
+        "a": "ArrayBufferは記憶領域を表します。",
+        "b": "バイト列にアクセスするにはビューを作成します。",
+        "c": "同じバッファを異なる形式で解釈できます。",
+        "d": "DataViewの位置指定はバイト単位です。"
+      }
+    },
+    {
+      "id": "QUIZ-26-q02",
+      "kind": "code",
+      "stem": "次のビューの要素数、開始位置、バイト数、元のバッファのバイト数を選んでください。",
+      "scope": [
+        "2.5.4"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "ecma-structured",
+        "ecma-indexed"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "2 4 2 12"
+        },
+        {
+          "id": "b",
+          "text": "2 4 8 12"
+        },
+        {
+          "id": "c",
+          "text": "8 4 8 12"
+        },
+        {
+          "id": "d",
+          "text": "2 8 8 12"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "Uint32Arrayの2要素は8バイトです。",
+        "b": "開始位置4から4バイトの要素を2個参照します。",
+        "c": "lengthはバイト数ではなく要素数です。",
+        "d": "byteOffsetは第2引数の4です。"
+      },
+      "code": "(() => {\n  const b = new ArrayBuffer(12);\n  const v = new Uint32Array(b, 4, 2);\n  console.log(v.length, v.byteOffset, v.byteLength, b.byteLength);\n})();",
+      "context": "独立したブラウザclassic scriptとして実行します。合成データのみを使用し、非同期処理は完了まで待ちます。",
+      "testId": "LAB-26"
+    },
+    {
+      "id": "QUIZ-26-q03",
+      "kind": "single",
+      "stem": "Uint8Array aについて、aのバイト列と同じ記憶領域を参照する操作を選んでください。",
+      "scope": [
+        "2.5.4"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "ecma-structured",
+        "ecma-indexed"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "a.slice(1)"
+        },
+        {
+          "id": "b",
+          "text": "new Uint8Array(a)"
+        },
+        {
+          "id": "c",
+          "text": "new Uint8Array(a.buffer)"
+        },
+        {
+          "id": "d",
+          "text": "a.buffer.slice(0)"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "標準のsliceは新しい領域にコピーします。",
+        "b": "TypedArrayを引数にすると値をコピーします。",
+        "c": "既存ArrayBufferを直接引数にすると共有ビューになります。",
+        "d": "ArrayBuffer.sliceは新しいバッファを返します。"
+      }
+    },
+    {
+      "id": "QUIZ-26-q04",
+      "kind": "code",
+      "stem": "共有ビューとコピーを変更した後の出力を選んでください。",
+      "scope": [
+        "2.5.4"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "ecma-structured",
+        "ecma-indexed"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "8,9,10 9,10"
+        },
+        {
+          "id": "b",
+          "text": "8,7,10 7,10"
+        },
+        {
+          "id": "c",
+          "text": "7,9,10 9,10"
+        },
+        {
+          "id": "d",
+          "text": "8,7,10 9,10"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "rationales": {
+        "a": "subarrayは元バッファを共有します。",
+        "b": "sliceは独立したコピーなので変更されません。",
+        "c": "s[0]はaの要素1に対応します。",
+        "d": "aの要素1だけが変わりcは作成時の値を保ちます。"
+      },
+      "code": "(() => {\n  const a = new Uint8Array([8, 9, 10]);\n  const s = a.subarray(1);\n  const c = a.slice(1);\n  s[0] = 7;\n  console.log(a.join(','), c.join(','));\n})();",
+      "context": "独立したブラウザclassic scriptとして実行します。合成データのみを使用し、非同期処理は完了まで待ちます。",
+      "testId": "LAB-26"
+    },
+    {
+      "id": "QUIZ-26-q05",
+      "kind": "code",
+      "stem": "同じ数値を符号なし8ビット整数型とclamped型に変換した結果を選んでください。",
+      "scope": [
+        "2.5.4"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "ecma-structured",
+        "ecma-indexed"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "254,2,3 → 0,255,4"
+        },
+        {
+          "id": "b",
+          "text": "0,255,4 → 254,2,3"
+        },
+        {
+          "id": "c",
+          "text": "254,2,4 → 0,255,3"
+        },
+        {
+          "id": "d",
+          "text": "0,255,3 → 0,255,3"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "Uint8Arrayは整数化後に256を法として変換し、clamped型は範囲制限と丸めを行います。",
+        "b": "両者の変換規則が逆です。",
+        "c": "通常型は小数部を切り捨て、clamped型は3.9を4に丸めます。",
+        "d": "通常型は範囲外を単に端の値に制限しません。"
+      },
+      "code": "(() => {\n  const values = [-2, 258, 3.9];\n  console.log(new Uint8Array(values).join(','));\n  console.log(new Uint8ClampedArray(values).join(','));\n})();",
+      "context": "独立したブラウザclassic scriptとして実行します。合成データのみを使用し、非同期処理は完了まで待ちます。",
+      "testId": "LAB-26"
+    },
+    {
+      "id": "QUIZ-26-q06",
+      "kind": "multiple",
+      "stem": "標準の固定長バッファを使うTypedArrayについて正しいものをすべて選んでください。",
+      "scope": [
+        "2.5.4"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "ecma-structured",
+        "ecma-indexed"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Uint16Arrayの1要素は2バイトである。"
+        },
+        {
+          "id": "b",
+          "text": "Float64Arrayの1要素は4バイトである。"
+        },
+        {
+          "id": "c",
+          "text": "Uint8ClampedArrayは負の値を0に制限する。"
+        },
+        {
+          "id": "d",
+          "text": "TypedArray.setのoffsetは要素位置である。"
+        }
+      ],
+      "correct": [
+        "a",
+        "c",
+        "d"
+      ],
+      "rationales": {
+        "a": "16ビットは2バイトです。",
+        "b": "Float64Arrayの1要素は8バイトです。",
+        "c": "負の値は0に制限されます。",
+        "d": "offsetはバイト位置ではなく対象配列の要素位置です。"
+      }
+    },
+    {
+      "id": "QUIZ-26-q07",
+      "kind": "code",
+      "stem": "同じ2バイトを異なるバイト順で読み取る結果を選んでください。",
+      "scope": [
+        "2.5.4"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "ecma-structured",
+        "ecma-indexed"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "4128 8208"
+        },
+        {
+          "id": "b",
+          "text": "8240 12320"
+        },
+        {
+          "id": "c",
+          "text": "12320 8240"
+        },
+        {
+          "id": "d",
+          "text": "32 48"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "ビューの開始位置は1なので0x10は対象外です。",
+        "b": "0x2030は8240、0x3020は12320です。",
+        "c": "省略時はビッグエンディアン、trueならリトルです。",
+        "d": "getUint16は2バイトを1つの値として読み取ります。"
+      },
+      "code": "(() => {\n  const a = new Uint8Array([0x10, 0x20, 0x30]);\n  const view = new DataView(a.buffer, 1);\n  console.log(view.getUint16(0), view.getUint16(0, true));\n})();",
+      "context": "独立したブラウザclassic scriptとして実行します。合成データのみを使用し、非同期処理は完了まで待ちます。",
+      "testId": "LAB-26"
+    },
+    {
+      "id": "QUIZ-26-q08",
+      "kind": "code",
+      "stem": "DataViewで数値を書き込んだ直後のバイト列を選んでください。",
+      "scope": [
+        "2.5.4"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "ecma-structured",
+        "ecma-indexed"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "0,1,2,0"
+        },
+        {
+          "id": "b",
+          "text": "2,1,0,0"
+        },
+        {
+          "id": "c",
+          "text": "0,2,1,0"
+        },
+        {
+          "id": "d",
+          "text": "0,0,2,1"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "trueはリトルエンディアンです。",
+        "b": "書き込みはバイト位置1からです。",
+        "c": "下位バイト2を先に、上位バイト1を次に書き込みます。",
+        "d": "開始位置は2ではなく1です。"
+      },
+      "code": "(() => {\n  const a = new Uint8Array(4);\n  const v = new DataView(a.buffer);\n  v.setUint16(1, 0x0102, true);\n  console.log(a.join(','));\n})();",
+      "context": "独立したブラウザclassic scriptとして実行します。合成データのみを使用し、非同期処理は完了まで待ちます。",
+      "testId": "LAB-26"
+    },
+    {
+      "id": "QUIZ-26-q09",
+      "kind": "single",
+      "stem": "外部フォーマットがリトルエンディアンであると定義している16ビット符号なし整数を、バッファの位置3から読み取る適切な方法を選んでください。",
+      "scope": [
+        "2.5.4"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "ecma-structured",
+        "ecma-indexed"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "new Uint16Array(buffer, 3, 1)[0]"
+        },
+        {
+          "id": "b",
+          "text": "new DataView(buffer).getUint16(3)"
+        },
+        {
+          "id": "c",
+          "text": "new DataView(buffer).getUint8(3)"
+        },
+        {
+          "id": "d",
+          "text": "new DataView(buffer).getUint16(3, true)"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "rationales": {
+        "a": "Uint16Arrayの開始位置は2バイトの倍数が必要です。",
+        "b": "littleEndian省略時はビッグエンディアンです。",
+        "c": "getUint8は1バイトだけを読み取ります。",
+        "d": "DataViewは非整列位置の読み取りに対応し、trueでリトルを指定できます。"
+      }
+    },
+    {
+      "id": "QUIZ-26-q10",
+      "kind": "code",
+      "stem": "次の例外の名前と範囲外添字の結果を選んでください。",
+      "scope": [
+        "2.5.4"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "ecma-structured",
+        "ecma-indexed"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "RangeError → true"
+        },
+        {
+          "id": "b",
+          "text": "TypeError → true"
+        },
+        {
+          "id": "c",
+          "text": "RangeError → false"
+        },
+        {
+          "id": "d",
+          "text": "TypeError → false"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "DataViewは2バイトを読み取れないためRangeError、TypedArrayの範囲外読み取りはundefinedです。",
+        "b": "有効なビューに対する範囲外アクセスはRangeErrorです。",
+        "c": "3要素の添字3は範囲外です。",
+        "d": "DataViewと添字アクセスの規則を区別してください。"
+      },
+      "code": "(() => {\n  const a = new Uint8Array(3);\n  try { new DataView(a.buffer).getUint16(2); }\n  catch (e) { console.log(e.name); }\n  console.log(a[3] === undefined);\n})();",
+      "context": "独立したブラウザclassic scriptとして実行します。合成データのみを使用し、非同期処理は完了まで待ちます。",
+      "testId": "LAB-26"
+    },
+    {
+      "id": "QUIZ-26-q11",
+      "kind": "multiple",
+      "stem": "BlobとBlob URLについて正しいものをすべて選んでください。",
+      "scope": [
+        "2.5.4"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "file-api"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Blobは不変のバイト列を表す。"
+        },
+        {
+          "id": "b",
+          "text": "TypedArrayから生成したBlobは元のTypedArrayの変更に追従する。"
+        },
+        {
+          "id": "c",
+          "text": "URL.createObjectURL(blob)で生成したURLには、必ずバイト列自体がBase64形式で含まれる。"
+        },
+        {
+          "id": "d",
+          "text": "生成したBlob URLが不要になったらURL.revokeObjectURLで解放できる。"
+        }
+      ],
+      "correct": [
+        "a",
+        "d"
+      ],
+      "rationales": {
+        "a": "Blobは不変のデータです。",
+        "b": "生成時にビュー範囲のデータがコピーされます。",
+        "c": "Blob URLは参照でありdata: URLとは異なります。",
+        "d": "不要な参照は明示的に解除できます。"
+      }
+    },
+    {
+      "id": "QUIZ-26-q12",
+      "kind": "code",
+      "stem": "部分ビューからBlobを作成した後に元配列を変更した結果を選んでください。",
+      "scope": [
+        "2.5.4"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "file-api"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "3 XYZ"
+        },
+        {
+          "id": "b",
+          "text": "2 YZ"
+        },
+        {
+          "id": "c",
+          "text": "2 AZ"
+        },
+        {
+          "id": "d",
+          "text": "3 XAZ"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "部分ビューは2バイトだけを含みます。",
+        "b": "生成時点の89、90がコピーされYZになります。",
+        "c": "後から元の配列を書き換えてもBlobは不変です。",
+        "d": "元配列全体はコピーされず、作成後の変更も反映されません。"
+      },
+      "code": "(async () => {\n  const a = new Uint8Array([88, 89, 90]);\n  const b = new Blob([a.subarray(1)]);\n  a[1] = 65;\n  console.log(b.size, await b.text());\n})();",
+      "context": "独立したブラウザclassic scriptとして実行します。合成データのみを使用し、非同期処理は完了まで待ちます。",
+      "testId": "LAB-26"
+    },
+    {
+      "id": "QUIZ-26-q13",
+      "kind": "single",
+      "stem": "Blob URLを解除した後の説明として適切なものを選んでください。",
+      "scope": [
+        "2.5.4"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "file-api"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Blob本体も必ず消去され、blob.text()が失敗する。"
+        },
+        {
+          "id": "b",
+          "text": "解除後も新しい取得が常に成功する。"
+        },
+        {
+          "id": "c",
+          "text": "解除したURLによる新規取得は失敗するが、別途保持したBlob本体は引き続き利用できる。"
+        },
+        {
+          "id": "d",
+          "text": "解除するにはURL文字列ではなくBlobオブジェクトを渡す。"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "解除するのはURLによる参照でありBlob本体ではありません。",
+        "b": "解除済みURLを新たに取得することはできません。",
+        "c": "URLの寿命とBlobオブジェクトの寿命は別です。",
+        "d": "revokeObjectURLの引数にはURLを渡します。"
+      }
+    },
+    {
+      "id": "QUIZ-26-q14",
+      "kind": "short",
+      "stem": "TypedArrayが参照する先頭バイトの、元のArrayBuffer内での位置を返すプロパティ名を答えてください。",
+      "scope": [
+        "2.5.4"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "ecma-indexed"
+      ],
+      "acceptedAnswers": [
+        "byteOffset"
+      ],
+      "normalization": "trim",
+      "explanation": "byteOffsetはバイト単位の開始位置です。lengthは要素数、byteLengthはビューのバイト数です。"
+    },
+    {
+      "id": "QUIZ-26-q15",
+      "kind": "short",
+      "stem": "URLオブジェクトの静的メソッドのうち、不要になったBlob URLの参照を解除するメソッド名を答えてください。",
+      "scope": [
+        "2.5.4"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "file-api"
+      ],
+      "acceptedAnswers": [
+        "revokeObjectURL",
+        "URL.revokeObjectURL"
+      ],
+      "normalization": "trim",
+      "explanation": "URL.revokeObjectURL(url)でURLの参照を解除します。Blobそのもののデータを消去する操作ではありません。"
+    }
+  ]
+}
