@@ -1,0 +1,754 @@
+{
+  "id": "DAY-36",
+  "kind": "lesson",
+  "title": "総合演習・模試・弱点復習",
+  "status": "verified",
+  "scope": [],
+  "prerequisites": [
+    "DAY-01",
+    "DAY-10",
+    "DAY-13",
+    "DAY-21",
+    "DAY-22",
+    "DAY-26",
+    "DAY-29",
+    "DAY-30",
+    "DAY-31",
+    "DAY-32",
+    "DAY-33",
+    "DAY-35"
+  ],
+  "sources": [
+    {
+      "id": "official",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "dom",
+      "title": "WHATWG DOM Standard",
+      "url": "https://dom.spec.whatwg.org/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "selectors",
+      "title": "W3C Selectors Level 4",
+      "url": "https://www.w3.org/TR/selectors-4/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "ecma",
+      "title": "ECMA-262 ECMAScript Language: Expressions",
+      "url": "https://tc39.es/ecma262/multipage/ecmascript-language-expressions.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "event-loop",
+      "title": "WHATWG HTML: Web application APIs / Event loops",
+      "url": "https://html.spec.whatwg.org/multipage/webappapis.html#event-loops",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "canvas",
+      "title": "WHATWG HTML: Canvas",
+      "url": "https://html.spec.whatwg.org/multipage/canvas.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "svg",
+      "title": "W3C SVG 2",
+      "url": "https://www.w3.org/TR/SVG2/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "media",
+      "title": "WHATWG HTML: Media elements",
+      "url": "https://html.spec.whatwg.org/multipage/media.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "storage",
+      "title": "WHATWG HTML: Web storage",
+      "url": "https://html.spec.whatwg.org/multipage/webstorage.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "idb",
+      "title": "W3C Indexed Database API",
+      "url": "https://w3c.github.io/IndexedDB/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "ws",
+      "title": "WHATWG WebSockets",
+      "url": "https://websockets.spec.whatwg.org/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "xhr",
+      "title": "WHATWG XMLHttpRequest",
+      "url": "https://xhr.spec.whatwg.org/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "sse",
+      "title": "WHATWG HTML: Server-sent events",
+      "url": "https://html.spec.whatwg.org/multipage/server-sent-events.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "geo",
+      "title": "W3C Geolocation",
+      "url": "https://www.w3.org/TR/geolocation/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "workers",
+      "title": "WHATWG HTML: Web workers",
+      "url": "https://html.spec.whatwg.org/multipage/workers.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "visibility",
+      "title": "WHATWG HTML: Page visibility",
+      "url": "https://html.spec.whatwg.org/multipage/interaction.html#page-visibility",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "origin",
+      "title": "WHATWG URL: Origin",
+      "url": "https://url.spec.whatwg.org/#origin",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "fetch",
+      "title": "WHATWG Fetch",
+      "url": "https://fetch.spec.whatwg.org/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "history",
+      "title": "WHATWG HTML: Navigation and session history",
+      "url": "https://html.spec.whatwg.org/multipage/nav-history-apis.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "console",
+      "title": "WHATWG Console",
+      "url": "https://console.spec.whatwg.org/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "animation",
+      "title": "WHATWG HTML: Animation frames",
+      "url": "https://html.spec.whatwg.org/multipage/imagebitmap-and-animations.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "file",
+      "title": "W3C File API",
+      "url": "https://w3c.github.io/FileAPI/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "binary",
+      "title": "ECMA-262 Structured Data",
+      "url": "https://tc39.es/ecma262/multipage/structured-data.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "orientation",
+      "title": "W3C Device Orientation and Motion",
+      "url": "https://www.w3.org/TR/orientation-event/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "hr",
+      "title": "W3C High Resolution Time",
+      "url": "https://www.w3.org/TR/hr-time-3/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "appcache",
+      "title": "W3C HTML5 (2014): Offline Web applications",
+      "url": "https://www.w3.org/TR/2014/REC-html5-20141028/browsers.html#offline",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "nt2",
+      "title": "W3C Navigation Timing Level 2",
+      "url": "https://www.w3.org/TR/navigation-timing-2/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "secure",
+      "title": "W3C Secure Contexts",
+      "url": "https://w3c.github.io/webappsec-secure-contexts/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "mixed",
+      "title": "W3C Mixed Content",
+      "url": "https://w3c.github.io/webappsec-mixed-content/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "exam",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 試験概要",
+      "url": "https://html5exam.jp/outline/lv2.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "timers",
+      "title": "WHATWG HTML: Timers",
+      "url": "https://html.spec.whatwg.org/multipage/timers-and-user-prompts.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "online",
+      "title": "WHATWG HTML — Browser state",
+      "url": "https://html.spec.whatwg.org/multipage/system-state.html#dom-navigator-online",
+      "checked": "2026-12-18"
+    }
+  ],
+  "sections": [
+    {
+      "id": "DAY-36-s1",
+      "title": "総合演習の進め方",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "最後の講義では、個別のAPIを覚えているだけでは解けない問題を、値・状態・順序・実行環境に分けて解きます。最初に答えを予測し、実行して違いを説明できるか確認します。",
+          "sourceIds": [
+            "official"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "公式試験の問題数は40〜45問、解答時間は80分です。秘密保持契約とアンケートを含む所要時間は90分です。本サイトの模試は45問・80分として設計しています。",
+          "sourceIds": [
+            "exam"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "形式",
+            "解く手順"
+          ],
+          "rows": [
+            [
+              "択一",
+              "条件を明示し、残りの選択肢がなぜ成立しないか確認します。"
+            ],
+            [
+              "複数選択",
+              "各肢を独立して真偽判定します。サイトの採点は完全一致です。"
+            ],
+            [
+              "短答",
+              "指定された識別子・値・表記を確認します。"
+            ],
+            [
+              "コード読解",
+              "初期値、参照先、同期処理、イベント、例外の順に追います。"
+            ]
+          ],
+          "sourceIds": [
+            "official",
+            "exam"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "この講義とQUIZ-36は復習教材です。模試の準備が完了したものから、初見の状態で時間を測って受験してください。",
+          "sourceIds": [
+            "exam"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-36-s2",
+      "title": "実行順とDOM更新を追う",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "次のボタンではイベントリスナーがPromiseの反応を登録します。click()で同期的にイベントを発生させ、同期処理とマイクロタスクで表示がどう変化するかを予測します。",
+          "sourceIds": [
+            "dom",
+            "event-loop",
+            "ecma"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "html",
+          "context": "独立したHTML文書としてChromiumで開きます。scriptはclassic script・strict modeです。各例を別々に実行し、Consoleの順序を予測してください。",
+          "code": "<!doctype html><meta charset=\"utf-8\">\n<button id=\"b\">加算</button><span id=\"n\">0</span>\n<script>\n\"use strict\";\nconst state = {n: 0};\nconst snapshot = state;\nconst label = document.querySelector(\"#n\");\nconst b = document.querySelector(\"#b\");\nb.addEventListener(\"click\", () => {\n  state.n++;\n  Promise.resolve().then(() => {\n    label.textContent = String(snapshot.n);\n    console.log(\"micro\", label.textContent);\n  });\n});\nb.click();\nconsole.log(\"sync\", label.textContent, state.n);\nb.click();\nconsole.log(\"after\", label.textContent, state.n);\n</script>",
+          "sourceIds": [
+            "dom",
+            "ecma",
+            "event-loop"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "sync 0 1、after 0 2、micro 2、micro 2 の順です。click()でリスナーが同期実行されても、Promiseの反応は現在の同期処理の後です。snapshotは別のオブジェクトではなくstateと同じ参照なので、両方の反応はn=2を読みます。",
+          "sourceIds": [
+            "dom",
+            "ecma",
+            "event-loop"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "const snapshot = {...state} に変更すると、snapshotは別のオブジェクトになり、microの値は両方0になります。参照とDOMの現在値を区別して追ってください。",
+          "sourceIds": [
+            "ecma",
+            "dom"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "ブラウザAPI",
+            "誤答しやすい違い",
+            "復習先"
+          ],
+          "rows": [
+            [
+              "イベント",
+              "targetはイベントの発生対象、currentTargetはその時点で実行中のリスナーの登録先です。",
+              "DAY-13〜14"
+            ],
+            [
+              "Window",
+              "setTimeoutの遅延は最短の目安であり、正確な実行時刻ではありません。",
+              "DAY-15〜16"
+            ],
+            [
+              "Selectors",
+              "querySelectorAllのNodeListは静的です。getElementsByClassNameのHTMLCollectionはライブです。",
+              "DAY-12"
+            ],
+            [
+              "History",
+              "pushStateは履歴を追加し、replaceStateは現在の履歴項目を置き換えます。呼び出し自体でpopstateは発火しません。",
+              "DAY-17"
+            ],
+            [
+              "デバッグ",
+              "console.logの値・順序とブレークポイントで停止した時点の状態を区別します。",
+              "DAY-18"
+            ]
+          ],
+          "sourceIds": [
+            "dom",
+            "selectors",
+            "timers",
+            "history",
+            "console"
+          ]
+        },
+        {
+          "type": "labLink",
+          "labId": "LAB-09",
+          "text": "Promiseと実行順を復習"
+        },
+        {
+          "type": "labLink",
+          "labId": "LAB-13",
+          "text": "イベントの伝播を復習"
+        }
+      ]
+    },
+    {
+      "id": "DAY-36-s3",
+      "title": "描画状態・メディア状態を区別する",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Canvasのsave()とrestore()は描画状態を保存・復元しますが、すでに描いたピクセルを元に戻す操作ではありません。次の2ピクセルの色を予測します。",
+          "sourceIds": [
+            "canvas"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "html",
+          "context": "独立したHTML文書としてChromiumで開きます。scriptはclassic script・strict modeです。各例を別々に実行し、Consoleの順序を予測してください。",
+          "code": "<!doctype html><meta charset=\"utf-8\">\n<canvas id=\"c\" width=\"2\" height=\"1\"></canvas>\n<script>\n\"use strict\";\nconst ctx = document.querySelector(\"#c\").getContext(\"2d\");\nctx.fillStyle = \"red\";\nctx.save();\nctx.fillStyle = \"blue\";\nctx.fillRect(0, 0, 1, 1);\nctx.restore();\nctx.fillRect(1, 0, 1, 1);\nfor (let x = 0; x < 2; x++) {\n  console.log(Array.from(ctx.getImageData(x,0,1,1).data).join(\",\"));\n}\n</script>",
+          "sourceIds": [
+            "canvas"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "0,0,255,255 と 255,0,0,255 の順です。restore()後にも左の青は残り、右には復元された赤で描画します。",
+          "sourceIds": [
+            "canvas"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "問い",
+            "判断の根拠",
+            "復習"
+          ],
+          "rows": [
+            [
+              "CanvasとSVG",
+              "Canvasは画素を描画し、SVGの図形はDOM要素として操作できます。",
+              "DAY-19〜21"
+            ],
+            [
+              "requestAnimationFrameとsetInterval",
+              "描画更新に合わせたコールバックと指定間隔を目安とするタイマーを区別します。",
+              "DAY-21"
+            ],
+            [
+              "video.play()とpaused",
+              "play()は再生開始を要求し、戻り値のPromiseは拒否され得ます。pausedは一時停止状態です。",
+              "DAY-22"
+            ]
+          ],
+          "sourceIds": [
+            "canvas",
+            "svg",
+            "animation",
+            "media"
+          ]
+        },
+        {
+          "type": "labLink",
+          "labId": "LAB-20",
+          "text": "Canvasの状態と変換を実験"
+        }
+      ]
+    },
+    {
+      "id": "DAY-36-s4",
+      "title": "データ表現と保存先を選ぶ",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "同じ値でも、文字列・数値・バイト列では意味が異なります。次のコードで2バイトの順序とBlobの大きさを予測します。",
+          "sourceIds": [
+            "binary",
+            "file"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "html",
+          "context": "独立したHTML文書としてChromiumで開きます。scriptはclassic script・strict modeです。各例を別々に実行し、Consoleの順序を予測してください。",
+          "code": "<!doctype html><meta charset=\"utf-8\">\n<script>\n\"use strict\";\nconst buf = new ArrayBuffer(2);\nconst view = new DataView(buf);\nview.setUint16(0, 258, true);\nconst bytes = new Uint8Array(buf);\nconsole.log(bytes.join(\",\"));\nconsole.log(view.getUint16(0, false));\nconst blob = new Blob([buf, \"A\"]);\nconsole.log(blob.size);\n</script>",
+          "sourceIds": [
+            "binary",
+            "file"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "2,1、513、3 の順です。258は16進数で0x0102です。リトルエンディアンで書いたため先頭は2となり、ビッグエンディアンで読むと0x0201=513です。Blobは2バイトのバッファと1バイトの文字Aを含みます。",
+          "sourceIds": [
+            "binary",
+            "file"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "必要な機能",
+            "選択するAPI",
+            "注意点"
+          ],
+          "rows": [
+            [
+              "設定値を保存",
+              "localStorage / sessionStorage",
+              "値は文字列。セッションとオリジンによる範囲を区別します。"
+            ],
+            [
+              "構造化データの非同期保存",
+              "IndexedDB",
+              "トランザクション・リクエスト・成功イベントを区別します。"
+            ],
+            [
+              "ユーザー選択ファイルを読む",
+              "File / Blob / FileReader",
+              "任意の端末ファイルを無条件に読み取る機能ではありません。"
+            ],
+            [
+              "バイナリの解釈",
+              "ArrayBuffer / TypedArray / DataView",
+              "ビューの型、バイト順、長さの単位に注意します。"
+            ]
+          ],
+          "sourceIds": [
+            "storage",
+            "idb",
+            "file",
+            "binary"
+          ]
+        },
+        {
+          "type": "labLink",
+          "labId": "LAB-26",
+          "text": "バイナリの読み書きを復習"
+        }
+      ]
+    },
+    {
+      "id": "DAY-36-s5",
+      "title": "通信とセキュリティの失敗原因を分ける",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "通信APIが適切でも、読み取れる応答とは限りません。次のURLのオリジンを比較します。ネットワーク要求は実行しません。",
+          "sourceIds": [
+            "origin",
+            "fetch"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "html",
+          "context": "独立したHTML文書としてChromiumで開きます。scriptはclassic script・strict modeです。各例を別々に実行し、Consoleの順序を予測してください。",
+          "code": "<!doctype html><meta charset=\"utf-8\">\n<script>\n\"use strict\";\nconst base = new URL(\"https://example.test:443/app\");\nfor (const path of [\"/api\", \"https://example.test:8443/api\",\n  \"http://example.test/api\", \"https://api.example.test/api\"]) {\n  const u = new URL(path, base);\n  console.log(u.origin === base.origin);\n}\n</script>",
+          "sourceIds": [
+            "origin"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "true、false、false、false の順です。パスはオリジン判定に含まれません。既定のHTTPSポート443は省略時と等価ですが、8443、異なるスキーム、異なるホストは別オリジンです。",
+          "sourceIds": [
+            "origin"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "問題",
+            "確認点"
+          ],
+          "rows": [
+            [
+              "通信方式の選択",
+              "XHRは要求・応答、WebSocketは双方向、SSEはサーバーからのイベント配信です。"
+            ],
+            [
+              "HTTP応答の取得",
+              "XHRのreadyStateとstatusは別です。WebSocketは接続状態を確認します。"
+            ],
+            [
+              "クロスオリジン",
+              "CORSによる読み取り許可と、実際のネットワーク送信を区別します。"
+            ],
+            [
+              "安全なコンテキスト",
+              "HTTPS、Mixed Content、APIの権限、CORSをそれぞれ確認します。"
+            ]
+          ],
+          "sourceIds": [
+            "xhr",
+            "ws",
+            "sse",
+            "fetch",
+            "secure",
+            "mixed"
+          ]
+        },
+        {
+          "type": "labLink",
+          "labId": "LAB-34",
+          "text": "CORSと通信制約を復習"
+        }
+      ]
+    },
+    {
+      "id": "DAY-36-s6",
+      "title": "端末・バックグラウンド処理・計測",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "端末アクセスや描画の状態は実行環境に依存します。APIの存在だけで成功を断定せず、権限、状態、失敗通知を別に確認してください。",
+          "sourceIds": [
+            "geo",
+            "orientation",
+            "workers",
+            "visibility",
+            "secure"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "場面",
+            "混同しやすい点",
+            "復習先"
+          ],
+          "rows": [
+            [
+              "位置情報と端末の向き",
+              "位置情報は取得失敗・権限拒否に備えます。端末角度は位置座標と別です。",
+              "DAY-30"
+            ],
+            [
+              "Worker",
+              "メインスレッドのDOMを直接変更できません。複製と転送を区別します。",
+              "DAY-31"
+            ],
+            [
+              "時間測定",
+              "performance.now()の差で経過時間を測ります。ナビゲーション計測とは用途を区別します。",
+              "DAY-32"
+            ],
+            [
+              "可視性",
+              "visibilitychangeとhiddenで状態を確認します。",
+              "DAY-32"
+            ],
+            [
+              "オフライン",
+              "navigator.onLineだけで特定サーバーへの到達性は保証されません。旧ApplicationCacheと現代の仕組みを区別します。",
+              "DAY-33"
+            ]
+          ],
+          "sourceIds": [
+            "geo",
+            "orientation",
+            "workers",
+            "hr",
+            "visibility",
+            "nt2",
+            "appcache",
+            "online"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "歴史的なApplicationCacheのUPDATEREADYは新しい完全な版が取得済みの状態で、swapCache()は関連付けを切り替える操作です。現行Chromiumで旧APIが動作するという意味ではありません。",
+          "sourceIds": [
+            "appcache"
+          ]
+        },
+        {
+          "type": "labLink",
+          "labId": "LAB-31",
+          "text": "実Workerの複製・転送・終了を復習"
+        },
+        {
+          "type": "labLink",
+          "labId": "LAB-32",
+          "text": "時間計測と可視性を復習"
+        }
+      ]
+    },
+    {
+      "id": "DAY-36-s7",
+      "title": "弱点を特定し、再演習する",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "総合演習の誤答を、用語の不足、値の追跡、実行順、APIの状態、権限・環境条件、時間配分に分類します。正解でも根拠を説明できなければ再演習対象にします。",
+          "sourceIds": [
+            "official"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "分野",
+            "公式重要度の合計",
+            "復習先"
+          ],
+          "rows": [
+            [
+              "JavaScript",
+              "18",
+              "DAY-02〜10"
+            ],
+            [
+              "ブラウザAPI",
+              "42",
+              "DAY-11〜18"
+            ],
+            [
+              "描画・アニメーション",
+              "12",
+              "DAY-19〜21"
+            ],
+            [
+              "メディア",
+              "5",
+              "DAY-22"
+            ],
+            [
+              "ストレージ",
+              "21",
+              "DAY-23〜26"
+            ],
+            [
+              "通信",
+              "11",
+              "DAY-27〜29"
+            ],
+            [
+              "デバイス",
+              "6",
+              "DAY-30"
+            ],
+            [
+              "性能・オフライン",
+              "13",
+              "DAY-31〜33"
+            ],
+            [
+              "セキュリティ",
+              "8",
+              "DAY-34〜35"
+            ]
+          ],
+          "sourceIds": [
+            "official"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "重要度は学習配分の参考で、実際の出題数の保証ではありません。模試結果の分類別正答率は少数問題だと大きく変動するため、複数回で確認します。",
+          "sourceIds": [
+            "official",
+            "exam"
+          ]
+        },
+        {
+          "type": "diagram",
+          "text": "総合演習 → 誤答・理由不明を分類 → 対応する講義と実験\n    ↑                                       ↓\n    └──── 条件を変えた問題で再確認 ←─── 復習",
+          "alt": "誤答の理由を分類し、対応する講義と実験で根拠を確認してから、別の条件で再演習します。",
+          "sourceIds": [
+            "official"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "サイトの模試は初見の状態で80分を測り、提出後に分類別の弱点と解説を確認します。45問の平均は約1分47秒です。例えば50分で一巡、20分で保留問題、10分で未回答と複数選択の確認を行います。ページ移動や再読み込みで未提出の解答は失われます。",
+          "sourceIds": [
+            "exam"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "サイト独自の準備目標は、未見の模試2回で80%以上かつ各分野70%以上（小分野は複数回合算）です。公式の合格基準や合格保証ではありません。模試・チートシートが未公開の場合は公開済みの講義・問題・実験で復習します。",
+          "sourceIds": [
+            "exam"
+          ]
+        }
+      ]
+    }
+  ]
+}
