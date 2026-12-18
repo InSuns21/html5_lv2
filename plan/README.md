@@ -13,7 +13,7 @@
 |INFRA/AUDIT|12|基盤・監査|
 |合計|178|初期策定時の計画数|
 
-現在の計画は199件（構文色改修1件＋APIリファレンス再設計20件を追加）。正本はtasks.json。
+現在の計画は200件（構文色改修1件＋APIリファレンス再設計21件を追加）。正本はtasks.json。
 
 公式9分野28小項目、重み合計136。分野順の重要度: 18/42/12/5/21/11/6/13/8。模試45問の暫定配分6/14/4/2/7/4/2/4/2、各回の小項目はローテーション。固定比率の保証はない。実際の範囲・難度は監査する。
 
@@ -65,9 +65,9 @@ INFRA-SCOPEで公式の説明・知識範囲・重要技術要素・出題種別
 REFは講義の再編集版ではなくAPI・用語辞書とする。AGENTS.md/DESIGN.mdの新規約を正とする。
 1. INFRA-REF-V2: REF専用データ契約・表示・個別検索/アンカー・旧形式互換を整備。
 2. REV-REF-2.8.1: Web Workersで代表改稿・受入検証。以後の執筆基準とする。
-3. 完了済み17件＋実装中1件は独立REV-REF-*（計18件）で再作成。原計画の完了記録と文書IDは保持。未着手10件は基盤と代表改稿後に新形式で初回執筆。既存講義は原則維持。
+3. 策定時の完了済み・実装中計19件は独立REV-REF-*で再作成。原計画の完了記録と文書IDは保持。未着手9件は基盤と代表改稿後に新形式で初回執筆。既存講義は原則維持。
 4. AUDIT-REF-V2: 全28件の新形式・公式明細・検索・直接リンク・仕様/実例・既存リンクを検証し、旧形式互換を撤去。AUDIT-CORPUS/AUDIT-RELEASEの前提とする。
-並行claimはAGENTS.mdに従う。策定時点の実装中REF-2.5.3は既存PRを妨げず、完了後にREVを実施する。策定中の競合で他の旧形式REFが完了した場合は独立REVを追加し依存を再調整する。計画追加は実装完了を意味しない。
+並行claimはAGENTS.mdに従う。策定中に完了したREF-2.5.3と実装中のREF-2.6.2は元計画を保持し、完了後にREVを実施する。策定中の競合で他の旧形式REFが完了した場合は独立REVを追加し依存を再調整する。計画追加は実装完了を意味しない。
 
 ## データ・検証
 JSON UTF-8、安定ID、sources[{title,url,checked}]、scope、status、prerequisites。DAY sections[{id,title,blocks}]（paragraph,list,table,diagram,code,labLink,note等）、REFはINFRA-REF-V2で専用構造化契約へ移行、QUIZ questions[{id,kind,stem,code,options,correct,rationales,acceptedAnswers,scope,sourceIds,testId}]、LAB metadata+実ソース+期待値+実行モード+検証結果、CHEAT sections[{id,title,blocks}]、穴埋め{ id,answer,reason,scopeDetailIds,sourceIds,relatedIds }（固定文脈と解答を分離）、MOCKは問題スキーマ。INFRA-SCHEMAで厳密なスキーマを実装。CI: データ、ID、リンク、出典、範囲対応、コードと期待結果の一致、正答、公開許可リスト、Playwright、セキュリティ。Node.jsはビルド用で、ブラウザの意味論を置き換えない。公開対象だけdistへ。機械検証と本文の通読・実画面レビューを別々に記録。

@@ -2210,15 +2210,12 @@
     "title": "XMLHttpRequest",
     "asset": "content/reference/2.6.2.json",
     "dependencies": [
-      "INFRA-SCHEMA",
-      "INFRA-REF-V2",
-      "REV-REF-2.8.1"
+      "INFRA-SCHEMA"
     ],
     "scope": [
       "2.6.2"
     ],
-    "weight": 5,
-    "detail": "初回からAPIリファレンスv2の構造化辞書形式で執筆。公式明細・仕様・検索・個別アンカー・最小例を検証。"
+    "weight": 5
   },
   {
     "id": "REF-2.6.3",
@@ -3062,9 +3059,21 @@
       "REF-2.2.6",
       "REF-2.3.1",
       "REF-2.4.1",
-      "REF-2.6.2",
+      "REV-REF-2.6.2",
       "REF-2.9.1"
     ],
     "detail": "全28件の新形式・公式明細・仕様・検索・個別リンク・回帰と旧形式撤去。"
+  },
+  {
+    "id": "REV-REF-2.6.2",
+    "kind": "infra",
+    "title": "APIリファレンス再作成: XMLHttpRequest",
+    "asset": "content/reference/2.6.2.json",
+    "dependencies": [
+      "INFRA-REF-V2",
+      "REF-2.6.2",
+      "REV-REF-2.8.1"
+    ],
+    "detail": "既存文書IDを維持してAPI・用語辞書形式に再作成。仕様・公式明細・個別検索・例・旧回帰テスト置換を検証。"
   }
 ]
