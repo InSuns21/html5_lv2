@@ -1,6 +1,8 @@
 # LAB-PUBLIC-01 公開版の隔離実行アーキテクチャ再設計
 
-状態: 未着手
+状態: 進行中
+担当: ChatGPT
+着手: 2026-12-19 07:45 JST
 成果物: `plan/PLAYGROUND.md`
 依存: plan/tasks.json参照
 対象: 公開実験基盤・既存教材横断
