@@ -29,6 +29,12 @@
       "title": "W3C Device Orientation and Motion",
       "url": "https://www.w3.org/TR/orientation-event/",
       "checked": "2026-12-18"
+    },
+    {
+      "id": "mdn-motion",
+      "title": "MDN DeviceMotionEvent: rotationRate property",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/DeviceMotionEvent/rotationRate",
+      "checked": "2026-12-18"
     }
   ],
   "sections": [
@@ -201,7 +207,7 @@
             ],
             [
               "accuracy",
-              "緯度・経度の精度の指標（m）"
+              "水平位置の精度を表す半径（m）"
             ],
             [
               "altitude",
@@ -229,7 +235,7 @@
         },
         {
           "type": "paragraph",
-          "text": "緯度・経度はWGS 84を基準にします。accuracyが12の場合、位置の不確かさをメートルで扱います。座標を小数点以下多く表示しても測位の精度は上がりません。headingは移動の向きであり、端末が向いている方角とは異なります。停止時や方向が得られない場合に数値を期待してはいけません。nullを0と混同すると、未知の高度を海抜0mなどと誤解します。",
+          "text": "緯度・経度はWGS 84を基準にします。accuracyが12の場合、水平位置の精度半径が12mであることを示します。座標を小数点以下多く表示しても測位の精度は上がりません。headingは移動の向きであり、端末が向いている方角とは異なります。停止時や方向が得られない場合に数値を期待してはいけません。nullを0と混同すると、未知の高度を海抜0mなどと誤解します。",
           "scopeDetailIds": [
             "2.7.1-coordinates"
           ],
@@ -460,7 +466,7 @@
             ],
             [
               "rotationRate",
-              "z/x/y軸の回転速度 alpha/beta/gamma（度/s）"
+              "端末座標系の回転速度 alpha/beta/gamma（度/s）"
             ],
             [
               "interval",
@@ -472,6 +478,17 @@
           ],
           "sourceIds": [
             "orientation"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "回転速度の軸対応は姿勢角の軸対応と混同しないようにします。確認日時点のW3C DeviceMotionEventRotationRateの規定およびMDN英語版ではalpha・beta・gammaはそれぞれX・Y・Z軸の回転速度です。一方、旧資料や仕様内の説明例には姿勢角と同様の軸対応を記したものがあるため、実機で軸を判定する用途では対象ブラウザの実測も必要です。以下の合成イベントはプロパティと単位の理解を目的とし、物理軸との対応を実測するものではありません。",
+          "scopeDetailIds": [
+            "2.7.2-motion"
+          ],
+          "sourceIds": [
+            "orientation",
+            "mdn-motion"
           ]
         },
         {
