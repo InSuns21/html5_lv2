@@ -2,7 +2,7 @@
   "id": "LAB-27",
   "kind": "lab",
   "title": "XMLHttpRequest・HTTP",
-  "status": "draft",
+  "status": "verified",
   "scope": [
     "2.6.2",
     "2.9.1"
@@ -48,7 +48,8 @@
       ],
       "test": {
         "method": "Nodeで固定ルート・Host/Origin・入力制限・CSPを検証。Chromiumで実際のXHR/Fetch、イベント、送信量、CORS、初期化、画面幅を検証する。",
-        "status": "pending"
+        "status": "passed",
+        "evidence": "初回CI Content validation 50245379020 / Browser shell 50245379083 成功。専用ローカルサーバーでHTTP 404、XHR状態・イベント、送信4096バイト、受信量、CORS、Fetch、初期化、画面幅を実測。公開境界と講義リンクは最終CIで確認する。"
       },
       "id": "LAB-27-lifecycle",
       "title": "HTTP結果と通信終了条件",
@@ -111,7 +112,8 @@
       ],
       "test": {
         "method": "Nodeで固定ルート・Host/Origin・入力制限・CSPを検証。Chromiumで実際のXHR/Fetch、イベント、送信量、CORS、初期化、画面幅を検証する。",
-        "status": "pending"
+        "status": "passed",
+        "evidence": "初回CI Content validation 50245379020 / Browser shell 50245379083 成功。専用ローカルサーバーでHTTP 404、XHR状態・イベント、送信4096バイト、受信量、CORS、Fetch、初期化、画面幅を実測。公開境界と講義リンクは最終CIで確認する。"
       },
       "id": "LAB-27-progress-cors",
       "title": "送受信進捗とCORS",
