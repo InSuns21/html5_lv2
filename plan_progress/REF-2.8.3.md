@@ -1,6 +1,8 @@
 # REF-2.8.3 オフライン
 
-状態: 未着手
+状態: 作業中
+担当: ChatGPT
+着手: 2026-12-19 06:12 JST
 成果物: `content/reference/2.8.3.json`
 依存: INFRA-SCHEMA
 対象: 2.8.3
