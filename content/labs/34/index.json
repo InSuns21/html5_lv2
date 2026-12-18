@@ -1,0 +1,152 @@
+{
+  "id": "LAB-34",
+  "kind": "lab",
+  "title": "同一オリジン・CORS",
+  "status": "draft",
+  "scope": [
+    "2.9.1"
+  ],
+  "prerequisites": [
+    "DAY-34"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "fetch",
+      "title": "WHATWG Fetch Standard",
+      "url": "https://fetch.spec.whatwg.org/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "url",
+      "title": "WHATWG URL Standard — Origin",
+      "url": "https://url.spec.whatwg.org/#origin",
+      "checked": "2026-12-18"
+    }
+  ],
+  "examples": [
+    {
+      "mode": "local",
+      "source": {
+        "html": "index.html",
+        "js": "cors.js",
+        "css": "style.css",
+        "server": "server.mjs",
+        "instructions": "README.md"
+      },
+      "context": "Node.js 22以上でリポジトリルートから node content/labs/34/server.mjs を実行し、新規の専用ブラウザプロファイルで http://127.0.0.1:4240/ を開きます。4241は別オリジンです。固定UI・classic scriptで実際に通信します。",
+      "reset": "初期化で進行中の通信を中断し、観測値を消去します。終了時はタブを閉じてCtrl+Cで停止してください。",
+      "sourceRefs": [
+        "fetch",
+        "url"
+      ],
+      "test": {
+        "method": "Nodeで固定ルート・Host/Origin・HTTPヘッダーを検査し、Chromiumで実際の受信順序と応答公開、認証情報モード、初期化、画面幅、公開境界を検証。",
+        "status": "pending"
+      },
+      "id": "LAB-34-preflight",
+      "title": "事前確認と本要求",
+      "requirements": [
+        "通常のGET、プリフライト許可、拒否の順に実行します。",
+        "Network欄でOPTIONSとGETの順序、要求/応答ヘッダーを読み取ります。"
+      ],
+      "expected": {
+        "simple": {
+          "outcome": "fulfilled",
+          "status": 200,
+          "quota": "7",
+          "value": 42
+        },
+        "preflight": {
+          "outcome": "fulfilled",
+          "status": 200,
+          "quota": "7",
+          "value": 42
+        },
+        "blocked": {
+          "outcome": "rejected",
+          "name": "TypeError"
+        },
+        "methods": {
+          "simple": [
+            "GET"
+          ],
+          "preflight": [
+            "OPTIONS",
+            "GET"
+          ],
+          "blocked": [
+            "OPTIONS"
+          ]
+        },
+        "reason": "許可された事前確認後に本要求が送信されます。拒否されたときは本要求を送信しません。"
+      }
+    },
+    {
+      "mode": "local",
+      "source": {
+        "html": "index.html",
+        "js": "cors.js",
+        "css": "style.css",
+        "server": "server.mjs",
+        "instructions": "README.md"
+      },
+      "context": "Node.js 22以上でリポジトリルートから node content/labs/34/server.mjs を実行し、新規の専用ブラウザプロファイルで http://127.0.0.1:4240/ を開きます。4241は別オリジンです。固定UI・classic scriptで実際に通信します。",
+      "reset": "初期化で進行中の通信を中断し、観測値を消去します。終了時はタブを閉じてCtrl+Cで停止してください。",
+      "sourceRefs": [
+        "fetch",
+        "url"
+      ],
+      "test": {
+        "method": "Nodeで固定ルート・Host/Origin・HTTPヘッダーを検査し、Chromiumで実際の受信順序と応答公開、認証情報モード、初期化、画面幅、公開境界を検証。",
+        "status": "pending"
+      },
+      "id": "LAB-34-expose",
+      "title": "応答ヘッダーとcredentials",
+      "requirements": [
+        "ヘッダー公開と非公開を比較し、Network欄とJavaScriptの読取結果を区別します。",
+        "認証情報なし・ワイルドカードとincludeの3ケースを実行します。実Cookieは利用しません。"
+      ],
+      "expected": {
+        "exposed": {
+          "outcome": "fulfilled",
+          "status": 200,
+          "quota": "7",
+          "value": 42
+        },
+        "hidden": {
+          "outcome": "fulfilled",
+          "status": 200,
+          "quota": null,
+          "value": 42
+        },
+        "omit": {
+          "outcome": "fulfilled",
+          "status": 200,
+          "quota": "7",
+          "value": 42
+        },
+        "wildcard": {
+          "outcome": "rejected",
+          "name": "TypeError"
+        },
+        "explicit": {
+          "outcome": "fulfilled",
+          "status": 200,
+          "quota": "7",
+          "value": 42
+        },
+        "noCredentials": {
+          "outcome": "rejected",
+          "name": "TypeError"
+        },
+        "reason": "独自ヘッダーはExpose-Headersで公開されます。includeでは明示オリジンとAllow-Credentials: trueが必要です。"
+      }
+    }
+  ]
+}
