@@ -1,0 +1,744 @@
+{
+  "id": "CHEAT-2.6.1",
+  "kind": "cheatsheet",
+  "title": "WebSocket",
+  "status": "verified",
+  "scope": [
+    "2.6.1"
+  ],
+  "prerequisites": [
+    "DAY-28",
+    "REF-2.6.1"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "ws",
+      "title": "WHATWG WebSockets Standard",
+      "url": "https://websockets.spec.whatwg.org/",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "rfc6455",
+      "title": "RFC 6455 — The WebSocket Protocol",
+      "url": "https://www.rfc-editor.org/rfc/rfc6455.html",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "sse",
+      "title": "WHATWG HTML — Server-sent events",
+      "url": "https://html.spec.whatwg.org/multipage/server-sent-events.html",
+      "checked": "2026-12-19"
+    }
+  ],
+  "sections": [
+    {
+      "id": "CHEAT-2.6.1-s1",
+      "title": "通信方式と接続先を選ぶ",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "共同編集やチャットなど、双方から独立して通知したい場面を考えます。通常のHTTP要求と異なり、接続確立後のメッセージ交換を続けるAPIです。",
+          "scopeDetailIds": [
+            "2.6.1-transport"
+          ],
+          "sourceIds": [
+            "rfc6455",
+            "ws"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.1-h01",
+          "prompt": "ブラウザとサーバーが持続的な接続上で双方向にメッセージを交換するAPIは［　］です。",
+          "answer": "WebSocket",
+          "reason": "クライアントが毎回要求するポーリングとは異なり、サーバーからも自発的に通知できます。",
+          "scopeDetailIds": [
+            "2.6.1-transport"
+          ],
+          "sourceIds": [
+            "rfc6455",
+            "ws"
+          ],
+          "relatedIds": [
+            "DAY-28",
+            "REF-2.6.1"
+          ],
+          "labId": "LAB-28"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.1-h02",
+          "prompt": "サーバーからクライアントへの一方向の連続通知だけなら、比較候補は［　］です。",
+          "answer": "SSE",
+          "reason": "EventSourceによるサーバー送信イベントです。クライアント側からの任意メッセージ送信は別のHTTP要求などが必要です。",
+          "scopeDetailIds": [
+            "2.6.1-transport"
+          ],
+          "sourceIds": [
+            "sse",
+            "rfc6455"
+          ],
+          "relatedIds": [
+            "DAY-28",
+            "REF-2.6.1"
+          ],
+          "labId": "LAB-28"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.1-h03",
+          "prompt": "暗号化されたWebSocket接続先のスキームは［　］です。",
+          "answer": "wss:",
+          "reason": "ws:は暗号化されない方式です。実運用ではTLSを利用し、認証・認可も別途設計します。",
+          "scopeDetailIds": [
+            "2.6.1-transport"
+          ],
+          "sourceIds": [
+            "rfc6455",
+            "ws"
+          ],
+          "relatedIds": [
+            "DAY-28",
+            "REF-2.6.1"
+          ],
+          "labId": "LAB-28"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.1-h04",
+          "prompt": "new WebSocket(url) に渡した接続先を確認する読み取り専用プロパティは［　］です。",
+          "answer": "url",
+          "reason": "大文字のURLではなく小文字です。絶対URLの文字列表現が得られます。",
+          "scopeDetailIds": [
+            "2.6.1-state"
+          ],
+          "sourceIds": [
+            "ws"
+          ],
+          "relatedIds": [
+            "DAY-28",
+            "REF-2.6.1"
+          ],
+          "labId": "LAB-28"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.1-h05",
+          "prompt": "WebSocketの切断後に自動再接続する機能は標準APIに［　］。",
+          "answer": "ありません",
+          "reason": "必要なら新しいWebSocketを生成し、待機時間・再試行上限・未処理メッセージなどを設計します。",
+          "scopeDetailIds": [
+            "2.6.1-transport"
+          ],
+          "sourceIds": [
+            "ws"
+          ],
+          "relatedIds": [
+            "DAY-28",
+            "REF-2.6.1"
+          ],
+          "labId": "LAB-28"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "方式",
+            "方向・単位",
+            "例"
+          ],
+          "rows": [
+            [
+              "XHR / Fetch",
+              "要求と応答",
+              "検索結果の取得"
+            ],
+            [
+              "SSE",
+              "サーバーからの連続通知",
+              "進捗表示"
+            ],
+            [
+              "WebSocket",
+              "双方向メッセージ",
+              "共同編集・チャット"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.6.1-transport"
+          ],
+          "sourceIds": [
+            "rfc6455",
+            "sse",
+            "ws"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "持続接続には接続数・再接続・サーバー資源の管理が必要です。通常のHTTPも接続を再利用できるため、HTTP要求のたびにTCP接続が必ず切れるという説明は正しくありません。WebSocketは接続時のOriginをサーバー側で確認することも重要です。CORSの応答ヘッダーを設定するだけでは代替できません。",
+          "scopeDetailIds": [
+            "2.6.1-transport"
+          ],
+          "sourceIds": [
+            "rfc6455",
+            "ws"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.6.1-s2",
+      "title": "接続状態とイベントを追う",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "以下では接続可能なローカルのエコーサーバーに対し、const ws = new WebSocket(url); を実行するとします。状態は接続の進行を表し、HTTPのステータスコードとは別物です。",
+          "scopeDetailIds": [
+            "2.6.1-state"
+          ],
+          "sourceIds": [
+            "ws"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.1-h06",
+          "prompt": "WebSocketの接続状態を表す読み取り専用プロパティは［　］です。",
+          "answer": "readyState",
+          "reason": "CONNECTING、OPEN、CLOSING、CLOSEDの数値が入ります。",
+          "scopeDetailIds": [
+            "2.6.1-state"
+          ],
+          "sourceIds": [
+            "ws"
+          ],
+          "relatedIds": [
+            "DAY-28",
+            "REF-2.6.1"
+          ],
+          "labId": "LAB-28"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.1-h07",
+          "prompt": "生成直後のCONNECTINGの数値は［　］です。",
+          "answer": "0",
+          "reason": "コンストラクターの戻りと接続完了は同時ではありません。",
+          "scopeDetailIds": [
+            "2.6.1-state"
+          ],
+          "sourceIds": [
+            "ws"
+          ],
+          "relatedIds": [
+            "DAY-28",
+            "REF-2.6.1"
+          ],
+          "labId": "LAB-28"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.1-h08",
+          "prompt": "接続確立済みのOPENの数値は［　］です。",
+          "answer": "1",
+          "reason": "送信可能な状態の確認に使います。",
+          "scopeDetailIds": [
+            "2.6.1-state"
+          ],
+          "sourceIds": [
+            "ws"
+          ],
+          "relatedIds": [
+            "DAY-28",
+            "REF-2.6.1"
+          ],
+          "labId": "LAB-28"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.1-h09",
+          "prompt": "切断手続き中のCLOSINGの数値は［　］です。",
+          "answer": "2",
+          "reason": "close()直後でも切断イベントの発生前ならこの状態になります。",
+          "scopeDetailIds": [
+            "2.6.1-state"
+          ],
+          "sourceIds": [
+            "ws"
+          ],
+          "relatedIds": [
+            "DAY-28",
+            "REF-2.6.1"
+          ],
+          "labId": "LAB-28"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.1-h10",
+          "prompt": "切断済みまたは接続失敗のCLOSEDの数値は［　］です。",
+          "answer": "3",
+          "reason": "接続を再利用してOPENに戻すことはできません。",
+          "scopeDetailIds": [
+            "2.6.1-state"
+          ],
+          "sourceIds": [
+            "ws"
+          ],
+          "relatedIds": [
+            "DAY-28",
+            "REF-2.6.1"
+          ],
+          "labId": "LAB-28"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.1-h11",
+          "prompt": "接続確立を受け取るイベントハンドラプロパティは［　］です。",
+          "answer": "onopen",
+          "reason": "openイベントで送信を開始できます。addEventListener('open', ...) でも登録できます。",
+          "scopeDetailIds": [
+            "2.6.1-events"
+          ],
+          "sourceIds": [
+            "ws"
+          ],
+          "relatedIds": [
+            "DAY-28",
+            "REF-2.6.1"
+          ],
+          "labId": "LAB-28"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.1-h12",
+          "prompt": "サーバーからメッセージを受け取るイベントハンドラプロパティは［　］です。",
+          "answer": "onmessage",
+          "reason": "MessageEventを受け取り、データを参照します。",
+          "scopeDetailIds": [
+            "2.6.1-events"
+          ],
+          "sourceIds": [
+            "ws"
+          ],
+          "relatedIds": [
+            "DAY-28",
+            "REF-2.6.1"
+          ],
+          "labId": "LAB-28"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.1-h13",
+          "prompt": "onmessage = e => ... で受信内容を参照するプロパティは e.［　］です。",
+          "answer": "data",
+          "reason": "テキストなら文字列、バイナリならbinaryTypeに対応するオブジェクトです。",
+          "scopeDetailIds": [
+            "2.6.1-events"
+          ],
+          "sourceIds": [
+            "ws"
+          ],
+          "relatedIds": [
+            "DAY-28",
+            "REF-2.6.1"
+          ],
+          "labId": "LAB-28"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.1-h14",
+          "prompt": "通信上の異常を検知するイベントハンドラプロパティは［　］です。",
+          "answer": "onerror",
+          "reason": "接続失敗時にも発生します。詳細なHTTP応答を読み取れるとは限りません。",
+          "scopeDetailIds": [
+            "2.6.1-events"
+          ],
+          "sourceIds": [
+            "ws"
+          ],
+          "relatedIds": [
+            "DAY-28",
+            "REF-2.6.1"
+          ],
+          "labId": "LAB-28"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.1-h15",
+          "prompt": "切断の完了を受け取るイベントハンドラプロパティは［　］です。",
+          "answer": "onclose",
+          "reason": "CloseEventから終了理由などを確認できます。",
+          "scopeDetailIds": [
+            "2.6.1-events"
+          ],
+          "sourceIds": [
+            "ws"
+          ],
+          "relatedIds": [
+            "DAY-28",
+            "REF-2.6.1"
+          ],
+          "labId": "LAB-28"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "readyState",
+            "定数",
+            "意味"
+          ],
+          "rows": [
+            [
+              "0",
+              "CONNECTING",
+              "接続中"
+            ],
+            [
+              "1",
+              "OPEN",
+              "確立済み"
+            ],
+            [
+              "2",
+              "CLOSING",
+              "切断中"
+            ],
+            [
+              "3",
+              "CLOSED",
+              "切断済み・失敗"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.6.1-state"
+          ],
+          "sourceIds": [
+            "ws"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.6.1-s3",
+      "title": "送信量とバイナリ受信を確認する",
+      "blocks": [
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.1-h16",
+          "prompt": "接続がOPENのとき、テキストやバイナリの送信を依頼するメソッドは［　］です。",
+          "answer": "send()",
+          "reason": "文字列、Blob、ArrayBufferやTypedArrayなどを渡せます。相手への到着を同期的に保証しません。",
+          "scopeDetailIds": [
+            "2.6.1-events"
+          ],
+          "sourceIds": [
+            "ws"
+          ],
+          "relatedIds": [
+            "DAY-28",
+            "REF-2.6.1"
+          ],
+          "labId": "LAB-28"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.1-h17",
+          "prompt": "接続がCONNECTINGの間にsend('early')を実行すると［　］が発生します。",
+          "answer": "InvalidStateError",
+          "reason": "接続が確立するまでopenイベントを待ちます。",
+          "scopeDetailIds": [
+            "2.6.1-events"
+          ],
+          "sourceIds": [
+            "ws"
+          ],
+          "relatedIds": [
+            "DAY-28",
+            "REF-2.6.1"
+          ],
+          "labId": "LAB-28"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.1-h18",
+          "prompt": "CLOSINGやCLOSEDの状態でsend()を呼んだデータは［　］。",
+          "answer": "送信されません",
+          "reason": "CONNECTINGのような例外とは限らず、送信バッファの計数が増える場合もあります。OPENを確認してから送るのが基本です。",
+          "scopeDetailIds": [
+            "2.6.1-events"
+          ],
+          "sourceIds": [
+            "ws"
+          ],
+          "relatedIds": [
+            "DAY-28",
+            "REF-2.6.1"
+          ],
+          "labId": "LAB-28"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.1-h19",
+          "prompt": "送信を依頼したがネットワークへまだ送られていないアプリケーションデータの量を表す属性は［　］です。",
+          "answer": "bufferedAmount",
+          "reason": "単位はバイトです。通信プロトコルのヘッダーなどは含めず、0でも相手の受領を保証しません。",
+          "scopeDetailIds": [
+            "2.6.1-state"
+          ],
+          "sourceIds": [
+            "ws"
+          ],
+          "relatedIds": [
+            "DAY-28",
+            "REF-2.6.1"
+          ],
+          "labId": "LAB-28"
+        },
+        {
+          "type": "paragraph",
+          "text": "送信前のbufferedAmountが0で、OPEN状態のソケットに同じタスク内で次の文字列を1回送信した直後を考えます。",
+          "scopeDetailIds": [
+            "2.6.1-state"
+          ],
+          "sourceIds": [
+            "ws"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.1-h20",
+          "prompt": "ws.send('地図') 直後のbufferedAmountは［　］です。",
+          "answer": "6",
+          "reason": "2文字ともUTF-8で3バイトなので合計6バイトです。JavaScript文字列のlengthとは単位が異なります。",
+          "scopeDetailIds": [
+            "2.6.1-state"
+          ],
+          "sourceIds": [
+            "ws"
+          ],
+          "relatedIds": [
+            "DAY-28",
+            "REF-2.6.1"
+          ],
+          "labId": "LAB-28"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.1-h21",
+          "prompt": "バイナリメッセージの受信形式を指定する属性は［　］です。",
+          "answer": "binaryType",
+          "reason": "送信したデータの形式とは別に、受信側が指定します。",
+          "scopeDetailIds": [
+            "2.6.1-events"
+          ],
+          "sourceIds": [
+            "ws"
+          ],
+          "relatedIds": [
+            "DAY-28",
+            "REF-2.6.1"
+          ],
+          "labId": "LAB-28"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.1-h22",
+          "prompt": "binaryTypeを変更せず、3バイトのバイナリメッセージを受け取った場合、e.dataの型は［　］です。",
+          "answer": "Blob",
+          "reason": "binaryTypeの既定値は'blob'です。sizeでバイト数を確認できます。",
+          "scopeDetailIds": [
+            "2.6.1-events"
+          ],
+          "sourceIds": [
+            "ws"
+          ],
+          "relatedIds": [
+            "DAY-28",
+            "REF-2.6.1"
+          ],
+          "labId": "LAB-28"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.1-h23",
+          "prompt": "ws.binaryType = 'arraybuffer' として受信したバイナリのe.dataの型は［　］です。",
+          "answer": "ArrayBuffer",
+          "reason": "TypedArrayやDataViewを使って個々の値を読み取れます。",
+          "scopeDetailIds": [
+            "2.6.1-events"
+          ],
+          "sourceIds": [
+            "ws"
+          ],
+          "relatedIds": [
+            "DAY-28",
+            "REF-2.6.1"
+          ],
+          "labId": "LAB-28"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.1-h24",
+          "prompt": "エコーサーバーにnew Uint8Array([4,5,6])を送り、arraybuffer形式の受信内容を[...new Uint8Array(e.data)].join(',')で読むと［　］です。",
+          "answer": "4,5,6",
+          "reason": "エコーサーバーは同じバイト列を返すため、3要素をそのまま得ます。",
+          "scopeDetailIds": [
+            "2.6.1-events"
+          ],
+          "sourceIds": [
+            "ws"
+          ],
+          "relatedIds": [
+            "DAY-28",
+            "REF-2.6.1"
+          ],
+          "labId": "LAB-28"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.6.1-s4",
+      "title": "切断と例外を区別する",
+      "blocks": [
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.1-h25",
+          "prompt": "正常終了の要求を送るWebSocketのメソッドは［　］です。",
+          "answer": "close()",
+          "reason": "終了コードと理由を任意に指定できます。closeイベントは切断完了時に発生します。",
+          "scopeDetailIds": [
+            "2.6.1-events"
+          ],
+          "sourceIds": [
+            "ws"
+          ],
+          "relatedIds": [
+            "DAY-28",
+            "REF-2.6.1"
+          ],
+          "labId": "LAB-28"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.1-h26",
+          "prompt": "正常な終了を指定するclose(1000, 'done')のコードは［　］です。",
+          "answer": "1000",
+          "reason": "スクリプトで指定可能なコードは1000または3000～4999です。",
+          "scopeDetailIds": [
+            "2.6.1-events"
+          ],
+          "sourceIds": [
+            "ws",
+            "rfc6455"
+          ],
+          "relatedIds": [
+            "DAY-28",
+            "REF-2.6.1"
+          ],
+          "labId": "LAB-28"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.1-h27",
+          "prompt": "OPEN状態でclose(2000)を呼ぶと［　］が発生します。",
+          "answer": "InvalidAccessError",
+          "reason": "スクリプトに許可された終了コードの範囲外であるためです。",
+          "scopeDetailIds": [
+            "2.6.1-events"
+          ],
+          "sourceIds": [
+            "ws"
+          ],
+          "relatedIds": [
+            "DAY-28",
+            "REF-2.6.1"
+          ],
+          "labId": "LAB-28"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.1-h28",
+          "prompt": "close()のreason引数のUTF-8バイト長の上限は［　］です。",
+          "answer": "123",
+          "reason": "文字数ではありません。長い日本語文字列では注意が必要です。",
+          "scopeDetailIds": [
+            "2.6.1-events"
+          ],
+          "sourceIds": [
+            "ws"
+          ],
+          "relatedIds": [
+            "DAY-28",
+            "REF-2.6.1"
+          ],
+          "labId": "LAB-28"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.1-h29",
+          "prompt": "close(1000, 'あ'.repeat(42)) を呼ぶと［　］が発生します。",
+          "answer": "SyntaxError",
+          "reason": "42×3=126バイトで理由文字列の制限を超えます。",
+          "scopeDetailIds": [
+            "2.6.1-events"
+          ],
+          "sourceIds": [
+            "ws"
+          ],
+          "relatedIds": [
+            "DAY-28",
+            "REF-2.6.1"
+          ],
+          "labId": "LAB-28"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.1-h30",
+          "prompt": "closeイベントを受けたとき、CloseEventから終了コードを参照する属性は［　］です。",
+          "answer": "code",
+          "reason": "reasonは理由文字列、wasCleanは正常に閉じられたかを示します。",
+          "scopeDetailIds": [
+            "2.6.1-events"
+          ],
+          "sourceIds": [
+            "ws"
+          ],
+          "relatedIds": [
+            "DAY-28",
+            "REF-2.6.1"
+          ],
+          "labId": "LAB-28"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.1-h31",
+          "prompt": "接続できず異常終了したときに観測され得る予約コードは［　］です。",
+          "answer": "1006",
+          "reason": "異常な切断を表す値であり、close(1006)で送信することはできません。",
+          "scopeDetailIds": [
+            "2.6.1-events"
+          ],
+          "sourceIds": [
+            "ws",
+            "rfc6455"
+          ],
+          "relatedIds": [
+            "DAY-28",
+            "REF-2.6.1"
+          ],
+          "labId": "LAB-28"
+        },
+        {
+          "type": "labLink",
+          "labId": "LAB-28",
+          "text": "ローカルエコーサーバーで接続状態・送受信・切断を実験する"
+        }
+      ]
+    }
+  ]
+}
