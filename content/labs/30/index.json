@@ -1,0 +1,143 @@
+{
+  "id": "LAB-30",
+  "kind": "lab",
+  "title": "Geolocation・DeviceOrientation",
+  "status": "verified",
+  "scope": [
+    "2.7.1",
+    "2.7.2"
+  ],
+  "prerequisites": [
+    "DAY-30"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "geo",
+      "title": "W3C Geolocation",
+      "url": "https://www.w3.org/TR/geolocation/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "orientation",
+      "title": "W3C Device Orientation and Motion",
+      "url": "https://www.w3.org/TR/orientation-event/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "mdn-motion",
+      "title": "MDN DeviceMotionEvent: rotationRate property",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/DeviceMotionEvent/rotationRate",
+      "checked": "2026-12-18"
+    }
+  ],
+  "examples": [
+    {
+      "source": {
+        "html": "index.html",
+        "js": "device.js",
+        "css": "style.css",
+        "server": "server.mjs",
+        "instructions": "README.md"
+      },
+      "context": "リポジトリルートから node content/labs/30/server.mjs を実行し、専用ブラウザプロファイルで http://127.0.0.1:4194/ を開きます。ループバック限定です。公開サイトでは実行しません。",
+      "reset": "初期化で監視を解除し、保留中のコールバックを無効化して表示を消去します。タブを閉じ、Ctrl+Cでサーバーを停止します。",
+      "test": {
+        "method": "Nodeで構文・固定経路・通信遮断を検証し、Chromiumで位置エミュレーションと合成イベントを検証します。",
+        "status": "unavailable",
+        "evidence": "実機の物理センサー・許可ダイアログは未実施。代替自動検証は実装PRのCIで確認します。"
+      },
+      "id": "LAB-30-position",
+      "title": "位置情報の単発取得・監視・解除",
+      "mode": "local",
+      "sourceRefs": [
+        "geo"
+      ],
+      "requirements": [
+        "明示的な許可のもとで現在位置と監視を比較します。CIでは固定座標を用います。",
+        "accuracyの単位はmです。取得できない値はnullで、0とは異なります。停止後は新しい位置を表示しません。"
+      ],
+      "expected": {
+        "initial": {
+          "latitude": 35.5,
+          "longitude": 139.5,
+          "accuracy": 12,
+          "altitude": null,
+          "heading": null,
+          "speed": null
+        },
+        "updated": {
+          "latitude": 36,
+          "longitude": 140,
+          "accuracy": 8,
+          "altitude": null,
+          "heading": null,
+          "speed": null
+        },
+        "unavailable": "エラー 2",
+        "reason": "CIの固定値です。実際の位置と精度は環境・権限で変化します。"
+      }
+    },
+    {
+      "source": {
+        "html": "index.html",
+        "js": "device.js",
+        "css": "style.css",
+        "server": "server.mjs",
+        "instructions": "README.md"
+      },
+      "context": "リポジトリルートから node content/labs/30/server.mjs を実行し、専用ブラウザプロファイルで http://127.0.0.1:4194/ を開きます。ループバック限定です。公開サイトでは実行しません。",
+      "reset": "初期化で監視を解除し、保留中のコールバックを無効化して表示を消去します。タブを閉じ、Ctrl+Cでサーバーを停止します。",
+      "test": {
+        "method": "Nodeで構文・固定経路・通信遮断を検証し、Chromiumで位置エミュレーションと合成イベントを検証します。",
+        "status": "unavailable",
+        "evidence": "実機の物理センサー・許可ダイアログは未実施。代替自動検証は実装PRのCIで確認します。"
+      },
+      "id": "LAB-30-motion",
+      "title": "端末姿勢・加速度・回転速度",
+      "mode": "device",
+      "sourceRefs": [
+        "orientation",
+        "mdn-motion"
+      ],
+      "requirements": [
+        "合成イベントでプロパティと単位を確認します。実機の測定ではありません。",
+        "実機ボタンは対応する安全なコンテキストと端末でのみ利用します。許可・イベントの有無、欠測値に注意します。別端末からPCの127.0.0.1には接続できません。"
+      ],
+      "expected": {
+        "synthetic": {
+          "orientation": {
+            "alpha": 30,
+            "beta": 20,
+            "gamma": -10,
+            "absolute": false
+          },
+          "motion": {
+            "acceleration": {
+              "x": 2,
+              "y": 0,
+              "z": 0
+            },
+            "accelerationIncludingGravity": {
+              "x": 2,
+              "y": 0,
+              "z": 9.8
+            },
+            "rotationRate": {
+              "alpha": 15,
+              "beta": 0,
+              "gamma": 0
+            },
+            "interval": 20
+          }
+        },
+        "reason": "姿勢角は度、加速度はm/s²、回転速度は度/s、intervalはmsです。実機の軸対応と許可挙動は別途検証が必要です。"
+      }
+    }
+  ]
+}
