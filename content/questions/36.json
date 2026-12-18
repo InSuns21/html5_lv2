@@ -1,0 +1,1202 @@
+{
+  "id": "QUIZ-36",
+  "kind": "quiz",
+  "title": "総合演習・模試・弱点復習",
+  "status": "verified",
+  "scope": [],
+  "prerequisites": [
+    "DAY-36"
+  ],
+  "sources": [
+    {
+      "id": "official",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "ecma",
+      "title": "ECMA-262",
+      "url": "https://tc39.es/ecma262/",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "dom",
+      "title": "WHATWG DOM",
+      "url": "https://dom.spec.whatwg.org/",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "html",
+      "title": "WHATWG HTML",
+      "url": "https://html.spec.whatwg.org/multipage/",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "console",
+      "title": "WHATWG Console",
+      "url": "https://console.spec.whatwg.org/",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "canvas",
+      "title": "WHATWG HTML Canvas",
+      "url": "https://html.spec.whatwg.org/multipage/canvas.html",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "svg",
+      "title": "W3C SVG 2",
+      "url": "https://www.w3.org/TR/SVG2/",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "animation",
+      "title": "WHATWG HTML Animation frames",
+      "url": "https://html.spec.whatwg.org/multipage/imagebitmap-and-animations.html",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "media",
+      "title": "WHATWG HTML Media",
+      "url": "https://html.spec.whatwg.org/multipage/media.html",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "storage",
+      "title": "WHATWG HTML Web storage",
+      "url": "https://html.spec.whatwg.org/multipage/webstorage.html",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "idb",
+      "title": "W3C Indexed Database API",
+      "url": "https://w3c.github.io/IndexedDB/",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "file",
+      "title": "W3C File API",
+      "url": "https://w3c.github.io/FileAPI/",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "ws",
+      "title": "WHATWG WebSockets",
+      "url": "https://websockets.spec.whatwg.org/",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "xhr",
+      "title": "WHATWG XMLHttpRequest",
+      "url": "https://xhr.spec.whatwg.org/",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "sse",
+      "title": "WHATWG HTML Server-sent events",
+      "url": "https://html.spec.whatwg.org/multipage/server-sent-events.html",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "geo",
+      "title": "W3C Geolocation",
+      "url": "https://www.w3.org/TR/geolocation/",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "orientation",
+      "title": "W3C Device Orientation and Motion",
+      "url": "https://www.w3.org/TR/orientation-event/",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "hr",
+      "title": "W3C High Resolution Time",
+      "url": "https://www.w3.org/TR/hr-time-3/",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "appcache",
+      "title": "W3C HTML5 (2014) Offline Web applications",
+      "url": "https://www.w3.org/TR/2014/REC-html5-20141028/browsers.html#offline",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "nt",
+      "title": "W3C Navigation Timing Level 2",
+      "url": "https://www.w3.org/TR/navigation-timing-2/",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "fetch",
+      "title": "WHATWG Fetch",
+      "url": "https://fetch.spec.whatwg.org/",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "mixed",
+      "title": "W3C Mixed Content",
+      "url": "https://w3c.github.io/webappsec-mixed-content/",
+      "checked": "2026-12-19"
+    }
+  ],
+  "questions": [
+    {
+      "id": "QUIZ-36-q01",
+      "kind": "code",
+      "stem": "次のコードで、配列の要素とプロパティの存在を区別して出力を予測してください。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "official",
+        "ecma"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "3 true true"
+        },
+        {
+          "id": "b",
+          "text": "3 false true"
+        },
+        {
+          "id": "c",
+          "text": "2 false true"
+        },
+        {
+          "id": "d",
+          "text": "3 false false"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "添字1は空き要素で存在しません。",
+        "b": "lengthは3で、添字1は存在せず、明示的にundefinedを入れた添字2は存在します。",
+        "c": "空き要素もlengthの範囲に含まれます。",
+        "d": "undefinedの値を持つプロパティも存在します。"
+      },
+      "code": "\"use strict\";\nconst a = [5, , undefined];\nconsole.log(a.length, 1 in a, 2 in a);",
+      "context": "独立したブラウザclassic script（strict mode）。DOM生成可能な新規文書で、各問を別々に実行します。同じ行の複数値は空白で区切ります。",
+      "testId": "LAB-04"
+    },
+    {
+      "id": "QUIZ-36-q02",
+      "kind": "code",
+      "stem": "分割代入後に参照先を変更したときの出力を選んでください。",
+      "scope": [
+        "2.1.2"
+      ],
+      "sourceIds": [
+        "official",
+        "ecma"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "2 2"
+        },
+        {
+          "id": "b",
+          "text": "7 7"
+        },
+        {
+          "id": "c",
+          "text": "2 7"
+        },
+        {
+          "id": "d",
+          "text": "7 2"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "分割代入は内部オブジェクトを複製しません。",
+        "b": "nは取り出した時点の数値2です。",
+        "c": "nは数値のコピー、objは同じ内部オブジェクトへの参照です。",
+        "d": "nは変更されず、obj.xは7になります。"
+      },
+      "code": "\"use strict\";\nconst a = {n:2, obj:{x:2}};\nconst {n,obj} = a;\na.n = 7; a.obj.x = 7;\nconsole.log(n,obj.x);",
+      "context": "独立したブラウザclassic script（strict mode）。DOM生成可能な新規文書で、各問を別々に実行します。同じ行の複数値は空白で区切ります。",
+      "testId": "LAB-08"
+    },
+    {
+      "id": "QUIZ-36-q03",
+      "kind": "multiple",
+      "stem": "親要素のクリックリスナーにおけるイベント委譲について、正しい説明をすべて選んでください。",
+      "scope": [
+        "2.2.1"
+      ],
+      "sourceIds": [
+        "official",
+        "dom"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "子要素をクリックした場合、targetとcurrentTargetは必ず同じになる。"
+        },
+        {
+          "id": "b",
+          "text": "バブリングするイベントなら、親のリスナーで子からのイベントを扱えます。"
+        },
+        {
+          "id": "c",
+          "text": "stopPropagation()は既定動作を必ず取り消します。"
+        },
+        {
+          "id": "d",
+          "text": "preventDefault()は取り消し可能なイベントの既定動作を抑止できます。"
+        }
+      ],
+      "correct": [
+        "b",
+        "d"
+      ],
+      "rationales": {
+        "a": "targetはイベントの対象、currentTargetは処理中の登録先です。",
+        "b": "バブリングを利用して複数の子を親で扱えます。",
+        "c": "伝播の停止と既定動作の取り消しは別の操作です。",
+        "d": "cancelableなイベントで有効です。ただしpassiveリスナーでは取り消せません。"
+      }
+    },
+    {
+      "id": "QUIZ-36-q04",
+      "kind": "code",
+      "stem": "次の出力を選んでください。要素の子と全子ノードの違いを考えます。",
+      "scope": [
+        "2.2.2"
+      ],
+      "sourceIds": [
+        "official",
+        "dom"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "2 2"
+        },
+        {
+          "id": "b",
+          "text": "3 3"
+        },
+        {
+          "id": "c",
+          "text": "1 3"
+        },
+        {
+          "id": "d",
+          "text": "1 1"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "テキストとコメントを子要素として数えません。",
+        "b": "childrenは要素だけを数えます。",
+        "c": "子要素はspanだけです。テキスト・コメント・spanがchildNodesに含まれます。",
+        "d": "childNodesは要素以外も含みます。"
+      },
+      "code": "\"use strict\";\nconst d=document.createElement('div');\nd.append('text',document.createComment('c'),document.createElement('span'));\nconsole.log(d.children.length,d.childNodes.length);",
+      "context": "独立したブラウザclassic script（strict mode）。DOM生成可能な新規文書で、各問を別々に実行します。同じ行の複数値は空白で区切ります。",
+      "testId": "LAB-11"
+    },
+    {
+      "id": "QUIZ-36-q05",
+      "kind": "single",
+      "stem": "setInterval()で開始した定期処理を停止するために適切な操作はどれですか。",
+      "scope": [
+        "2.2.3"
+      ],
+      "sourceIds": [
+        "official",
+        "html"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "コールバック関数をnullへ代入する。"
+        },
+        {
+          "id": "b",
+          "text": "window.close()を呼ぶ。"
+        },
+        {
+          "id": "c",
+          "text": "setInterval()の戻り値をclearInterval()に渡す。"
+        },
+        {
+          "id": "d",
+          "text": "同じ関数でsetTimeout()を呼ぶ。"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "タイマーは登録済みの処理を保持します。",
+        "b": "ウィンドウを閉じる操作であり、定期処理だけの解除ではありません。",
+        "c": "返されたタイマーIDを使って登録を解除します。",
+        "d": "新たなタイマーを登録するだけです。"
+      }
+    },
+    {
+      "id": "QUIZ-36-q06",
+      "kind": "single",
+      "stem": "querySelectorAll('.item')で得たNodeListの取得後に、新しく同じクラスの要素を文書へ追加しました。取得済みNodeListはどうなりますか。",
+      "scope": [
+        "2.2.4"
+      ],
+      "sourceIds": [
+        "official",
+        "dom"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "要素数が自動で増える。"
+        },
+        {
+          "id": "b",
+          "text": "取得時点の要素集合を保持する。"
+        },
+        {
+          "id": "c",
+          "text": "例外が発生する。"
+        },
+        {
+          "id": "d",
+          "text": "HTMLCollectionへ型が変わる。"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "querySelectorAllの結果は静的です。",
+        "b": "再検索しない限り新要素はリストに加わりません。",
+        "c": "文書の変更だけで例外は発生しません。",
+        "d": "コレクションの型は変化しません。"
+      }
+    },
+    {
+      "id": "QUIZ-36-q07",
+      "kind": "short",
+      "stem": "現在の履歴エントリを増やさず、同一オリジン内のURLや状態を変更するHistoryメソッドの名前を答えてください。",
+      "scope": [
+        "2.2.5"
+      ],
+      "sourceIds": [
+        "official",
+        "html"
+      ],
+      "acceptedAnswers": [
+        "replaceState",
+        "replaceState()",
+        "history.replaceState",
+        "history.replaceState()"
+      ],
+      "normalization": "trim",
+      "explanation": "replaceStateです。pushStateとの違いは履歴エントリを追加せず、現在のエントリを置換することです。前後の空白を無視し、括弧やhistory修飾の有無を許容します。"
+    },
+    {
+      "id": "QUIZ-36-q08",
+      "kind": "single",
+      "stem": "console.time('read')で計測を開始しました。同じラベルの計測を終了し、経過時間を出力するメソッドはどれですか。",
+      "scope": [
+        "2.2.6"
+      ],
+      "sourceIds": [
+        "official",
+        "console"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "console.count('read')"
+        },
+        {
+          "id": "b",
+          "text": "console.trace('read')"
+        },
+        {
+          "id": "c",
+          "text": "console.timeEnd('read')"
+        },
+        {
+          "id": "d",
+          "text": "console.clear('read')"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "同じラベルの呼び出し回数を数えます。",
+        "b": "スタックトレースを出力します。",
+        "c": "ラベルに対応するタイマーを終了して経過時間を出力します。",
+        "d": "コンソール表示の消去を要求する操作です。"
+      }
+    },
+    {
+      "id": "QUIZ-36-q09",
+      "kind": "code",
+      "stem": "Canvasで描画状態を退避し、座標変換してから復元しました。最後の変換行列の平行移動成分はどれですか。",
+      "scope": [
+        "2.3.1"
+      ],
+      "sourceIds": [
+        "official",
+        "canvas"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "10 20"
+        },
+        {
+          "id": "b",
+          "text": "0 0"
+        },
+        {
+          "id": "c",
+          "text": "1 1"
+        },
+        {
+          "id": "d",
+          "text": "20 10"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "restoreによって変換前の状態へ戻ります。",
+        "b": "初期変換は単位行列で、平行移動成分e,fはともに0です。",
+        "c": "1は単位行列の対角成分であり、平行移動ではありません。",
+        "d": "軸が交換されるわけではありません。"
+      },
+      "code": "\"use strict\";\nconst c=document.createElement('canvas').getContext('2d');\nc.save(); c.translate(10,20); c.restore();\nconst m=c.getTransform(); console.log(m.e,m.f);",
+      "context": "独立したブラウザclassic script（strict mode）。DOM生成可能な新規文書で、各問を別々に実行します。同じ行の複数値は空白で区切ります。",
+      "testId": "LAB-20"
+    },
+    {
+      "id": "QUIZ-36-q10",
+      "kind": "single",
+      "stem": "すでに表示されたSVGのcircle要素の半径をJavaScriptで変更するにはどの操作が適切ですか。",
+      "scope": [
+        "2.3.2"
+      ],
+      "sourceIds": [
+        "official",
+        "svg"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "circle.setAttribute('r','20')"
+        },
+        {
+          "id": "b",
+          "text": "circle.fillRect(0,0,20,20)"
+        },
+        {
+          "id": "c",
+          "text": "circle.getContext('2d')"
+        },
+        {
+          "id": "d",
+          "text": "circle.currentTime=20"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "SVG要素のr属性を変更できます。",
+        "b": "fillRectはCanvas 2Dコンテキストのメソッドです。",
+        "c": "SVG要素はCanvasコンテキストを取得する要素ではありません。",
+        "d": "再生時刻はcircleの半径を設定する属性ではありません。"
+      }
+    },
+    {
+      "id": "QUIZ-36-q11",
+      "kind": "single",
+      "stem": "requestAnimationFrame()を使った連続アニメーションについて正しい説明はどれですか。",
+      "scope": [
+        "2.3.3"
+      ],
+      "sourceIds": [
+        "official",
+        "animation"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "1回登録すれば自動で永久に繰り返す。"
+        },
+        {
+          "id": "b",
+          "text": "必ず60Hzで実行される。"
+        },
+        {
+          "id": "c",
+          "text": "次フレームの継続には通常、コールバック内で再登録する。"
+        },
+        {
+          "id": "d",
+          "text": "コールバックの時刻は常にUnix時刻です。"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "登録は1回のコールバックを要求します。",
+        "b": "描画機会や画面環境に依存します。",
+        "c": "継続処理では次のコールバックを要求します。",
+        "d": "引数は時間原点に基づく高精度時刻です。"
+      }
+    },
+    {
+      "id": "QUIZ-36-q12",
+      "kind": "single",
+      "stem": "動画の再生位置を10秒へ移動させたい場合、適切なプロパティ操作はどれですか。",
+      "scope": [
+        "2.4.1"
+      ],
+      "sourceIds": [
+        "official",
+        "media"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "video.duration=10"
+        },
+        {
+          "id": "b",
+          "text": "video.currentTime=10"
+        },
+        {
+          "id": "c",
+          "text": "video.volume=10"
+        },
+        {
+          "id": "d",
+          "text": "video.playbackRate=10"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "durationはメディアの長さで、再生位置ではありません。",
+        "b": "currentTimeへの代入でシークを要求します。利用可能範囲による制約があります。",
+        "c": "volumeは音量です。",
+        "d": "playbackRateは再生速度です。"
+      }
+    },
+    {
+      "id": "QUIZ-36-q13",
+      "kind": "code",
+      "stem": "Web Storageが使用可能な同一オリジンの新規文書で、次の出力を選んでください。",
+      "scope": [
+        "2.5.1"
+      ],
+      "sourceIds": [
+        "official",
+        "storage"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "number 8"
+        },
+        {
+          "id": "b",
+          "text": "string 8"
+        },
+        {
+          "id": "c",
+          "text": "string 71"
+        },
+        {
+          "id": "d",
+          "text": "number 71"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "setItemは値を文字列として保存します。",
+        "b": "取得値と数値の+は連結になります。",
+        "c": "7は文字列化され、getItemの結果は文字列'7'なので'71'になります。",
+        "d": "保存値は数値のままではありません。"
+      },
+      "code": "\"use strict\";\nlocalStorage.setItem('q36-count',7);\nconst v=localStorage.getItem('q36-count');\nconsole.log(typeof v,v+1);\nlocalStorage.removeItem('q36-count');",
+      "context": "独立したブラウザclassic script（strict mode）。DOM生成可能な新規文書で、各問を別々に実行します。同じ行の複数値は空白で区切ります。",
+      "testId": "LAB-23"
+    },
+    {
+      "id": "QUIZ-36-q14",
+      "kind": "multiple",
+      "stem": "IndexedDBの更新処理について正しい説明をすべて選んでください。",
+      "scope": [
+        "2.5.2"
+      ],
+      "sourceIds": [
+        "official",
+        "idb"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "読み取り専用トランザクションではデータを書き換えられない。"
+        },
+        {
+          "id": "b",
+          "text": "object storeへの操作はトランザクションに属する。"
+        },
+        {
+          "id": "c",
+          "text": "requestのsuccessは必ずトランザクション全体の確定を意味する。"
+        },
+        {
+          "id": "d",
+          "text": "object storeの作成は通常versionchangeトランザクションで行う。"
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "d"
+      ],
+      "rationales": {
+        "a": "readonlyモードで書き込みはできません。",
+        "b": "データベース操作は対象ストアとトランザクションに関連付けられます。",
+        "c": "個々の要求成功後もトランザクションが中止される可能性があります。",
+        "d": "open時のバージョン更新などでスキーマを変更します。"
+      }
+    },
+    {
+      "id": "QUIZ-36-q15",
+      "kind": "single",
+      "stem": "ユーザーが選択したFileの先頭4バイトだけを読みたいとき、適切な操作はどれですか。",
+      "scope": [
+        "2.5.3"
+      ],
+      "sourceIds": [
+        "official",
+        "file"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "file.name.slice(0,4)を読む。"
+        },
+        {
+          "id": "b",
+          "text": "file.slice(0,4)でBlobを得て読み取る。"
+        },
+        {
+          "id": "c",
+          "text": "file.size=4としてから読む。"
+        },
+        {
+          "id": "d",
+          "text": "FileReaderのresultへ4を代入する。"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "ファイル名の一部でありデータではありません。",
+        "b": "Blobのsliceは指定バイト範囲を新しいBlobとして返します。",
+        "c": "sizeはファイル長を表す読み取り専用プロパティです。",
+        "d": "resultは読み取り処理の結果です。"
+      }
+    },
+    {
+      "id": "QUIZ-36-q16",
+      "kind": "code",
+      "stem": "同じArrayBufferを異なるビューで参照した結果を選んでください。",
+      "scope": [
+        "2.5.4"
+      ],
+      "sourceIds": [
+        "official",
+        "ecma"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "18 52"
+        },
+        {
+          "id": "b",
+          "text": "52 18"
+        },
+        {
+          "id": "c",
+          "text": "0 0"
+        },
+        {
+          "id": "d",
+          "text": "4660 0"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "littleEndian=trueなので下位バイトが先頭です。",
+        "b": "0x1234をリトルエンディアンで書くため、先頭0x34=52、次0x12=18になります。",
+        "c": "両ビューは同じバッファを参照します。",
+        "d": "Uint8Arrayは各要素を1バイトとして扱います。"
+      },
+      "code": "\"use strict\";\nconst b=new ArrayBuffer(2);\nnew DataView(b).setUint16(0,0x1234,true);\nconst a=new Uint8Array(b); console.log(a[0],a[1]);",
+      "context": "独立したブラウザclassic script（strict mode）。DOM生成可能な新規文書で、各問を別々に実行します。同じ行の複数値は空白で区切ります。",
+      "testId": "LAB-26"
+    },
+    {
+      "id": "QUIZ-36-q17",
+      "kind": "single",
+      "stem": "WebSocketの接続が確立したことを確認してから最初のメッセージを送信するには、どのイベントでsend()を呼ぶのが適切ですか。",
+      "scope": [
+        "2.6.1"
+      ],
+      "sourceIds": [
+        "official",
+        "ws"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "message"
+        },
+        {
+          "id": "b",
+          "text": "close"
+        },
+        {
+          "id": "c",
+          "text": "open"
+        },
+        {
+          "id": "d",
+          "text": "error"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "messageは受信時のイベントです。",
+        "b": "closeは接続終了です。",
+        "c": "openは接続が確立した時点です。",
+        "d": "errorは異常を通知するイベントです。"
+      }
+    },
+    {
+      "id": "QUIZ-36-q18",
+      "kind": "multiple",
+      "stem": "XMLHttpRequestでHTTP 404を受信し通信自体は完了した場合について正しいものをすべて選んでください。",
+      "scope": [
+        "2.6.2"
+      ],
+      "sourceIds": [
+        "official",
+        "xhr"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "readyStateがDONEになり得ます。"
+        },
+        {
+          "id": "b",
+          "text": "statusは404になり得ます。"
+        },
+        {
+          "id": "c",
+          "text": "HTTP 404だけで必ずerrorイベントになる。"
+        },
+        {
+          "id": "d",
+          "text": "loadイベントが発生してもアプリケーションはstatusを確認する必要があります。"
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "d"
+      ],
+      "rationales": {
+        "a": "HTTP応答の受信完了は成功ステータスに限りません。",
+        "b": "取得したHTTPステータスをstatusで確認できます。",
+        "c": "HTTPエラー応答とネットワークエラーは別です。",
+        "d": "loadはHTTP 2xxの保証ではありません。"
+      }
+    },
+    {
+      "id": "QUIZ-36-q19",
+      "kind": "short",
+      "stem": "EventSourceが接続を自動再確立しないよう明示的に終了するメソッド名を答えてください。",
+      "scope": [
+        "2.6.3"
+      ],
+      "sourceIds": [
+        "official",
+        "sse"
+      ],
+      "acceptedAnswers": [
+        "close",
+        "close()",
+        "EventSource.close()"
+      ],
+      "normalization": "trim",
+      "explanation": "EventSourceインスタンスのclose()です。接続を閉じ再接続を停止します。前後空白と括弧の有無を許容します。"
+    },
+    {
+      "id": "QUIZ-36-q20",
+      "kind": "single",
+      "stem": "継続的な位置監視を停止するための引数はどれですか。",
+      "scope": [
+        "2.7.1"
+      ],
+      "sourceIds": [
+        "official",
+        "geo"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "最後に受け取った緯度"
+        },
+        {
+          "id": "b",
+          "text": "watchPosition()の戻り値"
+        },
+        {
+          "id": "c",
+          "text": "位置情報のaccuracy"
+        },
+        {
+          "id": "d",
+          "text": "エラーコールバック"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "座標は監視の識別子ではありません。",
+        "b": "watchPositionの返したIDをclearWatchに渡します。",
+        "c": "accuracyは位置の精度を表す値です。",
+        "d": "監視の解除にはIDを使います。"
+      }
+    },
+    {
+      "id": "QUIZ-36-q21",
+      "kind": "single",
+      "stem": "deviceorientationのalpha、beta、gammaについて適切な説明はどれですか。",
+      "scope": [
+        "2.7.2"
+      ],
+      "sourceIds": [
+        "official",
+        "orientation"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "それぞれ緯度・経度・高度を表す。"
+        },
+        {
+          "id": "b",
+          "text": "すべてメートル単位です。"
+        },
+        {
+          "id": "c",
+          "text": "端末の回転を表す角度で、値が得られない場合はnullになり得ます。"
+        },
+        {
+          "id": "d",
+          "text": "必ず真北を基準とする絶対方位です。"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "位置座標はGeolocationの領域です。",
+        "b": "角度の単位は度です。",
+        "c": "回転の情報で、取得できない値はnullになり得ます。",
+        "d": "絶対方位かどうかはabsoluteなどの条件に依存します。"
+      }
+    },
+    {
+      "id": "QUIZ-36-q22",
+      "kind": "multiple",
+      "stem": "Dedicated Workerを使う場合の正しい説明をすべて選んでください。",
+      "scope": [
+        "2.8.1"
+      ],
+      "sourceIds": [
+        "official",
+        "html"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Workerから親文書のDOMを直接操作できる。"
+        },
+        {
+          "id": "b",
+          "text": "postMessageでデータを受け渡せる。"
+        },
+        {
+          "id": "c",
+          "text": "Worker側の処理結果を受け取ったメイン側でDOMを更新できる。"
+        },
+        {
+          "id": "d",
+          "text": "Workerを生成すると処理が必ず高速化する。"
+        }
+      ],
+      "correct": [
+        "b",
+        "c"
+      ],
+      "rationales": {
+        "a": "Workerには親文書のDOMアクセスがありません。",
+        "b": "メッセージを通じて値を渡せます。",
+        "c": "結果を受け取ってメインスレッドで表示を変更できます。",
+        "d": "生成や通信コストがあり、速度改善は保証されません。"
+      }
+    },
+    {
+      "id": "QUIZ-36-q23",
+      "kind": "single",
+      "stem": "同一ページ内の短い処理の経過時間を測りたい場合、時計の時刻合わせによる逆行を避ける方法はどれですか。",
+      "scope": [
+        "2.8.2"
+      ],
+      "sourceIds": [
+        "official",
+        "hr"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Date.now()を2回呼び差を取る。"
+        },
+        {
+          "id": "b",
+          "text": "performance.now()の前後差を取る。"
+        },
+        {
+          "id": "c",
+          "text": "new Date().getHours()を比較する。"
+        },
+        {
+          "id": "d",
+          "text": "performance.now()をUnix時刻として解釈する。"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "Date.nowは壁時計に依存します。",
+        "b": "同じ時間原点の単調時計の差を使います。精度制限はあり得ます。",
+        "c": "時単位の時刻では短い処理の測定に適しません。",
+        "d": "performance.nowはUnix時刻ではありません。"
+      }
+    },
+    {
+      "id": "QUIZ-36-q24",
+      "kind": "single",
+      "stem": "旧ApplicationCache仕様で更新版のキャッシュが準備できたときの説明として適切なものはどれですか。",
+      "scope": [
+        "2.8.3"
+      ],
+      "sourceIds": [
+        "official",
+        "appcache"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "updatereadyは更新版が利用可能になったことを示す。"
+        },
+        {
+          "id": "b",
+          "text": "updatereadyは必ずネットワーク切断を意味する。"
+        },
+        {
+          "id": "c",
+          "text": "swapCacheは現代のService Workerを登録する。"
+        },
+        {
+          "id": "d",
+          "text": "現代のすべてのブラウザがApplicationCacheを実装している。"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "旧仕様では更新版が準備された際のイベントです。",
+        "b": "ネットワーク接続の状態を示すイベントではありません。",
+        "c": "swapCacheは旧キャッシュの切替操作です。",
+        "d": "廃止された旧APIであり、現代のブラウザでは一般に利用できません。"
+      }
+    },
+    {
+      "id": "QUIZ-36-q25",
+      "kind": "short",
+      "stem": "ページの可視性が変化したことを通知するDocumentのイベント名を英小文字で答えてください。",
+      "scope": [
+        "2.8.4"
+      ],
+      "sourceIds": [
+        "official",
+        "html"
+      ],
+      "acceptedAnswers": [
+        "visibilitychange"
+      ],
+      "normalization": "trim",
+      "explanation": "visibilitychangeです。document.hiddenまたはvisibilityStateと組み合わせ、バックグラウンド時の処理を抑制できます。前後空白のみ除去します。"
+    },
+    {
+      "id": "QUIZ-36-q26",
+      "kind": "single",
+      "stem": "現代のNavigation Timing Level 2で文書のナビゲーションに関するタイミングを取得する方法はどれですか。",
+      "scope": [
+        "2.8.5"
+      ],
+      "sourceIds": [
+        "official",
+        "nt"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "performance.getEntriesByType('navigation')"
+        },
+        {
+          "id": "b",
+          "text": "navigator.geolocation.getCurrentPosition()"
+        },
+        {
+          "id": "c",
+          "text": "document.querySelectorAll('navigation')"
+        },
+        {
+          "id": "d",
+          "text": "console.timeEnd('navigation')"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "navigation型のPerformanceNavigationTimingエントリを取得できます。",
+        "b": "位置情報のAPIです。",
+        "c": "DOM要素の検索です。",
+        "d": "任意のラベルで開始したコンソールタイマーを終了します。"
+      }
+    },
+    {
+      "id": "QUIZ-36-q27",
+      "kind": "multiple",
+      "stem": "異なるオリジンへのブラウザからの通信とCORSについて、正しい説明をすべて選んでください。",
+      "scope": [
+        "2.9.1"
+      ],
+      "sourceIds": [
+        "official",
+        "fetch"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "サーバーの応答をスクリプトから読めるかどうかにCORSが関係する。"
+        },
+        {
+          "id": "b",
+          "text": "CORSはすべてのクロスオリジン要求の送信を防ぐ。"
+        },
+        {
+          "id": "c",
+          "text": "プリフライトに成功すればアプリの認証・認可が不要になる。"
+        },
+        {
+          "id": "d",
+          "text": "資格情報付きCORSでAccess-Control-Allow-Originの*は許可元として使用できない。"
+        }
+      ],
+      "correct": [
+        "a",
+        "d"
+      ],
+      "rationales": {
+        "a": "ブラウザによる応答共有の可否に関わります。",
+        "b": "プリフライト不要の要求などは送信され得ます。",
+        "c": "CORSはサーバー側の認証・認可の代替ではありません。",
+        "d": "credentialsモードがincludeの場合、ワイルドカードではなく具体的なオリジンが必要です。"
+      }
+    },
+    {
+      "id": "QUIZ-36-q28",
+      "kind": "single",
+      "stem": "HTTPSのページがHTTPの外部JavaScriptを読み込もうとしています。通常の安全設定ではどのように扱われますか。",
+      "scope": [
+        "2.9.2"
+      ],
+      "sourceIds": [
+        "official",
+        "mixed"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "ページ本体のTLSによってHTTPの要求も暗号化される。"
+        },
+        {
+          "id": "b",
+          "text": "外部JavaScriptは常にHTTPSへ自動変換され実行される。"
+        },
+        {
+          "id": "c",
+          "text": "ブロック対象の混在コンテンツとして読み込みが拒否される。"
+        },
+        {
+          "id": "d",
+          "text": "HTTPなら同一オリジン制約がなくなる。"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "別の要求はページ本体のTLSによって保護されません。",
+        "b": "スクリプトは通常のアップグレード対象画像などとは異なります。",
+        "c": "HTTPS文書の非信頼HTTPスクリプトはブロック対象です。",
+        "d": "オリジン判定やブラウザの保護はHTTPでも存在します。"
+      }
+    }
+  ]
+}
