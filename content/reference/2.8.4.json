@@ -1,0 +1,283 @@
+{
+  "id": "REF-2.8.4",
+  "kind": "reference",
+  "title": "可視性（Page Visibility API）",
+  "status": "verified",
+  "scope": [
+    "2.8.4"
+  ],
+  "prerequisites": [
+    "DAY-32"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "visibility",
+      "title": "WHATWG HTML — Page visibility",
+      "url": "https://html.spec.whatwg.org/multipage/interaction.html#page-visibility",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "mdn",
+      "title": "MDN — Page Visibility API",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Page_Visibility_API",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "mdn-event",
+      "title": "MDN — Document: visibilitychange event",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Document/visibilitychange_event",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "dom",
+      "title": "WHATWG DOM — Events",
+      "url": "https://dom.spec.whatwg.org/#events",
+      "checked": "2026-12-18"
+    }
+  ],
+  "sections": [
+    {
+      "id": "REF-2.8.4-s1",
+      "title": "文書の可視状態を判断する",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Page Visibility APIは、文書が利用者から見える状態かを調べる仕組みです。バックグラウンドタブやウィンドウの最小化などをブラウザが判断し、更新処理の停止・再開に利用できます。",
+          "scopeDetailIds": [
+            "2.8.4-visibility"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "visibility"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "プロパティ・イベント",
+            "型・対象",
+            "意味"
+          ],
+          "rows": [
+            [
+              "document.visibilityState",
+              "読み取り専用文字列",
+              "visible または hidden"
+            ],
+            [
+              "document.hidden",
+              "読み取り専用真偽値",
+              "visibilityState が hidden のとき true"
+            ],
+            [
+              "visibilitychange",
+              "Document に通知される Event",
+              "可視状態が変わったことを通知。変更後のプロパティを読む"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.8.4-visibility"
+          ],
+          "sourceIds": [
+            "visibility"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "visible は入力フォーカスがあるという意味ではなく、hidden は特定のHTML要素に hidden 属性が付いたという意味でもありません。表示状態はブラウザが決定します。プロパティへ代入してタブを切り替えるAPIではありません。",
+          "scopeDetailIds": [
+            "2.8.4-visibility"
+          ],
+          "sourceIds": [
+            "visibility",
+            "mdn"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REF-2.8.4-s2",
+      "title": "通知の契約と初期状態",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "操作",
+            "引数・結果",
+            "注意点"
+          ],
+          "rows": [
+            [
+              "document.addEventListener('visibilitychange', handler)",
+              "イベント名と関数。戻り値 undefined",
+              "初期状態の取得は別に実行します"
+            ],
+            [
+              "handler(event)",
+              "通常の Event。target は Document",
+              "新しい状態は document.visibilityState から取得します"
+            ],
+            [
+              "document.removeEventListener('visibilitychange', handler)",
+              "同じ関数と capture 条件で解除",
+              "匿名関数を新たに渡しても元の登録は解除できません"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.8.4-visibility"
+          ],
+          "sourceIds": [
+            "visibility",
+            "mdn-event",
+            "dom"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "状態が変化したときに通知されるイベントで、同じ状態のままなら仕様上の状態更新処理は通知しません。イベントはバブリングしますがキャンセルできません。preventDefault() で可視性を固定することはできません。",
+          "scopeDetailIds": [
+            "2.8.4-visibility"
+          ],
+          "sourceIds": [
+            "visibility",
+            "mdn-event"
+          ]
+        },
+        {
+          "type": "diagram",
+          "text": "初期状態を読む → visible / hidden\n      ↓\nvisibilitychange → 現在の状態を再取得\n      ↓\nvisible: 必要なら再開 / hidden: 停止",
+          "alt": "登録時と状態変化時の両方で、文書の状態を読み直して処理を決めます。",
+          "scopeDetailIds": [
+            "2.8.4-visibility"
+          ],
+          "sourceIds": [
+            "visibility"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REF-2.8.4-s3",
+      "title": "実APIの値と合成イベントの違い",
+      "blocks": [
+        {
+          "type": "code",
+          "language": "js",
+          "code": "(() => {\n  function report() {\n    console.log(document.visibilityState, document.hidden);\n  }\n  document.addEventListener('visibilitychange', report);\n  report();\n  document.dispatchEvent(new Event('visibilitychange'));\n  document.removeEventListener('visibilitychange', report);\n})();",
+          "context": "専用ローカルページの開発者ツールで実行します。合成イベントは登録した関数を呼び出すためのもので、実際の可視状態を変更する操作ではありません。",
+          "labId": "LAB-32",
+          "scopeDetailIds": [
+            "2.8.4-visibility"
+          ],
+          "sourceIds": [
+            "visibility"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "安定して表示された文書では visible false が2回、非表示の文書では hidden true が2回出力されます。実際の値は環境に依存します。処理中は同期的に状態を読み、合成イベントの発火前後で状態を比較します。解除後に同じイベントを発火しても report は呼ばれません。",
+          "scopeDetailIds": [
+            "2.8.4-visibility"
+          ],
+          "sourceIds": [
+            "visibility",
+            "dom"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "実際の状態変化を観測するには、LAB-32で更新を開始してからタブを切り替えて戻します。CIでは実API値と合成イベントでの関数実行を確認します。OS・実タブ操作による状態遷移は手動確認項目です。",
+          "scopeDetailIds": [
+            "2.8.4-visibility"
+          ],
+          "sourceIds": [
+            "visibility"
+          ]
+        },
+        {
+          "type": "labLink",
+          "labId": "LAB-32",
+          "text": "LAB-32：実ブラウザで計測と可視性を確認"
+        }
+      ]
+    },
+    {
+      "id": "REF-2.8.4-s4",
+      "title": "重複登録を防ぐ更新制御",
+      "blocks": [
+        {
+          "type": "code",
+          "language": "js",
+          "code": "const stopUpdates = (() => {\n  let timer = null;\n  function stop() {\n    if (timer !== null) clearInterval(timer);\n    timer = null;\n  }\n  function sync() {\n    if (document.hidden) stop();\n    else if (timer === null) {\n      timer = setInterval(() => console.log('tick'), 1000);\n    }\n  }\n  document.addEventListener('visibilitychange', sync);\n  sync();\n  return () => {\n    document.removeEventListener('visibilitychange', sync);\n    stop();\n  };\n})();",
+          "context": "専用ローカルページでclassic scriptとして一度実行します。終了時には stopUpdates() を呼び出します。",
+          "labId": "LAB-32",
+          "scopeDetailIds": [
+            "2.8.4-visibility"
+          ],
+          "sourceIds": [
+            "visibility"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "初期状態が visible ならタイマーを開始し、hidden なら開始しません。hidden への遷移で解除し、visible に戻ったときだけ必要なタイマーを再作成します。状態が変わらずに通知されても多重登録しません。stopUpdates() はイベント登録とタイマーの両方を解除します。",
+          "scopeDetailIds": [
+            "2.8.4-visibility"
+          ],
+          "sourceIds": [
+            "visibility",
+            "mdn"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "混同しやすい対象",
+            "区別"
+          ],
+          "rows": [
+            [
+              "focus / blur",
+              "入力フォーカスの移動。表示中でも blur は発生します"
+            ],
+            [
+              "HTMLElement.hidden",
+              "個別要素の表示指定。文書の可視状態とは別です"
+            ],
+            [
+              "CSSでiframeを非表示",
+              "埋め込んだ要素の表示指定だけでは内部文書の可視状態変化を意味しません"
+            ],
+            [
+              "バックグラウンドのタイマー抑制",
+              "ブラウザ側の実行制御。アプリの停止・再開処理とは別です"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.8.4-visibility"
+          ],
+          "sourceIds": [
+            "visibility",
+            "mdn"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "タブの非表示をページ終了と同一視しないことが重要です。非表示のあと再表示される場合があるため、処理の再開を設計します。可視性は通信許可や利用者認証を表す値でもありません。",
+          "scopeDetailIds": [
+            "2.8.4-visibility"
+          ],
+          "sourceIds": [
+            "visibility"
+          ]
+        }
+      ]
+    }
+  ]
+}
