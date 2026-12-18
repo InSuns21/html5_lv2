@@ -31,7 +31,7 @@ test('CHEAT-2.6.1 real local WebSocket results match answers',async({page})=>{
   await page.goto(fixtures.originA);
   const result=await page.evaluate(async()=>{
    const ws=new WebSocket(location.origin.replace(/^http/,'ws')+'/ws');
-   const out={h07:String(ws.readyState)};
+   const out={h07:String(ws.readyState),urlEnds:ws.url.endsWith('/ws'),h17:null,h27:null,h29:null};
    try{ws.send('early');}catch(e){out.h17=e.name;}
    await new Promise((resolve,reject)=>{ws.onopen=resolve;ws.onerror=reject;});
    out.h08=String(ws.readyState);
@@ -48,7 +48,9 @@ test('CHEAT-2.6.1 real local WebSocket results match answers',async({page})=>{
    return out;
   });
   const answer=k=>holes.find(h=>h.id==='CHEAT-2.6.1-'+k).answer;
-  for(const [k,v] of Object.entries(result))if(/^h\d+$/.test(k))expect(v,k).toBe(answer(k));
+  const keys=['h07','h08','h09','h10','h17','h20','h22','h23','h24','h26','h27','h29','h31'];
+  for(const k of keys)expect(result[k],k).toBe(answer(k));
+  expect(result.urlEnds).toBe(true);
   expect(result.text).toBe('地図');expect(result.blobSize).toBe(3);expect(result.reason).toBe('done');expect(result.clean).toBe(true);
  }finally{await fixtures.close();}
 });
