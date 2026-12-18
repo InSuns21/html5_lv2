@@ -1,6 +1,8 @@
 # DAY-22 audio/video・メディアAPI
 
-状態: 未着手
+状態: 進行中
+担当: ChatGPT
+開始: 2026-12-18 13:58:23 JST
 成果物: `content/days/22.json`
 依存: INFRA-SCHEMA
 対象: 2.4.1
