@@ -1,0 +1,636 @@
+{
+  "id": "CHEAT-2.5.2",
+  "kind": "cheatsheet",
+  "title": "IndexedDB",
+  "status": "verified",
+  "scope": [
+    "2.5.2"
+  ],
+  "prerequisites": [
+    "DAY-24",
+    "REF-2.5.2"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "idb",
+      "title": "W3C Indexed Database API 3.0 (Editor's Draft)",
+      "url": "https://w3c.github.io/IndexedDB/",
+      "checked": "2026-12-19"
+    }
+  ],
+  "sections": [
+    {
+      "id": "CHEAT-2.5.2-s1",
+      "title": "保存方式を選ぶ",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "少数の設定文字列ならWeb Storage、構造化されたレコードをキーや索引で扱うならIndexedDBを検討します。",
+          "scopeDetailIds": [
+            "2.5.2-compare"
+          ],
+          "sourceIds": [
+            "idb"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.2-h01",
+          "prompt": "IndexedDBの値の保存には［　］アルゴリズムが使われます。",
+          "answer": "構造化クローン",
+          "reason": "JSON文字列化は必須ではありません。関数など複製できない値には制約があります。",
+          "scopeDetailIds": [
+            "2.5.2-compare"
+          ],
+          "sourceIds": [
+            "idb"
+          ],
+          "relatedIds": [
+            "DAY-24",
+            "REF-2.5.2"
+          ],
+          "labId": "LAB-24"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.2-h02",
+          "prompt": "IndexedDBの読み書きはWeb Storageと違い原則として［　］です。",
+          "answer": "非同期",
+          "reason": "要求オブジェクトを受け取り、完了イベントなどで結果を得ます。",
+          "scopeDetailIds": [
+            "2.5.2-compare",
+            "2.5.2-request"
+          ],
+          "sourceIds": [
+            "idb"
+          ],
+          "relatedIds": [
+            "DAY-24",
+            "REF-2.5.2"
+          ],
+          "labId": "LAB-24"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.5.2-s2",
+      "title": "開く・構造を変更する・閉じる",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "DBを開く要求と接続オブジェクトを区別します。版変更例は専用DBを前提とします。",
+          "scopeDetailIds": [
+            "2.5.2-factory",
+            "2.5.2-database"
+          ],
+          "sourceIds": [
+            "idb"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.2-h03",
+          "prompt": "グローバルのindexedDBは［　］インターフェースを実装します。",
+          "answer": "IDBFactory",
+          "reason": "データベースの開く要求や削除要求の入口です。",
+          "scopeDetailIds": [
+            "2.5.2-factory"
+          ],
+          "sourceIds": [
+            "idb"
+          ],
+          "relatedIds": [
+            "DAY-24",
+            "REF-2.5.2"
+          ],
+          "labId": "LAB-24"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.2-h04",
+          "prompt": "indexedDB.［　］('notes', 1) は開く要求を返します。",
+          "answer": "open",
+          "reason": "返されるのはIDBOpenDBRequestで、DB接続そのものではありません。",
+          "scopeDetailIds": [
+            "2.5.2-factory",
+            "2.5.2-request"
+          ],
+          "sourceIds": [
+            "idb"
+          ],
+          "relatedIds": [
+            "DAY-24",
+            "REF-2.5.2"
+          ],
+          "labId": "LAB-24"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.2-h05",
+          "prompt": "新規DBの作成や版の引き上げ時、構造変更を行うイベントは［　］です。",
+          "answer": "upgradeneeded",
+          "reason": "このイベント中のversionchangeトランザクションでストア構造を変更できます。",
+          "scopeDetailIds": [
+            "2.5.2-factory",
+            "2.5.2-database"
+          ],
+          "sourceIds": [
+            "idb"
+          ],
+          "relatedIds": [
+            "DAY-24",
+            "REF-2.5.2"
+          ],
+          "labId": "LAB-24"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.2-h06",
+          "prompt": "DB全体を削除する要求を返すのはindexedDB.［　］(name)です。",
+          "answer": "deleteDatabase",
+          "reason": "他の接続が残ると削除が待機し、blockedが通知され得ます。",
+          "scopeDetailIds": [
+            "2.5.2-factory"
+          ],
+          "sourceIds": [
+            "idb"
+          ],
+          "relatedIds": [
+            "DAY-24",
+            "REF-2.5.2"
+          ],
+          "labId": "LAB-24"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.2-h07",
+          "prompt": "開く要求の成功後に得られる接続は［　］インターフェースです。",
+          "answer": "IDBDatabase",
+          "reason": "IDBRequest.resultから接続を取得します。",
+          "scopeDetailIds": [
+            "2.5.2-request",
+            "2.5.2-database"
+          ],
+          "sourceIds": [
+            "idb"
+          ],
+          "relatedIds": [
+            "DAY-24",
+            "REF-2.5.2"
+          ],
+          "labId": "LAB-24"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.2-h08",
+          "prompt": "DB接続dbの名前はdb.name、版はdb.［　］から取得できます。",
+          "answer": "version",
+          "reason": "版は構造の移行を管理する整数です。",
+          "scopeDetailIds": [
+            "2.5.2-database"
+          ],
+          "sourceIds": [
+            "idb"
+          ],
+          "relatedIds": [
+            "DAY-24",
+            "REF-2.5.2"
+          ],
+          "labId": "LAB-24"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.2-h09",
+          "prompt": "db.［　］は接続先DBに存在するオブジェクトストアの名前一覧です。",
+          "answer": "objectStoreNames",
+          "reason": "DOMStringListであり、保存済みレコードの一覧ではありません。",
+          "scopeDetailIds": [
+            "2.5.2-database"
+          ],
+          "sourceIds": [
+            "idb"
+          ],
+          "relatedIds": [
+            "DAY-24",
+            "REF-2.5.2"
+          ],
+          "labId": "LAB-24"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.2-h10",
+          "prompt": "upgradeneeded中にdb.［　］('notes', {keyPath:'id'})でストアを作成します。",
+          "answer": "createObjectStore",
+          "reason": "keyPathを指定すると値の指定プロパティからキーを抽出します。",
+          "scopeDetailIds": [
+            "2.5.2-database",
+            "2.5.2-records"
+          ],
+          "sourceIds": [
+            "idb"
+          ],
+          "relatedIds": [
+            "DAY-24",
+            "REF-2.5.2"
+          ],
+          "labId": "LAB-24"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.2-h11",
+          "prompt": "構造変更時にストアそのものを削除するのはdb.［　］('notes')です。",
+          "answer": "deleteObjectStore",
+          "reason": "レコード1件の削除とは異なりストア全体とそのデータを失います。",
+          "scopeDetailIds": [
+            "2.5.2-database"
+          ],
+          "sourceIds": [
+            "idb"
+          ],
+          "relatedIds": [
+            "DAY-24",
+            "REF-2.5.2"
+          ],
+          "labId": "LAB-24"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.2-h12",
+          "prompt": "接続が不要になったときdb.［　］()を呼びます。",
+          "answer": "close",
+          "reason": "データベース自体は削除しません。実行中のトランザクションの終了を待ち接続を閉じます。",
+          "scopeDetailIds": [
+            "2.5.2-database",
+            "2.5.2-factory"
+          ],
+          "sourceIds": [
+            "idb"
+          ],
+          "relatedIds": [
+            "DAY-24",
+            "REF-2.5.2"
+          ],
+          "labId": "LAB-24"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.2-h13",
+          "prompt": "既存の版2のDBを版1指定でopenした要求のエラー名は［　］です。",
+          "answer": "VersionError",
+          "reason": "既存DBを小さい版へダウングレードする要求は成功しません。",
+          "scopeDetailIds": [
+            "2.5.2-factory",
+            "2.5.2-database"
+          ],
+          "sourceIds": [
+            "idb"
+          ],
+          "relatedIds": [
+            "DAY-24",
+            "REF-2.5.2"
+          ],
+          "labId": "LAB-24"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.5.2-s3",
+      "title": "要求の結果を読む",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "IDBRequestは個別の要求の状態と結果を表します。要求のsuccessとトランザクション全体の確定は別です。",
+          "scopeDetailIds": [
+            "2.5.2-request",
+            "2.5.2-records"
+          ],
+          "sourceIds": [
+            "idb"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.2-h14",
+          "prompt": "IDBRequest.［　］は処理中ならpending、完了後はdoneです。",
+          "answer": "readyState",
+          "reason": "doneは失敗時も含みます。",
+          "scopeDetailIds": [
+            "2.5.2-request"
+          ],
+          "sourceIds": [
+            "idb"
+          ],
+          "relatedIds": [
+            "DAY-24",
+            "REF-2.5.2"
+          ],
+          "labId": "LAB-24"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.2-h15",
+          "prompt": "処理中の要求のresultを読むと発生する例外名は［　］です。",
+          "answer": "InvalidStateError",
+          "reason": "結果が確定する前にresultやerrorを参照できません。",
+          "scopeDetailIds": [
+            "2.5.2-request"
+          ],
+          "sourceIds": [
+            "idb"
+          ],
+          "relatedIds": [
+            "DAY-24",
+            "REF-2.5.2"
+          ],
+          "labId": "LAB-24"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.2-h16",
+          "prompt": "要求の成功結果はreq.［　］で取得します。",
+          "answer": "result",
+          "reason": "操作によりDB接続・値・キーなどの結果が得られます。",
+          "scopeDetailIds": [
+            "2.5.2-request"
+          ],
+          "sourceIds": [
+            "idb"
+          ],
+          "relatedIds": [
+            "DAY-24",
+            "REF-2.5.2"
+          ],
+          "labId": "LAB-24"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.2-h17",
+          "prompt": "要求の失敗内容はreq.［　］から取得します。",
+          "answer": "error",
+          "reason": "失敗時にはDOMExceptionを取得できます。",
+          "scopeDetailIds": [
+            "2.5.2-request"
+          ],
+          "sourceIds": [
+            "idb"
+          ],
+          "relatedIds": [
+            "DAY-24",
+            "REF-2.5.2"
+          ],
+          "labId": "LAB-24"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.2-h18",
+          "prompt": "要求元のストアなどを示すプロパティはreq.［　］です。",
+          "answer": "source",
+          "reason": "openなどの要求ではnullです。",
+          "scopeDetailIds": [
+            "2.5.2-request"
+          ],
+          "sourceIds": [
+            "idb"
+          ],
+          "relatedIds": [
+            "DAY-24",
+            "REF-2.5.2"
+          ],
+          "labId": "LAB-24"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.2-h19",
+          "prompt": "要求の所属トランザクションを示すプロパティはreq.［　］です。",
+          "answer": "transaction",
+          "reason": "通常のストア要求は所属するIDBTransactionを参照できます。",
+          "scopeDetailIds": [
+            "2.5.2-request",
+            "2.5.2-records"
+          ],
+          "sourceIds": [
+            "idb"
+          ],
+          "relatedIds": [
+            "DAY-24",
+            "REF-2.5.2"
+          ],
+          "labId": "LAB-24"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.5.2-s4",
+      "title": "トランザクションとレコード",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "db.transactionで取得するIDBTransactionから対象のIDBObjectStoreを取得します。以下のコード読解は専用DB上で対象ストアが存在することを前提とします。",
+          "scopeDetailIds": [
+            "2.5.2-database",
+            "2.5.2-records"
+          ],
+          "sourceIds": [
+            "idb"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.2-h20",
+          "prompt": "db.transaction('notes') の既定モードは［　］です。",
+          "answer": "readonly",
+          "reason": "書込みにはreadwriteを指定します。",
+          "scopeDetailIds": [
+            "2.5.2-database",
+            "2.5.2-records"
+          ],
+          "sourceIds": [
+            "idb"
+          ],
+          "relatedIds": [
+            "DAY-24",
+            "REF-2.5.2"
+          ],
+          "labId": "LAB-24"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.2-h21",
+          "prompt": "db.transaction('notes', 'readwrite').［　］('notes') でストアを取得します。",
+          "answer": "objectStore",
+          "reason": "対象はトランザクションのスコープ内のストアです。",
+          "scopeDetailIds": [
+            "2.5.2-database",
+            "2.5.2-records"
+          ],
+          "sourceIds": [
+            "idb"
+          ],
+          "relatedIds": [
+            "DAY-24",
+            "REF-2.5.2"
+          ],
+          "labId": "LAB-24"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.2-h22",
+          "prompt": "新しいレコードのみを登録するメソッドはstore.［　］(value)です。",
+          "answer": "add",
+          "reason": "同じキーのレコードが既にあるとConstraintErrorになります。",
+          "scopeDetailIds": [
+            "2.5.2-records"
+          ],
+          "sourceIds": [
+            "idb"
+          ],
+          "relatedIds": [
+            "DAY-24",
+            "REF-2.5.2"
+          ],
+          "labId": "LAB-24"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.2-h23",
+          "prompt": "同一キーの値を置換し、存在しなければ追加するメソッドはstore.［　］(value)です。",
+          "answer": "put",
+          "reason": "既存値との部分的なマージではなく置換です。",
+          "scopeDetailIds": [
+            "2.5.2-records"
+          ],
+          "sourceIds": [
+            "idb"
+          ],
+          "relatedIds": [
+            "DAY-24",
+            "REF-2.5.2"
+          ],
+          "labId": "LAB-24"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.2-h24",
+          "prompt": "キーに対応する値を取得する要求を返すのはstore.［　］(key)です。",
+          "answer": "get",
+          "reason": "該当なしの要求成功結果はundefinedです。",
+          "scopeDetailIds": [
+            "2.5.2-records"
+          ],
+          "sourceIds": [
+            "idb"
+          ],
+          "relatedIds": [
+            "DAY-24",
+            "REF-2.5.2"
+          ],
+          "labId": "LAB-24"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.2-h25",
+          "prompt": "keyPath:'id' のストアに {id:1,text:'first'} を追加後、同一キーをputで {id:1,text:'second'} に置換するとget(1).result.text は［　］です。",
+          "answer": "second",
+          "reason": "要求をこの順に発行し、成功結果を参照する場合です。",
+          "scopeDetailIds": [
+            "2.5.2-records",
+            "2.5.2-request"
+          ],
+          "sourceIds": [
+            "idb"
+          ],
+          "relatedIds": [
+            "DAY-24",
+            "REF-2.5.2"
+          ],
+          "labId": "LAB-24"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.2-h26",
+          "prompt": "同一トランザクションで同じキーを2度addすると2度目の要求のエラー名は［　］です。",
+          "answer": "ConstraintError",
+          "reason": "既定ではトランザクションが中断され、1度目の変更も取り消されます。",
+          "scopeDetailIds": [
+            "2.5.2-records",
+            "2.5.2-request"
+          ],
+          "sourceIds": [
+            "idb"
+          ],
+          "relatedIds": [
+            "DAY-24",
+            "REF-2.5.2"
+          ],
+          "labId": "LAB-24"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.2-h27",
+          "prompt": "readonlyでputを呼ぶと同期的に投げられる例外名は［　］です。",
+          "answer": "ReadOnlyError",
+          "reason": "要求の非同期エラーと区別します。",
+          "scopeDetailIds": [
+            "2.5.2-records",
+            "2.5.2-request"
+          ],
+          "sourceIds": [
+            "idb"
+          ],
+          "relatedIds": [
+            "DAY-24",
+            "REF-2.5.2"
+          ],
+          "labId": "LAB-24"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.2-h28",
+          "prompt": "トランザクションの変更確定を通知するイベントは［　］です。",
+          "answer": "complete",
+          "reason": "個別要求のsuccessだけでは全体の成功は保証されません。",
+          "scopeDetailIds": [
+            "2.5.2-records"
+          ],
+          "sourceIds": [
+            "idb"
+          ],
+          "relatedIds": [
+            "DAY-24",
+            "REF-2.5.2"
+          ],
+          "labId": "LAB-24"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.2-h29",
+          "prompt": "中断したトランザクションでは確定前の変更が［　］されます。",
+          "answer": "ロールバック",
+          "reason": "同じトランザクション内の変更が取り消されます。",
+          "scopeDetailIds": [
+            "2.5.2-records"
+          ],
+          "sourceIds": [
+            "idb"
+          ],
+          "relatedIds": [
+            "DAY-24",
+            "REF-2.5.2"
+          ],
+          "labId": "LAB-24"
+        },
+        {
+          "type": "labLink",
+          "labId": "LAB-24",
+          "text": "接続・レコード・ロールバックを実ブラウザで確認する"
+        }
+      ]
+    }
+  ]
+}
