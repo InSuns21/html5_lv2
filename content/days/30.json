@@ -1,0 +1,532 @@
+{
+  "id": "DAY-30",
+  "kind": "lesson",
+  "title": "Geolocation・DeviceOrientation",
+  "status": "verified",
+  "scope": [
+    "2.7.1",
+    "2.7.2"
+  ],
+  "prerequisites": [
+    "DAY-13",
+    "DAY-14"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "geo",
+      "title": "W3C Geolocation",
+      "url": "https://www.w3.org/TR/geolocation/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "orientation",
+      "title": "W3C Device Orientation and Motion",
+      "url": "https://www.w3.org/TR/orientation-event/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "mdn-motion",
+      "title": "MDN DeviceMotionEvent: rotationRate property",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/DeviceMotionEvent/rotationRate",
+      "checked": "2026-12-18"
+    }
+  ],
+  "sections": [
+    {
+      "id": "DAY-30-s1",
+      "title": "端末の位置と姿勢は何が違うか",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "地図に現在地を示すには地球上の位置が必要です。一方、端末を傾けて画面を操作する場合は端末の姿勢や加速度が必要です。Geolocationは位置の取得、DeviceOrientation Eventは姿勢や運動の通知を扱います。どちらも利用者の端末に由来する情報であり、取得できるかどうかは機器、ブラウザ、権限などに依存します。",
+          "scopeDetailIds": [
+            "2.7.1-request",
+            "2.7.2-orientation",
+            "2.7.2-motion"
+          ],
+          "sourceIds": [
+            "official-v25"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "GPSは衛星を使う測位システムです。Geolocation APIはGPSそのものを直接制御するAPIではありません。ブラウザはOSなどを通じてGPS、Wi-Fi、携帯基地局などから得られる位置を利用できます。測位方式をJavaScriptで強制することはできません。",
+          "scopeDetailIds": [
+            "2.7.1-request"
+          ],
+          "sourceIds": [
+            "geo"
+          ]
+        },
+        {
+          "type": "diagram",
+          "text": "測位情報（GPSなど） → OS・ブラウザ → GeolocationPosition → 緯度・経度・精度\n端末センサー       → OS・ブラウザ → deviceorientation / devicemotion → 角度・加速度",
+          "alt": "位置取得と端末姿勢・運動の通知は異なるデータをJavaScriptに届けます。",
+          "scopeDetailIds": [
+            "2.7.1-request",
+            "2.7.2-orientation",
+            "2.7.2-motion"
+          ],
+          "sourceIds": [
+            "geo",
+            "orientation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-30-s2",
+      "title": "単発取得と継続監視",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "navigator.geolocationはGeolocationオブジェクトです。getCurrentPosition(success, error, options)は単発取得を要求し、結果をPositionCallbackへ渡します。失敗時にはPositionErrorCallbackが呼ばれます。戻り値はundefinedであり、位置やPromiseを直接返すわけではありません。",
+          "scopeDetailIds": [
+            "2.7.1-request",
+            "2.7.1-failure"
+          ],
+          "sourceIds": [
+            "geo"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "メソッド",
+            "戻り値",
+            "役割"
+          ],
+          "rows": [
+            [
+              "getCurrentPosition()",
+              "undefined",
+              "1回の位置取得"
+            ],
+            [
+              "watchPosition()",
+              "整数の監視ID",
+              "位置の更新を通知"
+            ],
+            [
+              "clearWatch(id)",
+              "undefined",
+              "指定の監視を解除"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.7.1-request"
+          ],
+          "sourceIds": [
+            "geo"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "(async () => {\n  console.log('start');\n  await new Promise((resolve, reject) => {\n    navigator.geolocation.getCurrentPosition(p => {\n      const {latitude, longitude, accuracy} = p.coords;\n      console.log(latitude, longitude, accuracy);\n      resolve();\n    }, reject, {maximumAge: 0, timeout: 10000});\n  });\n  console.log('done');\n})();",
+          "context": "安全なコンテキストの専用ページでclassic scriptとして独立実行します。CIはChromiumの位置情報を固定値に置換し、実端末の位置を読み取りません。公開隔離エディターでは実行しません。",
+          "labId": "LAB-30",
+          "scopeDetailIds": [
+            "2.7.1-request",
+            "2.7.1-coordinates"
+          ],
+          "sourceIds": [
+            "geo"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "固定した緯度35.5、経度139.5、精度12mのテストではstart、35.5 139.5 12、doneの順です。実端末では数値や取得時間は変化します。awaitしているのは自分で生成したPromiseであり、getCurrentPositionの戻り値ではありません。",
+          "scopeDetailIds": [
+            "2.7.1-request",
+            "2.7.1-coordinates"
+          ],
+          "sourceIds": [
+            "geo"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "(async () => {\n  await new Promise((resolve, reject) => {\n    const id = navigator.geolocation.watchPosition(p => {\n      console.log('position', p.coords.latitude);\n      navigator.geolocation.clearWatch(id);\n      console.log('stopped');\n      resolve();\n    }, e => {\n      navigator.geolocation.clearWatch(id);\n      reject(e);\n    }, {timeout: 10000});\n    console.log('registered', typeof id);\n  });\n})();",
+          "context": "安全なコンテキストの専用ページでclassic scriptとして独立実行します。CIはChromiumの位置情報を固定値に置換し、実端末の位置を読み取りません。公開隔離エディターでは実行しません。",
+          "labId": "LAB-30",
+          "scopeDetailIds": [
+            "2.7.1-request"
+          ],
+          "sourceIds": [
+            "geo"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "固定値での出力はregistered number、position 35.5、stoppedです。watchPositionが返すIDは位置ではありません。コールバックは非同期なので、登録直後にIDを保持し、不要になった時点でclearWatchへ渡せます。この例は最初の通知で解除します。継続利用する場合は画面の離脱や停止ボタンなどでも解除します。更新頻度は固定されません。",
+          "scopeDetailIds": [
+            "2.7.1-request"
+          ],
+          "sourceIds": [
+            "geo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-30-s3",
+      "title": "座標と精度の読み方",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "成功コールバックが受け取るGeolocationPositionのcoordsはGeolocationCoordinatesです。timestampは位置取得時刻を表すミリ秒単位の時刻です。公式試験ページの旧称Position、Coordinatesはこれらに対応し、cordsと記載される箇所の実際のプロパティ名はcoordsです。",
+          "scopeDetailIds": [
+            "2.7.1-coordinates"
+          ],
+          "sourceIds": [
+            "geo"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "プロパティ",
+            "意味・単位"
+          ],
+          "rows": [
+            [
+              "latitude",
+              "緯度（度、北が正）"
+            ],
+            [
+              "longitude",
+              "経度（度、東が正）"
+            ],
+            [
+              "accuracy",
+              "水平位置の精度を表す半径（m）"
+            ],
+            [
+              "altitude",
+              "WGS 84楕円体からの高さ（m）、取得不可ならnull"
+            ],
+            [
+              "altitudeAccuracy",
+              "高度の精度（m）、取得不可ならnull"
+            ],
+            [
+              "heading",
+              "進行方向（真北を0として時計回りの度）、取得不可ならnull"
+            ],
+            [
+              "speed",
+              "水平移動速度（m/s）、取得不可ならnull"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.7.1-coordinates"
+          ],
+          "sourceIds": [
+            "geo"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "緯度・経度はWGS 84を基準にします。accuracyが12の場合、水平位置の精度半径が12mであることを示します。座標を小数点以下多く表示しても測位の精度は上がりません。headingは移動の向きであり、端末が向いている方角とは異なります。停止時や方向が得られない場合に数値を期待してはいけません。nullを0と混同すると、未知の高度を海抜0mなどと誤解します。",
+          "scopeDetailIds": [
+            "2.7.1-coordinates"
+          ],
+          "sourceIds": [
+            "geo"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "PositionOptions",
+            "役割"
+          ],
+          "rows": [
+            [
+              "enableHighAccuracy",
+              "高精度取得を希望する。成功・精度向上の保証ではなく消費電力や時間が増えることがある"
+            ],
+            [
+              "timeout",
+              "測位に使える時間の上限（ms）。権限待ちなどを含む総経過時間の上限とは限らない"
+            ],
+            [
+              "maximumAge",
+              "再利用可能なキャッシュ位置の最大経過時間（ms）。0ならキャッシュを使わない"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.7.1-request",
+            "2.7.1-coordinates"
+          ],
+          "sourceIds": [
+            "geo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-30-s4",
+      "title": "権限・エラーとプライバシー",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "位置情報の利用には安全なコンテキスト（通常HTTPS、ローカル開発のlocalhost等も該当）と利用者の許可が必要です。埋め込みページではPermissions Policyによる制約もあります。APIが存在しても許可や測位成功を保証しません。",
+          "scopeDetailIds": [
+            "2.7.1-request",
+            "2.7.1-failure"
+          ],
+          "sourceIds": [
+            "geo"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "code",
+            "定数",
+            "意味"
+          ],
+          "rows": [
+            [
+              "1",
+              "PERMISSION_DENIED",
+              "権限が拒否されているなど"
+            ],
+            [
+              "2",
+              "POSITION_UNAVAILABLE",
+              "位置を取得できない"
+            ],
+            [
+              "3",
+              "TIMEOUT",
+              "指定の取得時間内に位置が得られない"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.7.1-failure"
+          ],
+          "sourceIds": [
+            "geo"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "GeolocationPositionErrorのcodeは失敗の分類、messageは診断用の文字列です。messageの文面に依存して分岐せず、codeを用います。旧称PositionErrorはこのオブジェクトを指します。",
+          "scopeDetailIds": [
+            "2.7.1-failure"
+          ],
+          "sourceIds": [
+            "geo"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "(async () => {\n  await new Promise(resolve => {\n    navigator.geolocation.getCurrentPosition(\n      () => { console.log('success'); resolve(); },\n      error => { console.log('error', error.code); resolve(); },\n      {timeout: 10000}\n    );\n  });\n})();",
+          "context": "安全なコンテキストの専用ページでclassic scriptとして独立実行します。CIはChromiumの位置情報を固定値に置換し、実端末の位置を読み取りません。公開隔離エディターでは実行しません。 CIでは権限を許可したまま測位不能をエミュレートします。",
+          "labId": "LAB-30",
+          "scopeDetailIds": [
+            "2.7.1-failure"
+          ],
+          "sourceIds": [
+            "geo"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "測位不能のテストではerror 2になります。実端末の権限拒否では1、測位タイムアウトでは3になり得ます。位置の取得は目的を示した操作に限定し、不要な送信・保存を避け、監視を解除します。",
+          "scopeDetailIds": [
+            "2.7.1-failure",
+            "2.7.1-request"
+          ],
+          "sourceIds": [
+            "geo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-30-s5",
+      "title": "deviceorientation：端末の姿勢",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "deviceorientationはWindowに通知されるDeviceOrientationEventです。基準座標系に対する端末座標系の回転を角度で表します。端末の自然な向きで画面の右をx、上をy、画面の外側をzと考えます。回転はz、回転後のx、さらに回転後のyの順です。",
+          "scopeDetailIds": [
+            "2.7.2-orientation"
+          ],
+          "sourceIds": [
+            "orientation"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "プロパティ",
+            "意味"
+          ],
+          "rows": [
+            [
+              "alpha",
+              "z軸回転（0以上360未満の度）"
+            ],
+            [
+              "beta",
+              "回転後のx軸（-180以上180未満の度）"
+            ],
+            [
+              "gamma",
+              "さらに回転後のy軸（-90以上90未満の度）"
+            ],
+            [
+              "absolute",
+              "地球座標系に対する絶対的な向きかどうか"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.7.2-orientation"
+          ],
+          "sourceIds": [
+            "orientation"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "角度が取得できない場合はnullです。alphaは常にコンパス方位そのものではありません。基準座標系や端末姿勢に依存し、absoluteがfalseなら地球に対する方角とは限りません。絶対姿勢でも表示する方位への変換は座標系を考慮します。",
+          "scopeDetailIds": [
+            "2.7.2-orientation"
+          ],
+          "sourceIds": [
+            "orientation"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "(() => {\n  function read(e) {\n    console.log(e.alpha, e.beta, e.gamma, e.absolute);\n  }\n  window.addEventListener('deviceorientation', read);\n  window.dispatchEvent(new DeviceOrientationEvent(\n    'deviceorientation',\n    {alpha: 30, beta: 20, gamma: -10, absolute: false}\n  ));\n  window.removeEventListener('deviceorientation', read);\n})();",
+          "context": "安全なコンテキストの専用ページでclassic scriptとして独立実行します。合成イベントであり、センサーの測定・権限取得ではありません。リスナーを最後に解除します。",
+          "labId": "LAB-30",
+          "scopeDetailIds": [
+            "2.7.2-orientation"
+          ],
+          "sourceIds": [
+            "orientation"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "合成イベントでは30 20 -10 falseが出力されます。実端末でのイベントでは機器の角度を受け取ります。利用者操作から必要に応じてDeviceOrientationEvent.requestPermission()を呼び、許可された場合にリスナーを登録します。このメソッドの有無を確認し、未対応・拒否・例外も扱います。合成イベントはこの許可を検証しません。",
+          "scopeDetailIds": [
+            "2.7.2-orientation"
+          ],
+          "sourceIds": [
+            "orientation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-30-s6",
+      "title": "devicemotion：端末の加速度と回転速度",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "devicemotionはWindowに通知されるDeviceMotionEventです。姿勢の角度ではなく、加速度と角速度などの測定値を扱います。公式資料のDeviceAcceleration、DeviceRotationRateは現行仕様のDeviceMotionEventAcceleration、DeviceMotionEventRotationRateに対応します。",
+          "scopeDetailIds": [
+            "2.7.2-motion"
+          ],
+          "sourceIds": [
+            "orientation"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "プロパティ",
+            "意味・単位"
+          ],
+          "rows": [
+            [
+              "acceleration",
+              "重力成分を除いた加速度 x/y/z（m/s²）"
+            ],
+            [
+              "accelerationIncludingGravity",
+              "重力成分を含む加速度 x/y/z（m/s²）"
+            ],
+            [
+              "rotationRate",
+              "端末座標系の回転速度 alpha/beta/gamma（度/s）"
+            ],
+            [
+              "interval",
+              "測定間隔（ms）"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.7.2-motion"
+          ],
+          "sourceIds": [
+            "orientation"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "回転速度の軸対応は姿勢角の軸対応と混同しないようにします。確認日時点のW3C DeviceMotionEventRotationRateの規定およびMDN英語版ではalpha・beta・gammaはそれぞれX・Y・Z軸の回転速度です。一方、旧資料や仕様内の説明例には姿勢角と同様の軸対応を記したものがあるため、実機で軸を判定する用途では対象ブラウザの実測も必要です。以下の合成イベントはプロパティと単位の理解を目的とし、物理軸との対応を実測するものではありません。",
+          "scopeDetailIds": [
+            "2.7.2-motion"
+          ],
+          "sourceIds": [
+            "orientation",
+            "mdn-motion"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "(() => {\n  function read(e) {\n    console.log(e.acceleration?.x, e.accelerationIncludingGravity?.z);\n    console.log(e.rotationRate?.alpha, e.interval);\n  }\n  window.addEventListener('devicemotion', read);\n  window.dispatchEvent(new DeviceMotionEvent('devicemotion', {\n    acceleration: {x: 2, y: 0, z: 0},\n    accelerationIncludingGravity: {x: 2, y: 0, z: 9.8},\n    rotationRate: {alpha: 15, beta: 0, gamma: 0},\n    interval: 20\n  }));\n  window.removeEventListener('devicemotion', read);\n})();",
+          "context": "安全なコンテキストの専用ページでclassic scriptとして独立実行します。合成イベントであり、センサーの測定・権限取得ではありません。リスナーを最後に解除します。",
+          "labId": "LAB-30",
+          "scopeDetailIds": [
+            "2.7.2-motion"
+          ],
+          "sourceIds": [
+            "orientation"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "合成イベントでは2 9.8、15 20と出力されます。角度の15度と角速度の15度/sは別です。物理量が取得できないときはオブジェクトや成分がnullとなることがあり、0と同じではありません。実端末で必要な場合はDeviceMotionEvent.requestPermission()を利用者操作から呼びます。センサー非搭載、権限、ブラウザ実装差、安全なコンテキストを考慮します。",
+          "scopeDetailIds": [
+            "2.7.2-motion"
+          ],
+          "sourceIds": [
+            "orientation"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "位置を1回取得するAPIはgetCurrentPosition、継続監視はwatchPosition、姿勢はdeviceorientation、加速度と回転速度はdevicemotionです。まず観測したい量を決め、それに適したAPIを選びます。LAB-30では固定値による再現と実機での確認手順を分離します。",
+          "scopeDetailIds": [
+            "2.7.1-request",
+            "2.7.2-orientation",
+            "2.7.2-motion"
+          ],
+          "sourceIds": [
+            "official-v25"
+          ]
+        }
+      ]
+    }
+  ]
+}
