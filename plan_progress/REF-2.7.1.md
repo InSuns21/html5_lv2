@@ -1,6 +1,7 @@
 # REF-2.7.1 位置情報
 
-状態: 未着手
+状態: 進行中
+担当: ChatGPT（2026-12-19 06:20 JST）
 成果物: `content/reference/2.7.1.json`
 依存: INFRA-SCHEMA
 対象: 2.7.1
