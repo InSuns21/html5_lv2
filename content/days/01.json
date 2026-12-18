@@ -1,0 +1,543 @@
+{
+  "id": "DAY-01",
+  "kind": "lesson",
+  "title": "診断・HTML/CSSとブラウザの前提",
+  "status": "verified",
+  "scope": [],
+  "prerequisites": [],
+  "sources": [
+    {
+      "id": "official",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "html-parsing",
+      "title": "WHATWG HTML: Parsing HTML documents",
+      "url": "https://html.spec.whatwg.org/multipage/parsing.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "html-script",
+      "title": "WHATWG HTML: Scripting",
+      "url": "https://html.spec.whatwg.org/multipage/scripting.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "dom",
+      "title": "WHATWG DOM Standard",
+      "url": "https://dom.spec.whatwg.org/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "selectors",
+      "title": "W3C Selectors Level 4",
+      "url": "https://www.w3.org/TR/selectors-4/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "ecma",
+      "title": "ECMA-262 ECMAScript Language: Expressions",
+      "url": "https://tc39.es/ecma262/multipage/ecmascript-language-expressions.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "event-loop",
+      "title": "WHATWG HTML: Web application APIs / Event loops",
+      "url": "https://html.spec.whatwg.org/multipage/webappapis.html#event-loops",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "canvas",
+      "title": "WHATWG HTML: Canvas",
+      "url": "https://html.spec.whatwg.org/multipage/canvas.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "svg",
+      "title": "W3C SVG 2",
+      "url": "https://www.w3.org/TR/SVG2/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "media",
+      "title": "WHATWG HTML: Media elements",
+      "url": "https://html.spec.whatwg.org/multipage/media.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "storage",
+      "title": "WHATWG HTML: Web storage",
+      "url": "https://html.spec.whatwg.org/multipage/webstorage.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "idb",
+      "title": "W3C Indexed Database API",
+      "url": "https://w3c.github.io/IndexedDB/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "ws",
+      "title": "WHATWG WebSockets",
+      "url": "https://websockets.spec.whatwg.org/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "xhr",
+      "title": "WHATWG XMLHttpRequest",
+      "url": "https://xhr.spec.whatwg.org/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "sse",
+      "title": "WHATWG HTML: Server-sent events",
+      "url": "https://html.spec.whatwg.org/multipage/server-sent-events.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "geo",
+      "title": "W3C Geolocation",
+      "url": "https://www.w3.org/TR/geolocation/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "workers",
+      "title": "WHATWG HTML: Web workers",
+      "url": "https://html.spec.whatwg.org/multipage/workers.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "visibility",
+      "title": "WHATWG HTML: Page visibility",
+      "url": "https://html.spec.whatwg.org/multipage/interaction.html#page-visibility",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "origin",
+      "title": "WHATWG URL: Origin",
+      "url": "https://url.spec.whatwg.org/#origin",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "fetch",
+      "title": "WHATWG Fetch",
+      "url": "https://fetch.spec.whatwg.org/",
+      "checked": "2026-12-18"
+    }
+  ],
+  "sections": [
+    {
+      "id": "DAY-01-s1",
+      "title": "試験で何を説明できる必要があるか",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "レベル2ではJavaScriptの言語仕様と、ブラウザが提供するAPIの動作を区別して理解することが重要です。この講義ではHTML・CSSをブラウザAPIの前提として整理し、後半の診断で36講のどこから復習するかを判断します。HTMLやCSSの詳細なマークアップ試験を再現する章ではありません。",
+          "sourceIds": [
+            "official"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "層",
+            "役割",
+            "具体例"
+          ],
+          "rows": [
+            [
+              "HTML",
+              "文書の構造を記述",
+              "button、ul、script"
+            ],
+            [
+              "CSS",
+              "要素に適用する表示規則を記述",
+              "クラスセレクター、color"
+            ],
+            [
+              "ECMAScript",
+              "値・変数・制御・関数などの言語仕様",
+              "let、配列、Promise"
+            ],
+            [
+              "Web API",
+              "ブラウザの機能をJavaScriptから利用する",
+              "document、addEventListener、Storage"
+            ]
+          ],
+          "sourceIds": [
+            "official",
+            "dom",
+            "selectors",
+            "ecma"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "以降のコード例は実行する前に結果を予測し、実行後にその理由を説明してください。予測が違った箇所を対応するDAYで復習します。",
+          "sourceIds": [
+            "official"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-01-s2",
+      "title": "HTMLの文字列からDOMが作られるまで",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "ブラウザはHTMLを解析しながらノードを作り、Documentを根とするツリーを構築します。ソースの文字列と現在のDOMは同じものではありません。例えばbodyタグを省略できる文書でも、DOMにはbody要素が生成されます。",
+          "sourceIds": [
+            "html-parsing",
+            "dom"
+          ]
+        },
+        {
+          "type": "diagram",
+          "text": "HTMLの入力 → トークン化 → ツリー構築 → Document\n                                     └ html\n                                       ├ head\n                                       └ body\n                                         └ p#message\n                                           └ Text: Hello\n（script、title、metaなどは省略）",
+          "alt": "HTML解析でDocument、html、head、body、p、テキストのノードが構築されます。 図は説明に必要な主要ノードのみを示します。",
+          "sourceIds": [
+            "html-parsing",
+            "dom"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "html",
+          "code": "<!doctype html>\n<meta charset=\"utf-8\">\n<title>HTML解析の途中と後</title>\n<script>\n  console.log(document.querySelector(\"#message\"));\n</script>\n<p id=\"message\">Hello</p>\n<script>\n  console.log(document.querySelector(\"#message\").textContent);\n  console.log(document.querySelector(\"#message\").parentElement.tagName);\n</script>",
+          "context": "新規HTML文書として保存し、Chromiumで開きます。開発者ツールのConsoleを開き、再読み込みして結果を確認します。各例は独立して実行します。 インラインclassic scriptを使用します。",
+          "sourceIds": [
+            "html-parsing",
+            "html-script",
+            "dom"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "出力は null、Hello、BODY の順です。最初のscriptの実行時には後続のpはまだ構築されていません。2番目のscriptではpが存在し、暗黙に作られたbodyを親に持ちます。先頭のscriptをpの後ろへ移すと最初の検索も要素を返します。",
+          "sourceIds": [
+            "html-parsing",
+            "html-script",
+            "dom"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "querySelectorが返すnullは対象要素が存在しないことを表します。nullに対してtextContentを直接読もうとするとTypeErrorになります。DAY-02とDAY-11で詳しく扱います。",
+          "sourceIds": [
+            "dom"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-01-s3",
+      "title": "CSSセレクターでDOMを指定する",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "セレクター",
+            "意味"
+          ],
+          "rows": [
+            [
+              "li",
+              "li要素"
+            ],
+            [
+              "#items",
+              "idがitemsの要素"
+            ],
+            [
+              ".active",
+              "classにactiveを含む要素"
+            ],
+            [
+              "#items > li",
+              "items要素の直接の子であるli"
+            ],
+            [
+              "#items li",
+              "items要素の子孫であるli"
+            ],
+            [
+              "li:last-child",
+              "兄弟の最後にあるli"
+            ]
+          ],
+          "sourceIds": [
+            "selectors"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "CSSのセレクターは表示規則の対象を指定します。DOM APIのquerySelectorやquerySelectorAllでも同じセレクター構文を用いて要素を検索できます。ただし前者は最初の一致、後者は一致した要素の静的なNodeListを返します。",
+          "sourceIds": [
+            "selectors",
+            "dom"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "html",
+          "code": "<!doctype html>\n<meta charset=\"utf-8\">\n<title>セレクターとDOM</title>\n<style>\n  .active { color: rgb(0, 128, 0); }\n</style>\n<ul id=\"items\"><li class=\"active\">A</li><li>B</li></ul>\n<script>\n  const first = document.querySelector(\"#items > li\");\n  const snapshot = document.querySelectorAll(\".active\");\n  console.log(first.textContent);\n  console.log(getComputedStyle(first).color);\n  document.querySelector(\"#items > li:last-child\").classList.add(\"active\");\n  console.log(snapshot.length);\n  console.log(document.querySelectorAll(\".active\").length);\n</script>",
+          "context": "新規HTML文書として保存し、Chromiumで開きます。開発者ツールのConsoleを開き、再読み込みして結果を確認します。各例は独立して実行します。 CSSの適用結果はgetComputedStyleで読み取ります。",
+          "sourceIds": [
+            "selectors",
+            "dom"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "出力は A、rgb(0, 128, 0)、1、2 の順です。classList.addでBもactiveになりますが、先に取得した静的NodeListの要素数は変化しません。再検索すると新しい一致が得られます。DAY-11・12でライブなコレクションとの違いも学びます。",
+          "sourceIds": [
+            "dom",
+            "selectors"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-01-s4",
+      "title": "イベントで状態と表示を更新する",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "イベントとは、入力操作や文書の状態変化などを表す通知です。addEventListenerで処理を登録します。クリックを受けて変数の値を変更し、DOMに反映する流れは多くのWebアプリの基本です。",
+          "sourceIds": [
+            "dom"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "html",
+          "code": "<!doctype html>\n<meta charset=\"utf-8\">\n<title>イベントと状態</title>\n<button id=\"add\" type=\"button\">追加</button>\n<output id=\"count\">0</output>\n<script>\n  let count = 0;\n  const button = document.querySelector(\"#add\");\n  const output = document.querySelector(\"#count\");\n  button.addEventListener(\"click\", () => {\n    count += 1;\n    output.textContent = String(count);\n  });\n  button.click();\n  button.click();\n  console.log(output.textContent);\n</script>",
+          "context": "新規HTML文書として保存し、Chromiumで開きます。開発者ツールのConsoleを開き、再読み込みして結果を確認します。各例は独立して実行します。 ボタンのclick()を2回呼んで入力を再現します。その後実際にボタンを押すこともできます。",
+          "sourceIds": [
+            "dom",
+            "html-script"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "初期値0に2回加算されるためConsoleには2が出ます。さらにボタンを押すと画面の値は3になります。JavaScriptの変数を変更するだけではHTMLの表示は自動では更新されません。この例ではtextContentへの代入が表示を更新しています。",
+          "sourceIds": [
+            "dom"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-01-s5",
+      "title": "scriptの実行時期を区別する",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "記述",
+            "実行時期の基本"
+          ],
+          "rows": [
+            [
+              "通常のclassic script",
+              "解析中に実行。外部scriptでは取得と実行が解析を止め得る"
+            ],
+            [
+              "外部classic script + defer",
+              "解析完了後、文書順に実行。DOMContentLoadedより前"
+            ],
+            [
+              "外部classic script + async",
+              "取得でき次第実行。文書順や解析完了を保証しない"
+            ],
+            [
+              "type=module（asyncなし）",
+              "通常は解析完了後に実行。モジュールの依存関係も取得"
+            ]
+          ],
+          "sourceIds": [
+            "html-script"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "html",
+          "code": "<!doctype html>\n<meta charset=\"utf-8\">\n<title>scriptと解析完了</title>\n<script>\n  console.log(\"classic:\" + !!document.querySelector(\"#ready\"));\n  document.addEventListener(\"DOMContentLoaded\", () => {\n    console.log(\"DOMContentLoaded:\" + !!document.querySelector(\"#ready\"));\n  });\n</script>\n<script type=\"module\">\n  console.log(\"module:\" + !!document.querySelector(\"#ready\"));\n</script>\n<p id=\"ready\">Ready</p>",
+          "context": "新規HTML文書として保存し、Chromiumで開きます。開発者ツールのConsoleを開き、再読み込みして結果を確認します。各例は独立して実行します。 インラインclassic scriptとインラインmoduleを使用します。",
+          "sourceIds": [
+            "html-script",
+            "html-parsing"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "出力は classic:false、module:true、DOMContentLoaded:true の順です。後続のpがまだない時点で最初のscriptが動き、解析完了後にmoduleが動きます。この例のmoduleには非同期の依存処理がありません。",
+          "sourceIds": [
+            "html-script",
+            "html-parsing"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "deferはsrcを持つclassic scriptで利用します。インラインclassic scriptに付けても実行を遅らせる効果はありません。moduleはstrict modeで動きます。asyncや非同期処理を含むモジュールをこの単純な順序に一般化しないでください。",
+          "sourceIds": [
+            "html-script"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-01-s6",
+      "title": "9分野の診断：まず自力で説明する",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "次の問いに資料なしで答え、正しい理由まで説明できるかを確認します。説明できない分野は右欄の講義を優先してください。これは分野別の入口診断であり、28小項目の網羅テストではありません。",
+          "sourceIds": [
+            "official"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "分野",
+            "問い",
+            "復習先"
+          ],
+          "rows": [
+            [
+              "2.1 JavaScript",
+              "厳密等価と型変換を伴う比較はどう違うか。Promiseの処理は同期処理とどう並ぶか。",
+              "DAY-02〜10"
+            ],
+            [
+              "2.2 Webブラウザー",
+              "DOMの検索結果はいつ変わるか。イベントのtargetとcurrentTargetの違いは何か。",
+              "DAY-11〜18"
+            ],
+            [
+              "2.3 グラフィックス",
+              "CanvasとSVGで描画後の要素を操作する方法はどう異なるか。",
+              "DAY-19〜21"
+            ],
+            [
+              "2.4 マルチメディア",
+              "videoの再生開始を要求する操作と再生状態を確認する方法は何か。",
+              "DAY-22"
+            ],
+            [
+              "2.5 ストレージ",
+              "localStorageとIndexedDBはどんなデータを保存するのに適しているか。",
+              "DAY-23〜26"
+            ],
+            [
+              "2.6 通信",
+              "WebSocket、XMLHttpRequest、SSEの通信方向はどう異なるか。",
+              "DAY-27〜29"
+            ],
+            [
+              "2.7 デバイスアクセス",
+              "位置情報が取得できないのはどのような条件か。",
+              "DAY-30"
+            ],
+            [
+              "2.8 パフォーマンス等",
+              "WorkerでDOMを直接更新できるか。ページ可視性とは何か。",
+              "DAY-31〜33"
+            ],
+            [
+              "2.9 セキュリティ",
+              "オリジンを決める要素は何か。HTTPSなら異なるオリジンの応答を自由に読めるか。",
+              "DAY-34〜35"
+            ]
+          ],
+          "sourceIds": [
+            "official"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-01-s7",
+      "title": "診断の答え合わせと学習順",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "分野",
+            "答えの要点"
+          ],
+          "rows": [
+            [
+              "2.1",
+              "===は型変換せず比較。Promiseの反応は現在の同期処理の後に実行される。"
+            ],
+            [
+              "2.2",
+              "取得方法により静的・ライブが異なる。targetはイベントの対象、currentTargetは現在リスナーを実行している対象。"
+            ],
+            [
+              "2.3",
+              "Canvasは描画した画素を扱い、SVGは図形をDOM要素として操作できる。"
+            ],
+            [
+              "2.4",
+              "play()で再生を要求し、pausedやイベントなどで状態を確認する。再生は拒否され得る。"
+            ],
+            [
+              "2.5",
+              "localStorageは文字列のキー・値、IndexedDBは構造化データを非同期トランザクションで扱う。"
+            ],
+            [
+              "2.6",
+              "WebSocketは双方向、XHRはHTTP要求・応答、SSEはサーバーからクライアントへのイベント配信。"
+            ],
+            [
+              "2.7",
+              "権限拒否、位置の取得不能、タイムアウトなど。安全なコンテキストも必要。"
+            ],
+            [
+              "2.8",
+              "Workerは文書のDOMに直接アクセスしない。visibilityStateで文書の可視状態を確認する。"
+            ],
+            [
+              "2.9",
+              "通常はscheme・host・port。HTTPSでも同一オリジン制約やCORSは別途適用される。"
+            ]
+          ],
+          "sourceIds": [
+            "official",
+            "ecma",
+            "event-loop",
+            "dom",
+            "canvas",
+            "svg",
+            "media",
+            "storage",
+            "idb",
+            "ws",
+            "xhr",
+            "sse",
+            "geo",
+            "workers",
+            "visibility",
+            "origin",
+            "fetch"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "基礎が不安ならDAY-02から順番に進みます。言語仕様が得意でもDOM・非同期の予測が難しければDAY-09〜14を優先します。各DAYの問題で間違えた理由を確認し、実験で条件を変えて再現してください。最後にDAY-36と模試で分野横断の弱点を調べます。",
+          "sourceIds": [
+            "official"
+          ]
+        }
+      ]
+    }
+  ]
+}
