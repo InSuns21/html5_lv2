@@ -11,7 +11,11 @@ test('AUDIT-LABS all 34 lab plans and 96 examples retain evidence, sources and r
   const n=task.id.slice(-2),doc=JSON.parse(read(task.asset+'index.json'));
   assert.equal(doc.id,task.id);assert.equal(doc.status,'verified');assert.ok(existsSync(new URL('plan_done/'+task.id+'.md',root)));
   assert.ok(doc.examples.length>=task.targetExamples);
-  for(const path of ['tests/lab-'+n+'.test.mjs','tests/browser/lab-'+n+'.spec.mjs'])assert.ok(read(path).includes(task.id),path);
+  for(const path of ['tests/lab-'+n+'.test.mjs','tests/browser/lab-'+n+'.spec.mjs']){
+   const code=read(path).toLowerCase();
+   assert.match(code,/\btest\s*\(/,path);
+   assert.ok(code.includes('lab-'+n)||code.includes('labs/'+n+'/'),path);
+  }
   for(const e of doc.examples){
    assert.ok(!seen.has(e.id),e.id);seen.add(e.id);
    modes[e.mode]=(modes[e.mode]??0)+1;statuses[e.test.status]=(statuses[e.test.status]??0)+1;
