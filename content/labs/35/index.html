@@ -1,0 +1,8 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>TLS・安全なコンテキスト専用実験</title><link rel="stylesheet" href="/style.css"><script src="/observe.js" defer></script></head><body><main>
+<h1>TLS・安全なコンテキスト専用実験</h1>
+<p>このページは専用のループバックサーバーです。HTTPでもループバックは潜在的に信頼できるオリジンとして扱われます。一般のHTTPサイトとは区別します。</p>
+<p>端末の位置・カメラ・マイクは取得しません。証明書の検証結果はサーバー起動時のNode出力を確認します。</p>
+<button id="observe">実際の状態を確認</button> <button id="reset">初期化</button>
+<p id="state" role="status">未実行</p><pre id="output" aria-label="観測値"></pre>
+<p>通常のHTTP/HTTPS・混在コンテンツ・権限の比較は、別の固定Chromium実験（READMEの手順）を実行します。</p>
+</main></body></html>

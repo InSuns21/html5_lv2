@@ -1,0 +1,173 @@
+{
+  "id": "LAB-35",
+  "kind": "lab",
+  "title": "TLS・Mixed Content・Secure Contexts",
+  "status": "verified",
+  "scope": [
+    "2.9.2"
+  ],
+  "prerequisites": [
+    "DAY-35"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "tls",
+      "title": "IETF RFC 9846 — TLS 1.3",
+      "url": "https://www.rfc-editor.org/info/rfc9846/",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "mixed",
+      "title": "W3C Mixed Content",
+      "url": "https://w3c.github.io/webappsec-mixed-content/",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "secure",
+      "title": "W3C Secure Contexts",
+      "url": "https://w3c.github.io/webappsec-secure-contexts/",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "crypto",
+      "title": "W3C Web Cryptography API",
+      "url": "https://w3c.github.io/webcrypto/",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "geo",
+      "title": "W3C Geolocation",
+      "url": "https://www.w3.org/TR/geolocation/",
+      "checked": "2026-12-19"
+    }
+  ],
+  "examples": [
+    {
+      "id": "LAB-35-tls",
+      "title": "実TLS接続・証明書検証とループバック例外",
+      "mode": "local",
+      "source": {
+        "html": "index.html",
+        "js": "observe.js",
+        "css": "style.css",
+        "server": "server.mjs",
+        "instructions": "README.md"
+      },
+      "context": "Node.js 22以上、OpenSSL。node content/labs/35/server.mjs を実行し、専用プロファイルで http://127.0.0.1:4250/ を開きます。HTTPSは4251でNodeの実接続を検証します。",
+      "reset": "初期化で表示を消去し、タブを閉じてCtrl+Cでサーバーを停止します。証明書と鍵は一時生成後に削除され、信頼ストアを変更しません。",
+      "sourceRefs": [
+        "tls",
+        "secure",
+        "crypto"
+      ],
+      "requirements": [
+        "HTTPとTLSの実接続、自己署名証明書の既定拒否と実験限定の検証成功を比較します。",
+        "ループバックHTTPのisSecureContextと固定文字列abcのSHA-256を実際のブラウザで確認します。証明書警告は回避しません。"
+      ],
+      "expected": {
+        "http": {
+          "status": 200,
+          "transport": "HTTP",
+          "authorized": null
+        },
+        "untrusted": "DEPTH_ZERO_SELF_SIGNED_CERT",
+        "trusted": {
+          "status": 200,
+          "transport": [
+            "TLSv1.2",
+            "TLSv1.3"
+          ],
+          "authorized": true
+        },
+        "loopback": {
+          "protocol": "http:",
+          "secure": true,
+          "subtle": "object",
+          "random": "function",
+          "digest": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+          "response": {
+            "value": 42,
+            "transport": "HTTP"
+          }
+        },
+        "reason": "TLSと証明書検証、ブラウザの安全なコンテキスト判定は別の概念です。TLSバージョンは交渉結果です。"
+      },
+      "test": {
+        "method": "Nodeの実HTTP/TLS・証明書検証と固定ルート隔離、Chromiumでループバックの実状態・UIを検証します。",
+        "status": "passed",
+        "evidence": "PR #237 初回CI Content validation #50367043110（Node 788件）/ Browser shell #50367042925（228 passed (1.8m)）成功。実HTTP/TLS・証明書検証、Chromiumのループバック、固定ルート文脈・混在拒否・合成位置権限を検証。公開境界は完了移動後のCIで確認。"
+      }
+    },
+    {
+      "id": "LAB-35-context",
+      "title": "通常のHTTP/HTTPSと混在コンテンツ・権限",
+      "mode": "local",
+      "source": {
+        "script": "browser-demo.mjs",
+        "instructions": "README.md"
+      },
+      "context": "node content/labs/35/browser-demo.mjs を実行します。Playwright Chromiumを使用し、.testと固定ループバックURLはルート固定応答です。ブラウザの判定は実測、TLSハンドシェイクの代替ではありません。",
+      "reset": "実験専用コンテキストと合成位置・権限を終了時に破棄します。通常プロファイルを使いません。",
+      "sourceRefs": [
+        "mixed",
+        "secure",
+        "crypto",
+        "geo"
+      ],
+      "requirements": [
+        "通常HTTP、HTTPS、ループバックHTTP、非安全な親内のHTTPSの判定を比較します。",
+        "Mixed ContentでHTTP取得が拒否されることと、個別に権限付与した合成位置取得を確認します。実位置は取得しません。"
+      ],
+      "expected": {
+        "http": {
+          "protocol": "http:",
+          "secure": false,
+          "subtle": "undefined",
+          "random": "function"
+        },
+        "https": {
+          "protocol": "https:",
+          "secure": true,
+          "subtle": "object",
+          "random": "function",
+          "digest": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+        },
+        "loopback": {
+          "protocol": "http:",
+          "secure": true,
+          "subtle": "object",
+          "random": "function",
+          "digest": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+        },
+        "frame": {
+          "protocol": "https:",
+          "secure": false,
+          "subtle": "undefined",
+          "random": "function"
+        },
+        "httpFetch": "fixture",
+        "mixedFetch": "TypeError",
+        "mixedReachedFixture": false,
+        "granted": {
+          "state": "granted",
+          "position": [
+            35,
+            139
+          ]
+        },
+        "reason": "ルート応答は固定ですが、Mixed Content・Secure Contexts・権限の判定はChromiumの実際の挙動です。"
+      },
+      "test": {
+        "method": "Chromiumで各文脈、混在fetchの拒否と未到達、合成位置・権限、公開境界を検証します。",
+        "status": "passed",
+        "evidence": "PR #237 初回CI Content validation #50367043110（Node 788件）/ Browser shell #50367042925（228 passed (1.8m)）成功。実HTTP/TLS・証明書検証、Chromiumのループバック、固定ルート文脈・混在拒否・合成位置権限を検証。公開境界は完了移動後のCIで確認。"
+      }
+    }
+  ]
+}
