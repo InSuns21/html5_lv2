@@ -17,3 +17,7 @@
 - https://developer.mozilla.org/en-US/docs/Web/API/Worker/Worker
 - https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage
 - https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy
+
+## 公開実行候補（設計段階）
+LAB-PUBLIC-01で公開候補の分離設計を追加しました。現行のlocalhost制限および通常公開版の読解専用という実装・監査結論は変わりません。候補用のWorker管理文書と固定DOM文書は別ポリシーとし、親CSPを広げるのではなく固定URLの独立文書を検討します。LAB-PUBLIC-02〜07で実装・試験・独立監査を進め、承認されるまでは公開しません。詳細は `plan/PLAYGROUND.md` を参照してください。
+
