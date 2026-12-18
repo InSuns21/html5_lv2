@@ -14,3 +14,7 @@
 2026-12-16時点でリポジトリはpublic、Pages機能は無効。現在の連携からPages設定の変更はできない。公開する場合は GitHub の Settings → Pages → Build and deployment → Source を GitHub Actions に設定し、Actions → Publish verified Pages artifact → Run workflow（main）を実行する。設定前に自動pushデプロイは行わない。main更新で検証済みdistを生成し、全テスト成功後に専用artifactだけをデプロイする。初回成功後のURLおよびライブ確認は未実施。AUDIT-RELEASEにて実際の公開URLと全UIを確認する。
 
 参考: https://docs.github.com/ja/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
+
+## 公開実行候補（設計段階）
+LAB-PUBLIC-02以降では候補を通常のdistと別ディレクトリ・明示コマンド・localhost別ポートに分離する予定です。通常のPages workflowはdistだけをアップロードし、LAB-PUBLIC-07の独立監査と明示承認まではread-only/CSP/runner非配布の契約を維持します。候補コマンドはLAB-PUBLIC-01では未実装です。受入条件と読解専用への復旧手順は `plan/PLAYGROUND.md` の公開実行v2設計を参照してください。
+

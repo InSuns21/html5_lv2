@@ -37,3 +37,8 @@
 ## CI運用
 - Node.jsの回帰・教材検証・索引生成はすべてのPRとmain更新で実行。計画管理Markdownだけの変更はブラウザ起動を省略できる。ただし教材のplan_doneへの移動・削除は公開準備状態を変えるためブラウザ検証を維持する。判定不能・その他の変更はChromiumを実行する。required checksの迂回は禁止。
 - Ubuntu 24.04、Node.js 22、Chromium headless shellを使用。npmダウンロードキャッシュを利用し、依存インストールは毎回実行する。旧CIの実測証拠は改変しない。
+
+## 公開実行 v2 の移行ゲート
+- LAB-PUBLIC-01の設計は `plan/PLAYGROUND.md` を正とする。LAB-PUBLIC-02〜06は通常dist/Pagesの読解専用、現行CSP、runner非配布、旧監査証拠を維持し、候補ビルド・配信・検証を別にする。localhost制限を単に外さない。
+- LAB-PUBLIC-07の独立監査と明示承認、モード/例/ソース/ポリシー版の許可リストが揃うまで公開解禁しない。自由DOM編集、模試中実行、権限・通信が必要な未承認例は不可。未確認・失敗・未知状態は読解専用へ倒す。Chromium必須、WebKit補助実測。AUDIT-RELEASEで実URLを確認する。
+
