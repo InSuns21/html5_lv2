@@ -1,0 +1,331 @@
+{
+  "id": "REF-2.3.2",
+  "kind": "reference",
+  "title": "SVG（ベクターグラフィック）",
+  "status": "verified",
+  "scope": [
+    "2.3.2"
+  ],
+  "prerequisites": [
+    "DAY-21"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "svg",
+      "title": "W3C SVG 2 — Candidate Recommendation Snapshot (2026-10-06)",
+      "url": "https://www.w3.org/TR/2026/CR-SVG2-20261006/",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "coords",
+      "title": "W3C SVG 2 — Coordinate Systems, Transformations and Units",
+      "url": "https://www.w3.org/TR/SVG2/coords.html",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "dom",
+      "title": "MDN — Document.createElementNS()",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Document/createElementNS",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "bbox",
+      "title": "MDN — SVGGraphicsElement.getBBox()",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/SVGGraphicsElement/getBBox",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "image",
+      "title": "MDN — SVG as an image",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/SVG/Guides/SVG_as_an_image",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "canvas",
+      "title": "WHATWG HTML — The canvas element",
+      "url": "https://html.spec.whatwg.org/multipage/canvas.html",
+      "checked": "2026-12-19"
+    }
+  ],
+  "sections": [
+    {
+      "id": "REF-2.3.2-s1",
+      "title": "SVGとは何か",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "SVG（Scalable Vector Graphics）は、二次元のベクターグラフィック（vector graphics）などをXMLに基づいて記述する形式です。公式試験範囲ではSVGの特徴とCanvasとの違いが中心です。ベクター図形は点や線、曲線などの幾何情報を保持するため、拡大縮小に応じて描き直せます。SVGに埋め込まれたラスター画像の解像度が自動的に増すわけではありません。",
+          "scopeDetailIds": [
+            "2.3.2-svg",
+            "2.3.2-compare"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "svg"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "要素",
+            "主な属性・役割"
+          ],
+          "rows": [
+            [
+              "svg",
+              "文書・図形群の表示領域、viewBox"
+            ],
+            [
+              "rect",
+              "x / y / width / height：矩形"
+            ],
+            [
+              "circle",
+              "cx / cy / r：円"
+            ],
+            [
+              "ellipse",
+              "cx / cy / rx / ry：楕円"
+            ],
+            [
+              "line",
+              "x1 / y1 / x2 / y2：線分"
+            ],
+            [
+              "polyline / polygon",
+              "points：折れ線 / 多角形"
+            ],
+            [
+              "path",
+              "d：移動、線、曲線などの命令列"
+            ],
+            [
+              "g",
+              "図形をグループ化"
+            ],
+            [
+              "text",
+              "テキスト"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.3.2-svg"
+          ],
+          "sourceIds": [
+            "svg"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "fillは内部の塗り、strokeは輪郭を表します。CSSでスタイルを適用でき、transformで図形やグループを移動・拡大・回転できます。XMLとして独立文書を記述する場合にはSVG名前空間を指定し、要素や属性の大文字小文字を正しく扱います。",
+          "scopeDetailIds": [
+            "2.3.2-svg"
+          ],
+          "sourceIds": [
+            "svg"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REF-2.3.2-s2",
+      "title": "DOMと名前空間",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "HTML内に直接書いたsvg要素はHTMLパーサーによりSVG名前空間へ配置されます。一方、HTML文書でdocument.createElement('rect')とするだけではSVG要素になりません。document.createElementNS(namespaceURI, qualifiedName)でSVG名前空間の図形要素を作成し、setAttributeとappendで配置します。不正な名前や名前空間の組み合わせではDOMException（InvalidCharacterErrorやNamespaceError）になり得ます。",
+          "scopeDetailIds": [
+            "2.3.2-svg"
+          ],
+          "sourceIds": [
+            "svg",
+            "dom"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "(() => {\n  const ns = 'http://www.w3.org/2000/svg';\n  const svg = document.createElementNS(ns, 'svg');\n  svg.setAttribute('width', '120');\n  svg.setAttribute('height', '60');\n  const rect = document.createElementNS(ns, 'rect');\n  for (const [k,v] of Object.entries({x:10,y:5,width:20,height:15,fill:'red'}))\n    rect.setAttribute(k,String(v));\n  svg.append(rect);\n  document.body.append(svg);\n  console.log(document.createElement('rect').namespaceURI === ns);\n  console.log(rect.namespaceURI === ns, svg.querySelector('rect') === rect);\n  rect.setAttribute('x','30');\n  console.log(rect.x.baseVal.value, rect.getBBox().width);\n  let hits = 0;\n  rect.addEventListener('click', e => {\n    if (e.target === rect) hits++;\n  });\n  rect.dispatchEvent(new MouseEvent('click',{bubbles:true}));\n  console.log(hits);\n  svg.remove();\n})();",
+          "context": "通常のブラウザの独立したHTMLページで、bodyが存在する状態でclassic scriptとして実行します。外部通信は不要です。",
+          "labId": "LAB-21",
+          "scopeDetailIds": [
+            "2.3.2-svg"
+          ],
+          "sourceIds": [
+            "svg",
+            "dom",
+            "bbox"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "出力はfalse、true true、30 20、1です。属性xの更新で図形要素自体は置き換わりません。最後は合成クリックによるイベント処理の確認であり、実際の利用者のクリックやヒットテストではありません。",
+          "scopeDetailIds": [
+            "2.3.2-svg"
+          ],
+          "sourceIds": [
+            "svg",
+            "dom",
+            "bbox"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "同じ文書に直接埋め込んだSVGなら図形をDOMとして選択できます。imgで外部SVGを画像として表示する場合には内部図形を親文書のDOMから直接選択できず、画像としてのスクリプト等にも制限があります。未信頼のSVGをそのままDOMに挿入しないようにします。説明用のtitleやdesc、必要なアクセシブル名・キーボード操作も設計します。",
+          "scopeDetailIds": [
+            "2.3.2-svg"
+          ],
+          "sourceIds": [
+            "svg",
+            "image"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REF-2.3.2-s3",
+      "title": "ユーザー座標と表示領域",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "viewBoxはmin-x、min-y、width、heightの4値で表したユーザー座標領域を、表示領域（viewport）に対応付けます。widthとheightは表示寸法にも関係しますが、viewBoxの幅・高さとは別です。初期座標のXは右、Yは下へ増加します。縦横比が違う場合にはpreserveAspectRatioの設定で余白や切り取り、非等方拡大などが変わります。",
+          "scopeDetailIds": [
+            "2.3.2-svg"
+          ],
+          "sourceIds": [
+            "coords"
+          ]
+        },
+        {
+          "type": "diagram",
+          "text": "viewBox: 0 0 100 50\nユーザー座標の矩形 幅20 高さ10\n                 ↓ 2倍（縦横比が同じ）\nviewport: 200 × 100 CSS px\n表示上の矩形 幅40 高さ20 CSS px",
+          "alt": "100×50ユーザー座標を200×100 CSSピクセルに対応付けると、幅20高さ10の図形は幅40高さ20になります。",
+          "scopeDetailIds": [
+            "2.3.2-svg"
+          ],
+          "sourceIds": [
+            "coords"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "(() => {\n  const ns='http://www.w3.org/2000/svg';\n  const svg=document.createElementNS(ns,'svg');\n  svg.setAttribute('width','200');\n  svg.setAttribute('height','100');\n  svg.setAttribute('viewBox','0 0 100 50');\n  const r=document.createElementNS(ns,'rect');\n  for(const [k,v] of Object.entries({x:5,y:5,width:20,height:10}))\n    r.setAttribute(k,String(v));\n  svg.append(r);\n  document.body.append(svg);\n  console.log(r.getBBox().width,r.getBoundingClientRect().width);\n  svg.setAttribute('width','100');\n  svg.setAttribute('height','50');\n  console.log(r.getBBox().width,r.getBoundingClientRect().width);\n  svg.remove();\n})();",
+          "context": "通常のブラウザの独立したHTMLページで、bodyが存在する状態でclassic scriptとして実行します。外部通信は不要です。",
+          "labId": "LAB-21",
+          "scopeDetailIds": [
+            "2.3.2-svg"
+          ],
+          "sourceIds": [
+            "coords",
+            "bbox"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "出力は20 40、20 20です。getBBox()は図形のユーザー座標での外接矩形を返し、getBoundingClientRect()はビューポートに相対的なCSSピクセルの外接矩形を返します。この例ではstrokeとCSS変換を指定せず、縦横比が同じです。回転・拡大変換、枠線、非表示等の条件が変われば単純な倍率計算だけでは足りません。",
+          "scopeDetailIds": [
+            "2.3.2-svg"
+          ],
+          "sourceIds": [
+            "coords",
+            "bbox"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REF-2.3.2-s4",
+      "title": "Canvasとの違いを描画更新で考える",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "比較項目",
+            "SVG",
+            "Canvas 2D"
+          ],
+          "rows": [
+            [
+              "保持するもの",
+              "図形要素・属性",
+              "描画結果のビットマップ"
+            ],
+            [
+              "図形の移動",
+              "DOMや属性を更新",
+              "旧位置を消して新位置を描く等"
+            ],
+            [
+              "拡大縮小",
+              "幾何情報から再描画",
+              "既存画素の拡大では粗くなる場合がある。再描画は可能"
+            ],
+            [
+              "イベント",
+              "個別図形にリスナーを登録できる",
+              "canvas要素で受け、対象を座標等で判定する"
+            ],
+            [
+              "用途例",
+              "アイコン、少数の対話的図形",
+              "画素加工、多数の図形の頻繁な更新"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.3.2-compare"
+          ],
+          "sourceIds": [
+            "svg",
+            "canvas"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "(() => {\n  const canvas=document.createElement('canvas');\n  canvas.width=40; canvas.height=20;\n  document.body.append(canvas);\n  const ctx=canvas.getContext('2d');\n  ctx.fillStyle='red';\n  ctx.fillRect(0,0,10,10);\n  ctx.fillRect(20,0,10,10);\n  const alpha=x=>ctx.getImageData(x,5,1,1).data[3];\n  console.log(alpha(5),alpha(25));\n  ctx.clearRect(0,0,10,10);\n  console.log(alpha(5),alpha(25));\n  console.log(canvas.querySelectorAll('rect').length);\n  canvas.remove();\n})();",
+          "context": "通常のブラウザの独立したHTMLページで、bodyが存在する状態でclassic scriptとして実行します。外部通信は不要です。",
+          "labId": "LAB-21",
+          "scopeDetailIds": [
+            "2.3.2-compare"
+          ],
+          "sourceIds": [
+            "canvas"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "出力は255 255、0 255、0です。新しい位置に描画しただけでは旧位置の画素は残ります。clearRectでその領域の画素を透明にするまで古い描画が見えます。また、fillRectはDOMのrect要素を作りません。これはSVGの属性変更とは異なる更新の仕組みです。",
+          "scopeDetailIds": [
+            "2.3.2-compare"
+          ],
+          "sourceIds": [
+            "canvas"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Canvasもアプリケーション側に図形データを保存して再描画できます。SVGも最終的には画面の画素として表示されます。どちらが高速かは図形数、更新頻度、解像度、処理内容、実装などに依存し、常に一方が優位とは限りません。用途に合わせて選択します。",
+          "scopeDetailIds": [
+            "2.3.2-compare"
+          ],
+          "sourceIds": [
+            "svg",
+            "canvas"
+          ]
+        },
+        {
+          "type": "labLink",
+          "labId": "LAB-21",
+          "text": "LAB-21：SVGの図形移動・表示倍率を変えて確かめる"
+        }
+      ]
+    }
+  ]
+}
