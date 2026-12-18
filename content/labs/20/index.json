@@ -1,0 +1,189 @@
+{
+  "id": "LAB-20",
+  "kind": "lab",
+  "title": "Canvas 2D 画像・変換・状態",
+  "status": "verified",
+  "scope": [
+    "2.3.1"
+  ],
+  "prerequisites": [
+    "DAY-20"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "canvas",
+      "title": "WHATWG HTML — The canvas element",
+      "url": "https://html.spec.whatwg.org/multipage/canvas.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "mdn",
+      "title": "MDN — CanvasRenderingContext2D",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "cors-image",
+      "title": "MDN — Use cross-origin images in a canvas",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/How_to/CORS_enabled_image",
+      "checked": "2026-12-18"
+    }
+  ],
+  "examples": [
+    {
+      "id": "LAB-20-state",
+      "title": "clipとsave/restore",
+      "mode": "iframe",
+      "source": {
+        "html": "state.html",
+        "js": "state.js"
+      },
+      "context": "隔離iframe内のclassic script（strict mode）。220×100の透過可能なCanvasを使用します。市松模様はCSS背景です。描き直すたびに幅属性を再設定して描画状態・パス・画素を初期化します。",
+      "requirements": [
+        "初期状態で、左のクリップ内、クリップ外、右の矩形の画素を予測します。",
+        "restoreするのチェックを外して描き直し、右の矩形の有無を確認します。",
+        "restoreしても左の画素とパス内判定が残ることを確認します。"
+      ],
+      "reset": "初期化して実行すると、新しいiframe・描画面・入力・ログに戻ります。",
+      "sourceRefs": [
+        "canvas",
+        "official-v25"
+      ],
+      "expected": {
+        "logLines": [
+          "log: \"state\" true 255 0 255 true"
+        ],
+        "reason": "restoreはクリッピング領域とfillStyleを復元しますが、描画済み画素と現在のパスは復元しません。",
+        "alternatives": {
+          "withoutRestore": [
+            "log: \"state\" false 255 0 0 true"
+          ]
+        }
+      },
+      "test": {
+        "method": "Chromiumの隔離iframe内で実操作、ログ、RGBA、初期化を検証。Nodeで固定ソース契約と構文を検証。",
+        "status": "passed",
+        "evidence": "tests/lab-20.test.mjs と tests/browser/lab-20.spec.mjs の成功をマージ条件とする。"
+      }
+    },
+    {
+      "id": "LAB-20-transform",
+      "title": "変換の呼出し順と座標",
+      "mode": "iframe",
+      "source": {
+        "html": "transform.html",
+        "js": "transform.js"
+      },
+      "context": "隔離iframe内のclassic script（strict mode）。220×100の透過可能なCanvasを使用します。市松模様はCSS背景です。描き直すたびに幅属性を再設定して描画状態・パス・画素を初期化します。",
+      "requirements": [
+        "translate → scaleで矩形左上を計算します。",
+        "順序をscale → translateに変えて描き直し、位置の変化を確認します。",
+        "setTransformで変換を初期化しても、描画済み矩形の位置は変わらないことを確認します。"
+      ],
+      "reset": "初期化して実行すると、新しいiframe・描画面・入力・ログに戻ります。",
+      "sourceRefs": [
+        "canvas",
+        "official-v25"
+      ],
+      "expected": {
+        "logLines": [
+          "log: \"transform\" \"ts\" 60 30 255 0"
+        ],
+        "reason": "T×SとS×Tでは平行移動成分に拡大率が作用するかどうかが異なります。setTransformは以後の描画状態を置換し、過去の画素を移動しません。",
+        "alternatives": {
+          "reverse": [
+            "log: \"transform\" \"st\" 100 40 0 255"
+          ]
+        }
+      },
+      "test": {
+        "method": "Chromiumの隔離iframe内で実操作、ログ、RGBA、初期化を検証。Nodeで固定ソース契約と構文を検証。",
+        "status": "passed",
+        "evidence": "tests/lab-20.test.mjs と tests/browser/lab-20.spec.mjs の成功をマージ条件とする。"
+      }
+    },
+    {
+      "id": "LAB-20-composite",
+      "title": "重なりを合成する",
+      "mode": "iframe",
+      "source": {
+        "html": "composite.html",
+        "js": "composite.js"
+      },
+      "context": "隔離iframe内のclassic script（strict mode）。220×100の透過可能なCanvasを使用します。市松模様はCSS背景です。描き直すたびに幅属性を再設定して描画状態・パス・画素を初期化します。",
+      "requirements": [
+        "source-overで重なりの色を予測します。",
+        "destination-overに変え、新しい青が赤の背後になることを確認します。",
+        "destination-outに変え、重なりのアルファ値と青だけの領域を確認します。"
+      ],
+      "reset": "初期化して実行すると、新しいiframe・描画面・入力・ログに戻ります。",
+      "sourceRefs": [
+        "canvas",
+        "official-v25"
+      ],
+      "expected": {
+        "logLines": [
+          "log: \"composite\" \"source-over\" 0 255 255 255 255"
+        ],
+        "reason": "source-overは新しい図形が手前、destination-overは既存の図形が手前です。destination-outは新しい図形の不透明部分と重なる既存画素を消し、青い図形そのものは描画しません。",
+        "alternatives": {
+          "behind": [
+            "log: \"composite\" \"destination-over\" 255 0 255 255 255"
+          ],
+          "erase": [
+            "log: \"composite\" \"destination-out\" 0 0 0 255 0"
+          ]
+        }
+      },
+      "test": {
+        "method": "Chromiumの隔離iframe内で実操作、ログ、RGBA、初期化を検証。Nodeで固定ソース契約と構文を検証。",
+        "status": "passed",
+        "evidence": "tests/lab-20.test.mjs と tests/browser/lab-20.spec.mjs の成功をマージ条件とする。"
+      }
+    },
+    {
+      "id": "LAB-20-pixels",
+      "title": "画像切り出しと画素の直接書込み",
+      "mode": "iframe",
+      "source": {
+        "html": "pixels.html",
+        "js": "pixels.js"
+      },
+      "context": "隔離iframe内のclassic script（strict mode）。220×100の透過可能なCanvasを使用します。市松模様はCSS背景です。描き直すたびに幅属性を再設定して描画状態・パス・画素を初期化します。元画像は同じiframe内で生成し、外部通信は行いません。CORS許可・拒否とSecurityErrorはDAY-20の別の2オリジン実ブラウザ検証（tests/browser/day-20.spec.mjs）で確認済みです。このiframeではCORS通信を再現しません。",
+      "requirements": [
+        "元画像の左側を切り出すと、左の矩形は何色になるか予測します。",
+        "青を選択し、切り出し開始座標だけの変更を確認します。",
+        "globalAlpha=0・translate・clipを設定しても、putImageDataは指定したビットマップ座標へ書き込むことを確認します。",
+        "別オリジン画像の読取り制約についてはDAY-20のCORS節と、その2オリジン実ブラウザテストを確認します。"
+      ],
+      "reset": "初期化して実行すると、新しいiframe・描画面・入力・ログに戻ります。",
+      "sourceRefs": [
+        "canvas",
+        "official-v25",
+        "cors-image"
+      ],
+      "expected": {
+        "logLines": [
+          "log: \"pixels\" 0 255 0 128 0"
+        ],
+        "reason": "drawImageのsxは元画像の切り出し位置です。putImageDataは変換、透明度、クリッピングの影響を受けずに画素を直接書き込みます。",
+        "alternatives": {
+          "blue": [
+            "log: \"pixels\" 2 0 255 128 0"
+          ]
+        }
+      },
+      "test": {
+        "method": "Chromiumの隔離iframe内で実操作、ログ、RGBA、初期化を検証。Nodeで固定ソース契約と構文を検証。",
+        "status": "passed",
+        "evidence": "tests/lab-20.test.mjs と tests/browser/lab-20.spec.mjs の成功をマージ条件とする。"
+      }
+    }
+  ]
+}
