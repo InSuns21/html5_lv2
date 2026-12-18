@@ -1,0 +1,396 @@
+{
+  "id": "REF-2.6.3",
+  "kind": "reference",
+  "title": "Server-Sent Events（SSE）",
+  "status": "verified",
+  "scope": [
+    "2.6.3"
+  ],
+  "prerequisites": [
+    "DAY-29"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "html",
+      "title": "WHATWG HTML — Server-sent events",
+      "url": "https://html.spec.whatwg.org/multipage/server-sent-events.html",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "mdn",
+      "title": "MDN — EventSource",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/EventSource",
+      "checked": "2026-12-19"
+    }
+  ],
+  "sections": [
+    {
+      "id": "REF-2.6.3-s1",
+      "title": "接続と状態を理解する",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Server-Sent Events（SSE）は、ブラウザがHTTP要求を開始し、その応答を通してサーバーから更新通知を継続的に受け取る仕組みです。進捗表示や通知に向きます。試験では接続、イベント、データ形式、切断時の挙動を理解します。",
+          "scopeDetailIds": [
+            "2.6.3-connection",
+            "2.6.3-format"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "API",
+            "入力・戻り値・役割"
+          ],
+          "rows": [
+            [
+              "new EventSource(url, options?)",
+              "URL文字列と任意のオプションから接続を開始し、EventSourceを返します。不正なURLはSyntaxError DOMExceptionになります"
+            ],
+            [
+              "url",
+              "解決済みのURL文字列（読み取り専用）"
+            ],
+            [
+              "withCredentials",
+              "資格情報を含めるオプションの値（boolean、既定false）"
+            ],
+            [
+              "readyState",
+              "現在の接続状態（数値、読み取り専用）"
+            ],
+            [
+              "close()",
+              "引数なし、戻り値undefined。要求を中断してCLOSEDにします"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.6.3-connection"
+          ],
+          "sourceIds": [
+            "html",
+            "mdn"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "定数",
+            "値",
+            "状態"
+          ],
+          "rows": [
+            [
+              "CONNECTING",
+              "0",
+              "接続開始または再接続待機中"
+            ],
+            [
+              "OPEN",
+              "1",
+              "ストリーム接続確立"
+            ],
+            [
+              "CLOSED",
+              "2",
+              "停止または回復不能な失敗"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.6.3-connection"
+          ],
+          "sourceIds": [
+            "html",
+            "mdn"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "EventSourceは送信用のsend()を持ちません。クライアントからの更新は別のHTTP要求を使います。別オリジンではCORSの許可が必要です。withCredentials: trueで資格情報を含める場合はサーバー側の資格情報付きCORSの条件も満たします。同一オリジンのCookieが既定で送られないという意味ではありません。",
+          "scopeDetailIds": [
+            "2.6.3-connection"
+          ],
+          "sourceIds": [
+            "html"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REF-2.6.3-s2",
+      "title": "イベントとUTF-8の応答形式",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "イベント",
+            "発生条件・受け取る値"
+          ],
+          "rows": [
+            [
+              "open / onopen",
+              "接続確立時。通常のEvent"
+            ],
+            [
+              "message / onmessage",
+              "既定のイベント。MessageEventのdata、lastEventId、originを参照"
+            ],
+            [
+              "error / onerror",
+              "接続の失敗や再接続開始。readyStateで状態を判断"
+            ],
+            [
+              "addEventListener('progress', fn)",
+              "event: progressで指定された名前付きイベントを受信"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.6.3-connection",
+            "2.6.3-format"
+          ],
+          "sourceIds": [
+            "html",
+            "mdn"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "正常なストリームの応答はHTTP 200、MIME型はtext/event-stream、本文はUTF-8です。HTTPのチャンクやTCPパケットではなく、空行がイベントの区切りです。",
+          "scopeDetailIds": [
+            "2.6.3-format"
+          ],
+          "sourceIds": [
+            "html"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "フィールド",
+            "意味"
+          ],
+          "rows": [
+            [
+              "data",
+              "受信データ。複数行は改行で連結され、MessageEvent.dataは文字列"
+            ],
+            [
+              "event",
+              "イベント名。省略・空ならmessage"
+            ],
+            [
+              "id",
+              "最後のイベントIDを更新。省略時は継承し、空ならリセット"
+            ],
+            [
+              "retry",
+              "ASCII数字のみの値を再接続時間（ms）として解釈"
+            ],
+            [
+              ": から始まる行",
+              "コメント。イベントを生成しません"
+            ],
+            [
+              "その他",
+              "未知のフィールドは無視します"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.6.3-format"
+          ],
+          "sourceIds": [
+            "html",
+            "mdn"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "空行のないまま応答が終わった未完成のイベントは配送されません。dataフィールドがないブロックと、空のdata: を含むブロックを区別します。JSON形式のデータを使う場合はJSON.parse()が必要で、解析失敗も処理します。",
+          "scopeDetailIds": [
+            "2.6.3-format"
+          ],
+          "sourceIds": [
+            "html"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REF-2.6.3-s3",
+      "title": "固定サーバーでイベントの境界を確認する",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "LAB-29の専用ローカルサーバーの /format は、複数行・名前付きイベント・IDリセット・未完成イベントを含む固定応答を返します。公開Pages自体がSSEサーバーを提供するわけではありません。",
+          "scopeDetailIds": [
+            "2.6.3-format"
+          ],
+          "sourceIds": [
+            "html"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "(() => {\n  const source = new EventSource('/format');\n  console.log('start', source.readyState);\n  source.onopen = () => console.log('open', source.readyState);\n  const receive = e => console.log(e.type, e.lastEventId, e.data);\n  source.onmessage = receive;\n  source.addEventListener('progress', receive);\n  source.onerror = () => {\n    console.log('error', source.readyState);\n    source.close();\n    console.log('closed', source.readyState);\n  };\n})();",
+          "context": "LAB-29の専用ローカルページを開き、その開発者ツールでclassic scriptとして実行します。接続先は同一オリジンの /format です。固定サーバーが応答を終了するとerrorを受け、ここでは意図的にclose()します。",
+          "labId": "LAB-29",
+          "scopeDetailIds": [
+            "2.6.3-connection",
+            "2.6.3-format"
+          ],
+          "sourceIds": [
+            "html"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "ログ",
+            "意味"
+          ],
+          "rows": [
+            [
+              "start 0 → open 1",
+              "接続開始と確立"
+            ],
+            [
+              "message / 7 / 地図\\n更新",
+              "2行のdataを連結（実際は改行）"
+            ],
+            [
+              "progress / 7 / 42",
+              "名前付きイベント、ID継承"
+            ],
+            [
+              "message / 空文字 / reset",
+              "IDを空にリセット"
+            ],
+            [
+              "error 0 → closed 2",
+              "応答終了後の再接続状態から明示停止"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.6.3-connection",
+            "2.6.3-format"
+          ],
+          "sourceIds": [
+            "html",
+            "mdn"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "最後のunfinishedは配送されません。errorは常に致命的な失敗とは限らず、この例では再接続を試みる状態です。",
+          "scopeDetailIds": [
+            "2.6.3-connection",
+            "2.6.3-format"
+          ],
+          "sourceIds": [
+            "html"
+          ]
+        },
+        {
+          "type": "labLink",
+          "labId": "LAB-29",
+          "text": "LAB-29：実際のイベント形式・自動再接続・停止を確認"
+        }
+      ]
+    },
+    {
+      "id": "REF-2.6.3-s4",
+      "title": "再接続と通信方式の選択",
+      "blocks": [
+        {
+          "type": "diagram",
+          "text": "CONNECTING (0) ──接続成功──→ OPEN (1)\n       ↑                         │\n       └── 応答終了・再接続 ─────┘\n       └── close()・回復不能な失敗 → CLOSED (2)",
+          "alt": "接続成功でOPEN、再接続処理でCONNECTING、明示終了や回復不能な失敗でCLOSEDに遷移します。",
+          "scopeDetailIds": [
+            "2.6.3-connection",
+            "2.6.3-format"
+          ],
+          "sourceIds": [
+            "html"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "接続の終了後、ブラウザは再接続を試みることがあります。最後のイベントIDが空でなければLast-Event-ID要求ヘッダーに入ります。サーバーが履歴を保持して再送範囲を決める必要があり、自動再接続だけで欠落や重複は防げません。retryの値は待機時間の基準であり、追加の遅延もあり得ます。",
+          "scopeDetailIds": [
+            "2.6.3-connection",
+            "2.6.3-format"
+          ],
+          "sourceIds": [
+            "html"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "HTTP 204は再接続の停止を指示します。HTTP 200でもMIME型が不適切なら接続に失敗します。停止時はclose()を明示し、画面を離れる場合にも不要な接続を解放します。",
+          "scopeDetailIds": [
+            "2.6.3-connection",
+            "2.6.3-format"
+          ],
+          "sourceIds": [
+            "html"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "方式",
+            "向いている用途",
+            "注意点"
+          ],
+          "rows": [
+            [
+              "SSE",
+              "一方向の継続的な通知",
+              "テキスト、再接続、別途送信要求"
+            ],
+            [
+              "WebSocket",
+              "頻繁な双方向通信",
+              "接続維持・再接続をアプリで設計"
+            ],
+            [
+              "XHR",
+              "HTTP要求と応答",
+              "ストリーミングやポーリングも可能ですがSSEのイベント解析は自動ではありません"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.6.3-connection",
+            "2.6.3-format"
+          ],
+          "sourceIds": [
+            "html",
+            "mdn"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "サーバーのバッファリングや中間プロキシ、接続数制限は実運用に影響します。受信文字列を未検証のままinnerHTMLへ渡さず、用途に応じてtextContentなどを使用します。",
+          "scopeDetailIds": [
+            "2.6.3-connection",
+            "2.6.3-format"
+          ],
+          "sourceIds": [
+            "html"
+          ]
+        }
+      ]
+    }
+  ]
+}
