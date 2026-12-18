@@ -1,0 +1,410 @@
+{
+  "id": "DAY-26",
+  "kind": "lesson",
+  "title": "ArrayBuffer・TypedArray・DataView",
+  "status": "verified",
+  "scope": [
+    "2.5.4"
+  ],
+  "prerequisites": [
+    "DAY-02",
+    "DAY-25"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "ecma-structured",
+      "title": "ECMA-262 — Structured Data",
+      "url": "https://tc39.es/ecma262/2026/multipage/structured-data.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "ecma-indexed",
+      "title": "ECMA-262 — Indexed Collections",
+      "url": "https://tc39.es/ecma262/2026/multipage/indexed-collections.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "file-api",
+      "title": "W3C — File API",
+      "url": "https://w3c.github.io/FileAPI/",
+      "checked": "2026-12-18"
+    }
+  ],
+  "sections": [
+    {
+      "id": "DAY-26-s1",
+      "title": "バイト列と数値を区別する",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "ArrayBufferはバイト列の記憶領域を表すオブジェクトです。通常の配列のように添字で各要素を読み書きするのではなく、TypedArrayまたはDataViewというビューを作成してアクセスします。ビューはバッファの全部または一部を特定の形式で解釈するための窓口です。",
+          "scopeDetailIds": [
+            "2.5.4-views"
+          ],
+          "sourceIds": [
+            "ecma-structured",
+            "ecma-indexed"
+          ]
+        },
+        {
+          "type": "diagram",
+          "text": "ArrayBuffer (8 bytes)\noffset    0  1  2  3  4  5  6  7\n         [ ][ ][ ][ ][ ][ ][ ][ ]\nUint8Array     └─1 byte/要素─┘\nUint16Array   └─2 bytes/要素─┘\nDataView      任意のバイト位置から読み書き",
+          "alt": "8バイトの同じバッファに対し、型付き配列とDataViewで異なる解釈を行います。",
+          "scopeDetailIds": [
+            "2.5.4-views"
+          ],
+          "sourceIds": [
+            "ecma-structured",
+            "ecma-indexed"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "対象",
+            "長さ・アクセス"
+          ],
+          "rows": [
+            [
+              "ArrayBuffer",
+              "byteLengthは全体のバイト数。直接の添字アクセスはしない"
+            ],
+            [
+              "TypedArray",
+              "lengthは要素数、byteLengthはビューのバイト数、byteOffsetは先頭のバイト位置"
+            ],
+            [
+              "DataView",
+              "byteLengthとbyteOffsetを持ち、getUint16などのメソッドでアクセス"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.5.4-views"
+          ],
+          "sourceIds": [
+            "ecma-structured",
+            "ecma-indexed"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "(() => {\n  const buffer = new ArrayBuffer(8);\n  const bytes = new Uint8Array(buffer);\n  const words = new Uint16Array(buffer, 2, 2);\n  const view = new DataView(buffer, 1, 4);\n  console.log(buffer.byteLength);\n  console.log(bytes.length, bytes.byteLength);\n  console.log(words.length, words.byteLength, words.byteOffset);\n  console.log(words.BYTES_PER_ELEMENT, words.buffer === buffer);\n  console.log(view.byteOffset, view.byteLength);\n})();",
+          "context": "ブラウザのclassic scriptとして、独立した実行環境で実行します。",
+          "labId": "LAB-26",
+          "scopeDetailIds": [
+            "2.5.4-views"
+          ],
+          "sourceIds": [
+            "ecma-structured",
+            "ecma-indexed"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "出力は8、8 8、2 4 2、2 true、1 4です。Uint16Arrayの第2引数はバイト位置、第3引数は要素数であり、DataViewの第3引数はバイト数です。固定長のバッファでは、ビューの範囲がバッファを越える指定はできません。",
+          "scopeDetailIds": [
+            "2.5.4-views"
+          ],
+          "sourceIds": [
+            "ecma-structured",
+            "ecma-indexed"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-26-s2",
+      "title": "同じバッファを共有するかコピーするか",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "既存のArrayBufferを引数にしてTypedArrayを生成すると、そのバッファを共有します。subarray()も同じバッファの部分ビューを作ります。通常のTypedArrayのslice()やnew Uint8Array(既存のTypedArray)は、要素を新しい領域にコピーします。共有ビューの変更は他の共有ビューから観察できます。",
+          "scopeDetailIds": [
+            "2.5.4-views"
+          ],
+          "sourceIds": [
+            "ecma-structured",
+            "ecma-indexed"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "(() => {\n  const bytes = new Uint8Array([10, 20, 30, 40]);\n  const shared = bytes.subarray(1, 3);\n  const copied = bytes.slice(1, 3);\n  const another = new Uint8Array(bytes);\n  shared[0] = 99;\n  copied[1] = 77;\n  console.log(bytes.join(','));\n  console.log(shared.join(','), shared.buffer === bytes.buffer);\n  console.log(copied.join(','), copied.buffer === bytes.buffer);\n  console.log(another.join(','));\n})();",
+          "context": "ブラウザのclassic scriptとして、独立した実行環境で実行します。",
+          "labId": "LAB-26",
+          "scopeDetailIds": [
+            "2.5.4-views"
+          ],
+          "sourceIds": [
+            "ecma-structured",
+            "ecma-indexed"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "10,99,30,40、99,30 true、20,77 false、10,20,30,40と出力します。subarrayの添字は元の配列の要素位置を基準とし、終端は含みません。slice()の結果は元のバッファから独立しています。",
+          "scopeDetailIds": [
+            "2.5.4-views"
+          ],
+          "sourceIds": [
+            "ecma-structured",
+            "ecma-indexed"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "この講義は通常の固定長ArrayBufferと標準のTypedArrayを対象とします。Resizable ArrayBuffer、SharedArrayBuffer、転送によるdetachmentなどには別途条件があります。",
+          "scopeDetailIds": [
+            "2.5.4-views"
+          ],
+          "sourceIds": [
+            "ecma-structured",
+            "ecma-indexed"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-26-s3",
+      "title": "型付き配列の要素型と変換",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "型",
+            "1要素のバイト数",
+            "特徴"
+          ],
+          "rows": [
+            [
+              "Int8Array / Uint8Array",
+              "1",
+              "符号付き・符号なし整数"
+            ],
+            [
+              "Uint8ClampedArray",
+              "1",
+              "0〜255に収める。画像の色成分など"
+            ],
+            [
+              "Int16Array / Uint16Array",
+              "2",
+              "16ビット整数"
+            ],
+            [
+              "Int32Array / Uint32Array",
+              "4",
+              "32ビット整数"
+            ],
+            [
+              "Float32Array / Float64Array",
+              "4 / 8",
+              "浮動小数点数"
+            ],
+            [
+              "BigInt64Array / BigUint64Array",
+              "8",
+              "BigIntを格納"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.5.4-views"
+          ],
+          "sourceIds": [
+            "ecma-structured",
+            "ecma-indexed"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "整数型のTypedArrayにNumberを代入すると、各型の変換規則が適用されます。通常の8ビット整数型では小数部を切り捨てた後に256を法とする変換を行います。Uint8ClampedArrayは範囲外を端の値に制限し、範囲内の小数は最も近い整数へ丸めます。ちょうど中間なら偶数側になります。",
+          "scopeDetailIds": [
+            "2.5.4-views"
+          ],
+          "sourceIds": [
+            "ecma-structured",
+            "ecma-indexed"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "(() => {\n  const input = [-1, 256, 257, 2.5, 3.5];\n  console.log(new Uint8Array(input).join(','));\n  console.log(new Uint8ClampedArray(input).join(','));\n  console.log(new Int8Array([127, 128, 255]).join(','));\n  const a = new Uint16Array(3);\n  a.set([100, 200], 1);\n  console.log(a.join(','));\n})();",
+          "context": "ブラウザのclassic scriptとして、独立した実行環境で実行します。",
+          "labId": "LAB-26",
+          "scopeDetailIds": [
+            "2.5.4-views"
+          ],
+          "sourceIds": [
+            "ecma-structured",
+            "ecma-indexed"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "255,0,1,2,3、0,255,255,2,4、127,-128,-1、0,100,200と出力します。set()の第2引数は要素位置です。通常の整数型とclamped型では同じ入力でも結果が異なります。浮動小数点数にも型ごとの精度の制約があります。",
+          "scopeDetailIds": [
+            "2.5.4-views"
+          ],
+          "sourceIds": [
+            "ecma-structured",
+            "ecma-indexed"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-26-s4",
+      "title": "DataViewでバイト順を指定する",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "複数バイトで表す数値は、上位バイトを先に置くビッグエンディアンと、下位バイトを先に置くリトルエンディアンで解釈が変わります。TypedArrayの多バイト要素は実装のバイト順で扱われるため、外部フォーマットの指定に合わせるならDataViewが便利です。",
+          "scopeDetailIds": [
+            "2.5.4-endian",
+            "2.5.4-views"
+          ],
+          "sourceIds": [
+            "ecma-structured",
+            "ecma-indexed"
+          ]
+        },
+        {
+          "type": "diagram",
+          "text": "同じ2バイト: [0x01] [0x02]\nビッグ:   1 × 256 + 2 = 258\nリトル:   2 × 256 + 1 = 513",
+          "alt": "同じ2バイトをビッグエンディアンとリトルエンディアンで読み取った結果です。",
+          "scopeDetailIds": [
+            "2.5.4-endian"
+          ],
+          "sourceIds": [
+            "ecma-structured",
+            "ecma-indexed"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "(() => {\n  const bytes = new Uint8Array([1, 2, 0, 0]);\n  const view = new DataView(bytes.buffer);\n  console.log(view.getUint16(0), view.getUint16(0, true));\n  view.setUint16(1, 0x1234, false);\n  console.log(bytes.join(','));\n  view.setUint16(1, 0x1234, true);\n  console.log(bytes.join(','));\n  try { view.getUint16(3); } catch (e) { console.log(e.name); }\n  try { new Uint16Array(bytes.buffer, 1, 1); } catch (e) { console.log(e.name); }\n})();",
+          "context": "ブラウザのclassic scriptとして、独立した実行環境で実行します。",
+          "labId": "LAB-26",
+          "scopeDetailIds": [
+            "2.5.4-endian",
+            "2.5.4-views"
+          ],
+          "sourceIds": [
+            "ecma-structured",
+            "ecma-indexed"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "258 513、1,18,52,0、1,52,18,0、RangeError、RangeErrorと出力します。DataViewのオフセットはバイト単位で、複数バイト型の読み書きはlittleEndianにtrueを指定すればリトル、falseまたは省略ならビッグです。DataViewでは1のような非整列位置でも2バイトを読み書きできますが、Uint16Arrayの開始位置は2の倍数である必要があります。ビューの範囲を超える読み書きはRangeErrorです。",
+          "scopeDetailIds": [
+            "2.5.4-endian",
+            "2.5.4-views"
+          ],
+          "sourceIds": [
+            "ecma-structured",
+            "ecma-indexed"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-26-s5",
+      "title": "バイナリをBlobとして保持しURLを解放する",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Blobは不変のバイト列を表します。TypedArrayを材料としてBlobを生成すると、その時点で指定されたビューが表す範囲のバイト列がコピーされます。後から元のTypedArrayを変更しても、既存のBlobの内容は変化しません。Blob.arrayBuffer()は非同期にArrayBufferを取得します。",
+          "scopeDetailIds": [
+            "2.5.4-blob-url"
+          ],
+          "sourceIds": [
+            "file-api"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "(async () => {\n  const bytes = new Uint8Array([65, 66, 67]);\n  const blob = new Blob([bytes.subarray(1)], {type: 'text/plain'});\n  bytes[1] = 90;\n  console.log(blob.size, blob.type);\n  console.log(await blob.text(), bytes.join(','));\n  console.log(new Uint8Array(await blob.arrayBuffer()).join(','));\n})();",
+          "context": "ブラウザのclassic scriptとして、独立した実行環境で実行します。",
+          "labId": "LAB-26",
+          "scopeDetailIds": [
+            "2.5.4-blob-url",
+            "2.5.4-views"
+          ],
+          "sourceIds": [
+            "file-api"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "2 text/plain、BC 65,90,67、66,67と出力します。Blobは元の配列の変更に追従しません。",
+          "scopeDetailIds": [
+            "2.5.4-blob-url"
+          ],
+          "sourceIds": [
+            "file-api"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "URL.createObjectURL(blob)はBlobを参照するためのblob: URLを作成します。画像表示やダウンロード用リンクなどに利用できます。URL文字列にデータそのものが含まれるdata: URLとは異なります。生成したURLが不要になったらURL.revokeObjectURL(url)で参照を解除します。",
+          "scopeDetailIds": [
+            "2.5.4-blob-url"
+          ],
+          "sourceIds": [
+            "file-api"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "(async () => {\n  const blob = new Blob(['AB'], {type: 'text/plain'});\n  const url = URL.createObjectURL(blob);\n  try {\n    console.log(url.startsWith('blob:'));\n    console.log(await (await fetch(url)).text());\n  } finally {\n    URL.revokeObjectURL(url);\n  }\n  try { await fetch(url); } catch (e) { console.log(e.name); }\n  console.log(await blob.text());\n})();",
+          "context": "通常のブラウザページで実行します。外部サーバーには通信しません。fetchを禁止する隔離iframeやCSP環境では実行しないでください。",
+          "labId": "LAB-26",
+          "scopeDetailIds": [
+            "2.5.4-blob-url"
+          ],
+          "sourceIds": [
+            "file-api"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "通常のChromiumではtrue、AB、TypeError、ABと出力します。URLを解除した後の新しい取得は失敗しますが、Blob本体は引き続き利用できます。画像などがURLを必要としている間は解除せず、使用が終わった時点で解放します。生成されるURLの具体的な文字列を前提にしないでください。",
+          "scopeDetailIds": [
+            "2.5.4-blob-url"
+          ],
+          "sourceIds": [
+            "file-api"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "試験では、バッファの実体とビュー、要素数とバイト数、共有とコピー、DataViewのバイト順、BlobとBlob URLの違いを区別して判断します。",
+          "scopeDetailIds": [
+            "2.5.4-views",
+            "2.5.4-endian",
+            "2.5.4-blob-url"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma-structured",
+            "ecma-indexed",
+            "file-api"
+          ]
+        }
+      ]
+    }
+  ]
+}
