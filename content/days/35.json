@@ -1,0 +1,411 @@
+{
+  "id": "DAY-35",
+  "kind": "lesson",
+  "title": "TLS・Mixed Content・Secure Contexts",
+  "status": "verified",
+  "scope": [
+    "2.9.2"
+  ],
+  "prerequisites": [
+    "DAY-34"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "tls",
+      "title": "IETF RFC 9846 — TLS 1.3 (2026)",
+      "url": "https://www.rfc-editor.org/info/rfc9846/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "mixed",
+      "title": "W3C Mixed Content — Editor's Draft",
+      "url": "https://w3c.github.io/webappsec-mixed-content/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "secure",
+      "title": "W3C Secure Contexts — Editor's Draft",
+      "url": "https://w3c.github.io/webappsec-secure-contexts/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "crypto",
+      "title": "W3C Web Cryptography API Level 2 — Editor's Draft",
+      "url": "https://w3c.github.io/webcrypto/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "geo",
+      "title": "W3C Geolocation — Candidate Recommendation Draft",
+      "url": "https://www.w3.org/TR/geolocation/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "mdn",
+      "title": "MDN — Mixed content",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Mixed_content",
+      "checked": "2026-12-18"
+    }
+  ],
+  "sections": [
+    {
+      "id": "DAY-35-s1",
+      "title": "HTTPSが保護するものと保護しないもの",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "中心の問いは、HTTPSで開いたページであっても、なぜ別のHTTP資源が使えなかったり、あるAPIが利用できなかったりするのか、です。公式2.9.2は知識問題（重要度4）で、SSL/TLSの有無によるブラウザの挙動、Mixed Content、Secure Contextsを扱います。まず通信経路の保護とブラウザのAPI制約を分けます。",
+          "scopeDetailIds": [
+            "2.9.2-mixed",
+            "2.9.2-secure"
+          ],
+          "sourceIds": [
+            "official-v25"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "HTTPSはHTTPをTLSで保護して通信する方式です。TLSは通信内容の機密性・完全性、相手の認証を提供するためのプロトコルです。SSLは歴史的な先行プロトコルで、現在のHTTPSではTLSを使用します。TLS 1.3の仕様RFC 8446は2026年7月のRFC 9846に置き換わりました。試験のSSLという表記を、旧SSLの有効化指示と解釈してはいけません。",
+          "scopeDetailIds": [
+            "2.9.2-mixed"
+          ],
+          "sourceIds": [
+            "tls",
+            "official-v25"
+          ]
+        },
+        {
+          "type": "diagram",
+          "text": "ブラウザ ── TLSによる認証・鍵合意 ── サーバー\nブラウザ ══ 保護されたHTTP通信 ══ サーバー\n    └─ ページ内のスクリプトや外部資源にも別途ポリシーが適用",
+          "alt": "TLSで通信を保護した後も、ブラウザは資源の読み込みやAPIの制約を判定します。",
+          "scopeDetailIds": [
+            "2.9.2-mixed"
+          ],
+          "sourceIds": [
+            "tls",
+            "mixed"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "証明書の検証に失敗したときは、通常の信頼できるHTTPS接続が成立したとは扱いません。HTTPSで通信できても、サイトの内容が無害であること、アプリに脆弱性がないこと、利用者が操作権限を持つことまでは保証されません。同一オリジン制約とCORSも独立した判定です。",
+          "scopeDetailIds": [
+            "2.9.2-mixed",
+            "2.9.2-secure"
+          ],
+          "sourceIds": [
+            "tls",
+            "secure",
+            "mixed"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-35-s2",
+      "title": "混在コンテンツはなぜ制限されるのか",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Mixed Content（混在コンテンツ）は、保護された文脈で読み込む安全でない資源に関する問題です。代表例はHTTPSページが通常のHTTP URLからスクリプトや画像を取得する場合です。HTTP応答が通信経路で改変されると、元のHTMLがTLSで保護されていても、ページ全体の安全性が損なわれます。",
+          "scopeDetailIds": [
+            "2.9.2-mixed"
+          ],
+          "sourceIds": [
+            "mixed"
+          ]
+        },
+        {
+          "type": "diagram",
+          "text": "HTTPSページ\n  ├─ https://assets.example.test/app.js → HTTPSで要求\n  ├─ http://assets.example.test/app.js  → 原則ブロック\n  └─ http://assets.example.test/photo.png → 条件を満たせばHTTPSへ変更\n                                       → 失敗時はHTTPに戻さない",
+          "alt": "混在資源の種類によってブロックまたはHTTPSへの変更が行われます。",
+          "scopeDetailIds": [
+            "2.9.2-mixed"
+          ],
+          "sourceIds": [
+            "mixed",
+            "mdn"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "HTTPSページからの資源要求（通常の非信頼HTTP宛先）",
+            "現代の一般的なブラウザの処理"
+          ],
+          "rows": [
+            [
+              "script、スタイルシート、fetch、XHR、iframe",
+              "ブロック"
+            ],
+            [
+              "通常のimg src、audio、video（ホスト名）",
+              "条件を満たす場合HTTPSへ自動アップグレード"
+            ],
+            [
+              "img srcset / picture、CORSモードの画像など",
+              "アップグレード対象外になる場合がありブロック"
+            ],
+            [
+              "信頼されないIPアドレス宛てHTTP画像",
+              "自動アップグレードの対象外でブロック"
+            ],
+            [
+              "通常のトップレベルHTTPページへのリンク遷移",
+              "混在サブリソースとは別扱い"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.9.2-mixed"
+          ],
+          "sourceIds": [
+            "mixed",
+            "mdn"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "以前は画像などの一部を許容する説明がありましたが、現代のブラウザではアップグレードまたはブロックが基本です。アップグレード先にHTTPS資源がなければ読み込みは失敗し、元のHTTPへ安全でないフォールバックはしません。ブラウザ・版・設定により差があり、対象URLがループバックなど潜在的に信頼できる場合は通常の外部HTTPと同じ判定にならない点にも注意します。",
+          "scopeDetailIds": [
+            "2.9.2-mixed"
+          ],
+          "sourceIds": [
+            "mixed",
+            "mdn"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "実務ではNetworkとConsoleで実際の要求先・失敗理由を確認し、HTML、CSS、JavaScript、APIのURLをHTTPSへ統一します。CORS応答ヘッダーを追加しても混在コンテンツ制約は解除されません。セキュリティ制約を無効化する設定を解決策にしてはいけません。",
+          "scopeDetailIds": [
+            "2.9.2-mixed"
+          ],
+          "sourceIds": [
+            "mixed",
+            "mdn"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-35-s3",
+      "title": "Secure Contextsの判定を実測する",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Secure Contexts（安全なコンテキスト）は、強い権限や機能を公開するためにブラウザが文脈の信頼性を判定する仕組みです。潜在的に信頼できるオリジンか、埋め込み元の文脈も安全か、などを調べます。HTTPSかどうかというURL文字列だけで結論を出さず、window.isSecureContextを確認します。",
+          "scopeDetailIds": [
+            "2.9.2-secure"
+          ],
+          "sourceIds": [
+            "secure"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "トップレベルまたは埋め込み条件",
+            "通常の判定"
+          ],
+          "rows": [
+            [
+              "有効なHTTPSのトップレベルページ",
+              "true"
+            ],
+            [
+              "通常の外部HTTPのトップレベルページ",
+              "false"
+            ],
+            [
+              "http://localhost、http://127.0.0.1、http://[::1]",
+              "ループバック等の信頼例外により通常true"
+            ],
+            [
+              "http://192.168.1.10 のような一般のLANアドレス",
+              "通常false"
+            ],
+            [
+              "通常の外部HTTP親ページ内のHTTPS iframe",
+              "false"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.9.2-secure"
+          ],
+          "sourceIds": [
+            "secure"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "(() => {\n  console.log(location.protocol, window.isSecureContext);\n  console.log(typeof crypto.subtle, typeof crypto.getRandomValues);\n})();",
+          "context": "通常のトップレベルページの開発者ツールで、ブラウザのclassic scriptとして単独実行します。実際の通信・権限要求は発生しません。CIでは専用の予約済み.test URLをブラウザ内のルートで応答し、HTTPとHTTPSの文脈を比較します。TLSハンドシェイク自体はこのテストの対象外です。",
+          "labId": "LAB-35",
+          "scopeDetailIds": [
+            "2.9.2-secure"
+          ],
+          "sourceIds": [
+            "secure",
+            "crypto"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "通常のChromiumではHTTPSのトップレベルで https: true / object function、通常の外部HTTPで http: false / undefined function、HTTPの127.0.0.1では http: true / object function です。スキームが同じHTTPであっても、localhostとLANアドレスでは判定が異なります。file:などの扱いにもブラウザ差があり、開発用の例外を公開環境の代わりにはできません。",
+          "scopeDetailIds": [
+            "2.9.2-secure"
+          ],
+          "sourceIds": [
+            "secure",
+            "crypto"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "さらにHTTPSページ単体がtrueであっても、非安全な親フレームに埋め込まれればその子フレームの判定はfalseになります。子フレーム内でisSecureContextを確認してください。",
+          "scopeDetailIds": [
+            "2.9.2-secure"
+          ],
+          "sourceIds": [
+            "secure"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-35-s4",
+      "title": "APIが見えることと使えることは別",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Secure Contextsを要求する機能は、非安全な文脈では公開されない、または利用できない場合があります。例えばWeb Cryptoのsubtleは安全な文脈で公開されますが、getRandomValuesは同じCryptoインターフェースでもこの制約を持ちません。API全体を一括で判断せず、機能ごとの仕様を確認します。",
+          "scopeDetailIds": [
+            "2.9.2-secure"
+          ],
+          "sourceIds": [
+            "secure",
+            "crypto"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "位置情報APIは安全な文脈に加え、利用者の許可やPermissions Policyなどの条件があります。isSecureContextがtrueでも位置情報取得の成功は保証されません。APIの有無、権限の拒否、実行時エラーを別々に処理します。",
+          "scopeDetailIds": [
+            "2.9.2-secure"
+          ],
+          "sourceIds": [
+            "geo",
+            "secure"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "(async () => {\n  if (!window.isSecureContext || !globalThis.crypto?.subtle) {\n    console.log('unavailable');\n    return;\n  }\n  const data = new TextEncoder().encode('abc');\n  try {\n    const bytes = new Uint8Array(await crypto.subtle.digest('SHA-256', data));\n    console.log(Array.from(bytes, b => b.toString(16).padStart(2, '0')).join(''));\n  } catch (error) {\n    console.log(error.name);\n  }\n})();",
+          "context": "通常のトップレベルページの開発者ツールで、ブラウザのclassic scriptとして単独実行します。実際の通信・権限要求は発生しません。CIでは専用の予約済み.test URLをブラウザ内のルートで応答し、HTTPとHTTPSの文脈を比較します。TLSハンドシェイク自体はこのテストの対象外です。 Web CryptoはSecure Contextsの具体例としての補足です。入力は固定文字列abcです。",
+          "labId": "LAB-35",
+          "scopeDetailIds": [
+            "2.9.2-secure"
+          ],
+          "sourceIds": [
+            "secure",
+            "crypto"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "対応ブラウザの安全な文脈ではba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad、通常の外部HTTPではunavailableです。abcをabcdへ変更すれば別のハッシュになります。この実験は位置情報・カメラ・Cookieなどを取得せず、実際の暗号APIを安全に観測するものです。",
+          "scopeDetailIds": [
+            "2.9.2-secure"
+          ],
+          "sourceIds": [
+            "crypto",
+            "secure"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-35-s5",
+      "title": "通信エラー・権限エラーを切り分ける",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "観測結果",
+            "確認する境界"
+          ],
+          "rows": [
+            [
+              "HTTPS接続自体が失敗する",
+              "証明書・TLS接続"
+            ],
+            [
+              "HTTPSページ内のHTTP fetchが失敗する",
+              "混在コンテンツ制約（Console/Network）"
+            ],
+            [
+              "HTTPSの別オリジンAPIの応答が読めない",
+              "CORSの許可条件（DAY-34）"
+            ],
+            [
+              "isSecureContextがfalse",
+              "オリジン・祖先フレーム・開発例外"
+            ],
+            [
+              "isSecureContextがtrueだが位置情報を取得できない",
+              "API対応・利用者権限・Permissions Policy・実行時エラー"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.9.2-mixed",
+            "2.9.2-secure"
+          ],
+          "sourceIds": [
+            "tls",
+            "mixed",
+            "secure",
+            "geo"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "混在コンテンツのブロックは、CORSが許可されていても発生します。CIでは予約済み.test URLをブラウザ内の固定応答に割り当て、HTTPページからの同一オリジンfetchは成功する一方、HTTPSページから通常のHTTP URLへのfetchは拒否されることを確認します。実際のTLS接続や証明書を検証したことにはなりません。",
+          "scopeDetailIds": [
+            "2.9.2-mixed"
+          ],
+          "sourceIds": [
+            "mixed",
+            "secure"
+          ]
+        },
+        {
+          "type": "labLink",
+          "text": "LAB-35：混在コンテンツとSecure Contextsの実験",
+          "labId": "LAB-35"
+        },
+        {
+          "type": "paragraph",
+          "text": "復習では、TLSによる経路保護、Mixed Contentによる資源の制限、Secure ContextsによるAPI公開条件、利用者の権限を順に説明できるようにします。ローカルの成功だけで本番の安全性を判断せず、正常なHTTPS配信と各ポリシーを確認します。",
+          "scopeDetailIds": [
+            "2.9.2-mixed",
+            "2.9.2-secure"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "tls",
+            "mixed",
+            "secure"
+          ]
+        }
+      ]
+    }
+  ]
+}
