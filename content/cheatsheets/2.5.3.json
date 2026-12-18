@@ -1,0 +1,814 @@
+{
+  "id": "CHEAT-2.5.3",
+  "kind": "cheatsheet",
+  "title": "File API",
+  "status": "verified",
+  "scope": [
+    "2.5.3"
+  ],
+  "prerequisites": [
+    "DAY-25",
+    "REF-2.5.3"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "file-spec",
+      "title": "W3C — File API",
+      "url": "https://w3c.github.io/FileAPI/",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "file-2013",
+      "title": "W3C — File API (2013 Working Draft)",
+      "url": "https://www.w3.org/TR/2013/WD-FileAPI-20130912/",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "mdn-legacy",
+      "title": "MDN — File.lastModifiedDate",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/File/lastModifiedDate",
+      "checked": "2026-12-19"
+    }
+  ],
+  "sections": [
+    {
+      "id": "CHEAT-2.5.3-s1",
+      "title": "ファイル選択とアクセス範囲",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "ブラウザのファイル入力欄から明示的に提供されたファイルを読みます。選択するだけでは送信されませんが、ページのコードは取得したデータを送信できるため、信頼できるページだけに提供します。",
+          "scopeDetailIds": [
+            "2.5.3-selection"
+          ],
+          "sourceIds": [
+            "file-spec"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.3-h01",
+          "prompt": "<input type=\"file\"> の files が返す、選択ファイルの一覧は［　］です。",
+          "answer": "FileList",
+          "reason": "通常のArrayそのものではありません。ドラッグ＆ドロップでもFileListを取得することがあります。",
+          "scopeDetailIds": [
+            "2.5.3-selection"
+          ],
+          "sourceIds": [
+            "file-spec"
+          ],
+          "relatedIds": [
+            "DAY-25",
+            "REF-2.5.3"
+          ],
+          "labId": "LAB-25"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.3-h02",
+          "prompt": "複数のファイルを選べるようにするHTML属性は［　］です。",
+          "answer": "multiple",
+          "reason": "acceptは形式選択のヒントであり、ファイルの妥当性を保証しません。",
+          "scopeDetailIds": [
+            "2.5.3-selection"
+          ],
+          "sourceIds": [
+            "file-spec"
+          ],
+          "relatedIds": [
+            "DAY-25",
+            "REF-2.5.3"
+          ],
+          "labId": "LAB-25"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.3-h03",
+          "prompt": "FileList.［　］は選択件数です。未選択なら0です。",
+          "answer": "length",
+          "reason": "添字は0から始まります。",
+          "scopeDetailIds": [
+            "2.5.3-selection"
+          ],
+          "sourceIds": [
+            "file-spec"
+          ],
+          "relatedIds": [
+            "DAY-25",
+            "REF-2.5.3"
+          ],
+          "labId": "LAB-25"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.3-h04",
+          "prompt": "files.［　］(0) は先頭のFileを取得します。",
+          "answer": "item",
+          "reason": "item()は指定位置のFileを返します。",
+          "scopeDetailIds": [
+            "2.5.3-selection"
+          ],
+          "sourceIds": [
+            "file-spec"
+          ],
+          "relatedIds": [
+            "DAY-25",
+            "REF-2.5.3"
+          ],
+          "labId": "LAB-25"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.3-h05",
+          "prompt": "files.item(files.length) の結果は［　］です。",
+          "answer": "null",
+          "reason": "範囲外の添字アクセスfiles[files.length]はundefinedです。",
+          "scopeDetailIds": [
+            "2.5.3-selection"
+          ],
+          "sourceIds": [
+            "file-spec"
+          ],
+          "relatedIds": [
+            "DAY-25",
+            "REF-2.5.3"
+          ],
+          "labId": "LAB-25"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.3-h06",
+          "prompt": "通常のWebページがOS上の任意のファイルパスを指定して自由に読み取ることは［　］。",
+          "answer": "できません",
+          "reason": "利用者が提供したファイル等に限られ、File.nameから実パスが得られるわけでもありません。",
+          "scopeDetailIds": [
+            "2.5.3-selection"
+          ],
+          "sourceIds": [
+            "file-spec"
+          ],
+          "relatedIds": [
+            "DAY-25",
+            "REF-2.5.3"
+          ],
+          "labId": "LAB-25"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.5.3-s2",
+      "title": "Blob・Fileのデータと部分範囲",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Blobは不変のバイトデータです。Fileはそのデータにファイル名・更新日時を加えた型です。以下のコード読解では、メモリ上で生成した new File(['AあB'], 'note.txt', {type:'TEXT/PLAIN', lastModified:0}) をfとします。",
+          "scopeDetailIds": [
+            "2.5.3-blob"
+          ],
+          "sourceIds": [
+            "file-spec"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.3-h07",
+          "prompt": "Fileが継承しているバイトデータの型は［　］です。",
+          "answer": "Blob",
+          "reason": "Fileはメモリ上でも生成でき、常にディスク上のファイルを参照するとは限りません。",
+          "scopeDetailIds": [
+            "2.5.3-blob"
+          ],
+          "sourceIds": [
+            "file-spec"
+          ],
+          "relatedIds": [
+            "DAY-25",
+            "REF-2.5.3"
+          ],
+          "labId": "LAB-25"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.3-h08",
+          "prompt": "Blobのバイト数を返す属性は［　］です。",
+          "answer": "size",
+          "reason": "文字列のlengthはUTF-16コード単位数であり、バイト数とは異なります。",
+          "scopeDetailIds": [
+            "2.5.3-blob"
+          ],
+          "sourceIds": [
+            "file-spec"
+          ],
+          "relatedIds": [
+            "DAY-25",
+            "REF-2.5.3"
+          ],
+          "labId": "LAB-25"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.3-h09",
+          "prompt": "f.size の結果は［　］です。",
+          "answer": "5",
+          "reason": "UTF-8でAとBは各1バイト、あは3バイトです。",
+          "scopeDetailIds": [
+            "2.5.3-blob"
+          ],
+          "sourceIds": [
+            "file-spec"
+          ],
+          "relatedIds": [
+            "DAY-25",
+            "REF-2.5.3"
+          ],
+          "labId": "LAB-25"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.3-h10",
+          "prompt": "f.［　］は 'text/plain' です。",
+          "answer": "type",
+          "reason": "MIME型は小文字に正規化されます。未知の型は空文字です。型の文字列はデータ内容の安全性を保証しません。",
+          "scopeDetailIds": [
+            "2.5.3-blob"
+          ],
+          "sourceIds": [
+            "file-spec"
+          ],
+          "relatedIds": [
+            "DAY-25",
+            "REF-2.5.3"
+          ],
+          "labId": "LAB-25"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.3-h11",
+          "prompt": "f.［　］(1, 4) で部分バイト列を新しいBlobとして取り出せます。",
+          "answer": "slice",
+          "reason": "slice()の終点は含みません。負の位置は末尾から数えます。元データは変化しません。",
+          "scopeDetailIds": [
+            "2.5.3-blob"
+          ],
+          "sourceIds": [
+            "file-spec"
+          ],
+          "relatedIds": [
+            "DAY-25",
+            "REF-2.5.3"
+          ],
+          "labId": "LAB-25"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.3-h12",
+          "prompt": "f.slice(1,4).size の結果は［　］です。",
+          "answer": "3",
+          "reason": "範囲[1,4)は「あ」のUTF-8の3バイトに相当します。バイト単位なので文字の途中で切れることもあります。",
+          "scopeDetailIds": [
+            "2.5.3-blob"
+          ],
+          "sourceIds": [
+            "file-spec"
+          ],
+          "relatedIds": [
+            "DAY-25",
+            "REF-2.5.3"
+          ],
+          "labId": "LAB-25"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.3-h13",
+          "prompt": "f.slice(-1).size の結果は［　］です。",
+          "answer": "1",
+          "reason": "末尾のBだけが取り出されます。終点が始点より前なら空のBlobになります。",
+          "scopeDetailIds": [
+            "2.5.3-blob"
+          ],
+          "sourceIds": [
+            "file-spec"
+          ],
+          "relatedIds": [
+            "DAY-25",
+            "REF-2.5.3"
+          ],
+          "labId": "LAB-25"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.3-h14",
+          "prompt": "f.slice(1,4).type の結果は［　］です。",
+          "answer": "空文字",
+          "reason": "sliceで第3引数のcontentTypeを省略した場合、元のMIME型は引き継がれません。",
+          "scopeDetailIds": [
+            "2.5.3-blob"
+          ],
+          "sourceIds": [
+            "file-spec"
+          ],
+          "relatedIds": [
+            "DAY-25",
+            "REF-2.5.3"
+          ],
+          "labId": "LAB-25"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.3-h15",
+          "prompt": "f.［　］は 'note.txt' を返します。",
+          "answer": "name",
+          "reason": "通常はパスではなくファイル名です。",
+          "scopeDetailIds": [
+            "2.5.3-blob"
+          ],
+          "sourceIds": [
+            "file-spec"
+          ],
+          "relatedIds": [
+            "DAY-25",
+            "REF-2.5.3"
+          ],
+          "labId": "LAB-25"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.3-h16",
+          "prompt": "現行標準で更新時刻をUnixエポックからのミリ秒数として返す属性は［　］です。",
+          "answer": "lastModified",
+          "reason": "f.lastModifiedは明示指定した0になります。日時を表示するときはnew Date(f.lastModified)などを使います。",
+          "scopeDetailIds": [
+            "2.5.3-blob"
+          ],
+          "sourceIds": [
+            "file-spec"
+          ],
+          "relatedIds": [
+            "DAY-25",
+            "REF-2.5.3"
+          ],
+          "labId": "LAB-25"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.5.3-s3",
+      "title": "公式範囲に残る旧仕様",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "次の2項目は試験の公式技術要素に残っていますが、現在の標準と混同しないようにします。2013年のW3C草案を根拠とし、実ブラウザで使えることを前提にしません。",
+          "scopeDetailIds": [
+            "2.5.3-blob"
+          ],
+          "sourceIds": [
+            "file-spec"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.3-h17",
+          "prompt": "2013年草案でBlobを無効化してsizeを0にするメソッドは［　］でした。",
+          "answer": "close()",
+          "reason": "現行File APIには存在しません。URL.revokeObjectURL()はBlob URLとの対応付けを解除する別機能です。",
+          "scopeDetailIds": [
+            "2.5.3-blob"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "file-2013",
+            "file-spec"
+          ],
+          "relatedIds": [
+            "DAY-25",
+            "REF-2.5.3"
+          ],
+          "labId": "LAB-25"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.3-h18",
+          "prompt": "初期草案でFileの更新日時をDateとして取得した属性は［　］です。",
+          "answer": "lastModifiedDate",
+          "reason": "現行標準から削除された非標準属性です。現行のlastModifiedとは型も異なります。",
+          "scopeDetailIds": [
+            "2.5.3-blob"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "file-2013",
+            "file-spec",
+            "mdn-legacy"
+          ],
+          "relatedIds": [
+            "DAY-25",
+            "REF-2.5.3"
+          ],
+          "labId": "LAB-25"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.5.3-s4",
+      "title": "FileReaderの読み取り形式",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "FileReaderはFileまたはBlobを非同期に読み込みます。次の例では新しいReaderをそれぞれ使い、new Blob(['AB'], {type:'text/plain'}) を読み取ります。",
+          "scopeDetailIds": [
+            "2.5.3-reader"
+          ],
+          "sourceIds": [
+            "file-spec"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.3-h19",
+          "prompt": "テキストとして復号して読み取るメソッドは［　］です。",
+          "answer": "readAsText",
+          "reason": "文字列を得ます。第2引数に文字コードを指定できます。通常はUTF-8が既定ですがBOM等により変わる場合があります。",
+          "scopeDetailIds": [
+            "2.5.3-reader"
+          ],
+          "sourceIds": [
+            "file-spec"
+          ],
+          "relatedIds": [
+            "DAY-25",
+            "REF-2.5.3"
+          ],
+          "labId": "LAB-25"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.3-h20",
+          "prompt": "readAsTextでABを読み取り、成功後のresultに入る文字列は［　］です。",
+          "answer": "AB",
+          "reason": "同期的なメソッドの戻り値ではなく、成功通知後のresultを取得します。",
+          "scopeDetailIds": [
+            "2.5.3-reader"
+          ],
+          "sourceIds": [
+            "file-spec"
+          ],
+          "relatedIds": [
+            "DAY-25",
+            "REF-2.5.3"
+          ],
+          "labId": "LAB-25"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.3-h21",
+          "prompt": "バイト列をArrayBufferに読み込むメソッドは［　］です。",
+          "answer": "readAsArrayBuffer",
+          "reason": "TypedArrayやDataViewで内容を数値として解析できます。",
+          "scopeDetailIds": [
+            "2.5.3-reader"
+          ],
+          "sourceIds": [
+            "file-spec"
+          ],
+          "relatedIds": [
+            "DAY-25",
+            "REF-2.5.3"
+          ],
+          "labId": "LAB-25"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.3-h22",
+          "prompt": "ABをreadAsArrayBufferで読み取った後のresult.byteLengthは［　］です。",
+          "answer": "2",
+          "reason": "UTF-8でASCIIのAとBは各1バイトです。",
+          "scopeDetailIds": [
+            "2.5.3-reader"
+          ],
+          "sourceIds": [
+            "file-spec"
+          ],
+          "relatedIds": [
+            "DAY-25",
+            "REF-2.5.3"
+          ],
+          "labId": "LAB-25"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.3-h23",
+          "prompt": "データをdata:から始まるURL文字列として得るメソッドは［　］です。",
+          "answer": "readAsDataURL",
+          "reason": "Data URL全体はBase64だけではなくメディア型などの接頭部分を含みます。",
+          "scopeDetailIds": [
+            "2.5.3-reader"
+          ],
+          "sourceIds": [
+            "file-spec"
+          ],
+          "relatedIds": [
+            "DAY-25",
+            "REF-2.5.3"
+          ],
+          "labId": "LAB-25"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.3-h24",
+          "prompt": "このBlobをreadAsDataURLで読み取った後のresultは［　］です。",
+          "answer": "data:text/plain;base64,QUI=",
+          "reason": "ABの2バイトをBase64にするとQUI=です。",
+          "scopeDetailIds": [
+            "2.5.3-reader"
+          ],
+          "sourceIds": [
+            "file-spec"
+          ],
+          "relatedIds": [
+            "DAY-25",
+            "REF-2.5.3"
+          ],
+          "labId": "LAB-25"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.3-h25",
+          "prompt": "readAsText(blob) の呼出し自体の戻り値は［　］です。",
+          "answer": "undefined",
+          "reason": "結果やPromiseは返しません。補足としてBlob.text()はPromiseを返す別APIです。",
+          "scopeDetailIds": [
+            "2.5.3-reader"
+          ],
+          "sourceIds": [
+            "file-spec"
+          ],
+          "relatedIds": [
+            "DAY-25",
+            "REF-2.5.3"
+          ],
+          "labId": "LAB-25"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.5.3-s5",
+      "title": "状態・イベント・中断",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "読み取り開始直後とイベント到着後を分けて考えます。以下では新しく生成したFileReaderをrとし、終了イベントから別の読み取りを開始しないものとします。",
+          "scopeDetailIds": [
+            "2.5.3-reader"
+          ],
+          "sourceIds": [
+            "file-spec"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.3-h26",
+          "prompt": "FileReaderの現在状態を表す属性は［　］です。",
+          "answer": "readyState",
+          "reason": "EMPTY、LOADING、DONEの3状態です。",
+          "scopeDetailIds": [
+            "2.5.3-reader"
+          ],
+          "sourceIds": [
+            "file-spec"
+          ],
+          "relatedIds": [
+            "DAY-25",
+            "REF-2.5.3"
+          ],
+          "labId": "LAB-25"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.3-h27",
+          "prompt": "new FileReader()直後のreadyStateは数値［　］（EMPTY）です。",
+          "answer": "0",
+          "reason": "最初はresultとerrorもnullです。",
+          "scopeDetailIds": [
+            "2.5.3-reader"
+          ],
+          "sourceIds": [
+            "file-spec"
+          ],
+          "relatedIds": [
+            "DAY-25",
+            "REF-2.5.3"
+          ],
+          "labId": "LAB-25"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.3-h28",
+          "prompt": "同じ同期処理内でr.readAsText(blob)を呼んだ直後のreadyStateは数値［　］（LOADING）です。",
+          "answer": "1",
+          "reason": "読み取りは非同期で進みます。",
+          "scopeDetailIds": [
+            "2.5.3-reader"
+          ],
+          "sourceIds": [
+            "file-spec"
+          ],
+          "relatedIds": [
+            "DAY-25",
+            "REF-2.5.3"
+          ],
+          "labId": "LAB-25"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.3-h29",
+          "prompt": "読み取り処理の終了状態DONEは数値［　］です。",
+          "answer": "2",
+          "reason": "成功、失敗、中断をすべて含むため、DONEだけで成功とは判断できません。",
+          "scopeDetailIds": [
+            "2.5.3-reader"
+          ],
+          "sourceIds": [
+            "file-spec"
+          ],
+          "relatedIds": [
+            "DAY-25",
+            "REF-2.5.3"
+          ],
+          "labId": "LAB-25"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.3-h30",
+          "prompt": "成功時の読み取り内容を取得する属性は［　］です。",
+          "answer": "result",
+          "reason": "内容の型は読み取り形式によります。未完了・失敗・中断ではnullです。",
+          "scopeDetailIds": [
+            "2.5.3-reader"
+          ],
+          "sourceIds": [
+            "file-spec"
+          ],
+          "relatedIds": [
+            "DAY-25",
+            "REF-2.5.3"
+          ],
+          "labId": "LAB-25"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.3-h31",
+          "prompt": "非同期読み取りが失敗した場合にDOMExceptionを取得する属性は［　］です。",
+          "answer": "error",
+          "reason": "errorイベントで確認します。例えば読み取り不能なファイルではNotReadableErrorとなる場合があります。",
+          "scopeDetailIds": [
+            "2.5.3-reader"
+          ],
+          "sourceIds": [
+            "file-spec"
+          ],
+          "relatedIds": [
+            "DAY-25",
+            "REF-2.5.3"
+          ],
+          "labId": "LAB-25"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.3-h32",
+          "prompt": "同じReaderがLOADINGの間に別のreadAs系メソッドを呼ぶと同期的に［　］が発生します。",
+          "answer": "InvalidStateError",
+          "reason": "非同期のerrorイベントとは別です。読み取り完了を待つか、別のReaderを使います。",
+          "scopeDetailIds": [
+            "2.5.3-reader"
+          ],
+          "sourceIds": [
+            "file-spec"
+          ],
+          "relatedIds": [
+            "DAY-25",
+            "REF-2.5.3"
+          ],
+          "labId": "LAB-25"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.3-h33",
+          "prompt": "成功してresultを利用可能になったことを知らせるイベントは［　］です。",
+          "answer": "load",
+          "reason": "失敗時はerror、中断時はabortが通知されます。",
+          "scopeDetailIds": [
+            "2.5.3-reader"
+          ],
+          "sourceIds": [
+            "file-spec"
+          ],
+          "relatedIds": [
+            "DAY-25",
+            "REF-2.5.3"
+          ],
+          "labId": "LAB-25"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.3-h34",
+          "prompt": "成功・失敗・中断の通常の終了通知イベントは［　］です。",
+          "answer": "loadend",
+          "reason": "終了イベント内で次の読み取りを開始した場合などは、前の読み取りのloadendが省略されることがあります。",
+          "scopeDetailIds": [
+            "2.5.3-reader"
+          ],
+          "sourceIds": [
+            "file-spec"
+          ],
+          "relatedIds": [
+            "DAY-25",
+            "REF-2.5.3"
+          ],
+          "labId": "LAB-25"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.3-h35",
+          "prompt": "LOADING中の読み取りを中断するメソッドは［　］です。",
+          "answer": "abort",
+          "reason": "abort()後はDONEとなりresultはnullです。EMPTYやDONEで呼ぶとresultをnullにしますが新たな中断通知はありません。",
+          "scopeDetailIds": [
+            "2.5.3-reader"
+          ],
+          "sourceIds": [
+            "file-spec"
+          ],
+          "relatedIds": [
+            "DAY-25",
+            "REF-2.5.3"
+          ],
+          "labId": "LAB-25"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.3-h36",
+          "prompt": "r.readAsText(blob); r.abort(); を同じ同期処理内で実行した直後のr.resultは［　］です。",
+          "answer": "null",
+          "reason": "この場合は通常abort、loadendの順で通知され、成功のloadは発生しません。",
+          "scopeDetailIds": [
+            "2.5.3-reader"
+          ],
+          "sourceIds": [
+            "file-spec"
+          ],
+          "relatedIds": [
+            "DAY-25",
+            "REF-2.5.3"
+          ],
+          "labId": "LAB-25"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "イベント",
+            "判断"
+          ],
+          "rows": [
+            [
+              "loadstart / progress",
+              "開始・進行。progressの回数や時刻は一定ではありません。"
+            ],
+            [
+              "load",
+              "成功。resultを利用します。"
+            ],
+            [
+              "error",
+              "失敗。error.name等を確認します。"
+            ],
+            [
+              "abort",
+              "中断。"
+            ],
+            [
+              "loadend",
+              "通常の終了。成功判定には使いません。"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.5.3-reader"
+          ],
+          "sourceIds": [
+            "file-spec"
+          ]
+        },
+        {
+          "type": "labLink",
+          "labId": "LAB-25",
+          "text": "FileList・読み取り形式・中断をコード実験で確認する"
+        }
+      ]
+    }
+  ]
+}
