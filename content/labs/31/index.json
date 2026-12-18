@@ -1,0 +1,119 @@
+{
+  "id": "LAB-31",
+  "kind": "lab",
+  "title": "Web Workers",
+  "status": "draft",
+  "scope": [
+    "2.8.1"
+  ],
+  "prerequisites": [
+    "DAY-31"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "workers",
+      "title": "WHATWG HTML — Web workers",
+      "url": "https://html.spec.whatwg.org/multipage/workers.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "clone",
+      "title": "WHATWG HTML — Structured data",
+      "url": "https://html.spec.whatwg.org/multipage/structured-data.html#structured-cloning",
+      "checked": "2026-12-18"
+    }
+  ],
+  "examples": [
+    {
+      "mode": "local",
+      "source": {
+        "html": "index.html",
+        "js": "app.js",
+        "worker": "worker.js",
+        "css": "style.css",
+        "server": "server.mjs",
+        "instructions": "README.md"
+      },
+      "context": "リポジトリルートで node content/labs/31/server.mjs を起動し、専用ブラウザプロファイルで http://127.0.0.1:4195/ を開きます。公開サイトでは実行しません。",
+      "reset": "初期化でWorkerをterminateし表示を消去します。タブを閉じてCtrl+Cでサーバーを停止します。",
+      "test": {
+        "method": "Nodeで固定経路と構文、Chromiumで実Workerと画面操作・公開境界を検証します。",
+        "status": "pending"
+      },
+      "id": "LAB-31-lifecycle",
+      "title": "Workerの環境・メッセージ・終了・例外",
+      "sourceRefs": [
+        "workers"
+      ],
+      "requirements": [
+        "起動後に実際のWorkerのグローバル環境を確認し、合計を送信します。",
+        "terminateで停止し、再起動後に実際のErrorEventを観測します。"
+      ],
+      "expected": {
+        "environment": {
+          "documentType": "undefined",
+          "windowType": "undefined",
+          "selfType": "object"
+        },
+        "sum": 5000050000,
+        "error": {
+          "messageIncludes": true,
+          "filenameEnds": true,
+          "linenoPositive": true
+        },
+        "reason": "WorkerはWindowとは異なるグローバル環境で動作し、DOMを直接操作できません。メイン側でメッセージを受信します。"
+      }
+    },
+    {
+      "mode": "local",
+      "source": {
+        "html": "index.html",
+        "js": "app.js",
+        "worker": "worker.js",
+        "css": "style.css",
+        "server": "server.mjs",
+        "instructions": "README.md"
+      },
+      "context": "リポジトリルートで node content/labs/31/server.mjs を起動し、専用ブラウザプロファイルで http://127.0.0.1:4195/ を開きます。公開サイトでは実行しません。",
+      "reset": "初期化でWorkerをterminateし表示を消去します。タブを閉じてCtrl+Cでサーバーを停止します。",
+      "test": {
+        "method": "Nodeで固定経路と構文、Chromiumで実Workerと画面操作・公開境界を検証します。",
+        "status": "pending"
+      },
+      "id": "LAB-31-clone-transfer",
+      "title": "構造化複製と転送可能オブジェクト",
+      "sourceRefs": [
+        "workers",
+        "clone"
+      ],
+      "requirements": [
+        "Workerを起動し、複製と転送を順に実行します。",
+        "関数送信が失敗してもWorkerが待機状態であることを確認します。"
+      ],
+      "expected": {
+        "clone": {
+          "senderX": 99,
+          "workerX": 6
+        },
+        "transfer": {
+          "senderByteLength": 0,
+          "workerBytes": [
+            7,
+            8,
+            9
+          ]
+        },
+        "invalid": {
+          "name": "DataCloneError"
+        },
+        "reason": "複製では送信時の値が別の実行環境に届き、転送では元のバッファが切り離されます。"
+      }
+    }
+  ]
+}
