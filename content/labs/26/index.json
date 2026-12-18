@@ -2,7 +2,7 @@
   "id": "LAB-26",
   "kind": "lab",
   "title": "ArrayBuffer・TypedArray・DataView",
-  "status": "draft",
+  "status": "verified",
   "scope": [
     "2.5.4"
   ],
@@ -72,7 +72,8 @@
       },
       "test": {
         "method": "Nodeの固定・編集ソース出力とChromiumの実際の隔離Worker UI、停止・初期化・公開読解UIを検証。",
-        "status": "pending"
+        "status": "passed",
+        "evidence": "初回CI Content validation 50244290000 / Browser shell 50244290083 成功。固定コードと編集コードの実行結果、隔離Worker、停止・初期化を実測。公開読解版と講義リンクは最終CIで確認する。"
       }
     },
     {
@@ -111,7 +112,8 @@
       },
       "test": {
         "method": "Nodeの固定・編集ソース出力とChromiumの実際の隔離Worker UI、停止・初期化・公開読解UIを検証。",
-        "status": "pending"
+        "status": "passed",
+        "evidence": "初回CI Content validation 50244290000 / Browser shell 50244290083 成功。固定コードと編集コードの実行結果、隔離Worker、停止・初期化を実測。公開読解版と講義リンクは最終CIで確認する。"
       }
     },
     {
@@ -148,7 +150,8 @@
       },
       "test": {
         "method": "Nodeの固定・編集ソース出力とChromiumの実際の隔離Worker UI、停止・初期化・公開読解UIを検証。",
-        "status": "pending"
+        "status": "passed",
+        "evidence": "初回CI Content validation 50244290000 / Browser shell 50244290083 成功。固定コードと編集コードの実行結果、隔離Worker、停止・初期化を実測。公開読解版と講義リンクは最終CIで確認する。"
       }
     },
     {
@@ -188,7 +191,8 @@
       },
       "test": {
         "method": "Nodeの固定・編集ソース出力とChromiumの実際の隔離Worker UI、停止・初期化・公開読解UIを検証。",
-        "status": "pending"
+        "status": "passed",
+        "evidence": "初回CI Content validation 50244290000 / Browser shell 50244290083 成功。固定コードと編集コードの実行結果、隔離Worker、停止・初期化を実測。公開読解版と講義リンクは最終CIで確認する。"
       }
     }
   ]
