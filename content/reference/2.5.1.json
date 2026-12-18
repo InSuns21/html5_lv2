@@ -1,0 +1,446 @@
+{
+  "id": "REF-2.5.1",
+  "kind": "reference",
+  "title": "Web Storage",
+  "status": "verified",
+  "scope": [
+    "2.5.1"
+  ],
+  "prerequisites": [
+    "DAY-23"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "html",
+      "title": "WHATWG HTML — Web storage",
+      "url": "https://html.spec.whatwg.org/multipage/webstorage.html",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "mdn",
+      "title": "MDN — Web Storage API",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API",
+      "checked": "2026-12-19"
+    }
+  ],
+  "sections": [
+    {
+      "id": "REF-2.5.1-s1",
+      "title": "保存範囲と寿命を選ぶ",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Web Storageはブラウザに文字列のキーと値を保存する仕組みです。localStorageとsessionStorageはいずれもStorageインターフェースを使用しますが、保存領域を共有する範囲と寿命が異なります。読み書きは同期的に行われるため、大量データの保存にはIndexedDBも検討します。",
+          "scopeDetailIds": [
+            "2.5.1-lifetime",
+            "2.5.1-crud"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html",
+            "mdn"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "比較",
+            "localStorage",
+            "sessionStorage"
+          ],
+          "rows": [
+            [
+              "領域",
+              "通常はオリジン（origin）単位",
+              "オリジンと最上位閲覧コンテキスト（タブ等）単位"
+            ],
+            [
+              "再読み込み",
+              "通常維持",
+              "通常維持"
+            ],
+            [
+              "タブを閉じる",
+              "通常は維持",
+              "原則終了"
+            ],
+            [
+              "例",
+              "表示設定",
+              "タブ内の入力途中データ"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.5.1-lifetime",
+            "2.5.1-security"
+          ],
+          "sourceIds": [
+            "html"
+          ]
+        },
+        {
+          "type": "diagram",
+          "text": "オリジン A、タブ1 ─┬─ localStorage A ─┬─ オリジン A、タブ2\n  sessionStorage A1 ┘                   └ sessionStorage A2\nオリジン B → 別の領域",
+          "alt": "同じオリジンの別タブは通常localStorageを共有しますが、sessionStorageはタブごとに分かれます。",
+          "scopeDetailIds": [
+            "2.5.1-lifetime",
+            "2.5.1-security"
+          ],
+          "sourceIds": [
+            "html"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "オリジンは原則としてスキーム・ホスト・ポートの組です。同じホストでもポートが異なれば別オリジンです。openerを持つ新しいタブではsessionStorageの初期コピーが作られる場合がありますが、その後の変更は別々です。プライバシー設定による分割や消去があり、永続性の絶対保証はありません。Cookieと異なり、保存値はHTTP要求に自動送信されません。",
+          "scopeDetailIds": [
+            "2.5.1-lifetime",
+            "2.5.1-security"
+          ],
+          "sourceIds": [
+            "html",
+            "mdn"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REF-2.5.1-s2",
+      "title": "Storageの操作と戻り値",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "API",
+            "動作",
+            "戻り値"
+          ],
+          "rows": [
+            [
+              "length",
+              "項目数",
+              "数値"
+            ],
+            [
+              "key(index)",
+              "指定位置のキー",
+              "文字列、存在しなければnull"
+            ],
+            [
+              "setItem(key,value)",
+              "追加または更新",
+              "undefined"
+            ],
+            [
+              "getItem(key)",
+              "値を取得",
+              "文字列、未登録ならnull"
+            ],
+            [
+              "removeItem(key)",
+              "指定キーを削除",
+              "undefined"
+            ],
+            [
+              "clear()",
+              "当該保存領域の全項目を削除",
+              "undefined"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.5.1-crud"
+          ],
+          "sourceIds": [
+            "html"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "キーと値は文字列化されます。同じキーへのsetItemは更新であり、項目を増やしません。存在しないキーをremoveItemしてもエラーにはなりません。専用の実験オリジンで実行します。",
+          "scopeDetailIds": [
+            "2.5.1-crud"
+          ],
+          "sourceIds": [
+            "html"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "\"use strict\";\nconst s = localStorage;\nconst k = \"day23:count\";\ns.removeItem(k);\ntry {\n  console.log(s.getItem(k));\n  s.setItem(k, 7);\n  console.log(typeof s.getItem(k));\n  console.log(s.getItem(k));\n  s.setItem(k, 8);\n  console.log(s.getItem(k));\n  s.removeItem(k);\n  console.log(s.getItem(k));\n} finally { s.removeItem(k); }",
+          "context": "専用のローカル実験オリジンで実行します。同名の実験キーを初期化します。",
+          "labId": "LAB-23",
+          "sourceIds": [
+            "html"
+          ],
+          "scopeDetailIds": [
+            "2.5.1-crud"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "出力はnull、string、7、8、nullです。数値として渡した7も文字列として読み出されます。",
+          "scopeDetailIds": [
+            "2.5.1-crud"
+          ],
+          "sourceIds": [
+            "html"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REF-2.5.1-s3",
+      "title": "型変換・JSON・未登録の違い",
+      "blocks": [
+        {
+          "type": "code",
+          "language": "js",
+          "code": "\"use strict\";\nconst s = sessionStorage;\nconst k = \"day23:profile\";\ntry {\n  s.setItem(k, {name:\"A\"});\n  console.log(s.getItem(k));\n  s.setItem(k, JSON.stringify({name:\"A\", score:3}));\n  const value = JSON.parse(s.getItem(k));\n  console.log(value.name + \":\" + value.score);\n} finally { s.removeItem(k); }",
+          "context": "専用のローカル実験オリジンで実行します。オブジェクトを直接渡した場合とJSON化した場合を比較します。",
+          "labId": "LAB-23",
+          "sourceIds": [
+            "html"
+          ],
+          "scopeDetailIds": [
+            "2.5.1-crud"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "結果は[object Object]とA:3です。普通のオブジェクトをそのまま渡しても構造は保持されません。JSON.stringifyとJSON.parseで明示的に変換します。ただし循環参照などJSONに変換できない値もあります。取得した値の構文・型を検証してください。",
+          "scopeDetailIds": [
+            "2.5.1-crud",
+            "2.5.1-security"
+          ],
+          "sourceIds": [
+            "html"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "\"use strict\";\nconst s = localStorage;\nconst k = \"day23:null\";\ntry {\n  s.removeItem(k);\n  console.log(s.getItem(k) === null);\n  s.setItem(k, null);\n  console.log(s.getItem(k) === null);\n  console.log(s.getItem(k) === \"null\");\n  s.setItem(k, \"\");\n  console.log(s.getItem(k) === \"\");\n} finally { s.removeItem(k); }",
+          "context": "専用のローカル実験オリジンで実行します。未登録、文字列null、空文字を区別します。",
+          "labId": "LAB-23",
+          "sourceIds": [
+            "html"
+          ],
+          "scopeDetailIds": [
+            "2.5.1-crud"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "結果はtrue、false、true、trueです。未登録はnull、nullを保存した結果は文字列のnull、空文字は空文字です。真偽値への暗黙変換だけで欠損を判断すると区別できません。",
+          "scopeDetailIds": [
+            "2.5.1-crud"
+          ],
+          "sourceIds": [
+            "html"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REF-2.5.1-s4",
+      "title": "列挙と削除の注意点",
+      "blocks": [
+        {
+          "type": "code",
+          "language": "js",
+          "code": "\"use strict\";\nconst s = sessionStorage;\n// 専用の空の実験領域だけで実行する\ns.clear();\ntry {\n  s.setItem(\"a\", \"1\");\n  s.setItem(\"b\", \"2\");\n  console.log(s.length);\n  const keys = Array.from({length:s.length}, (_,i)=>s.key(i));\n  console.log(keys.sort().join(\",\"));\n  console.log(s.key(s.length));\n  s.clear();\n  console.log(s.length);\n} finally { s.clear(); }",
+          "context": "専用のローカル実験オリジンで実行します。専用オリジンの新規タブのみ。clear()は全項目を削除します。",
+          "labId": "LAB-23",
+          "sourceIds": [
+            "html"
+          ],
+          "scopeDetailIds": [
+            "2.5.1-crud"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "空の専用実験領域では2、a,b、null、0となります。key(index)の順序は実装依存であり、挿入順を前提にせず必要ならソートします。clear()は同じ領域にある他用途の項目も削除するため、共有環境では対象キーだけremoveItemする方が安全です。",
+          "scopeDetailIds": [
+            "2.5.1-crud",
+            "2.5.1-security"
+          ],
+          "sourceIds": [
+            "html"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REF-2.5.1-s5",
+      "title": "storageイベントで他文書の変更を受け取る",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "storageイベントは変更を行った文書自身ではなく、同じ保存領域を共有する他文書のWindowで発生します。localStorageは通常同一オリジンの別タブも対象です。sessionStorageは同一の最上位閲覧コンテキスト内で同じオリジンの文書（iframe等）が対象であり、独立した別タブとは共有されません。",
+          "scopeDetailIds": [
+            "2.5.1-events",
+            "2.5.1-lifetime"
+          ],
+          "sourceIds": [
+            "html"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "StorageEventプロパティ",
+            "意味"
+          ],
+          "rows": [
+            [
+              "key",
+              "変更されたキー。clear時はnull"
+            ],
+            [
+              "oldValue",
+              "変更前の値。新規追加時はnull"
+            ],
+            [
+              "newValue",
+              "変更後の値。削除時はnull"
+            ],
+            [
+              "url",
+              "変更を発生させた文書のURL"
+            ],
+            [
+              "storageArea",
+              "受信側の対応するStorageオブジェクト"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.5.1-events"
+          ],
+          "sourceIds": [
+            "html"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "操作",
+            "key",
+            "oldValue",
+            "newValue"
+          ],
+          "rows": [
+            [
+              "新規 k=1",
+              "k",
+              "null",
+              "1"
+            ],
+            [
+              "kを2へ更新",
+              "k",
+              "1",
+              "2"
+            ],
+            [
+              "kを削除",
+              "k",
+              "2",
+              "null"
+            ],
+            [
+              "非空領域をclear",
+              "null",
+              "null",
+              "null"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.5.1-events"
+          ],
+          "sourceIds": [
+            "html"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "同じ文字列への再設定、存在しない項目の削除、空領域のclearでは変更が起こらないため通知もありません。通知を受けた文書では表示を更新し、無条件の再書込みを避けます。複数タブをまたぐ読取り・更新に排他制御があると仮定してはいけません。LAB-23で実際の配送とオリジンの境界を観察できます。",
+          "scopeDetailIds": [
+            "2.5.1-events",
+            "2.5.1-security"
+          ],
+          "sourceIds": [
+            "html"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REF-2.5.1-s6",
+      "title": "例外と機密情報の扱い",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "例外",
+            "発生し得る条件"
+          ],
+          "rows": [
+            [
+              "SecurityError",
+              "不透明オリジンや保存禁止の方針などで領域を取得できない"
+            ],
+            [
+              "QuotaExceededError",
+              "quota超過などでsetItemが値を保存できない"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.5.1-security",
+            "2.5.1-crud"
+          ],
+          "sourceIds": [
+            "html"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "\"use strict\";\nconst k = \"day23:safe\";\ntry {\n  const s = localStorage;\n  s.setItem(k, \"dark\");\n  console.log(s.getItem(k));\n  s.removeItem(k);\n} catch (error) {\n  console.log(error.name);\n}",
+          "context": "専用のローカル実験オリジンで実行します。通常の保存が許可された専用オリジン。禁止設定では例外名が出ます。",
+          "labId": "LAB-23",
+          "sourceIds": [
+            "html"
+          ],
+          "scopeDetailIds": [
+            "2.5.1-security",
+            "2.5.1-crud"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "通常の専用実験領域ではdarkが表示されます。設定や容量によって例外が起こるため、取得と書込みを例外処理の対象にします。容量は環境依存で、保存は保証されません。同一オリジンで実行できるスクリプトは保存値を読めるため、XSS対策が必要です。認証情報や機密データを安易に保存せず、保存した文字列をHTMLとして直接挿入しないでください。",
+          "scopeDetailIds": [
+            "2.5.1-security",
+            "2.5.1-crud"
+          ],
+          "sourceIds": [
+            "html"
+          ]
+        },
+        {
+          "type": "labLink",
+          "labId": "LAB-23",
+          "text": "実ブラウザの保存・共有・storageイベントを検証する"
+        }
+      ]
+    }
+  ]
+}
