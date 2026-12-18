@@ -1,0 +1,531 @@
+{
+  "id": "CHEAT-2.5.1",
+  "kind": "cheatsheet",
+  "title": "Web Storage",
+  "status": "verified",
+  "scope": [
+    "2.5.1"
+  ],
+  "prerequisites": [
+    "DAY-23",
+    "REF-2.5.1"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "html-storage",
+      "title": "WHATWG HTML — Web storage",
+      "url": "https://html.spec.whatwg.org/multipage/webstorage.html",
+      "checked": "2026-12-19"
+    }
+  ],
+  "sections": [
+    {
+      "id": "CHEAT-2.5.1-s1",
+      "title": "どこに、いつまで保存するか",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "保存した設定を次回起動でも使うのか、タブ内の入力途中データだけにするのかを判断します。",
+          "scopeDetailIds": [
+            "2.5.1-lifetime",
+            "2.5.1-security"
+          ],
+          "sourceIds": [
+            "html-storage"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.1-h01",
+          "prompt": "通常、同一オリジンの別タブと共有し、タブを閉じても残る保存領域は［　］です。",
+          "answer": "localStorage",
+          "reason": "利用者の削除や保存方針による消去はあり得ます。永続保存の絶対保証ではありません。",
+          "scopeDetailIds": [
+            "2.5.1-lifetime"
+          ],
+          "sourceIds": [
+            "html-storage"
+          ],
+          "relatedIds": [
+            "DAY-23",
+            "REF-2.5.1"
+          ],
+          "labId": "LAB-23"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.1-h02",
+          "prompt": "同一オリジンでも最上位閲覧コンテキストごとに分かれ、原則タブを閉じると終了する領域は［　］です。",
+          "answer": "sessionStorage",
+          "reason": "同じタブ内の同一オリジン文書は領域を共有し得ます。openerによる初期コピーは以後独立します。",
+          "scopeDetailIds": [
+            "2.5.1-lifetime"
+          ],
+          "sourceIds": [
+            "html-storage"
+          ],
+          "relatedIds": [
+            "DAY-23",
+            "REF-2.5.1"
+          ],
+          "labId": "LAB-23"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.1-h03",
+          "prompt": "同じホストでもポートが違えば別の［　］です。",
+          "answer": "origin",
+          "reason": "オリジンは原則としてスキーム・ホスト・ポートの組です。パスは区別に使いません。",
+          "scopeDetailIds": [
+            "2.5.1-lifetime",
+            "2.5.1-security"
+          ],
+          "sourceIds": [
+            "html-storage"
+          ],
+          "relatedIds": [
+            "DAY-23",
+            "REF-2.5.1"
+          ],
+          "labId": "LAB-23"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.1-h04",
+          "prompt": "Web Storageのキー・値はともに［　］として保存されます。",
+          "answer": "文字列",
+          "reason": "Web Storageは同期APIです。構造化データや複数レコード処理ではIndexedDBも検討します。",
+          "scopeDetailIds": [
+            "2.5.1-crud"
+          ],
+          "sourceIds": [
+            "html-storage"
+          ],
+          "relatedIds": [
+            "DAY-23",
+            "REF-2.5.1"
+          ],
+          "labId": "LAB-23"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.5.1-s2",
+      "title": "Storageの操作とコード結果",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "以下の短いコードは、専用の空の実験オリジンのsessionStorageをsとした場合です。各例は独立して考えます。通常のサイトの保存データは消さないでください。",
+          "scopeDetailIds": [
+            "2.5.1-crud",
+            "2.5.1-security"
+          ],
+          "sourceIds": [
+            "html-storage"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.1-h05",
+          "prompt": "s.［　］('k', 'v') で新規追加または更新します。",
+          "answer": "setItem",
+          "reason": "同じキーに設定し直すと値が置き換わり、項目数は増えません。",
+          "scopeDetailIds": [
+            "2.5.1-crud"
+          ],
+          "sourceIds": [
+            "html-storage"
+          ],
+          "relatedIds": [
+            "DAY-23",
+            "REF-2.5.1"
+          ],
+          "labId": "LAB-23"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.1-h06",
+          "prompt": "s.［　］('k') は保存された値を読み出します。",
+          "answer": "getItem",
+          "reason": "存在するキーの値は文字列です。未登録ならnullです。",
+          "scopeDetailIds": [
+            "2.5.1-crud"
+          ],
+          "sourceIds": [
+            "html-storage"
+          ],
+          "relatedIds": [
+            "DAY-23",
+            "REF-2.5.1"
+          ],
+          "labId": "LAB-23"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.1-h07",
+          "prompt": "s.setItem('k', 7); typeof s.getItem('k') の結果は［　］です。",
+          "answer": "string",
+          "reason": "数値7は文字列に変換されます。",
+          "scopeDetailIds": [
+            "2.5.1-crud"
+          ],
+          "sourceIds": [
+            "html-storage"
+          ],
+          "relatedIds": [
+            "DAY-23",
+            "REF-2.5.1"
+          ],
+          "labId": "LAB-23"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.1-h08",
+          "prompt": "未登録のkに対して s.getItem('k') の結果は［　］です。",
+          "answer": "null",
+          "reason": "undefinedでも空文字でもありません。nullという値を保存すると文字列'null'になります。",
+          "scopeDetailIds": [
+            "2.5.1-crud"
+          ],
+          "sourceIds": [
+            "html-storage"
+          ],
+          "relatedIds": [
+            "DAY-23",
+            "REF-2.5.1"
+          ],
+          "labId": "LAB-23"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.1-h09",
+          "prompt": "s.［　］('k') で指定キーだけを削除します。",
+          "answer": "removeItem",
+          "reason": "未登録キーへの削除は何も変更しません。",
+          "scopeDetailIds": [
+            "2.5.1-crud"
+          ],
+          "sourceIds": [
+            "html-storage"
+          ],
+          "relatedIds": [
+            "DAY-23",
+            "REF-2.5.1"
+          ],
+          "labId": "LAB-23"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.1-h10",
+          "prompt": "s.［　］(0) は指定位置のキーを返し、範囲外はnullです。",
+          "answer": "key",
+          "reason": "列挙順は挿入順と決めつけず、必要なら取得したキーをソートします。",
+          "scopeDetailIds": [
+            "2.5.1-crud"
+          ],
+          "sourceIds": [
+            "html-storage"
+          ],
+          "relatedIds": [
+            "DAY-23",
+            "REF-2.5.1"
+          ],
+          "labId": "LAB-23"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.1-h11",
+          "prompt": "s.setItem('a','1'); s.setItem('a','2'); s.length は［　］です。",
+          "answer": "1",
+          "reason": "同じキーへの再設定は更新です。lengthはキー数です。",
+          "scopeDetailIds": [
+            "2.5.1-crud"
+          ],
+          "sourceIds": [
+            "html-storage"
+          ],
+          "relatedIds": [
+            "DAY-23",
+            "REF-2.5.1"
+          ],
+          "labId": "LAB-23"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.1-h12",
+          "prompt": "s.［　］() はその保存領域の全項目を削除します。",
+          "answer": "clear",
+          "reason": "他用途のキーも削除するため共有領域で安易に実行しません。",
+          "scopeDetailIds": [
+            "2.5.1-crud",
+            "2.5.1-security"
+          ],
+          "sourceIds": [
+            "html-storage"
+          ],
+          "relatedIds": [
+            "DAY-23",
+            "REF-2.5.1"
+          ],
+          "labId": "LAB-23"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.1-h13",
+          "prompt": "オブジェクトを文字列化して保存するにはJSON.［　］(obj)を使い、取得時はJSON.parseを使います。",
+          "answer": "stringify",
+          "reason": "通常のオブジェクトを直接setItemへ渡すと構造は保持されません。JSONで表現できない値もあります。",
+          "scopeDetailIds": [
+            "2.5.1-crud"
+          ],
+          "sourceIds": [
+            "html-storage"
+          ],
+          "relatedIds": [
+            "DAY-23",
+            "REF-2.5.1"
+          ],
+          "labId": "LAB-23"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.5.1-s3",
+      "title": "storageイベントの配送と値",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "変更した文書と通知を受ける文書は別です。localStorageでは通常同一オリジンの別タブも対象です。sessionStorageでは同一の最上位閲覧コンテキスト内の同一オリジン文書に限定されます。",
+          "scopeDetailIds": [
+            "2.5.1-lifetime",
+            "2.5.1-events"
+          ],
+          "sourceIds": [
+            "html-storage"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.1-h14",
+          "prompt": "変更した文書ではなく、同じ保存領域を共有する他文書のWindowで発生するイベント名は［　］です。",
+          "answer": "storage",
+          "reason": "StorageEventを受け取ります。同じ値の設定など実際に変更がなければ通知されません。",
+          "scopeDetailIds": [
+            "2.5.1-events"
+          ],
+          "sourceIds": [
+            "html-storage"
+          ],
+          "relatedIds": [
+            "DAY-23",
+            "REF-2.5.1"
+          ],
+          "labId": "LAB-23"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.1-h15",
+          "prompt": "StorageEvent.［　］は変更されたキーです。clearによる通知ではnullです。",
+          "answer": "key",
+          "reason": "全消去には単一の変更キーがありません。",
+          "scopeDetailIds": [
+            "2.5.1-events"
+          ],
+          "sourceIds": [
+            "html-storage"
+          ],
+          "relatedIds": [
+            "DAY-23",
+            "REF-2.5.1"
+          ],
+          "labId": "LAB-23"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.1-h16",
+          "prompt": "StorageEvent.［　］は変更前の値です。新規追加ではnullです。",
+          "answer": "oldValue",
+          "reason": "既存値がなかったことを表します。",
+          "scopeDetailIds": [
+            "2.5.1-events"
+          ],
+          "sourceIds": [
+            "html-storage"
+          ],
+          "relatedIds": [
+            "DAY-23",
+            "REF-2.5.1"
+          ],
+          "labId": "LAB-23"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.1-h17",
+          "prompt": "StorageEvent.［　］は変更後の値です。削除ではnullです。",
+          "answer": "newValue",
+          "reason": "削除後にはその値が存在しません。",
+          "scopeDetailIds": [
+            "2.5.1-events"
+          ],
+          "sourceIds": [
+            "html-storage"
+          ],
+          "relatedIds": [
+            "DAY-23",
+            "REF-2.5.1"
+          ],
+          "labId": "LAB-23"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.1-h18",
+          "prompt": "StorageEvent.［　］は変更を行った文書のURLです。",
+          "answer": "url",
+          "reason": "通知を受け取った文書のURLではありません。",
+          "scopeDetailIds": [
+            "2.5.1-events"
+          ],
+          "sourceIds": [
+            "html-storage"
+          ],
+          "relatedIds": [
+            "DAY-23",
+            "REF-2.5.1"
+          ],
+          "labId": "LAB-23"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.1-h19",
+          "prompt": "StorageEvent.［　］は受信側の対応するStorageオブジェクトです。",
+          "answer": "storageArea",
+          "reason": "localStorageとsessionStorageのどちらに対応するかを判定できます。",
+          "scopeDetailIds": [
+            "2.5.1-events"
+          ],
+          "sourceIds": [
+            "html-storage"
+          ],
+          "relatedIds": [
+            "DAY-23",
+            "REF-2.5.1"
+          ],
+          "labId": "LAB-23"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "操作",
+            "key",
+            "oldValue",
+            "newValue"
+          ],
+          "rows": [
+            [
+              "kを新規追加",
+              "k",
+              "null",
+              "新値"
+            ],
+            [
+              "kを更新",
+              "k",
+              "旧値",
+              "新値"
+            ],
+            [
+              "kを削除",
+              "k",
+              "旧値",
+              "null"
+            ],
+            [
+              "非空領域を全消去",
+              "null",
+              "null",
+              "null"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.5.1-events"
+          ],
+          "sourceIds": [
+            "html-storage"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.5.1-s4",
+      "title": "容量と安全性",
+      "blocks": [
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.1-h20",
+          "prompt": "保存のquota超過などでsetItemが失敗した場合に発生する例外名は［　］です。",
+          "answer": "QuotaExceededError",
+          "reason": "上限は環境に依存します。書込みを例外処理の対象にします。",
+          "scopeDetailIds": [
+            "2.5.1-crud",
+            "2.5.1-security"
+          ],
+          "sourceIds": [
+            "html-storage"
+          ],
+          "relatedIds": [
+            "DAY-23",
+            "REF-2.5.1"
+          ],
+          "labId": "LAB-23"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.1-h21",
+          "prompt": "不透明オリジンや保存禁止の方針で領域を取得できない場合の例外名は［　］です。",
+          "answer": "SecurityError",
+          "reason": "localStorageやsessionStorageを取得する段階も例外処理の対象です。",
+          "scopeDetailIds": [
+            "2.5.1-security"
+          ],
+          "sourceIds": [
+            "html-storage"
+          ],
+          "relatedIds": [
+            "DAY-23",
+            "REF-2.5.1"
+          ],
+          "labId": "LAB-23"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.1-h22",
+          "prompt": "同一オリジンの悪意あるスクリプトによる保存値の窃取を防ぐため、特に［　］対策が必要です。",
+          "answer": "XSS",
+          "reason": "機密情報を安易に保存しないこと、未信頼文字列をHTMLとして直接挿入しないことが重要です。",
+          "scopeDetailIds": [
+            "2.5.1-security"
+          ],
+          "sourceIds": [
+            "html-storage"
+          ],
+          "relatedIds": [
+            "DAY-23",
+            "REF-2.5.1"
+          ],
+          "labId": "LAB-23"
+        },
+        {
+          "type": "labLink",
+          "labId": "LAB-23",
+          "text": "保存範囲・文字列化・storageイベントを実ブラウザで確認する"
+        }
+      ]
+    }
+  ]
+}
