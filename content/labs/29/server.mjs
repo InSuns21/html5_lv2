@@ -11,7 +11,7 @@ const MIME='text/event-stream';
 const FORMAT=': comment\nid: 7\ndata: 地図\ndata: 更新\n\nevent: progress\ndata: 42\n\nid:\ndata: reset\n\ndata: unfinished\n';
 const FIRST='retry: 100\nid: 1\ndata: first\n\n';
 const SECOND='id: 2\ndata: resumed after 1\n\n';
-export async function startSseLab({port=4193}={}){
+export async function startSseLab({port=4193,onResume=()=>{}}={}){
  if(!Number.isInteger(port)||port<0||port>65535)throw Error('invalid port');
  const sockets=new Set();let origin;
  const server=createServer({requestTimeout:5000,headersTimeout:5000,maxHeaderSize:8192},(req,res)=>{
@@ -26,6 +26,7 @@ export async function startSseLab({port=4193}={}){
   if(req.url==='/invalid'){send(200,'{"fixed":true}','application/json');return;}
   if(req.url==='/resume'){
    const id=req.headers['last-event-id'];
+   onResume(id??'');
    if(id===undefined||id===''){send(200,FIRST,MIME);return;}
    if(id==='1'){send(200,SECOND,MIME);return;}
    if(id==='2'){send(204,'',MIME);return;}

@@ -2,8 +2,8 @@ import {test,expect} from '@playwright/test';
 import {startSseLab} from '../../content/labs/29/server.mjs';
 import {readFileSync} from 'node:fs';
 const doc=JSON.parse(readFileSync(new URL('../../content/labs/29/index.json',import.meta.url),'utf8'));
-let lab;
-test.beforeAll(async()=>{lab=await startSseLab({port:0});});
+let lab;const resumeHeaders=[];
+test.beforeAll(async()=>{lab=await startSseLab({port:0,onResume:id=>resumeHeaders.push(id)});});
 test.afterAll(async()=>{await lab?.close();});
 async function run(page,name,expected){
  await page.getByRole('button',{name,exact:true}).click();
@@ -14,8 +14,8 @@ test('LAB-29 actual SSE format and XHR raw response',async({page})=>{
 });
 test('LAB-29 automatic resume, Last-Event-ID, 204, MIME and reset',async({page})=>{
  await page.goto(lab.origin);
- const headers=[];page.on('request',req=>{if(req.url()===lab.origin+'/resume')headers.push(req.headers()['last-event-id']??'');});
- await run(page,'再接続と204停止',doc.examples[1].expected.resume);expect(headers).toEqual(['','1','2']);
+ resumeHeaders.length=0;
+ await run(page,'再接続と204停止',doc.examples[1].expected.resume);expect(resumeHeaders).toEqual(['','1','2']);
  await run(page,'MIME型不一致',doc.examples[1].expected.invalid);
  await page.evaluate(()=>{document.querySelector('[data-action="resume"]').click();document.querySelector('#reset').click();});
  await expect(page.locator('#state')).toHaveText('未実行');await expect(page.locator('#output')).toBeEmpty();
