@@ -1,0 +1,8 @@
+CACHE MANIFEST
+# Historical reading example only; not served or registered.
+CACHE:
+app.js
+NETWORK:
+/api/
+FALLBACK:
+/docs/ /offline.html

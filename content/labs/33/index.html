@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>オフライン・キャッシュ専用実験</title><link rel="stylesheet" href="/style.css"><script type="module" src="/offline.mjs"></script></head>
+<body><main><h1>オフライン・キャッシュ専用実験</h1>
+<section><h2>旧ApplicationCacheの読解モデル</h2><p>2014年仕様の代表的な系列を固定データで読み解きます。旧APIの動作や通信を再現するものではありません。</p>
+<label for="scenario">更新シナリオ</label><select id="scenario"><option value="initial">初回作成</option><option value="unchanged">変更なし</option><option value="update">新しい版の取得</option><option value="resourceError">既存版あり・資源取得失敗</option><option value="obsolete">既存版あり・廃止</option><option value="initialError">初回マニフェスト失敗</option></select>
+<button id="read" type="button">状態とイベントを読む</button><pre id="legacy-output" aria-live="polite"></pre>
+<fieldset><legend>swapCache・updateの条件（読解モデル）</legend><label><input type="checkbox" id="associated" checked>キャッシュに関連付けられている</label><label><input type="checkbox" id="obsolete">グループが廃止状態</label><label><input type="checkbox" id="newer" checked>新しい完全な版がある</label></fieldset>
+<button id="read-action" type="button">操作の結果を読む</button><pre id="action-output" aria-live="polite"></pre>
+<p>イベントのprogress回数は固定ではありません。現行ブラウザの旧API有無: <output id="legacy-support"></output></p></section>
+<section><h2>現行APIの実動作</h2><p>接続指標と通信結果を比較します。開発者ツールでオフラインにしてから再試行してください。Cache APIは補足で、Service Workerは登録しません。</p>
+<p>navigator.onLine: <output id="online" aria-live="polite"></output></p><p>実イベント: <output id="events" aria-live="polite">なし</output></p>
+<div class="actions"><button data-run="ok" type="button">HTTP 200を取得</button><button data-run="unavailable" type="button">HTTP 503を取得</button><button data-run="store" type="button">固定応答を保存</button><button data-run="match" type="button">保存済み応答を読む</button><button data-run="reset" type="button">初期化</button></div>
+<p id="state" role="status">未実行</p><pre id="output" aria-live="polite"></pre>
+<p>保存対象は専用の固定文字列だけです。初期化でこの実験のキャッシュを削除します。他のキャッシュには触れません。</p></section></main></body></html>
