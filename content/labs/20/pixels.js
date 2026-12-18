@@ -1,0 +1,31 @@
+"use strict";
+const canvas = document.getElementById('canvas');
+const ctx = canvas.getContext('2d');
+if (!ctx) throw new Error('Canvas 2D unavailable');
+const pixel = (x,y) => ctx.getImageData(x,y,1,1).data;
+function draw() {
+  canvas.width = 220;
+  const source = document.createElement('canvas');
+  source.width = 4;
+  source.height = 2;
+  const src = source.getContext('2d');
+  src.fillStyle = '#ff0000';
+  src.fillRect(0,0,2,2);
+  src.fillStyle = '#0000ff';
+  src.fillRect(2,0,2,2);
+  const sx = Number(document.getElementById('crop').value);
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(source,sx,0,2,2,10,10,60,60);
+  const data = ctx.createImageData(20,20);
+  for(let i=0;i<data.data.length;i+=4) data.data.set([0,128,0,255],i);
+  ctx.translate(40,0);
+  ctx.globalAlpha = 0;
+  ctx.beginPath();
+  ctx.rect(0,0,1,1);
+  ctx.clip();
+  ctx.putImageData(data,100,20);
+  const p = pixel(30,30);
+  console.log('pixels',sx,p[0],p[2],pixel(110,30)[1],pixel(150,30)[3]);
+}
+document.getElementById('draw').addEventListener('click',draw);
+draw();
