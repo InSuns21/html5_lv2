@@ -1,0 +1,591 @@
+{
+  "id": "QUIZ-34",
+  "kind": "quiz",
+  "title": "同一オリジン・CORS",
+  "status": "verified",
+  "scope": [
+    "2.9.1"
+  ],
+  "prerequisites": [
+    "DAY-34"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "url",
+      "title": "WHATWG URL Standard",
+      "url": "https://url.spec.whatwg.org/#origin",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "fetch",
+      "title": "WHATWG Fetch Standard",
+      "url": "https://fetch.spec.whatwg.org/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "xhr",
+      "title": "WHATWG XMLHttpRequest Standard",
+      "url": "https://xhr.spec.whatwg.org/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "html",
+      "title": "WHATWG HTML Standard — Origins",
+      "url": "https://html.spec.whatwg.org/multipage/browsers.html#origin",
+      "checked": "2026-12-18"
+    }
+  ],
+  "questions": [
+    {
+      "id": "QUIZ-34-q01",
+      "kind": "multiple",
+      "stem": "基準URLが https://shop.example.test/orders の場合、同一オリジンのURLをすべて選んでください。",
+      "scope": [
+        "2.9.1"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "url"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "https://shop.example.test:443/profile"
+        },
+        {
+          "id": "b",
+          "text": "https://shop.example.test/orders?sort=1#top"
+        },
+        {
+          "id": "c",
+          "text": "https://example.test/orders"
+        },
+        {
+          "id": "d",
+          "text": "http://shop.example.test/orders"
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "rationales": {
+        "a": "443はHTTPSの標準ポートです。",
+        "b": "パス・クエリ・フラグメントはオリジンの判定に影響しません。",
+        "c": "ホストが異なります。",
+        "d": "スキームが異なります。"
+      }
+    },
+    {
+      "id": "QUIZ-34-q02",
+      "kind": "code",
+      "stem": "次のURL比較の出力はどれですか。",
+      "scope": [
+        "2.9.1"
+      ],
+      "sourceIds": [
+        "url"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "false → true → false"
+        },
+        {
+          "id": "b",
+          "text": "true → false → true"
+        },
+        {
+          "id": "c",
+          "text": "true → true → false"
+        },
+        {
+          "id": "d",
+          "text": "false → false → true"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "最初はHTTPの標準ポート80で同一です。",
+        "b": "HTTPの標準ポートは80なので最初はtrue、8080は別、最後は同じスキーム・ホスト・ポートです。",
+        "c": "8080は80と異なります。",
+        "d": "最初も同一オリジンです。"
+      },
+      "code": "(() => {\n  const a = new URL('http://example.test/a');\n  for (const b of ['http://example.test:80/b',\n    'http://example.test:8080/b', 'http://example.test/#x']) {\n    console.log(a.origin === new URL(b).origin);\n  }\n})();",
+      "context": "ブラウザのURL APIを利用するclassic script。ネットワーク通信はありません。",
+      "testId": "LAB-34"
+    },
+    {
+      "id": "QUIZ-34-q03",
+      "kind": "multiple",
+      "stem": "同一オリジンポリシーとCORSについて正しい説明をすべて選んでください。",
+      "scope": [
+        "2.9.1"
+      ],
+      "sourceIds": [
+        "html",
+        "fetch"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "別オリジンの画像を埋め込める場合がある。"
+        },
+        {
+          "id": "b",
+          "text": "別オリジンiframeのDOMがCORSだけで自由に操作できる。"
+        },
+        {
+          "id": "c",
+          "text": "別オリジンへの要求が送られても応答の読取が拒否される場合がある。"
+        },
+        {
+          "id": "d",
+          "text": "APIの認証・認可をCORSで完全に代替できる。"
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "rationales": {
+        "a": "埋め込みとスクリプトによる読取は別です。",
+        "b": "CORSはHTTP応答共有の仕組みで、DOMアクセスを一般に許可しません。",
+        "c": "プリフライト不要の要求などはサーバーへ到達し得ます。",
+        "d": "サーバー側の認可は別途必要です。"
+      }
+    },
+    {
+      "id": "QUIZ-34-q04",
+      "kind": "short",
+      "stem": "ブラウザがCORS要求で要求元のオリジンを伝えるHTTPヘッダー名を答えてください（標準表記またはすべて小文字）。",
+      "scope": [
+        "2.9.1"
+      ],
+      "sourceIds": [
+        "fetch"
+      ],
+      "acceptedAnswers": [
+        "Origin",
+        "origin"
+      ],
+      "normalization": "trim",
+      "explanation": "Originは要求元オリジンを伝えます。Refererとは役割が異なります。 前後空白を除去し、標準表記と小文字表記を受理します。"
+    },
+    {
+      "id": "QUIZ-34-q05",
+      "kind": "multiple",
+      "stem": "別オリジンへのfetchで、事前確認のキャッシュはなく、他の事前確認を要求する条件もないとします。通常プリフライトが必要な要求をすべて選んでください。",
+      "scope": [
+        "2.9.1"
+      ],
+      "sourceIds": [
+        "fetch"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "GET（追加ヘッダーなし）"
+        },
+        {
+          "id": "b",
+          "text": "PUT（追加ヘッダーなし）"
+        },
+        {
+          "id": "c",
+          "text": "POST（Content-Type: application/json）"
+        },
+        {
+          "id": "d",
+          "text": "GET（X-Trace: abcを設定）"
+        }
+      ],
+      "correct": [
+        "b",
+        "c",
+        "d"
+      ],
+      "rationales": {
+        "a": "GETはセーフリストのメソッドです。",
+        "b": "PUTはセーフリスト外です。",
+        "c": "application/jsonはセーフリストのContent-Typeではありません。",
+        "d": "X-Traceはセーフリスト外の要求ヘッダーです。"
+      }
+    },
+    {
+      "id": "QUIZ-34-q06",
+      "kind": "single",
+      "stem": "ブラウザがプリフライトで本要求のHTTPメソッドを伝える組合せはどれですか。",
+      "scope": [
+        "2.9.1"
+      ],
+      "sourceIds": [
+        "fetch"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "GET / Access-Control-Allow-Methods"
+        },
+        {
+          "id": "b",
+          "text": "OPTIONS / Access-Control-Request-Method"
+        },
+        {
+          "id": "c",
+          "text": "POST / Access-Control-Request-Headers"
+        },
+        {
+          "id": "d",
+          "text": "HEAD / Access-Control-Allow-Origin"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "Allow-Methodsはサーバーの応答です。",
+        "b": "OPTIONS要求のRequest-Methodに本要求のメソッドを指定します。",
+        "c": "Request-Headersはヘッダー名を示します。",
+        "d": "Allow-Originはサーバー応答の許可オリジンです。"
+      }
+    },
+    {
+      "id": "QUIZ-34-q07",
+      "kind": "single",
+      "stem": "https://app.example.test のページが認証情報なしでAPIにCORS要求を送りました。他の条件は満たされている場合、応答を共有できるAccess-Control-Allow-Originの値はどれですか。",
+      "scope": [
+        "2.9.1"
+      ],
+      "sourceIds": [
+        "fetch"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "https://app.example.test/"
+        },
+        {
+          "id": "b",
+          "text": "https://app.example.test, https://other.example.test"
+        },
+        {
+          "id": "c",
+          "text": "https://app.example.test"
+        },
+        {
+          "id": "d",
+          "text": "app.example.test"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "直列化したオリジンには末尾のスラッシュがありません。",
+        "b": "このヘッダーで複数のオリジンを列挙する形式は無効です。",
+        "c": "要求元のオリジンと一致します。",
+        "d": "スキームが欠けています。"
+      }
+    },
+    {
+      "id": "QUIZ-34-q08",
+      "kind": "single",
+      "stem": "要求にX-Clientを付ける許可と、応答のX-Quotaを読む許可を設定するヘッダーの組合せはどれですか。",
+      "scope": [
+        "2.9.1"
+      ],
+      "sourceIds": [
+        "fetch"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Allow-Headers: X-Client / Expose-Headers: X-Quota"
+        },
+        {
+          "id": "b",
+          "text": "Expose-Headers: X-Client / Allow-Headers: X-Quota"
+        },
+        {
+          "id": "c",
+          "text": "Allow-Methods: X-Client / Allow-Origin: X-Quota"
+        },
+        {
+          "id": "d",
+          "text": "Request-Headers: X-Client / Request-Method: X-Quota"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "いずれもAccess-Control-を先頭につけた応答ヘッダーです。送信と読取を区別します。",
+        "b": "要求と応答の役割が逆です。",
+        "c": "Allow-MethodsはHTTPメソッド、Allow-Originはオリジンを指定します。",
+        "d": "Request-HeadersとRequest-Methodはプリフライト要求側のヘッダーです。"
+      }
+    },
+    {
+      "id": "QUIZ-34-q09",
+      "kind": "code",
+      "stem": "別ポートの固定APIは両方ともHTTP 200を返しますが、allowだけがCORSを許可します。出力はどれですか。",
+      "scope": [
+        "2.9.1"
+      ],
+      "sourceIds": [
+        "fetch",
+        "xhr"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "load 200 fixed → load 200 fixed"
+        },
+        {
+          "id": "b",
+          "text": "error 0 null → load 200 fixed"
+        },
+        {
+          "id": "c",
+          "text": "load 200 fixed → error 0 null"
+        },
+        {
+          "id": "d",
+          "text": "load 0 null → error 200 fixed"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "denyの応答は読み取れません。",
+        "b": "allowには許可と公開ヘッダーがあります。",
+        "c": "allowではloadと公開ヘッダー、denyではerrorとstatus=0です。",
+        "d": "denyのHTTP 200はXHRに公開されません。"
+      },
+      "code": "(async () => {\n  const peer = document.querySelector('meta[name=\"peer\"]').content;\n  for (const name of ['allow', 'deny']) {\n    await new Promise(resolve => {\n      const x = new XMLHttpRequest();\n      x.open('GET', peer + '/api/cors/' + name);\n      for (const event of ['load', 'error']) {\n        x.addEventListener(event, () => {\n          console.log(event, x.status, x.getResponseHeader('X-Fixture'));\n          resolve();\n        });\n      }\n      x.send();\n    });\n  }\n})();",
+      "context": "npm run fixtures で起動した http://127.0.0.1:4180 のページ上でclassic scriptとして単独実行します。meta要素から別ポートのURLを得ます。",
+      "testId": "LAB-34"
+    },
+    {
+      "id": "QUIZ-34-q10",
+      "kind": "multiple",
+      "stem": "fetchのcredentials: 'include' とCORSについて正しい説明をすべて選んでください。",
+      "scope": [
+        "2.9.1"
+      ],
+      "sourceIds": [
+        "fetch"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Allow-Origin: * と Allow-Credentials: true の組合せで応答を共有できる。"
+        },
+        {
+          "id": "b",
+          "text": "要求元に一致するAllow-OriginとAllow-Credentials: trueが必要である。"
+        },
+        {
+          "id": "c",
+          "text": "プリフライト要求自体にCookieを付ける必要がある。"
+        },
+        {
+          "id": "d",
+          "text": "Cookieの実送信はCookie属性やブラウザ方針にも依存する。"
+        }
+      ],
+      "correct": [
+        "b",
+        "d"
+      ],
+      "rationales": {
+        "a": "includeではAllow-Originのワイルドカードは認められません。",
+        "b": "他のCORS条件も満たす前提で、明示的なオリジンとtrueが必要です。",
+        "c": "プリフライトは認証情報を送信しません。",
+        "d": "CORSの共有条件とCookieの送信条件は別です。"
+      }
+    },
+    {
+      "id": "QUIZ-34-q11",
+      "kind": "code",
+      "stem": "固定APIはX-Fixtureを要求ヘッダーとして許可し、応答のX-Fixtureも公開します。APIのJSON本文はvalue=42です。出力はどれですか。",
+      "scope": [
+        "2.9.1"
+      ],
+      "sourceIds": [
+        "fetch"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "TypeError"
+        },
+        {
+          "id": "b",
+          "text": "200 → fixed → 42"
+        },
+        {
+          "id": "c",
+          "text": "200 → null → 42"
+        },
+        {
+          "id": "d",
+          "text": "204 → fixed → undefined"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "事前確認と本応答のCORS条件を満たします。",
+        "b": "OPTIONSの後のGET応答は200で、公開ヘッダーと本文を読めます。",
+        "c": "X-FixtureはExpose-Headersで公開されています。",
+        "d": "204はプリフライト応答であり、fetchに渡る本応答ではありません。"
+      },
+      "code": "(async () => {\n  const peer = document.querySelector('meta[name=\"peer\"]').content;\n  try {\n    const r = await fetch(peer + '/api/cors/allow', {\n      headers: {'X-Fixture': 'quiz'}\n    });\n    console.log(r.status);\n    console.log(r.headers.get('X-Fixture'));\n    console.log((await r.json()).value);\n  } catch (error) {\n    console.log(error.name);\n  }\n})();",
+      "context": "npm run fixtures で起動した http://127.0.0.1:4180 のページ上でclassic scriptとして単独実行します。meta要素から別ポートのURLを得ます。",
+      "testId": "LAB-34"
+    },
+    {
+      "id": "QUIZ-34-q12",
+      "kind": "short",
+      "stem": "独自の応答ヘッダーをCORSでJavaScriptから読み取れるようにする応答ヘッダー名を答えてください（Access-Control-から始まる標準表記またはすべて小文字）。",
+      "scope": [
+        "2.9.1"
+      ],
+      "sourceIds": [
+        "fetch"
+      ],
+      "acceptedAnswers": [
+        "Access-Control-Expose-Headers",
+        "access-control-expose-headers"
+      ],
+      "normalization": "trim",
+      "explanation": "Access-Control-Expose-Headersは応答ヘッダー名を公開します。Access-Control-Allow-Headersは要求側の許可です。 前後空白を除去し、標準表記と小文字表記を受理します。"
+    },
+    {
+      "id": "QUIZ-34-q13",
+      "kind": "single",
+      "stem": "CORSで本文の共有が成功しています。独自のX-Rate-Limitは応答にあるがExpose-Headersにはなく、Set-Cookieも応答にあるとします。JavaScriptの応答ヘッダーAPIから読めるものはどれですか。",
+      "scope": [
+        "2.9.1"
+      ],
+      "sourceIds": [
+        "fetch"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "X-Rate-Limit"
+        },
+        {
+          "id": "b",
+          "text": "Set-Cookie"
+        },
+        {
+          "id": "c",
+          "text": "Content-Type（応答に存在する場合）"
+        },
+        {
+          "id": "d",
+          "text": "応答にあるすべてのヘッダー"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "独自ヘッダーには公開指定が必要です。",
+        "b": "Set-Cookieは禁止応答ヘッダーです。",
+        "c": "Content-Typeはセーフリスト応答ヘッダーです。",
+        "d": "CORS成立後も応答ヘッダーの公開範囲は制限されます。"
+      }
+    },
+    {
+      "id": "QUIZ-34-q14",
+      "kind": "single",
+      "stem": "事前確認が必要なPUT要求について、OPTIONS応答が403になり事前確認は失敗しました。ブラウザの動作として適切なものはどれですか。",
+      "scope": [
+        "2.9.1"
+      ],
+      "sourceIds": [
+        "fetch"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "PUTを実行してから結果を隠す。"
+        },
+        {
+          "id": "b",
+          "text": "PUTを送らず、fetchを拒否する。"
+        },
+        {
+          "id": "c",
+          "text": "自動的にGETへ変更して送信する。"
+        },
+        {
+          "id": "d",
+          "text": "OPTIONSの403を本要求のResponseとして返す。"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "事前確認に失敗した場合、本要求を送信しません。",
+        "b": "プリフライト失敗はネットワークエラー相当です。",
+        "c": "メソッドを自動的にGETに変える仕組みではありません。",
+        "d": "OPTIONS応答は本要求の応答としてアプリへ渡りません。"
+      }
+    },
+    {
+      "id": "QUIZ-34-q15",
+      "kind": "single",
+      "stem": "別オリジンへのfetchをmode: 'no-cors'で行い、応答が不透明（opaque）なResponseとして得られた場合、正しい説明はどれですか。",
+      "scope": [
+        "2.9.1"
+      ],
+      "sourceIds": [
+        "fetch"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "statusは実際の200を返す。"
+        },
+        {
+          "id": "b",
+          "text": "本文をjson()で自由に読める。"
+        },
+        {
+          "id": "c",
+          "text": "CORS制約を解除する設定なのでAPI認証も不要になる。"
+        },
+        {
+          "id": "d",
+          "text": "statusは0で、本文や応答ヘッダーは公開されない。"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "rationales": {
+        "a": "不透明な応答のstatusは0です。",
+        "b": "本文は公開されません。",
+        "c": "no-corsはCORSを回避してデータを読む機能ではありません。",
+        "d": "不透明な応答はstatus=0でヘッダーリストや本文が公開されません。"
+      }
+    }
+  ]
+}
