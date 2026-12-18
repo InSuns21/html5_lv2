@@ -2,7 +2,7 @@
 
 状態: 未着手
 成果物: `content/reference/2.1.1.json`
-依存: INFRA-SCHEMA
+依存: INFRA-SCHEMA, INFRA-REF-V2, REV-REF-2.8.1
 対象: 2.1.1
 
-完了条件: 対象小項目の知識範囲・API機能/入出力/例外/制約・実例・出典。AGENTS.mdとplan/README.mdに従う。
+完了条件: AGENTS.md/DESIGN.mdのAPIリファレンスv2形式。公式明細網羅、個別項目の仕様・最小例・出典・検索/アンカー・関連リンク、Node/Chromium検証とCI成功・マージ。講義の再編集やコード完全一致を要求しない。

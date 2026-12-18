@@ -7,7 +7,7 @@ Ver.2.5の合格を目指す非公式・日本語の独立教材。JavaScriptと
 **[公開学習サイト（Day 01から学習を始める）](https://insuns21.github.io/html5_lv2/#day-01)**
 
 - [開発・学習計画](plan/README.md)
-- [計画台帳](plan/tasks.json)（178件、実施状況はplan / plan_progress / plan_done）
+- [計画台帳](plan/tasks.json)（199件、実施状況はplan / plan_progress / plan_done）
 - [公式範囲対応表](plan/coverage.json)
 - [公式範囲の詳細台帳](plan/scope-detail.json)・[利用方法](docs/scope-detail.md)
 - [教材データ契約](docs/content-schema.md)

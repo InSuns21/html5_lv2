@@ -7,11 +7,13 @@
 |DAY|36|講義・図・コード・出典|
 |QUIZ|36|10問以上/講、360問以上|
 |LAB|34|2例/講目安、約68例、実行条件・代替明記|
-|REF|28|公式小項目別のAPI・用語解説、各重要機能を本文で網羅|
+|REF|28|公式小項目別のAPI・用語辞書、各重要機能を構造化項目で網羅|
 |CHEAT|28|公式小項目別の連続穴埋め・比較・コード読解・実験リンク|
 |MOCK|4|45問×4=180問、各80分|
 |INFRA/AUDIT|12|基盤・監査|
-|合計|178|策定時の計画数、必要に応じ追加|
+|合計|178|初期策定時の計画数|
+
+現在の計画は199件（構文色改修1件＋APIリファレンス再設計20件を追加）。正本はtasks.json。
 
 公式9分野28小項目、重み合計136。分野順の重要度: 18/42/12/5/21/11/6/13/8。模試45問の暫定配分6/14/4/2/7/4/2/4/2、各回の小項目はローテーション。固定比率の保証はない。実際の範囲・難度は監査する。
 
@@ -59,8 +61,16 @@
 ## 開発順
 INFRA-SCOPEで公式の説明・知識範囲・重要技術要素・出題種別を原文から明細化。現行coverage.jsonは割当のみ。INFRA-SCHEMA → SHELL → PLAYGROUND/FIXTURES/PROGRESS/PRACTICE。DAY-03/09/13/23を代表として縦切りの講義・問題・実験を検証。スキーマ後に独立トラック並行。AUDIT-SECURITY完了前に自由コード実行を公開しない。全教材・実験・模試後、AUDIT-CORPUS、AUDIT-LABS、AUDIT-RELEASE。計画の実依存はtasks.json。claimはplan/ID.md→plan_progress、実装PRでplan_doneへ。必要な承認、CI、レビューを守る。不足はREVとして追加。
 
+## APIリファレンス再設計（2026-12-19）
+REFは講義の再編集版ではなくAPI・用語辞書とする。AGENTS.md/DESIGN.mdの新規約を正とする。
+1. INFRA-REF-V2: REF専用データ契約・表示・個別検索/アンカー・旧形式互換を整備。
+2. REV-REF-2.8.1: Web Workersで代表改稿・受入検証。以後の執筆基準とする。
+3. 完了済み17件＋実装中1件は独立REV-REF-*（計18件）で再作成。原計画の完了記録と文書IDは保持。未着手10件は基盤と代表改稿後に新形式で初回執筆。既存講義は原則維持。
+4. AUDIT-REF-V2: 全28件の新形式・公式明細・検索・直接リンク・仕様/実例・既存リンクを検証し、旧形式互換を撤去。AUDIT-CORPUS/AUDIT-RELEASEの前提とする。
+並行claimはAGENTS.mdに従う。策定時点の実装中REF-2.5.3は既存PRを妨げず、完了後にREVを実施する。策定中の競合で他の旧形式REFが完了した場合は独立REVを追加し依存を再調整する。計画追加は実装完了を意味しない。
+
 ## データ・検証
-JSON UTF-8、安定ID、sources[{title,url,checked}]、scope、status、prerequisites。DAY sections[{id,title,blocks}]（paragraph,list,table,diagram,code,labLink,note等）、REF同系、QUIZ questions[{id,kind,stem,code,options,correct,rationales,acceptedAnswers,scope,sourceIds,testId}]、LAB metadata+実ソース+期待値+実行モード+検証結果、CHEAT sections[{id,title,blocks}]、穴埋め{ id,answer,reason,scopeDetailIds,sourceIds,relatedIds }（固定文脈と解答を分離）、MOCKは問題スキーマ。INFRA-SCHEMAで厳密なスキーマを実装。CI: データ、ID、リンク、出典、範囲対応、コードと期待結果の一致、正答、公開許可リスト、Playwright、セキュリティ。Node.jsはビルド用で、ブラウザの意味論を置き換えない。公開対象だけdistへ。機械検証と本文の通読・実画面レビューを別々に記録。
+JSON UTF-8、安定ID、sources[{title,url,checked}]、scope、status、prerequisites。DAY sections[{id,title,blocks}]（paragraph,list,table,diagram,code,labLink,note等）、REFはINFRA-REF-V2で専用構造化契約へ移行、QUIZ questions[{id,kind,stem,code,options,correct,rationales,acceptedAnswers,scope,sourceIds,testId}]、LAB metadata+実ソース+期待値+実行モード+検証結果、CHEAT sections[{id,title,blocks}]、穴埋め{ id,answer,reason,scopeDetailIds,sourceIds,relatedIds }（固定文脈と解答を分離）、MOCKは問題スキーマ。INFRA-SCHEMAで厳密なスキーマを実装。CI: データ、ID、リンク、出典、範囲対応、コードと期待結果の一致、正答、公開許可リスト、Playwright、セキュリティ。Node.jsはビルド用で、ブラウザの意味論を置き換えない。公開対象だけdistへ。機械検証と本文の通読・実画面レビューを別々に記録。
 
 ## CI運用（2026-12-16改訂）
 必須ブラウザはChromiumのみ。Node.jsの回帰・教材検証は維持する。管理Markdownのみの変更はブラウザ環境構築を省略するが、教材の完了状態を変更する差分は対象外。CI待機中に次候補の資料調査・設計を進め、claimと実装は現計画の完了後に行う。

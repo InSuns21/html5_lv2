@@ -223,7 +223,8 @@
       "CHEAT-2.8.4",
       "CHEAT-2.8.5",
       "CHEAT-2.9.1",
-      "CHEAT-2.9.2"
+      "CHEAT-2.9.2",
+      "AUDIT-REF-V2"
     ]
   },
   {
@@ -277,7 +278,8 @@
     "dependencies": [
       "INFRA-PAGES",
       "AUDIT-CORPUS",
-      "AUDIT-LABS"
+      "AUDIT-LABS",
+      "AUDIT-REF-V2"
     ]
   },
   {
@@ -1963,12 +1965,15 @@
     "title": "言語仕様",
     "asset": "content/reference/2.1.1.json",
     "dependencies": [
-      "INFRA-SCHEMA"
+      "INFRA-SCHEMA",
+      "INFRA-REF-V2",
+      "REV-REF-2.8.1"
     ],
     "scope": [
       "2.1.1"
     ],
-    "weight": 10
+    "weight": 10,
+    "detail": "初回からAPIリファレンスv2の構造化辞書形式で執筆。公式明細・仕様・検索・個別アンカー・最小例を検証。"
   },
   {
     "id": "REF-2.1.2",
@@ -1976,12 +1981,15 @@
     "title": "ES2015以降",
     "asset": "content/reference/2.1.2.json",
     "dependencies": [
-      "INFRA-SCHEMA"
+      "INFRA-SCHEMA",
+      "INFRA-REF-V2",
+      "REV-REF-2.8.1"
     ],
     "scope": [
       "2.1.2"
     ],
-    "weight": 8
+    "weight": 8,
+    "detail": "初回からAPIリファレンスv2の構造化辞書形式で執筆。公式明細・仕様・検索・個別アンカー・最小例を検証。"
   },
   {
     "id": "REF-2.2.1",
@@ -1989,12 +1997,15 @@
     "title": "イベント",
     "asset": "content/reference/2.2.1.json",
     "dependencies": [
-      "INFRA-SCHEMA"
+      "INFRA-SCHEMA",
+      "INFRA-REF-V2",
+      "REV-REF-2.8.1"
     ],
     "scope": [
       "2.2.1"
     ],
-    "weight": 8
+    "weight": 8,
+    "detail": "初回からAPIリファレンスv2の構造化辞書形式で執筆。公式明細・仕様・検索・個別アンカー・最小例を検証。"
   },
   {
     "id": "REF-2.2.2",
@@ -2002,12 +2013,15 @@
     "title": "DOM",
     "asset": "content/reference/2.2.2.json",
     "dependencies": [
-      "INFRA-SCHEMA"
+      "INFRA-SCHEMA",
+      "INFRA-REF-V2",
+      "REV-REF-2.8.1"
     ],
     "scope": [
       "2.2.2"
     ],
-    "weight": 6
+    "weight": 6,
+    "detail": "初回からAPIリファレンスv2の構造化辞書形式で執筆。公式明細・仕様・検索・個別アンカー・最小例を検証。"
   },
   {
     "id": "REF-2.2.3",
@@ -2015,12 +2029,15 @@
     "title": "Window",
     "asset": "content/reference/2.2.3.json",
     "dependencies": [
-      "INFRA-SCHEMA"
+      "INFRA-SCHEMA",
+      "INFRA-REF-V2",
+      "REV-REF-2.8.1"
     ],
     "scope": [
       "2.2.3"
     ],
-    "weight": 8
+    "weight": 8,
+    "detail": "初回からAPIリファレンスv2の構造化辞書形式で執筆。公式明細・仕様・検索・個別アンカー・最小例を検証。"
   },
   {
     "id": "REF-2.2.4",
@@ -2054,12 +2071,15 @@
     "title": "テスト・デバッグ",
     "asset": "content/reference/2.2.6.json",
     "dependencies": [
-      "INFRA-SCHEMA"
+      "INFRA-SCHEMA",
+      "INFRA-REF-V2",
+      "REV-REF-2.8.1"
     ],
     "scope": [
       "2.2.6"
     ],
-    "weight": 6
+    "weight": 6,
+    "detail": "初回からAPIリファレンスv2の構造化辞書形式で執筆。公式明細・仕様・検索・個別アンカー・最小例を検証。"
   },
   {
     "id": "REF-2.3.1",
@@ -2067,12 +2087,15 @@
     "title": "Canvas 2D",
     "asset": "content/reference/2.3.1.json",
     "dependencies": [
-      "INFRA-SCHEMA"
+      "INFRA-SCHEMA",
+      "INFRA-REF-V2",
+      "REV-REF-2.8.1"
     ],
     "scope": [
       "2.3.1"
     ],
-    "weight": 8
+    "weight": 8,
+    "detail": "初回からAPIリファレンスv2の構造化辞書形式で執筆。公式明細・仕様・検索・個別アンカー・最小例を検証。"
   },
   {
     "id": "REF-2.3.2",
@@ -2106,12 +2129,15 @@
     "title": "メディア要素",
     "asset": "content/reference/2.4.1.json",
     "dependencies": [
-      "INFRA-SCHEMA"
+      "INFRA-SCHEMA",
+      "INFRA-REF-V2",
+      "REV-REF-2.8.1"
     ],
     "scope": [
       "2.4.1"
     ],
-    "weight": 5
+    "weight": 5,
+    "detail": "初回からAPIリファレンスv2の構造化辞書形式で執筆。公式明細・仕様・検索・個別アンカー・最小例を検証。"
   },
   {
     "id": "REF-2.5.1",
@@ -2184,12 +2210,15 @@
     "title": "XMLHttpRequest",
     "asset": "content/reference/2.6.2.json",
     "dependencies": [
-      "INFRA-SCHEMA"
+      "INFRA-SCHEMA",
+      "INFRA-REF-V2",
+      "REV-REF-2.8.1"
     ],
     "scope": [
       "2.6.2"
     ],
-    "weight": 5
+    "weight": 5,
+    "detail": "初回からAPIリファレンスv2の構造化辞書形式で執筆。公式明細・仕様・検索・個別アンカー・最小例を検証。"
   },
   {
     "id": "REF-2.6.3",
@@ -2301,12 +2330,15 @@
     "title": "同一オリジン・CORS",
     "asset": "content/reference/2.9.1.json",
     "dependencies": [
-      "INFRA-SCHEMA"
+      "INFRA-SCHEMA",
+      "INFRA-REF-V2",
+      "REV-REF-2.8.1"
     ],
     "scope": [
       "2.9.1"
     ],
-    "weight": 4
+    "weight": 4,
+    "detail": "初回からAPIリファレンスv2の構造化辞書形式で執筆。公式明細・仕様・検索・個別アンカー・最小例を検証。"
   },
   {
     "id": "REF-2.9.2",
@@ -2768,5 +2800,271 @@
       "INFRA-PRACTICE"
     ],
     "detail": "講義・API・チートシート・問題・公開ラボのコード読解表示に構文色分けを導入。明暗テーマ、原文保持、CSP、回帰テスト。"
+  },
+  {
+    "id": "INFRA-REF-V2",
+    "kind": "infra",
+    "title": "APIリファレンス専用基盤 v2",
+    "asset": "docs/content-schema.md",
+    "dependencies": [
+      "INFRA-SCOPE",
+      "INFRA-SCHEMA",
+      "INFRA-SHELL",
+      "REV-SYNTAX-HIGHLIGHT"
+    ],
+    "detail": "専用スキーマ・レンダラー・個別索引検索・深いリンク・移行互換・回帰テスト。"
+  },
+  {
+    "id": "REV-REF-2.2.4",
+    "kind": "infra",
+    "title": "APIリファレンス再作成: Selectors",
+    "asset": "content/reference/2.2.4.json",
+    "dependencies": [
+      "INFRA-REF-V2",
+      "REF-2.2.4",
+      "REV-REF-2.8.1"
+    ],
+    "detail": "既存文書IDを維持してAPI・用語辞書形式に再作成。仕様・公式明細・個別検索・例・旧回帰テスト置換を検証。"
+  },
+  {
+    "id": "REV-REF-2.2.5",
+    "kind": "infra",
+    "title": "APIリファレンス再作成: History",
+    "asset": "content/reference/2.2.5.json",
+    "dependencies": [
+      "INFRA-REF-V2",
+      "REF-2.2.5",
+      "REV-REF-2.8.1"
+    ],
+    "detail": "既存文書IDを維持してAPI・用語辞書形式に再作成。仕様・公式明細・個別検索・例・旧回帰テスト置換を検証。"
+  },
+  {
+    "id": "REV-REF-2.3.2",
+    "kind": "infra",
+    "title": "APIリファレンス再作成: SVG",
+    "asset": "content/reference/2.3.2.json",
+    "dependencies": [
+      "INFRA-REF-V2",
+      "REF-2.3.2",
+      "REV-REF-2.8.1"
+    ],
+    "detail": "既存文書IDを維持してAPI・用語辞書形式に再作成。仕様・公式明細・個別検索・例・旧回帰テスト置換を検証。"
+  },
+  {
+    "id": "REV-REF-2.3.3",
+    "kind": "infra",
+    "title": "APIリファレンス再作成: フレーム制御",
+    "asset": "content/reference/2.3.3.json",
+    "dependencies": [
+      "INFRA-REF-V2",
+      "REF-2.3.3",
+      "REV-REF-2.8.1"
+    ],
+    "detail": "既存文書IDを維持してAPI・用語辞書形式に再作成。仕様・公式明細・個別検索・例・旧回帰テスト置換を検証。"
+  },
+  {
+    "id": "REV-REF-2.5.1",
+    "kind": "infra",
+    "title": "APIリファレンス再作成: Web Storage",
+    "asset": "content/reference/2.5.1.json",
+    "dependencies": [
+      "INFRA-REF-V2",
+      "REF-2.5.1",
+      "REV-REF-2.8.1"
+    ],
+    "detail": "既存文書IDを維持してAPI・用語辞書形式に再作成。仕様・公式明細・個別検索・例・旧回帰テスト置換を検証。"
+  },
+  {
+    "id": "REV-REF-2.5.2",
+    "kind": "infra",
+    "title": "APIリファレンス再作成: IndexedDB",
+    "asset": "content/reference/2.5.2.json",
+    "dependencies": [
+      "INFRA-REF-V2",
+      "REF-2.5.2",
+      "REV-REF-2.8.1"
+    ],
+    "detail": "既存文書IDを維持してAPI・用語辞書形式に再作成。仕様・公式明細・個別検索・例・旧回帰テスト置換を検証。"
+  },
+  {
+    "id": "REV-REF-2.5.3",
+    "kind": "infra",
+    "title": "APIリファレンス再作成: File API",
+    "asset": "content/reference/2.5.3.json",
+    "dependencies": [
+      "INFRA-REF-V2",
+      "REF-2.5.3",
+      "REV-REF-2.8.1"
+    ],
+    "detail": "既存文書IDを維持してAPI・用語辞書形式に再作成。仕様・公式明細・個別検索・例・旧回帰テスト置換を検証。"
+  },
+  {
+    "id": "REV-REF-2.5.4",
+    "kind": "infra",
+    "title": "APIリファレンス再作成: バイナリ",
+    "asset": "content/reference/2.5.4.json",
+    "dependencies": [
+      "INFRA-REF-V2",
+      "REF-2.5.4",
+      "REV-REF-2.8.1"
+    ],
+    "detail": "既存文書IDを維持してAPI・用語辞書形式に再作成。仕様・公式明細・個別検索・例・旧回帰テスト置換を検証。"
+  },
+  {
+    "id": "REV-REF-2.6.1",
+    "kind": "infra",
+    "title": "APIリファレンス再作成: WebSocket",
+    "asset": "content/reference/2.6.1.json",
+    "dependencies": [
+      "INFRA-REF-V2",
+      "REF-2.6.1",
+      "REV-REF-2.8.1"
+    ],
+    "detail": "既存文書IDを維持してAPI・用語辞書形式に再作成。仕様・公式明細・個別検索・例・旧回帰テスト置換を検証。"
+  },
+  {
+    "id": "REV-REF-2.6.3",
+    "kind": "infra",
+    "title": "APIリファレンス再作成: SSE",
+    "asset": "content/reference/2.6.3.json",
+    "dependencies": [
+      "INFRA-REF-V2",
+      "REF-2.6.3",
+      "REV-REF-2.8.1"
+    ],
+    "detail": "既存文書IDを維持してAPI・用語辞書形式に再作成。仕様・公式明細・個別検索・例・旧回帰テスト置換を検証。"
+  },
+  {
+    "id": "REV-REF-2.7.1",
+    "kind": "infra",
+    "title": "APIリファレンス再作成: 位置情報",
+    "asset": "content/reference/2.7.1.json",
+    "dependencies": [
+      "INFRA-REF-V2",
+      "REF-2.7.1",
+      "REV-REF-2.8.1"
+    ],
+    "detail": "既存文書IDを維持してAPI・用語辞書形式に再作成。仕様・公式明細・個別検索・例・旧回帰テスト置換を検証。"
+  },
+  {
+    "id": "REV-REF-2.7.2",
+    "kind": "infra",
+    "title": "APIリファレンス再作成: 端末方向",
+    "asset": "content/reference/2.7.2.json",
+    "dependencies": [
+      "INFRA-REF-V2",
+      "REF-2.7.2",
+      "REV-REF-2.8.1"
+    ],
+    "detail": "既存文書IDを維持してAPI・用語辞書形式に再作成。仕様・公式明細・個別検索・例・旧回帰テスト置換を検証。"
+  },
+  {
+    "id": "REV-REF-2.8.1",
+    "kind": "infra",
+    "title": "APIリファレンス再作成: Web Workers",
+    "asset": "content/reference/2.8.1.json",
+    "dependencies": [
+      "INFRA-REF-V2",
+      "REF-2.8.1"
+    ],
+    "detail": "既存文書IDを維持してAPI・用語辞書形式に再作成。仕様・公式明細・個別検索・例・旧回帰テスト置換を検証。"
+  },
+  {
+    "id": "REV-REF-2.8.2",
+    "kind": "infra",
+    "title": "APIリファレンス再作成: 高精度時刻",
+    "asset": "content/reference/2.8.2.json",
+    "dependencies": [
+      "INFRA-REF-V2",
+      "REF-2.8.2",
+      "REV-REF-2.8.1"
+    ],
+    "detail": "既存文書IDを維持してAPI・用語辞書形式に再作成。仕様・公式明細・個別検索・例・旧回帰テスト置換を検証。"
+  },
+  {
+    "id": "REV-REF-2.8.3",
+    "kind": "infra",
+    "title": "APIリファレンス再作成: オフライン",
+    "asset": "content/reference/2.8.3.json",
+    "dependencies": [
+      "INFRA-REF-V2",
+      "REF-2.8.3",
+      "REV-REF-2.8.1"
+    ],
+    "detail": "既存文書IDを維持してAPI・用語辞書形式に再作成。仕様・公式明細・個別検索・例・旧回帰テスト置換を検証。"
+  },
+  {
+    "id": "REV-REF-2.8.4",
+    "kind": "infra",
+    "title": "APIリファレンス再作成: 可視性",
+    "asset": "content/reference/2.8.4.json",
+    "dependencies": [
+      "INFRA-REF-V2",
+      "REF-2.8.4",
+      "REV-REF-2.8.1"
+    ],
+    "detail": "既存文書IDを維持してAPI・用語辞書形式に再作成。仕様・公式明細・個別検索・例・旧回帰テスト置換を検証。"
+  },
+  {
+    "id": "REV-REF-2.8.5",
+    "kind": "infra",
+    "title": "APIリファレンス再作成: ナビゲーション計測",
+    "asset": "content/reference/2.8.5.json",
+    "dependencies": [
+      "INFRA-REF-V2",
+      "REF-2.8.5",
+      "REV-REF-2.8.1"
+    ],
+    "detail": "既存文書IDを維持してAPI・用語辞書形式に再作成。仕様・公式明細・個別検索・例・旧回帰テスト置換を検証。"
+  },
+  {
+    "id": "REV-REF-2.9.2",
+    "kind": "infra",
+    "title": "APIリファレンス再作成: TLS・安全なコンテキスト",
+    "asset": "content/reference/2.9.2.json",
+    "dependencies": [
+      "INFRA-REF-V2",
+      "REF-2.9.2",
+      "REV-REF-2.8.1"
+    ],
+    "detail": "既存文書IDを維持してAPI・用語辞書形式に再作成。仕様・公式明細・個別検索・例・旧回帰テスト置換を検証。"
+  },
+  {
+    "id": "AUDIT-REF-V2",
+    "kind": "audit",
+    "title": "APIリファレンス全28件の移行・品質監査",
+    "asset": "audit/reference-v2.md",
+    "dependencies": [
+      "INFRA-REF-V2",
+      "REV-REF-2.2.4",
+      "REV-REF-2.2.5",
+      "REV-REF-2.3.2",
+      "REV-REF-2.3.3",
+      "REV-REF-2.5.1",
+      "REV-REF-2.5.2",
+      "REV-REF-2.5.3",
+      "REV-REF-2.5.4",
+      "REV-REF-2.6.1",
+      "REV-REF-2.6.3",
+      "REV-REF-2.7.1",
+      "REV-REF-2.7.2",
+      "REV-REF-2.8.1",
+      "REV-REF-2.8.2",
+      "REV-REF-2.8.3",
+      "REV-REF-2.8.4",
+      "REV-REF-2.8.5",
+      "REV-REF-2.9.2",
+      "REF-2.1.1",
+      "REF-2.1.2",
+      "REF-2.2.1",
+      "REF-2.2.2",
+      "REF-2.2.3",
+      "REF-2.2.6",
+      "REF-2.3.1",
+      "REF-2.4.1",
+      "REF-2.6.2",
+      "REF-2.9.1"
+    ],
+    "detail": "全28件の新形式・公式明細・仕様・検索・個別リンク・回帰と旧形式撤去。"
   }
 ]
