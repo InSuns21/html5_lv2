@@ -1,0 +1,590 @@
+{
+  "id": "DAY-20",
+  "kind": "lesson",
+  "title": "Canvas 2D 画像・変換・状態",
+  "status": "verified",
+  "scope": [
+    "2.3.1"
+  ],
+  "prerequisites": [
+    "DAY-19"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "canvas",
+      "title": "WHATWG HTML — The canvas element",
+      "url": "https://html.spec.whatwg.org/multipage/canvas.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "mdn",
+      "title": "MDN — CanvasRenderingContext2D",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "cors-image",
+      "title": "MDN — Use cross-origin images in a canvas",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/How_to/CORS_enabled_image",
+      "checked": "2026-12-18"
+    }
+  ],
+  "sections": [
+    {
+      "id": "DAY-20-s1",
+      "title": "状態を保存する目的",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "DAY-19ではパスを構築し、fillやstrokeで画素を描きました。今回は同じ描画面に複数の図形を重ねるとき、色・変換・描画範囲の設定が次の描画に残る問題を扱います。描画状態とは、これから描く図形に適用される設定の集まりです。描画済み画素や現在のパスとは別のものです。",
+          "scopeDetailIds": [
+            "2.3.1-state"
+          ],
+          "sourceIds": [
+            "canvas",
+            "official-v25"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "区別するもの",
+            "save/restoreで保存・復元"
+          ],
+          "rows": [
+            [
+              "変換行列、クリッピング領域、fillStyle、strokeStyle、globalAlphaなど",
+              "対象"
+            ],
+            [
+              "現在のデフォルトパス",
+              "対象外（beginPathで空にする）"
+            ],
+            [
+              "描画済みのビットマップ",
+              "対象外（画素は残る）"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.3.1-state"
+          ],
+          "sourceIds": [
+            "canvas"
+          ]
+        },
+        {
+          "type": "diagram",
+          "text": "初期状態 S0 ─ save() → スタック [S0]\n             色・clipを変更 → S1で描画\n             restore() → S0に戻る\n描画済み画素と現在のパスはそのまま",
+          "alt": "saveは状態を積み、restoreは最後の状態を取り出します。画像と現在のパスは復元しません。",
+          "scopeDetailIds": [
+            "2.3.1-state"
+          ],
+          "sourceIds": [
+            "canvas"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "save()は現在の状態をスタック（後から入れたものを先に取り出す構造）へ積みます。restore()は一番上を取り出して設定を戻します。入れ子になっている場合も一段ずつ戻り、空のスタックに対するrestore()は何もしません。",
+          "scopeDetailIds": [
+            "2.3.1-state"
+          ],
+          "sourceIds": [
+            "canvas"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-20-s2",
+      "title": "clipで描画範囲を一時的に制限する",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "クリッピング領域は、以後の通常の描画を許す範囲です。clip()は現在の領域と指定パスの内側の共通部分を新しい領域にします。clip自体は図形を描かず、beginPathだけではクリッピング領域は元に戻りません。領域を広げ直すには、制限前に保存しておいた状態へrestoreする方法を使います。",
+          "scopeDetailIds": [
+            "2.3.1-state"
+          ],
+          "sourceIds": [
+            "canvas"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "const canvas = document.createElement('canvas');\ncanvas.width = 100;\ncanvas.height = 100;\nconst ctx = canvas.getContext('2d');\nif (!ctx) throw new Error('Canvas 2D unavailable');\nconst pixel = (x,y) => Array.from(ctx.getImageData(x,y,1,1).data);\nctx.fillStyle = '#ff0000';\nctx.save();\nctx.beginPath();\nctx.rect(0, 0, 40, 40);\nctx.clip();\nctx.fillStyle = '#0000ff';\nctx.fillRect(0, 0, 80, 80);\nctx.restore();\nctx.fillRect(60, 60, 20, 20);\nconsole.log(pixel(20, 20));\nconsole.log(pixel(50, 50));\nconsole.log(pixel(65, 65));\nconsole.log(ctx.isPointInPath(20, 20));",
+          "context": "独立したブラウザのclassic script。100×100の新しい透過可能なCanvasを生成し、初期描画状態から始めます。表示して観察するには専用ページのbodyへcanvasを追加します。",
+          "labId": "LAB-20",
+          "scopeDetailIds": [
+            "2.3.1-state"
+          ],
+          "sourceIds": [
+            "canvas"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "観測",
+            "結果",
+            "理由"
+          ],
+          "rows": [
+            [
+              "(20,20)",
+              "[0,0,255,255]",
+              "clipの内側に青を描いた"
+            ],
+            [
+              "(50,50)",
+              "[0,0,0,0]",
+              "青の矩形内だがclipの外側"
+            ],
+            [
+              "(65,65)",
+              "[255,0,0,255]",
+              "restore後は初期clipと赤色に戻る"
+            ],
+            [
+              "パス内判定",
+              "true",
+              "restoreは現在のパスを戻さない"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.3.1-state"
+          ],
+          "sourceIds": [
+            "canvas"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "restoreを取り除くと、最後の矩形もクリッピング領域外なので表示されません。また色は青のままです。保存した時点が重要です。clipの後にsaveしても、その時点の狭い領域が保存されます。",
+          "scopeDetailIds": [
+            "2.3.1-state"
+          ],
+          "sourceIds": [
+            "canvas"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-20-s3",
+      "title": "座標変換の順序を計算する",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "変換行列は、コードで指定する座標を描画面の座標へ写す設定です。translateは平行移動、scaleは拡大・縮小、rotateは回転を現在の行列に合成します。rotateの角度はラジアンで、初期座標系の正角は時計回りです。これらの設定を変えても既存の画素は移動しません。",
+          "scopeDetailIds": [
+            "2.3.1-transform"
+          ],
+          "sourceIds": [
+            "canvas"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "API",
+            "設定の意味"
+          ],
+          "rows": [
+            [
+              "translate(tx,ty)",
+              "座標原点を移す変換を合成"
+            ],
+            [
+              "scale(sx,sy)",
+              "x方向とy方向の倍率を合成"
+            ],
+            [
+              "rotate(angle)",
+              "原点を中心とする回転を合成"
+            ],
+            [
+              "setTransform(a,b,c,d,e,f)",
+              "現在の行列を指定の行列で置換"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.3.1-transform"
+          ],
+          "sourceIds": [
+            "canvas"
+          ]
+        },
+        {
+          "type": "diagram",
+          "text": "setTransform(a,b,c,d,e,f)\n┌ a  c  e ┐   ┌ x ┐   ┌ a*x+c*y+e ┐\n│ b  d  f │ × │ y │ = │ b*x+d*y+f │\n└ 0  0  1 ┘   └ 1 ┘   └     1     ┘",
+          "alt": "6引数の変換行列。aとdが対角、eとfが平行移動成分です。",
+          "scopeDetailIds": [
+            "2.3.1-transform"
+          ],
+          "sourceIds": [
+            "canvas"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "translate(20,10)の後でscale(2,3)を呼ぶと、行列はT×Sです。点に対しては右側のSが先に作用するため、(5,5)は(10,15)を経て(30,25)になります。逆順ならS×Tとなり、(5,5)は(25,15)を経て(50,45)になります。APIを呼んだ順に座標値を順々に変える計算とは異なります。",
+          "scopeDetailIds": [
+            "2.3.1-transform"
+          ],
+          "sourceIds": [
+            "canvas"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "const canvas = document.createElement('canvas');\ncanvas.width = 100;\ncanvas.height = 100;\nconst ctx = canvas.getContext('2d');\nif (!ctx) throw new Error('Canvas 2D unavailable');\nconst pixel = (x,y) => Array.from(ctx.getImageData(x,y,1,1).data);\nctx.translate(20, 10);\nctx.scale(2, 3);\nctx.fillStyle = '#ff0000';\nctx.fillRect(5, 5, 10, 10);\nctx.setTransform(1, 0, 0, 1, 0, 0);\nctx.scale(2, 3);\nctx.translate(20, 10);\nctx.fillStyle = '#0000ff';\nctx.fillRect(5, 5, 10, 10);\nconsole.log(pixel(35, 35));\nconsole.log(pixel(55, 50));\nconsole.log(pixel(20, 20));",
+          "context": "独立したブラウザのclassic script。100×100の新しい透過可能なCanvasを生成し、初期描画状態から始めます。表示して観察するには専用ページのbodyへcanvasを追加します。",
+          "labId": "LAB-20",
+          "scopeDetailIds": [
+            "2.3.1-transform"
+          ],
+          "sourceIds": [
+            "canvas"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "赤い矩形はx=30〜50、y=25〜55、青い矩形はx=50〜70、y=45〜75に描かれます。境界を避けた(35,35)は赤、(55,50)は青、(20,20)は透明です。setTransform(1,0,0,1,0,0)は単位行列に置き換え、既存の画素を消さず、以後の座標変換だけを初期化します。",
+          "scopeDetailIds": [
+            "2.3.1-transform"
+          ],
+          "sourceIds": [
+            "canvas"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "const canvas = document.createElement('canvas');\ncanvas.width = 100;\ncanvas.height = 100;\nconst ctx = canvas.getContext('2d');\nif (!ctx) throw new Error('Canvas 2D unavailable');\nconst pixel = (x,y) => Array.from(ctx.getImageData(x,y,1,1).data);\nctx.translate(70, 20);\nctx.rotate(Math.PI / 2);\nctx.fillStyle = '#008000';\nctx.fillRect(0, 0, 10, 20);\nctx.setTransform(1, 0, 0, 1, 0, 0);\nconsole.log(pixel(60, 25));\nconsole.log(pixel(75, 25));",
+          "context": "独立したブラウザのclassic script。100×100の新しい透過可能なCanvasを生成し、初期描画状態から始めます。表示して観察するには専用ページのbodyへcanvasを追加します。",
+          "labId": "LAB-20",
+          "scopeDetailIds": [
+            "2.3.1-transform"
+          ],
+          "sourceIds": [
+            "canvas"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "π/2の回転で(0,20)は(-20,0)に移り、平行移動後は(50,20)です。矩形はx=50〜70、y=20〜30にあるため(60,25)は緑、(75,25)は透明です。現在のデフォルトパスは構築時の変換が座標に反映される点にも注意してください。",
+          "scopeDetailIds": [
+            "2.3.1-transform"
+          ],
+          "sourceIds": [
+            "canvas"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-20-s4",
+      "title": "透明度と合成方法を追う",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "新たに描こうとする図形をsource、既に描画面にある画素をdestinationと呼びます。globalAlphaは新しい描画の不透明度に掛ける係数で、既定は1、0で完全に透明です。範囲外やNaNなどの無効な値は無視されます。globalCompositeOperationは新旧の画素をどのように組み合わせるかを指定します。",
+          "scopeDetailIds": [
+            "2.3.1-composite"
+          ],
+          "sourceIds": [
+            "canvas"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "合成方法",
+            "重なり方"
+          ],
+          "rows": [
+            [
+              "source-over（既定）",
+              "新しい図形を既存画素の上に重ねる"
+            ],
+            [
+              "destination-over",
+              "既存画素の背後に新しい図形を置く"
+            ],
+            [
+              "destination-out",
+              "新しい図形の不透明度に応じて既存画素を消す"
+            ],
+            [
+              "copy",
+              "新しい図形だけを残す"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.3.1-composite"
+          ],
+          "sourceIds": [
+            "canvas"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "const canvas = document.createElement('canvas');\ncanvas.width = 100;\ncanvas.height = 100;\nconst ctx = canvas.getContext('2d');\nif (!ctx) throw new Error('Canvas 2D unavailable');\nconst pixel = (x,y) => Array.from(ctx.getImageData(x,y,1,1).data);\nctx.fillStyle = '#ff0000';\nctx.fillRect(10, 10, 40, 40);\nctx.globalAlpha = 0.5;\nctx.fillStyle = '#0000ff';\nctx.fillRect(30, 10, 40, 40);\nconst overlap = pixel(40, 20);\nconst onlyBlue = pixel(60, 20);\nconsole.log(overlap[0] > 0 && overlap[2] > 0 && overlap[3] === 255);\nconsole.log(onlyBlue[3] >= 127 && onlyBlue[3] <= 128);\nctx.globalAlpha = 1;\nctx.globalCompositeOperation = 'destination-out';\nctx.fillRect(35, 15, 10, 10);\nconsole.log(pixel(40, 20));\nconsole.log(pixel(20, 20));",
+          "context": "独立したブラウザのclassic script。100×100の新しい透過可能なCanvasを生成し、初期描画状態から始めます。表示して観察するには専用ページのbodyへcanvasを追加します。",
+          "labId": "LAB-20",
+          "scopeDetailIds": [
+            "2.3.1-composite"
+          ],
+          "sourceIds": [
+            "canvas"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "赤の上に半透明の青を重ねた画素は両成分を持ち、背景の赤が不透明なので全体のアルファ値は255です。青だけの画素は8ビットへの量子化で127または128程度になります。destination-outで不透明な矩形を重ねた(40,20)は透明黒、重ならない(20,20)は赤のままです。厳密な色成分は色空間・丸めにも依存するため、この例では成分の有無を確認します。",
+          "scopeDetailIds": [
+            "2.3.1-composite"
+          ],
+          "sourceIds": [
+            "canvas"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-20-s5",
+      "title": "画像の配置・拡大・切り出し",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "drawImageはCanvasImageSource（HTMLImageElement、HTMLVideoElement、別のCanvasなど）から画像を描画します。外部画像では読み込み完了を待つ必要があります。未取得やデコード失敗を正常描画として扱わないようにします。別Canvasで生成した画像なら通信なしで再現できます。",
+          "scopeDetailIds": [
+            "2.3.1-pixels"
+          ],
+          "sourceIds": [
+            "canvas"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "引数",
+            "役割"
+          ],
+          "rows": [
+            [
+              "image, dx, dy",
+              "元の大きさで配置"
+            ],
+            [
+              "image, dx, dy, dw, dh",
+              "配置と表示寸法"
+            ],
+            [
+              "image, sx, sy, sw, sh, dx, dy, dw, dh",
+              "元画像の切り出し範囲と描画先範囲"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.3.1-pixels"
+          ],
+          "sourceIds": [
+            "canvas"
+          ]
+        },
+        {
+          "type": "diagram",
+          "text": "元画像: [ 赤 | 青 ]\n            sx→[青]  sw=2\n               ↓ drawImage(...)\n描画先:          [ 青を拡大 ]\n                 dx,dy,dw,dh",
+          "alt": "sで始まる4引数は元画像の領域、dで始まる4引数は描画先の領域です。",
+          "scopeDetailIds": [
+            "2.3.1-pixels"
+          ],
+          "sourceIds": [
+            "canvas"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "const canvas = document.createElement('canvas');\ncanvas.width = 100;\ncanvas.height = 100;\nconst ctx = canvas.getContext('2d');\nif (!ctx) throw new Error('Canvas 2D unavailable');\nconst pixel = (x,y) => Array.from(ctx.getImageData(x,y,1,1).data);\nconst source = document.createElement('canvas');\nsource.width = 4;\nsource.height = 2;\nconst src = source.getContext('2d');\nsrc.fillStyle = '#ff0000';\nsrc.fillRect(0, 0, 2, 2);\nsrc.fillStyle = '#0000ff';\nsrc.fillRect(2, 0, 2, 2);\nctx.imageSmoothingEnabled = false;\nctx.drawImage(source, 5, 5);\nctx.drawImage(source, 10, 20, 40, 20);\nctx.drawImage(source, 2, 0, 2, 2, 60, 20, 20, 20);\nfor (const [x,y] of [[5,5],[8,5],[15,25],[45,25],[65,25],[85,25]]) {\n  console.log(pixel(x,y));\n}",
+          "context": "独立したブラウザのclassic script。100×100の新しい透過可能なCanvasを生成し、初期描画状態から始めます。表示して観察するには専用ページのbodyへcanvasを追加します。",
+          "labId": "LAB-20",
+          "scopeDetailIds": [
+            "2.3.1-pixels"
+          ],
+          "sourceIds": [
+            "canvas"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "元の4×2の画像は左半分が赤、右半分が青です。出力は赤、青、赤、青、青、透明の順です。最後の呼出しは右半分を切り出して拡大します。imageSmoothingEnabledをfalseにすると拡大時に補間による色の混合を抑えられます。",
+          "scopeDetailIds": [
+            "2.3.1-pixels"
+          ],
+          "sourceIds": [
+            "canvas"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-20-s6",
+      "title": "画素データを直接編集する",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "ImageDataは矩形領域の画素を表すオブジェクトです。既定の8ビット形式ではdataはUint8ClampedArrayで、1画素をR・G・B・Aの4要素（0〜255）で表します。幅wの画像の(x,y)の開始添字は4*(y*w+x)です。",
+          "scopeDetailIds": [
+            "2.3.1-pixels"
+          ],
+          "sourceIds": [
+            "canvas"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "API",
+            "役割"
+          ],
+          "rows": [
+            [
+              "createImageData(w,h)",
+              "透明黒の新しいImageDataを生成"
+            ],
+            [
+              "getImageData(sx,sy,sw,sh)",
+              "ビットマップから画素データを取得"
+            ],
+            [
+              "putImageData(data,dx,dy)",
+              "画素データを指定位置に直接書く"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.3.1-pixels"
+          ],
+          "sourceIds": [
+            "canvas"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "const canvas = document.createElement('canvas');\ncanvas.width = 100;\ncanvas.height = 100;\nconst ctx = canvas.getContext('2d');\nif (!ctx) throw new Error('Canvas 2D unavailable');\nconst pixel = (x,y) => Array.from(ctx.getImageData(x,y,1,1).data);\nconst data = ctx.createImageData(2, 1);\nconsole.log(data.data.length);\ndata.data.set([255,0,0,255, 0,0,255,255]);\nctx.translate(40, 0);\nctx.globalAlpha = 0;\nctx.beginPath();\nctx.rect(0, 0, 1, 1);\nctx.clip();\nctx.putImageData(data, 10, 10);\nconsole.log(pixel(10, 10));\nconsole.log(pixel(11, 10));\nconsole.log(pixel(50, 10));",
+          "context": "独立したブラウザのclassic script。100×100の新しい透過可能なCanvasを生成し、初期描画状態から始めます。表示して観察するには専用ページのbodyへcanvasを追加します。",
+          "labId": "LAB-20",
+          "scopeDetailIds": [
+            "2.3.1-pixels"
+          ],
+          "sourceIds": [
+            "canvas"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "2×1なので配列長は8です。putImageDataは通常の図形描画とは違い、現在の変換、globalAlpha、合成、クリッピング領域などに左右されず、ビットマップの位置(10,10)に赤、(11,10)に青を書き込みます。(50,10)は透明です。getImageDataも変換行列を使わず、ビットマップ座標で読みます。",
+          "scopeDetailIds": [
+            "2.3.1-pixels"
+          ],
+          "sourceIds": [
+            "canvas"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-20-s7",
+      "title": "クロスオリジン画像と画素の読取り",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "別オリジンの画像を表示・描画できることと、その画素をJavaScriptから読み取れることは別です。オリジンはスキーム・ホスト・ポートの組です。CORS（オリジンをまたいで応答へのアクセスを許可する仕組み）で許可されていない別オリジン画像を通常の画像として描くと、Canvasのorigin-cleanフラグがfalseになることがあります。",
+          "scopeDetailIds": [
+            "2.3.1-pixels"
+          ],
+          "sourceIds": [
+            "canvas",
+            "cors-image"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "origin-cleanでないCanvasではgetImageData、toDataURL、toBlobなどの読取り・出力操作がSecurityErrorを投げます。clearRectで見た目を消してもフラグを復元できません。画像をCORSモードで読み込む場合はsrcの設定前にcrossOriginを指定し、配信元も対応するAccess-Control-Allow-Originを返す必要があります。許可がなければCORSモードの画像読込みが失敗します。",
+          "scopeDetailIds": [
+            "2.3.1-pixels"
+          ],
+          "sourceIds": [
+            "canvas",
+            "cors-image"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "async function readImage(url, useCORS) {\n  const image = new Image();\n  if (useCORS) image.crossOrigin = 'anonymous';\n  image.src = url;\n  await image.decode();\n  const canvas = document.createElement('canvas');\n  canvas.width = 10;\n  canvas.height = 10;\n  const ctx = canvas.getContext('2d');\n  if (!ctx) throw new Error('Canvas 2D unavailable');\n  ctx.drawImage(image, 0, 0, 10, 10);\n  try {\n    return { pixel: Array.from(ctx.getImageData(5,5,1,1).data) };\n  } catch (e) {\n    return { error: e.name };\n  }\n}",
+          "context": "独立したブラウザページのclassic scriptで関数を定義します。実行には別オリジンの固定画像URLとCORS許可の有無が必要です。tests/browser/day-20.spec.mjsが2つのループバックHTTPサーバーを起動して検証します。隔離iframeから外部通信は行いません。",
+          "scopeDetailIds": [
+            "2.3.1-pixels"
+          ],
+          "sourceIds": [
+            "canvas",
+            "cors-image"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "読み込み条件",
+            "結果"
+          ],
+          "rows": [
+            [
+              "同一オリジン",
+              "通常は画素読取り可能"
+            ],
+            [
+              "別オリジン・crossOriginなし・CORS許可なし",
+              "画像を描画できても読取りはSecurityError"
+            ],
+            [
+              "別オリジン・anonymous・配信元が許可",
+              "画素読取り可能"
+            ],
+            [
+              "別オリジン・anonymous・配信元が許可しない",
+              "画像の読み込み自体が失敗"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.3.1-pixels"
+          ],
+          "sourceIds": [
+            "canvas"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "座標・パス・描画状態・画素・画像のオリジンを別々に追うことで、Canvasのコードを予測できます。次のDAY-21では図形をDOMとして表すSVGと、時間差に基づくアニメーションを扱います。",
+          "scopeDetailIds": [
+            "2.3.1-context"
+          ],
+          "sourceIds": [
+            "canvas",
+            "official-v25"
+          ]
+        }
+      ]
+    }
+  ]
+}
