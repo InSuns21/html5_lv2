@@ -1,6 +1,7 @@
 # QUIZ-27 XMLHttpRequest・HTTP
 
-状態: 未着手
+状態: 進行中
+着手: 2026-12-18 15:51:15 JST
 成果物: `content/questions/27.json`
 依存: INFRA-SCHEMA
 対象: 2.6.2, 2.9.1
