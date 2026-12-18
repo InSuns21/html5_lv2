@@ -1,0 +1,496 @@
+{
+  "id": "DAY-21",
+  "kind": "lesson",
+  "title": "SVG・requestAnimationFrame",
+  "status": "verified",
+  "scope": [
+    "2.3.2",
+    "2.3.3"
+  ],
+  "prerequisites": [
+    "DAY-20"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "svg-structure",
+      "title": "W3C SVG 2 — Document Structure",
+      "url": "https://www.w3.org/TR/SVG2/struct.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "svg-coords",
+      "title": "W3C SVG 2 — Coordinate Systems, Transformations and Units",
+      "url": "https://www.w3.org/TR/SVG2/coords.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "namespace",
+      "title": "MDN — Document.createElementNS()",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Document/createElementNS",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "canvas",
+      "title": "WHATWG HTML — The canvas element",
+      "url": "https://html.spec.whatwg.org/multipage/canvas.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "frames",
+      "title": "WHATWG HTML — Animation frames",
+      "url": "https://html.spec.whatwg.org/multipage/imagebitmap-and-animations.html#animation-frames",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "timers",
+      "title": "WHATWG HTML — Timers",
+      "url": "https://html.spec.whatwg.org/multipage/timers-and-user-prompts.html#timers",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "mdn-raf",
+      "title": "MDN — Window.requestAnimationFrame()",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame",
+      "checked": "2026-12-18"
+    }
+  ],
+  "sections": [
+    {
+      "id": "DAY-21-s1",
+      "title": "図形を表すデータと描画結果を区別する",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "DAY-19・20ではCanvasの描画命令を使って画素を変更しました。今回は個々の図形を後から選択して変更する方法と、画面更新に合わせて位置を変える方法を学びます。SVGはScalable Vector Graphicsの略で、XML（要素・属性で構造化した文書を表す言語）に基づいて図形を記述する形式です。ベクターグラフィックは点、線、曲線などの幾何情報を持つため、拡大時にその情報から描画し直せます。SVG内の埋込みラスター画像自体がベクターになるわけではありません。",
+          "scopeDetailIds": [
+            "2.3.2-svg",
+            "2.3.2-compare"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "svg-structure",
+            "canvas"
+          ]
+        },
+        {
+          "type": "diagram",
+          "text": "SVG:  図形の要素・属性 → DOMツリー → 描画\nCanvas: JS描画命令 → 2Dコンテキスト → 画素の集合",
+          "alt": "SVGでは図形をDOM要素として保持し、Canvasでは描画命令がビットマップを変更します。",
+          "scopeDetailIds": [
+            "2.3.2-compare"
+          ],
+          "sourceIds": [
+            "svg-structure",
+            "canvas"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "比較項目",
+            "SVG",
+            "Canvas 2D"
+          ],
+          "rows": [
+            [
+              "描画対象",
+              "個々の図形要素",
+              "ビットマップ"
+            ],
+            [
+              "図形の変更",
+              "属性・CSS・DOMの変更",
+              "必要な範囲を消し、再描画"
+            ],
+            [
+              "拡大",
+              "図形情報から描画",
+              "既存ビットマップの拡大では画素が目立つ場合がある"
+            ],
+            [
+              "イベント",
+              "各図形要素で扱える",
+              "通常はcanvas要素で受け、座標から対象を判断"
+            ],
+            [
+              "用途の例",
+              "地図の少数の対話的図形・アイコン",
+              "画素処理・多数の図形の連続描画"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.3.2-compare"
+          ],
+          "sourceIds": [
+            "svg-structure",
+            "canvas"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "SVGとCanvasの性能は図形数、更新頻度、処理の内容などで変わります。どちらかが常に高速という規則はありません。Canvasでも描画に使う図形情報をJavaScript側で保持し、再描画できます。",
+          "scopeDetailIds": [
+            "2.3.2-compare"
+          ],
+          "sourceIds": [
+            "canvas",
+            "svg-structure"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-21-s2",
+      "title": "SVGの図形をDOMとして操作する",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "SVGのrectは矩形、circleは円、lineは線分、pathは命令列で表す図形です。SVG文書をXMLとして記述する際は名前空間を明示します。HTML中のsvg要素はHTMLパーサーがSVG名前空間を設定しますが、JavaScriptで直接生成する場合はcreateElementNSで名前空間を指定します。名前空間とは、同名の要素を属する語彙で区別する識別子です。",
+          "scopeDetailIds": [
+            "2.3.2-svg"
+          ],
+          "sourceIds": [
+            "svg-structure",
+            "namespace"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "const ns = 'http://www.w3.org/2000/svg';\nconst svg = document.createElementNS(ns, 'svg');\nsvg.setAttribute('width', '200');\nsvg.setAttribute('height', '100');\nconst circle = document.createElementNS(ns, 'circle');\ncircle.setAttribute('cx', '30');\ncircle.setAttribute('cy', '50');\ncircle.setAttribute('r', '10');\ncircle.setAttribute('fill', 'red');\nsvg.append(circle);\ndocument.body.append(svg);\ncircle.setAttribute('cx', '80');\nconsole.log(svg.querySelector('circle') === circle);\nconsole.log(circle.namespaceURI === ns);\nconsole.log(circle.cx.baseVal.value);\nconsole.log(circle.getBBox().width);",
+          "context": "通常のブラウザの独立したHTMLページ。bodyが存在する状態でclassic scriptとして実行します。",
+          "labId": "LAB-21",
+          "scopeDetailIds": [
+            "2.3.2-svg"
+          ],
+          "sourceIds": [
+            "svg-structure",
+            "namespace"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "出力はtrue、true、80、20です。円の中心xを80へ更新してもDOM要素の同一性は維持され、半径10から計算した図形の幅は20です。円の以前の位置を消す命令は不要です。cxの変更でブラウザが新しい図形の位置を描画します。",
+          "scopeDetailIds": [
+            "2.3.2-svg",
+            "2.3.2-compare"
+          ],
+          "sourceIds": [
+            "svg-structure",
+            "svg-coords"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "viewBoxはSVG内のユーザー座標領域を、表示領域（viewport）に対応付ける属性です。例えばviewBox='0 0 100 50'を幅200・高さ100の領域へ表示する場合、縦横比が同じなので座標と寸法は2倍になります。",
+          "scopeDetailIds": [
+            "2.3.2-svg"
+          ],
+          "sourceIds": [
+            "svg-coords"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "const ns = 'http://www.w3.org/2000/svg';\nconst svg = document.createElementNS(ns, 'svg');\nsvg.setAttribute('width', '200');\nsvg.setAttribute('height', '100');\nsvg.setAttribute('viewBox', '0 0 100 50');\nconst rect = document.createElementNS(ns, 'rect');\nrect.setAttribute('x', '10');\nrect.setAttribute('y', '10');\nrect.setAttribute('width', '20');\nrect.setAttribute('height', '15');\nsvg.append(rect);\ndocument.body.append(svg);\nconsole.log(rect.getBBox().width);\nconsole.log(rect.getBoundingClientRect().width);\nconsole.log(rect.getBoundingClientRect().height);",
+          "context": "通常のブラウザの独立したHTMLページ。bodyが存在する状態でclassic scriptとして実行します。",
+          "labId": "LAB-21",
+          "scopeDetailIds": [
+            "2.3.2-svg"
+          ],
+          "sourceIds": [
+            "svg-coords",
+            "namespace"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "出力は20、40、30です。getBBox()で取得した図形の幅はユーザー座標で20、getBoundingClientRect()では表示上のCSSピクセルで40になります。この例では表示領域とviewBoxの縦横比が一致しているため2倍です。異なる場合はpreserveAspectRatioなどの条件も考慮します。",
+          "scopeDetailIds": [
+            "2.3.2-svg"
+          ],
+          "sourceIds": [
+            "svg-coords"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-21-s3",
+      "title": "画面更新に合わせて処理を予約する",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "アニメーションは表示する位置や色を時間に応じて変更する処理です。画面のリフレッシュレートは1秒間に画面を更新できる回数を表し、60Hzなら更新間隔の目安は約16.7ms、120Hzなら約8.3msです。JavaScript処理が長いと更新の機会を逃すことがあります。固定間隔でタイマーを予約するだけでは表示更新との同期は保証されません。",
+          "scopeDetailIds": [
+            "2.3.3-frame"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "frames",
+            "timers",
+            "mdn-raf"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "比較項目",
+            "requestAnimationFrame",
+            "setInterval"
+          ],
+          "rows": [
+            [
+              "実行の契機",
+              "ブラウザの描画更新に合わせたコールバック",
+              "タイマーの間隔"
+            ],
+            [
+              "再実行",
+              "必要なら再予約",
+              "解除されるまで繰り返し予約"
+            ],
+            [
+              "取消",
+              "cancelAnimationFrame(id)",
+              "clearInterval(id)"
+            ],
+            [
+              "実行間隔",
+              "リフレッシュレートやページ状態・処理負荷に依存",
+              "指定間隔どおりに実行される保証はない"
+            ],
+            [
+              "使い分け",
+              "表示内容の更新",
+              "描画同期が不要な定期処理"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.3.3-frame",
+            "2.3.3-cancel"
+          ],
+          "sourceIds": [
+            "frames",
+            "timers",
+            "mdn-raf"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "requestAnimationFrame(callback)は次の描画更新に向けてコールバックを1回予約します。FrameRequestCallbackはタイムスタンプを引数として受け取るコールバック型です。戻り値は予約を識別するIDであり、時刻やフレーム番号ではありません。継続する場合はコールバック内で次回の予約を行います。バックグラウンドでは更新頻度の低下や停止が起こる場合があります。",
+          "scopeDetailIds": [
+            "2.3.3-frame",
+            "2.3.3-cancel"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "frames",
+            "mdn-raf"
+          ]
+        },
+        {
+          "type": "diagram",
+          "text": "requestAnimationFrame(step)\n  ↓ 描画更新の機会\nstep(timestamp) ── 次回を予約 ─→ 次の更新の機会\n  └ 予約しない → 終了",
+          "alt": "コールバックは一度だけ実行され、次のフレームが必要なら再予約します。",
+          "scopeDetailIds": [
+            "2.3.3-frame"
+          ],
+          "sourceIds": [
+            "frames"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "let count = 0;\nrequestAnimationFrame(() => {\n  count++;\n});\nrequestAnimationFrame(() => {\n  requestAnimationFrame(() => console.log(count));\n});",
+          "context": "通常のブラウザの独立したHTMLページ。bodyが存在する状態でclassic scriptとして実行します。",
+          "labId": "LAB-21",
+          "scopeDetailIds": [
+            "2.3.3-frame"
+          ],
+          "sourceIds": [
+            "frames"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "出力は1です。最初のコールバックは1回だけ実行され、別のコールバックが次のフレームでcountを確認します。同じ描画更新の機会に実行される複数のコールバックには同じタイムスタンプが渡されます。",
+          "scopeDetailIds": [
+            "2.3.3-frame"
+          ],
+          "sourceIds": [
+            "frames",
+            "mdn-raf"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-21-s4",
+      "title": "移動量を経過時間から求める",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "1回のコールバックにつき2pxずつ移動する方法では、60Hzで毎回実行できれば1秒に120px、120Hzなら240px移動します。処理落ちでも速度が変わります。画面上の移動速度を一定にしたい場合は、コールバック回数ではなく、最初のタイムスタンプからの経過時間で移動量を計算します。",
+          "scopeDetailIds": [
+            "2.3.3-frame"
+          ],
+          "sourceIds": [
+            "frames",
+            "mdn-raf"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "経過時間",
+            "速度120px/秒の移動量"
+          ],
+          "rows": [
+            [
+              "0ms",
+              "0px"
+            ],
+            [
+              "250ms",
+              "30px"
+            ],
+            [
+              "500ms",
+              "60px"
+            ],
+            [
+              "1000ms",
+              "120px"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.3.3-frame"
+          ],
+          "sourceIds": [
+            "mdn-raf"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "const box = document.createElement('div');\nbox.style.cssText = 'width:20px;height:20px;background:blue';\ndocument.body.append(box);\nlet start;\nfunction step(timestamp) {\n  if (start === undefined) start = timestamp;\n  const elapsed = timestamp - start;\n  const x = Math.min(30, 120 * elapsed / 1000);\n  box.style.transform = 'translateX(' + x + 'px)';\n  if (x < 30) {\n    requestAnimationFrame(step);\n  } else {\n    console.log(box.style.transform);\n    console.log(elapsed >= 250);\n  }\n}\nrequestAnimationFrame(step);",
+          "context": "通常のブラウザの独立したHTMLページ。bodyが存在する状態でclassic scriptとして実行します。",
+          "labId": "LAB-21",
+          "scopeDetailIds": [
+            "2.3.3-frame"
+          ],
+          "sourceIds": [
+            "frames",
+            "mdn-raf"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "出力はtranslateX(30px)、trueです。速度は120px/秒なので30pxには250ms以上の経過時間が必要です。最後のフレームが250msを超えてもMath.minで30pxに制限します。実際のフレーム数や完了時刻は固定しません。Canvasの場合は各フレームで前の図形をclearRect等で消し、現在位置を描く方法を使えます。SVGならcxやtransformなどを更新できます。",
+          "scopeDetailIds": [
+            "2.3.3-frame",
+            "2.3.2-compare"
+          ],
+          "sourceIds": [
+            "frames",
+            "mdn-raf",
+            "canvas",
+            "svg-coords"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-21-s5",
+      "title": "予約IDを保持して停止する",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "cancelAnimationFrame(id)はまだ実行されていない予約を取り消します。実行済みのコールバックの効果は元に戻りません。継続アニメーションでは再予約ごとに戻り値を変数へ保存し、停止時に最新のIDを指定します。",
+          "scopeDetailIds": [
+            "2.3.3-cancel"
+          ],
+          "sourceIds": [
+            "frames",
+            "mdn-raf"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "let calls = 0;\nconst id = requestAnimationFrame(() => {\n  calls++;\n});\ncancelAnimationFrame(id);\nrequestAnimationFrame(() => console.log(calls));",
+          "context": "通常のブラウザの独立したHTMLページ。bodyが存在する状態でclassic scriptとして実行します。",
+          "labId": "LAB-21",
+          "scopeDetailIds": [
+            "2.3.3-cancel"
+          ],
+          "sourceIds": [
+            "frames"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "出力は0です。同期処理の中で予約してすぐ取り消したため、最初のコールバックは実行されません。別途予約したコールバックで回数を観測しています。",
+          "scopeDetailIds": [
+            "2.3.3-cancel"
+          ],
+          "sourceIds": [
+            "frames"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "let frameId = null;\nlet count = 0;\nfunction step() {\n  count++;\n  if (count === 2) {\n    frameId = requestAnimationFrame(step);\n    stop();\n    requestAnimationFrame(() => console.log(count));\n  } else {\n    frameId = requestAnimationFrame(step);\n  }\n}\nfunction start() {\n  if (frameId === null) frameId = requestAnimationFrame(step);\n}\nfunction stop() {\n  if (frameId !== null) cancelAnimationFrame(frameId);\n  frameId = null;\n}\nstart();\nstart();",
+          "context": "通常のブラウザの独立したHTMLページ。bodyが存在する状態でclassic scriptとして実行します。",
+          "labId": "LAB-21",
+          "scopeDetailIds": [
+            "2.3.3-frame",
+            "2.3.3-cancel"
+          ],
+          "sourceIds": [
+            "frames",
+            "mdn-raf"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "出力は2です。start()を2回呼んでも、最初の予約IDが残っているので重複予約されません。2回目のstepで作った次回の予約はstop()が取り消します。実際のアプリでは開始と停止をボタンなどのイベントに結び付けます。停止後の再開で経過時間をどう扱うかは、休止時間を含めるか除くかという要件に応じて設計します。",
+          "scopeDetailIds": [
+            "2.3.3-frame",
+            "2.3.3-cancel"
+          ],
+          "sourceIds": [
+            "frames",
+            "mdn-raf"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "DAY-21の要点は、SVGは図形をDOMとして操作すること、Canvasは描画命令から画素を生成すること、rAFは描画更新に向けた1回の予約であることです。アニメーションは時刻差から位置を決め、停止時は最新の予約を取り消します。次はDAY-22でメディア要素のAPIを扱います。",
+          "scopeDetailIds": [
+            "2.3.2-svg",
+            "2.3.2-compare",
+            "2.3.3-frame",
+            "2.3.3-cancel"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "svg-structure",
+            "canvas",
+            "frames"
+          ]
+        }
+      ]
+    }
+  ]
+}
