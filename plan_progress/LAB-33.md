@@ -1,6 +1,8 @@
 # LAB-33 オフライン・キャッシュ
 
-状態: 未着手
+状態: 進行中
+担当: ChatGPT
+着手: 2026-12-19 03:48 JST
 成果物: `content/labs/33/`
 依存: INFRA-SCHEMA, INFRA-PLAYGROUND, INFRA-FIXTURES
 対象: 2.8.3
