@@ -1,0 +1,533 @@
+{
+  "id": "REF-2.8.5",
+  "kind": "reference",
+  "title": "Navigation Timing（ナビゲーション計測）",
+  "status": "verified",
+  "scope": [
+    "2.8.5"
+  ],
+  "prerequisites": [
+    "DAY-32"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "nt1",
+      "title": "W3C Navigation Timing — Recommendation (2012)",
+      "url": "https://www.w3.org/TR/2012/REC-navigation-timing-20121217/",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "nt2",
+      "title": "W3C Navigation Timing Level 2 — Working Draft (2026-12-02)",
+      "url": "https://www.w3.org/TR/2026/WD-navigation-timing-2-20261202/",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "rt",
+      "title": "W3C Resource Timing — Candidate Recommendation Draft (2026-12-11)",
+      "url": "https://www.w3.org/TR/2026/CRD-resource-timing-20261211/",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "dom",
+      "title": "WHATWG DOM — Event.timeStamp",
+      "url": "https://dom.spec.whatwg.org/#dom-event-timestamp",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "mdn",
+      "title": "MDN — PerformanceNavigationTiming",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/PerformanceNavigationTiming",
+      "checked": "2026-12-19"
+    }
+  ],
+  "sections": [
+    {
+      "id": "REF-2.8.5-s1",
+      "title": "計測対象と時間原点を選ぶ",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Navigation Timingは主文書のナビゲーションに関する時刻を提供し、読み込みが遅い区間を切り分けるために使います。公式範囲には旧PerformanceTimingの各プロパティに加え、利用者操作と画像の計測が含まれます。",
+          "scopeDetailIds": [
+            "2.8.5-legacy",
+            "2.8.5-action-resource"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "nt1"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "取得方法",
+            "戻り値・時間基準",
+            "用途"
+          ],
+          "rows": [
+            [
+              "window.performance",
+              "Performance",
+              "計測機能への入口"
+            ],
+            [
+              "performance.timing",
+              "PerformanceTiming（旧・非推奨）",
+              "Unixエポックからの整数ms"
+            ],
+            [
+              "performance.navigation",
+              "PerformanceNavigation（旧・非推奨）",
+              "ナビゲーション種別とリダイレクト数"
+            ],
+            [
+              "performance.getEntriesByType('navigation')",
+              "PerformanceEntryの配列",
+              "現行のPerformanceNavigationTiming、時間原点からのms"
+            ],
+            [
+              "performance.getEntriesByName(url, 'resource')",
+              "PerformanceEntryの配列",
+              "対象リソースの計測。URLは絶対URL"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.8.5-legacy",
+            "2.8.5-action-resource"
+          ],
+          "sourceIds": [
+            "nt1",
+            "nt2",
+            "rt"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "旧APIの値は整数ミリ秒、現行APIはDOMHighResTimeStamp（ミリ秒単位のnumber）です。同じ基準で取得した値の差を計算します。APIやエントリが取得できない場合もあるため、配列の空・未確定値を確認します。旧APIは試験範囲ですが、新規コードでは現行APIを優先します。",
+          "scopeDetailIds": [
+            "2.8.5-legacy",
+            "2.8.5-action-resource"
+          ],
+          "sourceIds": [
+            "nt1",
+            "nt2",
+            "mdn"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "種類",
+            "旧 navigation.type",
+            "現行 entry.type"
+          ],
+          "rows": [
+            [
+              "通常",
+              "0",
+              "navigate"
+            ],
+            [
+              "再読み込み",
+              "1",
+              "reload"
+            ],
+            [
+              "履歴移動",
+              "2",
+              "back_forward"
+            ],
+            [
+              "その他",
+              "255",
+              "直接対応する値なし"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.8.5-legacy"
+          ],
+          "sourceIds": [
+            "nt1",
+            "nt2"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "旧PerformanceNavigation.redirectCountはリダイレクト回数ですが、同一オリジンの条件を満たさない場合は0になります。現行redirectCountにも公開制限があり、0は常に実際の回数0を保証するわけではありません。",
+          "scopeDetailIds": [
+            "2.8.5-legacy",
+            "2.8.5-network"
+          ],
+          "sourceIds": [
+            "nt1",
+            "nt2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REF-2.8.5-s2",
+      "title": "ネットワークに関係する旧プロパティ",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "PerformanceTimingプロパティ",
+            "時点・意味"
+          ],
+          "rows": [
+            [
+              "navigationStart",
+              "旧ナビゲーション開始基準"
+            ],
+            [
+              "unloadEventStart / unloadEventEnd",
+              "前文書のunload開始・終了。同一オリジン条件等で0になる"
+            ],
+            [
+              "redirectStart / redirectEnd",
+              "リダイレクト処理の開始・終了。未実施や公開制限で0"
+            ],
+            [
+              "fetchStart",
+              "取得処理開始。キャッシュ確認も含む"
+            ],
+            [
+              "domainLookupStart / domainLookupEnd",
+              "DNS名前解決の開始・終了"
+            ],
+            [
+              "connectStart / connectEnd",
+              "接続の開始・終了"
+            ],
+            [
+              "secureConnectionStart",
+              "TLS接続の開始。非TLS等では0になり得る"
+            ],
+            [
+              "requestStart",
+              "要求送信開始"
+            ],
+            [
+              "responseStart / responseEnd",
+              "最初の応答バイトの取得・応答終了"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.8.5-network"
+          ],
+          "sourceIds": [
+            "nt1",
+            "nt2"
+          ]
+        },
+        {
+          "type": "diagram",
+          "text": "fetchStart → DNS → 接続（TLSを含む場合あり） → 要求 → 応答\n           |← DNS →|  |← connect →|        |← 待ち →|←受信→|\n                      secureConnectionStart → connectEnd",
+          "alt": "ネットワーク区間をそれぞれの開始・終了時刻の差で計測します。TLS区間は接続区間に含まれます。",
+          "scopeDetailIds": [
+            "2.8.5-network"
+          ],
+          "sourceIds": [
+            "nt1",
+            "nt2"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "計測",
+            "計算式"
+          ],
+          "rows": [
+            [
+              "DNS",
+              "domainLookupEnd - domainLookupStart"
+            ],
+            [
+              "接続",
+              "connectEnd - connectStart"
+            ],
+            [
+              "TLS（値が利用可能な場合）",
+              "connectEnd - secureConnectionStart"
+            ],
+            [
+              "応答待ち時間の目安",
+              "responseStart - requestStart"
+            ],
+            [
+              "受信時間",
+              "responseEnd - responseStart"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.8.5-network"
+          ],
+          "sourceIds": [
+            "nt1",
+            "nt2"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "DNSや接続はキャッシュ、再利用などで開始値と終了値が同じことがあります。TLS時間を接続時間へ重ねて加算しません。応答待ち時間はサーバー内部処理時間だけを表す値ではありません。取得できない0と、計測結果の差0を区別します。",
+          "scopeDetailIds": [
+            "2.8.5-network"
+          ],
+          "sourceIds": [
+            "nt1",
+            "nt2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REF-2.8.5-s3",
+      "title": "DOMと読み込みイベントの旧プロパティ",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "PerformanceTimingプロパティ",
+            "時点・意味"
+          ],
+          "rows": [
+            [
+              "domLoading",
+              "文書のreadyStateをloadingに設定する直前。実装差がある旧指標"
+            ],
+            [
+              "domInteractive",
+              "interactiveに設定する直前"
+            ],
+            [
+              "domContentLoadedEventStart / domContentLoadedEventEnd",
+              "DOMContentLoadedの開始・処理終了"
+            ],
+            [
+              "domComplete",
+              "completeに設定する直前"
+            ],
+            [
+              "loadEventStart / loadEventEnd",
+              "loadイベントの開始・処理終了"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.8.5-document"
+          ],
+          "sourceIds": [
+            "nt1",
+            "nt2"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "DOMContentLoadedはHTML解析と関連スクリプトの処理を終えた段階です。画像などの読み込みを一般に待つloadとは区別します。loadEventEndはloadハンドラーの実行中にはまだ確定しません。現行PerformanceNavigationTimingには旧domLoadingはありません。",
+          "scopeDetailIds": [
+            "2.8.5-document"
+          ],
+          "sourceIds": [
+            "nt1",
+            "nt2"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "計測",
+            "旧API",
+            "現行API"
+          ],
+          "rows": [
+            [
+              "総時間",
+              "loadEventEnd - navigationStart",
+              "loadEventEnd - startTime"
+            ],
+            [
+              "DOMContentLoadedの処理時間",
+              "domContentLoadedEventEnd - domContentLoadedEventStart",
+              "同じプロパティ名の差"
+            ],
+            [
+              "loadイベント処理時間",
+              "loadEventEnd - loadEventStart",
+              "同じプロパティ名の差"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.8.5-legacy",
+            "2.8.5-document"
+          ],
+          "sourceIds": [
+            "nt1",
+            "nt2"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "(() => {\n  const t = {\n    navigationStart: 1000, domainLookupStart: 1010,\n    domainLookupEnd: 1025, connectStart: 1025,\n    secureConnectionStart: 1035, connectEnd: 1060,\n    requestStart: 1060, responseStart: 1140,\n    responseEnd: 1180, domInteractive: 1200,\n    domContentLoadedEventStart: 1210,\n    domContentLoadedEventEnd: 1215,\n    loadEventStart: 1300, loadEventEnd: 1304\n  };\n  console.log(t.domainLookupEnd - t.domainLookupStart);\n  console.log(t.connectEnd - t.connectStart,\n              t.connectEnd - t.secureConnectionStart);\n  console.log(t.responseStart - t.requestStart,\n              t.responseEnd - t.responseStart);\n  console.log(t.domContentLoadedEventEnd - t.domContentLoadedEventStart,\n              t.loadEventEnd - t.navigationStart);\n})();",
+          "context": "固定データの計算例です。ブラウザまたはNodeのclassic script相当で実行します。実測時刻ではありません。",
+          "labId": "LAB-32",
+          "scopeDetailIds": [
+            "2.8.5-network",
+            "2.8.5-document"
+          ],
+          "sourceIds": [
+            "nt1",
+            "nt2"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "出力は15、35 25、80 40、5 304です（ms）。25msのTLS時間は35msの接続時間に含まれます。受信とDOM解析などは重なることがあるため、全項目の差を無条件に足す方法は適切ではありません。",
+          "scopeDetailIds": [
+            "2.8.5-network",
+            "2.8.5-document"
+          ],
+          "sourceIds": [
+            "nt1",
+            "nt2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REF-2.8.5-s4",
+      "title": "主文書を現行APIで実測する",
+      "blocks": [
+        {
+          "type": "code",
+          "language": "js",
+          "code": "(() => {\n  const n = performance.getEntriesByType('navigation')[0];\n  if (!n || n.loadEventEnd === 0) {\n    console.log('not ready');\n    return;\n  }\n  console.log(n.entryType, n.startTime);\n  console.log(n.loadEventEnd >= n.loadEventStart,\n              n.responseEnd >= n.responseStart);\n  const old = performance.timing;\n  console.log(old && old.loadEventEnd > 0\n    ? old.loadEventEnd - old.navigationStart >= 0 : 'unavailable');\n})();",
+          "context": "LAB-32の専用ローカルページで、loadイベントの完了後に開発者ツールからclassic scriptとして実行します。",
+          "labId": "LAB-32",
+          "scopeDetailIds": [
+            "2.8.5-legacy",
+            "2.8.5-network",
+            "2.8.5-document"
+          ],
+          "sourceIds": [
+            "nt1",
+            "nt2"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "正常な固定ページではnavigation 0、true trueが得られます。最後は旧APIを利用できればtrue、利用できなければunavailableです。時刻そのものを固定せず、計測対象と順序の関係を確認します。",
+          "scopeDetailIds": [
+            "2.8.5-legacy",
+            "2.8.5-document"
+          ],
+          "sourceIds": [
+            "nt1",
+            "nt2",
+            "mdn"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "旧APIから現行APIへ移るときはnavigationStartの代わりにstartTime（ナビゲーションエントリでは0）を基準にします。未確定値を除外してから同条件のページを比較します。",
+          "scopeDetailIds": [
+            "2.8.5-legacy",
+            "2.8.5-document"
+          ],
+          "sourceIds": [
+            "nt1",
+            "nt2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REF-2.8.5-s5",
+      "title": "操作時刻と画像ロードは別の計測対象",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "利用者操作はイベントのtimeStampで発生時刻を取得でき、同じ時間原点のperformance.now()でハンドラー開始時点を比較できます。古い実装で基準が異なることに注意し、現在日時のDate.now()と直接引き算しません。",
+          "scopeDetailIds": [
+            "2.8.5-action-resource"
+          ],
+          "sourceIds": [
+            "dom",
+            "nt2"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "(() => {\n  const button = document.querySelector('#measure');\n  button.addEventListener('click', e => {\n    const now = performance.now();\n    console.log(Number.isFinite(e.timeStamp),\n                Number.isFinite(now), now >= e.timeStamp);\n  }, {once: true});\n})();",
+          "context": "LAB-32の専用ローカルページの開発者ツールでclassic scriptとして登録し、「計算時間を測る」に対応する #measure ボタンをクリックします。",
+          "labId": "LAB-32",
+          "scopeDetailIds": [
+            "2.8.5-action-resource"
+          ],
+          "sourceIds": [
+            "dom",
+            "nt2"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "現行Chromiumの固定ページではtrue true trueを確認します。イベント時刻と現在時刻の差はイベントの発生から観測時点までの目安であり、ハンドラー全体の処理時間は開始・終了のperformance.now()の差で別に求めます。",
+          "scopeDetailIds": [
+            "2.8.5-action-resource"
+          ],
+          "sourceIds": [
+            "dom",
+            "nt2"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "画像の取得はResource Timingを使います。画像のloadイベントが完了した後、対象URLのPerformanceResourceTimingを探します。別オリジンの詳細時刻はTiming-Allow-Originの条件で制限されます。CORSによる本文の読み取り許可とは別です。エントリの記録数にも制限があります。",
+          "scopeDetailIds": [
+            "2.8.5-action-resource"
+          ],
+          "sourceIds": [
+            "rt"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "(() => {\n  const image = document.querySelector('#sample');\n  const r = performance.getEntriesByName(image.src, 'resource').at(-1);\n  if (!r) {\n    console.log('not available');\n    return;\n  }\n  console.log(r.entryType, r.initiatorType, image.naturalWidth);\n  console.log(r.duration >= 0, r.responseEnd >= r.startTime);\n})();",
+          "context": "LAB-32で「画像を読み込む」に対応する #load-image ボタンを実行し、計測完了後に同じページの開発者ツールでclassic scriptとして実行します。",
+          "labId": "LAB-32",
+          "scopeDetailIds": [
+            "2.8.5-action-resource"
+          ],
+          "sourceIds": [
+            "rt"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "固定画像ではresource img 80、true trueが得られます。durationは通常、リソース取得開始から応答終了までの時間であり、画像の画面描画完了までを保証する指標ではありません。",
+          "scopeDetailIds": [
+            "2.8.5-action-resource"
+          ],
+          "sourceIds": [
+            "rt"
+          ]
+        },
+        {
+          "type": "labLink",
+          "labId": "LAB-32",
+          "text": "LAB-32：主文書・画像・操作の実測"
+        }
+      ]
+    }
+  ]
+}
