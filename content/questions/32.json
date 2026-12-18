@@ -1,0 +1,576 @@
+{
+  "id": "QUIZ-32",
+  "kind": "quiz",
+  "title": "計測・可視性",
+  "status": "verified",
+  "scope": [
+    "2.8.2",
+    "2.8.4",
+    "2.8.5"
+  ],
+  "prerequisites": [
+    "DAY-32"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "hr",
+      "title": "W3C High Resolution Time",
+      "url": "https://www.w3.org/TR/hr-time-3/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "visibility",
+      "title": "WHATWG HTML — Page visibility",
+      "url": "https://html.spec.whatwg.org/multipage/interaction.html#page-visibility",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "nt1",
+      "title": "W3C Navigation Timing (2012)",
+      "url": "https://www.w3.org/TR/navigation-timing/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "nt2",
+      "title": "W3C Navigation Timing Level 2",
+      "url": "https://www.w3.org/TR/navigation-timing-2/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "rt",
+      "title": "W3C Resource Timing",
+      "url": "https://www.w3.org/TR/resource-timing/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "dom-event",
+      "title": "WHATWG DOM — Event.timeStamp",
+      "url": "https://dom.spec.whatwg.org/#dom-event-timestamp",
+      "checked": "2026-12-18"
+    }
+  ],
+  "questions": [
+    {
+      "id": "QUIZ-32-q01",
+      "kind": "multiple",
+      "stem": "performance.now()について正しい説明をすべて選んでください。",
+      "scope": [
+        "2.8.2"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "hr"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "時間原点を基準としたミリ秒を返す。"
+        },
+        {
+          "id": "b",
+          "text": "システム時計を1時間戻すと必ず1時間分減少する。"
+        },
+        {
+          "id": "c",
+          "text": "値の差を用いて同一環境の経過時間を計測できる。"
+        },
+        {
+          "id": "d",
+          "text": "必ずナノ秒単位の値を返す。"
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "rationales": {
+        "a": "time originからのミリ秒を返し、小数になる場合があります。",
+        "b": "単調時計が使われるためシステム時計の調整で逆行しません。",
+        "c": "終了値から開始値を引くと経過時間です。",
+        "d": "時刻の精度には環境やセキュリティ上の制限があります。"
+      }
+    },
+    {
+      "id": "QUIZ-32-q02",
+      "kind": "code",
+      "stem": "次のコードの出力として正しいものはどれですか。",
+      "scope": [
+        "2.8.2"
+      ],
+      "sourceIds": [
+        "hr"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "true false"
+        },
+        {
+          "id": "b",
+          "text": "false true"
+        },
+        {
+          "id": "c",
+          "text": "true true"
+        },
+        {
+          "id": "d",
+          "text": "false false"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "2回目の値は1回目より小さくなりません。",
+        "b": "performance.now()の戻り値はnumberです。",
+        "c": "同一時間原点の単調時計で、値はnumberです。",
+        "d": "どちらの条件も成立します。"
+      },
+      "code": "(() => {\n  const a = performance.now();\n  const b = performance.now();\n  console.log(typeof a === 'number', b >= a);\n})();",
+      "context": "読み込み完了後の専用HTTPローカルページでclassic scriptとして単独実行します。",
+      "testId": "LAB-32"
+    },
+    {
+      "id": "QUIZ-32-q03",
+      "kind": "short",
+      "stem": "同一時間原点を基準とする高分解能の時刻を取得するPerformanceオブジェクトのメソッド名を書いてください。",
+      "scope": [
+        "2.8.2"
+      ],
+      "sourceIds": [
+        "hr"
+      ],
+      "acceptedAnswers": [
+        "now",
+        "now()",
+        "performance.now()"
+      ],
+      "normalization": "trim",
+      "explanation": "performance.now()です。前後の空白は無視し、大文字小文字は区別します。"
+    },
+    {
+      "id": "QUIZ-32-q04",
+      "kind": "multiple",
+      "stem": "Page Visibilityの説明として正しいものをすべて選んでください。",
+      "scope": [
+        "2.8.4"
+      ],
+      "sourceIds": [
+        "visibility"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "document.hiddenは真偽値である。"
+        },
+        {
+          "id": "b",
+          "text": "document.visibilityStateは現在の文書の可視状態を表す。"
+        },
+        {
+          "id": "c",
+          "text": "visibilitychangeはDocumentに通知される。"
+        },
+        {
+          "id": "d",
+          "text": "document.hiddenは任意のHTML要素のhidden属性と同義である。"
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "c"
+      ],
+      "rationales": {
+        "a": "可視状態がhiddenならtrueです。",
+        "b": "通常の値はvisibleまたはhiddenです。",
+        "c": "状態変化を受けて現在の値を確認します。",
+        "d": "文書全体の可視性と要素の表示制御は別です。"
+      }
+    },
+    {
+      "id": "QUIZ-32-q05",
+      "kind": "code",
+      "stem": "次のコードで合成イベントを送信したとき、出力はどれですか。",
+      "scope": [
+        "2.8.4"
+      ],
+      "sourceIds": [
+        "visibility"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "0 false"
+        },
+        {
+          "id": "b",
+          "text": "1 true"
+        },
+        {
+          "id": "c",
+          "text": "2 true"
+        },
+        {
+          "id": "d",
+          "text": "1 false"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "登録されたリスナーは一度呼ばれます。",
+        "b": "合成イベントでリスナーが一度呼ばれ、hiddenとvisibilityStateの関係は成立します。",
+        "c": "dispatchEvent()は一回だけ呼んでいます。",
+        "d": "hiddenはvisibilityStateがhiddenかどうかに対応します。"
+      },
+      "code": "(() => {\n  let count = 0;\n  function onChange() { count++; }\n  document.addEventListener('visibilitychange', onChange);\n  document.dispatchEvent(new Event('visibilitychange'));\n  document.removeEventListener('visibilitychange', onChange);\n  console.log(count, document.hidden === (document.visibilityState === 'hidden'));\n})();",
+      "context": "読み込み完了後の専用HTTPローカルページでclassic scriptとして単独実行します。 合成イベントであり、実際のタブ切替を発生させません。",
+      "testId": "LAB-32"
+    },
+    {
+      "id": "QUIZ-32-q06",
+      "kind": "single",
+      "stem": "文書が見えていない間に画面更新用タイマーを停止する設計として適切なものはどれですか。",
+      "scope": [
+        "2.8.4"
+      ],
+      "sourceIds": [
+        "visibility"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "毎回blurイベントのみを使用し、文書の状態を確認しない。"
+        },
+        {
+          "id": "b",
+          "text": "hidden状態でも更新タイマーを重複登録する。"
+        },
+        {
+          "id": "c",
+          "text": "document.hiddenにtrueを代入して文書を非表示にする。"
+        },
+        {
+          "id": "d",
+          "text": "初期状態とvisibilitychangeを確認し、停止・再開を重複なく行う。"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "rationales": {
+        "a": "入力フォーカスと可視状態は同じではありません。",
+        "b": "不要な更新や多重実行につながります。",
+        "c": "document.hiddenは読み取り専用の状態です。",
+        "d": "初期状態と状態変化を両方扱い、適切にタイマーを停止・再開します。"
+      }
+    },
+    {
+      "id": "QUIZ-32-q07",
+      "kind": "single",
+      "stem": "旧Navigation Timingのperformance.timingと現行PerformanceNavigationTimingの時間基準の組合せはどれですか。",
+      "scope": [
+        "2.8.5"
+      ],
+      "sourceIds": [
+        "nt1",
+        "nt2"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "旧: time origin基準、現行: Unixエポック基準"
+        },
+        {
+          "id": "b",
+          "text": "旧: Unixエポック基準、現行: time origin基準"
+        },
+        {
+          "id": "c",
+          "text": "両方ともナノ秒単位のUnixエポック基準"
+        },
+        {
+          "id": "d",
+          "text": "両方とも直前のイベントからの経過時間"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "基準が逆です。",
+        "b": "旧時刻はUnixエポックからのms、現行は時間原点からのmsです。",
+        "c": "単位はmsです。",
+        "d": "各プロパティは同じ基準の時点を表すので、区間は差から求めます。"
+      }
+    },
+    {
+      "id": "QUIZ-32-q08",
+      "kind": "code",
+      "stem": "固定した旧PerformanceTiming相当の値からDNS時間と応答受信時間を求めます。出力はどれですか。",
+      "scope": [
+        "2.8.5"
+      ],
+      "sourceIds": [
+        "nt1"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "12 70"
+        },
+        {
+          "id": "b",
+          "text": "112 70"
+        },
+        {
+          "id": "c",
+          "text": "12 190"
+        },
+        {
+          "id": "d",
+          "text": "70 12"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "112−100=12、260−190=70です。",
+        "b": "DNS終了値自体は区間の長さではありません。",
+        "c": "応答開始値自体は受信時間ではありません。",
+        "d": "DNSと応答受信の順序が逆です。"
+      },
+      "code": "(() => {\n  const t = {domainLookupStart: 100, domainLookupEnd: 112,\n    responseStart: 190, responseEnd: 260};\n  console.log(t.domainLookupEnd - t.domainLookupStart,\n    t.responseEnd - t.responseStart);\n})();",
+      "context": "読み込み完了後の専用HTTPローカルページでclassic scriptとして単独実行します。 固定データによる計算例です。",
+      "testId": "LAB-32"
+    },
+    {
+      "id": "QUIZ-32-q09",
+      "kind": "single",
+      "stem": "connectStart=30、secureConnectionStart=45、connectEnd=80のとき、TLS時間と接続全体の時間について正しいものはどれですか。値は同一基準でTLS接続の有効な計測値とします。",
+      "scope": [
+        "2.8.5"
+      ],
+      "sourceIds": [
+        "nt1",
+        "nt2"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "TLS 50ms、接続全体35ms"
+        },
+        {
+          "id": "b",
+          "text": "TLS 35ms、接続全体85ms"
+        },
+        {
+          "id": "c",
+          "text": "TLS 35ms、接続全体50ms"
+        },
+        {
+          "id": "d",
+          "text": "TLS 45ms、接続全体80ms"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "差を求める開始点が逆です。",
+        "b": "TLS区間は接続全体に含まれるため加算しません。",
+        "c": "80−45=35、80−30=50です。",
+        "d": "時点の値自体は経過時間ではありません。"
+      }
+    },
+    {
+      "id": "QUIZ-32-q10",
+      "kind": "multiple",
+      "stem": "Navigation Timingの文書イベントに関して正しいものをすべて選んでください。",
+      "scope": [
+        "2.8.5"
+      ],
+      "sourceIds": [
+        "nt1",
+        "nt2"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "DOMContentLoadedとloadは常に同じ時点で発生する。"
+        },
+        {
+          "id": "b",
+          "text": "domInteractiveは文書のreadyStateがinteractiveになる段階を表す。"
+        },
+        {
+          "id": "c",
+          "text": "loadイベントのリスナー実行中にはloadEventEndが未確定の場合がある。"
+        },
+        {
+          "id": "d",
+          "text": "旧domLoadingは現行PerformanceNavigationTimingにも同名で存在する。"
+        }
+      ],
+      "correct": [
+        "b",
+        "c"
+      ],
+      "rationales": {
+        "a": "画像などの読み込みを待つかどうかなどに違いがあります。",
+        "b": "文書準備状態の変化に対応します。",
+        "c": "イベントの処理終了前に終了時刻は確定しません。",
+        "d": "domLoadingは旧PerformanceTimingのプロパティです。"
+      }
+    },
+    {
+      "id": "QUIZ-32-q11",
+      "kind": "code",
+      "stem": "HTTP文書の読み込み完了後に実行するコードの出力として正しいものはどれですか。",
+      "scope": [
+        "2.8.5"
+      ],
+      "sourceIds": [
+        "nt2"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "resource false"
+        },
+        {
+          "id": "b",
+          "text": "navigation false"
+        },
+        {
+          "id": "c",
+          "text": "undefined true"
+        },
+        {
+          "id": "d",
+          "text": "navigation true"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "rationales": {
+        "a": "主文書のナビゲーションエントリを取得しています。",
+        "b": "loadEventEndはloadEventStart以上です。",
+        "c": "通常のHTTPナビゲーションのエントリがあります。",
+        "d": "entryTypeはnavigationで、loadの開始・終了の順序は成立します。"
+      },
+      "code": "(() => {\n  const n = performance.getEntriesByType('navigation')[0];\n  console.log(n.entryType, n.loadEventEnd >= n.loadEventStart);\n})();",
+      "context": "読み込み完了後の専用HTTPローカルページでclassic scriptとして単独実行します。 navigationエントリが存在し、loadイベント処理終了後とします。",
+      "testId": "LAB-32"
+    },
+    {
+      "id": "QUIZ-32-q12",
+      "kind": "multiple",
+      "stem": "測定対象に適したAPIの組合せをすべて選んでください。",
+      "scope": [
+        "2.8.2",
+        "2.8.5"
+      ],
+      "sourceIds": [
+        "hr",
+        "nt2",
+        "rt",
+        "dom-event"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "主文書の読み込み: PerformanceNavigationTiming"
+        },
+        {
+          "id": "b",
+          "text": "画像などの個別リソース: PerformanceResourceTiming"
+        },
+        {
+          "id": "c",
+          "text": "同一環境の処理時間: performance.now()の差"
+        },
+        {
+          "id": "d",
+          "text": "操作イベントの発生時刻: document.visibilityState"
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "c"
+      ],
+      "rationales": {
+        "a": "主文書の各読み込み段階を観測します。",
+        "b": "リソース単位の読み込み時間を観測できます。",
+        "c": "同じ時間原点の値の差を取ります。",
+        "d": "イベントの時刻はEvent.timeStampなどを参照し、visibilityStateは文書の可視状態です。"
+      }
+    },
+    {
+      "id": "QUIZ-32-q13",
+      "kind": "single",
+      "stem": "別オリジン画像のResource Timingで、Timing-Allow-Originによる許可がない場合の説明はどれですか。",
+      "scope": [
+        "2.8.5"
+      ],
+      "sourceIds": [
+        "rt"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "画像は必ず読み込み失敗する。"
+        },
+        {
+          "id": "b",
+          "text": "DNS・接続などの詳細な計測値が制限されることがある。"
+        },
+        {
+          "id": "c",
+          "text": "CORSヘッダーがあればTiming-Allow-Originは一切不要である。"
+        },
+        {
+          "id": "d",
+          "text": "全リソースのエントリが必ず空になる。"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "画像の読み込み可否と計測情報の公開は別です。",
+        "b": "クロスオリジンの詳細時刻には公開制限があります。",
+        "c": "応答本文の読み取りと時刻の公開は別の制御です。",
+        "d": "制限された値を持つエントリが得られる場合があります。"
+      }
+    },
+    {
+      "id": "QUIZ-32-q14",
+      "kind": "short",
+      "stem": "文書の可視状態が変化した際にDocumentへ通知されるイベント名を書いてください。",
+      "scope": [
+        "2.8.4"
+      ],
+      "sourceIds": [
+        "visibility"
+      ],
+      "acceptedAnswers": [
+        "visibilitychange"
+      ],
+      "normalization": "trim",
+      "explanation": "visibilitychangeです。大文字小文字を区別します。"
+    }
+  ]
+}
