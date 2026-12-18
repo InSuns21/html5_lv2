@@ -1,6 +1,7 @@
 # DAY-29 Server-Sent Events・通信比較
 
-状態: 未着手
+状態: 進行中
+担当: ChatGPT（2026-12-18）
 成果物: `content/days/29.json`
 依存: INFRA-SCHEMA
 対象: 2.6.3, 2.6.1, 2.6.2
