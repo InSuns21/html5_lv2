@@ -1,0 +1,1321 @@
+{
+  "id": "QUIZ-01",
+  "kind": "quiz",
+  "title": "診断・HTML/CSSとブラウザの前提",
+  "status": "verified",
+  "scope": [],
+  "prerequisites": [
+    "DAY-01"
+  ],
+  "sources": [
+    {
+      "id": "official",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "ecma",
+      "title": "ECMA-262 ECMAScript Language: Expressions",
+      "url": "https://tc39.es/ecma262/multipage/ecmascript-language-expressions.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "collections",
+      "title": "ECMA-262 Indexed Collections",
+      "url": "https://tc39.es/ecma262/multipage/indexed-collections.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "dom",
+      "title": "WHATWG DOM Standard",
+      "url": "https://dom.spec.whatwg.org/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "timers",
+      "title": "WHATWG HTML: Timers",
+      "url": "https://html.spec.whatwg.org/multipage/timers-and-user-prompts.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "history",
+      "title": "WHATWG HTML: Navigation and session history",
+      "url": "https://html.spec.whatwg.org/multipage/nav-history-apis.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "selectors",
+      "title": "W3C Selectors Level 4",
+      "url": "https://www.w3.org/TR/selectors-4/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "console",
+      "title": "WHATWG Console",
+      "url": "https://console.spec.whatwg.org/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "canvas",
+      "title": "WHATWG HTML: Canvas",
+      "url": "https://html.spec.whatwg.org/multipage/canvas.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "svg",
+      "title": "W3C SVG 2",
+      "url": "https://www.w3.org/TR/SVG2/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "animation",
+      "title": "WHATWG HTML: Animation frames",
+      "url": "https://html.spec.whatwg.org/multipage/imagebitmap-and-animations.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "media",
+      "title": "WHATWG HTML: Media elements",
+      "url": "https://html.spec.whatwg.org/multipage/media.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "storage",
+      "title": "WHATWG HTML: Web storage",
+      "url": "https://html.spec.whatwg.org/multipage/webstorage.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "idb",
+      "title": "W3C Indexed Database API",
+      "url": "https://w3c.github.io/IndexedDB/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "file",
+      "title": "W3C File API",
+      "url": "https://w3c.github.io/FileAPI/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "binary",
+      "title": "ECMA-262 Structured Data",
+      "url": "https://tc39.es/ecma262/multipage/structured-data.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "ws",
+      "title": "WHATWG WebSockets",
+      "url": "https://websockets.spec.whatwg.org/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "xhr",
+      "title": "WHATWG XMLHttpRequest",
+      "url": "https://xhr.spec.whatwg.org/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "sse",
+      "title": "WHATWG HTML: Server-sent events",
+      "url": "https://html.spec.whatwg.org/multipage/server-sent-events.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "geo",
+      "title": "W3C Geolocation",
+      "url": "https://www.w3.org/TR/geolocation/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "orientation",
+      "title": "W3C Device Orientation and Motion",
+      "url": "https://www.w3.org/TR/orientation-event/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "worker",
+      "title": "WHATWG HTML: Web workers",
+      "url": "https://html.spec.whatwg.org/multipage/workers.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "hr",
+      "title": "W3C High Resolution Time",
+      "url": "https://www.w3.org/TR/hr-time-3/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "appcache",
+      "title": "W3C HTML5 (2014): Offline Web applications",
+      "url": "https://www.w3.org/TR/2014/REC-html5-20141028/browsers.html#offline",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "visibility",
+      "title": "WHATWG HTML: Page visibility",
+      "url": "https://html.spec.whatwg.org/multipage/interaction.html#page-visibility",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "nt1",
+      "title": "W3C Navigation Timing (2012)",
+      "url": "https://www.w3.org/TR/navigation-timing/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "nt2",
+      "title": "W3C Navigation Timing Level 2",
+      "url": "https://www.w3.org/TR/navigation-timing-2/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "origin",
+      "title": "WHATWG URL Standard: Origin",
+      "url": "https://url.spec.whatwg.org/#origin",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "fetch",
+      "title": "WHATWG Fetch",
+      "url": "https://fetch.spec.whatwg.org/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "secure",
+      "title": "W3C Secure Contexts",
+      "url": "https://w3c.github.io/webappsec-secure-contexts/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "mixed",
+      "title": "W3C Mixed Content",
+      "url": "https://w3c.github.io/webappsec-mixed-content/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "parsing",
+      "title": "WHATWG HTML: Parsing",
+      "url": "https://html.spec.whatwg.org/multipage/parsing.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "script",
+      "title": "WHATWG HTML: Scripting",
+      "url": "https://html.spec.whatwg.org/multipage/scripting.html",
+      "checked": "2026-12-18"
+    }
+  ],
+  "questions": [
+    {
+      "id": "QUIZ-01-q01",
+      "kind": "code",
+      "stem": "次のコードの出力はどれですか。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "ecma"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "6 → 6"
+        },
+        {
+          "id": "b",
+          "text": "51 → 6"
+        },
+        {
+          "id": "c",
+          "text": "51 → 51"
+        },
+        {
+          "id": "d",
+          "text": "TypeError"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "1行目は文字列との加算なので連結されます。",
+        "b": "1行目は文字列連結、2行目は明示的な数値変換後の加算です。",
+        "c": "Numberは数値を返すので2行目は数値加算です。",
+        "d": "この組み合わせでTypeErrorは発生しません。"
+      },
+      "code": "\"use strict\";\nconsole.log(\"5\" + 1);\nconsole.log(Number(\"5\") + 1);",
+      "context": "独立したブラウザのclassic script（strict mode）。Consoleの各行を「 → 」で区切り、同じ行の複数値は空白で区切ります。",
+      "testId": "LAB-03"
+    },
+    {
+      "id": "QUIZ-01-q02",
+      "kind": "code",
+      "stem": "配列のスプレッド構文を利用した次のコードの出力はどれですか。",
+      "scope": [
+        "2.1.2"
+      ],
+      "sourceIds": [
+        "ecma",
+        "collections"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "3 3"
+        },
+        {
+          "id": "b",
+          "text": "2 2"
+        },
+        {
+          "id": "c",
+          "text": "2 3"
+        },
+        {
+          "id": "d",
+          "text": "TypeError"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "元の配列aに要素は追加されません。",
+        "b": "bには追加の要素3が入ります。",
+        "c": "スプレッドでaの要素を展開して別の配列bを作ります。",
+        "d": "constで宣言した配列でもその要素を展開できます。"
+      },
+      "code": "\"use strict\";\nconst a = [1, 2];\nconst b = [...a, 3];\nconsole.log(a.length, b.length);",
+      "context": "独立したブラウザのclassic script（strict mode）。Consoleの各行を「 → 」で区切り、同じ行の複数値は空白で区切ります。",
+      "testId": "LAB-08"
+    },
+    {
+      "id": "QUIZ-01-q03",
+      "kind": "code",
+      "stem": "親要素に登録したリスナーの出力はどれですか。",
+      "scope": [
+        "2.2.1"
+      ],
+      "sourceIds": [
+        "dom"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "BUTTON DIV"
+        },
+        {
+          "id": "b",
+          "text": "DIV BUTTON"
+        },
+        {
+          "id": "c",
+          "text": "BUTTON BUTTON"
+        },
+        {
+          "id": "d",
+          "text": "何も出力されない"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "targetはこのイベントの対象、currentTargetは現在リスナーが動いている親要素です。",
+        "b": "targetとcurrentTargetが逆です。",
+        "c": "リスナーを登録したのは親のdivです。",
+        "d": "bubblesがtrueなので、親にもイベントが伝播します。"
+      },
+      "code": "\"use strict\";\nconst parent = document.createElement(\"div\");\nconst button = document.createElement(\"button\");\nparent.append(button);\nparent.addEventListener(\"test\", e => {\n  console.log(e.target.tagName, e.currentTarget.tagName);\n});\nbutton.dispatchEvent(new Event(\"test\", {bubbles: true}));",
+      "context": "独立したブラウザのclassic script（strict mode）。Consoleの各行を「 → 」で区切り、同じ行の複数値は空白で区切ります。",
+      "testId": "LAB-13"
+    },
+    {
+      "id": "QUIZ-01-q04",
+      "kind": "code",
+      "stem": "次のDOM操作の出力はどれですか。",
+      "scope": [
+        "2.2.2"
+      ],
+      "sourceIds": [
+        "dom"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "1 A"
+        },
+        {
+          "id": "b",
+          "text": "1 <b>A</b>"
+        },
+        {
+          "id": "c",
+          "text": "0 A"
+        },
+        {
+          "id": "d",
+          "text": "0 <b>A</b>"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "rationales": {
+        "a": "textContentは文字列をHTMLとして解析しません。",
+        "b": "b要素は生成されません。",
+        "c": "テキストとして山括弧も保持されます。",
+        "d": "テキストノードを作り、子要素の数は0です。"
+      },
+      "code": "\"use strict\";\nconst p = document.createElement(\"p\");\np.textContent = \"<b>A</b>\";\nconsole.log(p.children.length, p.textContent);",
+      "context": "独立したブラウザのclassic script（strict mode）。Consoleの各行を「 → 」で区切り、同じ行の複数値は空白で区切ります。",
+      "testId": "LAB-11"
+    },
+    {
+      "id": "QUIZ-01-q05",
+      "kind": "single",
+      "stem": "ブラウザのsetTimeout(callback, 0)について正しい説明はどれですか。",
+      "scope": [
+        "2.2.3"
+      ],
+      "sourceIds": [
+        "timers"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "現在のJavaScript処理を中断してcallbackを実行する。"
+        },
+        {
+          "id": "b",
+          "text": "現在の同期処理が終了した後にcallbackを実行できるようにする。"
+        },
+        {
+          "id": "c",
+          "text": "必ず0ミリ秒後に実行を開始する。"
+        },
+        {
+          "id": "d",
+          "text": "callbackを1回だけ実行するにはsetIntervalも必須である。"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "現在実行中の処理を割り込んで実行するわけではありません。",
+        "b": "タイマーのコールバックは後続のタスクとして実行されます。",
+        "c": "実行時刻はイベントループやタイマー制約によって遅れ得ます。",
+        "d": "setTimeout単独で1回のコールバックを予約できます。"
+      }
+    },
+    {
+      "id": "QUIZ-01-q06",
+      "kind": "code",
+      "stem": "セレクターによる検索結果について、次の出力はどれですか。",
+      "scope": [
+        "2.2.4"
+      ],
+      "sourceIds": [
+        "dom",
+        "selectors"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "2 2"
+        },
+        {
+          "id": "b",
+          "text": "1 1"
+        },
+        {
+          "id": "c",
+          "text": "1 2"
+        },
+        {
+          "id": "d",
+          "text": "0 0"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "先に取得したNodeListは静的です。",
+        "b": "再検索では新たに一致した要素も含みます。",
+        "c": "先の結果は変化せず、再検索で2件になります。",
+        "d": "文書に追加されていない要素の子孫でも検索できます。"
+      },
+      "code": "\"use strict\";\nconst root = document.createElement(\"div\");\nroot.innerHTML = '<p class=\"x\">A</p><p>B</p>';\nconst found = root.querySelectorAll(\".x\");\nroot.lastElementChild.classList.add(\"x\");\nconsole.log(found.length, root.querySelectorAll(\".x\").length);",
+      "context": "独立したブラウザのclassic script（strict mode）。Consoleの各行を「 → 」で区切り、同じ行の複数値は空白で区切ります。",
+      "testId": "LAB-12"
+    },
+    {
+      "id": "QUIZ-01-q07",
+      "kind": "short",
+      "stem": "現在の文書を再読み込みせず、セッション履歴に新しいエントリを追加するHistoryのメソッド名を答えてください。",
+      "scope": [
+        "2.2.5"
+      ],
+      "sourceIds": [
+        "history"
+      ],
+      "acceptedAnswers": [
+        "pushState",
+        "pushState()",
+        "history.pushState",
+        "history.pushState()"
+      ],
+      "normalization": "trim",
+      "explanation": "pushStateです。replaceStateは現在のエントリを置き換えます。括弧とhistory修飾の有無を許容し、前後の空白を除去します。"
+    },
+    {
+      "id": "QUIZ-01-q08",
+      "kind": "multiple",
+      "stem": "Console APIの使い方について正しい説明をすべて選んでください。",
+      "scope": [
+        "2.2.6"
+      ],
+      "sourceIds": [
+        "console"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "console.warn()で警告レベルのメッセージを出力できる。"
+        },
+        {
+          "id": "b",
+          "text": "console.assert(false, '失敗')は例外を必ずスローする。"
+        },
+        {
+          "id": "c",
+          "text": "console.trace()で呼び出しのスタック情報を確認できる。"
+        },
+        {
+          "id": "d",
+          "text": "console.error()を呼ぶと後続のJavaScriptは必ず停止する。"
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "rationales": {
+        "a": "warnは警告レベルのログを扱います。",
+        "b": "Consoleのassertは条件が偽ならメッセージを記録するもので、例外を必ず投げる仕様ではありません。",
+        "c": "traceはスタックトレースを出力するために使います。",
+        "d": "エラーレベルのログであり、throwとは別です。"
+      }
+    },
+    {
+      "id": "QUIZ-01-q09",
+      "kind": "code",
+      "stem": "1×1ピクセルのCanvasに赤い矩形を描きます。次の出力はどれですか。",
+      "scope": [
+        "2.3.1"
+      ],
+      "sourceIds": [
+        "canvas"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "0,0,0,0"
+        },
+        {
+          "id": "b",
+          "text": "255,0,0,0"
+        },
+        {
+          "id": "c",
+          "text": "0,0,255,255"
+        },
+        {
+          "id": "d",
+          "text": "255,0,0,255"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "rationales": {
+        "a": "描画前の透明黒ではなく赤を塗りつぶしています。",
+        "b": "不透明な色のアルファ値は255です。",
+        "c": "データの並びはRGBAであり、青ではありません。",
+        "d": "Rが255、GとBが0、Aが255です。"
+      },
+      "code": "\"use strict\";\nconst canvas = document.createElement(\"canvas\");\ncanvas.width = canvas.height = 1;\nconst ctx = canvas.getContext(\"2d\");\nctx.fillStyle = \"#ff0000\";\nctx.fillRect(0, 0, 1, 1);\nconsole.log(Array.from(ctx.getImageData(0, 0, 1, 1).data).join(\",\"));",
+      "context": "独立したブラウザのclassic script（strict mode）。Consoleの各行を「 → 」で区切り、同じ行の複数値は空白で区切ります。2D描画コンテキストが利用可能なChromiumを前提とします。",
+      "testId": "LAB-19"
+    },
+    {
+      "id": "QUIZ-01-q10",
+      "kind": "short",
+      "stem": "SVGのcircle要素をJavaScriptから作る際に名前空間URIを指定できるDocumentのメソッド名は何ですか。",
+      "scope": [
+        "2.3.2"
+      ],
+      "sourceIds": [
+        "svg",
+        "dom"
+      ],
+      "acceptedAnswers": [
+        "createElementNS",
+        "createElementNS()",
+        "document.createElementNS",
+        "document.createElementNS()"
+      ],
+      "normalization": "trim",
+      "explanation": "createElementNSです。例えばdocument.createElementNS('http://www.w3.org/2000/svg', 'circle')とします。括弧とdocument修飾の有無を許容します。"
+    },
+    {
+      "id": "QUIZ-01-q11",
+      "kind": "single",
+      "stem": "requestAnimationFrame(callback)について正しい説明はどれですか。",
+      "scope": [
+        "2.3.3"
+      ],
+      "sourceIds": [
+        "animation"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "1回登録すれば、停止操作まで自動的に毎フレーム実行される。"
+        },
+        {
+          "id": "b",
+          "text": "次の描画更新に向けたコールバックを1回登録する。"
+        },
+        {
+          "id": "c",
+          "text": "固定で毎秒60回の実行を保証する。"
+        },
+        {
+          "id": "d",
+          "text": "戻り値はPromiseである。"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "コールバックを継続するには再登録が必要です。",
+        "b": "描画更新に合わせた1回のコールバックを登録します。",
+        "c": "画面の更新頻度や可視状態などに依存します。",
+        "d": "戻り値は取り消しなどに利用するリクエストIDです。"
+      }
+    },
+    {
+      "id": "QUIZ-01-q12",
+      "kind": "multiple",
+      "stem": "HTMLMediaElementの再生制御について正しい説明をすべて選んでください。",
+      "scope": [
+        "2.4.1"
+      ],
+      "sourceIds": [
+        "media"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "pause()で再生を一時停止できる。"
+        },
+        {
+          "id": "b",
+          "text": "play()の呼び出しは自動再生制約などで拒否されることがある。"
+        },
+        {
+          "id": "c",
+          "text": "currentTimeは常に動画全体の長さである。"
+        },
+        {
+          "id": "d",
+          "text": "pausedは現在の再生位置をミリ秒で返す。"
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "rationales": {
+        "a": "pauseは再生を停止状態にする操作です。",
+        "b": "playが返すPromiseは許可されない場合などに拒否されます。",
+        "c": "currentTimeは再生位置であり、長さはdurationです。",
+        "d": "pausedは一時停止状態を示す真偽値です。"
+      }
+    },
+    {
+      "id": "QUIZ-01-q13",
+      "kind": "code",
+      "stem": "新しい独立したテストオリジンで次のコードを実行すると、出力はどれですか。",
+      "scope": [
+        "2.5.1"
+      ],
+      "sourceIds": [
+        "storage"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "boolean undefined"
+        },
+        {
+          "id": "b",
+          "text": "boolean null"
+        },
+        {
+          "id": "c",
+          "text": "string null"
+        },
+        {
+          "id": "d",
+          "text": "string undefined"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "保存値は文字列、存在しないキーはnullです。",
+        "b": "setItemで値は文字列に変換されます。",
+        "c": "保存値は文字列のfalseで、存在しないキーはnullです。",
+        "d": "getItemの欠損値はundefinedではありません。"
+      },
+      "code": "\"use strict\";\nlocalStorage.removeItem(\"quiz01-missing\");\nlocalStorage.setItem(\"quiz01-value\", false);\nconsole.log(typeof localStorage.getItem(\"quiz01-value\"), localStorage.getItem(\"quiz01-missing\"));\nlocalStorage.removeItem(\"quiz01-value\");",
+      "context": "独立したブラウザのclassic script（strict mode）。Consoleの各行を「 → 」で区切り、同じ行の複数値は空白で区切ります。Storage利用可能な専用オリジンを使います。",
+      "testId": "LAB-23"
+    },
+    {
+      "id": "QUIZ-01-q14",
+      "kind": "single",
+      "stem": "IndexedDBでデータベースのバージョンを引き上げ、新しいobject storeを作成する場面で適切なのはどれですか。",
+      "scope": [
+        "2.5.2"
+      ],
+      "sourceIds": [
+        "idb"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "通常のreadonlyトランザクションでcreateObjectStoreを呼ぶ。"
+        },
+        {
+          "id": "b",
+          "text": "open要求のupgradeneededイベントでcreateObjectStoreを呼ぶ。"
+        },
+        {
+          "id": "c",
+          "text": "openの直後に同期的な戻り値からobject storeを作る。"
+        },
+        {
+          "id": "d",
+          "text": "localStorageにobject store名を書けば作成される。"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "object storeの作成にはバージョン変更トランザクションが必要です。",
+        "b": "バージョン変更トランザクションの実行中に作成します。",
+        "c": "openはIDBOpenDBRequestを返し、結果は非同期で得られます。",
+        "d": "Web StorageはIndexedDBのスキーマを変更しません。"
+      }
+    },
+    {
+      "id": "QUIZ-01-q15",
+      "kind": "code",
+      "stem": "文字列からBlobを作る次のコードの出力はどれですか。",
+      "scope": [
+        "2.5.3"
+      ],
+      "sourceIds": [
+        "file"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "1 TEXT/PLAIN"
+        },
+        {
+          "id": "b",
+          "text": "1 text/plain"
+        },
+        {
+          "id": "c",
+          "text": "3 TEXT/PLAIN"
+        },
+        {
+          "id": "d",
+          "text": "3 text/plain"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "rationales": {
+        "a": "sizeは文字数ではなくバイト数で、typeはASCII小文字化されます。",
+        "b": "あはUTF-8で3バイトです。",
+        "c": "MIME型のASCII大文字は小文字に変換されます。",
+        "d": "文字列はUTF-8で符号化され、typeは小文字化されます。"
+      },
+      "code": "\"use strict\";\nconst blob = new Blob([\"あ\"], {type: \"TEXT/PLAIN\"});\nconsole.log(blob.size, blob.type);",
+      "context": "独立したブラウザのclassic script（strict mode）。Consoleの各行を「 → 」で区切り、同じ行の複数値は空白で区切ります。",
+      "testId": "LAB-25"
+    },
+    {
+      "id": "QUIZ-01-q16",
+      "kind": "code",
+      "stem": "DataViewで16ビット整数を書き込む次のコードの出力はどれですか。",
+      "scope": [
+        "2.5.4"
+      ],
+      "sourceIds": [
+        "binary"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "1,2"
+        },
+        {
+          "id": "b",
+          "text": "2,1"
+        },
+        {
+          "id": "c",
+          "text": "0,0"
+        },
+        {
+          "id": "d",
+          "text": "258"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "第3引数falseはビッグエンディアンを指定するので上位バイトが先です。",
+        "b": "この順序はリトルエンディアンです。",
+        "c": "DataViewが同じArrayBufferに書き込みます。",
+        "d": "Uint8Arrayは各バイトを別の要素として読み出します。"
+      },
+      "code": "\"use strict\";\nconst b = new ArrayBuffer(2);\nnew DataView(b).setUint16(0, 0x0102, false);\nconsole.log(new Uint8Array(b).join(\",\"));",
+      "context": "独立したブラウザのclassic script（strict mode）。Consoleの各行を「 → 」で区切り、同じ行の複数値は空白で区切ります。",
+      "testId": "LAB-26"
+    },
+    {
+      "id": "QUIZ-01-q17",
+      "kind": "single",
+      "stem": "WebSocketでサーバーとの接続が確立し、送信可能な状態を表すreadyStateの定数はどれですか。",
+      "scope": [
+        "2.6.1"
+      ],
+      "sourceIds": [
+        "ws"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "WebSocket.CONNECTING"
+        },
+        {
+          "id": "b",
+          "text": "WebSocket.CLOSED"
+        },
+        {
+          "id": "c",
+          "text": "WebSocket.CLOSING"
+        },
+        {
+          "id": "d",
+          "text": "WebSocket.OPEN"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "rationales": {
+        "a": "接続を確立中の状態です。",
+        "b": "接続が閉じられた状態です。",
+        "c": "接続を閉じる処理中の状態です。",
+        "d": "接続が確立された状態です。"
+      }
+    },
+    {
+      "id": "QUIZ-01-q18",
+      "kind": "single",
+      "stem": "XMLHttpRequestでreadyStateが4、statusが404となりました。正しい解釈はどれですか。",
+      "scope": [
+        "2.6.2"
+      ],
+      "sourceIds": [
+        "xhr"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "通信処理が完了したので、HTTP要求も成功である。"
+        },
+        {
+          "id": "b",
+          "text": "まだ要求を送信していない。"
+        },
+        {
+          "id": "c",
+          "text": "処理は完了しているが、HTTP応答はNot Foundである。"
+        },
+        {
+          "id": "d",
+          "text": "404はreadyStateの別名である。"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "完了状態はHTTP成功を保証しません。",
+        "b": "4はDONEであり未送信ではありません。",
+        "c": "readyStateとHTTPステータスを分けて判断します。",
+        "d": "404はHTTPステータスコードです。"
+      }
+    },
+    {
+      "id": "QUIZ-01-q19",
+      "kind": "multiple",
+      "stem": "EventSourceについて正しい説明をすべて選んでください。",
+      "scope": [
+        "2.6.3"
+      ],
+      "sourceIds": [
+        "sse"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "サーバーからクライアントへのイベントストリームを受け取れる。"
+        },
+        {
+          "id": "b",
+          "text": "EventSource自身にWebSocketと同じsend()がある。"
+        },
+        {
+          "id": "c",
+          "text": "close()で接続を終了できる。"
+        },
+        {
+          "id": "d",
+          "text": "受信する標準のMIME型はapplication/jsonでなければならない。"
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "rationales": {
+        "a": "SSEはサーバーからのイベント配信に利用します。",
+        "b": "EventSourceにはそのような送信メソッドはありません。",
+        "c": "closeで接続を閉じ、自動再接続を止められます。",
+        "d": "イベントストリームのMIME型はtext/event-streamです。"
+      }
+    },
+    {
+      "id": "QUIZ-01-q20",
+      "kind": "short",
+      "stem": "watchPosition()が返す監視IDを指定し、位置情報の継続監視を停止するメソッド名を答えてください。",
+      "scope": [
+        "2.7.1"
+      ],
+      "sourceIds": [
+        "geo"
+      ],
+      "acceptedAnswers": [
+        "clearWatch",
+        "clearWatch()",
+        "navigator.geolocation.clearWatch",
+        "navigator.geolocation.clearWatch()"
+      ],
+      "normalization": "trim",
+      "explanation": "clearWatchです。監視IDを引数に指定します。括弧とnavigator.geolocation修飾の有無を許容します。"
+    },
+    {
+      "id": "QUIZ-01-q21",
+      "kind": "single",
+      "stem": "DeviceOrientationEventのalpha、beta、gammaに関する説明で正しいものはどれですか。",
+      "scope": [
+        "2.7.2"
+      ],
+      "sourceIds": [
+        "orientation"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "3つともGPSの緯度・経度・高度である。"
+        },
+        {
+          "id": "b",
+          "text": "端末の向きを表す角度であり、取得できない場合はnullとなり得る。"
+        },
+        {
+          "id": "c",
+          "text": "常に3つの値は整数である。"
+        },
+        {
+          "id": "d",
+          "text": "すべてのブラウザと端末で権限なしに必ず取得できる。"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "位置情報と端末の方向は別のAPIです。",
+        "b": "回転角は度で表され、データが利用できない場合があります。",
+        "c": "角度は整数に限られません。",
+        "d": "機器・ブラウザ・権限などに依存します。"
+      }
+    },
+    {
+      "id": "QUIZ-01-q22",
+      "kind": "multiple",
+      "stem": "Dedicated Workerの利用について正しい説明をすべて選んでください。",
+      "scope": [
+        "2.8.1"
+      ],
+      "sourceIds": [
+        "worker"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "メインスレッドとのデータ交換にpostMessage()を利用できる。"
+        },
+        {
+          "id": "b",
+          "text": "Workerからdocument.querySelector()でメイン文書を直接変更できる。"
+        },
+        {
+          "id": "c",
+          "text": "作成したWorkerをメインスレッドからterminate()で終了できる。"
+        },
+        {
+          "id": "d",
+          "text": "送信した普通のオブジェクトは双方で必ず同じ参照を共有する。"
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "rationales": {
+        "a": "メッセージでデータを交換できます。",
+        "b": "WorkerにはWindowのdocumentがありません。",
+        "c": "Workerインターフェイスのterminateで終了できます。",
+        "d": "普通のオブジェクトは構造化複製されます。"
+      }
+    },
+    {
+      "id": "QUIZ-01-q23",
+      "kind": "single",
+      "stem": "処理の経過時間を測るためperformance.now()の差を利用する利点として適切なのはどれですか。",
+      "scope": [
+        "2.8.2"
+      ],
+      "sourceIds": [
+        "hr"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "UTCの日時を文字列として直接返す。"
+        },
+        {
+          "id": "b",
+          "text": "システム時計の調整の影響を受けにくい単調時計を利用する。"
+        },
+        {
+          "id": "c",
+          "text": "必ず整数の秒数を返す。"
+        },
+        {
+          "id": "d",
+          "text": "処理速度が遅い場合は自動的に最適化する。"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "時間起点からのミリ秒値を返します。",
+        "b": "経過時間の計測に適しています。",
+        "c": "ミリ秒単位の値で精度は環境により制限されます。",
+        "d": "計測APIであり処理を最適化しません。"
+      }
+    },
+    {
+      "id": "QUIZ-01-q24",
+      "kind": "single",
+      "stem": "歴史的なHTML5 ApplicationCache仕様を前提とします。新しいキャッシュの取得が完了し、現在の文書から切り替え可能になったときのイベントとメソッドの組み合わせはどれですか。",
+      "scope": [
+        "2.8.3"
+      ],
+      "sourceIds": [
+        "official",
+        "appcache"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "checking / clear()"
+        },
+        {
+          "id": "b",
+          "text": "progress / update()"
+        },
+        {
+          "id": "c",
+          "text": "obsolete / reloadCache()"
+        },
+        {
+          "id": "d",
+          "text": "updateready / swapCache()"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "rationales": {
+        "a": "checkingは更新確認の開始を表し、clear()では切り替えません。",
+        "b": "progressは取得進捗を表し、updateは更新確認を開始します。",
+        "c": "obsoleteはキャッシュが廃止された状態を表し、reloadCacheという標準メソッドはありません。",
+        "d": "新しいキャッシュが利用可能になったらswapCacheで切り替えられます。現代ChromiumではApplicationCacheは廃止されており、歴史仕様の読解問題です。"
+      }
+    },
+    {
+      "id": "QUIZ-01-q25",
+      "kind": "short",
+      "stem": "Documentの可視状態が変化したときに発火するイベントの名前を答えてください。",
+      "scope": [
+        "2.8.4"
+      ],
+      "sourceIds": [
+        "visibility"
+      ],
+      "acceptedAnswers": [
+        "visibilitychange"
+      ],
+      "normalization": "trim",
+      "explanation": "visibilitychangeです。document.visibilityStateまたはdocument.hiddenで現在の状態を確認します。前後空白のみを除去します。"
+    },
+    {
+      "id": "QUIZ-01-q26",
+      "kind": "single",
+      "stem": "旧PerformanceTimingと現行PerformanceNavigationTimingの時刻について正しい説明はどれですか。",
+      "scope": [
+        "2.8.5"
+      ],
+      "sourceIds": [
+        "nt1",
+        "nt2",
+        "hr"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "旧PerformanceTimingの時刻はUnixエポック基準で、現行の高精度タイムスタンプは時間起点からの相対値である。"
+        },
+        {
+          "id": "b",
+          "text": "現行APIのstartTimeは常にUnixエポックのミリ秒値である。"
+        },
+        {
+          "id": "c",
+          "text": "両方ともCPUクロックの周波数を返す。"
+        },
+        {
+          "id": "d",
+          "text": "旧APIのnavigationStartと現行APIのresponseEndを直接引けばよい。"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "旧APIと現行APIは時刻基準が異なります。",
+        "b": "navigationエントリのstartTimeは0です。",
+        "c": "いずれもナビゲーションの計測APIです。",
+        "d": "基準の違う時刻を直接引くと有効な経過時間になりません。"
+      }
+    },
+    {
+      "id": "QUIZ-01-q27",
+      "kind": "code",
+      "stem": "URLのオリジンを比較する次のコードの出力はどれですか。",
+      "scope": [
+        "2.9.1"
+      ],
+      "sourceIds": [
+        "origin",
+        "fetch"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "false false"
+        },
+        {
+          "id": "b",
+          "text": "true true"
+        },
+        {
+          "id": "c",
+          "text": "true false"
+        },
+        {
+          "id": "d",
+          "text": "false true"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "HTTPSの既定ポート443は明示しない場合と同じオリジンです。",
+        "b": "HTTPとHTTPSはschemeが異なります。",
+        "c": "aとbは同一scheme、host、実効portです。cはschemeが異なります。",
+        "d": "パスはオリジンを決めず、schemeはオリジンを決めます。"
+      },
+      "code": "\"use strict\";\nconst a = new URL(\"https://example.test:443/a\");\nconst b = new URL(\"https://example.test/b\");\nconst c = new URL(\"http://example.test/b\");\nconsole.log(a.origin === b.origin, a.origin === c.origin);",
+      "context": "独立したブラウザのclassic script（strict mode）。Consoleの各行を「 → 」で区切り、同じ行の複数値は空白で区切ります。URLは解析するだけで通信しません。",
+      "testId": "LAB-34"
+    },
+    {
+      "id": "QUIZ-01-q28",
+      "kind": "multiple",
+      "stem": "安全なコンテキストとHTTPSについて正しい説明をすべて選んでください。",
+      "scope": [
+        "2.9.2"
+      ],
+      "sourceIds": [
+        "secure",
+        "mixed",
+        "fetch"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "通常のHTTPSページから非信頼HTTPのscriptを読み込むと、混在コンテンツとしてブロックされる。"
+        },
+        {
+          "id": "b",
+          "text": "HTTPSであれば別オリジンの応答を無条件にJavaScriptで読める。"
+        },
+        {
+          "id": "c",
+          "text": "有効なHTTPSのトップレベルページは通常安全なコンテキストになる。"
+        },
+        {
+          "id": "d",
+          "text": "HTTPのlocalhostは必ず安全でないコンテキストになる。"
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "rationales": {
+        "a": "スクリプトはブロック対象の混在コンテンツです。",
+        "b": "TLSとCORSは異なる制約です。",
+        "c": "HTTPSは通常潜在的に信頼可能なオリジンです。",
+        "d": "ループバックやlocalhostは開発用途の例外として潜在的に信頼可能な場合があります。"
+      }
+    },
+    {
+      "id": "QUIZ-01-q29",
+      "kind": "single",
+      "stem": "HTMLのhead内にある通常のインラインclassic scriptが、後続のbody内に初めて現れるid='target'の要素をquerySelector('#target')で検索します。特別な遅延実行をしない場合、結果はどれですか。",
+      "scope": [
+        "2.2.2"
+      ],
+      "sourceIds": [
+        "parsing",
+        "script",
+        "dom"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "後続の要素が返る。"
+        },
+        {
+          "id": "b",
+          "text": "null"
+        },
+        {
+          "id": "c",
+          "text": "undefined"
+        },
+        {
+          "id": "d",
+          "text": "SyntaxError"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "その位置では後続の要素はまだ解析されていません。",
+        "b": "まだDOMに存在しない要素の検索結果はnullです。",
+        "c": "querySelectorで一致しない場合はnullです。",
+        "d": "#targetは有効なIDセレクターです。"
+      }
+    },
+    {
+      "id": "QUIZ-01-q30",
+      "kind": "single",
+      "stem": "外部classic scriptのdefer属性について正しい説明はどれですか。",
+      "scope": [
+        "2.2.1",
+        "2.2.3"
+      ],
+      "sourceIds": [
+        "script",
+        "parsing"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "取得完了次第、HTML解析途中でも直ちに実行する指定である。"
+        },
+        {
+          "id": "b",
+          "text": "HTML解析前に外部スクリプトを必ず同期取得する。"
+        },
+        {
+          "id": "c",
+          "text": "通常はHTML解析後、DOMContentLoaded前に実行する。"
+        },
+        {
+          "id": "d",
+          "text": "インラインclassic scriptでも同じ遅延効果がある。"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "その性質は主にasyncの説明です。",
+        "b": "deferは取得と解析を並行できるようにします。",
+        "c": "deferの外部classic scriptは解析完了後に文書順で実行されます。",
+        "d": "srcのないclassic scriptにdeferを付けても遅延効果はありません。"
+      }
+    }
+  ]
+}
