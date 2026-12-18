@@ -140,3 +140,26 @@ button:disabled{opacity:.6;cursor:not-allowed}
 .syntax-code .tok-number,.syntax-code .tok-boolean {color:var(--syntax-number)}
 .syntax-code .tok-operator,.syntax-code .tok-punctuation,.syntax-code .tok-entity,.syntax-code .tok-url {color:var(--syntax-operator)}
 .syntax-code .tok-interpolation,.syntax-code .tok-language-javascript,.syntax-code .tok-language-css {color:var(--fg)}
+
+
+/* Native textarea + inert Prism mirror. No syntax markup is interpreted as HTML. */
+.lab-editor-box{position:relative;min-width:0}
+.lab-editor-box .lab-editor,.lab-editor-mirror,.lab-editor-mirror code{
+ font:normal .9rem/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;
+ font-variant-ligatures:none;letter-spacing:normal;tab-size:2;white-space:pre;overflow-wrap:normal;word-break:normal;
+}
+.lab-editor-box .lab-editor{position:relative;z-index:1}
+.lab-editor-mirror{position:absolute;inset:1px auto auto 1px;margin:0;padding:.75rem;border:0;border-radius:0;max-width:none;overflow:hidden;pointer-events:none;background:var(--code);display:none}
+.lab-editor-mirror .syntax-code span{font-weight:normal;font-style:normal}
+.lab-color-active .lab-editor-mirror{display:block}
+.lab-color-active .lab-editor{background:transparent;color:transparent;-webkit-text-fill-color:transparent;caret-color:var(--fg)}
+.lab-color-active .lab-editor::selection{background:var(--accent);color:var(--accent-text);-webkit-text-fill-color:var(--accent-text)}
+.lab-editor[readonly]{cursor:text;border-style:dashed}
+@media(forced-colors:active){
+ .lab-color-active .lab-editor-mirror{display:none}
+ .lab-color-active .lab-editor{background:Canvas;color:CanvasText;-webkit-text-fill-color:CanvasText;caret-color:CanvasText}
+}
+@media print{
+ .lab-color-active .lab-editor-mirror{display:none}
+ .lab-color-active .lab-editor{background:white;color:black;-webkit-text-fill-color:black}
+}
