@@ -1,6 +1,7 @@
 # DAY-36 総合演習・模試・弱点復習
 
-状態: 未着手
+状態: 実装中
+着手: 2026-12-18 21:35 JST（ChatGPT）
 成果物: `content/days/36.json`
 依存: INFRA-SCHEMA
 対象: 横断/総合
