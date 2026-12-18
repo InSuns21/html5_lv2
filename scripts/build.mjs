@@ -7,7 +7,8 @@ import {validateScopeDetail} from './scope-detail.mjs';
 import {normalizeSource,LIMITS,SOURCE_KEYS} from '../src/playground/model.js';
 const root=fileURLToPath(new URL('..',import.meta.url));
 export const PUBLIC_STATIC=Object.freeze({
- 'index.html':'src/index.html','styles.css':'src/styles.css','app.js':'src/app.js','model.js':'src/model.js','render.js':'src/render.js',
+ 'index.html':'src/index.html','styles.css':'src/styles.css','app.js':'src/app.js','model.js':'src/model.js','render.js':'src/render.js','syntax.js':'src/syntax.js',
+ 'prism.js':'node_modules/prismjs/prism.js','prism-license.txt':'node_modules/prismjs/LICENSE',
  'playground/ui.js':'src/playground/read-only.js','progress/model.js':'src/progress/model.js','progress/ui.js':'src/progress/ui.js','practice/model.js':'src/practice/model.js','practice/ui.js':'src/practice/ui.js'
 });
 const kinds=new Set(['lesson','reference','quiz','lab','cheatsheet','mock']);

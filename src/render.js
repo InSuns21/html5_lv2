@@ -1,4 +1,5 @@
 import {hrefFor} from './model.js';
+import {codeElement} from './syntax.js';
 export function node(tag, text, attrs={}) {
  const el=document.createElement(tag);
  if(text!==undefined && text!==null)el.textContent=String(text);
@@ -12,7 +13,7 @@ function codeBlock(b){
  const wrap=node('div');
  wrap.append(node('p',b.language+' / '+b.context,{class:'meta'}));
  const pre=node('pre');pre.tabIndex=0;pre.setAttribute('aria-label','コード');
- pre.append(node('code',b.code));wrap.append(pre);
+ pre.append(codeElement(b.code,b.language));wrap.append(pre);
  if(b.labId)wrap.append(link(b.labId,'関連するコード実験'));
  return wrap;
 }
