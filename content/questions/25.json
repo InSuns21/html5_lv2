@@ -1,0 +1,609 @@
+{
+  "id": "QUIZ-25",
+  "kind": "quiz",
+  "title": "File API・Blob・FileReader",
+  "status": "verified",
+  "scope": [
+    "2.5.3"
+  ],
+  "prerequisites": [
+    "DAY-25"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "file-spec",
+      "title": "W3C — File API",
+      "url": "https://w3c.github.io/FileAPI/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "html-input",
+      "title": "WHATWG HTML — File Upload state",
+      "url": "https://html.spec.whatwg.org/multipage/input.html#file-upload-state-(type=file)",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "file-2013",
+      "title": "W3C — File API (2013 Working Draft)",
+      "url": "https://www.w3.org/TR/2013/WD-FileAPI-20130912/",
+      "checked": "2026-12-18"
+    }
+  ],
+  "questions": [
+    {
+      "id": "QUIZ-25-q01",
+      "kind": "multiple",
+      "stem": "ファイル選択欄とローカルファイルへのアクセスについて正しい説明をすべて選んでください。",
+      "scope": [
+        "2.5.3"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "file-spec",
+        "html-input"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "選択されたファイルの内容をFile APIで読み取れる。"
+        },
+        {
+          "id": "b",
+          "text": "任意の絶対パスを指定するとFileReaderでOS上のファイルを直接読み取れる。"
+        },
+        {
+          "id": "c",
+          "text": "ファイルを選択しただけではサーバーへ自動送信されない。"
+        },
+        {
+          "id": "d",
+          "text": "accept属性に合う拡張子ならファイル内容の検証は不要である。"
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "rationales": {
+        "a": "利用者が提供したFileオブジェクトにアクセスできます。",
+        "b": "FileReaderはBlobまたはFileを受け取るAPIで、任意のパスを開く機能ではありません。",
+        "c": "選択と通信は別の操作です。ただしページが内容を送信するコードを持つ場合は送信できます。",
+        "d": "acceptは選択のヒントで、拡張子やMIME型だけでは内容を保証しません。"
+      }
+    },
+    {
+      "id": "QUIZ-25-q02",
+      "kind": "code",
+      "stem": "ファイルを選択していない入力欄での出力を選んでください。",
+      "scope": [
+        "2.5.3"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "file-spec"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "0 → false true"
+        },
+        {
+          "id": "b",
+          "text": "0 → true true"
+        },
+        {
+          "id": "c",
+          "text": "1 → true true"
+        },
+        {
+          "id": "d",
+          "text": "0 → true false"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "item(0)は範囲外ならnullです。",
+        "b": "空のFileListはlengthが0で、itemと添字アクセスでは範囲外の値が異なります。",
+        "c": "ファイル未選択なので0件です。",
+        "d": "添字アクセスで範囲外はundefinedです。"
+      },
+      "code": "(() => {\n  const input = document.createElement('input');\n  input.type = 'file';\n  console.log(input.files.length);\n  console.log(input.files.item(0) === null,\n              input.files[0] === undefined);\n})();",
+      "context": "ブラウザの独立したclassic script。合成データのみを利用し、非同期処理は完了まで待ちます。",
+      "testId": "LAB-25"
+    },
+    {
+      "id": "QUIZ-25-q03",
+      "kind": "single",
+      "stem": "FileとBlobの関係として正しい説明はどれですか。",
+      "scope": [
+        "2.5.3"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "file-spec"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "BlobはFileを継承する。"
+        },
+        {
+          "id": "b",
+          "text": "Fileは常にOS上の実ファイルに対応する。"
+        },
+        {
+          "id": "c",
+          "text": "FileはBlobを継承し、名前や更新日時を持つ。"
+        },
+        {
+          "id": "d",
+          "text": "Blobの内容はsliceで上書きされる。"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "継承関係は逆です。",
+        "b": "new Fileで合成データを作成できます。",
+        "c": "FileはBlobのバイトデータと属性を利用でき、名前などを追加します。",
+        "d": "sliceは別のBlobを生成し元のデータを変更しません。"
+      }
+    },
+    {
+      "id": "QUIZ-25-q04",
+      "kind": "code",
+      "stem": "次のBlobのバイト数と切り出した文字列を選んでください。",
+      "scope": [
+        "2.5.3"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "file-spec"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "3 2 → 猫"
+        },
+        {
+          "id": "b",
+          "text": "5 4 → 猫Y"
+        },
+        {
+          "id": "c",
+          "text": "5 3 → 猫"
+        },
+        {
+          "id": "d",
+          "text": "5 3 → X猫"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "sizeは文字数ではなくバイト数です。",
+        "b": "endは含まず、1から4未満は3バイトです。",
+        "c": "XとYは1バイト、猫はUTF-8で3バイトです。",
+        "d": "開始位置1はXの直後です。"
+      },
+      "code": "(async () => {\n  const b = new Blob(['X猫Y']);\n  console.log(b.size, b.slice(1, 4).size);\n  console.log(await b.slice(1, 4).text());\n})();",
+      "context": "ブラウザの独立したclassic script。合成データのみを利用し、非同期処理は完了まで待ちます。",
+      "testId": "LAB-25"
+    },
+    {
+      "id": "QUIZ-25-q05",
+      "kind": "code",
+      "stem": "次の出力を選んでください。",
+      "scope": [
+        "2.5.3"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "file-spec"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "2 true → de 6"
+        },
+        {
+          "id": "b",
+          "text": "3 true → def 6"
+        },
+        {
+          "id": "c",
+          "text": "2 false → de 6"
+        },
+        {
+          "id": "d",
+          "text": "2 true → de 2"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "負の位置は末尾から数え、endは含みません。sliceで型を省略すると空文字です。",
+        "b": "end=-1は最後の1バイトの直前で、fは含みません。",
+        "c": "元のMIME型は自動継承されません。",
+        "d": "元のBlobのsizeは変更されません。"
+      },
+      "code": "(async () => {\n  const b = new Blob(['abcdef'], {type:'text/plain'});\n  const s = b.slice(-3, -1);\n  console.log(s.size, s.type === '');\n  console.log(await s.text(), b.size);\n})();",
+      "context": "ブラウザの独立したclassic script。合成データのみを利用し、非同期処理は完了まで待ちます。",
+      "testId": "LAB-25"
+    },
+    {
+      "id": "QUIZ-25-q06",
+      "kind": "multiple",
+      "stem": "公式範囲に残る旧APIと現行標準について正しいものをすべて選んでください。",
+      "scope": [
+        "2.5.3"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "file-spec",
+        "file-2013"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "現行標準のFile.lastModifiedはミリ秒の数値である。"
+        },
+        {
+          "id": "b",
+          "text": "File.lastModifiedDateは2013年草案でDateを返す属性だった。"
+        },
+        {
+          "id": "c",
+          "text": "Blob.close()は現行標準で全ブラウザに必須である。"
+        },
+        {
+          "id": "d",
+          "text": "現行標準ではFileの更新日時を取得できない。"
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "rationales": {
+        "a": "更新時刻をUnixエポックからのミリ秒で表します。",
+        "b": "旧草案ではDate型で、現行標準のlastModifiedとは型が異なります。",
+        "c": "旧草案に存在した機能で、現行仕様にはありません。",
+        "d": "lastModifiedが用意されています。"
+      }
+    },
+    {
+      "id": "QUIZ-25-q07",
+      "kind": "single",
+      "stem": "画像等のバイト列を数値ビューで解析する目的でFileReaderからArrayBufferを得るメソッドを選んでください。",
+      "scope": [
+        "2.5.3"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "file-spec"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "readAsText()"
+        },
+        {
+          "id": "b",
+          "text": "readAsDataURL()"
+        },
+        {
+          "id": "c",
+          "text": "readAsArrayBuffer()"
+        },
+        {
+          "id": "d",
+          "text": "slice()"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "復号された文字列を取得する形式です。",
+        "b": "Data URL形式の文字列を取得します。",
+        "c": "バイトデータをArrayBufferとして取得します。",
+        "d": "Blobの部分範囲を作るメソッドです。"
+      }
+    },
+    {
+      "id": "QUIZ-25-q08",
+      "kind": "code",
+      "stem": "次の読み取り結果と型を選んでください。",
+      "scope": [
+        "2.5.3"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "file-spec"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "string → Wg=="
+        },
+        {
+          "id": "b",
+          "text": "string → data:text/plain;base64,Wg=="
+        },
+        {
+          "id": "c",
+          "text": "object → data:text/plain;base64,Wg=="
+        },
+        {
+          "id": "d",
+          "text": "string → Z"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "Data URLにはメディア型やdata:等の接頭部分も含まれます。",
+        "b": "Zの1バイトをBase64化したWg==をData URLとして格納します。",
+        "c": "resultは文字列です。",
+        "d": "元のテキストを直接取得するのはreadAsTextです。"
+      },
+      "code": "(async () => {\n  const reader = new FileReader();\n  const done = new Promise((resolve,reject) => {\n    reader.onload = resolve;\n    reader.onerror = () => reject(reader.error);\n  });\n  reader.readAsDataURL(new Blob(['Z'], {type:'text/plain'}));\n  await done;\n  console.log(typeof reader.result);\n  console.log(reader.result);\n})();",
+      "context": "ブラウザの独立したclassic script。合成データのみを利用し、非同期処理は完了まで待ちます。",
+      "testId": "LAB-25"
+    },
+    {
+      "id": "QUIZ-25-q09",
+      "kind": "code",
+      "stem": "FileReaderを生成し、読み取りを開始して完了した時の状態を選んでください。",
+      "scope": [
+        "2.5.3"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "file-spec"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "0 true → 2 false → 2 hi"
+        },
+        {
+          "id": "b",
+          "text": "1 true → 1 true → 0 hi"
+        },
+        {
+          "id": "c",
+          "text": "0 true → 1 true → 2 hi"
+        },
+        {
+          "id": "d",
+          "text": "0 false → 1 false → 2 hi"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "非同期読み取りの開始直後はLOADINGです。",
+        "b": "生成直後はEMPTY、完了時はDONEです。",
+        "c": "生成直後、読み取り中、完了後の順に0、1、2です。",
+        "d": "読み取り前・途中のresultはnullです。"
+      },
+      "code": "(async () => {\n  const r = new FileReader();\n  const done = new Promise(resolve => r.onloadend = resolve);\n  console.log(r.readyState, r.result === null);\n  r.readAsText(new Blob(['hi']));\n  console.log(r.readyState, r.result === null);\n  await done;\n  console.log(r.readyState, r.result);\n})();",
+      "context": "ブラウザの独立したclassic script。合成データのみを利用し、非同期処理は完了まで待ちます。",
+      "testId": "LAB-25"
+    },
+    {
+      "id": "QUIZ-25-q10",
+      "kind": "multiple",
+      "stem": "FileReaderの終了とイベントについて正しいものをすべて選んでください。",
+      "scope": [
+        "2.5.3"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "file-spec"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "loadは読み取り成功を知らせる。"
+        },
+        {
+          "id": "b",
+          "text": "DONEなら必ずresultに成功結果が入っている。"
+        },
+        {
+          "id": "c",
+          "text": "errorは読み取り失敗を通知するイベントである。"
+        },
+        {
+          "id": "d",
+          "text": "同じFileReaderでLOADING中にreadAsTextを呼ぶと同期的にInvalidStateErrorになる。"
+        }
+      ],
+      "correct": [
+        "a",
+        "c",
+        "d"
+      ],
+      "rationales": {
+        "a": "成功通知はloadです。",
+        "b": "DONEには中断・失敗も含まれます。",
+        "c": "失敗時はerrorイベントとerrorプロパティを調べます。",
+        "d": "同一の読み取りインスタンスに対する並行開始は許可されません。"
+      }
+    },
+    {
+      "id": "QUIZ-25-q11",
+      "kind": "code",
+      "stem": "読み取りを開始した同じ同期処理内でabort()を呼んだ時の出力を選んでください。",
+      "scope": [
+        "2.5.3"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "file-spec"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "loaded → ended → 2 false"
+        },
+        {
+          "id": "b",
+          "text": "aborted → ended → 2 true"
+        },
+        {
+          "id": "c",
+          "text": "2 true → aborted → ended"
+        },
+        {
+          "id": "d",
+          "text": "aborted → ended → 0 true"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "読み取り成功の前に中断しているためloadは発生しません。",
+        "b": "abortとloadendが同期的に通知され、状態はDONE、結果はnullです。",
+        "c": "このabortのイベント通知はメソッドが戻る前に行われます。",
+        "d": "中断後はEMPTYではなくDONEです。"
+      },
+      "code": "(() => {\n  const r = new FileReader();\n  r.onabort = () => console.log('aborted');\n  r.onload = () => console.log('loaded');\n  r.onloadend = () => console.log('ended');\n  r.readAsText(new Blob(['sample']));\n  r.abort();\n  console.log(r.readyState, r.result === null);\n})();",
+      "context": "ブラウザの独立したclassic script。合成データのみを利用し、非同期処理は完了まで待ちます。",
+      "testId": "LAB-25"
+    },
+    {
+      "id": "QUIZ-25-q12",
+      "kind": "code",
+      "stem": "次の二つの読み取りを順番に実行した出力を選んでください。",
+      "scope": [
+        "2.5.3"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "file-spec"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "A → A"
+        },
+        {
+          "id": "b",
+          "text": "A → InvalidStateError"
+        },
+        {
+          "id": "c",
+          "text": "B → A"
+        },
+        {
+          "id": "d",
+          "text": "A → B"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "rationales": {
+        "a": "2回目は別のBlobを読み取ります。",
+        "b": "load後にはDONEなので次の読み取りを開始できます。",
+        "c": "awaitで1回目の完了後に2回目を開始します。",
+        "d": "完了したFileReaderは再利用でき、入力に対応する結果を返します。"
+      },
+      "code": "(async () => {\n  const r = new FileReader();\n  function read(text) {\n    return new Promise((resolve,reject) => {\n      r.onload = () => resolve(r.result);\n      r.onerror = () => reject(r.error);\n      r.readAsText(new Blob([text]));\n    });\n  }\n  console.log(await read('A'));\n  console.log(await read('B'));\n})();",
+      "context": "ブラウザの独立したclassic script。合成データのみを利用し、非同期処理は完了まで待ちます。",
+      "testId": "LAB-25"
+    },
+    {
+      "id": "QUIZ-25-q13",
+      "kind": "single",
+      "stem": "信頼できないページでファイルを選択する際の注意として適切なものはどれですか。",
+      "scope": [
+        "2.5.3"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "file-spec",
+        "html-input"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "選択したファイルはJavaScriptから読めないので安全である。"
+        },
+        {
+          "id": "b",
+          "text": "MIME型を偽装できないので、typeだけを検証すればよい。"
+        },
+        {
+          "id": "c",
+          "text": "ページのコードが選択された内容を別の通信処理で送信する可能性がある。"
+        },
+        {
+          "id": "d",
+          "text": "input.valueから実パスが取得できるため、パスを削除すれば送信を防げる。"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "File APIで読み取れるため、選択先のページを信頼できるか確認します。",
+        "b": "typeは内容を保証しません。",
+        "c": "読み取りと送信は独立ですが、ページが両方を実行できます。",
+        "d": "実パスは公開されず、送信の可否はコードの動作によります。"
+      }
+    },
+    {
+      "id": "QUIZ-25-q14",
+      "kind": "short",
+      "stem": "FileReaderで読み取ったデータが成功時に格納されるプロパティ名を答えてください。",
+      "scope": [
+        "2.5.3"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "file-spec"
+      ],
+      "acceptedAnswers": [
+        "result"
+      ],
+      "normalization": "trim",
+      "explanation": "resultは成功時の内容を保持し、型はreadAs系メソッドによって異なります。errorは失敗情報です。"
+    },
+    {
+      "id": "QUIZ-25-q15",
+      "kind": "short",
+      "stem": "現行標準でFileの更新時刻をミリ秒の数値として返すプロパティ名を答えてください。",
+      "scope": [
+        "2.5.3"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "file-spec"
+      ],
+      "acceptedAnswers": [
+        "lastModified"
+      ],
+      "normalization": "trim",
+      "explanation": "lastModifiedは数値です。旧lastModifiedDateのDate型とは区別します。"
+    }
+  ]
+}
