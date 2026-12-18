@@ -1,0 +1,149 @@
+{
+  "id": "LAB-19",
+  "kind": "lab",
+  "title": "Canvas 2D 基本描画",
+  "status": "verified",
+  "scope": [
+    "2.3.1"
+  ],
+  "prerequisites": [
+    "DAY-19"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "canvas",
+      "title": "WHATWG HTML — The canvas element",
+      "url": "https://html.spec.whatwg.org/multipage/canvas.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "mdn",
+      "title": "MDN — CanvasRenderingContext2D",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D",
+      "checked": "2026-12-18"
+    }
+  ],
+  "examples": [
+    {
+      "id": "LAB-19-rectangles",
+      "title": "矩形・パス・画素を区別する",
+      "mode": "iframe",
+      "source": {
+        "html": "rectangles.html",
+        "js": "rectangles.js"
+      },
+      "context": "隔離iframe内のclassic script（strict mode）。220×100の透過可能なCanvas。背景の市松模様はCSSであり、描画面の画素データには含まれません。初期変換・初期状態から開始します。",
+      "requirements": [
+        "最初に赤のパス、青の直接描画、緑の輪郭を見て、二つの矩形中心のアルファ値とパス内判定を予測します。",
+        "画素を消すを押し、アルファ値とパス内判定を比較します。",
+        "パスを塗るを押します。どちらの矩形が再び表示されるか確認します。",
+        "パスを空にするを押して、画素は残るか、パス内判定はどうなるか確認します。"
+      ],
+      "reset": "初期化して実行すると、新しいiframe・描画面・パス・入力・ログに戻ります。",
+      "sourceRefs": [
+        "canvas",
+        "official-v25"
+      ],
+      "expected": {
+        "logLines": [
+          "log: \"draw\" 255 255 true false"
+        ],
+        "reason": "rectは現在のパスに矩形を追加します。fillRectとstrokeRectは画素を直接変更します。clearRectはパスを空にせず、beginPathは描画済み画素を消しません。",
+        "alternatives": {
+          "clear": [
+            "log: \"clear\" 0 0 true false"
+          ],
+          "fillAfterClear": [
+            "log: \"fill\" 255 0 true false"
+          ],
+          "beginAfterFill": [
+            "log: \"begin\" 255 0 false false"
+          ]
+        }
+      },
+      "test": {
+        "method": "隔離iframe内の実際のChromiumで操作、ログ、画素または文字幅、初期化を照合。Nodeで固定ソース契約と構文を検証。",
+        "status": "passed",
+        "evidence": "tests/lab-19.test.mjs と tests/browser/lab-19.spec.mjs の成功をマージ条件とする。"
+      }
+    },
+    {
+      "id": "LAB-19-curves",
+      "title": "円弧の方向・接線・ベジェ曲線",
+      "mode": "iframe",
+      "source": {
+        "html": "curves.html",
+        "js": "curves.js"
+      },
+      "context": "隔離iframe内のclassic script（strict mode）。220×140のCanvas。角度はラジアンで、初期座標では右がxの正方向、下がyの正方向です。",
+      "requirements": [
+        "初期状態の左側の扇形で、右下と右上の点が内部に含まれるか予測します。",
+        "反時計回りを選び描き直すと、同じ開始角・終了角でも長い側の円弧を通ることを確認します。",
+        "右上のarcToと下側のquadraticCurveTo・bezierCurveToの形状を比較し、制御点が必ずしも通過点ではない理由を考えます。"
+      ],
+      "reset": "初期化して実行すると、新しいiframe・描画面・パス・入力・ログに戻ります。",
+      "sourceRefs": [
+        "canvas",
+        "official-v25"
+      ],
+      "expected": {
+        "logLines": [
+          "log: \"sector\" false true false"
+        ],
+        "reason": "0からπ/2へ時計回りに進むと右下の四分円になります。反時計回りでは残りの270度を通ります。arcToは二つの線に接する円弧、ベジェ曲線は制御点によって形を決めます。",
+        "alternatives": {
+          "counterclockwise": [
+            "log: \"sector\" true false true"
+          ]
+        }
+      },
+      "test": {
+        "method": "隔離iframe内の実際のChromiumで操作、ログ、画素または文字幅、初期化を照合。Nodeで固定ソース契約と構文を検証。",
+        "status": "passed",
+        "evidence": "tests/lab-19.test.mjs と tests/browser/lab-19.spec.mjs の成功をマージ条件とする。"
+      }
+    },
+    {
+      "id": "LAB-19-text",
+      "title": "文字の塗り・輪郭と幅",
+      "mode": "iframe",
+      "source": {
+        "html": "text.html",
+        "js": "text.js"
+      },
+      "context": "隔離iframe内のclassic script（strict mode）。220×110のCanvas。sans-serifの実際のフォントと文字幅はブラウザ・OSに依存します。固定値ではなく幅の比較を行います。",
+      "requirements": [
+        "20pxの文字で塗りつぶしと輪郭を比較します。表示した実測文字幅とパス内判定を確認します。",
+        "文字サイズを32pxにして描き直し、同じ文字列の幅が増えるか確認します。",
+        "文字が描かれていても現在のパスが空のままである理由を考えます。"
+      ],
+      "reset": "初期化して実行すると、新しいiframe・描画面・パス・入力・ログに戻ります。",
+      "sourceRefs": [
+        "canvas",
+        "official-v25"
+      ],
+      "expected": {
+        "logLines": [
+          "log: \"text\" 20 true false false"
+        ],
+        "reason": "measureTextはTextMetricsを返します。文字幅は現在のfontに依存します。fillTextとstrokeTextは描画済み画素を変えますが、現在のパスに字形を追加しません。",
+        "alternatives": {
+          "larger": [
+            "log: \"text\" 32 true true false"
+          ]
+        }
+      },
+      "test": {
+        "method": "隔離iframe内の実際のChromiumで操作、ログ、画素または文字幅、初期化を照合。Nodeで固定ソース契約と構文を検証。",
+        "status": "passed",
+        "evidence": "tests/lab-19.test.mjs と tests/browser/lab-19.spec.mjs の成功をマージ条件とする。"
+      }
+    }
+  ]
+}
