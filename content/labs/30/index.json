@@ -49,8 +49,8 @@
       "reset": "初期化で監視を解除し、保留中のコールバックを無効化して表示を消去します。タブを閉じ、Ctrl+Cでサーバーを停止します。",
       "test": {
         "method": "Nodeで構文・固定経路・通信遮断を検証し、Chromiumで位置エミュレーションと合成イベントを検証します。",
-        "status": "unavailable",
-        "evidence": "実機の物理センサー・許可ダイアログは未実施。代替自動検証は実装PRのCIで確認します。"
+        "status": "passed",
+        "evidence": "代替CI Content validation 50267196977 / Browser shell 50267197057 成功。Node 631件全成功。Chromiumで固定座標・更新・解除・測位不能、合成イベント、幅360/1280px、公開読解境界を検証。実端末のGPS・物理センサー・許可ダイアログは未検証。"
       },
       "id": "LAB-30-position",
       "title": "位置情報の単発取得・監視・解除",
@@ -95,8 +95,8 @@
       "reset": "初期化で監視を解除し、保留中のコールバックを無効化して表示を消去します。タブを閉じ、Ctrl+Cでサーバーを停止します。",
       "test": {
         "method": "Nodeで構文・固定経路・通信遮断を検証し、Chromiumで位置エミュレーションと合成イベントを検証します。",
-        "status": "unavailable",
-        "evidence": "実機の物理センサー・許可ダイアログは未実施。代替自動検証は実装PRのCIで確認します。"
+        "status": "passed",
+        "evidence": "代替CI Content validation 50267196977 / Browser shell 50267197057 成功。Node 631件全成功。Chromiumで固定座標・更新・解除・測位不能、合成イベント、幅360/1280px、公開読解境界を検証。実端末のGPS・物理センサー・許可ダイアログは未検証。"
       },
       "id": "LAB-30-motion",
       "title": "端末姿勢・加速度・回転速度",
