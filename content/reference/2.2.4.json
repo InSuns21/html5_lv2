@@ -1,0 +1,463 @@
+{
+  "id": "REF-2.2.4",
+  "kind": "reference",
+  "title": "Selectors API（要素検索と操作）",
+  "status": "verified",
+  "scope": [
+    "2.2.4"
+  ],
+  "prerequisites": [
+    "DAY-12"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "dom",
+      "title": "WHATWG DOM Living Standard — Selectors and ParentNode",
+      "url": "https://www.w3.org/TR/dom/",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "css",
+      "title": "W3C Selectors Level 4 — Working Draft (2026-01-22)",
+      "url": "https://www.w3.org/TR/2026/WD-selectors-4-20260122/",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "mdn-all",
+      "title": "MDN — Element.querySelectorAll()",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Element/querySelectorAll",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "escape",
+      "title": "MDN — CSS.escape()",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/CSS/escape_static",
+      "checked": "2026-12-19"
+    }
+  ],
+  "sections": [
+    {
+      "id": "REF-2.2.4-s1",
+      "title": "要素を検索するAPIの契約",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Selectors APIはCSSセレクターを条件にして、DOMツリーから要素を取得します。取得だけではDOMもCSSも変更しません。公式範囲は探索だけでなく取得した要素への追加・変更・削除も含みます。",
+          "scopeDetailIds": [
+            "2.2.4-selectors",
+            "2.2.4-results"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom",
+            "css"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "API",
+            "引数",
+            "戻り値",
+            "一致なし"
+          ],
+          "rows": [
+            [
+              "querySelector(selectors)",
+              "CSSセレクター文字列",
+              "最初のElement",
+              "null"
+            ],
+            [
+              "querySelectorAll(selectors)",
+              "CSSセレクター文字列",
+              "静的NodeList",
+              "lengthが0のNodeList"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.2.4-selectors",
+            "2.2.4-results"
+          ],
+          "sourceIds": [
+            "dom",
+            "css"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Document・Element・DocumentFragmentから使用できます。両メソッドは検索起点の子孫要素を返し、最初の一致はツリー順で決まります。カンマで条件を並べても、条件を書いた順に並ぶわけではありません。複数条件に一致する同じ要素が重複することもありません。",
+          "scopeDetailIds": [
+            "2.2.4-selectors",
+            "2.2.4-results"
+          ],
+          "sourceIds": [
+            "dom",
+            "mdn-all"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "構文不正は一致なしと異なり、両メソッドともSyntaxErrorという名前のDOMExceptionを送出します。単一の結果を操作する前にはnullの可能性を確認します。",
+          "scopeDetailIds": [
+            "2.2.4-selectors",
+            "2.2.4-results"
+          ],
+          "sourceIds": [
+            "dom",
+            "css"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REF-2.2.4-s2",
+      "title": "セレクターと検索の起点",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "条件",
+            "例",
+            "意味"
+          ],
+          "rows": [
+            [
+              "要素名",
+              "p",
+              "p要素"
+            ],
+            [
+              "ID・クラス",
+              "#menu / .pick",
+              "指定ID / 指定クラス"
+            ],
+            [
+              "属性",
+              "[data-state='open']",
+              "指定の属性値"
+            ],
+            [
+              "同じ要素の複数条件",
+              "p.pick.special",
+              "3条件すべて"
+            ],
+            [
+              "子孫・直下",
+              "section p / section > p",
+              "任意の深さ / 直接の子"
+            ],
+            [
+              "隣接・後続",
+              "p + p / p ~ p",
+              "直後 / 後続の兄弟"
+            ],
+            [
+              "グループ",
+              ".pick, .special",
+              "少なくとも一方の条件"
+            ],
+            [
+              "起点",
+              ":scope > p",
+              "検索起点の直接のp要素"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.2.4-selectors"
+          ],
+          "sourceIds": [
+            "css",
+            "mdn-all"
+          ]
+        },
+        {
+          "type": "diagram",
+          "text": "body\n├─ section#menu\n│  ├─ p.pick A\n│  ├─ div\n│  │  └─ p.pick.special B\n│  └─ p.special C\n└─ p.pick D",
+          "alt": "menuの子孫A・B・Cと、menu外のD。menuの直下はA・div・C。",
+          "scopeDetailIds": [
+            "2.2.4-selectors"
+          ],
+          "sourceIds": [
+            "css"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "(() => {\n  const doc = document.implementation.createHTMLDocument();\n  doc.body.innerHTML = '<section id=\"menu\"><p class=\"pick\">A</p><div><p class=\"pick special\">B</p></div><p class=\"special\">C</p></section><p class=\"pick\">D</p>';\n  const menu = doc.getElementById('menu');\n  console.log(menu.querySelector('.special, .pick').textContent);\n  console.log([...menu.querySelectorAll('.special, .pick')].map(p => p.textContent).join(','));\n  console.log(menu.querySelectorAll(':scope > .pick').length);\n  console.log(menu.querySelectorAll('body .pick').length);\n  console.log(menu.querySelector('#menu') === null);\n})();",
+          "context": "独立した文書を生成するブラウザclassic scriptです。表示中の学習ページを変更しません。",
+          "labId": "LAB-12",
+          "scopeDetailIds": [
+            "2.2.4-selectors",
+            "2.2.4-results"
+          ],
+          "sourceIds": [
+            "dom",
+            "css"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "出力",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "ツリー順で最初の一致"
+            ],
+            [
+              "A,B,C",
+              "Bは両条件に一致しても1回だけ"
+            ],
+            [
+              "1",
+              "menu直下のpickはA"
+            ],
+            [
+              "2",
+              "bodyを祖先として持つmenu内のpickはAとB"
+            ],
+            [
+              "true",
+              "検索起点自身は子孫ではない"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.2.4-selectors",
+            "2.2.4-results"
+          ],
+          "sourceIds": [
+            "dom",
+            "css"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Elementを起点にした検索は、結果をその子孫に限定します。ただし祖先との関係を含むセレクターの照合には起点より外側の祖先も使われ得ます。起点自身を基準にした関係を指定したいときは:scopeを使います。",
+          "scopeDetailIds": [
+            "2.2.4-selectors",
+            "2.2.4-results"
+          ],
+          "sourceIds": [
+            "dom",
+            "css",
+            "mdn-all"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REF-2.2.4-s3",
+      "title": "取得したNodeListとDOMを操作する",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "取得方法",
+            "型",
+            "結果集合の更新"
+          ],
+          "rows": [
+            [
+              "querySelector",
+              "Element / null",
+              "単一参照"
+            ],
+            [
+              "querySelectorAll",
+              "NodeList",
+              "静的"
+            ],
+            [
+              "childNodes",
+              "NodeList",
+              "ライブ"
+            ],
+            [
+              "children",
+              "HTMLCollection",
+              "ライブ"
+            ],
+            [
+              "getElementsByClassName",
+              "HTMLCollection",
+              "ライブ"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.2.4-results"
+          ],
+          "sourceIds": [
+            "dom"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "静的NodeListは取得時のメンバー集合を保持するもので、Elementの複製ではありません。取得済み要素の属性やテキストの変更は参照先に反映されます。削除された要素も取得済みNodeList内に残り、現在の一致集合を得るには再検索します。NodeListはArrayではありません。length・添字・item()・反復を利用でき、配列操作が必要ならArray.from()やスプレッド構文を使います。",
+          "scopeDetailIds": [
+            "2.2.4-results"
+          ],
+          "sourceIds": [
+            "dom",
+            "mdn-all"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "(() => {\n  const list = document.createElement('ul');\n  list.innerHTML = '<li class=\"pick\">A</li><li class=\"pick\">B</li>';\n  const snapshot = list.querySelectorAll('.pick');\n  const live = list.getElementsByClassName('pick');\n  snapshot[0].textContent = 'A!';\n  snapshot[1].remove();\n  const item = document.createElement('li');\n  item.className = 'pick';\n  item.textContent = 'C';\n  list.append(item);\n  console.log([...snapshot].map(p => p.textContent).join(','));\n  console.log([...live].map(p => p.textContent).join(','));\n  console.log(snapshot[1].parentNode === null);\n  console.log(list.querySelectorAll('.pick').length);\n})();",
+          "context": "独立したul要素を生成し、検索結果から変更・削除・新規追加を行います。現在の表示ページには挿入しません。",
+          "labId": "LAB-12",
+          "scopeDetailIds": [
+            "2.2.4-results"
+          ],
+          "sourceIds": [
+            "dom"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "出力",
+            "意味"
+          ],
+          "rows": [
+            [
+              "A!,B",
+              "取得時のメンバーと変更後のテキスト"
+            ],
+            [
+              "A!,C",
+              "現在のクラス一致集合"
+            ],
+            [
+              "true",
+              "削除されたBの親はnull"
+            ],
+            [
+              "2",
+              "再検索した現在の一致件数"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.2.4-results"
+          ],
+          "sourceIds": [
+            "dom"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "要素の変更にはtextContent・classList・setAttribute()、追加にはcreateElement()とappend()、削除にはremove()などを使います。検索メソッドの戻り値に直接push()してもDOMの追加にはなりません。",
+          "scopeDetailIds": [
+            "2.2.4-results"
+          ],
+          "sourceIds": [
+            "dom"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REF-2.2.4-s4",
+      "title": "不正構文と動的IDを処理する",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "HTMLのIDにはCSS識別子としてそのまま使えない文字を含むことがあります。ID文字列が既知ならgetElementById()を使えます。IDからセレクターを組み立てる場合はCSS.escape(id)で識別子をエスケープします。任意のセレクター全体をCSS.escape()すれば安全になる、という意味ではありません。",
+          "scopeDetailIds": [
+            "2.2.4-selectors"
+          ],
+          "sourceIds": [
+            "dom",
+            "mdn-all",
+            "escape"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "(() => {\n  const doc = document.implementation.createHTMLDocument();\n  const id = 'REF-2.9.2-s4';\n  const p = doc.createElement('p');\n  p.id = id;\n  p.textContent = '対象';\n  doc.body.append(p);\n  try { doc.querySelector('#' + id); }\n  catch (e) { console.log(e.name); }\n  console.log(doc.querySelector('#' + CSS.escape(id)).textContent);\n  console.log(doc.getElementById(id) === p);\n  console.log(doc.querySelector('.missing') === null);\n  console.log(doc.querySelectorAll('.missing').length);\n  try { doc.querySelectorAll('['); }\n  catch (e) { console.log(e.name); }\n})();",
+          "context": "独立文書のIDにドットを含める例です。例外名と正常な検索結果を確認します。",
+          "labId": "LAB-12",
+          "scopeDetailIds": [
+            "2.2.4-selectors",
+            "2.2.4-results"
+          ],
+          "sourceIds": [
+            "dom",
+            "mdn-all",
+            "escape"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "出力順",
+            "値"
+          ],
+          "rows": [
+            [
+              "1",
+              "SyntaxError"
+            ],
+            [
+              "2",
+              "対象"
+            ],
+            [
+              "3",
+              "true"
+            ],
+            [
+              "4",
+              "true"
+            ],
+            [
+              "5",
+              "0"
+            ],
+            [
+              "6",
+              "SyntaxError"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.2.4-selectors",
+            "2.2.4-results"
+          ],
+          "sourceIds": [
+            "dom",
+            "escape"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "不正なセレクターは例外として処理し、正しいセレクターが一致しない場合は通常の戻り値として処理します。CSSセレクターの文字列をHTMLへ挿入する処理とは別の問題です。",
+          "scopeDetailIds": [
+            "2.2.4-selectors",
+            "2.2.4-results"
+          ],
+          "sourceIds": [
+            "dom",
+            "css"
+          ]
+        },
+        {
+          "type": "labLink",
+          "labId": "LAB-12",
+          "text": "LAB-12：検索・DOM操作・フォームの実験"
+        }
+      ]
+    }
+  ]
+}
