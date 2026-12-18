@@ -1,0 +1,437 @@
+{
+  "id": "REF-2.8.3",
+  "kind": "reference",
+  "title": "オフライン・キャッシュ（旧ApplicationCache・Navigator.onLine）",
+  "status": "verified",
+  "scope": [
+    "2.8.3"
+  ],
+  "prerequisites": [
+    "DAY-33"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "historic",
+      "title": "W3C HTML5 Recommendation (2014) — Offline Web applications",
+      "url": "https://www.w3.org/TR/2014/REC-html5-20141028/browsers.html#offline",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "removal",
+      "title": "Chromium / web.dev — Preparing for AppCache removal",
+      "url": "https://web.dev/articles/appcache-removal",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "online",
+      "title": "WHATWG HTML — Browser state",
+      "url": "https://html.spec.whatwg.org/multipage/system-state.html#dom-navigator-online",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "fetch",
+      "title": "WHATWG Fetch",
+      "url": "https://fetch.spec.whatwg.org/",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "sw",
+      "title": "W3C Service Workers — Editor's Draft",
+      "url": "https://w3c.github.io/ServiceWorker/",
+      "checked": "2026-12-19"
+    }
+  ],
+  "sections": [
+    {
+      "id": "REF-2.8.3-s1",
+      "title": "旧マニフェストと更新の仕組み",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "ApplicationCache（AppCache）は、HTMLなどの資源をマニフェスト（キャッシュ対象・ネットワーク利用・代替資源の宣言）に従って保持する旧APIです。公式試験Ver.2.5には残っていますが、現行Chromiumからは削除されています。新規実装には使用せず、ここでは2014年仕様を読み解きます。",
+          "scopeDetailIds": [
+            "2.8.3-appcache"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "historic",
+            "removal"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "旧仕様ではHTMLのhtml要素に manifest=\"app.appcache\" を指定します。マニフェストは同一オリジン（スキーム・ホスト・ポートが同じ）のURLを指定し、UTF-8のtext/cache-manifestとして配信します。先頭行のCACHE MANIFESTが識別子です。",
+          "scopeDetailIds": [
+            "2.8.3-appcache"
+          ],
+          "sourceIds": [
+            "historic"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "区分",
+            "例",
+            "役割"
+          ],
+          "rows": [
+            [
+              "CACHE:",
+              "app.js",
+              "明示的なキャッシュ対象"
+            ],
+            [
+              "NETWORK:",
+              "/api/",
+              "指定範囲のネットワーク取得を許可"
+            ],
+            [
+              "NETWORK:",
+              "*",
+              "他の規則に一致しないURLのネットワーク利用を許可"
+            ],
+            [
+              "FALLBACK:",
+              "/docs/ /offline.html",
+              "指定範囲の取得失敗時の代替資源（同一オリジン）"
+            ],
+            [
+              "#",
+              " # version 2",
+              "コメント。変更するとマニフェストの内容が変わる"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.8.3-appcache"
+          ],
+          "sourceIds": [
+            "historic"
+          ]
+        },
+        {
+          "type": "diagram",
+          "text": "初回: マニフェスト → 資源を取得 → 完全な版\n再訪問: 旧版で表示 → マニフェストを確認\n  ├─ 変更なし → 旧版を維持\n  ├─ 変更あり → 全資源取得成功 → 新版の準備完了\n  └─ 取得失敗 → 不完全な新版を採用しない",
+          "alt": "マニフェスト変更時に新版を準備し、取得失敗時には不完全な新版を採用しない旧仕様の基本的な流れです。",
+          "scopeDetailIds": [
+            "2.8.3-appcache",
+            "2.8.3-state",
+            "2.8.3-events"
+          ],
+          "sourceIds": [
+            "historic"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "資源ファイルだけを変更してもマニフェストが同じなら更新されないことがあります。版コメントを変更するなどして更新を検出させます。マニフェストの取得に失敗した場合でも、既存版が直ちに消えるとは限りません。既存グループのマニフェストが404または410になった場合は、廃止状態への遷移が生じます。",
+          "scopeDetailIds": [
+            "2.8.3-appcache",
+            "2.8.3-events"
+          ],
+          "sourceIds": [
+            "historic"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REF-2.8.3-s2",
+      "title": "状態とAPIの戻り値・例外",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "旧window.applicationCacheはApplicationCacheオブジェクトです。statusは読み取り専用の数値で、ページが参照するキャッシュとそのグループの更新状態を示します。",
+          "scopeDetailIds": [
+            "2.8.3-state"
+          ],
+          "sourceIds": [
+            "historic"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "定数",
+            "値",
+            "意味"
+          ],
+          "rows": [
+            [
+              "UNCACHED",
+              "0",
+              "キャッシュに関連付けられていない"
+            ],
+            [
+              "IDLE",
+              "1",
+              "最新の版に関連付けられ、更新処理なし"
+            ],
+            [
+              "CHECKING",
+              "2",
+              "更新を確認中"
+            ],
+            [
+              "DOWNLOADING",
+              "3",
+              "資源を取得中"
+            ],
+            [
+              "UPDATEREADY",
+              "4",
+              "より新しい完全な版があり、ページは古い版を参照"
+            ],
+            [
+              "OBSOLETE",
+              "5",
+              "関連するキャッシュグループが廃止された"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.8.3-state"
+          ],
+          "sourceIds": [
+            "historic"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "メソッド",
+            "引数・戻り値",
+            "条件・動作"
+          ],
+          "rows": [
+            [
+              "update()",
+              "引数なし・undefined",
+              "バックグラウンドで更新開始。未関連付けまたは廃止グループではInvalidStateError"
+            ],
+            [
+              "swapCache()",
+              "引数なし・undefined",
+              "新しい完全な版へ関連付けを変更。廃止グループでは関連付けを解除。未関連付け、または廃止でなく新版がない場合はInvalidStateError"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.8.3-state"
+          ],
+          "sourceIds": [
+            "historic"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "update()は完了を同期的に待ちません。既に進行中なら更新を二重に開始するものではありません。swapCache()で参照先を変更しても、既に読み込まれたDOMや実行中のJavaScriptは自動的に再読み込みされません。",
+          "scopeDetailIds": [
+            "2.8.3-state"
+          ],
+          "sourceIds": [
+            "historic"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "(() => {\n  function actions(associated, obsolete, newerComplete) {\n    const update = !associated || obsolete\n      ? 'InvalidStateError' : 'start-background-update';\n    const swap = !associated ? 'InvalidStateError'\n      : obsolete ? 'detach'\n      : newerComplete ? 'switch' : 'InvalidStateError';\n    return [update, swap];\n  }\n  for (const input of [\n    [true,false,true], [true,true,false],\n    [true,false,false], [false,false,false]\n  ]) console.log(...actions(...input));\n})();",
+          "context": "旧仕様の条件を固定入力で読解するclassic scriptです。廃止済みのApplicationCacheを呼び出すものではありません。",
+          "labId": "LAB-33",
+          "scopeDetailIds": [
+            "2.8.3-state"
+          ],
+          "sourceIds": [
+            "historic"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "出力は start-background-update switch、InvalidStateError detach、start-background-update InvalidStateError、InvalidStateError InvalidStateError の順です。廃止時のswapCache()とupdate()は同じ動作ではありません。このモデルは前提条件だけを表し、実際の非同期更新は行いません。",
+          "scopeDetailIds": [
+            "2.8.3-state"
+          ],
+          "sourceIds": [
+            "historic"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REF-2.8.3-s3",
+      "title": "更新イベントを順序で理解する",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "イベント",
+            "発生の意味"
+          ],
+          "rows": [
+            [
+              "checking",
+              "更新確認開始"
+            ],
+            [
+              "noupdate",
+              "マニフェストに変更なし"
+            ],
+            [
+              "downloading",
+              "資源の取得開始"
+            ],
+            [
+              "progress",
+              "取得の進捗通知（回数は固定ではない）"
+            ],
+            [
+              "cached",
+              "初回の完全な版の保存完了"
+            ],
+            [
+              "updateready",
+              "新しい完全な版の準備完了"
+            ],
+            [
+              "obsolete",
+              "既存グループの廃止"
+            ],
+            [
+              "error",
+              "取得・更新等の失敗"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.8.3-events"
+          ],
+          "sourceIds": [
+            "historic"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "cachedは初回の保存完了、updatereadyは更新版の準備完了です。updatereadyはページ内の実行済みコードが入れ替わったことを意味しません。旧コードではwindow.applicationCache.addEventListener('updateready', handler)などで通知を受け取り、swapCache()や再読み込みを判断しました。",
+          "scopeDetailIds": [
+            "2.8.3-state",
+            "2.8.3-events"
+          ],
+          "sourceIds": [
+            "historic"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "(() => {\n  const traces = {\n    initial: ['checking','downloading','progress','cached'],\n    unchanged: ['checking','noupdate'],\n    update: ['checking','downloading','progress','updateready'],\n    missing: ['checking','obsolete'],\n    failed: ['checking','error']\n  };\n  function classify(events) {\n    return {\n      cached: 'first', noupdate: 'keep', updateready: 'new-ready',\n      obsolete: 'obsolete', error: 'failed'\n    }[events.at(-1)] ?? 'pending';\n  }\n  for (const [scenario,events] of Object.entries(traces))\n    console.log(scenario, classify(events));\n})();",
+          "context": "旧仕様の条件を固定入力で読解するclassic scriptです。廃止済みのApplicationCacheを呼び出すものではありません。",
+          "labId": "LAB-33",
+          "scopeDetailIds": [
+            "2.8.3-events"
+          ],
+          "sourceIds": [
+            "historic"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "出力は initial first、unchanged keep、update new-ready、missing obsolete、failed failed です。これは代表的な固定イベント列を分類する例です。missingは既存グループでマニフェストが404/410の場合であり、初回の未取得やすべてのHTTP失敗がobsoleteになるわけではありません。",
+          "scopeDetailIds": [
+            "2.8.3-events"
+          ],
+          "sourceIds": [
+            "historic"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REF-2.8.3-s4",
+      "title": "現行の接続指標と実通信",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Navigatorのnavigator.onLineは読み取り専用のboolean値です。falseはブラウザがオフラインと判断している状態を示します。trueでも特定のサーバーへの到達・応答の成功を保証しません。Windowのonline・offlineイベントは接続指標の変化を通知します。",
+          "scopeDetailIds": [
+            "2.8.3-online"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "online"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "(() => {\n  console.log(typeof navigator.onLine,\n    navigator.onLine ? 'possibly-online' : 'offline');\n})();",
+          "context": "通常のブラウザのclassic scriptです。初期状態と開発者ツールのオフライン設定後で比較します。",
+          "labId": "LAB-33",
+          "scopeDetailIds": [
+            "2.8.3-online"
+          ],
+          "sourceIds": [
+            "online"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "オンライン状態では boolean possibly-online、オフライン状態では boolean offline が出力されます。実際の取得ではHTTP応答の成否とネットワーク失敗を別に判断します。次はLAB-33の同一オリジン固定ルートで実行する例です。",
+          "scopeDetailIds": [
+            "2.8.3-online"
+          ],
+          "sourceIds": [
+            "online",
+            "fetch"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "(async () => {\n  for (const path of ['/probe-ok','/probe-unavailable']) {\n    try {\n      const response = await fetch(path,{cache:'no-store'});\n      console.log(navigator.onLine,response.status,response.ok);\n    } catch (e) {\n      console.log(navigator.onLine,'network-error',e.name);\n    }\n  }\n})();",
+          "context": "LAB-33のローカルサーバー（node content/labs/33/server.mjs）を開いたブラウザでclassic scriptとして実行します。他のサイトではこの固定ルートを前提にできません。",
+          "labId": "LAB-33",
+          "scopeDetailIds": [
+            "2.8.3-online"
+          ],
+          "sourceIds": [
+            "online",
+            "fetch"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Chromiumでオンラインなら true 200 true、true 503 false になります。HTTP 503はHTTP応答自体が取得できており、fetchのPromiseはfulfilledです。オフラインエミュレーションでは両方 false network-error TypeError となります。環境固有のエラー名・接続指標は実際の通信結果と合わせて判断します。",
+          "scopeDetailIds": [
+            "2.8.3-online"
+          ],
+          "sourceIds": [
+            "online",
+            "fetch"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "補足: 現行のオフライン設計ではService WorkerとCache APIを利用できます。Service Workerは登録された範囲のfetch処理などを扱い、Cache APIはRequest/Responseの組を保存・検索します。旧ApplicationCacheのstatusやswapCache()の直接の置き換えではなく、試験に残る旧仕様とは区別します。",
+          "scopeDetailIds": [
+            "2.8.3-appcache",
+            "2.8.3-online"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "removal",
+            "sw"
+          ]
+        },
+        {
+          "type": "labLink",
+          "labId": "LAB-33",
+          "text": "旧仕様の読解モデルと実際の接続状態・HTTP応答を比較する"
+        }
+      ]
+    }
+  ]
+}
