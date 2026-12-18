@@ -1,0 +1,179 @@
+{
+  "id": "LAB-22",
+  "kind": "lab",
+  "title": "audio/video・メディアAPI",
+  "status": "verified",
+  "scope": [
+    "2.4.1"
+  ],
+  "prerequisites": [
+    "DAY-22"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "media",
+      "title": "WHATWG HTML — Media elements",
+      "url": "https://html.spec.whatwg.org/multipage/media.html#media-elements",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "autoplay",
+      "title": "MDN — Autoplay guide for media and Web Audio APIs",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Autoplay",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "canvas",
+      "title": "WHATWG HTML — Canvas image sources and drawing images",
+      "url": "https://html.spec.whatwg.org/multipage/canvas.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "capture",
+      "title": "MDN — HTMLCanvasElement.captureStream()",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/captureStream",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "video-frame",
+      "title": "MDN — HTMLVideoElement.requestVideoFrameCallback()",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLVideoElement/requestVideoFrameCallback",
+      "checked": "2026-12-18"
+    }
+  ],
+  "examples": [
+    {
+      "id": "LAB-22-playback",
+      "title": "再生位置・一時停止と再読込",
+      "mode": "iframe",
+      "source": {
+        "html": "playback.html",
+        "js": "playback.js"
+      },
+      "context": "隔離iframe内の固定classic script（strict mode）。外部通信・親ページへのアクセスなし。Chromiumで動作確認。3秒の無音WAVをメモリ内で生成します。WAV生成部分は実験の準備です。再生は利用者操作で開始し、再生拒否の場合はその理由を表示します。",
+      "requirements": [
+        "読込完了後のduration、paused、currentTime、played.lengthを予測します。",
+        "再生して一時停止を押し、位置と再生済み区間が残ることを確認します。",
+        "再読込を押し、再生位置と区間が初期化されることを確認します。"
+      ],
+      "reset": "初期化でiframeとログを破棄し、再実行で初期状態に戻ります。",
+      "sourceRefs": [
+        "official-v25",
+        "media",
+        "autoplay"
+      ],
+      "expected": {
+        "logLines": [
+          "log: \"load\" 3 true 0 0"
+        ],
+        "reason": "pause()は通常位置を保持し、load()はリソース選択をやり直して位置やplayedを初期化します。timeupdateの間隔や再生位置の具体値は固定しません。",
+        "alternatives": {
+          "pause": [
+            "log: \"pause\" true true true"
+          ],
+          "reload": [
+            "log: \"load\" 3 true 0 0"
+          ]
+        }
+      },
+      "test": {
+        "method": "Node固定ソース契約・構文とChromium隔離iframe上の操作・実測・初期化を検証。",
+        "status": "passed",
+        "evidence": "tests/lab-22.test.mjs と tests/browser/lab-22.spec.mjs のCI成功をマージ条件とする。"
+      }
+    },
+    {
+      "id": "LAB-22-error",
+      "title": "不正なメディアの読込と復帰",
+      "mode": "iframe",
+      "source": {
+        "html": "error.html",
+        "js": "error.js"
+      },
+      "context": "隔離iframe内の固定classic script（strict mode）。外部通信・親ページへのアクセスなし。Chromiumで動作確認。Blob URLで不正なWAVと正常な無音WAVを切り替えます。エラーコード4はこの直接指定した不正リソースに対するChromiumの結果です。",
+      "requirements": [
+        "不正なWAVのerror.codeとreadyStateを予測します。",
+        "正常な無音WAVを選んで読込を押し、errorがnullに戻ることを確認します。",
+        "再び不正なWAVを読み込み、読込結果がリソースに依存することを確認します。"
+      ],
+      "reset": "初期化でiframeとログを破棄し、再実行で初期状態に戻ります。",
+      "sourceRefs": [
+        "official-v25",
+        "media"
+      ],
+      "expected": {
+        "logLines": [
+          "log: \"error\" 4 true"
+        ],
+        "reason": "errorはリソースの読込失敗を示します。load()でリソース選択をやり直し、正常なWAVのメタデータを取得するとerrorはnullになります。",
+        "alternatives": {
+          "valid": [
+            "log: \"ready\" 3 true true"
+          ],
+          "invalid": [
+            "log: \"error\" 4 true"
+          ]
+        }
+      },
+      "test": {
+        "method": "Node固定ソース契約・構文とChromium隔離iframe上の操作・実測・初期化を検証。",
+        "status": "passed",
+        "evidence": "tests/lab-22.test.mjs と tests/browser/lab-22.spec.mjs のCI成功をマージ条件とする。"
+      }
+    },
+    {
+      "id": "LAB-22-video",
+      "title": "動画フレームとCanvasの静止画",
+      "mode": "iframe",
+      "source": {
+        "html": "video.html",
+        "js": "video.js"
+      },
+      "context": "隔離iframe内の固定classic script（strict mode）。外部通信・親ページへのアクセスなし。Chromiumで動作確認。Canvasから生成したMediaStreamをvideoで再生します。captureStreamとrequestVideoFrameCallbackは外部素材不要の準備・観測用APIであり、試験の中心はdrawImageです。表示中のChromiumで操作します。",
+      "requirements": [
+        "開始前のreadyStateとvideoWidth、および静止画が透明であることを確認します。",
+        "赤の映像を開始し、現在フレームを描画を押します。",
+        "青に変更しても静止画が赤のままであることを確認し、再び描画します。"
+      ],
+      "reset": "初期化でiframeとログを破棄し、再実行で初期状態に戻ります。",
+      "sourceRefs": [
+        "official-v25",
+        "media",
+        "canvas",
+        "capture",
+        "video-frame"
+      ],
+      "expected": {
+        "logLines": [
+          "log: \"initial\" 0 0 \"empty\""
+        ],
+        "reason": "drawImageは呼び出した時点の動画フレームをCanvasに描画します。videoが変化しても描画済みCanvasは自動更新されません。色は動画変換の誤差を考慮して判定します。",
+        "alternatives": {
+          "start": [
+            "log: \"video\" \"red\" \"empty\""
+          ],
+          "red": [
+            "log: \"snapshot\" \"red\""
+          ],
+          "blue": [
+            "log: \"video\" \"blue\" \"red\""
+          ],
+          "snapshot": [
+            "log: \"snapshot\" \"blue\""
+          ]
+        }
+      },
+      "test": {
+        "method": "Node固定ソース契約・構文とChromium隔離iframe上の操作・実測・初期化を検証。",
+        "status": "passed",
+        "evidence": "tests/lab-22.test.mjs と tests/browser/lab-22.spec.mjs のCI成功をマージ条件とする。"
+      }
+    }
+  ]
+}

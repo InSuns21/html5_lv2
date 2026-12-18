@@ -1,0 +1,10 @@
+<p>生成映像と、取り出した静止画を比較します。</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+ <div>映像の元<br><canvas id="source" width="32" height="32" style="width:64px;height:64px;border:1px solid"></canvas></div>
+ <div>video<br><video id="video" width="64" height="64" muted playsinline style="border:1px solid"></video></div>
+ <div>静止画<br><canvas id="dest" width="32" height="32" style="width:64px;height:64px;border:1px solid"></canvas></div>
+</div>
+<label>映像の色 <select id="color"><option value="red">赤</option><option value="blue">青</option></select></label>
+<button id="start">映像を開始</button><button id="change" disabled>色を変更</button>
+<button id="snapshot" disabled>現在フレームを描画</button>
+<p id="status" role="status">開始前</p>
