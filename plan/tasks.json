@@ -1,5 +1,121 @@
 [
   {
+    "id": "LAB-PUBLIC-01",
+    "kind": "infra",
+    "title": "公開版の隔離実行アーキテクチャ再設計",
+    "asset": "plan/PLAYGROUND.md",
+    "dependencies": [
+      "INFRA-PLAYGROUND",
+      "INFRA-PAGES",
+      "AUDIT-SECURITY"
+    ],
+    "detail": "旧公開禁止の再監査計画、公開候補の配布境界・CSP・実行モード・脅威モデル・段階解禁とロールバックを定義。"
+  },
+  {
+    "id": "LAB-PUBLIC-02",
+    "kind": "infra",
+    "title": "Web Workerによる公開候補コード編集・実行",
+    "asset": "src/playground/sandbox.js",
+    "dependencies": [
+      "LAB-PUBLIC-01"
+    ],
+    "detail": "不透明origin内Worker、編集・実行・停止・初期化・実ログ。通常公開は監査まで無効。"
+  },
+  {
+    "id": "LAB-PUBLIC-03",
+    "kind": "infra",
+    "title": "sandbox iframeによるHTML・CSS・DOM実験",
+    "asset": "src/playground/ui.js",
+    "dependencies": [
+      "LAB-PUBLIC-01",
+      "LAB-PUBLIC-02"
+    ],
+    "detail": "公開候補の固定DOM実例・Preview・Console。自由DOM編集は独立隔離と停止不能リスクに基づき条件付き。"
+  },
+  {
+    "id": "LAB-PUBLIC-04",
+    "kind": "infra",
+    "title": "構文色分け付きコードエディタと実行UI",
+    "asset": "src/playground/ui.js",
+    "dependencies": [
+      "LAB-PUBLIC-02",
+      "LAB-PUBLIC-03",
+      "REV-SYNTAX-HIGHLIGHT"
+    ],
+    "detail": "コード/結果並列、明暗・モバイル・キーボード、編集可能/固定/ローカルを明示。"
+  },
+  {
+    "id": "LAB-PUBLIC-05",
+    "kind": "infra",
+    "title": "既存全34ラボの公開実行対応への移行",
+    "asset": "audit/labs-public-migration.md",
+    "dependencies": [
+      "LAB-PUBLIC-04",
+      "AUDIT-LABS",
+      "LAB-02",
+      "LAB-03",
+      "LAB-04",
+      "LAB-05",
+      "LAB-06",
+      "LAB-07",
+      "LAB-08",
+      "LAB-09",
+      "LAB-10",
+      "LAB-11",
+      "LAB-12",
+      "LAB-13",
+      "LAB-14",
+      "LAB-15",
+      "LAB-16",
+      "LAB-17",
+      "LAB-18",
+      "LAB-19",
+      "LAB-20",
+      "LAB-21",
+      "LAB-22",
+      "LAB-23",
+      "LAB-24",
+      "LAB-25",
+      "LAB-26",
+      "LAB-27",
+      "LAB-28",
+      "LAB-29",
+      "LAB-30",
+      "LAB-31",
+      "LAB-32",
+      "LAB-33",
+      "LAB-34",
+      "LAB-35"
+    ],
+    "detail": "LAB-02〜35の全例を棚卸しし、実行可/固定/環境依存/旧仕様を分類して必要な教材・テストを再作成。"
+  },
+  {
+    "id": "LAB-PUBLIC-06",
+    "kind": "infra",
+    "title": "講義・APIリファレンスへの実行可能サンプルの組み込み",
+    "asset": "audit/labs-public-integration.md",
+    "dependencies": [
+      "LAB-PUBLIC-05",
+      "AUDIT-CORPUS"
+    ],
+    "detail": "全36講・全28REFを棚卸し。最新REF専用契約と連携し、コードから対応例を本文内実行または直接リンク。模試中の実行は禁止。"
+  },
+  {
+    "id": "LAB-PUBLIC-07",
+    "kind": "audit",
+    "title": "公開実行の独立セキュリティ再監査・回帰・解禁判定",
+    "asset": "audit/security-public-labs.md",
+    "dependencies": [
+      "LAB-PUBLIC-01",
+      "LAB-PUBLIC-02",
+      "LAB-PUBLIC-03",
+      "LAB-PUBLIC-04",
+      "LAB-PUBLIC-05",
+      "LAB-PUBLIC-06"
+    ],
+    "detail": "公開候補の脅威監査と配布検証。承認済みモードのみ段階公開、Chromium必須・WebKit補助実測、AUDIT-RELEASEの前提。"
+  },
+  {
     "id": "INFRA-SCOPE",
     "kind": "infra",
     "title": "公式範囲の詳細台帳",
@@ -275,6 +391,7 @@
     "title": "全UI・アクセシビリティ・公開検証",
     "asset": "audit/release.md",
     "dependencies": [
+      "LAB-PUBLIC-07",
       "INFRA-PAGES",
       "AUDIT-CORPUS",
       "AUDIT-LABS"
