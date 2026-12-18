@@ -2,7 +2,7 @@
   "id": "LAB-29",
   "kind": "lab",
   "title": "Server-Sent Events・通信比較",
-  "status": "draft",
+  "status": "verified",
   "scope": [
     "2.6.3",
     "2.6.1",
@@ -56,8 +56,8 @@
       ],
       "test": {
         "method": "Nodeで構文・固定経路・Host/Origin・ヘッダーと応答を検証し、Chromiumで実SSEの解析・再接続・204停止・XHR比較・初期化を確認します。",
-        "status": "pending",
-        "evidence": "初回CI完了後に実測結果を記録します。"
+        "status": "passed",
+        "evidence": "修正後CI Content validation 50252285232 / Browser shell 50252284953 成功。Node 614件全成功。Chromiumで複数行・名前付きイベント・id消去・未完結イベント破棄、XHR比較、サーバーが受信したLast-Event-ID、204停止、MIME型不一致、初期化、360/1280px幅を検証。公開用読解表示・講義リンクは最終CIで確認します。"
       },
       "id": "LAB-29-format",
       "title": "イベント形式とXHRでの読み方",
@@ -101,8 +101,8 @@
       ],
       "test": {
         "method": "Nodeで構文・固定経路・Host/Origin・ヘッダーと応答を検証し、Chromiumで実SSEの解析・再接続・204停止・XHR比較・初期化を確認します。",
-        "status": "pending",
-        "evidence": "初回CI完了後に実測結果を記録します。"
+        "status": "passed",
+        "evidence": "修正後CI Content validation 50252285232 / Browser shell 50252284953 成功。Node 614件全成功。Chromiumで複数行・名前付きイベント・id消去・未完結イベント破棄、XHR比較、サーバーが受信したLast-Event-ID、204停止、MIME型不一致、初期化、360/1280px幅を検証。公開用読解表示・講義リンクは最終CIで確認します。"
       },
       "id": "LAB-29-resume",
       "title": "再接続・Last-Event-ID・停止",
