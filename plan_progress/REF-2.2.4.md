@@ -1,6 +1,8 @@
 # REF-2.2.4 Selectors
 
-状態: 未着手
+状態: 着手中
+担当: ChatGPT
+着手: 2026-12-19 05:31 JST
 成果物: `content/reference/2.2.4.json`
 依存: INFRA-SCHEMA
 対象: 2.2.4
