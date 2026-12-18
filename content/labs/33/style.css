@@ -1,0 +1,2 @@
+:root{color-scheme:light dark;font-family:system-ui,sans-serif;line-height:1.65}
+body{margin:0}main{max-width:52rem;margin:auto;padding:1rem}section{border-top:1px solid GrayText;padding:1rem 0}h1,h2{line-height:1.35}button,select{font:inherit;padding:.4rem .65rem;margin:.25rem 0;max-width:100%}fieldset{min-width:0;margin:.75rem 0}fieldset label{display:block}.actions{display:flex;flex-wrap:wrap;gap:.4rem}pre,output{white-space:pre-wrap;overflow-wrap:anywhere}pre{padding:.6rem;background:color-mix(in srgb,CanvasText 8%,Canvas);min-height:1.5em}

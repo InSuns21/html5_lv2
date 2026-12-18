@@ -1,0 +1,197 @@
+{
+  "id": "LAB-33",
+  "kind": "lab",
+  "title": "オフライン・キャッシュ",
+  "status": "verified",
+  "scope": [
+    "2.8.3"
+  ],
+  "prerequisites": [
+    "DAY-33"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "appcache",
+      "title": "W3C HTML5 (2014) Offline Web applications",
+      "url": "https://www.w3.org/TR/2014/REC-html5-20141028/browsers.html#offline",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "removal",
+      "title": "Chromium / web.dev Preparing for AppCache removal",
+      "url": "https://web.dev/articles/appcache-removal",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "online",
+      "title": "WHATWG HTML Browser state",
+      "url": "https://html.spec.whatwg.org/multipage/system-state.html#dom-navigator-online",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "sw",
+      "title": "W3C Service Workers — Cache API",
+      "url": "https://w3c.github.io/ServiceWorker/",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "fetch",
+      "title": "WHATWG Fetch",
+      "url": "https://fetch.spec.whatwg.org/",
+      "checked": "2026-12-19"
+    }
+  ],
+  "examples": [
+    {
+      "context": "Node.js 22以上でリポジトリルートから node content/labs/33/server.mjs を実行し、専用プロファイルで http://127.0.0.1:4197/ を開きます。ループバックの固定UIです。公開サイトでは実行しません。",
+      "reset": "オンラインに戻し初期化で専用キャッシュ・表示を消去します。タブを閉じてCtrl+Cで停止します。",
+      "id": "LAB-33-legacy",
+      "title": "旧AppCacheの状態・更新・イベントの読解",
+      "mode": "legacy",
+      "source": {
+        "html": "index.html",
+        "model": "legacy.mjs",
+        "manifest": "sample.appcache.txt",
+        "instructions": "README.md"
+      },
+      "sourceRefs": [
+        "appcache",
+        "removal"
+      ],
+      "requirements": [
+        "旧仕様の代表的な状態とイベント列を予測し、モデルの固定データで確認します。旧APIの実動作ではありません。",
+        "swapCacheとupdateの前提条件を変えます。マニフェストの配信・旧APIの呼び出しは行いません。"
+      ],
+      "expected": {
+        "initial": {
+          "events": [
+            "checking",
+            "downloading",
+            "progress",
+            "cached"
+          ],
+          "status": 1,
+          "name": "IDLE"
+        },
+        "unchanged": {
+          "events": [
+            "checking",
+            "noupdate"
+          ],
+          "status": 1,
+          "name": "IDLE"
+        },
+        "update": {
+          "events": [
+            "checking",
+            "downloading",
+            "progress",
+            "updateready"
+          ],
+          "status": 4,
+          "name": "UPDATEREADY"
+        },
+        "resourceError": {
+          "events": [
+            "checking",
+            "downloading",
+            "error"
+          ],
+          "status": 1,
+          "name": "IDLE"
+        },
+        "obsolete": {
+          "events": [
+            "checking",
+            "obsolete"
+          ],
+          "status": 5,
+          "name": "OBSOLETE"
+        },
+        "initialError": {
+          "events": [
+            "checking",
+            "error"
+          ],
+          "status": 0,
+          "name": "UNCACHED"
+        },
+        "reason": "旧仕様の代表的な固定系列です。旧APIの実測ではありません。"
+      },
+      "test": {
+        "method": "Node・Chromiumで読解モデルを検証します。旧APIは現行Chromiumで利用できないため実行対象外です。",
+        "status": "unavailable",
+        "evidence": "PR #235 初回CI Content validation #50365162932 / Browser shell #50365162896 成功。現行ChromiumのapplicationCache非公開と固定モデルを検証。旧APIの実動作は対象外。"
+      }
+    },
+    {
+      "context": "Node.js 22以上でリポジトリルートから node content/labs/33/server.mjs を実行し、専用プロファイルで http://127.0.0.1:4197/ を開きます。ループバックの固定UIです。公開サイトでは実行しません。",
+      "reset": "オンラインに戻し初期化で専用キャッシュ・表示を消去します。タブを閉じてCtrl+Cで停止します。",
+      "id": "LAB-33-online-cache",
+      "title": "接続状態と実通信・保存済み応答",
+      "mode": "local",
+      "source": {
+        "html": "index.html",
+        "js": "offline.mjs",
+        "css": "style.css",
+        "server": "server.mjs",
+        "instructions": "README.md"
+      },
+      "sourceRefs": [
+        "online",
+        "fetch",
+        "sw"
+      ],
+      "requirements": [
+        "同一オリジンのHTTP 200/503、Chromiumのオフラインエミュレーションで通信失敗と実イベントを比較します。",
+        "固定応答をCache APIに保存し、オフラインでも読めること、初期化で削除されることを確認します。Service Worker登録は行いません。"
+      ],
+      "expected": {
+        "ok": {
+          "onLine": true,
+          "outcome": "response",
+          "status": 200,
+          "ok": true
+        },
+        "unavailable": {
+          "onLine": true,
+          "outcome": "response",
+          "status": 503,
+          "ok": false
+        },
+        "offline": {
+          "onLine": false,
+          "outcome": "network-error",
+          "name": "TypeError"
+        },
+        "stored": {
+          "onLine": true,
+          "hit": true,
+          "value": "offline-demo-v1"
+        },
+        "offlineCache": {
+          "onLine": false,
+          "hit": true,
+          "value": "offline-demo-v1"
+        },
+        "cleared": {
+          "onLine": true,
+          "hit": false,
+          "value": null
+        },
+        "reason": "onLineは接続指標です。HTTP 503・ネットワーク失敗・保存済み応答の読取は異なる結果です。Cache APIは補足です。"
+      },
+      "test": {
+        "method": "Nodeでモデル・固定HTTPルート・隔離を検証し、Chromiumで実状態、HTTP応答、オフラインエミュレーション、Cache API、初期化、公開境界を検証します。",
+        "status": "passed",
+        "evidence": "PR #235 初回CI Content validation #50365162932（Node 786件）/ Browser shell #50365162896（Chromium 225件）成功。実HTTP 200/503、オフラインイベント、通信拒否、Cache API読取・削除を検証。公開境界は完了移動後のCIで確認。"
+      }
+    }
+  ]
+}
