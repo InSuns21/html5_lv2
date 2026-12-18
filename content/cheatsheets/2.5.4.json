@@ -1,0 +1,797 @@
+{
+  "id": "CHEAT-2.5.4",
+  "kind": "cheatsheet",
+  "title": "バイナリーデータ",
+  "status": "verified",
+  "scope": [
+    "2.5.4"
+  ],
+  "prerequisites": [
+    "DAY-26",
+    "REF-2.5.4"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "structured",
+      "title": "ECMAScript 2026 — Structured Data",
+      "url": "https://tc39.es/ecma262/2026/multipage/structured-data.html",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "indexed",
+      "title": "ECMAScript 2026 — Indexed Collections",
+      "url": "https://tc39.es/ecma262/2026/multipage/indexed-collections.html",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "file-api",
+      "title": "W3C — File API",
+      "url": "https://w3c.github.io/FileAPI/",
+      "checked": "2026-12-19"
+    }
+  ],
+  "sections": [
+    {
+      "id": "CHEAT-2.5.4-s1",
+      "title": "バッファ・ビューの単位を区別する",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "固定長ArrayBufferを扱います。バッファはバイト列の記憶領域、ビューはその一部または全部を指定した型で読み書きする窓口です。ここではリサイズ可能なバッファは扱いません。",
+          "scopeDetailIds": [
+            "2.5.4-views"
+          ],
+          "sourceIds": [
+            "structured"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.4-h01",
+          "prompt": "バイト列の記憶領域そのものを表すオブジェクトは［　］です。",
+          "answer": "ArrayBuffer",
+          "reason": "通常の添字アクセスでバイトを読み書きするのではなく、ビューを作ります。",
+          "scopeDetailIds": [
+            "2.5.4-views"
+          ],
+          "sourceIds": [
+            "structured"
+          ],
+          "relatedIds": [
+            "DAY-26",
+            "REF-2.5.4"
+          ],
+          "labId": "LAB-26"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.4-h02",
+          "prompt": "Uint8ArrayやUint16Arrayなど、要素型が決まった配列の総称は［　］です。",
+          "answer": "TypedArray",
+          "reason": "具体的な型のコンストラクターを使い、各要素を指定した型で解釈します。",
+          "scopeDetailIds": [
+            "2.5.4-views"
+          ],
+          "sourceIds": [
+            "indexed"
+          ],
+          "relatedIds": [
+            "DAY-26",
+            "REF-2.5.4"
+          ],
+          "labId": "LAB-26"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.4-h03",
+          "prompt": "バイト位置と数値型を個別に指定して読み書きできるビューは［　］です。",
+          "answer": "DataView",
+          "reason": "getUint16などを使い、複数バイト値のバイト順を指定できます。",
+          "scopeDetailIds": [
+            "2.5.4-views"
+          ],
+          "sourceIds": [
+            "structured"
+          ],
+          "relatedIds": [
+            "DAY-26",
+            "REF-2.5.4"
+          ],
+          "labId": "LAB-26"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.4-h04",
+          "prompt": "new ArrayBuffer(8) のbyteLengthは［　］です。",
+          "answer": "8",
+          "reason": "引数はバイト数です。新規の固定長バッファは0で初期化されます。",
+          "scopeDetailIds": [
+            "2.5.4-views"
+          ],
+          "sourceIds": [
+            "structured"
+          ],
+          "relatedIds": [
+            "DAY-26",
+            "REF-2.5.4"
+          ],
+          "labId": "LAB-26"
+        },
+        {
+          "type": "paragraph",
+          "text": "以下ではconst b = new ArrayBuffer(8); const w = new Uint16Array(b,2,2); const d = new DataView(b,1,4); とします。",
+          "scopeDetailIds": [
+            "2.5.4-views"
+          ],
+          "sourceIds": [
+            "structured"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.4-h05",
+          "prompt": "w.length は［　］です。",
+          "answer": "2",
+          "reason": "TypedArrayの第3引数は要素数です。",
+          "scopeDetailIds": [
+            "2.5.4-views"
+          ],
+          "sourceIds": [
+            "indexed"
+          ],
+          "relatedIds": [
+            "DAY-26",
+            "REF-2.5.4"
+          ],
+          "labId": "LAB-26"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.4-h06",
+          "prompt": "w.byteLength は［　］です。",
+          "answer": "4",
+          "reason": "Uint16Arrayは1要素2バイトなので、2要素で4バイトです。",
+          "scopeDetailIds": [
+            "2.5.4-views"
+          ],
+          "sourceIds": [
+            "indexed"
+          ],
+          "relatedIds": [
+            "DAY-26",
+            "REF-2.5.4"
+          ],
+          "labId": "LAB-26"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.4-h07",
+          "prompt": "w.byteOffset は［　］です。",
+          "answer": "2",
+          "reason": "第2引数はバッファの先頭からのバイト位置です。",
+          "scopeDetailIds": [
+            "2.5.4-views"
+          ],
+          "sourceIds": [
+            "indexed"
+          ],
+          "relatedIds": [
+            "DAY-26",
+            "REF-2.5.4"
+          ],
+          "labId": "LAB-26"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.4-h08",
+          "prompt": "d.byteLength は［　］です。",
+          "answer": "4",
+          "reason": "DataViewの第3引数は要素数でなくバイト数です。",
+          "scopeDetailIds": [
+            "2.5.4-views"
+          ],
+          "sourceIds": [
+            "structured"
+          ],
+          "relatedIds": [
+            "DAY-26",
+            "REF-2.5.4"
+          ],
+          "labId": "LAB-26"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.4-h09",
+          "prompt": "d.byteOffset は［　］です。",
+          "answer": "1",
+          "reason": "DataViewでは型に応じた整列を要求しないため、1バイト目からアクセスできます。",
+          "scopeDetailIds": [
+            "2.5.4-views"
+          ],
+          "sourceIds": [
+            "structured"
+          ],
+          "relatedIds": [
+            "DAY-26",
+            "REF-2.5.4"
+          ],
+          "labId": "LAB-26"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.4-h10",
+          "prompt": "w.buffer === b の結果は［　］です。",
+          "answer": "true",
+          "reason": "既存バッファを指定して生成したビューは記憶領域を共有します。",
+          "scopeDetailIds": [
+            "2.5.4-views"
+          ],
+          "sourceIds": [
+            "indexed"
+          ],
+          "relatedIds": [
+            "DAY-26",
+            "REF-2.5.4"
+          ],
+          "labId": "LAB-26"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "対象",
+            "長さ",
+            "アクセス"
+          ],
+          "rows": [
+            [
+              "ArrayBuffer",
+              "byteLength：バイト",
+              "ビュー経由"
+            ],
+            [
+              "TypedArray",
+              "length：要素、byteLength：バイト",
+              "添字で読み書き"
+            ],
+            [
+              "DataView",
+              "byteLength：バイト",
+              "型別メソッド"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.5.4-views"
+          ],
+          "sourceIds": [
+            "structured",
+            "indexed"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.5.4-s2",
+      "title": "共有ビュー・コピー・数値型",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "const a = new Uint8Array([10,20,30,40]); const s = a.subarray(1,3); const c = a.slice(1,3); とします。",
+          "scopeDetailIds": [
+            "2.5.4-views"
+          ],
+          "sourceIds": [
+            "indexed"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.4-h11",
+          "prompt": "元のバッファを共有する部分ビューを得るメソッドは［　］です。",
+          "answer": "subarray",
+          "reason": "終点は含まず、要素位置で範囲を指定します。",
+          "scopeDetailIds": [
+            "2.5.4-views"
+          ],
+          "sourceIds": [
+            "indexed"
+          ],
+          "relatedIds": [
+            "DAY-26",
+            "REF-2.5.4"
+          ],
+          "labId": "LAB-26"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.4-h12",
+          "prompt": "通常の組み込みTypedArrayで部分範囲を独立してコピーするメソッドは［　］です。",
+          "answer": "slice",
+          "reason": "同じ範囲でもsubarrayとはバッファの共有有無が異なります。",
+          "scopeDetailIds": [
+            "2.5.4-views"
+          ],
+          "sourceIds": [
+            "indexed"
+          ],
+          "relatedIds": [
+            "DAY-26",
+            "REF-2.5.4"
+          ],
+          "labId": "LAB-26"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.4-h13",
+          "prompt": "s[0]=99; c[1]=77; の後にa.join(',')を評価した結果は［　］です。",
+          "answer": "10,99,30,40",
+          "reason": "sは元の領域を変更します。cの変更は元の領域に反映されません。",
+          "scopeDetailIds": [
+            "2.5.4-views"
+          ],
+          "sourceIds": [
+            "indexed"
+          ],
+          "relatedIds": [
+            "DAY-26",
+            "REF-2.5.4"
+          ],
+          "labId": "LAB-26"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.4-h14",
+          "prompt": "この時点でc.join(',')を評価した結果は［　］です。",
+          "answer": "20,77",
+          "reason": "cは変更前の要素を独立した領域にコピーしたものです。",
+          "scopeDetailIds": [
+            "2.5.4-views"
+          ],
+          "sourceIds": [
+            "indexed"
+          ],
+          "relatedIds": [
+            "DAY-26",
+            "REF-2.5.4"
+          ],
+          "labId": "LAB-26"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.4-h15",
+          "prompt": "new Uint8Array(a)で作るビューはaの要素を［　］します。",
+          "answer": "コピー",
+          "reason": "new Uint8Array(a.buffer)ならバッファを共有します。",
+          "scopeDetailIds": [
+            "2.5.4-views"
+          ],
+          "sourceIds": [
+            "indexed"
+          ],
+          "relatedIds": [
+            "DAY-26",
+            "REF-2.5.4"
+          ],
+          "labId": "LAB-26"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.4-h16",
+          "prompt": "new Uint8Array([-1,256,2.5,3.5]).join(',') は［　］です。",
+          "answer": "255,0,2,3",
+          "reason": "小数部を切り捨て、256を法とする整数変換を行います。",
+          "scopeDetailIds": [
+            "2.5.4-views"
+          ],
+          "sourceIds": [
+            "indexed"
+          ],
+          "relatedIds": [
+            "DAY-26",
+            "REF-2.5.4"
+          ],
+          "labId": "LAB-26"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.4-h17",
+          "prompt": "new Uint8ClampedArray([-1,256,2.5,3.5]).join(',') は［　］です。",
+          "answer": "0,255,2,4",
+          "reason": "0〜255の範囲に制限し、最近接整数へ丸めます。ちょうど中間は偶数側です。",
+          "scopeDetailIds": [
+            "2.5.4-views"
+          ],
+          "sourceIds": [
+            "indexed"
+          ],
+          "relatedIds": [
+            "DAY-26",
+            "REF-2.5.4"
+          ],
+          "labId": "LAB-26"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.4-h18",
+          "prompt": "new Int8Array([127,128,255]).join(',') は［　］です。",
+          "answer": "127,-128,-1",
+          "reason": "8ビット符号付き整数の範囲は-128〜127です。",
+          "scopeDetailIds": [
+            "2.5.4-views"
+          ],
+          "sourceIds": [
+            "indexed"
+          ],
+          "relatedIds": [
+            "DAY-26",
+            "REF-2.5.4"
+          ],
+          "labId": "LAB-26"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "型",
+            "1要素のバイト数",
+            "値の種類"
+          ],
+          "rows": [
+            [
+              "Int8Array / Uint8Array / Uint8ClampedArray",
+              "1",
+              "整数"
+            ],
+            [
+              "Int16Array / Uint16Array",
+              "2",
+              "整数"
+            ],
+            [
+              "Int32Array / Uint32Array",
+              "4",
+              "整数"
+            ],
+            [
+              "Float32Array / Float64Array",
+              "4 / 8",
+              "浮動小数点"
+            ],
+            [
+              "BigInt64Array / BigUint64Array",
+              "8",
+              "BigInt整数"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.5.4-views"
+          ],
+          "sourceIds": [
+            "indexed"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.5.4-s3",
+      "title": "バイトオーダーとDataView",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "2バイト以上で表す数値のバイト順をエンディアンと呼びます。多バイトのTypedArrayのバイト順は実装に依存するので、外部フォーマットに合わせる場合はDataViewで指定します。",
+          "scopeDetailIds": [
+            "2.5.4-endian"
+          ],
+          "sourceIds": [
+            "structured"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.4-h19",
+          "prompt": "数値の上位バイトを先に置くバイト順は［　］です。",
+          "answer": "big endian",
+          "reason": "ビッグエンディアンです。0x1234の上位バイトは0x12です。",
+          "scopeDetailIds": [
+            "2.5.4-endian"
+          ],
+          "sourceIds": [
+            "structured"
+          ],
+          "relatedIds": [
+            "DAY-26",
+            "REF-2.5.4"
+          ],
+          "labId": "LAB-26"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.4-h20",
+          "prompt": "数値の下位バイトを先に置くバイト順は［　］です。",
+          "answer": "little endian",
+          "reason": "リトルエンディアンです。同じ0x1234でも並びは0x34,0x12になります。",
+          "scopeDetailIds": [
+            "2.5.4-endian"
+          ],
+          "sourceIds": [
+            "structured"
+          ],
+          "relatedIds": [
+            "DAY-26",
+            "REF-2.5.4"
+          ],
+          "labId": "LAB-26"
+        },
+        {
+          "type": "paragraph",
+          "text": "以下ではconst bytes=new Uint8Array([0x12,0x34,0,0]); const d=new DataView(bytes.buffer); とします。",
+          "scopeDetailIds": [
+            "2.5.4-endian"
+          ],
+          "sourceIds": [
+            "structured"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.4-h21",
+          "prompt": "d.getUint16(0) を10進数で表すと［　］です。",
+          "answer": "4660",
+          "reason": "第2引数を省略するとビッグエンディアンなので0x1234を読みます。",
+          "scopeDetailIds": [
+            "2.5.4-endian"
+          ],
+          "sourceIds": [
+            "structured"
+          ],
+          "relatedIds": [
+            "DAY-26",
+            "REF-2.5.4"
+          ],
+          "labId": "LAB-26"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.4-h22",
+          "prompt": "d.getUint16(0,true) を10進数で表すと［　］です。",
+          "answer": "13330",
+          "reason": "trueはリトルエンディアンを指定し、0x3412を読みます。",
+          "scopeDetailIds": [
+            "2.5.4-endian"
+          ],
+          "sourceIds": [
+            "structured"
+          ],
+          "relatedIds": [
+            "DAY-26",
+            "REF-2.5.4"
+          ],
+          "labId": "LAB-26"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.4-h23",
+          "prompt": "d.setUint16(1,0xABCD,true) の後のbytes.join(',') は［　］です。",
+          "answer": "18,205,171,0",
+          "reason": "下位バイト0xCD=205を先に置き、上位0xAB=171を次に置きます。",
+          "scopeDetailIds": [
+            "2.5.4-endian"
+          ],
+          "sourceIds": [
+            "structured"
+          ],
+          "relatedIds": [
+            "DAY-26",
+            "REF-2.5.4"
+          ],
+          "labId": "LAB-26"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.4-h24",
+          "prompt": "続けてd.setUint16(1,0xABCD) を実行した後のbytes.join(',') は［　］です。",
+          "answer": "18,171,205,0",
+          "reason": "第3引数を省略した書き込みはビッグエンディアンです。",
+          "scopeDetailIds": [
+            "2.5.4-endian"
+          ],
+          "sourceIds": [
+            "structured"
+          ],
+          "relatedIds": [
+            "DAY-26",
+            "REF-2.5.4"
+          ],
+          "labId": "LAB-26"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.4-h25",
+          "prompt": "d.getUint16(3) を実行すると［　］が発生します。",
+          "answer": "RangeError",
+          "reason": "4バイトのビューの3番目から2バイトを読み取ると範囲を超えます。",
+          "scopeDetailIds": [
+            "2.5.4-endian"
+          ],
+          "sourceIds": [
+            "structured"
+          ],
+          "relatedIds": [
+            "DAY-26",
+            "REF-2.5.4"
+          ],
+          "labId": "LAB-26"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.4-h26",
+          "prompt": "new Uint16Array(bytes.buffer,1,1) を実行すると［　］が発生します。",
+          "answer": "RangeError",
+          "reason": "Uint16Arrayの開始位置は2バイトの倍数でなければなりません。DataViewは非整列位置からも読み書きできます。",
+          "scopeDetailIds": [
+            "2.5.4-views"
+          ],
+          "sourceIds": [
+            "indexed"
+          ],
+          "relatedIds": [
+            "DAY-26",
+            "REF-2.5.4"
+          ],
+          "labId": "LAB-26"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.5.4-s4",
+      "title": "BlobとBlob URLの寿命",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "画像や音声などのデータを不変のバイト列として保持し、ブラウザが参照可能なURLとして扱うことができます。以下ではconst a = new Uint8Array([65,66,67]); const blob = new Blob([a.subarray(1)],{type:'text/plain'}); a[1]=90; とします。",
+          "scopeDetailIds": [
+            "2.5.4-blob-url"
+          ],
+          "sourceIds": [
+            "file-api"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.4-h27",
+          "prompt": "不変のバイト列を表すWeb APIの型は［　］です。",
+          "answer": "Blob",
+          "reason": "構築時にビューの範囲のバイト列をコピーします。",
+          "scopeDetailIds": [
+            "2.5.4-blob-url"
+          ],
+          "sourceIds": [
+            "file-api"
+          ],
+          "relatedIds": [
+            "DAY-26",
+            "REF-2.5.4"
+          ],
+          "labId": "LAB-26"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.4-h28",
+          "prompt": "blob.size は［　］です。",
+          "answer": "2",
+          "reason": "a.subarray(1)は元の配列の2バイト分です。",
+          "scopeDetailIds": [
+            "2.5.4-blob-url"
+          ],
+          "sourceIds": [
+            "file-api"
+          ],
+          "relatedIds": [
+            "DAY-26",
+            "REF-2.5.4"
+          ],
+          "labId": "LAB-26"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.4-h29",
+          "prompt": "await blob.text() の結果は［　］です。",
+          "answer": "BC",
+          "reason": "元のaを変更してもBlobの内容は変更されません。",
+          "scopeDetailIds": [
+            "2.5.4-blob-url"
+          ],
+          "sourceIds": [
+            "file-api"
+          ],
+          "relatedIds": [
+            "DAY-26",
+            "REF-2.5.4"
+          ],
+          "labId": "LAB-26"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.4-h30",
+          "prompt": "Blobの内容をArrayBufferとして非同期に取得するメソッドは［　］です。",
+          "answer": "arrayBuffer()",
+          "reason": "Promiseを返します。取得したバッファをビューで解析できます。",
+          "scopeDetailIds": [
+            "2.5.4-blob-url"
+          ],
+          "sourceIds": [
+            "file-api"
+          ],
+          "relatedIds": [
+            "DAY-26",
+            "REF-2.5.4"
+          ],
+          "labId": "LAB-26"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.4-h31",
+          "prompt": "URL.［　］(blob) はBlobを参照するBlob URLを作ります。",
+          "answer": "createObjectURL",
+          "reason": "blob:から始まる文字列で、データそのものを文字列に埋め込むdata: URLとは異なります。具体的なURLは環境に依存します。",
+          "scopeDetailIds": [
+            "2.5.4-blob-url"
+          ],
+          "sourceIds": [
+            "file-api"
+          ],
+          "relatedIds": [
+            "DAY-26",
+            "REF-2.5.4"
+          ],
+          "labId": "LAB-26"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.4-h32",
+          "prompt": "参照が不要になったBlob URLを解放するにはURL.［　］(url) を使います。",
+          "answer": "revokeObjectURL",
+          "reason": "画像などの利用が終わってから解除します。解除はBlob本体を破壊する操作ではありません。",
+          "scopeDetailIds": [
+            "2.5.4-blob-url"
+          ],
+          "sourceIds": [
+            "file-api"
+          ],
+          "relatedIds": [
+            "DAY-26",
+            "REF-2.5.4"
+          ],
+          "labId": "LAB-26"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.5.4-h33",
+          "prompt": "URLを解除した後の新しい取得は［　］します。",
+          "answer": "失敗",
+          "reason": "解除前に開始した取得は別です。同じBlobを引き続き直接利用することは可能です。",
+          "scopeDetailIds": [
+            "2.5.4-blob-url"
+          ],
+          "sourceIds": [
+            "file-api"
+          ],
+          "relatedIds": [
+            "DAY-26",
+            "REF-2.5.4"
+          ],
+          "labId": "LAB-26"
+        },
+        {
+          "type": "labLink",
+          "labId": "LAB-26",
+          "text": "バイト列・共有ビュー・バイト順・Blobをコードで実験する"
+        }
+      ]
+    }
+  ]
+}
