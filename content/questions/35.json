@@ -1,0 +1,534 @@
+{
+  "id": "QUIZ-35",
+  "kind": "quiz",
+  "title": "TLS・Mixed Content・Secure Contexts",
+  "status": "verified",
+  "scope": [
+    "2.9.2"
+  ],
+  "prerequisites": [
+    "DAY-35"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "tls",
+      "title": "IETF RFC 9846 — TLS 1.3 (2026)",
+      "url": "https://www.rfc-editor.org/info/rfc9846/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "mixed",
+      "title": "W3C Mixed Content — Editor's Draft",
+      "url": "https://w3c.github.io/webappsec-mixed-content/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "secure",
+      "title": "W3C Secure Contexts — Editor's Draft",
+      "url": "https://w3c.github.io/webappsec-secure-contexts/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "crypto",
+      "title": "W3C Web Cryptography API Level 2 — Editor's Draft",
+      "url": "https://w3c.github.io/webcrypto/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "geo",
+      "title": "W3C Geolocation — Candidate Recommendation Draft",
+      "url": "https://www.w3.org/TR/geolocation/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "mdn",
+      "title": "MDN — Mixed content",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Mixed_content",
+      "checked": "2026-12-18"
+    }
+  ],
+  "questions": [
+    {
+      "id": "QUIZ-35-q01",
+      "kind": "multiple",
+      "stem": "HTTPSにおけるTLSの役割について正しい説明をすべて選んでください。",
+      "scope": [
+        "2.9.2"
+      ],
+      "sourceIds": [
+        "tls",
+        "official-v25"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "通信経路での盗聴に対する保護を提供する。"
+        },
+        {
+          "id": "b",
+          "text": "通信内容の改変を検出できるようにする。"
+        },
+        {
+          "id": "c",
+          "text": "HTTPSのページは必ず脆弱性がないことを保証する。"
+        },
+        {
+          "id": "d",
+          "text": "通常のHTTPSで接続相手のサーバーを認証する。"
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "d"
+      ],
+      "rationales": {
+        "a": "暗号化により機密性を保護します。",
+        "b": "完全性の保護はTLSの役割です。",
+        "c": "TLSはアプリケーションの脆弱性やサイト内容の無害性を保証しません。",
+        "d": "通常の証明書認証を伴うHTTPSではサーバーを認証します。"
+      }
+    },
+    {
+      "id": "QUIZ-35-q02",
+      "kind": "single",
+      "stem": "HTTPSのページが通常の非信頼HTTPオリジンからJavaScriptをscript要素で取得しようとしています。明示的な上書き設定がない現代の一般的なブラウザではどうなりますか。",
+      "scope": [
+        "2.9.2"
+      ],
+      "sourceIds": [
+        "mixed",
+        "mdn"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "TLSで保護されたページの一部なのでHTTPも暗号化される。"
+        },
+        {
+          "id": "b",
+          "text": "スクリプトは混在コンテンツとしてブロックされる。"
+        },
+        {
+          "id": "c",
+          "text": "必ずCORSのプリフライトを送り、許可されたら実行する。"
+        },
+        {
+          "id": "d",
+          "text": "警告を出すだけで必ず実行する。"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "ページ本体のTLSは別のHTTP要求を暗号化しません。",
+        "b": "スクリプトはブロック対象の混在コンテンツです。",
+        "c": "CORSの許可は混在コンテンツ制約を解除しません。",
+        "d": "スクリプトを常に許可する規則ではありません。"
+      }
+    },
+    {
+      "id": "QUIZ-35-q03",
+      "kind": "single",
+      "stem": "HTTPSページの通常のimg srcがhttp://assets.example.test/photo.pngを参照しています。CORSモードの指定や画像セットなどの例外がない場合の一般的な処理はどれですか。",
+      "scope": [
+        "2.9.2"
+      ],
+      "sourceIds": [
+        "mixed",
+        "mdn"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "元のHTTPから読み込むことを必ず許可する。"
+        },
+        {
+          "id": "b",
+          "text": "すべての画像を一律にブロックする。"
+        },
+        {
+          "id": "c",
+          "text": "HTTPSへの自動アップグレードを試みる。"
+        },
+        {
+          "id": "d",
+          "text": "画像をdata URLへ自動変換する。"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "通常の混在画像はHTTPのまま許可するのではありません。",
+        "b": "通常のimg srcなどはアップグレード対象です。",
+        "c": "対象となる混在画像はHTTPSへ変更されます。",
+        "d": "URLをdata URLへ変換する仕組みではありません。"
+      }
+    },
+    {
+      "id": "QUIZ-35-q04",
+      "kind": "multiple",
+      "stem": "混在コンテンツの自動アップグレードについて正しい説明をすべて選んでください。通常の非信頼HTTP資源を前提とします。",
+      "scope": [
+        "2.9.2"
+      ],
+      "sourceIds": [
+        "mixed",
+        "mdn"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "HTTPSへの変更後に取得が失敗しても、元のHTTPへ戻るとは限らず、読み込みは失敗する。"
+        },
+        {
+          "id": "b",
+          "text": "一般的なIPアドレスをホストとするHTTP画像は自動アップグレードの対象外である。"
+        },
+        {
+          "id": "c",
+          "text": "srcsetを使う画像も通常のimg srcと必ず同じ扱いになる。"
+        },
+        {
+          "id": "d",
+          "text": "fetchによるHTTP要求は通常の混在画像と同じように自動アップグレードされる。"
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "rationales": {
+        "a": "自動アップグレードに失敗したら安全でないHTTPへフォールバックしません。",
+        "b": "非信頼IPアドレス宛ての混在画像はアップグレード対象外です。",
+        "c": "画像セットは通常の画像と異なりアップグレード対象外になります。",
+        "d": "fetchは混在コンテンツとしてブロックされます。"
+      }
+    },
+    {
+      "id": "QUIZ-35-q05",
+      "kind": "single",
+      "stem": "HTTPSのページから非信頼HTTPのAPIへのfetchが失敗しています。APIはAccess-Control-Allow-Origin: *を返す設定です。最も適切な対応はどれですか。",
+      "scope": [
+        "2.9.2"
+      ],
+      "sourceIds": [
+        "mixed",
+        "secure"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "credentials: 'include' を指定すればTLSで通信できる。"
+        },
+        {
+          "id": "b",
+          "text": "同じCORSヘッダーを2回返す。"
+        },
+        {
+          "id": "c",
+          "text": "APIをHTTPSで提供し、混在コンテンツとCORSの条件をそれぞれ確認する。"
+        },
+        {
+          "id": "d",
+          "text": "mode: 'no-cors' で混在コンテンツの制約を解除する。"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "credentialsはTLSの設定ではありません。",
+        "b": "CORSヘッダーの重複は混在コンテンツを解決しません。",
+        "c": "通信先をHTTPSに変更したうえで独立したCORS条件も確認します。",
+        "d": "no-corsは混在コンテンツの安全制約を解除しません。"
+      }
+    },
+    {
+      "id": "QUIZ-35-q06",
+      "kind": "short",
+      "stem": "現在のWindowが安全なコンテキストかを示す真偽値プロパティの識別子を答えてください。",
+      "scope": [
+        "2.9.2"
+      ],
+      "sourceIds": [
+        "secure"
+      ],
+      "acceptedAnswers": [
+        "isSecureContext",
+        "window.isSecureContext",
+        "globalThis.isSecureContext"
+      ],
+      "normalization": "trim",
+      "explanation": "isSecureContextです。WindowまたはglobalThisで修飾した表記も受理します。前後空白のみを除去し、大文字小文字は区別します。"
+    },
+    {
+      "id": "QUIZ-35-q07",
+      "kind": "multiple",
+      "stem": "標準的なChromiumのトップレベルページで、特別な設定変更はないものとします。通常、安全なコンテキストになるURLをすべて選んでください。",
+      "scope": [
+        "2.9.2"
+      ],
+      "sourceIds": [
+        "secure"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "有効な証明書で開いた https://app.example.test/"
+        },
+        {
+          "id": "b",
+          "text": "http://localhost:8080/"
+        },
+        {
+          "id": "c",
+          "text": "http://127.0.0.1:8080/"
+        },
+        {
+          "id": "d",
+          "text": "http://192.168.1.10:8080/"
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "c"
+      ],
+      "rationales": {
+        "a": "有効なHTTPSは潜在的に信頼できるオリジンです。",
+        "b": "localhostは開発時の信頼例外です。",
+        "c": "127.0.0.1はループバックの信頼例外です。",
+        "d": "一般のLANアドレスにはループバックの例外は適用されません。"
+      }
+    },
+    {
+      "id": "QUIZ-35-q08",
+      "kind": "single",
+      "stem": "通常の外部HTTPページが有効なHTTPSの子ページをiframeに埋め込みました。子ページ自身のwindow.isSecureContextは通常どう判定されますか。",
+      "scope": [
+        "2.9.2"
+      ],
+      "sourceIds": [
+        "secure"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "true。子のURLだけを見るため。"
+        },
+        {
+          "id": "b",
+          "text": "false。安全でない祖先コンテキストも判定するため。"
+        },
+        {
+          "id": "c",
+          "text": "true。iframe内では親のスキームを無視するため。"
+        },
+        {
+          "id": "d",
+          "text": "undefined。iframeではこのプロパティが存在しないため。"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "子自身のHTTPSだけでなく祖先も確認します。",
+        "b": "非安全なHTTP祖先があるため子は安全なコンテキストになりません。",
+        "c": "埋め込み元の信頼性を無視しません。",
+        "d": "iframe内のWindowでもこのプロパティを確認できます。"
+      }
+    },
+    {
+      "id": "QUIZ-35-q09",
+      "kind": "code",
+      "stem": "通常の外部HTTPページのトップレベルで、現代のChromiumにおいて次のコードを実行した結果はどれですか。",
+      "scope": [
+        "2.9.2"
+      ],
+      "sourceIds": [
+        "secure",
+        "crypto"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "true object function"
+        },
+        {
+          "id": "b",
+          "text": "false undefined function"
+        },
+        {
+          "id": "c",
+          "text": "false undefined undefined"
+        },
+        {
+          "id": "d",
+          "text": "true undefined function"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "通常の外部HTTPは安全なコンテキストではありません。",
+        "b": "isSecureContextはfalse、subtleは非公開、getRandomValuesは公開されます。",
+        "c": "getRandomValuesにはSecureContext制約がありません。",
+        "d": "安全でない文脈なので最初の値はfalseです。"
+      },
+      "code": "(() => {\n  console.log(window.isSecureContext,\n    typeof crypto.subtle,\n    typeof crypto.getRandomValues);\n})();",
+      "context": "ブラウザの通常の外部HTTPトップレベルでclassic scriptとして単独実行。CIは外部通信なしの固定.test応答で実際のChromiumの公開判定を確認します。",
+      "testId": "LAB-35"
+    },
+    {
+      "id": "QUIZ-35-q10",
+      "kind": "code",
+      "stem": "通常のChromiumで http://127.0.0.1:8080/ のトップレベルにおいて次のコードを実行した結果はどれですか。",
+      "scope": [
+        "2.9.2"
+      ],
+      "sourceIds": [
+        "secure"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "http: false"
+        },
+        {
+          "id": "b",
+          "text": "https: true"
+        },
+        {
+          "id": "c",
+          "text": "https: false"
+        },
+        {
+          "id": "d",
+          "text": "http: true"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "rationales": {
+        "a": "ループバックは信頼例外です。",
+        "b": "URLのスキームはHTTPのままです。",
+        "c": "URLはHTTPで、通常は安全なコンテキストです。",
+        "d": "HTTPでも127.0.0.1は信頼例外です。"
+      },
+      "code": "(() => {\n  console.log(location.protocol, window.isSecureContext);\n})();",
+      "context": "ループバックHTTPのトップレベルでclassic scriptとして単独実行します。CIはブラウザ内の固定応答で判定を検証します。",
+      "testId": "LAB-35"
+    },
+    {
+      "id": "QUIZ-35-q11",
+      "kind": "multiple",
+      "stem": "位置情報APIについて正しい説明をすべて選んでください。",
+      "scope": [
+        "2.9.2"
+      ],
+      "sourceIds": [
+        "geo",
+        "secure"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "安全なコンテキストであれば位置情報の取得は必ず成功する。"
+        },
+        {
+          "id": "b",
+          "text": "安全なコンテキストかどうかと、利用者が許可したかどうかは別の条件である。"
+        },
+        {
+          "id": "c",
+          "text": "Permissions Policyによる制限もあり得る。"
+        },
+        {
+          "id": "d",
+          "text": "CORSの許可ヘッダーだけで利用者の位置情報取得権限を付与できる。"
+        }
+      ],
+      "correct": [
+        "b",
+        "c"
+      ],
+      "rationales": {
+        "a": "利用者による拒否や取得エラーがあります。",
+        "b": "安全な文脈と利用者の権限は独立した判定です。",
+        "c": "埋め込み時などはPermissions Policyによって制限されることがあります。",
+        "d": "CORSはHTTP応答の共有であり、位置情報取得の権限を与えません。"
+      }
+    },
+    {
+      "id": "QUIZ-35-q12",
+      "kind": "single",
+      "stem": "localhostで利用できた安全なコンテキスト限定APIが、HTTPで公開された一般のWebサイトでは利用できません。適切な判断はどれですか。",
+      "scope": [
+        "2.9.2"
+      ],
+      "sourceIds": [
+        "secure",
+        "tls"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "localhostで成功したため本番も安全と判断する。"
+        },
+        {
+          "id": "b",
+          "text": "URLのポート番号を443にするだけでHTTPSになる。"
+        },
+        {
+          "id": "c",
+          "text": "有効なHTTPSで配信し、isSecureContextとAPI固有の条件を調べる。"
+        },
+        {
+          "id": "d",
+          "text": "すべての利用者にブラウザのセキュリティ制約を無効にしてもらう。"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "localhost固有の信頼例外は一般HTTPには適用されません。",
+        "b": "ポート番号だけではスキームやTLSの利用は変わりません。",
+        "c": "HTTPSによる正常な配信と文脈・API条件の検証が必要です。",
+        "d": "安全制約を無効化することは本番の解決策ではありません。"
+      }
+    },
+    {
+      "id": "QUIZ-35-q13",
+      "kind": "short",
+      "stem": "安全なHTTPSページに通常の非HTTPS資源が組み込まれる問題を指す英語の技術用語を答えてください。",
+      "scope": [
+        "2.9.2"
+      ],
+      "sourceIds": [
+        "mixed",
+        "official-v25"
+      ],
+      "acceptedAnswers": [
+        "Mixed Content",
+        "mixed content",
+        "Mixed content",
+        "混在コンテンツ"
+      ],
+      "normalization": "trim",
+      "explanation": "Mixed Content（混在コンテンツ）です。英語の一般的な表記と日本語名を受理し、前後空白を除去します。"
+    }
+  ]
+}
