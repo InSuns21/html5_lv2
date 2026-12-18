@@ -1,6 +1,7 @@
 # LAB-31 Web Workers
 
-状態: 未着手
+状態: 実装中
+着手: 2026-12-18 21:26 JST（ChatGPT）
 成果物: `content/labs/31/`
 依存: INFRA-SCHEMA, INFRA-PLAYGROUND, INFRA-FIXTURES
 対象: 2.8.1
