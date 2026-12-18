@@ -1,0 +1,417 @@
+{
+  "id": "DAY-25",
+  "kind": "lesson",
+  "title": "File API・Blob・FileReader",
+  "status": "verified",
+  "scope": [
+    "2.5.3"
+  ],
+  "prerequisites": [
+    "DAY-09",
+    "DAY-11",
+    "DAY-13"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "file-spec",
+      "title": "W3C — File API",
+      "url": "https://w3c.github.io/FileAPI/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "file-2013",
+      "title": "W3C — File API (2013 Working Draft)",
+      "url": "https://www.w3.org/TR/2013/WD-FileAPI-20130912/",
+      "checked": "2026-12-18"
+    }
+  ],
+  "sections": [
+    {
+      "id": "DAY-25-s1",
+      "title": "選択されたファイルだけを扱う",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "File APIは、利用者がファイル選択欄やドラッグ＆ドロップで明示的に提供したファイルの内容をJavaScriptから読む仕組みです。通常のWebページにOS上の任意のパスを渡して読み取る権限はありません。ファイルを選択しただけではサーバーへ送信されませんが、ページのコードが取得した内容を送信することは可能です。信頼できるページだけにファイルを提供します。",
+          "scopeDetailIds": [
+            "2.5.3-selection"
+          ],
+          "sourceIds": [
+            "file-spec"
+          ]
+        },
+        {
+          "type": "diagram",
+          "text": "利用者がファイルを選択\n  ↓ input.files（FileList）\n  ↓ item(0)（File）\n  ↓ FileReaderで非同期読み取り\n  ↓ 結果を検査・表示する",
+          "alt": "ファイル選択から読み取りまでの流れです。",
+          "scopeDetailIds": [
+            "2.5.3-selection",
+            "2.5.3-reader"
+          ],
+          "sourceIds": [
+            "file-spec"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "HTMLの<input type=\"file\" multiple>を使うと複数ファイルを選択できます。input.filesはFileListです。lengthは件数、item(index)は0から始まる位置のFile（範囲外ならnull）を返します。files[index]では範囲外はundefinedです。FileListは配列そのものではありません。ファイルを選ばずlengthが0のときもあります。",
+          "scopeDetailIds": [
+            "2.5.3-selection"
+          ],
+          "sourceIds": [
+            "file-spec"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "(() => {\n  const files = document.querySelector('#pick').files;\n  console.log(files.length);\n  console.log(files.item(0)?.name ?? 'none');\n  console.log(files.item(files.length) === null);\n  console.log(files[files.length] === undefined);\n})();",
+          "context": "ブラウザclassic script。HTMLに <input id=\"pick\" type=\"file\" multiple> を用意し、a.txtとb.txtを選択した後に実行します。未選択の場合も実行できます。専用テストでは合成したファイルを入力欄に渡します。",
+          "labId": "LAB-25",
+          "scopeDetailIds": [
+            "2.5.3-selection"
+          ],
+          "sourceIds": [
+            "file-spec"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "2ファイルをa.txt、b.txtの順に選択した例では2、a.txt、true、trueと出力します。未選択なら0、none、true、trueです。実際のファイル名や選択順は入力によって変わります。通常はchangeイベントのリスナー内で取得します。",
+          "scopeDetailIds": [
+            "2.5.3-selection"
+          ],
+          "sourceIds": [
+            "file-spec"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "accept属性は選択画面の絞り込みのヒントであり、形式を保証しません。input.valueで実際のフルパスを取得することもできません。ファイル名やMIME型だけを信用せず、必要に応じて内容・容量・形式を検証します。",
+          "scopeDetailIds": [
+            "2.5.3-selection",
+            "2.5.3-blob"
+          ],
+          "sourceIds": [
+            "file-spec"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-25-s2",
+      "title": "BlobとFileの関係",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Blob（Binary Large Object）は変更できないバイト列を表します。文字列、バイト列、他のBlobから生成できます。FileはBlobを継承し、ファイル名と更新日時の情報を追加します。Fileもnew Fileでメモリ上に作成でき、必ずしも実ファイルに対応するわけではありません。",
+          "scopeDetailIds": [
+            "2.5.3-blob",
+            "2.5.3-selection"
+          ],
+          "sourceIds": [
+            "file-spec"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "属性・メソッド",
+            "意味"
+          ],
+          "rows": [
+            [
+              "Blob.size",
+              "バイト数。文字列のlengthとは異なる"
+            ],
+            [
+              "Blob.type",
+              "MIME型を表す文字列。未知の場合は空文字。内容の検証結果ではない"
+            ],
+            [
+              "Blob.slice(start, end, type)",
+              "部分範囲を別のBlobとして返す。endは含まない"
+            ],
+            [
+              "File.name",
+              "ファイル名。通常はパスを含まない"
+            ],
+            [
+              "File.lastModified",
+              "更新時刻をUnixエポックからのミリ秒数で返す"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.5.3-blob"
+          ],
+          "sourceIds": [
+            "file-spec"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "(async () => {\n  const file = new File(['AあB'], 'note.txt', {\n    type: 'TEXT/PLAIN', lastModified: 0\n  });\n  console.log(file instanceof Blob, file.name, file.lastModified);\n  console.log('AあB'.length, file.size, file.type);\n  const part = file.slice(1, 4, 'text/plain');\n  console.log(part.size, await part.text());\n  console.log(file.size, file.slice(-1).size, file.slice(4, 1).size);\n})();",
+          "context": "独立したブラウザclassic script。利用者のファイルや通信を使わず、メモリ上のデータで実行します。 Blob.text()は現代の補足APIです。",
+          "labId": "LAB-25",
+          "scopeDetailIds": [
+            "2.5.3-blob"
+          ],
+          "sourceIds": [
+            "file-spec"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "結果はtrue note.txt 0、3 5 text/plain、3 あ、5 1 0です。UTF-8ではAとBは各1バイト、あは3バイトです。sliceは文字位置でなくバイト位置で切り出すため、文字の途中で切ると復号できない場合があります。元のBlobは変化しません。負の位置は末尾から数え、範囲はデータ長に収まるように調整されます。sliceの型を省略すると結果のtypeは空文字です。",
+          "scopeDetailIds": [
+            "2.5.3-blob"
+          ],
+          "sourceIds": [
+            "file-spec"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "公式範囲にあるBlob.close()は旧File API草案の機能で、現行仕様にはありません。2013年の草案では閉じたBlobを読み取れなくし、sizeを0にする設計でした。File.lastModifiedDateも当時はDateオブジェクトを返す属性でしたが、現行標準は数値のlastModifiedです。必要ならnew Date(file.lastModified)に変換します。旧APIを現行ブラウザで使用できるとは限りません。",
+          "scopeDetailIds": [
+            "2.5.3-blob"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "file-spec",
+            "file-2013"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-25-s3",
+      "title": "読み取り形式を選ぶ",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "FileReaderはBlobやFileをメモリへ非同期に読み込みます。readAs系メソッドは内容を戻り値として返すのではなく、読み取りが成功した後にresultを通じて取得します。読み取る目的によってresultの型が異なります。",
+          "scopeDetailIds": [
+            "2.5.3-reader"
+          ],
+          "sourceIds": [
+            "file-spec"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "メソッド",
+            "成功後のresult",
+            "用途"
+          ],
+          "rows": [
+            [
+              "readAsText(blob, encoding)",
+              "文字列",
+              "テキストを復号。通常はUTF-8。明示した文字コードやBOM等に依存"
+            ],
+            [
+              "readAsArrayBuffer(blob)",
+              "ArrayBuffer",
+              "バイト列を保持し、TypedArrayなどで参照する"
+            ],
+            [
+              "readAsDataURL(blob)",
+              "data: から始まる文字列",
+              "メディア型等とBase64化したデータを含むURLとして扱う"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.5.3-reader"
+          ],
+          "sourceIds": [
+            "file-spec"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "(async () => {\n  const blob = new Blob(['AB'], {type: 'text/plain'});\n  function read(method) {\n    return new Promise((resolve, reject) => {\n      const reader = new FileReader();\n      reader.onload = () => resolve(reader.result);\n      reader.onerror = () => reject(reader.error);\n      reader.onabort = () => reject(new Error('aborted'));\n      reader[method](blob);\n    });\n  }\n  console.log(await read('readAsText'));\n  const bytes = await read('readAsArrayBuffer');\n  console.log(bytes.byteLength, [...new Uint8Array(bytes)].join(','));\n  console.log(await read('readAsDataURL'));\n})();",
+          "context": "独立したブラウザclassic script。利用者のファイルや通信を使わず、メモリ上のデータで実行します。",
+          "labId": "LAB-25",
+          "scopeDetailIds": [
+            "2.5.3-reader"
+          ],
+          "sourceIds": [
+            "file-spec"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "出力はAB、2 65,66、data:text/plain;base64,QUI=です。ArrayBufferはバイトの格納領域、Uint8Arrayは各バイトを符号なし整数として参照するビューです（DAY-26で詳しく扱います）。Data URL全体はBase64文字列だけではありません。readAsTextは巨大なファイル全体をメモリに読むため、容量の制限やBlob.sliceによる分割も考えます。",
+          "scopeDetailIds": [
+            "2.5.3-reader",
+            "2.5.3-blob"
+          ],
+          "sourceIds": [
+            "file-spec"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-25-s4",
+      "title": "状態とイベントから読み取りの完了を判断する",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "FileReaderはreadyStateで読み取り状態を表します。EMPTYは生成直後、LOADINGは読み取り中、DONEは読み取り処理が終わった状態です。DONEには成功・失敗・中断の全てが含まれるため、状態だけで成功とは判断できません。",
+          "scopeDetailIds": [
+            "2.5.3-reader"
+          ],
+          "sourceIds": [
+            "file-spec"
+          ]
+        },
+        {
+          "type": "diagram",
+          "text": "EMPTY (0)\n  ↓ readAs…()\nLOADING (1)\n  ├ 成功 → DONE (2) → load\n  ├ 失敗 → DONE (2) → error\n  └ abort() → DONE (2) → abort\n通常は最後に loadend（再入時は例外あり）",
+          "alt": "FileReaderの状態と終了イベントの関係です。",
+          "scopeDetailIds": [
+            "2.5.3-reader"
+          ],
+          "sourceIds": [
+            "file-spec"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "項目",
+            "意味"
+          ],
+          "rows": [
+            [
+              "readyState",
+              "EMPTY=0、LOADING=1、DONE=2"
+            ],
+            [
+              "result",
+              "読み取り結果。未完了・失敗・中断ではnull"
+            ],
+            [
+              "error",
+              "読み取り失敗時のDOMException。成功時や初期状態はnull"
+            ],
+            [
+              "loadstart / progress",
+              "開始・進行状況。progressの回数や時刻は一定ではない"
+            ],
+            [
+              "load / error / abort",
+              "成功・失敗・中断の通知"
+            ],
+            [
+              "loadend",
+              "通常は終了の通知。終了イベント内で次の読み取りを始める場合などに例外あり"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.5.3-reader"
+          ],
+          "sourceIds": [
+            "file-spec"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "(async () => {\n  const reader = new FileReader();\n  const blob = new Blob(['ok']);\n  console.log(reader.readyState, reader.result, reader.error);\n  const end = new Promise(resolve => {\n    reader.onload = () => console.log('load', reader.readyState, reader.result);\n    reader.onloadend = () => { console.log('end'); resolve(); };\n  });\n  console.log(reader.readAsText(blob) === undefined, reader.readyState);\n  try { reader.readAsText(blob); }\n  catch (e) { console.log(e.name); }\n  await end;\n  console.log(reader.readyState, reader.error === null);\n})();",
+          "context": "独立したブラウザclassic script。利用者のファイルや通信を使わず、メモリ上のデータで実行します。",
+          "labId": "LAB-25",
+          "scopeDetailIds": [
+            "2.5.3-reader"
+          ],
+          "sourceIds": [
+            "file-spec"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "0 null null、true 1、InvalidStateError、load 2 ok、end、2 trueの順です。読み取り開始直後はLOADINGで、同じFileReaderに別の読み取りを同時に開始すると同期的に例外が発生します。これは非同期のerrorイベントによる失敗とは異なります。別のFileReaderを用意するか、読み取り完了を待ちます。",
+          "scopeDetailIds": [
+            "2.5.3-reader"
+          ],
+          "sourceIds": [
+            "file-spec"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-25-s5",
+      "title": "中断・失敗と再実行",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "LOADING中にabort()を呼ぶと読み取りを中断し、状態はDONE、resultはnullとなります。通常はabortとloadendが通知されます。EMPTYまたはDONEで呼ぶ場合はresultをnullにしますが、新しい読み取りの中断イベントを発生させるわけではありません。",
+          "scopeDetailIds": [
+            "2.5.3-reader"
+          ],
+          "sourceIds": [
+            "file-spec"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "(() => {\n  const reader = new FileReader();\n  reader.onabort = () => console.log('abort', reader.readyState, reader.result);\n  reader.onload = () => console.log('unexpected load');\n  reader.onloadend = () => console.log('end');\n  reader.readAsText(new Blob(['cancel']));\n  reader.abort();\n  console.log('after', reader.readyState, reader.result);\n})();",
+          "context": "独立したブラウザclassic script。利用者のファイルや通信を使わず、メモリ上のデータで実行します。 同じ同期処理内で開始直後に中断します。",
+          "labId": "LAB-25",
+          "scopeDetailIds": [
+            "2.5.3-reader"
+          ],
+          "sourceIds": [
+            "file-spec"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "abort 2 null、end、after 2 nullの順になります。読み取りが終了してから中断した場合とは結果が異なります。ファイルが削除されたり読み取り不能になったりした場合は、errorイベントとerror.nameを確認します。中断と失敗は区別してUIを更新します。",
+          "scopeDetailIds": [
+            "2.5.3-reader"
+          ],
+          "sourceIds": [
+            "file-spec"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "予測実験: 2節のslice(1, 4)をslice(0, 1)に変えるとAになります。3節でデータをABCへ変えるとバイト長は3、Base64部分はQUJDです。4節で新しいFileReaderを使う場合は同時読み取りによるInvalidStateErrorは発生しません。5節でabortをloadend後に呼ぶ場合は成功通知を取り消せません。",
+          "scopeDetailIds": [
+            "2.5.3-blob",
+            "2.5.3-reader"
+          ],
+          "sourceIds": [
+            "file-spec"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "要点は、FileListからFileを選び、Blobとしてサイズや部分範囲を扱い、用途に合う読み取り形式を選んで終了イベントを待つことです。現代の補足としてBlob.text()やarrayBuffer()はPromiseを返しますが、試験で問われるFileReaderの状態やイベントを置き換えたものとして混同しないようにします。",
+          "scopeDetailIds": [
+            "2.5.3-selection",
+            "2.5.3-blob",
+            "2.5.3-reader"
+          ],
+          "sourceIds": [
+            "file-spec"
+          ]
+        }
+      ]
+    }
+  ]
+}
