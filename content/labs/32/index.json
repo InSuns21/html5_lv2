@@ -1,0 +1,139 @@
+{
+  "id": "LAB-32",
+  "kind": "lab",
+  "title": "計測・可視性",
+  "status": "draft",
+  "scope": [
+    "2.8.2",
+    "2.8.4",
+    "2.8.5"
+  ],
+  "prerequisites": [
+    "DAY-32"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "hr",
+      "title": "W3C High Resolution Time",
+      "url": "https://www.w3.org/TR/hr-time-3/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "visibility",
+      "title": "WHATWG HTML — Page visibility",
+      "url": "https://html.spec.whatwg.org/multipage/interaction.html#page-visibility",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "nt1",
+      "title": "W3C Navigation Timing (2012)",
+      "url": "https://www.w3.org/TR/navigation-timing/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "nt2",
+      "title": "W3C Navigation Timing Level 2",
+      "url": "https://www.w3.org/TR/navigation-timing-2/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "rt",
+      "title": "W3C Resource Timing",
+      "url": "https://www.w3.org/TR/resource-timing/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "dom-event",
+      "title": "WHATWG DOM — Event.timeStamp",
+      "url": "https://dom.spec.whatwg.org/#dom-event-timestamp",
+      "checked": "2026-12-18"
+    }
+  ],
+  "examples": [
+    {
+      "mode": "local",
+      "source": {
+        "html": "index.html",
+        "js": "timing.js",
+        "css": "style.css",
+        "image": "sample.svg",
+        "server": "server.mjs",
+        "instructions": "README.md"
+      },
+      "context": "リポジトリルートから node content/labs/32/server.mjs を実行し、専用ブラウザプロファイルで http://127.0.0.1:4196/ を開きます。ループバック限定です。公開サイトでは実行しません。",
+      "reset": "初期化（再読み込み）で更新・表示・画像読み込み状態をリセットします。更新を停止してタブを閉じ、Ctrl+Cでサーバーを停止します。",
+      "test": {
+        "method": "Nodeで構文・固定経路・通信遮断、Chromiumで実APIと表示・隔離を検証します。",
+        "status": "pending"
+      },
+      "id": "LAB-32-clock-visibility",
+      "title": "操作・計算時間と可視状態",
+      "sourceRefs": [
+        "hr",
+        "visibility",
+        "dom-event"
+      ],
+      "requirements": [
+        "実際のクリック操作とperformance.now()の差を観測します。時間値は環境によって異なります。",
+        "更新開始後に別タブに切り替えて戻ります。実際のタブ切替は手動手順です。CIは実APIの状態と合成イベントによるハンドラーを検証します。"
+      ],
+      "expected": {
+        "sum": 5000050000,
+        "elapsed": "0以上の有限なミリ秒",
+        "visibilityState": [
+          "visible",
+          "hidden"
+        ],
+        "relation": "hidden === (visibilityState === 'hidden')",
+        "reason": "単調時計の差を取り、実際の可視状態に応じて更新を開始・停止します。"
+      }
+    },
+    {
+      "mode": "local",
+      "source": {
+        "html": "index.html",
+        "js": "timing.js",
+        "css": "style.css",
+        "image": "sample.svg",
+        "server": "server.mjs",
+        "instructions": "README.md"
+      },
+      "context": "リポジトリルートから node content/labs/32/server.mjs を実行し、専用ブラウザプロファイルで http://127.0.0.1:4196/ を開きます。ループバック限定です。公開サイトでは実行しません。",
+      "reset": "初期化（再読み込み）で更新・表示・画像読み込み状態をリセットします。更新を停止してタブを閉じ、Ctrl+Cでサーバーを停止します。",
+      "test": {
+        "method": "Nodeで構文・固定経路・通信遮断、Chromiumで実APIと表示・隔離を検証します。",
+        "status": "pending"
+      },
+      "id": "LAB-32-navigation-resource",
+      "title": "主文書と画像の読み込み時間",
+      "sourceRefs": [
+        "nt1",
+        "nt2",
+        "rt"
+      ],
+      "requirements": [
+        "主文書のロード後に取得します。旧APIが利用可能な場合だけ総時間を表示します。",
+        "画像は固定の同一オリジンSVGを実際に読み込みます。計測値を固定値と比較しません。"
+      ],
+      "expected": {
+        "navigation": {
+          "entryType": "navigation",
+          "startTime": 0
+        },
+        "resource": {
+          "entryType": "resource",
+          "initiatorType": "img",
+          "width": 80,
+          "height": 50
+        },
+        "reason": "主文書と画像のエントリを分け、各区間は同一基準の時刻差で計算します。"
+      }
+    }
+  ]
+}

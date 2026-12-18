@@ -1,0 +1,9 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {request} from 'node:http';
+import vm from 'node:vm';
+import {startTimingLab} from '../content/labs/32/server.mjs';
+const root=new URL('../content/labs/32/',import.meta.url);
+test('LAB-32 fixed sources, syntax and expected data',()=>{const doc=JSON.parse(readFileSync(new URL('index.json',root),'utf8'));assert.equal(doc.examples.length,2);for(const e of doc.examples)for(const p of Object.values(e.source))assert.ok(readFileSync(new URL(p,root)).length);new vm.Script(readFileSync(new URL('timing.js',root),'utf8'));assert.equal(doc.examples[0].expected.sum,100000*100001/2);});
+test('LAB-32 loopback, fixed assets and request isolation',async()=>{const lab=await startTimingLab({port:0});try{const a=lab.origin;const p=await fetch(a);assert.equal(p.status,200);assert.match(await p.text(),/計測・可視性専用実験/);const csp=p.headers.get('content-security-policy');assert.match(csp,/connect-src 'none'/);assert.match(csp,/img-src 'self'/);assert.match(csp,/frame-ancestors 'none'/);assert.equal(p.headers.get('cache-control'),'no-store');const img=await fetch(a+'/sample.svg');assert.equal(img.status,200);assert.equal(img.headers.get('content-type'),'image/svg+xml');assert.match(await img.text(),/width="80" height="50"/);for(const path of ['/server.mjs','/timing.js?x=1','/README.md','/index.json'])assert.equal((await fetch(a+path)).status,404);assert.equal((await fetch(a,{method:'POST'})).status,405);assert.equal((await fetch(a,{headers:{Origin:'https://untrusted.test'}})).status,403);for(const [headers,status] of [[{Host:'untrusted.test'},421],[{'Sec-Fetch-Site':'cross-site'},403]])assert.equal(await new Promise((resolve,reject)=>{const q=request(a,{headers},res=>{res.resume();resolve(res.statusCode);});q.on('error',reject);q.end();}),status);}finally{await lab.close();}});
