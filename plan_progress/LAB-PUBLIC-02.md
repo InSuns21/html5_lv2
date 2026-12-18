@@ -1,6 +1,8 @@
 # LAB-PUBLIC-02 Web Workerによる公開候補コード編集・実行
 
-状態: 未着手
+状態: 進行中
+担当: ChatGPT
+着手: 2026-12-19 07:52 JST
 成果物: `src/playground/sandbox.js`
 依存: plan/tasks.json参照
 対象: 公開実験基盤・既存教材横断
