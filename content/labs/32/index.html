@@ -1,0 +1,6 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>計測・可視性専用実験</title><link rel="stylesheet" href="/style.css"><script src="/timing.js" defer></script></head>
+<body><main><h1>計測・可視性専用実験</h1><p>同じ時間原点の差を測ります。実測時間は環境によって異なります。データの外部送信・永続保存は行いません。</p>
+<h2>処理時間と操作時刻</h2><p>クリックイベントの時刻、計算前後のperformance.now()、結果と経過時間（ms）を比較します。</p><button id="measure">計算時間を測る</button><pre id="clock" aria-label="処理時間"></pre>
+<h2>文書の可視性</h2><p>監視を開始し、別タブに切り替えてから戻ります。非表示時は更新を停止します。ブラウザが発行する実際の可視状態を表示し、状態を偽装しません。</p><div class="actions"><button id="start">更新を開始</button><button id="stop">更新を停止</button></div><p id="state" role="status">停止</p><pre id="visibility" aria-label="可視状態"></pre><p>更新回数: <output id="ticks">0</output></p>
+<h2>主文書と画像の読み込み時間</h2><p>主文書はnavigationエントリ、画像はresourceエントリから取得します。0や未取得の値を固定の実時間とみなさないでください。</p><div class="actions"><button id="navigation">主文書の時刻を取得</button><button id="load-image">画像を読み込む</button></div><pre id="nav" aria-label="主文書の時刻"></pre><p id="image-state" role="status">未実行</p><img id="sample" alt="計測用の青い矩形" width="80" height="50" hidden><pre id="resource" aria-label="画像の時刻"></pre><button id="reset">初期化（再読み込み）</button></main></body></html>
