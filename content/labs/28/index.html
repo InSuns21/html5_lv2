@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="ja">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>WebSocket 専用実験</title><link rel="stylesheet" href="/style.css"><script src="/socket.js" defer></script></head>
+<body><main>
+<h1>WebSocket 専用実験</h1>
+<p>固定の文字列とバイナリだけをループバックで送受信します。結果を予測してから実行してください。wssのTLSはこの実験では扱いません。</p>
+<section><h2>接続状態とイベント</h2><div class="actions"><button data-action="lifecycle">接続・送信・終了</button><button data-action="rejected">接続拒否</button></div></section>
+<section><h2>バイナリと例外</h2><div class="actions"><button data-action="binary">バイナリ受信</button><button data-action="invalid">不正な切断引数</button></div></section>
+<button id="reset">初期化</button>
+<p id="state" role="status">未実行</p><h2>実際の観測ログ</h2><pre id="output" role="log" aria-live="polite"></pre>
+</main></body></html>

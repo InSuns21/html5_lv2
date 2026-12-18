@@ -1,0 +1,121 @@
+{
+  "id": "LAB-28",
+  "kind": "lab",
+  "title": "WebSocket",
+  "status": "verified",
+  "scope": [
+    "2.6.1"
+  ],
+  "prerequisites": [
+    "DAY-28"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "ws-spec",
+      "title": "WHATWG WebSockets Standard",
+      "url": "https://websockets.spec.whatwg.org/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "rfc6455",
+      "title": "RFC 6455 — The WebSocket Protocol",
+      "url": "https://www.rfc-editor.org/rfc/rfc6455.html",
+      "checked": "2026-12-18"
+    }
+  ],
+  "examples": [
+    {
+      "mode": "local",
+      "source": {
+        "html": "index.html",
+        "js": "socket.js",
+        "css": "style.css",
+        "server": "server.mjs",
+        "instructions": "README.md"
+      },
+      "context": "リポジトリルートで npm install を実行済みの状態で node content/labs/28/server.mjs を起動し、専用ブラウザプロファイルで http://127.0.0.1:4192/ を開きます。固定classic scriptとループバック専用のwsを利用します。学習サイト本体や外部サイトでは実行しません。",
+      "reset": "初期化を押すと進行中の接続を閉じ、古いイベントを無視してログを消します。終了時はタブを閉じ、Ctrl+Cでサーバーを停止します。",
+      "sourceRefs": [
+        "ws-spec",
+        "rfc6455"
+      ],
+      "test": {
+        "method": "Nodeでループバック・固定経路・Host/Origin・メッセージ制限・構文を検証し、Chromiumで実際の接続状態、送受信、切断、例外、初期化、表示を検証します。",
+        "status": "passed",
+        "evidence": "初回CI Content validation 50249428251 / Browser shell 50249428310 成功。Nodeで固定経路・Host/Origin・許可データ・サイズ制限、Chromiumで正常・拒否接続、実バイナリ、切断例外、初期化、360/1280px幅を確認。公開用読解表示・講義リンクは最終CIで確認します。"
+      },
+      "id": "LAB-28-lifecycle",
+      "title": "接続・送信・正常切断",
+      "requirements": [
+        "接続状態を予測してから、接続・送信・終了を実行します。",
+        "生成直後のsendとopen後のsendを比較し、readyState・bufferedAmount・message・closeを順に確認します。",
+        "開始ハンドシェイクが拒否される場合と、正常切断の場合を比較します。"
+      ],
+      "expected": {
+        "lifecycle": [
+          "connecting 0",
+          "early InvalidStateError",
+          "open 1",
+          "queued 6",
+          "message 地図",
+          "closing 2",
+          "close 3 1000 done true"
+        ],
+        "rejected": [
+          "connecting 0",
+          "error",
+          "close 3 1006 false"
+        ],
+        "reason": "接続確立前のsendは例外になります。open後のUTF-8送信は6バイトです。closeの呼び出しと切断完了イベントは異なる時点です。"
+      }
+    },
+    {
+      "mode": "local",
+      "source": {
+        "html": "index.html",
+        "js": "socket.js",
+        "css": "style.css",
+        "server": "server.mjs",
+        "instructions": "README.md"
+      },
+      "context": "リポジトリルートで npm install を実行済みの状態で node content/labs/28/server.mjs を起動し、専用ブラウザプロファイルで http://127.0.0.1:4192/ を開きます。固定classic scriptとループバック専用のwsを利用します。学習サイト本体や外部サイトでは実行しません。",
+      "reset": "初期化を押すと進行中の接続を閉じ、古いイベントを無視してログを消します。終了時はタブを閉じ、Ctrl+Cでサーバーを停止します。",
+      "sourceRefs": [
+        "ws-spec",
+        "rfc6455"
+      ],
+      "test": {
+        "method": "Nodeでループバック・固定経路・Host/Origin・メッセージ制限・構文を検証し、Chromiumで実際の接続状態、送受信、切断、例外、初期化、表示を検証します。",
+        "status": "passed",
+        "evidence": "初回CI Content validation 50249428251 / Browser shell 50249428310 成功。Nodeで固定経路・Host/Origin・許可データ・サイズ制限、Chromiumで正常・拒否接続、実バイナリ、切断例外、初期化、360/1280px幅を確認。公開用読解表示・講義リンクは最終CIで確認します。"
+      },
+      "id": "LAB-28-binary",
+      "title": "受信形式・例外・再初期化",
+      "requirements": [
+        "BlobとArrayBufferの受信形式を切り替え、同じ接続でバイナリを送受信します。",
+        "指定できない切断コード1006とUTF-8で123バイトを超える理由の例外を観測し、状態がOPENのままか確認します。",
+        "実行中に初期化を押し、古い接続のイベントが画面に混入しないことを確認します。"
+      ],
+      "expected": {
+        "binary": [
+          "blob true 3 1,2,3",
+          "arraybuffer true 3 4,5,6",
+          "close 3 1000"
+        ],
+        "invalid": [
+          "code InvalidAccessError",
+          "reason SyntaxError",
+          "state 1",
+          "close 3 1000"
+        ],
+        "reason": "binaryTypeは受信表現を指定します。送信バイト列が変わるわけではありません。不正な切断引数は切断を開始しません。wssはTLSで保護された通信ですが、本実験はwsのみでwss実測は対象外です。"
+      }
+    }
+  ]
+}
