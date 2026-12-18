@@ -1,6 +1,8 @@
 # LAB-27 XMLHttpRequest・HTTP
 
-状態: 未着手
+状態: 進行中
+担当: ChatGPT
+開始: 2026-12-18 16:03 JST
 成果物: `content/labs/27/`
 依存: INFRA-SCHEMA, INFRA-PLAYGROUND, INFRA-FIXTURES
 対象: 2.6.2, 2.9.1
