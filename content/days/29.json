@@ -1,0 +1,487 @@
+{
+  "id": "DAY-29",
+  "kind": "lesson",
+  "title": "Server-Sent Events・通信比較",
+  "status": "verified",
+  "scope": [
+    "2.6.3",
+    "2.6.1",
+    "2.6.2"
+  ],
+  "prerequisites": [
+    "DAY-27",
+    "DAY-28"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "html-sse",
+      "title": "WHATWG HTML Standard — Server-sent events",
+      "url": "https://html.spec.whatwg.org/multipage/server-sent-events.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "ws-spec",
+      "title": "WHATWG WebSockets Standard",
+      "url": "https://websockets.spec.whatwg.org/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "xhr-spec",
+      "title": "WHATWG XMLHttpRequest Standard",
+      "url": "https://xhr.spec.whatwg.org/",
+      "checked": "2026-12-18"
+    }
+  ],
+  "sections": [
+    {
+      "id": "DAY-29-s1",
+      "title": "一方向通知が必要なときの通信方式",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "たとえば、サーバーで処理中のデータ集計の進捗をブラウザへ順次表示する場合を考えます。クライアントから頻繁にデータを送る必要はなく、サーバーで変化が起きたときに受信できれば十分です。Server-Sent Events（SSE）はHTTPのイベントストリームを使い、ブラウザがサーバーからの通知を継続的に受け取る仕組みです。JavaScriptではEventSourceを使います。",
+          "scopeDetailIds": [
+            "2.6.3-connection"
+          ],
+          "sourceIds": [
+            "html-sse"
+          ]
+        },
+        {
+          "type": "diagram",
+          "text": "ブラウザ ── HTTP GET ──→ サーバー\n         ←─ 200 text/event-stream ─\n         ←─ イベント A ─────────\n         ←─ イベント B ─────────\n         ←─ イベント C ─────────",
+          "alt": "HTTP要求を開始した後、応答本文を閉じずに複数のイベントをサーバーからブラウザへ送信します。",
+          "scopeDetailIds": [
+            "2.6.3-connection"
+          ],
+          "sourceIds": [
+            "html-sse"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "EventSourceにはWebSocket.send()のように同じ接続へメッセージを送信するAPIはありません。ユーザーの操作をサーバーへ送る場合は別のHTTP要求などを利用します。SSEはUTF-8のテキスト形式であり、バイナリ転送を直接行うAPIではありません。",
+          "scopeDetailIds": [
+            "2.6.3-connection",
+            "2.6.3-format"
+          ],
+          "sourceIds": [
+            "html-sse",
+            "ws-spec"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "公式2.6.3では接続方法、イベント処理、データ形式、切断後の挙動が問われます。出題種別は知識問題です。コード実験はこれらの理解を確認するために用います。",
+          "scopeDetailIds": [
+            "2.6.3-connection",
+            "2.6.3-format"
+          ],
+          "sourceIds": [
+            "official-v25"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-29-s2",
+      "title": "EventSourceの接続状態とイベント",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "new EventSource(url)で指定URLへの接続を開始します。生成直後はCONNECTINGです。正常なイベントストリームを受け付けるとOPENに変わり、openイベントが通知されます。readyStateはEventSource固有の3状態です。",
+          "scopeDetailIds": [
+            "2.6.3-connection"
+          ],
+          "sourceIds": [
+            "html-sse"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "値",
+            "定数",
+            "意味"
+          ],
+          "rows": [
+            [
+              "0",
+              "CONNECTING",
+              "接続開始中、または再接続中"
+            ],
+            [
+              "1",
+              "OPEN",
+              "接続済みでイベント受信中"
+            ],
+            [
+              "2",
+              "CLOSED",
+              "接続終了。再接続を試みない"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.6.3-connection"
+          ],
+          "sourceIds": [
+            "html-sse"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "イベント",
+            "ハンドラー",
+            "処理"
+          ],
+          "rows": [
+            [
+              "open",
+              "onopen",
+              "接続成立。再接続成功時にも発生"
+            ],
+            [
+              "message",
+              "onmessage",
+              "既定のイベント。event.dataから本文を取得"
+            ],
+            [
+              "error",
+              "onerror",
+              "接続エラーや再接続時の通知。readyStateを確認"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.6.3-connection"
+          ],
+          "sourceIds": [
+            "html-sse"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "(async () => {\n  const source = new EventSource('/api/sse');\n  console.log('start', source.readyState);\n  await new Promise((resolve, reject) => {\n    source.onopen = () => console.log('open', source.readyState);\n    source.onmessage = e => {\n      console.log(e.lastEventId, e.data);\n      if (e.lastEventId === '3') {\n        source.close();\n        console.log('closed', source.readyState);\n        resolve();\n      }\n    };\n    source.onerror = () => {\n      source.close();\n      reject(new Error('unexpected error'));\n    };\n  });\n})();",
+          "context": "npm run fixtures で起動した http://127.0.0.1:4180/ の専用ページでclassic scriptとして独立に実行します。ローカルの固定応答だけを使用します。非同期処理を待ち、実験後に接続を閉じます。公開隔離エディターでは通信できません。",
+          "labId": "LAB-29",
+          "scopeDetailIds": [
+            "2.6.3-connection",
+            "2.6.3-format"
+          ],
+          "sourceIds": [
+            "html-sse"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "出力はstart 0、open 1、1 event-1、2 event-2、3 event-3、closed 2の順です。固定fixtureは3件のイベントを送ります。3件目の処理でclose()を呼ぶため、以後の再接続は行いません。",
+          "scopeDetailIds": [
+            "2.6.3-connection"
+          ],
+          "sourceIds": [
+            "html-sse"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "EventSource.close()は通信を中断し、readyStateを2にします。WebSocketの2はCLOSING、3はCLOSEDです。同じreadyStateという名前でも状態定数はAPIによって異なります。",
+          "scopeDetailIds": [
+            "2.6.3-connection"
+          ],
+          "sourceIds": [
+            "html-sse",
+            "ws-spec"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-29-s3",
+      "title": "HTTP応答とイベントストリームの形式",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "サーバーは正常な応答としてHTTP 200とContent-Type: text/event-streamを返し、本文をUTF-8の行指向形式で送ります。ブラウザは空行を境界として、蓄積したデータをイベントに変換します。TCPパケットやHTTPのチャンクとイベントの境界は一致する必要がありません。",
+          "scopeDetailIds": [
+            "2.6.3-format"
+          ],
+          "sourceIds": [
+            "html-sse"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "フィールド",
+            "役割"
+          ],
+          "rows": [
+            [
+              "data",
+              "本文。複数行は改行で連結"
+            ],
+            [
+              "event",
+              "イベント名。省略時はmessage"
+            ],
+            [
+              "id",
+              "最後に受信したイベントの識別子"
+            ],
+            [
+              "retry",
+              "再接続までの待ち時間（ミリ秒、ASCII数字）"
+            ],
+            [
+              ": で始まる行",
+              "コメント。イベント本文には含まれない"
+            ],
+            [
+              "空行",
+              "イベントの区切り"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.6.3-format"
+          ],
+          "sourceIds": [
+            "html-sse"
+          ]
+        },
+        {
+          "type": "diagram",
+          "text": "id: 21\ndata: 地図\ndata: 更新\n\n\n event名付きの別ブロック:\nevent: progress\ndata: 50\n\n",
+          "alt": "1つ目は2行のdataを持つ既定イベントでidは21です。2つ目はprogressという名前のイベントです。各ブロックは空行で区切ります。",
+          "scopeDetailIds": [
+            "2.6.3-format"
+          ],
+          "sourceIds": [
+            "html-sse"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "最初のブロックではmessageイベントが発生し、dataは「地図\\n更新」（実際の改行を含む文字列）、lastEventIdは文字列の21です。次のブロックではprogressイベントが発生するため、source.addEventListener('progress', handler)で受け取ります。onmessageだけでは受け取れません。idが省略されているため、次のイベントにもlastEventIdとして21が引き継がれます。上の「event名付きの別ブロック」は図の説明ラベルであり、実際の応答には含めません。",
+          "scopeDetailIds": [
+            "2.6.3-format"
+          ],
+          "sourceIds": [
+            "html-sse"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "最後の空行が届かず応答が終了した場合は、その未完了のイベントは配送されません。コメントだけのブロックもmessageを発生させません。data: のように値が空のdataフィールドがあるブロックは空文字列のイベントになり得るため、コメントだけの場合と区別します。",
+          "scopeDetailIds": [
+            "2.6.3-format"
+          ],
+          "sourceIds": [
+            "html-sse"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "dataは常に文字列として届きます。JSONを送る設計ではJSON.parse()で解析できますが、形式検証や解析例外の処理が必要です。サーバーからの文字列をそのままinnerHTMLへ入れないようにします。名前付きイベントと複数行の実送受信はLAB-29で扱います。",
+          "scopeDetailIds": [
+            "2.6.3-format"
+          ],
+          "sourceIds": [
+            "html-sse"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-29-s4",
+      "title": "切断と再接続・停止条件",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "正常なストリームが途中で終了した場合、EventSourceは一般に再接続を試みます。再接続処理ではreadyStateがCONNECTINGに変化してerrorが通知され、再接続に成功するとOPENになりopenが通知されます。WebSocketとは異なり、通常はアプリケーションがnew EventSourceを繰り返す必要はありません。",
+          "scopeDetailIds": [
+            "2.6.3-connection",
+            "2.6.3-format"
+          ],
+          "sourceIds": [
+            "html-sse",
+            "ws-spec"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "(async () => {\n  const source = new EventSource('/api/sse');\n  let opens = 0;\n  await new Promise((resolve, reject) => {\n    source.onopen = () => console.log('open', ++opens, source.readyState);\n    source.onmessage = e => {\n      console.log('data', e.lastEventId, e.data);\n      if (opens === 2) {\n        source.close();\n        console.log('stop', source.readyState);\n        resolve();\n      }\n    };\n    source.onerror = () => {\n      console.log('error', source.readyState);\n      if (source.readyState === EventSource.CLOSED) reject(new Error('fatal error'));\n    };\n  });\n})();",
+          "context": "npm run fixtures で起動した http://127.0.0.1:4180/ の専用ページでclassic scriptとして独立に実行します。ローカルの固定応答だけを使用します。非同期処理を待ち、実験後に接続を閉じます。公開隔離エディターでは通信できません。",
+          "labId": "LAB-29",
+          "scopeDetailIds": [
+            "2.6.3-connection",
+            "2.6.3-format"
+          ],
+          "sourceIds": [
+            "html-sse"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "固定fixtureは初回の3件を送信してHTTP応答を終了します。出力はopen 1 1、data 1 event-1、data 2 event-2、data 3 event-3、error 0、open 2 1、data 1 event-1、stop 2です。再接続の待ち時間は環境やサーバー指定によって異なります。このfixtureは再接続時も1から送るため、重複を観測できます。",
+          "scopeDetailIds": [
+            "2.6.3-connection",
+            "2.6.3-format"
+          ],
+          "sourceIds": [
+            "html-sse"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "idで最後のイベントIDが記録されていれば、再接続要求のLast-Event-IDヘッダーにその値が送られます。サーバーがこの値を使って適切に続きから送る設計が必要です。自動再接続だけで欠落や重複のない配送が保証されるわけではありません。retryフィールドは再接続時間をミリ秒で指定できますが、実際の待ち時間には追加の遅延があり得ます。",
+          "scopeDetailIds": [
+            "2.6.3-format"
+          ],
+          "sourceIds": [
+            "html-sse"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "再接続しない場合もあります。たとえばHTTP 204は再接続停止を指示する応答です。HTTP 200でもMIME型がtext/event-streamでなければ接続は失敗します。errorイベントの名前だけでは一時的な再接続と致命的な失敗を区別できないため、readyStateを確認します。",
+          "scopeDetailIds": [
+            "2.6.3-connection",
+            "2.6.3-format"
+          ],
+          "sourceIds": [
+            "html-sse"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "(async () => {\n  const source = new EventSource('/api/json');\n  console.log('start', source.readyState);\n  await new Promise(resolve => {\n    source.onerror = () => {\n      console.log('error', source.readyState);\n      source.close();\n      resolve();\n    };\n  });\n})();",
+          "context": "npm run fixtures で起動した http://127.0.0.1:4180/ の専用ページでclassic scriptとして独立に実行します。ローカルの固定応答だけを使用します。非同期処理を待ち、実験後に接続を閉じます。公開隔離エディターでは通信できません。",
+          "labId": "LAB-29",
+          "scopeDetailIds": [
+            "2.6.3-connection",
+            "2.6.3-format"
+          ],
+          "sourceIds": [
+            "html-sse"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "このfixtureの/api/jsonはHTTP 200ですがapplication/jsonを返します。出力はstart 0、error 2です。HTTP通信の成功とSSEとしての接続成功は別です。EventSource.close()を明示して終了します。",
+          "scopeDetailIds": [
+            "2.6.3-connection",
+            "2.6.3-format"
+          ],
+          "sourceIds": [
+            "html-sse"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-29-s5",
+      "title": "XHR・WebSocket・SSEの使い分け",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "観点",
+            "XMLHttpRequest",
+            "WebSocket",
+            "EventSource (SSE)"
+          ],
+          "rows": [
+            [
+              "通信",
+              "HTTP要求と応答",
+              "継続接続で双方向メッセージ",
+              "継続するHTTP応答で一方向通知"
+            ],
+            [
+              "クライアント送信",
+              "要求本文・ヘッダー等を設定",
+              "send()でメッセージ送信",
+              "同一接続への送信APIなし"
+            ],
+            [
+              "受信形式",
+              "responseType等で指定",
+              "文字列、Blob、ArrayBuffer",
+              "UTF-8のイベントストリーム"
+            ],
+            [
+              "状態",
+              "0〜4（要求の進行）",
+              "0〜3（接続状態）",
+              "0〜2（接続状態）"
+            ],
+            [
+              "終了",
+              "abort()",
+              "close()で切断処理開始",
+              "close()で接続・再接続を停止"
+            ],
+            [
+              "再接続・再試行",
+              "アプリケーションで制御",
+              "アプリケーションで制御",
+              "通常はブラウザが再接続"
+            ],
+            [
+              "利用例",
+              "検索・単発データ取得",
+              "チャット・双方向同期",
+              "進捗・通知・更新情報"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.6.3-connection",
+            "2.6.3-format",
+            "2.6.1-transport",
+            "2.6.2-request",
+            "2.6.2-state"
+          ],
+          "sourceIds": [
+            "html-sse",
+            "ws-spec",
+            "xhr-spec"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "サーバーからの通知が中心ならSSE、頻繁な双方向のメッセージ交換ならWebSocket、単発の要求・応答ならXHRやFetchを検討します。ただしSSEでも別途HTTP要求と組み合わせられ、XHRでもストリーミング受信やポーリングの設計が可能です。通信方式の選択は更新頻度、接続資源、データ形式、再試行、認証などの要件に依存します。",
+          "scopeDetailIds": [
+            "2.6.3-connection",
+            "2.6.1-transport",
+            "2.6.2-request"
+          ],
+          "sourceIds": [
+            "html-sse",
+            "ws-spec",
+            "xhr-spec"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "別オリジンのEventSourceはCORSの対象です。オプションwithCredentials: trueは資格情報を含むモードを指定しますが、サーバーの許可条件も必要です。本番はHTTPSで通信し、プロキシのバッファリングやタイムアウトでイベントが遅延する可能性も考慮します。固定ローカル実験の結果を本番の遅延保証として扱わないようにします。",
+          "scopeDetailIds": [
+            "2.6.3-connection",
+            "2.6.3-format"
+          ],
+          "sourceIds": [
+            "html-sse"
+          ]
+        }
+      ]
+    }
+  ]
+}
