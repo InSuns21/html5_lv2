@@ -1,6 +1,8 @@
 # LAB-25 File API・Blob・FileReader
 
-状態: 未着手
+状態: 進行中
+担当: ChatGPT
+開始: 2026-12-18 14:49:37 JST
 成果物: `content/labs/25/`
 依存: INFRA-SCHEMA, INFRA-PLAYGROUND
 対象: 2.5.3
