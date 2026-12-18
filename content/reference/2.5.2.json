@@ -1,0 +1,534 @@
+{
+  "id": "REF-2.5.2",
+  "kind": "reference",
+  "title": "IndexedDB",
+  "status": "verified",
+  "scope": [
+    "2.5.2"
+  ],
+  "prerequisites": [
+    "DAY-24"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "idb-spec",
+      "title": "W3C — Indexed Database API",
+      "url": "https://w3c.github.io/IndexedDB/",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "idb-guide",
+      "title": "MDN — Using IndexedDB",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API/Using_IndexedDB",
+      "checked": "2026-12-19"
+    }
+  ],
+  "sections": [
+    {
+      "id": "REF-2.5.2-s1",
+      "title": "Web StorageとIndexedDBを使い分ける",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "IndexedDB（Indexed Database API）はブラウザ内でキーと構造化された値を管理する非同期データベースです。設定文字列を少量保存するWeb Storageとは異なり、複数レコードの更新をまとめたりキーやインデックスで検索したりできます。SQLを実行するAPIではありません。",
+          "scopeDetailIds": [
+            "2.5.2-compare"
+          ],
+          "sourceIds": [
+            "idb-spec"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "観点",
+            "Web Storage",
+            "IndexedDB"
+          ],
+          "rows": [
+            [
+              "値",
+              "文字列",
+              "構造化クローン可能な値（オブジェクト、配列、Blob等）"
+            ],
+            [
+              "処理",
+              "同期",
+              "非同期の要求とイベント"
+            ],
+            [
+              "データ構造",
+              "キーと文字列",
+              "DB内のオブジェクトストアとレコード"
+            ],
+            [
+              "複数更新",
+              "専用トランザクションなし",
+              "トランザクションでまとめる"
+            ],
+            [
+              "用途",
+              "表示設定など",
+              "検索可能なローカルデータなど"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.5.2-compare"
+          ],
+          "sourceIds": [
+            "idb-spec"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "両方とも通常はオリジン等で保存領域が分かれ、サーバーへ自動送信されません。ブラウザの保存ポリシー、容量、利用者の消去操作により保存内容を失う可能性があります。機密情報の扱いには同一オリジンのスクリプトから読み出せる点にも注意します。",
+          "scopeDetailIds": [
+            "2.5.2-compare"
+          ],
+          "sourceIds": [
+            "idb-spec"
+          ]
+        },
+        {
+          "type": "diagram",
+          "text": "indexedDB（IDBFactory）\n  open → IDBOpenDBRequest → IDBDatabase\n    transaction → IDBTransaction\n      objectStore → IDBObjectStore\n        get / add / put → IDBRequest",
+          "alt": "ファクトリから接続を開き、トランザクションとストアを取得して各操作の要求を発行します。",
+          "scopeDetailIds": [
+            "2.5.2-factory",
+            "2.5.2-request",
+            "2.5.2-database",
+            "2.5.2-records"
+          ],
+          "sourceIds": [
+            "idb-spec"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REF-2.5.2-s2",
+      "title": "IDBFactoryとIDBDatabase：接続と版",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "IDBFactoryは通常window.indexedDBから取得します。open()は接続そのものではなくIDBOpenDBRequestを返します。DBが新規または既存より高い版の場合、upgradeneededイベント中のversionchangeトランザクションでストアを作成・削除し、完了後にsuccessイベントで接続を受け取ります。",
+          "scopeDetailIds": [
+            "2.5.2-factory",
+            "2.5.2-database"
+          ],
+          "sourceIds": [
+            "idb-spec"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "API",
+            "入力・戻り値と制約"
+          ],
+          "rows": [
+            [
+              "open(name, version)",
+              "名前と省略可能な版。IDBOpenDBRequestを返す。既存の現在版より低い版は非同期のVersionError"
+            ],
+            [
+              "deleteDatabase(name)",
+              "DB全体の削除要求（IDBOpenDBRequest）。成功時resultはundefined"
+            ],
+            [
+              "IDBDatabase.name / version",
+              "DBの名前（文字列）と版（数値）"
+            ],
+            [
+              "objectStoreNames",
+              "ストア名のDOMStringList"
+            ],
+            [
+              "createObjectStore(name, options)",
+              "IDBObjectStoreを返す。版変更トランザクション中のみ"
+            ],
+            [
+              "deleteObjectStore(name)",
+              "ストアを削除。版変更トランザクション中のみ。戻り値undefined"
+            ],
+            [
+              "transaction(storeNames, mode)",
+              "対象ストア名とモードからIDBTransactionを作成"
+            ],
+            [
+              "close()",
+              "新規トランザクションを禁止し、実行中の処理終了後に接続を閉じる。DBは残る"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.5.2-factory",
+            "2.5.2-database"
+          ],
+          "sourceIds": [
+            "idb-spec"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "versionは正の整数として扱います。省略すると既存DBの版、新規DBなら1です。古い接続が残ると版変更や削除が待機することがあるため、versionchangeを受けた接続を閉じ、要求側でblockedも扱います。",
+          "scopeDetailIds": [
+            "2.5.2-factory",
+            "2.5.2-database"
+          ],
+          "sourceIds": [
+            "idb-spec"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "(async () => {\n  const name = 'day24-' + crypto.randomUUID();\n  const request = q => new Promise((resolve, reject) => {\n    q.onsuccess = () => resolve(q.result);\n    q.onerror = () => reject(q.error);\n  });\n  let db;\n  try {\n    const open = indexedDB.open(name, 1);\n    console.log(open.readyState, open.source === null,\n                open.transaction === null);\n    try { void open.result; } catch (e) { console.log(e.name); }\n    open.onupgradeneeded = e => {\n      console.log(e.oldVersion, e.newVersion, open.transaction.mode);\n      open.result.createObjectStore('notes', {keyPath: 'id'});\n    };\n    db = await request(open);\n    console.log(open.readyState, open.error === null);\n    console.log(db.name === name, db.version,\n                [...db.objectStoreNames].join(','));\n    console.log(open.transaction === null);\n  } finally {\n    db?.close();\n    await request(indexedDB.deleteDatabase(name));\n  }\n})();",
+          "context": "専用ローカルHTTPオリジン上の独立したブラウザclassic script。非同期処理の完了を待ちます。毎回ランダム名の実験用DBのみ作成し、接続を閉じて削除します。既存の利用者データは変更しません。新規DBを開く例です。",
+          "labId": "LAB-24",
+          "scopeDetailIds": [
+            "2.5.2-factory",
+            "2.5.2-request",
+            "2.5.2-database"
+          ],
+          "sourceIds": [
+            "idb-spec",
+            "idb-guide"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "新規DBでは最初のreadyStateがpendingで、sourceとtransactionはnullです。版変更では0から1へ進み、ストアを作った後にdoneとなります。接続の版は1、ストア名はnotesです。完了前のresult参照はInvalidStateErrorです。",
+          "scopeDetailIds": [
+            "2.5.2-factory",
+            "2.5.2-request",
+            "2.5.2-database"
+          ],
+          "sourceIds": [
+            "idb-spec"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REF-2.5.2-s3",
+      "title": "IDBRequestとIDBTransaction：要求成功と確定を区別する",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "IDBRequestのプロパティ",
+            "意味"
+          ],
+          "rows": [
+            [
+              "readyState",
+              "pending / done"
+            ],
+            [
+              "result",
+              "成功結果。pending中はInvalidStateError"
+            ],
+            [
+              "error",
+              "失敗時のDOMException、成功時null。pending中はInvalidStateError"
+            ],
+            [
+              "source",
+              "要求元のストア・インデックス・カーソルなど。open/deleteDatabaseはnull"
+            ],
+            [
+              "transaction",
+              "所属トランザクション。openでは版変更中だけ関連する"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.5.2-request"
+          ],
+          "sourceIds": [
+            "idb-spec"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "IDBTransactionは対象ストアへの一連の要求をまとめる処理単位です。要求ごとのsuccessは全体の確定ではありません。確定はtransactionのcompleteで確認し、abortも監視します。",
+          "scopeDetailIds": [
+            "2.5.2-request",
+            "2.5.2-records"
+          ],
+          "sourceIds": [
+            "idb-spec"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "モード",
+            "読取り",
+            "値の書込み",
+            "構造変更"
+          ],
+          "rows": [
+            [
+              "readonly（既定）",
+              "可",
+              "不可",
+              "不可"
+            ],
+            [
+              "readwrite",
+              "可",
+              "可",
+              "不可"
+            ],
+            [
+              "versionchange",
+              "可",
+              "可",
+              "可（DB版更新時）"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.5.2-database",
+            "2.5.2-records"
+          ],
+          "sourceIds": [
+            "idb-spec"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "要求はトランザクションが活動中に発行します。無関係なfetchやタイマーの完了をawaitした後に同じトランザクションを使うと、すでに非活動・完了になっていることがあります。必要な入力は先に用意します。completeは論理的確定であり、電源断への物理的な書込み保証を一律に意味しません。",
+          "scopeDetailIds": [
+            "2.5.2-records"
+          ],
+          "sourceIds": [
+            "idb-spec"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REF-2.5.2-s4",
+      "title": "IDBObjectStore：キーとCRUD",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "オブジェクトストアはキーと値の組を保持する領域です。keyPathを設定すると値のプロパティからキーを取り出し、設定しない場合は別指定キーなどを利用します。autoIncrementはキー生成機能です。キーには有効な数値（NaNを除く）、文字列、Date、バイナリ、妥当なキーの配列などを使用でき、任意のオブジェクトをそのままキーにはできません。",
+          "scopeDetailIds": [
+            "2.5.2-records"
+          ],
+          "sourceIds": [
+            "idb-spec"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "メソッド",
+            "成功時のIDBRequest.result",
+            "注意"
+          ],
+          "rows": [
+            [
+              "add(value[, key])",
+              "追加されたキー",
+              "重複キーはConstraintError"
+            ],
+            [
+              "put(value[, key])",
+              "格納されたキー",
+              "既存キーなら置換、なければ追加"
+            ],
+            [
+              "get(key)",
+              "対応する値",
+              "該当なしはundefined"
+            ],
+            [
+              "delete(key)（補足）",
+              "undefined",
+              "対象レコードを削除"
+            ],
+            [
+              "clear()（補足）",
+              "undefined",
+              "ストア全体のレコードを削除"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.5.2-request",
+            "2.5.2-records"
+          ],
+          "sourceIds": [
+            "idb-spec"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "(async () => {\n  const name = 'day24-' + crypto.randomUUID();\n  const request = q => new Promise((resolve, reject) => {\n    q.onsuccess = () => resolve(q.result);\n    q.onerror = () => reject(q.error);\n  });\n  let db;\n  try {\n    const open = indexedDB.open(name, 1);\n    open.onupgradeneeded = () => {\n      open.result.createObjectStore('notes', {keyPath: 'id'});\n    };\n    db = await request(open);\n    const tx = db.transaction('notes', 'readwrite');\n    const done = new Promise((resolve, reject) => {\n      tx.oncomplete = resolve;\n      tx.onabort = () => reject(tx.error);\n    });\n    const store = tx.objectStore('notes');\n    const note = {id: 1, text: 'first'};\n    const add = store.add(note);\n    note.text = 'changed';\n    add.onsuccess = () => console.log(add.result,\n      add.source === store, add.transaction === tx);\n    store.get(1).onsuccess = e => console.log(e.target.result.text);\n    store.put({id: 1, text: 'second'});\n    store.get(1).onsuccess = e => console.log(e.target.result.text);\n    store.get(9).onsuccess = e => console.log(e.target.result === undefined);\n    await done;\n    console.log('complete');\n  } finally {\n    db?.close();\n    await request(indexedDB.deleteDatabase(name));\n  }\n})();",
+          "context": "専用ローカルHTTPオリジン上の独立したブラウザclassic script。非同期処理の完了を待ちます。毎回ランダム名の実験用DBのみ作成し、接続を閉じて削除します。既存の利用者データは変更しません。",
+          "labId": "LAB-24",
+          "scopeDetailIds": [
+            "2.5.2-records",
+            "2.5.2-request",
+            "2.5.2-database"
+          ],
+          "sourceIds": [
+            "idb-spec",
+            "idb-guide"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "出力は順に1 true true、first、second、true、completeです。add時点で値は構造化クローンされるため、元オブジェクトを後から変更しても保存内容は変わりません。putは既存キーを置換します。getのundefinedは、undefined自体を格納できる構成では欠損と区別できません。必要に応じてcountやgetKeyを使います。インデックスとカーソルは検索・走査の補足機能です。",
+          "scopeDetailIds": [
+            "2.5.2-request",
+            "2.5.2-records"
+          ],
+          "sourceIds": [
+            "idb-spec"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REF-2.5.2-s5",
+      "title": "例外とロールバック",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "エラー",
+            "典型的な条件"
+          ],
+          "rows": [
+            [
+              "ConstraintError",
+              "addのキー重複など"
+            ],
+            [
+              "ReadOnlyError",
+              "readonlyでの書込み"
+            ],
+            [
+              "DataError",
+              "不正なキー、キー不足など"
+            ],
+            [
+              "DataCloneError",
+              "関数などクローンできない値"
+            ],
+            [
+              "TransactionInactiveError",
+              "非活動トランザクションへの要求"
+            ],
+            [
+              "InvalidStateError",
+              "完了前のresult/error参照、構造変更を許されない時点での操作など"
+            ],
+            [
+              "VersionError",
+              "現在より低いDB版のopen"
+            ],
+            [
+              "QuotaExceededError",
+              "保存容量不足など"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.5.2-factory",
+            "2.5.2-request",
+            "2.5.2-database",
+            "2.5.2-records"
+          ],
+          "sourceIds": [
+            "idb-spec"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "(async () => {\n  const name = 'day24-' + crypto.randomUUID();\n  const request = q => new Promise((resolve, reject) => {\n    q.onsuccess = () => resolve(q.result);\n    q.onerror = () => reject(q.error);\n  });\n  let db;\n  try {\n    const open = indexedDB.open(name, 1);\n    open.onupgradeneeded = () => {\n      open.result.createObjectStore('notes', {keyPath: 'id'});\n    };\n    db = await request(open);\n    const tx = db.transaction('notes', 'readwrite');\n    const store = tx.objectStore('notes');\n    const ended = new Promise(resolve => {\n      tx.onabort = () => resolve('abort');\n      tx.oncomplete = () => resolve('complete');\n    });\n    store.add({id: 1}).onsuccess = () => console.log('first success');\n    store.add({id: 1}).onerror = e => console.log(e.target.error.name);\n    console.log(await ended, tx.error.name);\n    const read = db.transaction('notes');\n    const done = new Promise((resolve, reject) => {\n      read.oncomplete = resolve;\n      read.onabort = () => reject(read.error);\n    });\n    console.log(read.mode);\n    try { read.objectStore('notes').put({id: 2}); }\n    catch (e) { console.log(e.name); }\n    const value = await request(read.objectStore('notes').get(1));\n    console.log(value === undefined);\n    await done;\n  } finally {\n    db?.close();\n    await request(indexedDB.deleteDatabase(name));\n  }\n})();",
+          "context": "専用ローカルHTTPオリジン上の独立したブラウザclassic script。非同期処理の完了を待ちます。毎回ランダム名の実験用DBのみ作成し、接続を閉じて削除します。既存の利用者データは変更しません。",
+          "labId": "LAB-24",
+          "scopeDetailIds": [
+            "2.5.2-records",
+            "2.5.2-request"
+          ],
+          "sourceIds": [
+            "idb-spec",
+            "idb-guide"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "1件目の要求は成功しますが、2件目の重複キーエラーによって既定の動作でトランザクションがabortし、最初の追加も取り消されます。その後のreadonlyではputが同期的にReadOnlyErrorとなり、get(1)の結果はundefinedです。同期例外のtry/catchと非同期のerror/abortは別に監視します。要求errorのpreventDefault()で既定のabortを抑えられる場合がありますが、失敗を無視する設計は避けます。",
+          "scopeDetailIds": [
+            "2.5.2-request",
+            "2.5.2-records"
+          ],
+          "sourceIds": [
+            "idb-spec"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REF-2.5.2-s6",
+      "title": "版変更と実験データの後始末",
+      "blocks": [
+        {
+          "type": "code",
+          "language": "js",
+          "code": "(async () => {\n  const name = 'day24-' + crypto.randomUUID();\n  const request = q => new Promise((resolve, reject) => {\n    q.onsuccess = () => resolve(q.result);\n    q.onerror = () => reject(q.error);\n  });\n  let db;\n  try {\n    const first = indexedDB.open(name, 1);\n    first.onupgradeneeded = () => {\n      first.result.createObjectStore('old');\n    };\n    db = await request(first);\n    db.onversionchange = e => {\n      console.log('versionchange', e.oldVersion, e.newVersion);\n      db.close();\n    };\n    const second = indexedDB.open(name, 2);\n    second.onupgradeneeded = () => {\n      second.result.deleteObjectStore('old');\n      second.result.createObjectStore('new');\n    };\n    db = await request(second);\n    console.log(db.version, [...db.objectStoreNames].join(','));\n    try { await request(indexedDB.open(name, 1)); }\n    catch (e) { console.log(e.name); }\n  } finally {\n    db?.close();\n    await request(indexedDB.deleteDatabase(name));\n  }\n})();",
+          "context": "専用ローカルHTTPオリジン上の独立したブラウザclassic script。非同期処理の完了を待ちます。毎回ランダム名の実験用DBのみ作成し、接続を閉じて削除します。既存の利用者データは変更しません。",
+          "labId": "LAB-24",
+          "scopeDetailIds": [
+            "2.5.2-factory",
+            "2.5.2-database",
+            "2.5.2-request"
+          ],
+          "sourceIds": [
+            "idb-spec",
+            "idb-guide"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "旧接続はversionchangeイベントで閉じます。版2で旧ストアを削除して新ストアを作成し、その後の版1指定はVersionErrorになります。実運用の版変更では既存データの移行を設計し、不要でないストアを無条件に削除しません。削除と版更新のblockedは別タブの接続を閉じるなどして解消します。",
+          "scopeDetailIds": [
+            "2.5.2-factory",
+            "2.5.2-database"
+          ],
+          "sourceIds": [
+            "idb-spec"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "各例は専用ローカルHTTPオリジン上でランダム名の実験DBを作り、finallyで閉じて削除します。隔離された不透明オリジンのiframeではIndexedDBを利用できない場合があります。LAB-24で実ブラウザの結果を確認してください。",
+          "scopeDetailIds": [
+            "2.5.2-compare",
+            "2.5.2-factory",
+            "2.5.2-database"
+          ],
+          "sourceIds": [
+            "idb-spec"
+          ]
+        },
+        {
+          "type": "labLink",
+          "labId": "LAB-24",
+          "text": "IndexedDBの接続・保存・ロールバックを実ブラウザで検証する"
+        }
+      ]
+    }
+  ]
+}
