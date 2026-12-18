@@ -1,0 +1,558 @@
+{
+  "id": "QUIZ-30",
+  "kind": "quiz",
+  "title": "Geolocation・DeviceOrientation",
+  "status": "verified",
+  "scope": [
+    "2.7.1",
+    "2.7.2"
+  ],
+  "prerequisites": [
+    "DAY-30"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "geo",
+      "title": "W3C Geolocation",
+      "url": "https://www.w3.org/TR/geolocation/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "orientation",
+      "title": "W3C Device Orientation and Motion",
+      "url": "https://www.w3.org/TR/orientation-event/",
+      "checked": "2026-12-18"
+    }
+  ],
+  "questions": [
+    {
+      "id": "QUIZ-30-q01",
+      "kind": "multiple",
+      "stem": "Geolocation APIの特徴として正しいものをすべて選んでください。",
+      "scope": [
+        "2.7.1"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "geo"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "GPS以外の測位情報が利用されることもある。"
+        },
+        {
+          "id": "b",
+          "text": "GPSの使用をJavaScriptから必ず強制できる。"
+        },
+        {
+          "id": "c",
+          "text": "利用者の権限や埋め込みページの制約を確認する必要がある。"
+        },
+        {
+          "id": "d",
+          "text": "取得できた座標は常に真の位置に完全に一致する。"
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "rationales": {
+        "a": "APIは測位方式に依存せず、ネットワーク等の情報を利用する実装もあります。",
+        "b": "enableHighAccuracyは希望を伝えるオプションであり、測位方式の指定ではありません。",
+        "c": "安全なコンテキスト、許可、Permissions Policyなどが利用可否に影響します。",
+        "d": "測位には不確かさがあり、accuracyなども参照します。"
+      }
+    },
+    {
+      "id": "QUIZ-30-q02",
+      "kind": "code",
+      "stem": "固定位置の取得に成功するとき、出力順序とgetCurrentPositionの戻り値について正しいものはどれですか。",
+      "scope": [
+        "2.7.1"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "geo"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "start → undefined → 35.5 → done"
+        },
+        {
+          "id": "b",
+          "text": "start → 35.5 → undefined → done"
+        },
+        {
+          "id": "c",
+          "text": "start → object → 35.5 → done"
+        },
+        {
+          "id": "d",
+          "text": "start → Promise → 35.5 → done"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "getCurrentPositionはundefinedを返し、コールバックは後で呼ばれます。",
+        "b": "コールバックは同期的には呼び出されません。",
+        "c": "位置オブジェクトは戻り値ではなく成功コールバックの引数です。",
+        "d": "API自体はPromiseを返しません。"
+      },
+      "code": "(async () => {\n  console.log('start');\n  await new Promise((resolve, reject) => {\n    const result = navigator.geolocation.getCurrentPosition(p => {\n      console.log(p.coords.latitude);\n      resolve();\n    }, reject, {maximumAge: 0, timeout: 10000});\n    console.log(typeof result);\n  });\n  console.log('done');\n})();",
+      "context": "安全なコンテキストのブラウザでclassic scriptとして独立実行します。固定位置（緯度35.5、経度139.5、精度12m）をChromiumでエミュレートし、位置情報の権限を許可します。実際の利用者の位置は読みません。",
+      "testId": "LAB-30"
+    },
+    {
+      "id": "QUIZ-30-q03",
+      "kind": "single",
+      "stem": "watchPosition()の戻り値の用途として正しいものはどれですか。",
+      "scope": [
+        "2.7.1"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "geo"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "現在の緯度を取得する。"
+        },
+        {
+          "id": "b",
+          "text": "監視を停止するときにclearWatch()へ渡す。"
+        },
+        {
+          "id": "c",
+          "text": "位置の取得に失敗した理由を示す。"
+        },
+        {
+          "id": "d",
+          "text": "必ず0から始まる測位回数を表す。"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "緯度は成功コールバックのposition.coords.latitudeです。",
+        "b": "戻り値は監視を識別する整数IDです。",
+        "c": "失敗理由はエラーコールバックのcodeなどで取得します。",
+        "d": "IDを回数として扱う保証はありません。"
+      }
+    },
+    {
+      "id": "QUIZ-30-q04",
+      "kind": "multiple",
+      "stem": "GeolocationCoordinatesのプロパティについて正しいものをすべて選んでください。",
+      "scope": [
+        "2.7.1"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "geo"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "accuracyは水平位置の精度半径をメートルで表す。"
+        },
+        {
+          "id": "b",
+          "text": "speedはkm/hである。"
+        },
+        {
+          "id": "c",
+          "text": "headingは端末の移動方向を真北基準の時計回りの度で表す。"
+        },
+        {
+          "id": "d",
+          "text": "altitudeが取得できない場合はnullになり得る。"
+        }
+      ],
+      "correct": [
+        "a",
+        "c",
+        "d"
+      ],
+      "rationales": {
+        "a": "accuracyの単位はmです。",
+        "b": "speedの単位はm/sです。",
+        "c": "端末が向いている方角とは区別します。",
+        "d": "未知の高度は0と区別します。"
+      }
+    },
+    {
+      "id": "QUIZ-30-q05",
+      "kind": "code",
+      "stem": "監視を最初の位置通知で解除します。固定位置が得られた場合の出力はどれですか。",
+      "scope": [
+        "2.7.1"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "geo"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "number → 139.5 → stop"
+        },
+        {
+          "id": "b",
+          "text": "139.5 → number → stop"
+        },
+        {
+          "id": "c",
+          "text": "undefined → 139.5 → stop"
+        },
+        {
+          "id": "d",
+          "text": "number → 35.5 → stop"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "監視IDは数値で、成功コールバックで経度を出力した後に解除します。",
+        "b": "監視登録の戻り値を先に受け取ります。",
+        "c": "watchPositionは監視IDを返します。",
+        "d": "longitudeを読んでいるので139.5です。"
+      },
+      "code": "(async () => {\n  await new Promise((resolve, reject) => {\n    const id = navigator.geolocation.watchPosition(p => {\n      console.log(p.coords.longitude);\n      navigator.geolocation.clearWatch(id);\n      console.log('stop');\n      resolve();\n    }, error => {\n      navigator.geolocation.clearWatch(id);\n      reject(error);\n    }, {timeout: 10000});\n    console.log(typeof id);\n  });\n})();",
+      "context": "安全なコンテキストのブラウザでclassic scriptとして独立実行します。固定位置（緯度35.5、経度139.5、精度12m）をChromiumでエミュレートし、位置情報の権限を許可します。実際の利用者の位置は読みません。",
+      "testId": "LAB-30"
+    },
+    {
+      "id": "QUIZ-30-q06",
+      "kind": "single",
+      "stem": "位置取得のエラーコールバックでcodeが1だった場合、最も適切な説明はどれですか。",
+      "scope": [
+        "2.7.1"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "geo"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "測位データが取得不能である。"
+        },
+        {
+          "id": "b",
+          "text": "測位時間の上限に達した。"
+        },
+        {
+          "id": "c",
+          "text": "位置情報の利用が許可されていない。"
+        },
+        {
+          "id": "d",
+          "text": "緯度が1度である。"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "POSITION_UNAVAILABLEは2です。",
+        "b": "TIMEOUTは3です。",
+        "c": "PERMISSION_DENIEDは1です。",
+        "d": "codeはエラーの分類であり、位置ではありません。"
+      }
+    },
+    {
+      "id": "QUIZ-30-q07",
+      "kind": "multiple",
+      "stem": "PositionOptionsの説明として正しいものをすべて選んでください。",
+      "scope": [
+        "2.7.1"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "geo"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "maximumAgeはキャッシュ位置の許容経過時間を指定する。"
+        },
+        {
+          "id": "b",
+          "text": "enableHighAccuracyをtrueにすれば誤差は必ず0になる。"
+        },
+        {
+          "id": "c",
+          "text": "timeoutは位置の取得に使える時間をミリ秒単位で指定する。"
+        },
+        {
+          "id": "d",
+          "text": "maximumAge: 0はどんなに古いキャッシュでも再利用する。"
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "rationales": {
+        "a": "ミリ秒単位です。",
+        "b": "高精度の希望であり、誤差0の保証はありません。",
+        "c": "権限確認の待ち時間などを含む総時間の上限とは限りません。",
+        "d": "0はキャッシュを使用しない指定です。"
+      }
+    },
+    {
+      "id": "QUIZ-30-q08",
+      "kind": "code",
+      "stem": "測位不能をエミュレートし、位置取得の権限は許可済みとします。出力はどれですか。",
+      "scope": [
+        "2.7.1"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "geo"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "ok"
+        },
+        {
+          "id": "b",
+          "text": "error 1"
+        },
+        {
+          "id": "c",
+          "text": "error 2"
+        },
+        {
+          "id": "d",
+          "text": "error 3"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "測位不能のため成功しません。",
+        "b": "権限拒否は1ですが、この条件は測位不能です。",
+        "c": "POSITION_UNAVAILABLEのcodeは2です。",
+        "d": "TIMEOUTは3ですが、今回は測位不能を明示的にエミュレートします。"
+      },
+      "code": "(async () => {\n  await new Promise(resolve => {\n    navigator.geolocation.getCurrentPosition(\n      () => { console.log('ok'); resolve(); },\n      e => { console.log('error', e.code); resolve(); },\n      {timeout: 10000, maximumAge: 0}\n    );\n  });\n})();",
+      "context": "安全なコンテキストのブラウザでclassic scriptとして独立実行します。固定位置（緯度35.5、経度139.5、精度12m）をChromiumでエミュレートし、位置情報の権限を許可します。実際の利用者の位置は読みません。 この設問だけcontext.setGeolocation(null)で測位不能に変更します。",
+      "testId": "LAB-30"
+    },
+    {
+      "id": "QUIZ-30-q09",
+      "kind": "code",
+      "stem": "合成したDeviceOrientationEventの出力はどれですか。",
+      "scope": [
+        "2.7.2"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "orientation"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "15 -20 5 false"
+        },
+        {
+          "id": "b",
+          "text": "-20 5 15 false"
+        },
+        {
+          "id": "c",
+          "text": "15 -20 5 true"
+        },
+        {
+          "id": "d",
+          "text": "15 -20 5 null"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "指定した姿勢角とabsoluteをそのまま読みます。",
+        "b": "alpha、beta、gammaの値を入れ替える処理はありません。",
+        "c": "absoluteにはfalseを指定しています。",
+        "d": "absoluteは真偽値です。"
+      },
+      "code": "(() => {\n  const e = new DeviceOrientationEvent('deviceorientation', {\n    alpha: 15, beta: -20, gamma: 5, absolute: false\n  });\n  console.log(e.alpha, e.beta, e.gamma, e.absolute);\n})();",
+      "context": "安全なコンテキストのブラウザでclassic scriptとして独立実行します。コンストラクターに固定値を渡して合成イベントを作るため、実機センサーを読み取る実験ではありません。",
+      "testId": "LAB-30"
+    },
+    {
+      "id": "QUIZ-30-q10",
+      "kind": "multiple",
+      "stem": "deviceorientationとdevicemotionの区別について正しいものをすべて選んでください。",
+      "scope": [
+        "2.7.2"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "orientation"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "deviceorientationは端末の姿勢角を表すイベントである。"
+        },
+        {
+          "id": "b",
+          "text": "devicemotionの加速度はm/s²で表す。"
+        },
+        {
+          "id": "c",
+          "text": "rotationRateは角度そのものであり、単位は度である。"
+        },
+        {
+          "id": "d",
+          "text": "端末センサーの値が得られない場合、nullになり得る。"
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "d"
+      ],
+      "rationales": {
+        "a": "DeviceOrientationEventのalpha、beta、gammaは姿勢を表す角度です。",
+        "b": "加速度は速度の時間変化率です。",
+        "c": "rotationRateは角速度で、単位は度/sです。",
+        "d": "欠測と物理量0は異なります。"
+      }
+    },
+    {
+      "id": "QUIZ-30-q11",
+      "kind": "code",
+      "stem": "合成したDeviceMotionEventに加速度と回転速度を設定します。出力はどれですか。",
+      "scope": [
+        "2.7.2"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "orientation"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "0 9.8 25 → 16"
+        },
+        {
+          "id": "b",
+          "text": "9.8 0 25 → 16"
+        },
+        {
+          "id": "c",
+          "text": "0 9.8 25 → 0.016"
+        },
+        {
+          "id": "d",
+          "text": "0 9.8 16 → 25"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "acceleration、accelerationIncludingGravity、rotationRateとintervalの指定値を読みます。",
+        "b": "重力を含む加速度と含まない加速度を逆にしています。",
+        "c": "intervalはミリ秒であり、自動で秒へ変換されません。",
+        "d": "rotationRateとintervalは別のプロパティです。"
+      },
+      "code": "(() => {\n  const e = new DeviceMotionEvent('devicemotion', {\n    acceleration: {z: 0},\n    accelerationIncludingGravity: {z: 9.8},\n    rotationRate: {beta: 25},\n    interval: 16\n  });\n  console.log(e.acceleration.z, e.accelerationIncludingGravity.z, e.rotationRate.beta);\n  console.log(e.interval);\n})();",
+      "context": "安全なコンテキストのブラウザでclassic scriptとして独立実行します。コンストラクターに固定値を渡して合成イベントを作るため、実機センサーを読み取る実験ではありません。",
+      "testId": "LAB-30"
+    },
+    {
+      "id": "QUIZ-30-q12",
+      "kind": "single",
+      "stem": "DeviceOrientationEvent.absoluteがfalseである場合、適切な解釈はどれですか。",
+      "scope": [
+        "2.7.2"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "orientation"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "alphaは必ず真北を基準にしたコンパス方位である。"
+        },
+        {
+          "id": "b",
+          "text": "全ての角度は必ず0である。"
+        },
+        {
+          "id": "c",
+          "text": "地球座標系に対する絶対姿勢とは限らない。"
+        },
+        {
+          "id": "d",
+          "text": "端末が動いていないことを示す。"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "相対姿勢では地球に対する方角とは限りません。",
+        "b": "absoluteは基準の種類であり、姿勢角の値を決めません。",
+        "c": "relative orientationを示すため、絶対方位とは区別します。",
+        "d": "運動状態はabsoluteからは決まりません。"
+      }
+    },
+    {
+      "id": "QUIZ-30-q13",
+      "kind": "short",
+      "stem": "watchPosition()で登録した監視を解除するGeolocationのメソッド名を、括弧なしで記入してください。",
+      "scope": [
+        "2.7.1"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "geo"
+      ],
+      "acceptedAnswers": [
+        "clearWatch"
+      ],
+      "normalization": "trim",
+      "explanation": "clearWatch(id)で登録時に得た監視IDを解除します。大文字小文字を区別します。"
+    },
+    {
+      "id": "QUIZ-30-q14",
+      "kind": "short",
+      "stem": "成功コールバックのGeolocationPositionから緯度・経度などの座標オブジェクトを取得するプロパティ名を記入してください。",
+      "scope": [
+        "2.7.1"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "geo"
+      ],
+      "acceptedAnswers": [
+        "coords"
+      ],
+      "normalization": "trim",
+      "explanation": "position.coordsがGeolocationCoordinatesです。公式資料のcordsという表記と実際の識別子を混同しないようにします。"
+    }
+  ]
+}
