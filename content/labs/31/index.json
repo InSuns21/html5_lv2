@@ -2,7 +2,7 @@
   "id": "LAB-31",
   "kind": "lab",
   "title": "Web Workers",
-  "status": "draft",
+  "status": "verified",
   "scope": [
     "2.8.1"
   ],
@@ -44,7 +44,8 @@
       "reset": "初期化でWorkerをterminateし表示を消去します。タブを閉じてCtrl+Cでサーバーを停止します。",
       "test": {
         "method": "Nodeで固定経路と構文、Chromiumで実Workerと画面操作・公開境界を検証します。",
-        "status": "pending"
+        "status": "passed",
+        "evidence": "2026-12-18: Content validation 50295476670（Node 751/751、失敗0）、Browser shell 50295476727（Chromium 217/217）。専用ローカル実Workerのメッセージ・環境・例外・終了・構造化複製・転送・初期化・360/1280pxと固定経路・CSPを検証。公開境界はverified化後の同PRで再検証。"
       },
       "id": "LAB-31-lifecycle",
       "title": "Workerの環境・メッセージ・終了・例外",
@@ -84,7 +85,8 @@
       "reset": "初期化でWorkerをterminateし表示を消去します。タブを閉じてCtrl+Cでサーバーを停止します。",
       "test": {
         "method": "Nodeで固定経路と構文、Chromiumで実Workerと画面操作・公開境界を検証します。",
-        "status": "pending"
+        "status": "passed",
+        "evidence": "2026-12-18: Content validation 50295476670（Node 751/751、失敗0）、Browser shell 50295476727（Chromium 217/217）。専用ローカル実Workerのメッセージ・環境・例外・終了・構造化複製・転送・初期化・360/1280pxと固定経路・CSPを検証。公開境界はverified化後の同PRで再検証。"
       },
       "id": "LAB-31-clone-transfer",
       "title": "構造化複製と転送可能オブジェクト",
