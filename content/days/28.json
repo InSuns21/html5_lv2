@@ -1,0 +1,433 @@
+{
+  "id": "DAY-28",
+  "kind": "lesson",
+  "title": "WebSocket",
+  "status": "verified",
+  "scope": [
+    "2.6.1"
+  ],
+  "prerequisites": [
+    "DAY-09",
+    "DAY-26",
+    "DAY-27"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "ws-spec",
+      "title": "WHATWG WebSockets Standard",
+      "url": "https://websockets.spec.whatwg.org/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "rfc6455",
+      "title": "RFC 6455 — The WebSocket Protocol",
+      "url": "https://www.rfc-editor.org/rfc/rfc6455.html",
+      "checked": "2026-12-18"
+    }
+  ],
+  "sections": [
+    {
+      "id": "DAY-28-s1",
+      "title": "HTTP要求と持続的な双方向通信",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "サーバー側で新しい通知が発生したとき、ブラウザはどのように受け取るのでしょうか。XHRで定期的に問い合わせる方法もありますが、更新がないときも要求を送る必要があります。WebSocketは接続を維持し、その接続を通じてクライアントとサーバーの両方からメッセージを送信できます。チャットや状態の継続的な同期などに適しています。",
+          "scopeDetailIds": [
+            "2.6.1-transport"
+          ],
+          "sourceIds": [
+            "ws-spec",
+            "rfc6455"
+          ]
+        },
+        {
+          "type": "diagram",
+          "text": "HTTP要求・応答（ポーリング）\nクライアント ── 要求 ──→ サーバー\n             ←─ 応答 ───\n             ── 要求 ──→\n             ←─ 応答 ───\n\nWebSocket\nクライアント ←─ 接続確立 ─→ サーバー\n             ── メッセージ →\n             ←─ メッセージ ─\n             ←─ メッセージ ─",
+          "alt": "HTTPでは要求に対して応答し、WebSocketでは接続確立後に双方が独立してメッセージを送信する。",
+          "scopeDetailIds": [
+            "2.6.1-transport"
+          ],
+          "sourceIds": [
+            "ws-spec",
+            "rfc6455"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "観点",
+            "XHR / FetchによるHTTP要求",
+            "WebSocket"
+          ],
+          "rows": [
+            [
+              "通信単位",
+              "要求と応答",
+              "接続中のメッセージ"
+            ],
+            [
+              "サーバー発の更新",
+              "ポーリング等の設計が必要",
+              "接続中に送信可能"
+            ],
+            [
+              "長所",
+              "単発取得、HTTPキャッシュ等を利用",
+              "頻繁な双方向更新で要求の繰り返しを削減"
+            ],
+            [
+              "注意点",
+              "更新間隔と要求数の調整",
+              "切断・再接続・送信待ち・サーバー接続資源の管理"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.6.1-transport"
+          ],
+          "sourceIds": [
+            "ws-spec",
+            "rfc6455"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "HTTP/1.1では通常、HTTPを利用した開始ハンドシェイクでプロトコルを切り替えます。HTTPの接続再利用とWebSocketのメッセージ通信は別の概念です。HTTPの1要求ごとに必ずTCP接続が新設されるわけではありません。公式試験はWebSocketのクライアント側コードと特徴が対象で、サーバー側実装は範囲外です。",
+          "scopeDetailIds": [
+            "2.6.1-transport"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "rfc6455"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-28-s2",
+      "title": "接続状態とイベントの対応",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "new WebSocket(url)で接続を開始します。生成直後に接続が完了しているとは限らないため、openイベントを待って送信します。urlプロパティは接続に使うURLを返します。readyStateはXHRと異なる4種類の接続状態を表します。",
+          "scopeDetailIds": [
+            "2.6.1-state",
+            "2.6.1-events"
+          ],
+          "sourceIds": [
+            "ws-spec"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "readyState",
+            "定数",
+            "意味"
+          ],
+          "rows": [
+            [
+              "0",
+              "CONNECTING",
+              "接続確立中"
+            ],
+            [
+              "1",
+              "OPEN",
+              "接続確立済み。送受信可能"
+            ],
+            [
+              "2",
+              "CLOSING",
+              "切断処理中"
+            ],
+            [
+              "3",
+              "CLOSED",
+              "切断済み、または接続できなかった"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.6.1-state"
+          ],
+          "sourceIds": [
+            "ws-spec"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "イベント",
+            "ハンドラー",
+            "処理"
+          ],
+          "rows": [
+            [
+              "open",
+              "onopen",
+              "接続確立後に送信を開始"
+            ],
+            [
+              "message",
+              "onmessage",
+              "event.dataからメッセージを取得"
+            ],
+            [
+              "error",
+              "onerror",
+              "接続・通信のエラーを扱う"
+            ],
+            [
+              "close",
+              "onclose",
+              "切断結果を確認し後片付け"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.6.1-events"
+          ],
+          "sourceIds": [
+            "ws-spec"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "(async () => {\n  const ws = new WebSocket(location.origin.replace(/^http/, 'ws') + '/ws');\n  console.log(ws.readyState, ws.url.endsWith('/ws'));\n  try { ws.send('early'); } catch (err) { console.log(err.name); }\n  await new Promise((resolve, reject) => {\n    ws.onerror = () => reject(new Error('connection failed'));\n    ws.onopen = () => {\n      console.log('open', ws.readyState);\n      ws.send('地図');\n      console.log('queued', ws.bufferedAmount);\n    };\n    ws.onmessage = event => {\n      console.log('message', event.data);\n      ws.close(1000, 'done');\n      console.log('closing', ws.readyState);\n    };\n    ws.onclose = event => {\n      console.log('close', ws.readyState, event.code, event.reason);\n      resolve();\n    };\n  });\n})();",
+          "context": "npm run fixtures で起動した http://127.0.0.1:4180/ の専用ページでclassic scriptとして独立に実行します。/wsは固定のエコーサーバーです。外部通信は行いません。非同期処理が終わるまで待ちます。公開サイトの隔離エディターでは通信できません。",
+          "labId": "LAB-28",
+          "scopeDetailIds": [
+            "2.6.1-state",
+            "2.6.1-events"
+          ],
+          "sourceIds": [
+            "ws-spec"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "出力は順に「0 true」「InvalidStateError」「open 1」「queued 6」「message 地図」「closing 2」「close 3 1000 done」です。CONNECTING中のsendはInvalidStateErrorになります。open後に送信し、エコーサーバーから受け取ってからcloseを呼んでいます。「地図」はUTF-8で6バイトです。closeの呼び出しとcloseイベントは別の時点で発生します。",
+          "scopeDetailIds": [
+            "2.6.1-state",
+            "2.6.1-events"
+          ],
+          "sourceIds": [
+            "ws-spec"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-28-s3",
+      "title": "送受信データと送信待ちを扱う",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "send(data)は文字列、Blob、ArrayBuffer、TypedArrayやDataViewなどを受け取ります。受信した文字列はevent.dataから取得します。バイナリの受信形式はbinaryTypeで設定し、既定のblobではBlob、arraybufferではArrayBufferになります。送信したTypedArrayの参照型がそのまま受信されるわけではありません。",
+          "scopeDetailIds": [
+            "2.6.1-events",
+            "2.6.1-state"
+          ],
+          "sourceIds": [
+            "ws-spec"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "(async () => {\n  const ws = new WebSocket(location.origin.replace(/^http/, 'ws') + '/ws');\n  await new Promise((resolve, reject) => {\n    ws.onopen = resolve;\n    ws.onerror = reject;\n  });\n  const receive = () => new Promise(resolve => {\n    ws.onmessage = event => resolve(event.data);\n  });\n  let next = receive();\n  ws.send(new Uint8Array([1, 2, 3]));\n  const blob = await next;\n  console.log(blob instanceof Blob, blob.size);\n  ws.binaryType = 'arraybuffer';\n  next = receive();\n  ws.send(new Uint8Array([4, 5, 6]));\n  const buffer = await next;\n  console.log(buffer instanceof ArrayBuffer, [...new Uint8Array(buffer)].join(','));\n  const closed = new Promise(resolve => { ws.onclose = resolve; });\n  ws.close(1000);\n  await closed;\n})();",
+          "context": "npm run fixtures で起動した http://127.0.0.1:4180/ の専用ページでclassic scriptとして独立に実行します。/wsは固定のエコーサーバーです。外部通信は行いません。非同期処理が終わるまで待ちます。公開サイトの隔離エディターでは通信できません。",
+          "labId": "LAB-28",
+          "scopeDetailIds": [
+            "2.6.1-events"
+          ],
+          "sourceIds": [
+            "ws-spec"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "出力はtrue 3、true 4,5,6です。同じ接続で複数回送受信しています。バイナリの受信形式を変えても送信したバイト列は変わりません。",
+          "scopeDetailIds": [
+            "2.6.1-events"
+          ],
+          "sourceIds": [
+            "ws-spec"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "bufferedAmountはsendで送信待ちになり、まだネットワークに送られていないアプリケーションデータのバイト数です。プロトコルのヘッダー等は含みません。現在のタスク内でsendするとバイト数が増加しますが、後続のタスクで減る時点や量は通信環境に依存します。0になっても相手のアプリケーションが処理を完了した証拠ではありません。",
+          "scopeDetailIds": [
+            "2.6.1-state",
+            "2.6.1-events"
+          ],
+          "sourceIds": [
+            "ws-spec"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "大量のデータを連続送信すると待ち行列やメモリ消費が増えます。readyStateがOPENであり、bufferedAmountが用途に応じた上限未満のときだけ送る、といった制御が必要です。WebSocket API自体にアプリケーション向けの受信バックプレッシャー機構はないため、受信側の処理量も考慮します。",
+          "scopeDetailIds": [
+            "2.6.1-state",
+            "2.6.1-events"
+          ],
+          "sourceIds": [
+            "ws-spec"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-28-s4",
+      "title": "切断・例外・再接続",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "close(code, reason)で切断を開始します。JavaScriptから明示指定できるcodeは1000または3000〜4999で、reasonはUTF-8で123バイト以内です。引数を省略することもできます。closeイベントのcode、reason、wasCleanで切断結果を観測します。wasCleanはプロトコル上の正常な切断を表し、アプリケーション処理の成功を保証するものではありません。",
+          "scopeDetailIds": [
+            "2.6.1-events"
+          ],
+          "sourceIds": [
+            "ws-spec"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "(async () => {\n  const ws = new WebSocket(location.origin.replace(/^http/, 'ws') + '/ws');\n  await new Promise((resolve, reject) => {\n    ws.onopen = resolve;\n    ws.onerror = reject;\n  });\n  try { ws.close(2000); } catch (err) { console.log(err.name); }\n  try { ws.close(1000, 'あ'.repeat(42)); } catch (err) { console.log(err.name); }\n  console.log(ws.readyState);\n  const closed = new Promise(resolve => {\n    ws.onclose = event => {\n      console.log(event.code, event.wasClean);\n      resolve();\n    };\n  });\n  ws.close(1000);\n  await closed;\n})();",
+          "context": "npm run fixtures で起動した http://127.0.0.1:4180/ の専用ページでclassic scriptとして独立に実行します。/wsは固定のエコーサーバーです。外部通信は行いません。非同期処理が終わるまで待ちます。公開サイトの隔離エディターでは通信できません。",
+          "labId": "LAB-28",
+          "scopeDetailIds": [
+            "2.6.1-events",
+            "2.6.1-state"
+          ],
+          "sourceIds": [
+            "ws-spec"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "InvalidAccessError、SyntaxError、1、1000 trueと出力します。不正なcodeや長すぎるreasonは例外になるため、接続はまだOPENです。42文字の「あ」はUTF-8で126バイトになります。",
+          "scopeDetailIds": [
+            "2.6.1-events",
+            "2.6.1-state"
+          ],
+          "sourceIds": [
+            "ws-spec"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "(async () => {\n  const ws = new WebSocket(location.origin.replace(/^http/, 'ws') + '/not-ws');\n  await new Promise(resolve => {\n    ws.onerror = () => console.log('error');\n    ws.onclose = event => {\n      console.log('close', ws.readyState, event.code, event.wasClean);\n      resolve();\n    };\n  });\n})();",
+          "context": "npm run fixtures で起動した http://127.0.0.1:4180/ の専用ページでclassic scriptとして独立に実行します。/wsは固定のエコーサーバーです。外部通信は行いません。非同期処理が終わるまで待ちます。公開サイトの隔離エディターでは通信できません。",
+          "labId": "LAB-28",
+          "scopeDetailIds": [
+            "2.6.1-events",
+            "2.6.1-state"
+          ],
+          "sourceIds": [
+            "ws-spec"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "error、close 3 1006 falseと出力します。この実験では開始ハンドシェイクが拒否されるため、openは発生しません。1006は異常終了を表す観測用の値であり、close(1006)を送ることはできません。errorイベントからHTTPのエラー応答本文を直接読むこともできません。",
+          "scopeDetailIds": [
+            "2.6.1-events",
+            "2.6.1-state"
+          ],
+          "sourceIds": [
+            "ws-spec"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "WebSocketは切断後に自動で新しい接続を作りません。必要なら新しいWebSocketを生成し、再試行間隔、上限、停止条件、再認証や再同期を設計します。CONNECTINGのsendは例外ですが、CLOSING/CLOSEDでのsendはデータを送信せず捨てられ、bufferedAmountが増えることがあります。送信可否をOPENで判断するのが重要です。",
+          "scopeDetailIds": [
+            "2.6.1-state",
+            "2.6.1-events"
+          ],
+          "sourceIds": [
+            "ws-spec"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAY-28-s5",
+      "title": "ws・wssと通信の境界",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "URLの方式",
+            "意味"
+          ],
+          "rows": [
+            [
+              "ws://",
+              "暗号化されていないWebSocket"
+            ],
+            [
+              "wss://",
+              "TLSで保護されたWebSocket"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.6.1-transport",
+            "2.6.1-state"
+          ],
+          "sourceIds": [
+            "ws-spec",
+            "rfc6455"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "通常のHTTPSページでは安全でないWebSocket接続が制限されるため、本番ではwssを使います。この教材のwsは明示的に起動したループバック専用の実験環境だけで使います。wssは通信路を保護しますが、サーバー側の認証や認可の代替ではありません。",
+          "scopeDetailIds": [
+            "2.6.1-transport"
+          ],
+          "sourceIds": [
+            "ws-spec",
+            "rfc6455"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "ブラウザはWebSocketの開始ハンドシェイクにOriginを含めます。XHRのCORS許可ヘッダーと同じ仕組みで制御するわけではないため、サーバー側で許可オリジンなどを検査する必要があります。クライアント側では受信したメッセージの形式と内容を検証し、信頼できないデータをHTMLとして挿入しないようにします。",
+          "scopeDetailIds": [
+            "2.6.1-transport",
+            "2.6.1-events"
+          ],
+          "sourceIds": [
+            "ws-spec",
+            "rfc6455"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "試験では接続開始・OPEN・送受信・CLOSING・CLOSEDの順序を追い、readyStateとbufferedAmountの役割を混同しないことが重要です。単発のHTTP要求やサーバーからの一方向通知との比較はDAY-29で整理します。",
+          "scopeDetailIds": [
+            "2.6.1-transport",
+            "2.6.1-state",
+            "2.6.1-events"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ws-spec"
+          ]
+        }
+      ]
+    }
+  ]
+}
