@@ -1,0 +1,7 @@
+<label for="mode">読み取り形式</label>
+<select id="mode"><option value="readAsText">文字列</option><option value="readAsArrayBuffer">ArrayBuffer</option><option value="readAsDataURL">Data URL</option></select>
+<label><input id="collision" type="checkbox">読み取り中に同じReaderをもう一度呼ぶ</label>
+<button id="run">読み取り</button>
+<button id="abort">開始直後に中断</button>
+<p id="status" role="status">未実行</p>
+<pre id="result" aria-label="読み取り結果"></pre>
