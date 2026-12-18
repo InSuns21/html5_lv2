@@ -1,6 +1,8 @@
 # AUDIT-LABS 全実験の実ブラウザ・代替検証
 
-状態: 未着手
+状態: 進行中
+担当: ChatGPT
+着手: 2026-12-19 04:09 JST
 成果物: `audit/labs.md`
 依存: plan/tasks.json参照
 対象: 横断/総合
