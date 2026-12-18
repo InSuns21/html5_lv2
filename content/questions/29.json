@@ -1,0 +1,571 @@
+{
+  "id": "QUIZ-29",
+  "kind": "quiz",
+  "title": "Server-Sent Events・通信比較",
+  "status": "verified",
+  "scope": [
+    "2.6.3",
+    "2.6.1",
+    "2.6.2"
+  ],
+  "prerequisites": [
+    "DAY-29"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "html-sse",
+      "title": "WHATWG HTML Standard — Server-sent events",
+      "url": "https://html.spec.whatwg.org/multipage/server-sent-events.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "ws-spec",
+      "title": "WHATWG WebSockets Standard",
+      "url": "https://websockets.spec.whatwg.org/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "xhr-spec",
+      "title": "WHATWG XMLHttpRequest Standard",
+      "url": "https://xhr.spec.whatwg.org/",
+      "checked": "2026-12-18"
+    }
+  ],
+  "questions": [
+    {
+      "id": "QUIZ-29-q01",
+      "kind": "multiple",
+      "stem": "EventSourceによるServer-Sent Events（SSE）の説明として正しいものをすべて選んでください。",
+      "scope": [
+        "2.6.3"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "html-sse"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "HTTP応答を開いたままサーバーからイベントを受信できる。"
+        },
+        {
+          "id": "b",
+          "text": "同じEventSourceのsend()でサーバーへ任意のデータを送れる。"
+        },
+        {
+          "id": "c",
+          "text": "イベントストリームのMIME型はtext/event-streamである。"
+        },
+        {
+          "id": "d",
+          "text": "正常なイベントを受け取るたびにクライアント側で接続を作り直す必要がある。"
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "rationales": {
+        "a": "HTTPの応答本文を逐次処理します。",
+        "b": "EventSourceにはsend()がありません。別途HTTPリクエストなどを使います。",
+        "c": "SSEではこのMIME型が要求されます。",
+        "d": "1本の応答で複数イベントを受信できます。"
+      }
+    },
+    {
+      "id": "QUIZ-29-q02",
+      "kind": "code",
+      "stem": "最初のイベントを受信して明示的に接続を閉じます。出力はどれですか。",
+      "scope": [
+        "2.6.3"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "html-sse"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "0 → open 1 → 1 event-1 → closed 2"
+        },
+        {
+          "id": "b",
+          "text": "1 → open 1 → 0 event-1 → closed 3"
+        },
+        {
+          "id": "c",
+          "text": "0 → open 0 → 1 event-1 → closed 2"
+        },
+        {
+          "id": "d",
+          "text": "0 → open 1 → 1 event-1 → closed 3"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "生成直後は0、open時は1、close()後は2です。",
+        "b": "生成直後はCONNECTINGで、最初のイベントIDは1です。",
+        "c": "open時はOPENです。",
+        "d": "3はWebSocketのCLOSEDであり、EventSourceのCLOSEDは2です。"
+      },
+      "code": "(async () => {\n  const es = new EventSource('/api/sse');\n  console.log(es.readyState);\n  await new Promise((resolve, reject) => {\n    es.onopen = () => console.log('open', es.readyState);\n    es.onerror = () => { es.close(); reject(new Error('unexpected error')); };\n    es.onmessage = e => {\n      console.log(e.lastEventId, e.data);\n      es.close();\n      console.log('closed', es.readyState);\n      resolve();\n    };\n  });\n})();",
+      "context": "npm run fixtures で起動した http://127.0.0.1:4180/ のブラウザclassic scriptで独立実行します。/api/sse は3件の固定イベントを送って終了し、/api/json はapplication/jsonを返します。公開隔離エディターは通信不可です。",
+      "testId": "LAB-29"
+    },
+    {
+      "id": "QUIZ-29-q03",
+      "kind": "single",
+      "stem": "EventSourceのreadyStateが2を返しています。この値の意味はどれですか。",
+      "scope": [
+        "2.6.3"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "html-sse"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "CONNECTING"
+        },
+        {
+          "id": "b",
+          "text": "OPEN"
+        },
+        {
+          "id": "c",
+          "text": "CLOSED"
+        },
+        {
+          "id": "d",
+          "text": "CLOSING"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "CONNECTINGは0です。",
+        "b": "OPENは1です。",
+        "c": "CLOSEDは2です。",
+        "d": "EventSourceにはCLOSING定数がありません。"
+      }
+    },
+    {
+      "id": "QUIZ-29-q04",
+      "kind": "multiple",
+      "stem": "次のイベントストリームの構文に関する説明のうち、正しいものをすべて選んでください。",
+      "scope": [
+        "2.6.3"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "html-sse"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "空行でイベントの区切りを示す。"
+        },
+        {
+          "id": "b",
+          "text": "複数のdata行は改行を挟んで結合される。"
+        },
+        {
+          "id": "c",
+          "text": "コロンから始まるコメント行も必ずmessageイベントとして配信される。"
+        },
+        {
+          "id": "d",
+          "text": "eventフィールドで既定のmessage以外のイベント名を指定できる。"
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "d"
+      ],
+      "rationales": {
+        "a": "空行に到達すると、蓄積されたデータからイベントを配信します。",
+        "b": "data行は改行で連結され、最後の改行は除かれます。",
+        "c": "コメント行は無視され、単独ではイベントを配信しません。",
+        "d": "名前付きイベントはaddEventListenerで受け取れます。"
+      }
+    },
+    {
+      "id": "QUIZ-29-q05",
+      "kind": "code",
+      "stem": "EventSourceでJSONのHTTP応答を取得しようとします。出力はどれですか。",
+      "scope": [
+        "2.6.3"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "html-sse"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "open 1"
+        },
+        {
+          "id": "b",
+          "text": "error 0"
+        },
+        {
+          "id": "c",
+          "text": "error 2"
+        },
+        {
+          "id": "d",
+          "text": "message application/json"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "SSEとしての接続は成立しません。",
+        "b": "不適切なMIME型は再接続ではなく接続失敗になります。",
+        "c": "MIME型が不正なためCLOSEDになり、errorイベントが発生します。",
+        "d": "通常のJSON応答をmessageとして配信するAPIではありません。"
+      },
+      "code": "(async () => {\n  const es = new EventSource('/api/json');\n  await new Promise(resolve => {\n    es.onopen = () => { console.log('open', es.readyState); es.close(); resolve(); };\n    es.onerror = () => { console.log('error', es.readyState); es.close(); resolve(); };\n  });\n})();",
+      "context": "npm run fixtures で起動した http://127.0.0.1:4180/ のブラウザclassic scriptで独立実行します。/api/sse は3件の固定イベントを送って終了し、/api/json はapplication/jsonを返します。公開隔離エディターは通信不可です。",
+      "testId": "LAB-29"
+    },
+    {
+      "id": "QUIZ-29-q06",
+      "kind": "single",
+      "stem": "event: progress と data: 42 を含むイベントが空行で終了しました。受信するための適切なコードはどれですか。",
+      "scope": [
+        "2.6.3"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "html-sse"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "es.addEventListener('progress', e => console.log(e.data))"
+        },
+        {
+          "id": "b",
+          "text": "es.onmessage = e => console.log(e.data)"
+        },
+        {
+          "id": "c",
+          "text": "es.addEventListener('data', e => console.log(e.data))"
+        },
+        {
+          "id": "d",
+          "text": "es.send('progress')"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "eventフィールドがイベントの型を指定します。",
+        "b": "名前付きイベントは既定のmessageハンドラーでは受信しません。",
+        "c": "dataはフィールド名であり、イベント名ではありません。",
+        "d": "EventSourceにsend()はありません。"
+      }
+    },
+    {
+      "id": "QUIZ-29-q07",
+      "kind": "multiple",
+      "stem": "接続の再確立とイベントIDについて正しい説明をすべて選んでください。",
+      "scope": [
+        "2.6.3"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "html-sse"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "再接続可能な切断ではEventSourceは自動で再接続を試みる。"
+        },
+        {
+          "id": "b",
+          "text": "retryフィールドは再接続待ち時間を整数のミリ秒で指定する。"
+        },
+        {
+          "id": "c",
+          "text": "idフィールドを使えば、サーバーの実装に関係なく必ず重複なしで受信できる。"
+        },
+        {
+          "id": "d",
+          "text": "HTTP 204応答は再接続を停止する指示として使える。"
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "d"
+      ],
+      "rationales": {
+        "a": "再接続が許可された場合、ブラウザが再接続します。",
+        "b": "ASCII数字で表した整数値が再接続時間になります。",
+        "c": "サーバーがLast-Event-IDを扱うなど、重複や欠落への対策が必要です。",
+        "d": "204 No Contentは再接続の停止に使えます。"
+      }
+    },
+    {
+      "id": "QUIZ-29-q08",
+      "kind": "code",
+      "stem": "2件目のイベントを受信した時点で接続を閉じるとき、出力はどれですか。",
+      "scope": [
+        "2.6.3"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "html-sse"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "false undefined → 1 event-1 → 2 event-2"
+        },
+        {
+          "id": "b",
+          "text": "false function → 1 event-1 → 2 event-2"
+        },
+        {
+          "id": "c",
+          "text": "true undefined → 0 event-1 → 1 event-2"
+        },
+        {
+          "id": "d",
+          "text": "false undefined → 1 event-1 → 2 event-2 → 3 event-3"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "既定でwithCredentialsはfalse、sendは存在せず、2件目でclose()します。",
+        "b": "EventSourceにはsend()がありません。",
+        "c": "既定のwithCredentialsはfalseで、固定イベントのIDは1からです。",
+        "d": "2件目でclose()しているため3件目を待ちません。"
+      },
+      "code": "(async () => {\n  const es = new EventSource('/api/sse');\n  console.log(es.withCredentials, typeof es.send);\n  await new Promise((resolve, reject) => {\n    es.onerror = () => { es.close(); reject(new Error('unexpected error')); };\n    es.onmessage = e => {\n      console.log(e.lastEventId, e.data);\n      if (e.lastEventId === '2') { es.close(); resolve(); }\n    };\n  });\n})();",
+      "context": "npm run fixtures で起動した http://127.0.0.1:4180/ のブラウザclassic scriptで独立実行します。/api/sse は3件の固定イベントを送って終了し、/api/json はapplication/jsonを返します。公開隔離エディターは通信不可です。",
+      "testId": "LAB-29"
+    },
+    {
+      "id": "QUIZ-29-q09",
+      "kind": "single",
+      "stem": "別オリジンのSSEをCookie等の資格情報付きで受信したい場合、適切な説明はどれですか。",
+      "scope": [
+        "2.6.3"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "html-sse"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "new EventSource(url, {withCredentials: true})を指定し、サーバー側も資格情報付きCORSを許可する。"
+        },
+        {
+          "id": "b",
+          "text": "withCredentialsを指定すればサーバーのCORS設定は不要になる。"
+        },
+        {
+          "id": "c",
+          "text": "EventSourceでは必ず任意のAuthorizationヘッダーをコンストラクターで指定できる。"
+        },
+        {
+          "id": "d",
+          "text": "別オリジンへのSSEは標準上まったく利用できない。"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "資格情報を含める設定に加えて適切なCORS応答が必要です。",
+        "b": "資格情報付きCORSの制約は残ります。",
+        "c": "標準EventSourceのコンストラクターには任意の要求ヘッダー設定がありません。",
+        "d": "CORSの条件を満たせば利用できます。"
+      }
+    },
+    {
+      "id": "QUIZ-29-q10",
+      "kind": "multiple",
+      "stem": "通信方式の使い分けについて正しいものをすべて選んでください。",
+      "scope": [
+        "2.6.3",
+        "2.6.1",
+        "2.6.2"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "html-sse",
+        "ws-spec",
+        "xhr-spec"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "サーバーから進捗通知を継続的に受信する用途にはSSEが適する。"
+        },
+        {
+          "id": "b",
+          "text": "双方向のバイナリメッセージ交換にはWebSocketが適する。"
+        },
+        {
+          "id": "c",
+          "text": "XMLHttpRequestには要求完了を待たずに進捗を扱う方法が存在しない。"
+        },
+        {
+          "id": "d",
+          "text": "単発のHTTP要求・応答にはXMLHttpRequestを利用できる。"
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "d"
+      ],
+      "rationales": {
+        "a": "サーバーからクライアントへの一方向通知に適します。",
+        "b": "WebSocketは双方向でバイナリデータにも対応します。",
+        "c": "progressイベント等で進捗を扱えます。",
+        "d": "HTTPの要求・応答を処理できます。"
+      }
+    },
+    {
+      "id": "QUIZ-29-q11",
+      "kind": "code",
+      "stem": "固定サーバーの応答が終了し、2回目の接続が成立した時点で閉じます。出力はどれですか。",
+      "scope": [
+        "2.6.3"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "html-sse"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "open 1 → error 0 → open 2"
+        },
+        {
+          "id": "b",
+          "text": "open 1 → error 2"
+        },
+        {
+          "id": "c",
+          "text": "open 1 → close 2 → open 2"
+        },
+        {
+          "id": "d",
+          "text": "open 0 → error 1 → open 2"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "正常なイベントストリーム終了後は再接続可能で、error時にCONNECTINGになります。",
+        "b": "この応答終了は再接続を停止する条件ではありません。",
+        "c": "EventSourceにcloseイベントはありません。",
+        "d": "open時はOPEN、再接続待ちはCONNECTINGです。"
+      },
+      "code": "(async () => {\n  const es = new EventSource('/api/sse');\n  let opens = 0;\n  await new Promise((resolve, reject) => {\n    es.onopen = () => {\n      console.log('open', ++opens);\n      if (opens === 2) { es.close(); resolve(); }\n    };\n    es.onerror = () => {\n      console.log('error', es.readyState);\n      if (es.readyState === EventSource.CLOSED) reject(new Error('unexpected close'));\n    };\n  });\n})();",
+      "context": "npm run fixtures で起動した http://127.0.0.1:4180/ のブラウザclassic scriptで独立実行します。/api/sse は3件の固定イベントを送って終了し、/api/json はapplication/jsonを返します。公開隔離エディターは通信不可です。",
+      "testId": "LAB-29"
+    },
+    {
+      "id": "QUIZ-29-q12",
+      "kind": "single",
+      "stem": "SSE応答が data: unfinished の1行だけで終わり、イベントを区切る空行がありません。このデータはどうなりますか。",
+      "scope": [
+        "2.6.3"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "html-sse"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "必ずmessageとして配信される。"
+        },
+        {
+          "id": "b",
+          "text": "最後の未完了イベントは破棄される。"
+        },
+        {
+          "id": "c",
+          "text": "自動でJSONとして解釈される。"
+        },
+        {
+          "id": "d",
+          "text": "イベント名がunfinishedになる。"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "イベント配信には空行による区切りが必要です。",
+        "b": "EOF時点で未完了のイベントは破棄されます。",
+        "c": "SSEのdataは文字列として扱います。",
+        "d": "イベント名はeventフィールドで指定します。"
+      }
+    },
+    {
+      "id": "QUIZ-29-q13",
+      "kind": "short",
+      "stem": "EventSourceで受信したMessageEventから、最後のイベントIDを取得するプロパティ名を答えてください。",
+      "scope": [
+        "2.6.3"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "html-sse"
+      ],
+      "acceptedAnswers": [
+        "lastEventId",
+        "event.lastEventId",
+        "e.lastEventId"
+      ],
+      "normalization": "trim",
+      "explanation": "MessageEvent.lastEventIdにイベントIDが保持されます。HTTP再接続要求のヘッダー名Last-Event-IDとは表記が異なります。"
+    },
+    {
+      "id": "QUIZ-29-q14",
+      "kind": "short",
+      "stem": "EventSourceの再接続時に最後のイベントIDを伝えるHTTP要求ヘッダー名を答えてください。",
+      "scope": [
+        "2.6.3"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "html-sse"
+      ],
+      "acceptedAnswers": [
+        "Last-Event-ID",
+        "last-event-id",
+        "Last-Event-Id"
+      ],
+      "normalization": "trim",
+      "explanation": "Last-Event-IDで直前のイベントIDをサーバーへ伝えます。HTTPフィールド名は大文字小文字を区別しません。"
+    }
+  ]
+}
