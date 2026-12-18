@@ -1,0 +1,568 @@
+{
+  "id": "REF-2.6.2",
+  "kind": "reference",
+  "title": "XMLHttpRequest",
+  "status": "verified",
+  "scope": [
+    "2.6.2"
+  ],
+  "prerequisites": [
+    "DAY-27"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "xhr-spec",
+      "title": "WHATWG XMLHttpRequest Standard",
+      "url": "https://xhr.spec.whatwg.org/",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "fetch-spec",
+      "title": "WHATWG Fetch Standard",
+      "url": "https://fetch.spec.whatwg.org/",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "http-cache",
+      "title": "RFC 9111 — HTTP Caching",
+      "url": "https://www.rfc-editor.org/rfc/rfc9111.html",
+      "checked": "2026-12-19"
+    }
+  ],
+  "sections": [
+    {
+      "id": "REF-2.6.2-s1",
+      "title": "HTTP要求の組立てと送信",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "XMLHttpRequest（XHR）はJavaScriptからHTTP要求を送り、ページ全体を再読み込みせずに応答を処理するAPIです。XML専用ではなく、テキスト、JSON、バイト列などを扱えます。HTTP要求にはメソッド・URL・ヘッダー・必要に応じた本文が含まれます。",
+          "scopeDetailIds": [
+            "2.6.2-request",
+            "2.6.2-response"
+          ],
+          "sourceIds": [
+            "xhr-spec"
+          ]
+        },
+        {
+          "type": "diagram",
+          "text": "new XMLHttpRequest()\n  → open（設定）\n  → setRequestHeader（必要に応じて）\n  → send（送信開始）\n  → 応答・イベント処理",
+          "alt": "openは設定、sendは実際の通信開始です。",
+          "scopeDetailIds": [
+            "2.6.2-request",
+            "2.6.2-events"
+          ],
+          "sourceIds": [
+            "xhr-spec"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "API",
+            "入力・戻り値と制約"
+          ],
+          "rows": [
+            [
+              "open(method, url, async = true)",
+              "要求を初期化。既定は非同期。戻り値undefined"
+            ],
+            [
+              "setRequestHeader(name, value)",
+              "open後・send前に指定。同名の値は結合される"
+            ],
+            [
+              "send(body)",
+              "要求開始。GET/HEADでは本文を無視。戻り値undefined"
+            ],
+            [
+              "abort()",
+              "進行中の通信を中断。サーバー処理の取り消しは保証しない"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.6.2-request"
+          ],
+          "sourceIds": [
+            "xhr-spec"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Cookieなど禁止要求ヘッダーは自由に指定できません。JSONをPOSTする場合はContent-TypeとJSON.stringifyした本文を対応させます。メインスレッドの同期XHRは操作を妨げるため避けます。",
+          "scopeDetailIds": [
+            "2.6.2-request"
+          ],
+          "sourceIds": [
+            "xhr-spec",
+            "fetch-spec"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "(async () => {\n  const xhr = new XMLHttpRequest();\n  console.log(xhr.readyState);\n  xhr.open('GET', '/api/json');\n  console.log(xhr.readyState);\n  xhr.setRequestHeader('X-Fixture', 'demo');\n  xhr.responseType = 'json';\n  const done = new Promise((resolve, reject) => {\n    xhr.onload = resolve;\n    xhr.onerror = reject;\n  });\n  xhr.send();\n  await done;\n  console.log(xhr.readyState, xhr.status);\n  console.log(xhr.response.message, xhr.response.value);\n  console.log(xhr.getResponseHeader('X-Fixture'));\n})();",
+          "context": "npm run fixtures で起動した http://127.0.0.1:4180/ のページで、ブラウザのclassic scriptとして独立に実行します。外部通信は行いません。非同期処理の完了を待ちます。公開サイトの隔離エディターでは通信できません。",
+          "labId": "LAB-27",
+          "scopeDetailIds": [
+            "2.6.2-request",
+            "2.6.2-state",
+            "2.6.2-response",
+            "2.6.2-events"
+          ],
+          "sourceIds": [
+            "xhr-spec"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "最初は0、open後は1、受信完了時は4 200です。responseTypeがjsonなのでresponseは解析された値です。最後のfixedは応答ヘッダーの値であり、要求ヘッダーとして送ったdemoではありません。",
+          "scopeDetailIds": [
+            "2.6.2-request",
+            "2.6.2-state",
+            "2.6.2-response"
+          ],
+          "sourceIds": [
+            "xhr-spec"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REF-2.6.2-s2",
+      "title": "readyStateとHTTPステータス",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "値",
+            "定数",
+            "意味"
+          ],
+          "rows": [
+            [
+              "0",
+              "UNSENT",
+              "未初期化"
+            ],
+            [
+              "1",
+              "OPENED",
+              "open済み"
+            ],
+            [
+              "2",
+              "HEADERS_RECEIVED",
+              "応答ヘッダー受信済み"
+            ],
+            [
+              "3",
+              "LOADING",
+              "本文受信中"
+            ],
+            [
+              "4",
+              "DONE",
+              "処理終了（成功とは限らない）"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.6.2-state"
+          ],
+          "sourceIds": [
+            "xhr-spec"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "onreadystatechangeは状態変化を観察します。LOADING中の通知回数は固定ではありません。statusはHTTPステータスの数値、statusTextは理由句の文字列で、HTTP/2などでは空文字になる場合があります。statusが0なら応答未受信やネットワークエラーなどを疑います。",
+          "scopeDetailIds": [
+            "2.6.2-state"
+          ],
+          "sourceIds": [
+            "xhr-spec"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "(async () => {\n  for (const url of ['/api/json', '/api/status/404']) {\n    const xhr = new XMLHttpRequest();\n    xhr.open('GET', url);\n    const done = new Promise(resolve => {\n      xhr.onload = () => resolve('load');\n      xhr.onerror = () => resolve('error');\n    });\n    xhr.send();\n    console.log(await done, xhr.readyState, xhr.status,\n                xhr.status >= 200 && xhr.status < 300);\n  }\n})();",
+          "context": "npm run fixtures で起動した http://127.0.0.1:4180/ のページで、ブラウザのclassic scriptとして独立に実行します。外部通信は行いません。非同期処理の完了を待ちます。公開サイトの隔離エディターでは通信できません。",
+          "labId": "LAB-27",
+          "scopeDetailIds": [
+            "2.6.2-state",
+            "2.6.2-events"
+          ],
+          "sourceIds": [
+            "xhr-spec"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "200でも404でもHTTP応答を受信できればloadが発生します。出力はload 4 200 true、load 4 404 falseです。loadだけで業務上の成功と判断せず、用途に応じてstatusを判定してください。",
+          "scopeDetailIds": [
+            "2.6.2-state",
+            "2.6.2-events"
+          ],
+          "sourceIds": [
+            "xhr-spec"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REF-2.6.2-s3",
+      "title": "responseTypeと応答ヘッダー",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "responseType",
+            "responseの内容"
+          ],
+          "rows": [
+            [
+              "空文字列 / text",
+              "文字列"
+            ],
+            [
+              "json",
+              "解析済みのJSON値。解析失敗時null"
+            ],
+            [
+              "arraybuffer",
+              "ArrayBuffer"
+            ],
+            [
+              "blob",
+              "Blob"
+            ],
+            [
+              "document",
+              "Document（取得条件によってnull）"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.6.2-response"
+          ],
+          "sourceIds": [
+            "xhr-spec"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "API",
+            "意味・注意"
+          ],
+          "rows": [
+            [
+              "responseText",
+              "空文字列またはtextのresponseTypeで利用。他はInvalidStateError"
+            ],
+            [
+              "responseXML",
+              "空文字列またはdocumentの場合に利用。条件によりnull"
+            ],
+            [
+              "getResponseHeader(name)",
+              "参照可能なヘッダー値。存在しない・非公開ならnull"
+            ],
+            [
+              "getAllResponseHeaders()",
+              "参照可能なヘッダー群の文字列"
+            ],
+            [
+              "overrideMimeType(mime)",
+              "本文を解釈するMIME型を上書き。LOADING/DONEで呼べない"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.6.2-response"
+          ],
+          "sourceIds": [
+            "xhr-spec"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "responseTypeはopenの後、send前に設定するのが安全です。overrideMimeTypeはサーバーのヘッダーを変更しません。Set-Cookieなど禁止応答ヘッダーは読めず、別オリジンではCORSにより公開ヘッダーも制限されます。",
+          "scopeDetailIds": [
+            "2.6.2-response"
+          ],
+          "sourceIds": [
+            "xhr-spec",
+            "fetch-spec"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "(async () => {\n  const xhr = new XMLHttpRequest();\n  xhr.open('GET', '/api/json');\n  xhr.responseType = 'arraybuffer';\n  const done = new Promise((resolve, reject) => {\n    xhr.onload = resolve;\n    xhr.onerror = reject;\n  });\n  xhr.send();\n  await done;\n  console.log(xhr.response instanceof ArrayBuffer);\n  console.log(JSON.parse(new TextDecoder().decode(xhr.response)).value);\n  try { console.log(xhr.responseText); }\n  catch (e) { console.log(e.name); }\n  console.log(xhr.getAllResponseHeaders().includes('x-fixture: fixed'));\n})();",
+          "context": "npm run fixtures で起動した http://127.0.0.1:4180/ のページで、ブラウザのclassic scriptとして独立に実行します。外部通信は行いません。非同期処理の完了を待ちます。公開サイトの隔離エディターでは通信できません。",
+          "labId": "LAB-27",
+          "scopeDetailIds": [
+            "2.6.2-response"
+          ],
+          "sourceIds": [
+            "xhr-spec"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "ArrayBufferが取得されtrue、JSONのvalueが42、responseText参照でInvalidStateError、応答ヘッダーの検査でtrueとなります。JSON取得が目的ならjson型が簡潔です。",
+          "scopeDetailIds": [
+            "2.6.2-response"
+          ],
+          "sourceIds": [
+            "xhr-spec"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REF-2.6.2-s4",
+      "title": "進捗・終了・中断・タイムアウト",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "XMLHttpRequestEventTarget由来のイベントはXHR本体で受信進捗、uploadで送信進捗を観察できます。ProgressEventのloadedは処理済み量、totalは全体量です。lengthComputableがtrueかつtotalが正のときだけ割合を計算します。",
+          "scopeDetailIds": [
+            "2.6.2-options",
+            "2.6.2-events"
+          ],
+          "sourceIds": [
+            "xhr-spec"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "ハンドラ",
+            "意味"
+          ],
+          "rows": [
+            [
+              "onloadstart",
+              "開始"
+            ],
+            [
+              "onprogress",
+              "進捗"
+            ],
+            [
+              "onload",
+              "通信として受信完了。HTTP成功とは別"
+            ],
+            [
+              "onerror",
+              "ネットワーク失敗等"
+            ],
+            [
+              "onabort",
+              "中断"
+            ],
+            [
+              "ontimeout",
+              "制限時間超過"
+            ],
+            [
+              "onloadend",
+              "成功・失敗・中断等の終了"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.6.2-events"
+          ],
+          "sourceIds": [
+            "xhr-spec"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "timeoutはミリ秒単位で0は既定の無制限です。非同期要求に制限時間を設定し、タイムアウト時はontimeoutを扱います。abortで中断した後にサーバー側の処理が戻るわけではありません。中断時はDONEを経由し、abortから戻る時点ではUNSENTになる場合があります。",
+          "scopeDetailIds": [
+            "2.6.2-request",
+            "2.6.2-options",
+            "2.6.2-events"
+          ],
+          "sourceIds": [
+            "xhr-spec"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "(async () => {\n  const xhr = new XMLHttpRequest();\n  xhr.open('GET', '/api/sse');\n  xhr.timeout = 2000;\n  const events = [];\n  xhr.onloadstart = () => events.push('loadstart');\n  xhr.onabort = () => events.push('abort');\n  xhr.onload = () => events.push('load');\n  xhr.ontimeout = () => events.push('timeout');\n  xhr.onloadend = () => events.push('loadend');\n  xhr.send();\n  xhr.abort();\n  console.log(events.join(','));\n  console.log(xhr.readyState, xhr.status);\n})();",
+          "context": "npm run fixtures で起動した http://127.0.0.1:4180/ のページで、ブラウザのclassic scriptとして独立に実行します。外部通信は行いません。非同期処理の完了を待ちます。公開サイトの隔離エディターでは通信できません。",
+          "labId": "LAB-27",
+          "scopeDetailIds": [
+            "2.6.2-request",
+            "2.6.2-options",
+            "2.6.2-events",
+            "2.6.2-state"
+          ],
+          "sourceIds": [
+            "xhr-spec"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "送信直後に中断する例はloadstart,abort,loadend、0 0となります。ネットワーク条件によって進捗回数や時間は変動するため固定の回数を前提にしません。",
+          "scopeDetailIds": [
+            "2.6.2-state",
+            "2.6.2-options",
+            "2.6.2-events"
+          ],
+          "sourceIds": [
+            "xhr-spec"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REF-2.6.2-s5",
+      "title": "別オリジン通信と資格情報",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "オリジンは原則スキーム・ホスト・ポートの組です。別オリジンの応答をJavaScriptで読むにはCORS（Cross-Origin Resource Sharing）の許可条件を満たす必要があります。withCredentials=trueは別オリジンの要求で資格情報を含める指定ですが、Cookie方針とサーバー側の許可が必要です。資格情報付きの応答ではAccess-Control-Allow-Originに*は使えません。",
+          "scopeDetailIds": [
+            "2.6.2-request",
+            "2.6.2-options"
+          ],
+          "sourceIds": [
+            "xhr-spec",
+            "fetch-spec"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "独自ヘッダーやuploadのイベントリスナー登録により、ブラウザが事前確認（プリフライト）を行う場合があります。CORSは応答の読み取り制約であり、サーバーの認可やCSRF対策の代替ではありません。",
+          "scopeDetailIds": [
+            "2.6.2-request",
+            "2.6.2-options"
+          ],
+          "sourceIds": [
+            "xhr-spec",
+            "fetch-spec"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "(async () => {\n  const peer = document.querySelector('meta[name=\"peer\"]').content;\n  for (const path of ['/api/cors/allow', '/api/cors/deny']) {\n    const xhr = new XMLHttpRequest();\n    xhr.open('GET', peer + path);\n    const done = new Promise(resolve => {\n      xhr.onload = () => resolve('load');\n      xhr.onerror = () => resolve('error');\n    });\n    xhr.send();\n    console.log(await done, xhr.status, xhr.getResponseHeader('X-Fixture'));\n  }\n})();",
+          "context": "npm run fixtures で起動した http://127.0.0.1:4180/ のページで、ブラウザのclassic scriptとして独立に実行します。外部通信は行いません。非同期処理の完了を待ちます。公開サイトの隔離エディターでは通信できません。",
+          "labId": "LAB-27",
+          "scopeDetailIds": [
+            "2.6.2-options",
+            "2.6.2-response",
+            "2.6.2-events"
+          ],
+          "sourceIds": [
+            "xhr-spec",
+            "fetch-spec"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "許可側はload 200 fixed、拒否側はerror 0 nullとなります。CORS拒否はHTTP 404のloadとは異なります。サーバー側が要求を受け取った可能性は残ります。",
+          "scopeDetailIds": [
+            "2.6.2-state",
+            "2.6.2-response",
+            "2.6.2-events"
+          ],
+          "sourceIds": [
+            "xhr-spec",
+            "fetch-spec"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REF-2.6.2-s6",
+      "title": "HTTP cacheとFetchの補足",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "指定",
+            "意味"
+          ],
+          "rows": [
+            [
+              "Cache-Control: no-store",
+              "対象応答の保存を禁止する指示"
+            ],
+            [
+              "Cache-Control: no-cache",
+              "保存を禁止せず、再利用前の検証を要求"
+            ],
+            [
+              "URLへ異なるクエリを追加",
+              "別URLとしてキャッシュ再利用を避ける場合があるが保存禁止ではない"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.6.2-cache"
+          ],
+          "sourceIds": [
+            "http-cache"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "HTTP cacheを制御する場合はサーバーの応答ヘッダーを適切に設計します。XHRでCache-Control要求ヘッダーを追加する場合はCORSプリフライトにも注意してください。",
+          "scopeDetailIds": [
+            "2.6.2-request",
+            "2.6.2-cache"
+          ],
+          "sourceIds": [
+            "http-cache",
+            "fetch-spec"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "(async () => {\n  const response = await fetch('/api/status/404', {cache: 'no-store'});\n  console.log(response.status, response.ok);\n  console.log((await response.json()).message);\n})();",
+          "context": "npm run fixtures で起動した http://127.0.0.1:4180/ のページで、ブラウザのclassic scriptとして独立に実行します。外部通信は行いません。非同期処理の完了を待ちます。公開サイトの隔離エディターでは通信できません。",
+          "labId": "LAB-27",
+          "scopeDetailIds": [
+            "2.6.2-state",
+            "2.6.2-cache"
+          ],
+          "sourceIds": [
+            "fetch-spec",
+            "http-cache"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Fetchは補足です。404の応答を受信した場合も通常Promiseは拒否されず、statusやokを確認します。例の出力は404 false、fixture errorです。通信失敗では拒否され、中断はAbortControllerを使います。試験の中心はXHRの状態・イベント・応答処理です。",
+          "scopeDetailIds": [
+            "2.6.2-state",
+            "2.6.2-events",
+            "2.6.2-cache"
+          ],
+          "sourceIds": [
+            "fetch-spec",
+            "official-v25"
+          ]
+        },
+        {
+          "type": "labLink",
+          "labId": "LAB-27",
+          "text": "HTTP応答・状態・中断・CORSをローカル通信実験で確認する"
+        }
+      ]
+    }
+  ]
+}
