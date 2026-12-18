@@ -35,6 +35,96 @@
       "title": "W3C Selectors Level 4",
       "url": "https://www.w3.org/TR/selectors-4/",
       "checked": "2026-12-18"
+    },
+    {
+      "id": "ecma",
+      "title": "ECMA-262 ECMAScript Language: Expressions",
+      "url": "https://tc39.es/ecma262/multipage/ecmascript-language-expressions.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "event-loop",
+      "title": "WHATWG HTML: Web application APIs / Event loops",
+      "url": "https://html.spec.whatwg.org/multipage/webappapis.html#event-loops",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "canvas",
+      "title": "WHATWG HTML: Canvas",
+      "url": "https://html.spec.whatwg.org/multipage/canvas.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "svg",
+      "title": "W3C SVG 2",
+      "url": "https://www.w3.org/TR/SVG2/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "media",
+      "title": "WHATWG HTML: Media elements",
+      "url": "https://html.spec.whatwg.org/multipage/media.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "storage",
+      "title": "WHATWG HTML: Web storage",
+      "url": "https://html.spec.whatwg.org/multipage/webstorage.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "idb",
+      "title": "W3C Indexed Database API",
+      "url": "https://w3c.github.io/IndexedDB/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "ws",
+      "title": "WHATWG WebSockets",
+      "url": "https://websockets.spec.whatwg.org/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "xhr",
+      "title": "WHATWG XMLHttpRequest",
+      "url": "https://xhr.spec.whatwg.org/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "sse",
+      "title": "WHATWG HTML: Server-sent events",
+      "url": "https://html.spec.whatwg.org/multipage/server-sent-events.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "geo",
+      "title": "W3C Geolocation",
+      "url": "https://www.w3.org/TR/geolocation/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "workers",
+      "title": "WHATWG HTML: Web workers",
+      "url": "https://html.spec.whatwg.org/multipage/workers.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "visibility",
+      "title": "WHATWG HTML: Page visibility",
+      "url": "https://html.spec.whatwg.org/multipage/interaction.html#page-visibility",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "origin",
+      "title": "WHATWG URL: Origin",
+      "url": "https://url.spec.whatwg.org/#origin",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "fetch",
+      "title": "WHATWG Fetch",
+      "url": "https://fetch.spec.whatwg.org/",
+      "checked": "2026-12-18"
     }
   ],
   "sections": [
@@ -81,7 +171,8 @@
           "sourceIds": [
             "official",
             "dom",
-            "selectors"
+            "selectors",
+            "ecma"
           ]
         },
         {
@@ -107,8 +198,8 @@
         },
         {
           "type": "diagram",
-          "text": "HTMLの入力 → トークン化 → ツリー構築 → Document\n                                     └ html\n                                       ├ head\n                                       └ body\n                                         └ p#message\n                                           └ Text: Hello",
-          "alt": "HTML解析でDocument、html、head、body、p、テキストのノードが構築されます。",
+          "text": "HTMLの入力 → トークン化 → ツリー構築 → Document\n                                     └ html\n                                       ├ head\n                                       └ body\n                                         └ p#message\n                                           └ Text: Hello\n（script、title、metaなどは省略）",
+          "alt": "HTML解析でDocument、html、head、body、p、テキストのノードが構築されます。 図は説明に必要な主要ノードのみを示します。",
           "sourceIds": [
             "html-parsing",
             "dom"
@@ -420,7 +511,23 @@
             ]
           ],
           "sourceIds": [
-            "official"
+            "official",
+            "ecma",
+            "event-loop",
+            "dom",
+            "canvas",
+            "svg",
+            "media",
+            "storage",
+            "idb",
+            "ws",
+            "xhr",
+            "sse",
+            "geo",
+            "workers",
+            "visibility",
+            "origin",
+            "fetch"
           ]
         },
         {
