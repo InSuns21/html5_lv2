@@ -1,4 +1,5 @@
 import {node} from '../render.js';
+import {codeElement} from '../syntax.js';
 // Public presentation only. No execution, editor, iframe, or runner imports.
 const labels={html:'HTML',css:'CSS',js:'JavaScript'};
 export function renderLab(doc,sourceData){
@@ -13,7 +14,7 @@ export function renderLab(doc,sourceData){
   let displayed=false;
   if(['worker','iframe'].includes(example.mode)&&raw&&typeof raw==='object'){
    for(const key of Object.keys(labels))if(Object.hasOwn(raw,key)&&typeof raw[key]==='string'){
-    const pre=node('pre');pre.append(node('code',raw[key]));section.append(node('h3',labels[key]),pre);displayed=true;
+    const pre=node('pre');pre.append(codeElement(raw[key],key));section.append(node('h3',labels[key]),pre);displayed=true;
    }
   }
   if(!displayed){

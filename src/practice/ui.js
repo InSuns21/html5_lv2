@@ -1,4 +1,5 @@
 import {node,link,renderSources} from '../render.js';
+import {codeElement,inferQuestionLanguage} from '../syntax.js';
 import {normalizationLabels,hasAnswer,gradeQuestion,gradePractice,remainingSeconds,formatSeconds,practiceEvents} from './model.js';
 import {findRecord,latest} from '../progress/model.js';
 const button=(label,fn)=>{const b=node('button',label,{type:'button'});b.addEventListener('click',fn);return b;};
@@ -9,7 +10,7 @@ function save(store,events,message){
 function questionSection(q,index){
  const section=node('section',null,{id:q.id,class:'practice-question'});
  section.append(node('h2','第'+(index+1)+'問',{tabindex:'-1'}),node('p',q.stem),node('p','公式範囲: '+q.scope.join(' / '),{class:'meta'}));
- if(q.code!==undefined){const pre=node('pre',null,{tabindex:'0','aria-label':'問題のコード'});pre.append(node('code',q.code));section.append(node('p',q.context,{class:'meta'}),pre);}
+ if(q.code!==undefined){const pre=node('pre',null,{tabindex:'0','aria-label':'問題のコード'});pre.append(codeElement(q.code,inferQuestionLanguage(q.code,q.context)));section.append(node('p',q.context,{class:'meta'}),pre);}
  return section;
 }
 function answerInput(q,value,onChange){

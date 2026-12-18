@@ -3,6 +3,8 @@
   --bg:#fff; --fg:#202a36; --muted:#526171; --link:#1b5883;
   --surface:#f3f6f9; --line:#d4dbe2; --code:#eef2f6; --focus:#a54d00;
   --accent:#1b5883; --accent-text:#fff;
+  --syntax-keyword:#7c277a; --syntax-function:#005a9c; --syntax-string:#176443; --syntax-number:#8b4000;
+  --syntax-comment:#596677; --syntax-tag:#a22638; --syntax-attribute:#5946a7; --syntax-operator:#465365;
   font-family:"BIZ UDPGothic","BIZ UDPゴシック","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
   line-height:1.75;
 }
@@ -11,6 +13,8 @@
   --bg:#141e29; --fg:#e6edf5; --muted:#b4c2d0; --link:#98cdf5;
   --surface:#202d3b; --line:#46576a; --code:#1c2a38; --focus:#ffbf69;
   --accent:#98cdf5; --accent-text:#142232;
+  --syntax-keyword:#e4a6ed; --syntax-function:#93c9ff; --syntax-string:#a5d6a7; --syntax-number:#ffbf80;
+  --syntax-comment:#a8b7c7; --syntax-tag:#ff9ea7; --syntax-attribute:#c2b6ff; --syntax-operator:#c1cedb;
 }
 @media(prefers-color-scheme:dark) {
   :root:not([data-theme]) {
@@ -18,6 +22,8 @@
     --bg:#141e29; --fg:#e6edf5; --muted:#b4c2d0; --link:#98cdf5;
     --surface:#202d3b; --line:#46576a; --code:#1c2a38; --focus:#ffbf69;
     --accent:#98cdf5; --accent-text:#142232;
+  --syntax-keyword:#e4a6ed; --syntax-function:#93c9ff; --syntax-string:#a5d6a7; --syntax-number:#ffbf80;
+  --syntax-comment:#a8b7c7; --syntax-tag:#ff9ea7; --syntax-attribute:#c2b6ff; --syntax-operator:#c1cedb;
   }
 }
 * {box-sizing:border-box}
@@ -123,3 +129,14 @@ button:disabled{opacity:.6;cursor:not-allowed}
 .mock-clock{font-variant-numeric:tabular-nums;font-weight:700}
 .cheat-tools select{background:var(--bg);border:1px solid var(--line);border-radius:4px;min-height:44px;padding:.4rem}
 @media print{.cheat-tools,.mock-nav,.practice-question button{display:none!important}.cloze summary{min-height:0}.cloze{break-inside:avoid}}
+
+/* Syntax colors apply only to source code, never diagrams or console output. */
+.syntax-code .tok-comment,.syntax-code .tok-prolog,.syntax-code .tok-doctype,.syntax-code .tok-cdata {color:var(--syntax-comment)}
+.syntax-code .tok-tag,.syntax-code .tok-selector,.syntax-code .tok-deleted {color:var(--syntax-tag)}
+.syntax-code .tok-attr-name,.syntax-code .tok-class-name,.syntax-code .tok-constant,.syntax-code .tok-symbol {color:var(--syntax-attribute)}
+.syntax-code .tok-keyword,.syntax-code .tok-atrule {color:var(--syntax-keyword);font-weight:600}
+.syntax-code .tok-function,.syntax-code .tok-property,.syntax-code .tok-builtin {color:var(--syntax-function)}
+.syntax-code .tok-string,.syntax-code .tok-attr-value,.syntax-code .tok-char,.syntax-code .tok-regex,.syntax-code .tok-inserted {color:var(--syntax-string)}
+.syntax-code .tok-number,.syntax-code .tok-boolean {color:var(--syntax-number)}
+.syntax-code .tok-operator,.syntax-code .tok-punctuation,.syntax-code .tok-entity,.syntax-code .tok-url {color:var(--syntax-operator)}
+.syntax-code .tok-interpolation,.syntax-code .tok-language-javascript,.syntax-code .tok-language-css {color:var(--fg)}

@@ -48,7 +48,9 @@ for(const [id,doc] of verified){
  await writeFile(resolve(out,'data/lab-sources',id+'.json'),JSON.stringify({id,examples})+'\n');
 }
 // Explicit preview allowlist. Repository metadata is not copied.
-for(const file of ['index.html','styles.css','app.js','model.js','render.js'])await copyFile(resolve(root,'src',file),resolve(out,file));
+for(const file of ['index.html','styles.css','app.js','model.js','render.js','syntax.js'])await copyFile(resolve(root,'src',file),resolve(out,file));
+await copyFile(resolve(root,'node_modules/prismjs/prism.js'),resolve(out,'prism.js'));
+await copyFile(resolve(root,'node_modules/prismjs/LICENSE'),resolve(out,'prism-license.txt'));
 for(const file of ['model.js','sandbox.js','ui.js','read-only.js'])await copyFile(resolve(root,'src/playground',file),resolve(out,'playground',file));
 for(const file of ['model.js','ui.js'])await copyFile(resolve(root,'src/progress',file),resolve(out,'progress',file));
 for(const file of ['model.js','ui.js'])await copyFile(resolve(root,'src/practice',file),resolve(out,'practice',file));
