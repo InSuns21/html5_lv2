@@ -1,0 +1,612 @@
+{
+  "id": "QUIZ-24",
+  "kind": "quiz",
+  "title": "IndexedDB",
+  "status": "verified",
+  "scope": [
+    "2.5.2"
+  ],
+  "prerequisites": [
+    "DAY-24"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "idb-spec",
+      "title": "W3C — Indexed Database API",
+      "url": "https://w3c.github.io/IndexedDB/",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "idb-guide",
+      "title": "MDN — Using IndexedDB",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API/Using_IndexedDB",
+      "checked": "2026-12-18"
+    }
+  ],
+  "questions": [
+    {
+      "id": "QUIZ-24-q01",
+      "kind": "multiple",
+      "stem": "IndexedDBとWeb Storageについて正しいものをすべて選んでください。",
+      "scope": [
+        "2.5.2"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "idb-spec",
+        "idb-guide"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "IndexedDBは構造化クローン可能なオブジェクトを保存できる。"
+        },
+        {
+          "id": "b",
+          "text": "Web StorageのsetItemは非同期要求を返す。"
+        },
+        {
+          "id": "c",
+          "text": "IndexedDBは複数の更新をトランザクションにまとめられる。"
+        },
+        {
+          "id": "d",
+          "text": "IndexedDBに保存したデータは自動的にサーバーに送信される。"
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "rationales": {
+        "a": "オブジェクトを文字列へ変換せず保存できます。",
+        "b": "setItemは同期APIです。",
+        "c": "トランザクションで更新をまとめ、失敗時に取り消せます。",
+        "d": "ブラウザ内の保存機能で、サーバー同期は別途実装します。"
+      }
+    },
+    {
+      "id": "QUIZ-24-q02",
+      "kind": "single",
+      "stem": "indexedDB.open('sample', 2)の戻り値として正しいものはどれですか。",
+      "scope": [
+        "2.5.2"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "idb-spec",
+        "idb-guide"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "IDBDatabase"
+        },
+        {
+          "id": "b",
+          "text": "IDBOpenDBRequest"
+        },
+        {
+          "id": "c",
+          "text": "IDBObjectStore"
+        },
+        {
+          "id": "d",
+          "text": "Promise<IDBDatabase>"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "接続は要求成功時のresultから取得します。",
+        "b": "openはDBを開く非同期要求を返します。",
+        "c": "ストアは接続からトランザクションを通して取得します。",
+        "d": "標準APIはPromiseではなくイベント型の要求を返します。"
+      }
+    },
+    {
+      "id": "QUIZ-24-q03",
+      "kind": "code",
+      "stem": "初めてDBを作成したときの出力を選んでください。",
+      "scope": [
+        "2.5.2"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "idb-spec",
+        "idb-guide"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "done → 1 1"
+        },
+        {
+          "id": "b",
+          "text": "pending → 0 3"
+        },
+        {
+          "id": "c",
+          "text": "pending → 3 3"
+        },
+        {
+          "id": "d",
+          "text": "done → 0 3"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "呼出し直後はpendingで、未作成DBの旧版は0です。",
+        "b": "要求直後はpending、初回の版変更は0から3です。",
+        "c": "未作成DBの旧版は3ではありません。",
+        "d": "openは非同期で呼出し直後はpendingです。"
+      },
+      "code": "(async () => {\n  const name = 'quiz24-' + crypto.randomUUID();\n  const req = q => new Promise((resolve, reject) => {\n    q.onsuccess = () => resolve(q.result);\n    q.onerror = () => reject(q.error);\n  });\n  let db;\n  try {\n    const q = indexedDB.open(name, 3);\n    console.log(q.readyState);\n    q.onupgradeneeded = e => {\n      console.log(e.oldVersion, e.newVersion);\n      q.result.createObjectStore('items');\n    };\n    db = await req(q);\n  } finally {\n    db?.close();\n    await req(indexedDB.deleteDatabase(name));\n  }\n})();",
+      "context": "専用ローカルHTTPオリジンのclassic script。実験DBは新規ランダム名で作成・削除し、非同期処理の完了まで待ちます。",
+      "testId": "LAB-24"
+    },
+    {
+      "id": "QUIZ-24-q04",
+      "kind": "multiple",
+      "stem": "IDBRequestについて正しい説明をすべて選んでください。",
+      "scope": [
+        "2.5.2"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "idb-spec",
+        "idb-guide"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "readyStateはpendingまたはdoneである。"
+        },
+        {
+          "id": "b",
+          "text": "pending中にresultを読むと必ずundefinedになる。"
+        },
+        {
+          "id": "c",
+          "text": "errorは失敗時にDOMExceptionを返す。"
+        },
+        {
+          "id": "d",
+          "text": "sourceは常にIDBDatabaseである。"
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "rationales": {
+        "a": "要求の状態はこの2値です。",
+        "b": "pending中のresult取得はInvalidStateErrorです。",
+        "c": "完了した失敗要求のerrorに詳細が入ります。",
+        "d": "ストアやインデックス等が要求元となり、openではnullです。"
+      }
+    },
+    {
+      "id": "QUIZ-24-q05",
+      "kind": "single",
+      "stem": "DBのオブジェクトストアを新規作成・削除できるトランザクションはどれですか。",
+      "scope": [
+        "2.5.2"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "idb-spec",
+        "idb-guide"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "readonly"
+        },
+        {
+          "id": "b",
+          "text": "readwrite"
+        },
+        {
+          "id": "c",
+          "text": "versionchange"
+        },
+        {
+          "id": "d",
+          "text": "どのモードでも可能"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "読み取り専用では構造を変更できません。",
+        "b": "レコード変更用で構造変更はできません。",
+        "c": "新規作成・版変更時のトランザクションで構造を変更できます。",
+        "d": "構造変更は版変更時に限られます。"
+      }
+    },
+    {
+      "id": "QUIZ-24-q06",
+      "kind": "code",
+      "stem": "keyPathがidのストアで次の処理をした後の出力を選んでください。",
+      "scope": [
+        "2.5.2"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "idb-spec",
+        "idb-guide"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "1 → A"
+        },
+        {
+          "id": "b",
+          "text": "2 → B"
+        },
+        {
+          "id": "c",
+          "text": "1 → B"
+        },
+        {
+          "id": "d",
+          "text": "undefined → B"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "putで同じキーの値はBへ置き換わります。",
+        "b": "addのresultはキー1で、レコード数ではありません。",
+        "c": "addはキー1を返し、putが同じキーを更新します。",
+        "d": "addの成功結果は保存キーです。"
+      },
+      "code": "(async () => {\n  const name = 'quiz24-' + crypto.randomUUID();\n  const req = q => new Promise((resolve, reject) => {\n    q.onsuccess = () => resolve(q.result);\n    q.onerror = () => reject(q.error);\n  });\n  let db;\n  try {\n    const open = indexedDB.open(name, 1);\n    open.onupgradeneeded = () => {\n      open.result.createObjectStore('items', {keyPath: 'id'});\n    };\n    db = await req(open);\n    const tx = db.transaction('items', 'readwrite');\n    const done = new Promise((resolve, reject) => {\n      tx.oncomplete = resolve;\n      tx.onabort = () => reject(tx.error);\n    });\n    const store = tx.objectStore('items');\n    const a = store.add({id: 1, value: 'A'});\n    a.onsuccess = () => console.log(a.result);\n    store.put({id: 1, value: 'B'});\n    const g = store.get(1);\n    g.onsuccess = () => console.log(g.result.value);\n    await done;\n  } finally {\n    db?.close();\n    await req(indexedDB.deleteDatabase(name));\n  }\n})();",
+      "context": "専用ローカルHTTPオリジンのclassic script。実験DBは新規ランダム名で作成・削除し、非同期処理の完了まで待ちます。",
+      "testId": "LAB-24"
+    },
+    {
+      "id": "QUIZ-24-q07",
+      "kind": "code",
+      "stem": "次のトランザクションで起きる例外と取得結果を選んでください。",
+      "scope": [
+        "2.5.2"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "idb-spec",
+        "idb-guide"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "DataError → null"
+        },
+        {
+          "id": "b",
+          "text": "ReadOnlyError → undefined"
+        },
+        {
+          "id": "c",
+          "text": "ConstraintError → null"
+        },
+        {
+          "id": "d",
+          "text": "InvalidStateError → undefined"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "キーは妥当ですが書込みモードが不適切です。",
+        "b": "既定のreadonlyではputがReadOnlyErrorを投げ、空のストアのgetはundefinedです。",
+        "c": "重複キーはありません。",
+        "d": "トランザクションは有効ですがreadonlyです。"
+      },
+      "code": "(async () => {\n  const name = 'quiz24-' + crypto.randomUUID();\n  const req = q => new Promise((resolve, reject) => {\n    q.onsuccess = () => resolve(q.result);\n    q.onerror = () => reject(q.error);\n  });\n  let db;\n  try {\n    const open = indexedDB.open(name, 1);\n    open.onupgradeneeded = () => {\n      open.result.createObjectStore('items', {keyPath: 'id'});\n    };\n    db = await req(open);\n    const tx = db.transaction('items');\n    const done = new Promise((resolve, reject) => {\n      tx.oncomplete = resolve;\n      tx.onabort = () => reject(tx.error);\n    });\n    const store = tx.objectStore('items');\n    try { store.put({id: 4}); }\n    catch (e) { console.log(e.name); }\n    const g = store.get(4);\n    g.onsuccess = () => console.log(g.result);\n    await done;\n  } finally {\n    db?.close();\n    await req(indexedDB.deleteDatabase(name));\n  }\n})();",
+      "context": "専用ローカルHTTPオリジンのclassic script。実験DBは新規ランダム名で作成・削除し、非同期処理の完了まで待ちます。",
+      "testId": "LAB-24"
+    },
+    {
+      "id": "QUIZ-24-q08",
+      "kind": "single",
+      "stem": "要求が成功したこととトランザクションが確定したことの関係として適切なものを選んでください。",
+      "scope": [
+        "2.5.2"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "idb-spec",
+        "idb-guide"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "1つのaddのsuccess時点で全更新の確定が保証される。"
+        },
+        {
+          "id": "b",
+          "text": "transactionのcompleteは要求のsuccessより必ず先に起こる。"
+        },
+        {
+          "id": "c",
+          "text": "要求のsuccess後に別の要求の失敗で全体がabortする場合がある。"
+        },
+        {
+          "id": "d",
+          "text": "トランザクションのabortは既に成功した要求の変更を取り消さない。"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "後続要求やコミットの失敗があり得ます。",
+        "b": "個々の要求の処理後にトランザクションの完了を通知します。",
+        "c": "1件の成功はトランザクション全体の成功とは異なります。",
+        "d": "原子性により同じトランザクション内の変更を取り消します。"
+      }
+    },
+    {
+      "id": "QUIZ-24-q09",
+      "kind": "code",
+      "stem": "次のコードで最初の追加後に同じキーをaddします。既定のエラー処理を変更していない場合の出力を選んでください。",
+      "scope": [
+        "2.5.2"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "idb-spec",
+        "idb-guide"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "ConstraintError → true"
+        },
+        {
+          "id": "b",
+          "text": "ConstraintError → false"
+        },
+        {
+          "id": "c",
+          "text": "ReadOnlyError → false"
+        },
+        {
+          "id": "d",
+          "text": "DataError → true"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "重複キーの要求エラーでabortし、最初の追加も取り消されます。",
+        "b": "エラーが既定動作でabortを起こすためレコードは残りません。",
+        "c": "readwriteであり書込み権限はあります。",
+        "d": "キーは妥当で、問題は既存キーとの重複です。"
+      },
+      "code": "(async () => {\n  const name = 'quiz24-' + crypto.randomUUID();\n  const req = q => new Promise((resolve, reject) => {\n    q.onsuccess = () => resolve(q.result);\n    q.onerror = () => reject(q.error);\n  });\n  let db;\n  try {\n    const open = indexedDB.open(name, 1);\n    open.onupgradeneeded = () => {\n      open.result.createObjectStore('items', {keyPath: 'id'});\n    };\n    db = await req(open);\n    const tx = db.transaction('items','readwrite');\n    const ended = new Promise(resolve => {\n      tx.onabort = resolve;\n      tx.oncomplete = resolve;\n    });\n    const store = tx.objectStore('items');\n    store.add({id: 1});\n    store.add({id: 1}).onerror = e => {\n      console.log(e.target.error.name);\n    };\n    await ended;\n    const read = db.transaction('items');\n    const g = await req(read.objectStore('items').get(1));\n    console.log(g === undefined);\n  } finally {\n    db?.close();\n    await req(indexedDB.deleteDatabase(name));\n  }\n})();",
+      "context": "専用ローカルHTTPオリジンのclassic script。実験DBは新規ランダム名で作成・削除し、非同期処理の完了まで待ちます。",
+      "testId": "LAB-24"
+    },
+    {
+      "id": "QUIZ-24-q10",
+      "kind": "single",
+      "stem": "版2のDBに対してversionを1に指定してopenした場合、どうなりますか。",
+      "scope": [
+        "2.5.2"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "idb-spec",
+        "idb-guide"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "DBが版1へダウングレードされる。"
+        },
+        {
+          "id": "b",
+          "text": "VersionErrorで要求が失敗する。"
+        },
+        {
+          "id": "c",
+          "text": "版1の別DBが同じ名前で作成される。"
+        },
+        {
+          "id": "d",
+          "text": "常にupgradeneededが起きる。"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "版を下げるopenはできません。",
+        "b": "現在の版より低い版の指定はVersionErrorです。",
+        "c": "同一保存範囲・同一名のDBに対する要求です。",
+        "d": "upgradeneededは新規または版を上げる場合です。"
+      }
+    },
+    {
+      "id": "QUIZ-24-q11",
+      "kind": "multiple",
+      "stem": "DBの接続・版変更・削除について正しいものをすべて選んでください。",
+      "scope": [
+        "2.5.2"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "idb-spec",
+        "idb-guide"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "close()は接続を閉じるがDB自体は削除しない。"
+        },
+        {
+          "id": "b",
+          "text": "既存接続が閉じないと版変更要求がblockedになる場合がある。"
+        },
+        {
+          "id": "c",
+          "text": "deleteDatabase()は指定したDBを削除する非同期要求を返す。"
+        },
+        {
+          "id": "d",
+          "text": "createObjectStore()はいつでも接続さえあれば呼び出せる。"
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "c"
+      ],
+      "rationales": {
+        "a": "接続と永続データは別のものです。",
+        "b": "版変更には他の接続の終了が必要です。",
+        "c": "削除は非同期に処理され、接続によって待機することもあります。",
+        "d": "versionchangeトランザクション内だけで構造を変更できます。"
+      }
+    },
+    {
+      "id": "QUIZ-24-q12",
+      "kind": "multiple",
+      "stem": "IDBDatabaseのプロパティと役割の正しい組合せをすべて選んでください。",
+      "scope": [
+        "2.5.2"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "idb-spec",
+        "idb-guide"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "name：DB名"
+        },
+        {
+          "id": "b",
+          "text": "version：現在の版"
+        },
+        {
+          "id": "c",
+          "text": "objectStoreNames：ストア名一覧"
+        },
+        {
+          "id": "d",
+          "text": "result：最後に取得したレコード"
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "c"
+      ],
+      "rationales": {
+        "a": "nameで接続先の名前を取得できます。",
+        "b": "versionで版番号を取得します。",
+        "c": "objectStoreNamesはDOMStringListでストア名を表します。",
+        "d": "resultはIDBRequestの属性で、接続の最後のレコードではありません。"
+      }
+    },
+    {
+      "id": "QUIZ-24-q13",
+      "kind": "code",
+      "stem": "次のコードの出力を選んでください。",
+      "scope": [
+        "2.5.2"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "idb-spec",
+        "idb-guide"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "true true"
+        },
+        {
+          "id": "b",
+          "text": "false true"
+        },
+        {
+          "id": "c",
+          "text": "true false"
+        },
+        {
+          "id": "d",
+          "text": "false false"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "getの要求元はstoreで、所属トランザクションはtxです。",
+        "b": "sourceはこの要求を発行したIDBObjectStoreです。",
+        "c": "transactionは要求が属するトランザクションです。",
+        "d": "両方とも同じオブジェクトを参照します。"
+      },
+      "code": "(async () => {\n  const name = 'quiz24-' + crypto.randomUUID();\n  const req = q => new Promise((resolve, reject) => {\n    q.onsuccess = () => resolve(q.result);\n    q.onerror = () => reject(q.error);\n  });\n  let db;\n  try {\n    const open = indexedDB.open(name, 1);\n    open.onupgradeneeded = () => {\n      open.result.createObjectStore('items', {keyPath: 'id'});\n    };\n    db = await req(open);\n    const tx = db.transaction('items');\n    const done = new Promise((resolve, reject) => {\n      tx.oncomplete = resolve;\n      tx.onabort = () => reject(tx.error);\n    });\n    const store = tx.objectStore('items');\n    const q = store.get(7);\n    console.log(q.source === store, q.transaction === tx);\n    await done;\n  } finally {\n    db?.close();\n    await req(indexedDB.deleteDatabase(name));\n  }\n})();",
+      "context": "専用ローカルHTTPオリジンのclassic script。実験DBは新規ランダム名で作成・削除し、非同期処理の完了まで待ちます。",
+      "testId": "LAB-24"
+    },
+    {
+      "id": "QUIZ-24-q14",
+      "kind": "short",
+      "stem": "IDBFactoryで指定名のデータベース全体の削除を要求するメソッド名を答えてください。",
+      "scope": [
+        "2.5.2"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "idb-spec",
+        "idb-guide"
+      ],
+      "acceptedAnswers": [
+        "deleteDatabase",
+        "deleteDatabase()"
+      ],
+      "normalization": "trim",
+      "explanation": "deleteDatabase()は削除要求を返します。close()は接続を閉じるだけです。"
+    },
+    {
+      "id": "QUIZ-24-q15",
+      "kind": "short",
+      "stem": "新規DB作成や上位版への更新時にIDBOpenDBRequestで発生するイベント名（onを付けない形式）を答えてください。",
+      "scope": [
+        "2.5.2"
+      ],
+      "sourceIds": [
+        "official-v25",
+        "idb-spec",
+        "idb-guide"
+      ],
+      "acceptedAnswers": [
+        "upgradeneeded"
+      ],
+      "normalization": "trim",
+      "explanation": "upgradeneeded内でストアの構造変更を行います。successは接続要求が成功したことを示します。"
+    }
+  ]
+}
