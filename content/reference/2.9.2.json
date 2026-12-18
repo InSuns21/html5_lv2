@@ -1,0 +1,385 @@
+{
+  "id": "REF-2.9.2",
+  "kind": "reference",
+  "title": "TLS・安全なコンテキスト",
+  "status": "verified",
+  "scope": [
+    "2.9.2"
+  ],
+  "prerequisites": [
+    "DAY-35"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "tls",
+      "title": "IETF RFC 9846 — TLS 1.3",
+      "url": "https://www.rfc-editor.org/info/rfc9846/",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "mixed",
+      "title": "W3C Mixed Content — Editor's Draft",
+      "url": "https://w3c.github.io/webappsec-mixed-content/",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "secure",
+      "title": "W3C Secure Contexts — Editor's Draft",
+      "url": "https://w3c.github.io/webappsec-secure-contexts/",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "crypto",
+      "title": "W3C Web Cryptography API Level 2 — Editor's Draft",
+      "url": "https://w3c.github.io/webcrypto/",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "geo",
+      "title": "W3C Geolocation",
+      "url": "https://www.w3.org/TR/geolocation/",
+      "checked": "2026-12-19"
+    }
+  ],
+  "sections": [
+    {
+      "id": "REF-2.9.2-s1",
+      "title": "TLS・HTTPSとブラウザの制約",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "HTTPSはHTTP通信をTLSで保護する方式です。TLSは通信経路での盗聴や改変を防ぎ、通常のWeb接続ではサーバー証明書を用いて接続先を認証します。SSLはTLSの前身であり、現在のWebサイトで旧SSLを有効にするという意味ではありません。試験範囲2.9.2の中心は、TLSの暗号計算ではなく、保護されたページの資源読み込みとAPI利用の条件です。",
+          "scopeDetailIds": [
+            "2.9.2-mixed",
+            "2.9.2-secure"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "tls"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "境界",
+            "判断するもの",
+            "保証しないもの"
+          ],
+          "rows": [
+            [
+              "TLS/HTTPS",
+              "通信経路・相手の認証",
+              "アプリの無害性"
+            ],
+            [
+              "Mixed Content",
+              "保護された文脈での非保護資源の取得",
+              "別オリジン応答の読み取り許可"
+            ],
+            [
+              "Secure Contexts",
+              "高機能APIを公開できる文脈か",
+              "利用者の同意・実行成功"
+            ],
+            [
+              "CORS（2.9.1）",
+              "別オリジン応答を読み取れるか",
+              "TLSや混在コンテンツの制約解除"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.9.2-mixed",
+            "2.9.2-secure"
+          ],
+          "sourceIds": [
+            "tls",
+            "mixed",
+            "secure",
+            "official-v25"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "サーバーの証明書に問題がある場合は信頼できる接続の成立を前提にできません。証明書警告の回避を解決策にせず、配信側の証明書と設定を修正します。",
+          "scopeDetailIds": [
+            "2.9.2-mixed"
+          ],
+          "sourceIds": [
+            "tls"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REF-2.9.2-s2",
+      "title": "Mixed Content：要求先と資源種別で判断",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "HTTPSページが通常の外部HTTPから資源を読み込もうとすると、HTTPの応答を途中で改変される可能性があります。ブラウザは資源をHTTPSへ変更するか、読み込みを拒否します。以下は信頼例外や追加のCSPがない通常のHTTPSページの例です。",
+          "scopeDetailIds": [
+            "2.9.2-mixed"
+          ],
+          "sourceIds": [
+            "mixed"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "要求例",
+            "標準的な処理"
+          ],
+          "rows": [
+            [
+              "script、CSS、fetch、XHR、iframeのHTTP要求",
+              "ブロック"
+            ],
+            [
+              "通常のホスト名を使う img src、audio、video のHTTP要求",
+              "条件を満たせばHTTPSにアップグレード"
+            ],
+            [
+              "img srcset / picture、CORSモードの画像、非信頼IPアドレスへのHTTP画像",
+              "自動アップグレード対象外となるためブロック"
+            ],
+            [
+              "通常のトップレベルHTTPへのリンク移動",
+              "混在サブリソースとしては扱わない"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.9.2-mixed"
+          ],
+          "sourceIds": [
+            "mixed"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "アップグレード後にHTTPS資源が取得できなければ失敗します。元のHTTPへのフォールバックを期待してはいけません。旧仕様の「画像は許容される」という説明は現行の自動アップグレードと区別します。ループバックなど潜在的に信頼できるURLは通常の外部HTTPと同一の判定ではありません。",
+          "scopeDetailIds": [
+            "2.9.2-mixed"
+          ],
+          "sourceIds": [
+            "mixed",
+            "secure"
+          ]
+        },
+        {
+          "type": "diagram",
+          "text": "HTTPS文書\n  ├─ HTTPS資源 → 通信・その他のポリシーを判定\n  └─ 通常のHTTP資源\n       ├─ アップグレード対象 → HTTPS要求\n       └─ その他 → ブロック",
+          "alt": "非保護のサブリソース要求は、資源種別などによりHTTPSへの変更またはブロックとなります。",
+          "scopeDetailIds": [
+            "2.9.2-mixed"
+          ],
+          "sourceIds": [
+            "mixed"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REF-2.9.2-s3",
+      "title": "isSecureContext：構文・戻り値・例外",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Secure Contextsは文書やWorkerなどの実行環境の信頼性を判定し、機能を公開する条件にする仕組みです。WindowとWorkerのグローバルで読み取り専用のisSecureContextを参照できます。引数はなく、メソッドではないため括弧は付けません。戻り値に相当するプロパティ値はbooleanです。falseは例外ではありません。",
+          "scopeDetailIds": [
+            "2.9.2-secure"
+          ],
+          "sourceIds": [
+            "secure"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "実行環境",
+            "通常の値"
+          ],
+          "rows": [
+            [
+              "有効なHTTPSのトップレベル",
+              "true"
+            ],
+            [
+              "通常の外部HTTPのトップレベル",
+              "false"
+            ],
+            [
+              "http://localhost / http://127.0.0.1 / http://[::1]",
+              "true（開発用の信頼例外）"
+            ],
+            [
+              "一般のLAN IPアドレスを用いたHTTP",
+              "false"
+            ],
+            [
+              "通常の非安全なHTTP親文書に埋め込まれたHTTPS文書",
+              "false"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.9.2-secure"
+          ],
+          "sourceIds": [
+            "secure"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "file:などの扱いは実装による差があります。URLがhttps:であるだけでは祖先フレームの条件を判定できません。逆にループバックHTTPでtrueでも、そのHTTP通信がTLSで暗号化されるわけではありません。",
+          "scopeDetailIds": [
+            "2.9.2-secure"
+          ],
+          "sourceIds": [
+            "secure"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REF-2.9.2-s4",
+      "title": "コードで公開条件を確認",
+      "blocks": [
+        {
+          "type": "code",
+          "language": "js",
+          "code": "(() => {\n  const secure = globalThis.isSecureContext;\n  console.log(secure);\n  console.log(typeof globalThis.crypto?.subtle);\n  console.log(typeof globalThis.crypto?.getRandomValues);\n})();",
+          "context": "ブラウザの開発者ツールでclassic scriptとして実行します。実際の通信、位置情報取得、権限要求はしません。通常のトップレベル文書または検証対象のiframeの文脈を選択します。",
+          "labId": "LAB-35",
+          "scopeDetailIds": [
+            "2.9.2-secure"
+          ],
+          "sourceIds": [
+            "secure",
+            "crypto"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "文脈",
+            "1行目",
+            "2行目",
+            "3行目"
+          ],
+          "rows": [
+            [
+              "有効なHTTPS / ループバックHTTP",
+              "true",
+              "object",
+              "function"
+            ],
+            [
+              "通常の外部HTTP / 非安全なHTTP親内のHTTPS",
+              "false",
+              "undefined",
+              "function"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.9.2-secure"
+          ],
+          "sourceIds": [
+            "secure",
+            "crypto"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "この結果はWeb Cryptoに対応した通常のChromiumの例です。crypto.subtleは安全な文脈に限定される一方、crypto.getRandomValuesは同じ制約を受けません。APIごとに公開条件を確認します。位置情報では安全な文脈のほか、権限、Permissions Policy、実際の位置取得の成否を区別します。",
+          "scopeDetailIds": [
+            "2.9.2-secure"
+          ],
+          "sourceIds": [
+            "crypto",
+            "secure",
+            "geo"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "条件を変える実験では同じコードを通常HTTP、HTTPS、ループバックHTTPで比較します。LAB-35では実TLSの証明書検証と、固定ルートを用いたブラウザ文脈の検証を分けています。",
+          "scopeDetailIds": [
+            "2.9.2-secure"
+          ],
+          "sourceIds": [
+            "secure",
+            "tls"
+          ]
+        },
+        {
+          "type": "labLink",
+          "labId": "LAB-35",
+          "text": "LAB-35：TLS・文脈・混在コンテンツの検証"
+        }
+      ]
+    },
+    {
+      "id": "REF-2.9.2-s5",
+      "title": "トラブル時の確認順",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "観測結果",
+            "確認する箇所"
+          ],
+          "rows": [
+            [
+              "HTTPS接続そのものが失敗",
+              "証明書・TLS設定"
+            ],
+            [
+              "HTTPS文書から通常HTTPのfetchが拒否",
+              "Mixed Content、Console、Network"
+            ],
+            [
+              "HTTPSの別オリジン応答を読めない",
+              "CORS等の通信ポリシー（2.9.1）"
+            ],
+            [
+              "isSecureContextがfalse",
+              "現在の実行文脈と祖先フレーム"
+            ],
+            [
+              "isSecureContextがtrueだが位置取得が失敗",
+              "API対応、権限、Permissions Policy、実行時エラー"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.9.2-mixed",
+            "2.9.2-secure"
+          ],
+          "sourceIds": [
+            "tls",
+            "mixed",
+            "secure",
+            "geo"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "混在コンテンツにCORS許可を足すだけでは解決しません。配信URLのHTTPS化を優先し、開発用の例外やブラウザの制約無効化に依存しない設計にします。",
+          "scopeDetailIds": [
+            "2.9.2-mixed",
+            "2.9.2-secure"
+          ],
+          "sourceIds": [
+            "mixed",
+            "secure"
+          ]
+        }
+      ]
+    }
+  ]
+}

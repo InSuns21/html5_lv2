@@ -100,6 +100,15 @@ function renderRelated(entry){
  bar.append(node('a',categories[categoryFor(entry.kind)].label+'一覧',{href:'#'+categoryFor(entry.kind)}));
  if(next)bar.append(link(next.id,next.id+' →'));
  main.append(bar);
+ if(entry.kind==='lesson'||entry.kind==='reference'){
+  const opposite=entry.kind==='lesson'?'reference':'lesson';
+  const linked=catalog.entries.filter(e=>e.ready&&e.kind===opposite&&e.scope.some(s=>entry.scope.includes(s)));
+  if(linked.length){
+   const group=node('nav',null,{'aria-label':opposite==='reference'?'関連API・用語':'関連講義'});
+   group.append(node('h2',opposite==='reference'?'関連API・用語':'関連講義'),indexList(linked));
+   main.append(group);
+  }
+ }
 }
 async function renderDoc(route,ticket){
  const {entry,section,category}=route;
