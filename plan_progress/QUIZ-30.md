@@ -1,6 +1,8 @@
 # QUIZ-30 Geolocation・DeviceOrientation
 
-状態: 未着手
+状態: 進行中
+担当: ChatGPT
+開始: 2026-12-18 18:23 JST
 成果物: `content/questions/30.json`
 依存: INFRA-SCHEMA
 対象: 2.7.1, 2.7.2
