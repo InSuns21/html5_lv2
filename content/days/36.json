@@ -198,6 +198,18 @@
       "title": "HTML5プロフェッショナル認定試験 レベル2 試験概要",
       "url": "https://html5exam.jp/outline/lv2.html",
       "checked": "2026-12-18"
+    },
+    {
+      "id": "timers",
+      "title": "WHATWG HTML: Timers",
+      "url": "https://html.spec.whatwg.org/multipage/timers-and-user-prompts.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "online",
+      "title": "WHATWG HTML — Browser state",
+      "url": "https://html.spec.whatwg.org/multipage/system-state.html#dom-navigator-online",
+      "checked": "2026-12-18"
     }
   ],
   "sections": [
@@ -296,6 +308,48 @@
           "sourceIds": [
             "ecma",
             "dom"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "ブラウザAPI",
+            "誤答しやすい違い",
+            "復習先"
+          ],
+          "rows": [
+            [
+              "イベント",
+              "targetはイベントの発生対象、currentTargetはその時点で実行中のリスナーの登録先です。",
+              "DAY-13〜14"
+            ],
+            [
+              "Window",
+              "setTimeoutの遅延は最短の目安であり、正確な実行時刻ではありません。",
+              "DAY-15〜16"
+            ],
+            [
+              "Selectors",
+              "querySelectorAllのNodeListは静的です。getElementsByClassNameのHTMLCollectionはライブです。",
+              "DAY-12"
+            ],
+            [
+              "History",
+              "pushStateは履歴を追加し、replaceStateは現在の履歴項目を置き換えます。呼び出し自体でpopstateは発火しません。",
+              "DAY-17"
+            ],
+            [
+              "デバッグ",
+              "console.logの値・順序とブレークポイントで停止した時点の状態を区別します。",
+              "DAY-18"
+            ]
+          ],
+          "sourceIds": [
+            "dom",
+            "selectors",
+            "timers",
+            "history",
+            "console"
           ]
         },
         {
@@ -572,7 +626,8 @@
             "hr",
             "visibility",
             "nt2",
-            "appcache"
+            "appcache",
+            "online"
           ]
         },
         {
