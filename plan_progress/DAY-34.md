@@ -1,6 +1,8 @@
 # DAY-34 同一オリジン・CORS
 
-状態: 未着手
+状態: 進行中
+担当: ChatGPT
+着手: 2026-12-18 20:28 JST
 成果物: `content/days/34.json`
 依存: INFRA-SCHEMA
 対象: 2.9.1
