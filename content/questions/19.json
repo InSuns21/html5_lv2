@@ -1,0 +1,520 @@
+{
+  "id": "QUIZ-19",
+  "kind": "quiz",
+  "title": "Canvas 2D 基本描画",
+  "status": "verified",
+  "scope": [
+    "2.3.1"
+  ],
+  "prerequisites": [
+    "DAY-19"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "canvas",
+      "title": "WHATWG HTML — The canvas element",
+      "url": "https://html.spec.whatwg.org/multipage/canvas.html",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "mdn",
+      "title": "MDN — CanvasRenderingContext2D",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D",
+      "checked": "2026-12-18"
+    }
+  ],
+  "questions": [
+    {
+      "id": "QUIZ-19-q01",
+      "kind": "single",
+      "stem": "Canvasの初期座標系について正しい説明はどれですか。",
+      "scope": [
+        "2.3.1"
+      ],
+      "sourceIds": [
+        "canvas",
+        "official-v25"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "左下が原点で上が正のyです。"
+        },
+        {
+          "id": "b",
+          "text": "左上が原点で右が正のx、下が正のyです。"
+        },
+        {
+          "id": "c",
+          "text": "中央が原点です。"
+        },
+        {
+          "id": "d",
+          "text": "右上が原点で左が正のxです。"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "初期座標は左上原点です。",
+        "b": "初期座標系では右・下に向かうとそれぞれx・yが増えます。",
+        "c": "中央を原点にするには座標変換が必要です。",
+        "d": "右が正のxです。"
+      }
+    },
+    {
+      "id": "QUIZ-19-q02",
+      "kind": "code",
+      "stem": "塗りつぶし後、消去領域の内側と外側のアルファ値を順に出力するとどうなりますか。",
+      "scope": [
+        "2.3.1"
+      ],
+      "sourceIds": [
+        "canvas",
+        "official-v25"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "0 → 0"
+        },
+        {
+          "id": "b",
+          "text": "255 → 255"
+        },
+        {
+          "id": "c",
+          "text": "0 → 255"
+        },
+        {
+          "id": "d",
+          "text": "255 → 0"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "消去領域の外側は赤のままです。",
+        "b": "clearRectは対象画素を透明黒にします。",
+        "c": "(25,25)は消去領域の内部、(15,15)は赤の領域内かつ消去領域外なのでこの順になります。",
+        "d": "消去内部のアルファ値は0です。"
+      },
+      "code": "const canvas = document.createElement('canvas');\ncanvas.width = 100;\ncanvas.height = 100;\nconst ctx = canvas.getContext('2d');\nif (!ctx) throw new Error('Canvas 2D unavailable');\nctx.fillStyle = '#ff0000';\nctx.fillRect(10, 10, 50, 50);\nctx.clearRect(20, 20, 20, 20);\nfor (const [x,y] of [[25,25],[15,15]]) console.log(ctx.getImageData(x,y,1,1).data[3]);",
+      "context": "通常のブラウザの独立したclassic script。100×100の新しい透過可能な2D Canvasを使用し、初期変換・初期描画状態から始めます。",
+      "testId": "LAB-19"
+    },
+    {
+      "id": "QUIZ-19-q03",
+      "kind": "multiple",
+      "stem": "現在のパスを直接変更せず、画素を描画・消去する矩形メソッドをすべて選んでください。",
+      "scope": [
+        "2.3.1"
+      ],
+      "sourceIds": [
+        "canvas",
+        "official-v25"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "fillRect()"
+        },
+        {
+          "id": "b",
+          "text": "rect()"
+        },
+        {
+          "id": "c",
+          "text": "strokeRect()"
+        },
+        {
+          "id": "d",
+          "text": "clearRect()"
+        }
+      ],
+      "correct": [
+        "a",
+        "c",
+        "d"
+      ],
+      "rationales": {
+        "a": "fillRectは直接塗りつぶします。",
+        "b": "rectは矩形のサブパスを構築する操作です。",
+        "c": "strokeRectは直接輪郭を描画します。",
+        "d": "clearRectは画素を消去し現在のパスを変えません。"
+      }
+    },
+    {
+      "id": "QUIZ-19-q04",
+      "kind": "code",
+      "stem": "パスの内部判定の出力はどれですか。",
+      "scope": [
+        "2.3.1"
+      ],
+      "sourceIds": [
+        "canvas",
+        "official-v25"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "false → false"
+        },
+        {
+          "id": "b",
+          "text": "true → false"
+        },
+        {
+          "id": "c",
+          "text": "false → true"
+        },
+        {
+          "id": "d",
+          "text": "true → true"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "rectで構築したパスは残ります。",
+        "b": "矩形描画と画素消去は現在のパスを変更しません。最初の点だけがrectの内部です。",
+        "c": "fillRectの矩形はパスに追加されません。",
+        "d": "2番目の点はrectの外部です。"
+      },
+      "code": "const canvas = document.createElement('canvas');\ncanvas.width = 100;\ncanvas.height = 100;\nconst ctx = canvas.getContext('2d');\nif (!ctx) throw new Error('Canvas 2D unavailable');\nctx.beginPath();\nctx.rect(5, 5, 20, 20);\nctx.fillRect(50, 50, 20, 20);\nctx.clearRect(0, 0, 100, 100);\nconsole.log(ctx.isPointInPath(10, 10));\nconsole.log(ctx.isPointInPath(55, 55));",
+      "context": "通常のブラウザの独立したclassic script。100×100の新しい透過可能な2D Canvasを使用し、初期変換・初期描画状態から始めます。",
+      "testId": "LAB-19"
+    },
+    {
+      "id": "QUIZ-19-q05",
+      "kind": "code",
+      "stem": "beginPathの前後で、描画済み画素のアルファ値とパス内判定はどうなりますか。",
+      "scope": [
+        "2.3.1"
+      ],
+      "sourceIds": [
+        "canvas",
+        "official-v25"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "255 → true"
+        },
+        {
+          "id": "b",
+          "text": "0 → false"
+        },
+        {
+          "id": "c",
+          "text": "0 → true"
+        },
+        {
+          "id": "d",
+          "text": "255 → false"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "rationales": {
+        "a": "パスは空になります。",
+        "b": "beginPathは画素を消しません。",
+        "c": "画素は残り、パスは空になります。",
+        "d": "塗った画素のアルファ値は255のままで、現在のパスには点が含まれません。"
+      },
+      "code": "const canvas = document.createElement('canvas');\ncanvas.width = 100;\ncanvas.height = 100;\nconst ctx = canvas.getContext('2d');\nif (!ctx) throw new Error('Canvas 2D unavailable');\nctx.rect(10, 10, 20, 20);\nctx.fill();\nctx.beginPath();\nconsole.log(ctx.getImageData(15, 15, 1, 1).data[3]);\nconsole.log(ctx.isPointInPath(15, 15));",
+      "context": "通常のブラウザの独立したclassic script。100×100の新しい透過可能な2D Canvasを使用し、初期変換・初期描画状態から始めます。",
+      "testId": "LAB-19"
+    },
+    {
+      "id": "QUIZ-19-q06",
+      "kind": "single",
+      "stem": "三角形の3頂点をmoveToとlineToで順に指定し、始点に戻らずにfillまたはstrokeする場合の違いはどれですか。",
+      "scope": [
+        "2.3.1"
+      ],
+      "sourceIds": [
+        "canvas",
+        "official-v25"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "fillは塗りの計算上サブパスを閉じますが、strokeは最後の辺を自動では描きません。"
+        },
+        {
+          "id": "b",
+          "text": "両者とも最後の辺を必ず描きます。"
+        },
+        {
+          "id": "c",
+          "text": "fillは開いたパスを一切塗りません。"
+        },
+        {
+          "id": "d",
+          "text": "strokeはパス内部を塗ります。"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "fillは開いたサブパスを閉じたものとして内部を計算し、strokeは線分を描きます。",
+        "b": "strokeで始点と終点を結ぶにはclosePathなどが必要です。",
+        "c": "開いたパスでもfillできます。",
+        "d": "strokeは輪郭を描く操作です。"
+      }
+    },
+    {
+      "id": "QUIZ-19-q07",
+      "kind": "code",
+      "stem": "円の右下の点、右上の点を順に判定します。出力はどれですか。",
+      "scope": [
+        "2.3.1"
+      ],
+      "sourceIds": [
+        "canvas",
+        "official-v25"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "false → true"
+        },
+        {
+          "id": "b",
+          "text": "false → false"
+        },
+        {
+          "id": "c",
+          "text": "true → true"
+        },
+        {
+          "id": "d",
+          "text": "true → false"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "rationales": {
+        "a": "初期座標では正のyが下向きです。",
+        "b": "右下の点は円弧と中心からなる扇形内部です。",
+        "c": "右上の点は扇形の外です。",
+        "d": "0からπ/2までの時計回りの円弧は右下の四分円です。"
+      },
+      "code": "const canvas = document.createElement('canvas');\ncanvas.width = 100;\ncanvas.height = 100;\nconst ctx = canvas.getContext('2d');\nif (!ctx) throw new Error('Canvas 2D unavailable');\nctx.beginPath();\nctx.moveTo(50, 50);\nctx.arc(50, 50, 30, 0, Math.PI / 2);\nctx.closePath();\nconsole.log(ctx.isPointInPath(60, 60));\nconsole.log(ctx.isPointInPath(60, 40));",
+      "context": "通常のブラウザの独立したclassic script。100×100の新しい透過可能な2D Canvasを使用し、初期変換・初期描画状態から始めます。",
+      "testId": "LAB-19"
+    },
+    {
+      "id": "QUIZ-19-q08",
+      "kind": "multiple",
+      "stem": "Canvasの曲線APIについて正しいものをすべて選んでください。",
+      "scope": [
+        "2.3.1"
+      ],
+      "sourceIds": [
+        "canvas",
+        "official-v25"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "quadraticCurveToは制御点1つと終点を指定します。"
+        },
+        {
+          "id": "b",
+          "text": "bezierCurveToは制御点2つと終点を指定します。"
+        },
+        {
+          "id": "c",
+          "text": "arcの角度引数は度数法です。"
+        },
+        {
+          "id": "d",
+          "text": "arcToの指定点は必ず円弧が通過します。"
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "rationales": {
+        "a": "2次ベジェ曲線は制御点1つで形を指定します。",
+        "b": "3次ベジェ曲線では制御点2つを指定します。",
+        "c": "角度はラジアンです。",
+        "d": "arcToは接する円弧を作るため指定点が通過点とは限りません。"
+      }
+    },
+    {
+      "id": "QUIZ-19-q09",
+      "kind": "code",
+      "stem": "負の半径を渡したときの出力はどれですか。",
+      "scope": [
+        "2.3.1"
+      ],
+      "sourceIds": [
+        "canvas",
+        "official-v25"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "TypeError"
+        },
+        {
+          "id": "b",
+          "text": "IndexSizeError"
+        },
+        {
+          "id": "c",
+          "text": "RangeError"
+        },
+        {
+          "id": "d",
+          "text": "ok"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "引数の型は数値で、ここでは半径の範囲によるDOM例外です。",
+        "b": "負の半径はIndexSizeErrorの条件です。",
+        "c": "この操作で規定される例外はIndexSizeErrorです。",
+        "d": "負の半径を許容する処理ではありません。"
+      },
+      "code": "const canvas = document.createElement('canvas');\ncanvas.width = 100;\ncanvas.height = 100;\nconst ctx = canvas.getContext('2d');\nif (!ctx) throw new Error('Canvas 2D unavailable');\ntry {\n  ctx.arc(50, 50, -5, 0, Math.PI);\n  console.log('ok');\n} catch (e) { console.log(e.name); }",
+      "context": "通常のブラウザの独立したclassic script。100×100の新しい透過可能な2D Canvasを使用し、初期変換・初期描画状態から始めます。",
+      "testId": "LAB-19"
+    },
+    {
+      "id": "QUIZ-19-q10",
+      "kind": "code",
+      "stem": "文字幅と現在のパスの内部判定を順に出力するとどうなりますか。",
+      "scope": [
+        "2.3.1"
+      ],
+      "sourceIds": [
+        "canvas",
+        "official-v25"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "true → false"
+        },
+        {
+          "id": "b",
+          "text": "true → true"
+        },
+        {
+          "id": "c",
+          "text": "false → false"
+        },
+        {
+          "id": "d",
+          "text": "false → true"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "文字幅は正で、文字描画は現在のパスを変更しません。",
+        "b": "fillTextは文字を現在のパスに追加しません。",
+        "c": "空でない通常の文字列を指定しているため幅は正です。",
+        "d": "文字幅は正で、パスは空です。"
+      },
+      "code": "const canvas = document.createElement('canvas');\ncanvas.width = 100;\ncanvas.height = 100;\nconst ctx = canvas.getContext('2d');\nif (!ctx) throw new Error('Canvas 2D unavailable');\nctx.font = '20px sans-serif';\nctx.beginPath();\nctx.fillText('Map', 10, 30);\nconsole.log(ctx.measureText('Map').width > 0);\nconsole.log(ctx.isPointInPath(15, 20));",
+      "context": "通常のブラウザの独立したclassic script。100×100の新しい透過可能な2D Canvasを使用し、初期変換・初期描画状態から始めます。",
+      "testId": "LAB-19"
+    },
+    {
+      "id": "QUIZ-19-q11",
+      "kind": "single",
+      "stem": "strokeRectで描く輪郭の色を設定するプロパティはどれですか。",
+      "scope": [
+        "2.3.1"
+      ],
+      "sourceIds": [
+        "canvas",
+        "official-v25"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "fillStyle"
+        },
+        {
+          "id": "b",
+          "text": "font"
+        },
+        {
+          "id": "c",
+          "text": "strokeStyle"
+        },
+        {
+          "id": "d",
+          "text": "textBaseline"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "内部の塗りスタイルを指定します。",
+        "b": "文字描画時のフォントを指定します。",
+        "c": "線の描画に使うスタイルを指定します。",
+        "d": "文字の基準線を指定します。"
+      }
+    },
+    {
+      "id": "QUIZ-19-q12",
+      "kind": "short",
+      "stem": "現在のパスを空にするCanvasRenderingContext2Dのメソッド名を答えてください。",
+      "scope": [
+        "2.3.1"
+      ],
+      "sourceIds": [
+        "canvas",
+        "official-v25"
+      ],
+      "acceptedAnswers": [
+        "beginPath",
+        "beginPath()"
+      ],
+      "normalization": "trim",
+      "explanation": "beginPath()は現在のパスを空にします。描画済み画素は残ります。名前のみと括弧付き表記を受理します。"
+    },
+    {
+      "id": "QUIZ-19-q13",
+      "kind": "short",
+      "stem": "文字列の幅などを含むTextMetricsを返すCanvasRenderingContext2Dのメソッド名を答えてください。",
+      "scope": [
+        "2.3.1"
+      ],
+      "sourceIds": [
+        "canvas",
+        "official-v25"
+      ],
+      "acceptedAnswers": [
+        "measureText",
+        "measureText()"
+      ],
+      "normalization": "trim",
+      "explanation": "measureText(text)でTextMetricsを取得し、widthなどを読み取ります。名前のみと括弧付き表記を受理します。"
+    }
+  ]
+}
