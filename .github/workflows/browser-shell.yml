@@ -56,3 +56,9 @@ jobs:
           name: shell-chromium-failure
           path: test-results/
           if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        if: steps.scope.outputs.run_browser == 'true'
+        with:
+          name: lab-editor-visual-evidence
+          path: test-results/**/editor-*.png
+          if-no-files-found: ignore
