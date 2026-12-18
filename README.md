@@ -4,6 +4,8 @@
 
 Ver.2.5の合格を目指す非公式・日本語の独立教材。JavaScriptとブラウザAPIを中心に、知識・コード読解・記述・実ブラウザ実験を統合。HTML/CSSは必要な前提。復習教材は穴埋め式チートシートに統一する（フラッシュカードなし）。
 
+**[公開学習サイト（Day 01から学習を始める）](https://insuns21.github.io/html5_lv2/#day-01)**
+
 - [開発・学習計画](plan/README.md)
 - [計画台帳](plan/tasks.json)（178件、実施状況はplan / plan_progress / plan_done）
 - [公式範囲対応表](plan/coverage.json)
