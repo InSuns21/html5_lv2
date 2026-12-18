@@ -1,6 +1,8 @@
 # QUIZ-33 オフライン・キャッシュ
 
-状態: 未着手
+状態: 作業中
+担当: ChatGPT
+着手: 2026-12-18 19:18 JST
 成果物: `content/questions/33.json`
 依存: INFRA-SCHEMA
 対象: 2.8.3
