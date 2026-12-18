@@ -1,0 +1,499 @@
+{
+  "id": "REF-2.2.5",
+  "kind": "reference",
+  "title": "History API・Location",
+  "status": "verified",
+  "scope": [
+    "2.2.5"
+  ],
+  "prerequisites": [
+    "DAY-17"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "html",
+      "title": "WHATWG HTML — Navigation and session history",
+      "url": "https://html.spec.whatwg.org/multipage/nav-history-apis.html",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "mdn",
+      "title": "MDN — History API",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/History_API",
+      "checked": "2026-12-19"
+    }
+  ],
+  "sections": [
+    {
+      "id": "REF-2.2.5-s1",
+      "title": "URLとセッション履歴を区別する",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Locationは現在の文書のURLを参照・変更するインターフェースです。Historyはセッション履歴に対して相対移動や状態更新を行います。履歴はURLの単なる配列ではなく、文書や状態データと関連づけられます。",
+          "scopeDetailIds": [
+            "2.2.5-history",
+            "2.2.5-location-parts"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html"
+          ]
+        },
+        {
+          "type": "diagram",
+          "text": "Location → 現在の文書のURL\nHistory  → [履歴 A] ⇄ [履歴 B：現在] ⇄ [履歴 C]\n                         └ 状態データ",
+          "alt": "Locationは現在のURL、Historyは履歴項目間の移動と状態データの管理を担当します。",
+          "scopeDetailIds": [
+            "2.2.5-history",
+            "2.2.5-state",
+            "2.2.5-location-parts"
+          ],
+          "sourceIds": [
+            "html"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "API",
+            "主な役割",
+            "注意"
+          ],
+          "rows": [
+            [
+              "window.location",
+              "URLの取得・ナビゲーション",
+              "URLへの代入はページ移動を起こし得る"
+            ],
+            [
+              "window.history",
+              "履歴の相対移動・状態更新",
+              "履歴一覧は取得できない"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.2.5-history",
+            "2.2.5-location-nav"
+          ],
+          "sourceIds": [
+            "html"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REF-2.2.5-s2",
+      "title": "LocationからURLの構成要素を読む",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "プロパティ",
+            "例",
+            "意味"
+          ],
+          "rows": [
+            [
+              "href",
+              "https://example.test:8443/items?q=7#top",
+              "URL全体"
+            ],
+            [
+              "protocol",
+              "https:",
+              "スキームとコロン"
+            ],
+            [
+              "host",
+              "example.test:8443",
+              "ホスト名と非既定ポート"
+            ],
+            [
+              "hostname",
+              "example.test",
+              "ポートを除いたホスト名"
+            ],
+            [
+              "port",
+              "8443",
+              "ポート番号の文字列"
+            ],
+            [
+              "pathname",
+              "/items",
+              "パス"
+            ],
+            [
+              "search",
+              "?q=7",
+              "クエリ（?付き）"
+            ],
+            [
+              "hash",
+              "#top",
+              "フラグメント（#付き）"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.2.5-location-parts"
+          ],
+          "sourceIds": [
+            "html"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "const u = new URL('https://example.test:8443/items?q=7#top');\nfor (const key of ['href','protocol','host','hostname','port','pathname','search','hash'])\n  console.log(u[key]);",
+          "context": "独立したclassic script。URLオブジェクトによる文字列解析であり、ネットワーク通信やページ移動は発生しません。Locationにも対応するURL構成要素があります。",
+          "labId": "LAB-17",
+          "scopeDetailIds": [
+            "2.2.5-location-parts"
+          ],
+          "sourceIds": [
+            "html"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "表の順に値が表示されます。既定ポートは正規化により省略されることがあります。クエリやフラグメントがないときは対応する値が空文字列になります。URLオブジェクトの変更は、それだけでは文書を移動しません。",
+          "scopeDetailIds": [
+            "2.2.5-location-parts"
+          ],
+          "sourceIds": [
+            "html"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "console.log(location.pathname);\nconsole.log(location.hash);\nconsole.log(location.host === new URL(location.href).host);",
+          "context": "node fixtures/server.mjs をリポジトリ直下で実行し、専用タブで http://127.0.0.1:4180/#initial を開き、開発者ツールで各例を独立して実行します。教材本体では履歴を変更しません。",
+          "labId": "LAB-17",
+          "scopeDetailIds": [
+            "2.2.5-location-parts"
+          ],
+          "sourceIds": [
+            "html"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "専用ページの初期URLでは /、#initial、true となります。Locationは実際の文書に結びついたオブジェクトです。",
+          "scopeDetailIds": [
+            "2.2.5-location-parts"
+          ],
+          "sourceIds": [
+            "html"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REF-2.2.5-s3",
+      "title": "Locationで文書を移動する",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "操作",
+            "意味",
+            "履歴の扱い"
+          ],
+          "rows": [
+            [
+              "assign(url)",
+              "指定URLへ移動",
+              "通常は新しい項目"
+            ],
+            [
+              "replace(url)",
+              "指定URLへ移動",
+              "現在項目を置換"
+            ],
+            [
+              "reload()",
+              "現在の文書を再読み込み",
+              "現在項目の再読み込み"
+            ],
+            [
+              "hrefへの代入",
+              "指定URLへ移動",
+              "通常はassignと同様"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.2.5-location-nav"
+          ],
+          "sourceIds": [
+            "html"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "location.assign('/frame');",
+          "context": "node fixtures/server.mjs をリポジトリ直下で実行し、専用タブで http://127.0.0.1:4180/#initial を開き、開発者ツールで各例を独立して実行します。教材本体では履歴を変更しません。 ここでは固定の同一オリジン/frameへ移動します。",
+          "labId": "LAB-17",
+          "scopeDetailIds": [
+            "2.2.5-location-nav"
+          ],
+          "sourceIds": [
+            "html"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "固定実験ページの/frameを表示します。通常のページ移動では戻ることで前の項目に移動できます。",
+          "scopeDetailIds": [
+            "2.2.5-location-nav"
+          ],
+          "sourceIds": [
+            "html"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "location.replace('/#replacement');",
+          "context": "前の例で移動した/frameの開発者ツールから続けて実行します。",
+          "labId": "LAB-17",
+          "scopeDetailIds": [
+            "2.2.5-location-nav"
+          ],
+          "sourceIds": [
+            "html"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "現在項目を/#replacementに置換します。この手順では戻ると/#initialとなり、置換した/frameには戻りません。",
+          "scopeDetailIds": [
+            "2.2.5-location-nav"
+          ],
+          "sourceIds": [
+            "html"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "location.reload();",
+          "context": "専用タブの固定fixtureページで実行します。",
+          "labId": "LAB-17",
+          "scopeDetailIds": [
+            "2.2.5-location-nav"
+          ],
+          "sourceIds": [
+            "html"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "文書を再読み込みします。キャッシュの完全な無視を保証するメソッドではありません。同一文書内のフラグメント変更や初期履歴など、通常の移動とは異なる場合もあります。",
+          "scopeDetailIds": [
+            "2.2.5-location-nav"
+          ],
+          "sourceIds": [
+            "html"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REF-2.2.5-s4",
+      "title": "Historyで履歴項目を移動する",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "操作",
+            "意味"
+          ],
+          "rows": [
+            [
+              "length",
+              "現在項目を含むセッション履歴の項目数"
+            ],
+            [
+              "go(n)",
+              "現在位置からn項目移動。負数は戻る、正数は進む"
+            ],
+            [
+              "go(0)",
+              "現在の文書の再読み込み"
+            ],
+            [
+              "back()",
+              "go(-1)相当"
+            ],
+            [
+              "forward()",
+              "go(1)相当"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.2.5-history"
+          ],
+          "sourceIds": [
+            "html"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "履歴数はタブの利用状況に依存し、1から始まるとは限りません。移動先がない場合は移動しません。履歴移動は非同期なので、呼出し直後のlocationを移動後の値と決めつけないようにします。",
+          "scopeDetailIds": [
+            "2.2.5-history"
+          ],
+          "sourceIds": [
+            "html"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REF-2.2.5-s5",
+      "title": "文書を読み直さずに履歴と状態を更新する",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "操作",
+            "履歴項目",
+            "文書"
+          ],
+          "rows": [
+            [
+              "pushState(state, '', url)",
+              "新しい項目を追加（前方履歴を破棄）",
+              "同じ文書"
+            ],
+            [
+              "replaceState(state, '', url)",
+              "現在項目を置換",
+              "同じ文書"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.2.5-state"
+          ],
+          "sourceIds": [
+            "html"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "stateは保存用にシリアライズされ、第2引数は歴史的な未使用引数です。第3引数は省略可能です。通常のHTTP(S)文書で許されるURLは同一オリジン内のものです。URL変更のその場ではネットワーク取得を行いませんが、後から再読み込みされる可能性を考慮して配信を設計します。",
+          "scopeDetailIds": [
+            "2.2.5-state"
+          ],
+          "sourceIds": [
+            "html"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "history.replaceState({step:0}, '', '#zero');\nconst before = history.length;\nconst originalDocument = document;\nconst state = {step:1};\nhistory.pushState(state, '', '#one');\nstate.step = 99;\nconsole.log(history.state.step);\nconsole.log(history.length - before);\nhistory.replaceState({step:2}, '', '#two');\nconsole.log(history.state.step);\nconsole.log(history.length - before);\nconsole.log(document === originalDocument);",
+          "context": "node fixtures/server.mjs をリポジトリ直下で実行し、専用タブで http://127.0.0.1:4180/#initial を開き、開発者ツールで各例を独立して実行します。教材本体では履歴を変更しません。 新規タブの現在項目が末尾であることを前提とします。",
+          "labId": "LAB-17",
+          "scopeDetailIds": [
+            "2.2.5-state",
+            "2.2.5-history"
+          ],
+          "sourceIds": [
+            "html"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "新規タブの末尾から実行すると1、1、2、1、trueになります。元の状態オブジェクトを変更しても保存された値は変化せず、pushStateで1項目増え、replaceStateでは増えません。",
+          "scopeDetailIds": [
+            "2.2.5-state",
+            "2.2.5-history"
+          ],
+          "sourceIds": [
+            "html"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REF-2.2.5-s6",
+      "title": "popstateと例外から状態を復元する",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "pushStateやreplaceStateを呼ぶだけではpopstateは発生しません。履歴移動に伴うpopstateではPopStateEvent.stateで移動先の状態を参照できます。発生条件はブラウザやユーザー操作に依存するため、専用のタブで観察します。",
+          "scopeDetailIds": [
+            "2.2.5-state",
+            "2.2.5-history"
+          ],
+          "sourceIds": [
+            "html"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "history.replaceState({step:0}, '', '#zero');\nhistory.pushState({step:1}, '', '#one');\nhistory.pushState({step:2}, '', '#two');\nlet count = 0;\nfunction onPop(e) {\n  console.log(e.state.step + ':' + location.hash);\n  if (++count === 1) history.go(-1);\n  else if (count === 2) history.forward();\n  else window.removeEventListener('popstate', onPop);\n}\nwindow.addEventListener('popstate', onPop);\nhistory.back();",
+          "context": "node fixtures/server.mjs をリポジトリ直下で実行し、専用タブで http://127.0.0.1:4180/#initial を開き、開発者ツールで各例を独立して実行します。教材本体では履歴を変更しません。 先にページ内をクリックし、ユーザー操作を行ってから実行します。3回の履歴移動を待ちます。",
+          "labId": "LAB-17",
+          "scopeDetailIds": [
+            "2.2.5-state",
+            "2.2.5-history"
+          ],
+          "sourceIds": [
+            "html"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "この実験では1:#one、0:#zero、1:#oneの順です。back、go(-1)、forwardによる移動後の状態を記録します。アプリでは初期URLの表示処理と履歴移動時の表示復元を分けて設計します。",
+          "scopeDetailIds": [
+            "2.2.5-state",
+            "2.2.5-history"
+          ],
+          "sourceIds": [
+            "html"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "js",
+          "code": "try { history.pushState({}, '', 'https://example.invalid/'); }\ncatch (e) { console.log(e.name); }\ntry { history.pushState(() => {}, '', '#invalid'); }\ncatch (e) { console.log(e.name); }",
+          "context": "node fixtures/server.mjs をリポジトリ直下で実行し、専用タブで http://127.0.0.1:4180/#initial を開き、開発者ツールで各例を独立して実行します。教材本体では履歴を変更しません。",
+          "labId": "LAB-17",
+          "scopeDetailIds": [
+            "2.2.5-state"
+          ],
+          "sourceIds": [
+            "html"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "別オリジンへのURL書換えはSecurityError、保存用にシリアライズできない関数はDataCloneErrorです。状態のサイズや頻繁な呼出しに対する制限はブラウザに依存します。",
+          "scopeDetailIds": [
+            "2.2.5-state"
+          ],
+          "sourceIds": [
+            "html"
+          ]
+        },
+        {
+          "type": "labLink",
+          "labId": "LAB-17",
+          "text": "独立した実験ページでURL変更と履歴移動を確認する"
+        }
+      ]
+    }
+  ]
+}
