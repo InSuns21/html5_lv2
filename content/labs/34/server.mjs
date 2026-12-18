@@ -18,7 +18,7 @@ export async function startCorsLab({portA=4240,portB=4241}={}){
     const own=origins[index],peer=origins[1-index];
     const common={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','Content-Security-Policy':"default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self' "+peer+"; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"};
     const send=(status,body='',type='text/plain; charset=utf-8',headers={})=>{
-     res.writeHead(status,{...common,'Content-Type':type,'Content-Length':Buffer.byteLength(body),...headers});res.end(body);
+     res.writeHead(status,{...common,'Content-Type':type,...(status===204?{}:{'Content-Length':Buffer.byteLength(body)}),...headers});res.end(body);
     };
     if(!own||!peer||req.headers.host!==HOST+':'+server.address().port){send(421,'Unexpected Host');return;}
     if(req.method==='GET'&&assets.has(req.url)){

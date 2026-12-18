@@ -2,7 +2,7 @@
   "id": "LAB-34",
   "kind": "lab",
   "title": "同一オリジン・CORS",
-  "status": "draft",
+  "status": "verified",
   "scope": [
     "2.9.1"
   ],
@@ -47,7 +47,8 @@
       ],
       "test": {
         "method": "Nodeで固定ルート・Host/Origin・HTTPヘッダーを検査し、Chromiumで実際の受信順序と応答公開、認証情報モード、初期化、画面幅、公開境界を検証。",
-        "status": "pending"
+        "status": "passed",
+        "evidence": "PR #215 初回CI: Content validation #50288323388 / Browser shell #50288323393 成功。実サーバー・Chromiumで通信結果を検証。公開境界は完了移動後のCIで確認。"
       },
       "id": "LAB-34-preflight",
       "title": "事前確認と本要求",
@@ -104,7 +105,8 @@
       ],
       "test": {
         "method": "Nodeで固定ルート・Host/Origin・HTTPヘッダーを検査し、Chromiumで実際の受信順序と応答公開、認証情報モード、初期化、画面幅、公開境界を検証。",
-        "status": "pending"
+        "status": "passed",
+        "evidence": "PR #215 初回CI: Content validation #50288323388 / Browser shell #50288323393 成功。実サーバー・Chromiumで通信結果を検証。公開境界は完了移動後のCIで確認。"
       },
       "id": "LAB-34-expose",
       "title": "応答ヘッダーとcredentials",

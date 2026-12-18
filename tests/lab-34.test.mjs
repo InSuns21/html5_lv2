@@ -21,7 +21,7 @@ test('LAB-34 actual server policy and preflight response headers',async()=>{
   assert.equal((await fetch(b+'/api/simple')).status,403);
   const other=await fetch(b+'/api/wildcard',{headers:{Origin:'https://untrusted.test'}});assert.equal(other.status,403);assert.equal(other.headers.get('access-control-allow-origin'),null);
   const pre=(path,header)=>fetch(b+'/api/'+path,{method:'OPTIONS',headers:{Origin:a,'Access-Control-Request-Method':'GET','Access-Control-Request-Headers':header}});
-  const allowed=await pre('preflight','x-trace');assert.equal(allowed.status,204);assert.equal(allowed.headers.get('access-control-allow-origin'),a);assert.equal(allowed.headers.get('access-control-allow-methods'),'GET');assert.equal(allowed.headers.get('access-control-allow-headers'),'X-Trace');assert.equal(allowed.headers.get('access-control-max-age'),'0');
+  const allowed=await pre('preflight','x-trace');assert.equal(allowed.status,204);assert.equal(allowed.headers.get('content-length'),null);assert.equal(allowed.headers.get('access-control-allow-origin'),a);assert.equal(allowed.headers.get('access-control-allow-methods'),'GET');assert.equal(allowed.headers.get('access-control-allow-headers'),'X-Trace');assert.equal(allowed.headers.get('access-control-max-age'),'0');
   assert.equal((await pre('blocked','x-blocked')).status,403);
   const actual=await fetch(b+'/api/preflight',{headers:{Origin:a,'X-Trace':'demo'}});assert.equal(actual.status,200);assert.deepEqual(await actual.json(),{value:42});
   const hidden=await fetch(b+'/api/hidden',{headers:{Origin:a}});assert.equal(hidden.headers.get('x-quota'),'7');assert.equal(hidden.headers.get('access-control-expose-headers'),null);
