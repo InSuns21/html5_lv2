@@ -12,9 +12,9 @@ test('REF v2 search, dictionary, history, keyboard and responsive themes',async(
  await page.locator('#catalog-search').fill('２.８.１ メッセージ送信');
  const result=page.locator('#results').getByRole('link',{name:'Worker.postMessage()',exact:true});
  await expect(result).toHaveCount(1);await result.focus();await page.keyboard.press('Enter');
- const heading=page.locator('#'+method).getByRole('heading',{level:3});
+ const heading=page.locator('[id="'+method+'"]').getByRole('heading',{level:3});
  await expect(heading).toBeFocused();
- const article=page.locator('#'+method);
+ const article=page.locator('[id="'+method+'"]');
  await expect(article.getByText('DataCloneError',{exact:false})).toBeVisible();
  await expect(article.getByRole('columnheader',{name:'必須・既定値'})).toBeVisible();
  await expect(article.getByText('undefined — 値を返しません。')).toBeVisible();
@@ -25,7 +25,7 @@ test('REF v2 search, dictionary, history, keyboard and responsive themes',async(
  await article.getByRole('button',{name:'構文をコピー'}).click();
  await expect(article.getByText('コピーしました。')).toBeVisible();
  expect(await page.evaluate(()=>navigator.clipboard.readText())).toBe('worker.postMessage(message, transfer);');
- const conceptArticle=page.locator('#'+concept);
+ const conceptArticle=page.locator('[id="'+concept+'"]');
  await expect(conceptArticle.getByText('引数',{exact:true})).toHaveCount(0);
  await expect(conceptArticle.getByText('戻り値',{exact:true})).toHaveCount(0);
  await page.getByRole('navigation',{name:'種類別索引'}).getByRole('link',{name:'構造化クローン'}).click();
@@ -47,7 +47,7 @@ test('REF v2 search, dictionary, history, keyboard and responsive themes',async(
 });
 test('REF v2 public subpath renders item; actual legacy REF remains readable',async({page})=>{
  await mock(page);await page.goto('http://127.0.0.1:4174/html5_lv2/#ref-2.8.1/'+method);
- await expect(page.locator('#'+method).getByRole('heading')).toBeFocused();
+ await expect(page.locator('[id="'+method+'"]').getByRole('heading')).toBeFocused();
  await expect(page.getByRole('navigation',{name:'種類別索引'})).toBeVisible();
  await page.unrouteAll();await page.goto('http://127.0.0.1:4174/html5_lv2/#ref-2.8.4');await page.reload();
  await expect(page.getByRole('heading',{level:1})).toContainText('REF-2.8.4');
