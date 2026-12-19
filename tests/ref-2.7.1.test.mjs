@@ -13,6 +13,7 @@ test('REF-2.7.1 official detail IDs, terminology, syntax and lab',()=>{
  for(const d of detail.items.filter(d=>d.scope==='2.7.1'))for(const term of d.terms)assert.ok(text.includes(term.replace(/\(\)$/,'')),term);
  assert.equal(codes.length,3);
  assert.equal(doc.referenceVersion,2);
+ assert.equal(new Set(items.map(i=>i.id)).size,items.length);
  assert.deepEqual(doc.sections.map(s=>s.id),[1,2,3,4,5].map(n=>'REF-2.7.1-s'+n));
  for(const i of items){assert.ok(i.relatedIds.includes('DAY-30'));assert.ok(i.relatedIds.includes('LAB-30'));if(i.example){new vm.Script(i.example.code);assert.equal(i.example.labId,'LAB-30');}}
  assert.equal(item('get-current-position').returns.type,'undefined');
