@@ -1,6 +1,8 @@
 # CHEAT-2.7.1 位置情報
 
-状態: 未着手
+状態: 進行中
+担当: ChatGPT
+着手: 2026-12-19 16:53:24 JST
 成果物: `content/cheatsheets/2.7.1.json`
 依存: INFRA-SCHEMA, INFRA-SCOPE
 対象: 2.7.1
