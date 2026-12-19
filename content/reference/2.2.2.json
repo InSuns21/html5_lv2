@@ -1,0 +1,2060 @@
+{
+  "id": "REF-2.2.2",
+  "kind": "reference",
+  "title": "DOM（文書・要素・フォーム操作）",
+  "status": "verified",
+  "scope": [
+    "2.2.2"
+  ],
+  "prerequisites": [
+    "DAY-11",
+    "DAY-12",
+    "DAY-13"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "dom",
+      "title": "WHATWG DOM Standard（仕様ソース）",
+      "url": "https://github.com/whatwg/dom/blob/dcd2afda27250eb3e76b1c1b0a80d4ab4625bf56/dom.bs",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "document",
+      "title": "MDN Document",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Document",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "node",
+      "title": "MDN Node",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Node",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "element",
+      "title": "MDN Element",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Element",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "hidden",
+      "title": "WHATWG HTML Standard: hidden",
+      "url": "https://html.spec.whatwg.org/multipage/interaction.html#the-hidden-attribute",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "style",
+      "title": "MDN HTMLElement.style",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "markup",
+      "title": "WHATWG HTML Standard: DOM parsing",
+      "url": "https://html.spec.whatwg.org/multipage/dynamic-markup-insertion.html",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "forms",
+      "title": "WHATWG HTML Standard: form element",
+      "url": "https://html.spec.whatwg.org/multipage/forms.html#the-form-element",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "input",
+      "title": "WHATWG HTML Standard: input element",
+      "url": "https://html.spec.whatwg.org/multipage/input.html",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "validation",
+      "title": "WHATWG HTML Standard: form control infrastructure",
+      "url": "https://html.spec.whatwg.org/multipage/form-control-infrastructure.html",
+      "checked": "2026-12-19"
+    }
+  ],
+  "sections": [
+    {
+      "id": "REF-2.2.2-s1",
+      "title": "文書・ノード・要素の取得",
+      "items": [
+        {
+          "id": "REF-2.2.2-dom",
+          "kind": "concept",
+          "name": "DOM",
+          "summary": "文書をノードのツリーとして表現・操作するモデルです。",
+          "aliases": [
+            "Document Object Model"
+          ],
+          "constraints": [
+            "HTMLのソース文字列と、解析後に生成されたDOMツリーは別です。"
+          ],
+          "relatedIds": [
+            "DAY-11",
+            "LAB-11",
+            "CHEAT-2.2.2",
+            "REF-2.2.2-document",
+            "REF-2.2.2-node",
+            "REF-2.2.2-element"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom",
+            "document",
+            "node",
+            "element"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-tree"
+          ]
+        },
+        {
+          "id": "REF-2.2.2-document",
+          "kind": "interface",
+          "name": "Document",
+          "summary": "文書を表すNodeです。要素生成・ID検索などの起点です。",
+          "aliases": [
+            "document"
+          ],
+          "constraints": [
+            "通常のWindowでは document が現在の文書を参照します。"
+          ],
+          "relatedIds": [
+            "DAY-11",
+            "LAB-11",
+            "CHEAT-2.2.2",
+            "REF-2.2.2-get-element-by-id",
+            "REF-2.2.2-create-element",
+            "REF-2.2.2-forms"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom",
+            "document",
+            "node",
+            "element"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-tree"
+          ]
+        },
+        {
+          "id": "REF-2.2.2-node",
+          "kind": "interface",
+          "name": "Node",
+          "summary": "Document、Element、Text、Commentなどに共通するツリー操作のインターフェースです。",
+          "aliases": [],
+          "constraints": [
+            "すべてのNodeがElementとは限りません。"
+          ],
+          "relatedIds": [
+            "DAY-11",
+            "LAB-11",
+            "CHEAT-2.2.2",
+            "REF-2.2.2-parent-node",
+            "REF-2.2.2-child-nodes",
+            "REF-2.2.2-append-child"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom",
+            "document",
+            "node",
+            "element"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-tree"
+          ]
+        },
+        {
+          "id": "REF-2.2.2-element",
+          "kind": "interface",
+          "name": "Element",
+          "summary": "DOMの要素ノードです。属性・要素子・マークアップを扱います。",
+          "aliases": [],
+          "constraints": [
+            "HTML文書のHTMLElementなどはElementを継承します。"
+          ],
+          "relatedIds": [
+            "DAY-11",
+            "LAB-11",
+            "CHEAT-2.2.2",
+            "REF-2.2.2-children",
+            "REF-2.2.2-get-attribute",
+            "REF-2.2.2-inner-html"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom",
+            "document",
+            "node",
+            "element"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-tree"
+          ]
+        },
+        {
+          "id": "REF-2.2.2-get-element-by-id",
+          "kind": "method",
+          "name": "Document.getElementById()",
+          "summary": "指定IDと一致する最初の要素を取得します。",
+          "aliases": [
+            "document.getElementById",
+            "DocumentFragment.getElementById()",
+            "getElementById"
+          ],
+          "constraints": [
+            "ID文字列を渡し、#は付けません。Element自身にはこのメソッドがありません。",
+            "重複IDはHTML上不正ですが、取得はツリー順の最初の一致です。"
+          ],
+          "relatedIds": [
+            "DAY-11",
+            "LAB-11",
+            "CHEAT-2.2.2",
+            "REF-2.2.2-document",
+            "REF-2.2.2-element"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom",
+            "document",
+            "node",
+            "element"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-tree"
+          ],
+          "syntax": "document.getElementById(elementId)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "elementId",
+              "type": "DOMString",
+              "description": "検索するID。",
+              "required": true
+            }
+          ],
+          "returns": {
+            "type": "Element | null",
+            "description": "一致した要素、存在しなければnull。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "const d = document.implementation.createHTMLDocument();\nd.body.innerHTML = '<div id=\"box\">前<span>A</span><!--注-->後</div>';\nconst box = d.getElementById('box');\nconsole.log(d.getElementById('box') === box, d.getElementById('missing'));",
+            "context": "Windowのclassic script。独立した実験ページで実行します。例のDOMはコード内で生成します。",
+            "labId": "LAB-11"
+          }
+        },
+        {
+          "id": "REF-2.2.2-parent-node",
+          "kind": "property",
+          "name": "Node.parentNode",
+          "summary": "直接の親ノードを参照します。",
+          "aliases": [
+            "parentNode"
+          ],
+          "constraints": [
+            "親はElementとは限りません。"
+          ],
+          "relatedIds": [
+            "DAY-11",
+            "LAB-11",
+            "CHEAT-2.2.2",
+            "REF-2.2.2-parent-element",
+            "REF-2.2.2-node"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom",
+            "document",
+            "node",
+            "element"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-tree"
+          ],
+          "syntax": "node.parentNode",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "Node | null",
+            "description": "親ノード。親がなければnull。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const d = document.implementation.createHTMLDocument();\nd.body.innerHTML = '<div id=\"box\">前<span>A</span><!--注-->後</div>';\nconst box = d.getElementById('box');\nconsole.log(box.firstElementChild.parentNode === box);",
+            "context": "Windowのclassic script。独立した実験ページで実行します。例のDOMはコード内で生成します。",
+            "labId": "LAB-11"
+          }
+        },
+        {
+          "id": "REF-2.2.2-parent-element",
+          "kind": "property",
+          "name": "Node.parentElement",
+          "summary": "直接の親がElementなら取得します。",
+          "aliases": [
+            "parentElement"
+          ],
+          "constraints": [
+            "親がDocumentやDocumentFragmentならnullです。"
+          ],
+          "relatedIds": [
+            "DAY-11",
+            "LAB-11",
+            "CHEAT-2.2.2",
+            "REF-2.2.2-parent-node"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom",
+            "document",
+            "node",
+            "element"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-tree"
+          ],
+          "syntax": "node.parentElement",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "Element | null",
+            "description": "親要素、またはnull。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const d = document.implementation.createHTMLDocument();\nd.body.innerHTML = '<div id=\"box\">前<span>A</span><!--注-->後</div>';\nconst box = d.getElementById('box');\nconsole.log(d.documentElement.parentElement, d.documentElement.parentNode === d);",
+            "context": "Windowのclassic script。独立した実験ページで実行します。例のDOMはコード内で生成します。",
+            "labId": "LAB-11"
+          }
+        },
+        {
+          "id": "REF-2.2.2-child-nodes",
+          "kind": "property",
+          "name": "Node.childNodes",
+          "summary": "直接の子ノードを取得します。",
+          "aliases": [
+            "childNodes"
+          ],
+          "constraints": [
+            "ライブNodeListです。テキスト・コメントも含みます。"
+          ],
+          "relatedIds": [
+            "DAY-11",
+            "LAB-11",
+            "CHEAT-2.2.2",
+            "REF-2.2.2-children",
+            "REF-2.2.2-first-child"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom",
+            "document",
+            "node",
+            "element"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-tree"
+          ],
+          "syntax": "node.childNodes",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "NodeList",
+            "description": "現在の子ノード一覧。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const d = document.implementation.createHTMLDocument();\nd.body.innerHTML = '<div id=\"box\">前<span>A</span><!--注-->後</div>';\nconst box = d.getElementById('box');\nconsole.log(box.childNodes.length); box.appendChild(d.createTextNode('追加')); console.log(box.childNodes.length);",
+            "context": "Windowのclassic script。独立した実験ページで実行します。例のDOMはコード内で生成します。",
+            "labId": "LAB-11"
+          }
+        },
+        {
+          "id": "REF-2.2.2-children",
+          "kind": "property",
+          "name": "ParentNode.children",
+          "summary": "直接の子要素だけを取得します。",
+          "aliases": [
+            "Element.children",
+            "Document.children",
+            "children"
+          ],
+          "constraints": [
+            "Document・Element・DocumentFragmentで利用できるmixinです。ライブHTMLCollectionです。"
+          ],
+          "relatedIds": [
+            "DAY-11",
+            "LAB-11",
+            "CHEAT-2.2.2",
+            "REF-2.2.2-child-nodes",
+            "REF-2.2.2-first-element-child"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom",
+            "document",
+            "node",
+            "element"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-tree"
+          ],
+          "syntax": "parent.children",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "HTMLCollection",
+            "description": "現在の子要素一覧。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const d = document.implementation.createHTMLDocument();\nd.body.innerHTML = '<div id=\"box\">前<span>A</span><!--注-->後</div>';\nconst box = d.getElementById('box');\nconsole.log(box.children.length, box.children[0].tagName);",
+            "context": "Windowのclassic script。独立した実験ページで実行します。例のDOMはコード内で生成します。",
+            "labId": "LAB-11"
+          }
+        },
+        {
+          "id": "REF-2.2.2-first-child",
+          "kind": "property",
+          "name": "Node.firstChild",
+          "summary": "最初の子ノードを取得します。",
+          "aliases": [
+            "firstChild"
+          ],
+          "constraints": [
+            "テキストやコメントの場合もあります。"
+          ],
+          "relatedIds": [
+            "DAY-11",
+            "LAB-11",
+            "CHEAT-2.2.2",
+            "REF-2.2.2-first-element-child"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom",
+            "document",
+            "node",
+            "element"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-tree"
+          ],
+          "syntax": "node.firstChild",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "Node | null",
+            "description": "最初の子、存在しなければnull。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const d = document.implementation.createHTMLDocument();\nd.body.innerHTML = '<div id=\"box\">前<span>A</span><!--注-->後</div>';\nconst box = d.getElementById('box');\nconsole.log(box.firstChild.nodeType, box.firstChild.textContent);",
+            "context": "Windowのclassic script。独立した実験ページで実行します。例のDOMはコード内で生成します。",
+            "labId": "LAB-11"
+          }
+        },
+        {
+          "id": "REF-2.2.2-first-element-child",
+          "kind": "property",
+          "name": "ParentNode.firstElementChild",
+          "summary": "最初の子要素を取得します。",
+          "aliases": [
+            "Element.firstElementChild",
+            "firstElementChild"
+          ],
+          "constraints": [
+            "テキストやコメントを飛ばします。"
+          ],
+          "relatedIds": [
+            "DAY-11",
+            "LAB-11",
+            "CHEAT-2.2.2",
+            "REF-2.2.2-first-child",
+            "REF-2.2.2-children"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom",
+            "document",
+            "node",
+            "element"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-tree"
+          ],
+          "syntax": "parent.firstElementChild",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "Element | null",
+            "description": "最初の子要素、存在しなければnull。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const d = document.implementation.createHTMLDocument();\nd.body.innerHTML = '<div id=\"box\">前<span>A</span><!--注-->後</div>';\nconst box = d.getElementById('box');\nconsole.log(box.firstElementChild.tagName);",
+            "context": "Windowのclassic script。独立した実験ページで実行します。例のDOMはコード内で生成します。",
+            "labId": "LAB-11"
+          }
+        }
+      ]
+    },
+    {
+      "id": "REF-2.2.2-s2",
+      "title": "表示・非表示",
+      "items": [
+        {
+          "id": "REF-2.2.2-hidden",
+          "kind": "property",
+          "name": "HTMLElement.hidden",
+          "summary": "HTMLのhidden属性に対応し、通常の非表示状態を切り替えます。",
+          "aliases": [
+            "hidden"
+          ],
+          "constraints": [
+            "trueは属性を設定、falseは除去します。hidden=\"false\"は非表示状態です。",
+            "CSSで表示状態が上書きされる場合があります。until-foundは補足の別状態で、旧ブラウザで差があります。"
+          ],
+          "relatedIds": [
+            "DAY-11",
+            "LAB-11",
+            "CHEAT-2.2.2",
+            "REF-2.2.2-style",
+            "REF-2.2.2-display"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "hidden",
+            "style",
+            "dom"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-visibility"
+          ],
+          "syntax": "element.hidden = true",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "boolean | 'until-found'",
+            "description": "取得時、属性なしはfalse、通常のhidden状態はtrue、Hidden Until Found状態は文字列until-foundです。",
+            "readOnly": false
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const el = document.createElement('div');\nel.hidden = true; console.log(el.hasAttribute('hidden')); el.hidden = false; console.log(el.hasAttribute('hidden'));",
+            "context": "Windowのclassic script。独立した実験ページで実行します。例のDOMはコード内で生成します。",
+            "labId": "LAB-11"
+          }
+        },
+        {
+          "id": "REF-2.2.2-style",
+          "kind": "property",
+          "name": "ElementCSSInlineStyle.style",
+          "summary": "要素のインラインスタイルを操作するオブジェクトを取得します。",
+          "aliases": [
+            "HTMLElement.style",
+            "style"
+          ],
+          "constraints": [
+            "スタイルシートを含む最終的な計算済み値とは異なります。代入によるcssTextの設定も可能です。"
+          ],
+          "relatedIds": [
+            "DAY-11",
+            "LAB-11",
+            "CHEAT-2.2.2",
+            "REF-2.2.2-display"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "hidden",
+            "style",
+            "dom"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-visibility"
+          ],
+          "syntax": "element.style",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "CSSStyleProperties",
+            "description": "ライブなインライン宣言オブジェクト。CSSStyleDeclarationの機能も持ちます。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const el = document.createElement('div');\nel.style.color = 'red'; console.log(el.style.color);",
+            "context": "Windowのclassic script。独立した実験ページで実行します。例のDOMはコード内で生成します。",
+            "labId": "LAB-11"
+          }
+        },
+        {
+          "id": "REF-2.2.2-display",
+          "kind": "property",
+          "name": "CSSStyleProperties.display",
+          "summary": "インラインのdisplay宣言を設定・取得します。",
+          "aliases": [
+            "style.display",
+            "HTMLElement.style.display"
+          ],
+          "constraints": [
+            "noneは通常レイアウトから除外しますがDOMからは削除しません。空文字列でインライン宣言を解除します。"
+          ],
+          "relatedIds": [
+            "DAY-11",
+            "LAB-11",
+            "CHEAT-2.2.2",
+            "REF-2.2.2-hidden",
+            "REF-2.2.2-style",
+            "REF-2.2.2-remove-child"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "hidden",
+            "style",
+            "dom"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-visibility"
+          ],
+          "syntax": "element.style.display = 'none'",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "CSSOMString",
+            "description": "インラインのdisplay値。宣言がなければ空文字列。",
+            "readOnly": false
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const el = document.createElement('div');\nel.style.display = 'none'; console.log(el.style.display); el.style.display = ''; console.log(el.style.display === '');",
+            "context": "Windowのclassic script。独立した実験ページで実行します。例のDOMはコード内で生成します。",
+            "labId": "LAB-11"
+          }
+        }
+      ]
+    },
+    {
+      "id": "REF-2.2.2-s3",
+      "title": "内容の上書き",
+      "items": [
+        {
+          "id": "REF-2.2.2-inner-html",
+          "kind": "property",
+          "name": "Element.innerHTML",
+          "summary": "子ノードをHTMLとして直列化・解析して取得・置換します。",
+          "aliases": [
+            "innerHTML"
+          ],
+          "constraints": [
+            "代入により既存の子ノードは置き換わります。信頼できない入力を代入するとXSSの危険があります。",
+            "Trusted Typesを強制する環境では文字列代入が制約される場合があります。"
+          ],
+          "relatedIds": [
+            "DAY-11",
+            "LAB-11",
+            "CHEAT-2.2.2",
+            "REF-2.2.2-text-content"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom",
+            "node",
+            "markup",
+            "element"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-content"
+          ],
+          "syntax": "element.innerHTML = '<b>北</b>'",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "DOMString / TrustedHTML",
+            "description": "取得はマークアップ文字列、代入はHTMLとして解析する入力。",
+            "readOnly": false
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const el = document.createElement('div');\nel.innerHTML = '<b>北</b>'; console.log(el.children.length, el.textContent);",
+            "context": "Windowのclassic script。独立した実験ページで実行します。例のDOMはコード内で生成します。",
+            "labId": "LAB-11"
+          },
+          "exceptions": [
+            {
+              "name": "TypeError",
+              "condition": "Trusted Typesが強制され、文字列を受け入れられない場合。"
+            },
+            {
+              "name": "SyntaxError",
+              "condition": "XML文書で不正なマークアップを解析する場合。"
+            }
+          ]
+        },
+        {
+          "id": "REF-2.2.2-text-content",
+          "kind": "property",
+          "name": "Node.textContent",
+          "summary": "テキスト内容を取得し、代入時はテキストとして置き換えます。",
+          "aliases": [
+            "textContent"
+          ],
+          "constraints": [
+            "Elementの取得では子孫のテキストを連結し、コメントは除外します。DocumentやDocumentTypeではnullです。",
+            "HTMLとして解釈しないため、通常の要素にユーザー入力をテキストとして表示する場合に適します。"
+          ],
+          "relatedIds": [
+            "DAY-11",
+            "LAB-11",
+            "CHEAT-2.2.2",
+            "REF-2.2.2-inner-html"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom",
+            "node",
+            "markup",
+            "element"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-content"
+          ],
+          "syntax": "node.textContent = '<b>北</b>'",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "DOMString | null",
+            "description": "ノードのテキスト内容、またはnull。代入するnullは空文字列として扱われます。",
+            "readOnly": false
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const el = document.createElement('div');\nel.textContent = '<b>北</b>'; console.log(el.children.length, el.textContent);",
+            "context": "Windowのclassic script。独立した実験ページで実行します。例のDOMはコード内で生成します。",
+            "labId": "LAB-11"
+          }
+        }
+      ]
+    },
+    {
+      "id": "REF-2.2.2-s4",
+      "title": "ノードの生成・挿入・削除",
+      "items": [
+        {
+          "id": "REF-2.2.2-create-element",
+          "kind": "method",
+          "name": "Document.createElement()",
+          "summary": "指定ローカル名の新しい要素を生成します。",
+          "aliases": [
+            "createElement()"
+          ],
+          "constraints": [
+            "生成だけではDOMに挿入しません。HTML文書では名前をASCII小文字化します。SVG等の名前空間を指定するにはcreateElementNS()を使用します。"
+          ],
+          "relatedIds": [
+            "DAY-11",
+            "LAB-11",
+            "CHEAT-2.2.2",
+            "REF-2.2.2-document",
+            "REF-2.2.2-append-child"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom",
+            "document",
+            "node"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-mutation"
+          ],
+          "syntax": "document.createElement(localName, options)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "localName",
+              "type": "DOMString",
+              "description": "生成する要素のローカル名。",
+              "required": true
+            },
+            {
+              "name": "options",
+              "type": "DOMString | ElementCreationOptions",
+              "description": "カスタム要素等のオプション。",
+              "required": false,
+              "defaultValue": "{}"
+            }
+          ],
+          "returns": {
+            "type": "Element",
+            "description": "新しい要素。HTML文書では通常HTMLElement派生型。"
+          },
+          "exceptions": [
+            {
+              "name": "InvalidCharacterError",
+              "condition": "ローカル名が許可されない形式の場合。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const el = document.createElement('DIV'); console.log(el.tagName, el.parentNode);",
+            "context": "Windowのclassic script。独立した実験ページで実行します。例のDOMはコード内で生成します。",
+            "labId": "LAB-11"
+          }
+        },
+        {
+          "id": "REF-2.2.2-create-text-node",
+          "kind": "method",
+          "name": "Document.createTextNode()",
+          "summary": "HTMLとして解析せずテキストノードを生成します。",
+          "aliases": [
+            "createTextNode()"
+          ],
+          "constraints": [
+            "生成だけでは挿入されません。"
+          ],
+          "relatedIds": [
+            "DAY-11",
+            "LAB-11",
+            "CHEAT-2.2.2",
+            "REF-2.2.2-text-content",
+            "REF-2.2.2-append-child"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom",
+            "document",
+            "node"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-mutation"
+          ],
+          "syntax": "document.createTextNode(data)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "data",
+              "type": "DOMString",
+              "description": "テキスト内容。",
+              "required": true
+            }
+          ],
+          "returns": {
+            "type": "Text",
+            "description": "新しいテキストノード。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "const t = document.createTextNode('<b>A</b>'); console.log(t.nodeType, t.data);",
+            "context": "Windowのclassic script。独立した実験ページで実行します。例のDOMはコード内で生成します。",
+            "labId": "LAB-11"
+          }
+        },
+        {
+          "id": "REF-2.2.2-insert-before",
+          "kind": "method",
+          "name": "Node.insertBefore()",
+          "summary": "指定子ノードの直前にノードを挿入します。",
+          "aliases": [
+            "insertBefore()"
+          ],
+          "constraints": [
+            "参照子がnullなら末尾に挿入します。参照子は親の直接の子である必要があります。既存ノードは移動します。DocumentFragmentの子は移されます。"
+          ],
+          "relatedIds": [
+            "DAY-11",
+            "LAB-11",
+            "CHEAT-2.2.2",
+            "REF-2.2.2-append-child",
+            "REF-2.2.2-remove-child"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom",
+            "document",
+            "node"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-mutation"
+          ],
+          "syntax": "parent.insertBefore(node, child)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "node",
+              "type": "Node",
+              "description": "挿入するノード。",
+              "required": true
+            },
+            {
+              "name": "child",
+              "type": "Node | null",
+              "description": "基準となる直接の子、またはnull。",
+              "required": true
+            }
+          ],
+          "returns": {
+            "type": "Node",
+            "description": "渡したnode自身。DocumentFragmentなら空になったfragment自身。"
+          },
+          "exceptions": [
+            {
+              "name": "NotFoundError",
+              "condition": "参照子がparentの子ではない場合。"
+            },
+            {
+              "name": "HierarchyRequestError",
+              "condition": "循環や許可されない親子構造になる場合。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const ul = document.createElement('ul');\nul.innerHTML = '<li>A</li><li>C</li>';\nconst b = document.createElement('li'); b.textContent = 'B';\nconsole.log(ul.insertBefore(b,ul.lastElementChild) === b, Array.from(ul.children,e=>e.textContent).join(','));",
+            "context": "Windowのclassic script。独立した実験ページで実行します。例のDOMはコード内で生成します。",
+            "labId": "LAB-11"
+          }
+        },
+        {
+          "id": "REF-2.2.2-append-child",
+          "kind": "method",
+          "name": "Node.appendChild()",
+          "summary": "ノードを最後の子として追加します。",
+          "aliases": [
+            "appendChild()"
+          ],
+          "constraints": [
+            "既存ノードの追加は複製ではなく移動です。DocumentFragmentではその子が移動してfragmentは空になります。"
+          ],
+          "relatedIds": [
+            "DAY-11",
+            "LAB-11",
+            "CHEAT-2.2.2",
+            "REF-2.2.2-insert-before",
+            "REF-2.2.2-remove-child"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom",
+            "document",
+            "node"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-mutation"
+          ],
+          "syntax": "parent.appendChild(node)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "node",
+              "type": "Node",
+              "description": "挿入するノード。",
+              "required": true
+            }
+          ],
+          "returns": {
+            "type": "Node",
+            "description": "渡したnode自身。DocumentFragmentの場合もfragment自身。"
+          },
+          "exceptions": [
+            {
+              "name": "HierarchyRequestError",
+              "condition": "循環や許可されない親子構造になる場合。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const ul = document.createElement('ul');\nul.innerHTML = '<li>A</li><li>C</li>';\nconst b = document.createElement('li'); b.textContent = 'B';\nconst a=ul.firstElementChild; console.log(ul.appendChild(a)===a,Array.from(ul.children,e=>e.textContent).join(','));",
+            "context": "Windowのclassic script。独立した実験ページで実行します。例のDOMはコード内で生成します。",
+            "labId": "LAB-11"
+          }
+        },
+        {
+          "id": "REF-2.2.2-remove-child",
+          "kind": "method",
+          "name": "Node.removeChild()",
+          "summary": "指定した直接の子ノードを取り外します。",
+          "aliases": [
+            "removeChild()"
+          ],
+          "constraints": [
+            "外したノードへの参照は残るため再挿入できます。"
+          ],
+          "relatedIds": [
+            "DAY-11",
+            "LAB-11",
+            "CHEAT-2.2.2",
+            "REF-2.2.2-insert-before",
+            "REF-2.2.2-append-child"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom",
+            "document",
+            "node"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-mutation"
+          ],
+          "syntax": "parent.removeChild(child)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "child",
+              "type": "Node",
+              "description": "取り外す直接の子。",
+              "required": true
+            }
+          ],
+          "returns": {
+            "type": "Node",
+            "description": "取り外した子自身。"
+          },
+          "exceptions": [
+            {
+              "name": "NotFoundError",
+              "condition": "指定ノードがparentの直接の子ではない場合。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const ul = document.createElement('ul');\nul.innerHTML = '<li>A</li><li>C</li>';\nconst b = document.createElement('li'); b.textContent = 'B';\nconst a=ul.firstElementChild; console.log(ul.removeChild(a)===a,a.parentNode); try{ul.removeChild(a)}catch(e){console.log(e.name)}",
+            "context": "Windowのclassic script。独立した実験ページで実行します。例のDOMはコード内で生成します。",
+            "labId": "LAB-11"
+          }
+        }
+      ]
+    },
+    {
+      "id": "REF-2.2.2-s5",
+      "title": "属性の取得・追加・削除",
+      "items": [
+        {
+          "id": "REF-2.2.2-attr",
+          "kind": "interface",
+          "name": "Attr",
+          "summary": "要素の属性を表すNodeです。",
+          "aliases": [],
+          "constraints": [
+            "属性は子ノードの一覧には含まれません。ownerElementが所有する要素を示します。"
+          ],
+          "relatedIds": [
+            "DAY-11",
+            "LAB-11",
+            "CHEAT-2.2.2",
+            "REF-2.2.2-create-attribute",
+            "REF-2.2.2-attribute-value",
+            "REF-2.2.2-owner-element"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom",
+            "element",
+            "document"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-attributes"
+          ]
+        },
+        {
+          "id": "REF-2.2.2-create-attribute",
+          "kind": "method",
+          "name": "Document.createAttribute()",
+          "summary": "指定名のAttrを生成します。",
+          "aliases": [
+            "createAttribute()"
+          ],
+          "constraints": [
+            "HTML文書では名前をASCII小文字化します。生成直後は要素に所属しません。"
+          ],
+          "relatedIds": [
+            "DAY-11",
+            "LAB-11",
+            "CHEAT-2.2.2",
+            "REF-2.2.2-attr",
+            "REF-2.2.2-set-attribute-node"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom",
+            "element",
+            "document"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-attributes"
+          ],
+          "syntax": "document.createAttribute(localName)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "localName",
+              "type": "DOMString",
+              "description": "属性のローカル名。",
+              "required": true
+            }
+          ],
+          "returns": {
+            "type": "Attr",
+            "description": "値が空文字列で、所有要素がないAttr。"
+          },
+          "exceptions": [
+            {
+              "name": "InvalidCharacterError",
+              "condition": "属性名が許可されない形式の場合。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const a=document.createAttribute('data-zone'); console.log(a.value === '',a.ownerElement);",
+            "context": "Windowのclassic script。独立した実験ページで実行します。例のDOMはコード内で生成します。",
+            "labId": "LAB-11"
+          }
+        },
+        {
+          "id": "REF-2.2.2-attribute-value",
+          "kind": "property",
+          "name": "Attr.value",
+          "summary": "Attrの文字列値を取得・設定します。",
+          "aliases": [
+            "Attr.nodeValue"
+          ],
+          "constraints": [
+            "取り付け済みのAttrでは所有要素の属性値も変化します。"
+          ],
+          "relatedIds": [
+            "DAY-11",
+            "LAB-11",
+            "CHEAT-2.2.2",
+            "REF-2.2.2-create-attribute",
+            "REF-2.2.2-owner-element"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom",
+            "element",
+            "document"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-attributes"
+          ],
+          "syntax": "attr.value = 'east'",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "DOMString",
+            "description": "属性値。",
+            "readOnly": false
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const a=document.createAttribute('data-zone'); a.value='east'; console.log(a.value);",
+            "context": "Windowのclassic script。独立した実験ページで実行します。例のDOMはコード内で生成します。",
+            "labId": "LAB-11"
+          }
+        },
+        {
+          "id": "REF-2.2.2-owner-element",
+          "kind": "property",
+          "name": "Attr.ownerElement",
+          "summary": "Attrが所属する要素を取得します。",
+          "aliases": [],
+          "constraints": [
+            "所属していない場合はnullです。parentNodeとは異なります。"
+          ],
+          "relatedIds": [
+            "DAY-11",
+            "LAB-11",
+            "CHEAT-2.2.2",
+            "REF-2.2.2-attr",
+            "REF-2.2.2-set-attribute-node"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom",
+            "element",
+            "document"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-attributes"
+          ],
+          "syntax": "attr.ownerElement",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "Element | null",
+            "description": "所有要素、またはnull。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const el = document.createElement('div');\nconst a=document.createAttribute('data-zone'); el.setAttributeNode(a); console.log(a.ownerElement===el);",
+            "context": "Windowのclassic script。独立した実験ページで実行します。例のDOMはコード内で生成します。",
+            "labId": "LAB-11"
+          }
+        },
+        {
+          "id": "REF-2.2.2-get-attribute",
+          "kind": "method",
+          "name": "Element.getAttribute()",
+          "summary": "指定した名前の属性値を取得します。",
+          "aliases": [
+            "getAttribute()"
+          ],
+          "constraints": [
+            "存在しない場合と、値が空文字列の場合を区別します。HTML文書のHTML要素では名前をASCII小文字化して照合します。"
+          ],
+          "relatedIds": [
+            "DAY-11",
+            "LAB-11",
+            "CHEAT-2.2.2",
+            "REF-2.2.2-has-attribute",
+            "REF-2.2.2-set-attribute"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom",
+            "element",
+            "document"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-attributes"
+          ],
+          "syntax": "element.getAttribute(qualifiedName)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "qualifiedName",
+              "type": "DOMString",
+              "description": "属性名。",
+              "required": true
+            }
+          ],
+          "returns": {
+            "type": "DOMString | null",
+            "description": "値。属性がなければnull。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "const el = document.createElement('div');\nconsole.log(el.getAttribute('data-zone')); el.setAttribute('data-zone',''); console.log(el.getAttribute('data-zone')==='');",
+            "context": "Windowのclassic script。独立した実験ページで実行します。例のDOMはコード内で生成します。",
+            "labId": "LAB-11"
+          }
+        },
+        {
+          "id": "REF-2.2.2-has-attribute",
+          "kind": "method",
+          "name": "Element.hasAttribute()",
+          "summary": "指定名の属性が存在するか判定します。",
+          "aliases": [
+            "hasAttribute()"
+          ],
+          "constraints": [
+            "値が空でも存在すればtrueです。"
+          ],
+          "relatedIds": [
+            "DAY-11",
+            "LAB-11",
+            "CHEAT-2.2.2",
+            "REF-2.2.2-get-attribute",
+            "REF-2.2.2-remove-attribute"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom",
+            "element",
+            "document"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-attributes"
+          ],
+          "syntax": "element.hasAttribute(qualifiedName)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "qualifiedName",
+              "type": "DOMString",
+              "description": "属性名。",
+              "required": true
+            }
+          ],
+          "returns": {
+            "type": "boolean",
+            "description": "存在すればtrue。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "const el = document.createElement('div');\nel.setAttribute('data-zone',''); console.log(el.hasAttribute('data-zone'));",
+            "context": "Windowのclassic script。独立した実験ページで実行します。例のDOMはコード内で生成します。",
+            "labId": "LAB-11"
+          }
+        },
+        {
+          "id": "REF-2.2.2-set-attribute",
+          "kind": "method",
+          "name": "Element.setAttribute()",
+          "summary": "属性を追加または更新します。",
+          "aliases": [
+            "setAttribute()"
+          ],
+          "constraints": [
+            "既存属性は値を置き換えます。通常のHTML属性値は文字列として扱われます。",
+            "イベントハンドラ属性など一部はTrusted Typesの制約を受ける場合があります。"
+          ],
+          "relatedIds": [
+            "DAY-11",
+            "LAB-11",
+            "CHEAT-2.2.2",
+            "REF-2.2.2-get-attribute",
+            "REF-2.2.2-set-attribute-node"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom",
+            "element",
+            "document"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-attributes"
+          ],
+          "syntax": "element.setAttribute(qualifiedName, value)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "qualifiedName",
+              "type": "DOMString",
+              "description": "属性名。",
+              "required": true
+            },
+            {
+              "name": "value",
+              "type": "DOMString | TrustedType",
+              "description": "属性値。通常は文字列。",
+              "required": true
+            }
+          ],
+          "returns": {
+            "type": "undefined",
+            "description": "戻り値なし。"
+          },
+          "exceptions": [
+            {
+              "name": "InvalidCharacterError",
+              "condition": "新規属性名が許可されない形式の場合。"
+            },
+            {
+              "name": "TypeError",
+              "condition": "Trusted Typesが強制され、対象属性の入力が不適切な場合。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const el = document.createElement('div');\nel.setAttribute('data-zone','east'); el.setAttribute('data-zone','west'); console.log(el.getAttribute('data-zone'));",
+            "context": "Windowのclassic script。独立した実験ページで実行します。例のDOMはコード内で生成します。",
+            "labId": "LAB-11"
+          }
+        },
+        {
+          "id": "REF-2.2.2-remove-attribute",
+          "kind": "method",
+          "name": "Element.removeAttribute()",
+          "summary": "指定属性を削除します。",
+          "aliases": [
+            "removeAttribute()"
+          ],
+          "constraints": [
+            "存在しない属性の削除は何もしません。"
+          ],
+          "relatedIds": [
+            "DAY-11",
+            "LAB-11",
+            "CHEAT-2.2.2",
+            "REF-2.2.2-has-attribute",
+            "REF-2.2.2-get-attribute"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom",
+            "element",
+            "document"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-attributes"
+          ],
+          "syntax": "element.removeAttribute(qualifiedName)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "qualifiedName",
+              "type": "DOMString",
+              "description": "属性名。",
+              "required": true
+            }
+          ],
+          "returns": {
+            "type": "undefined",
+            "description": "戻り値なし。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "const el = document.createElement('div');\nel.setAttribute('data-zone','east'); el.removeAttribute('data-zone'); console.log(el.hasAttribute('data-zone'));",
+            "context": "Windowのclassic script。独立した実験ページで実行します。例のDOMはコード内で生成します。",
+            "labId": "LAB-11"
+          }
+        },
+        {
+          "id": "REF-2.2.2-set-attribute-node",
+          "kind": "method",
+          "name": "Element.setAttributeNode()",
+          "summary": "Attrを要素に取り付けます。",
+          "aliases": [
+            "setAttributeNode()"
+          ],
+          "constraints": [
+            "他の要素が所有するAttrをそのまま使えません。通常はsetAttribute()で十分です。"
+          ],
+          "relatedIds": [
+            "DAY-11",
+            "LAB-11",
+            "CHEAT-2.2.2",
+            "REF-2.2.2-create-attribute",
+            "REF-2.2.2-set-attribute",
+            "REF-2.2.2-owner-element"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom",
+            "element",
+            "document"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-attributes"
+          ],
+          "syntax": "element.setAttributeNode(attr)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "attr",
+              "type": "Attr",
+              "description": "取り付ける属性ノード。",
+              "required": true
+            }
+          ],
+          "returns": {
+            "type": "Attr | null",
+            "description": "置換されたAttr、同じAttrの再設定ではそのAttr、以前の属性がなければnull。"
+          },
+          "exceptions": [
+            {
+              "name": "InUseAttributeError",
+              "condition": "attrが別の要素に所属している場合。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const el = document.createElement('div');\nconst a=document.createAttribute('data-zone'); a.value='east'; console.log(el.setAttributeNode(a),el.getAttribute('data-zone'));",
+            "context": "Windowのclassic script。独立した実験ページで実行します。例のDOMはコード内で生成します。",
+            "labId": "LAB-11"
+          }
+        }
+      ]
+    },
+    {
+      "id": "REF-2.2.2-s6",
+      "title": "フォームデータ・制約検証・送信",
+      "items": [
+        {
+          "id": "REF-2.2.2-forms",
+          "kind": "property",
+          "name": "Document.forms",
+          "summary": "文書内のフォーム要素のコレクションを取得します。",
+          "aliases": [
+            "document.forms"
+          ],
+          "constraints": [
+            "ライブHTMLCollectionです。namedItem()でIDやnameによる取得ができます。"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "LAB-12",
+            "CHEAT-2.2.2",
+            "REF-2.2.2-elements",
+            "REF-2.2.2-document"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom",
+            "forms",
+            "input",
+            "validation"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-forms"
+          ],
+          "syntax": "document.forms",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "HTMLCollection",
+            "description": "文書内のform要素一覧。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const d = document.implementation.createHTMLDocument();\nd.body.innerHTML = '<form id=\"f\"><input name=\"count\" type=\"number\" min=\"1\" max=\"5\" value=\"8\" required></form>';\nconst f = d.forms.namedItem('f'); const n = f.elements.namedItem('count');\nconsole.log(d.forms.length,d.forms.namedItem('f')===f);",
+            "context": "Windowのclassic script。独立した実験ページで実行します。例のDOMはコード内で生成します。",
+            "labId": "LAB-12"
+          }
+        },
+        {
+          "id": "REF-2.2.2-elements",
+          "kind": "property",
+          "name": "HTMLFormElement.elements",
+          "summary": "フォームに関連付けられたコントロールのコレクションです。",
+          "aliases": [
+            "form.elements"
+          ],
+          "constraints": [
+            "フォームの子孫に限らずform属性などによる関連付けも含みます。複数の同名コントロールではnamedItemがRadioNodeListを返す場合があります。"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "LAB-12",
+            "CHEAT-2.2.2",
+            "REF-2.2.2-forms",
+            "REF-2.2.2-input-value"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom",
+            "forms",
+            "input",
+            "validation"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-forms"
+          ],
+          "syntax": "form.elements",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "HTMLFormControlsCollection",
+            "description": "ライブなコントロール一覧。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const d = document.implementation.createHTMLDocument();\nd.body.innerHTML = '<form id=\"f\"><input name=\"count\" type=\"number\" min=\"1\" max=\"5\" value=\"8\" required></form>';\nconst f = d.forms.namedItem('f'); const n = f.elements.namedItem('count');\nconsole.log(f.elements.length,n.name);",
+            "context": "Windowのclassic script。独立した実験ページで実行します。例のDOMはコード内で生成します。",
+            "labId": "LAB-12"
+          }
+        },
+        {
+          "id": "REF-2.2.2-input-value",
+          "kind": "property",
+          "name": "HTMLInputElement.value",
+          "summary": "入力要素の現在の値を文字列で扱います。",
+          "aliases": [
+            "input.value"
+          ],
+          "constraints": [
+            "type=numberでも文字列です。現在値はvalue属性の初期値と異なる場合があります。ファイル入力等は代入制約があります。"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "LAB-12",
+            "CHEAT-2.2.2",
+            "REF-2.2.2-value-as-number",
+            "REF-2.2.2-elements"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom",
+            "forms",
+            "input",
+            "validation"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-forms"
+          ],
+          "syntax": "input.value = '3'",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "DOMString",
+            "description": "現在値。",
+            "readOnly": false
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const d = document.implementation.createHTMLDocument();\nd.body.innerHTML = '<form id=\"f\"><input name=\"count\" type=\"number\" min=\"1\" max=\"5\" value=\"8\" required></form>';\nconst f = d.forms.namedItem('f'); const n = f.elements.namedItem('count');\nn.value='3'; console.log(typeof n.value,n.value,n.getAttribute('value'));",
+            "context": "Windowのclassic script。独立した実験ページで実行します。例のDOMはコード内で生成します。",
+            "labId": "LAB-12"
+          },
+          "exceptions": [
+            {
+              "name": "InvalidStateError",
+              "condition": "ファイル入力のvalueに空でない文字列を代入した場合。"
+            }
+          ]
+        },
+        {
+          "id": "REF-2.2.2-value-as-number",
+          "kind": "property",
+          "name": "HTMLInputElement.valueAsNumber",
+          "summary": "入力値を数値として扱います。",
+          "aliases": [
+            "valueAsNumber"
+          ],
+          "constraints": [
+            "適用外の入力型や変換不可の値は取得時NaNです。NaNを代入すると適用対象では空文字列になります。"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "LAB-12",
+            "CHEAT-2.2.2",
+            "REF-2.2.2-input-value",
+            "REF-2.2.2-validity"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom",
+            "forms",
+            "input",
+            "validation"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-forms"
+          ],
+          "syntax": "input.valueAsNumber",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "unrestricted double",
+            "description": "数値またはNaN。",
+            "readOnly": false
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const d = document.implementation.createHTMLDocument();\nd.body.innerHTML = '<form id=\"f\"><input name=\"count\" type=\"number\" min=\"1\" max=\"5\" value=\"8\" required></form>';\nconst f = d.forms.namedItem('f'); const n = f.elements.namedItem('count');\nconsole.log(n.valueAsNumber); n.valueAsNumber=NaN; console.log(n.value==='');",
+            "context": "Windowのclassic script。独立した実験ページで実行します。例のDOMはコード内で生成します。",
+            "labId": "LAB-12"
+          },
+          "exceptions": [
+            {
+              "name": "TypeError",
+              "condition": "無限大を代入した場合。"
+            },
+            {
+              "name": "InvalidStateError",
+              "condition": "適用外の入力型に代入した場合。"
+            }
+          ]
+        },
+        {
+          "id": "REF-2.2.2-checked",
+          "kind": "property",
+          "name": "HTMLInputElement.checked",
+          "summary": "チェックボックスやラジオボタンの現在の選択状態です。",
+          "aliases": [
+            "checked"
+          ],
+          "constraints": [
+            "checked属性の有無（初期値）と現在のcheckedは異なり得ます。"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "LAB-12",
+            "CHEAT-2.2.2",
+            "REF-2.2.2-input-value"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom",
+            "forms",
+            "input",
+            "validation"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-forms"
+          ],
+          "syntax": "input.checked",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "boolean",
+            "description": "現在の選択状態。",
+            "readOnly": false
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const n=document.createElement('input'); n.type='checkbox'; n.setAttribute('checked',''); n.checked=false; console.log(n.checked,n.hasAttribute('checked'));",
+            "context": "Windowのclassic script。独立した実験ページで実行します。例のDOMはコード内で生成します。",
+            "labId": "LAB-12"
+          }
+        },
+        {
+          "id": "REF-2.2.2-validity",
+          "kind": "property",
+          "name": "HTMLInputElement.validity",
+          "summary": "入力値の制約違反の状態を取得します。",
+          "aliases": [
+            "ValidityState"
+          ],
+          "constraints": [
+            "valueMissing、typeMismatch、rangeUnderflow、rangeOverflow、patternMismatch、customErrorなどを確認できます。"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "LAB-12",
+            "CHEAT-2.2.2",
+            "REF-2.2.2-check-validity",
+            "REF-2.2.2-set-custom-validity"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom",
+            "forms",
+            "input",
+            "validation"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-forms"
+          ],
+          "syntax": "input.validity",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "ValidityState",
+            "description": "制約違反の種類とvalidを表す状態オブジェクト。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const d = document.implementation.createHTMLDocument();\nd.body.innerHTML = '<form id=\"f\"><input name=\"count\" type=\"number\" min=\"1\" max=\"5\" value=\"8\" required></form>';\nconst f = d.forms.namedItem('f'); const n = f.elements.namedItem('count');\nconsole.log(n.validity.rangeOverflow,n.validity.valid);",
+            "context": "Windowのclassic script。独立した実験ページで実行します。例のDOMはコード内で生成します。",
+            "labId": "LAB-12"
+          }
+        },
+        {
+          "id": "REF-2.2.2-constraints",
+          "kind": "concept",
+          "name": "制約検証（constraint validation）",
+          "summary": "required、type、min/max、pattern、step等の入力制約を検証する仕組みです。",
+          "aliases": [
+            "constraint validation"
+          ],
+          "constraints": [
+            "検証対象外のコントロールもあります。クライアント検証は回避可能なためサーバー側検証が必要です。",
+            "novalidateやformnovalidateは対話的な送信時検証を抑制できます。"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "LAB-12",
+            "CHEAT-2.2.2",
+            "REF-2.2.2-validity",
+            "REF-2.2.2-check-validity",
+            "REF-2.2.2-request-submit"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom",
+            "forms",
+            "input",
+            "validation"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-forms"
+          ]
+        },
+        {
+          "id": "REF-2.2.2-check-validity",
+          "kind": "method",
+          "name": "HTMLFormElement.checkValidity()",
+          "summary": "フォームに関連する検証対象コントロールの有効性を検査します。",
+          "aliases": [
+            "checkValidity()",
+            "HTMLInputElement.checkValidity()"
+          ],
+          "constraints": [
+            "不正な対象でinvalidイベントが発生します。フォーム送信は行いません。個別入力の同名メソッドは当該入力だけを検証します。"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "LAB-12",
+            "CHEAT-2.2.2",
+            "REF-2.2.2-validity",
+            "REF-2.2.2-report-validity",
+            "REF-2.2.2-constraints"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom",
+            "forms",
+            "input",
+            "validation"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-forms"
+          ],
+          "syntax": "form.checkValidity()",
+          "syntaxLanguage": "javascript",
+          "parameters": [],
+          "returns": {
+            "type": "boolean",
+            "description": "検証対象がすべて有効ならtrue。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "const d = document.implementation.createHTMLDocument();\nd.body.innerHTML = '<form id=\"f\"><input name=\"count\" type=\"number\" min=\"1\" max=\"5\" value=\"8\" required></form>';\nconst f = d.forms.namedItem('f'); const n = f.elements.namedItem('count');\nconsole.log(f.checkValidity()); n.value='3'; console.log(f.checkValidity());",
+            "context": "Windowのclassic script。独立した実験ページで実行します。例のDOMはコード内で生成します。",
+            "labId": "LAB-12"
+          }
+        },
+        {
+          "id": "REF-2.2.2-report-validity",
+          "kind": "method",
+          "name": "HTMLFormElement.reportValidity()",
+          "summary": "制約検証を実施し、必要に応じて利用者へ問題を通知します。",
+          "aliases": [
+            "reportValidity()",
+            "HTMLInputElement.reportValidity()"
+          ],
+          "constraints": [
+            "検証エラーがありinvalidイベントが取り消されなければ、ブラウザが問題を報告します。表示方法は環境に依存します。"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "LAB-12",
+            "CHEAT-2.2.2",
+            "REF-2.2.2-check-validity",
+            "REF-2.2.2-validity"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom",
+            "forms",
+            "input",
+            "validation"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-forms"
+          ],
+          "syntax": "form.reportValidity()",
+          "syntaxLanguage": "javascript",
+          "parameters": [],
+          "returns": {
+            "type": "boolean",
+            "description": "検証対象がすべて有効ならtrue。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "const d = document.implementation.createHTMLDocument();\nd.body.innerHTML = '<form id=\"f\"><input name=\"count\" type=\"number\" min=\"1\" max=\"5\" value=\"8\" required></form>';\nconst f = d.forms.namedItem('f'); const n = f.elements.namedItem('count');\nn.value='3'; console.log(f.reportValidity());",
+            "context": "Windowのclassic script。独立した実験ページで実行します。例のDOMはコード内で生成します。",
+            "labId": "LAB-12"
+          }
+        },
+        {
+          "id": "REF-2.2.2-set-custom-validity",
+          "kind": "method",
+          "name": "HTMLInputElement.setCustomValidity()",
+          "summary": "独自の制約違反メッセージを設定・解除します。",
+          "aliases": [
+            "setCustomValidity()"
+          ],
+          "constraints": [
+            "空でない文字列でcustomErrorとなります。解除には空文字列を指定します。"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "LAB-12",
+            "CHEAT-2.2.2",
+            "REF-2.2.2-validity",
+            "REF-2.2.2-check-validity"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom",
+            "forms",
+            "input",
+            "validation"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-forms"
+          ],
+          "syntax": "input.setCustomValidity(error)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "error",
+              "type": "DOMString",
+              "description": "エラーメッセージ。空文字列で解除。",
+              "required": true
+            }
+          ],
+          "returns": {
+            "type": "undefined",
+            "description": "戻り値なし。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "const d = document.implementation.createHTMLDocument();\nd.body.innerHTML = '<form id=\"f\"><input name=\"count\" type=\"number\" min=\"1\" max=\"5\" value=\"8\" required></form>';\nconst f = d.forms.namedItem('f'); const n = f.elements.namedItem('count');\nn.value='3'; n.setCustomValidity('確認'); console.log(f.checkValidity()); n.setCustomValidity(''); console.log(f.checkValidity());",
+            "context": "Windowのclassic script。独立した実験ページで実行します。例のDOMはコード内で生成します。",
+            "labId": "LAB-12"
+          }
+        },
+        {
+          "id": "REF-2.2.2-request-submit",
+          "kind": "method",
+          "name": "HTMLFormElement.requestSubmit()",
+          "summary": "送信ボタンによる送信と同様の手順を要求します。",
+          "aliases": [
+            "requestSubmit()"
+          ],
+          "constraints": [
+            "通常は対話的な検証とsubmitイベントを経ます。novalidateなどの設定で検証は省略され得ます。",
+            "実際の送信はsubmitイベントを取り消すことで防ぎます。"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "LAB-12",
+            "CHEAT-2.2.2",
+            "REF-2.2.2-check-validity",
+            "REF-2.2.2-submit",
+            "REF-2.2.2-prevent-default"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom",
+            "forms",
+            "input",
+            "validation"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-forms"
+          ],
+          "syntax": "form.requestSubmit(submitter)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "submitter",
+              "type": "HTMLElement | null",
+              "description": "指定する送信ボタン。",
+              "required": false,
+              "defaultValue": "null"
+            }
+          ],
+          "returns": {
+            "type": "undefined",
+            "description": "戻り値なし。"
+          },
+          "exceptions": [
+            {
+              "name": "TypeError",
+              "condition": "submitterが送信ボタンでない場合。"
+            },
+            {
+              "name": "NotFoundError",
+              "condition": "submitterの所有フォームがformでない場合。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const f=document.createElement('form'); f.innerHTML='<input required value=\"ok\">'; document.body.appendChild(f); f.addEventListener('submit',e=>{e.preventDefault(); console.log(e.defaultPrevented);}); try{f.requestSubmit();}finally{f.remove();}",
+            "context": "Windowのclassic script。独立した実験ページで一時フォームを追加します。submitを必ず取り消し、finallyで除去します。",
+            "labId": "LAB-12"
+          }
+        },
+        {
+          "id": "REF-2.2.2-submit",
+          "kind": "method",
+          "name": "HTMLFormElement.submit()",
+          "summary": "通常の対話的制約検証とsubmitイベントを経ずに送信を要求します。",
+          "aliases": [
+            "form.submit()"
+          ],
+          "constraints": [
+            "submitイベントでキャンセルする設計ではrequestSubmit()を選びます。nameやidがsubmitのコントロールがメソッドを隠すことがあります。",
+            "例ではナビゲーションを避けるため実際の送信は行いません。"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "LAB-12",
+            "CHEAT-2.2.2",
+            "REF-2.2.2-request-submit",
+            "REF-2.2.2-prevent-default"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom",
+            "forms",
+            "input",
+            "validation"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-forms"
+          ],
+          "syntax": "form.submit()",
+          "syntaxLanguage": "javascript",
+          "parameters": [],
+          "returns": {
+            "type": "undefined",
+            "description": "戻り値なし。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "const f=document.createElement('form'); console.log(typeof f.submit);",
+            "context": "Windowのclassic script。メソッドの存在だけを確認します。送信は実行しません。",
+            "labId": "LAB-12"
+          }
+        },
+        {
+          "id": "REF-2.2.2-prevent-default",
+          "kind": "method",
+          "name": "Event.preventDefault()",
+          "summary": "取り消し可能なイベントの既定動作を取り消します。",
+          "aliases": [
+            "preventDefault()"
+          ],
+          "constraints": [
+            "cancelableがfalseの場合やpassiveリスナーでは取り消せません。伝播の停止とは別です。"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "LAB-12",
+            "CHEAT-2.2.2",
+            "REF-2.2.2-request-submit",
+            "REF-2.2.2-submit"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom",
+            "forms",
+            "input",
+            "validation"
+          ],
+          "scopeDetailIds": [
+            "2.2.2-forms"
+          ],
+          "syntax": "event.preventDefault()",
+          "syntaxLanguage": "javascript",
+          "parameters": [],
+          "returns": {
+            "type": "undefined",
+            "description": "戻り値なし。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "const e=new Event('submit',{cancelable:true}); e.preventDefault(); console.log(e.defaultPrevented);",
+            "context": "Windowのclassic script。独立した実験ページで実行します。例のDOMはコード内で生成します。",
+            "labId": "LAB-12"
+          }
+        }
+      ]
+    }
+  ],
+  "referenceVersion": 2,
+  "summary": "DOMツリーの取得・変更、表示と内容の制御、属性操作、フォームの取得・検証・送信中止を個別APIの契約として調べる辞書です。"
+}
