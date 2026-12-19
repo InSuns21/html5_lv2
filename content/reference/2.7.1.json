@@ -997,7 +997,7 @@
           ]
         },
         {
-          "id": "REF-2.7.1-timeout",
+          "id": "REF-2.7.1-error-timeout",
           "kind": "concept",
           "name": "GeolocationPositionError.TIMEOUT",
           "summary": "指定された測位時間の上限を超えました。",
