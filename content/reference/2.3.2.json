@@ -51,139 +51,657 @@
       "title": "WHATWG HTML — The canvas element",
       "url": "https://html.spec.whatwg.org/multipage/canvas.html",
       "checked": "2026-12-19"
+    },
+    {
+      "id": "dom-standard",
+      "title": "WHATWG DOM Standard — Document and Element",
+      "url": "https://dom.spec.whatwg.org/",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "client-rect",
+      "title": "MDN — Element.getBoundingClientRect()",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Element/getBoundingClientRect",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "shapes",
+      "title": "W3C SVG 2 — Basic Shapes",
+      "url": "https://www.w3.org/TR/SVG2/shapes.html",
+      "checked": "2026-12-19"
     }
   ],
   "sections": [
     {
       "id": "REF-2.3.2-s1",
       "title": "SVGとは何か",
-      "blocks": [
+      "items": [
         {
-          "type": "paragraph",
-          "text": "SVG（Scalable Vector Graphics）は、二次元のベクターグラフィック（vector graphics）などをXMLに基づいて記述する形式です。公式試験範囲ではSVGの特徴とCanvasとの違いが中心です。ベクター図形は点や線、曲線などの幾何情報を保持するため、拡大縮小に応じて描き直せます。SVGに埋め込まれたラスター画像の解像度が自動的に増すわけではありません。",
-          "scopeDetailIds": [
-            "2.3.2-svg",
-            "2.3.2-compare"
+          "id": "REF-2.3.2-vector",
+          "kind": "concept",
+          "name": "SVG（Scalable Vector Graphics）",
+          "summary": "XMLに基づく2次元ベクターグラフィックの記述形式です。",
+          "aliases": [
+            "XML",
+            "vector graphics",
+            "ベクター画像"
+          ],
+          "constraints": [
+            "点・線・曲線などの幾何情報から描き直すため、ベクター図形は拡大時にも滑らかに表現できます。",
+            "埋め込んだラスター画像の画素数はSVG化だけでは増えません。",
+            "独立したXML文書では要素名・属性名の大文字小文字と名前空間を正しく記述します。"
+          ],
+          "relatedIds": [
+            "DAY-21",
+            "LAB-21",
+            "REF-2.3.2-svg-element",
+            "REF-2.3.2-canvas-compare"
           ],
           "sourceIds": [
             "official-v25",
             "svg"
+          ],
+          "scopeDetailIds": [
+            "2.3.2-svg",
+            "2.3.2-compare"
           ]
         },
         {
-          "type": "table",
-          "headers": [
-            "要素",
-            "主な属性・役割"
+          "id": "REF-2.3.2-svg-element",
+          "kind": "syntax",
+          "name": "<svg>",
+          "summary": "SVGの表示領域を作り、図形を含めます。",
+          "aliases": [
+            "svg要素",
+            "SVGSVGElement"
           ],
-          "rows": [
-            [
-              "svg",
-              "文書・図形群の表示領域、viewBox"
-            ],
-            [
-              "rect",
-              "x / y / width / height：矩形"
-            ],
-            [
-              "circle",
-              "cx / cy / r：円"
-            ],
-            [
-              "ellipse",
-              "cx / cy / rx / ry：楕円"
-            ],
-            [
-              "line",
-              "x1 / y1 / x2 / y2：線分"
-            ],
-            [
-              "polyline / polygon",
-              "points：折れ線 / 多角形"
-            ],
-            [
-              "path",
-              "d：移動、線、曲線などの命令列"
-            ],
-            [
-              "g",
-              "図形をグループ化"
-            ],
-            [
-              "text",
-              "テキスト"
-            ]
+          "constraints": [
+            "HTML内のインラインSVGではHTMLパーサーが名前空間を設定します。独立したSVG文書ではxmlnsでSVG名前空間を指定します。"
+          ],
+          "relatedIds": [
+            "DAY-21",
+            "LAB-21",
+            "REF-2.3.2-viewbox",
+            "REF-2.3.2-namespace"
+          ],
+          "sourceIds": [
+            "svg"
           ],
           "scopeDetailIds": [
             "2.3.2-svg"
           ],
-          "sourceIds": [
-            "svg"
-          ]
+          "syntax": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"120\" height=\"60\" viewBox=\"0 0 120 60\">\n  <rect width=\"20\" height=\"10\"/>\n</svg>",
+          "syntaxLanguage": "html"
         },
         {
-          "type": "paragraph",
-          "text": "fillは内部の塗り、strokeは輪郭を表します。CSSでスタイルを適用でき、transformで図形やグループを移動・拡大・回転できます。XMLとして独立文書を記述する場合にはSVG名前空間を指定し、要素や属性の大文字小文字を正しく扱います。",
+          "id": "REF-2.3.2-rect",
+          "kind": "syntax",
+          "name": "<rect>",
+          "summary": "x・y・width・heightで矩形を記述します。",
+          "aliases": [
+            "SVGRectElement",
+            "矩形"
+          ],
+          "constraints": [
+            "rx・ryで角を丸くできます。負の幅・高さは無効です。"
+          ],
+          "relatedIds": [
+            "DAY-21",
+            "LAB-21",
+            "REF-2.3.2-bbox",
+            "REF-2.3.2-set-attribute"
+          ],
+          "sourceIds": [
+            "svg",
+            "shapes"
+          ],
           "scopeDetailIds": [
             "2.3.2-svg"
           ],
+          "syntax": "<rect x=\"10\" y=\"5\" width=\"20\" height=\"15\" rx=\"2\"/>",
+          "syntaxLanguage": "html"
+        },
+        {
+          "id": "REF-2.3.2-circle",
+          "kind": "syntax",
+          "name": "<circle>",
+          "summary": "cx・cy・rで円を記述します。",
+          "aliases": [
+            "SVGCircleElement",
+            "円"
+          ],
+          "constraints": [
+            "rは半径です。負の値は無効です。"
+          ],
+          "relatedIds": [
+            "DAY-21",
+            "LAB-21",
+            "REF-2.3.2-set-attribute"
+          ],
+          "sourceIds": [
+            "svg",
+            "shapes"
+          ],
+          "scopeDetailIds": [
+            "2.3.2-svg"
+          ],
+          "syntax": "<circle cx=\"20\" cy=\"15\" r=\"10\"/>",
+          "syntaxLanguage": "html"
+        },
+        {
+          "id": "REF-2.3.2-ellipse",
+          "kind": "syntax",
+          "name": "<ellipse>",
+          "summary": "cx・cy・rx・ryで楕円を記述します。",
+          "aliases": [
+            "SVGEllipseElement",
+            "楕円"
+          ],
+          "constraints": [
+            "rxとryはそれぞれx・y方向の半径です。"
+          ],
+          "relatedIds": [
+            "DAY-21",
+            "LAB-21"
+          ],
+          "sourceIds": [
+            "svg",
+            "shapes"
+          ],
+          "scopeDetailIds": [
+            "2.3.2-svg"
+          ],
+          "syntax": "<ellipse cx=\"30\" cy=\"20\" rx=\"15\" ry=\"8\"/>",
+          "syntaxLanguage": "html"
+        },
+        {
+          "id": "REF-2.3.2-line",
+          "kind": "syntax",
+          "name": "<line>",
+          "summary": "x1・y1とx2・y2の2点を結ぶ線分を記述します。",
+          "aliases": [
+            "SVGLineElement",
+            "線分"
+          ],
+          "constraints": [
+            "見える線を描くにはstrokeを指定します。"
+          ],
+          "relatedIds": [
+            "DAY-21",
+            "LAB-21"
+          ],
+          "sourceIds": [
+            "svg",
+            "shapes"
+          ],
+          "scopeDetailIds": [
+            "2.3.2-svg"
+          ],
+          "syntax": "<line x1=\"0\" y1=\"0\" x2=\"30\" y2=\"20\" stroke=\"black\"/>",
+          "syntaxLanguage": "html"
+        },
+        {
+          "id": "REF-2.3.2-polyline",
+          "kind": "syntax",
+          "name": "<polyline>",
+          "summary": "pointsの頂点列を順に結ぶ折れ線を記述します。",
+          "aliases": [
+            "SVGPolylineElement",
+            "折れ線"
+          ],
+          "constraints": [
+            "polygonとは異なり、輪郭を自動で閉じません。"
+          ],
+          "relatedIds": [
+            "DAY-21",
+            "LAB-21"
+          ],
+          "sourceIds": [
+            "svg",
+            "shapes"
+          ],
+          "scopeDetailIds": [
+            "2.3.2-svg"
+          ],
+          "syntax": "<polyline points=\"0,0 20,10 30,0\" fill=\"none\" stroke=\"black\"/>",
+          "syntaxLanguage": "html"
+        },
+        {
+          "id": "REF-2.3.2-polygon",
+          "kind": "syntax",
+          "name": "<polygon>",
+          "summary": "pointsの頂点列を閉じた多角形として記述します。",
+          "aliases": [
+            "SVGPolygonElement",
+            "多角形"
+          ],
+          "constraints": [
+            "最後の頂点と最初の頂点を結びます。"
+          ],
+          "relatedIds": [
+            "DAY-21",
+            "LAB-21"
+          ],
+          "sourceIds": [
+            "svg",
+            "shapes"
+          ],
+          "scopeDetailIds": [
+            "2.3.2-svg"
+          ],
+          "syntax": "<polygon points=\"0,0 20,20 40,0\"/>",
+          "syntaxLanguage": "html"
+        },
+        {
+          "id": "REF-2.3.2-path",
+          "kind": "syntax",
+          "name": "<path>",
+          "summary": "d属性の命令列から直線・曲線などを記述します。",
+          "aliases": [
+            "SVGPathElement",
+            "パス",
+            "d属性"
+          ],
+          "constraints": [
+            "Mは移動、Lは直線、Zは閉じる命令です。大文字は原則絶対座標、小文字は相対座標です。"
+          ],
+          "relatedIds": [
+            "DAY-21",
+            "LAB-21"
+          ],
           "sourceIds": [
             "svg"
-          ]
+          ],
+          "scopeDetailIds": [
+            "2.3.2-svg"
+          ],
+          "syntax": "<path d=\"M 0 0 L 20 20 L 40 0 Z\"/>",
+          "syntaxLanguage": "html"
+        },
+        {
+          "id": "REF-2.3.2-group",
+          "kind": "syntax",
+          "name": "<g>",
+          "summary": "複数の図形をグループ化します。",
+          "aliases": [
+            "SVGGElement",
+            "グループ"
+          ],
+          "constraints": [
+            "グループへのtransformや継承可能なスタイルは子の描画に影響します。"
+          ],
+          "relatedIds": [
+            "DAY-21",
+            "LAB-21"
+          ],
+          "sourceIds": [
+            "svg"
+          ],
+          "scopeDetailIds": [
+            "2.3.2-svg"
+          ],
+          "syntax": "<g transform=\"translate(10 5)\"><circle r=\"4\"/></g>",
+          "syntaxLanguage": "html"
+        },
+        {
+          "id": "REF-2.3.2-text",
+          "kind": "syntax",
+          "name": "<text>",
+          "summary": "座標を指定して文字列を描画します。",
+          "aliases": [
+            "SVGTextElement",
+            "テキスト"
+          ],
+          "constraints": [
+            "通常のHTML段落と同じ自動折返しを前提にしません。"
+          ],
+          "relatedIds": [
+            "DAY-21",
+            "LAB-21"
+          ],
+          "sourceIds": [
+            "svg"
+          ],
+          "scopeDetailIds": [
+            "2.3.2-svg"
+          ],
+          "syntax": "<text x=\"10\" y=\"20\">SVG</text>",
+          "syntaxLanguage": "html"
+        },
+        {
+          "id": "REF-2.3.2-paint",
+          "kind": "syntax",
+          "name": "fill / stroke",
+          "summary": "図形の内部の塗りと輪郭の描画を指定します。",
+          "aliases": [
+            "fill",
+            "stroke",
+            "塗り",
+            "輪郭"
+          ],
+          "constraints": [
+            "CSSでも指定可能です。stroke-widthは線幅です。fill=\"none\"は内部を塗らない指定です。"
+          ],
+          "relatedIds": [
+            "DAY-21",
+            "LAB-21"
+          ],
+          "sourceIds": [
+            "svg"
+          ],
+          "scopeDetailIds": [
+            "2.3.2-svg"
+          ],
+          "syntax": "<rect width=\"20\" height=\"10\" fill=\"none\" stroke=\"red\" stroke-width=\"2\"/>",
+          "syntaxLanguage": "html"
+        },
+        {
+          "id": "REF-2.3.2-transform",
+          "kind": "syntax",
+          "name": "transform属性",
+          "summary": "図形やグループの座標を移動・拡大・回転します。",
+          "aliases": [
+            "translate",
+            "scale",
+            "rotate",
+            "座標変換"
+          ],
+          "constraints": [
+            "変換の順序で結果が変わります。CSS transformとSVG属性の記法・適用条件を混同しません。"
+          ],
+          "relatedIds": [
+            "DAY-21",
+            "LAB-21"
+          ],
+          "sourceIds": [
+            "coords"
+          ],
+          "scopeDetailIds": [
+            "2.3.2-svg"
+          ],
+          "syntax": "<g transform=\"translate(10 5) scale(2)\"><rect width=\"10\" height=\"5\"/></g>",
+          "syntaxLanguage": "html"
         }
       ]
     },
     {
       "id": "REF-2.3.2-s2",
       "title": "DOMと名前空間",
-      "blocks": [
+      "items": [
         {
-          "type": "paragraph",
-          "text": "HTML内に直接書いたsvg要素はHTMLパーサーによりSVG名前空間へ配置されます。一方、HTML文書でdocument.createElement('rect')とするだけではSVG要素になりません。document.createElementNS(namespaceURI, qualifiedName)でSVG名前空間の図形要素を作成し、setAttributeとappendで配置します。不正な名前や名前空間の組み合わせではDOMException（InvalidCharacterErrorやNamespaceError）になり得ます。",
-          "scopeDetailIds": [
-            "2.3.2-svg"
+          "id": "REF-2.3.2-namespace",
+          "kind": "concept",
+          "name": "SVG名前空間",
+          "summary": "同じ要素名でもSVGの語彙として認識するための識別子です。",
+          "aliases": [
+            "namespaceURI",
+            "http://www.w3.org/2000/svg"
           ],
-          "sourceIds": [
-            "svg",
-            "dom"
-          ]
-        },
-        {
-          "type": "code",
-          "language": "js",
-          "code": "(() => {\n  const ns = 'http://www.w3.org/2000/svg';\n  const svg = document.createElementNS(ns, 'svg');\n  svg.setAttribute('width', '120');\n  svg.setAttribute('height', '60');\n  const rect = document.createElementNS(ns, 'rect');\n  for (const [k,v] of Object.entries({x:10,y:5,width:20,height:15,fill:'red'}))\n    rect.setAttribute(k,String(v));\n  svg.append(rect);\n  document.body.append(svg);\n  console.log(document.createElement('rect').namespaceURI === ns);\n  console.log(rect.namespaceURI === ns, svg.querySelector('rect') === rect);\n  rect.setAttribute('x','30');\n  console.log(rect.x.baseVal.value, rect.getBBox().width);\n  let hits = 0;\n  rect.addEventListener('click', e => {\n    if (e.target === rect) hits++;\n  });\n  rect.dispatchEvent(new MouseEvent('click',{bubbles:true}));\n  console.log(hits);\n  svg.remove();\n})();",
-          "context": "通常のブラウザの独立したHTMLページで、bodyが存在する状態でclassic scriptとして実行します。外部通信は不要です。",
-          "labId": "LAB-21",
-          "scopeDetailIds": [
-            "2.3.2-svg"
+          "constraints": [
+            "HTML文書のdocument.createElement('rect')はSVG名前空間のrectを作りません。動的生成ではcreateElementNSを使用します。"
           ],
-          "sourceIds": [
-            "svg",
-            "dom",
-            "bbox"
-          ]
-        },
-        {
-          "type": "paragraph",
-          "text": "出力はfalse、true true、30 20、1です。属性xの更新で図形要素自体は置き換わりません。最後は合成クリックによるイベント処理の確認であり、実際の利用者のクリックやヒットテストではありません。",
-          "scopeDetailIds": [
-            "2.3.2-svg"
+          "relatedIds": [
+            "DAY-21",
+            "LAB-21",
+            "REF-2.3.2-create-element-ns",
+            "REF-2.3.2-svg-element"
           ],
           "sourceIds": [
             "svg",
             "dom",
-            "bbox"
-          ]
-        },
-        {
-          "type": "paragraph",
-          "text": "同じ文書に直接埋め込んだSVGなら図形をDOMとして選択できます。imgで外部SVGを画像として表示する場合には内部図形を親文書のDOMから直接選択できず、画像としてのスクリプト等にも制限があります。未信頼のSVGをそのままDOMに挿入しないようにします。説明用のtitleやdesc、必要なアクセシブル名・キーボード操作も設計します。",
+            "dom-standard"
+          ],
           "scopeDetailIds": [
             "2.3.2-svg"
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "console.log(document.createElement('rect').namespaceURI === 'http://www.w3.org/2000/svg'); // false\nconsole.log(document.createElementNS('http://www.w3.org/2000/svg', 'rect').namespaceURI === 'http://www.w3.org/2000/svg'); // true",
+            "context": "独立したHTMLページのbodyが存在する状態でclassic scriptとして実行します。",
+            "labId": "LAB-21"
+          }
+        },
+        {
+          "id": "REF-2.3.2-create-element-ns",
+          "kind": "method",
+          "name": "Document.createElementNS()",
+          "summary": "指定した名前空間に属する要素を作成します。",
+          "aliases": [
+            "createElementNS",
+            "名前空間付き要素生成"
+          ],
+          "constraints": [
+            "生成した要素はappend等で追加するまで文書に接続されません。SVG用URIはhttp://www.w3.org/2000/svgです。"
+          ],
+          "relatedIds": [
+            "DAY-21",
+            "LAB-21",
+            "REF-2.3.2-namespace",
+            "REF-2.3.2-append",
+            "REF-2.3.2-set-attribute"
+          ],
+          "sourceIds": [
+            "dom",
+            "dom-standard",
+            "svg"
+          ],
+          "scopeDetailIds": [
+            "2.3.2-svg"
+          ],
+          "syntax": "document.createElementNS(namespace, qualifiedName, options)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "namespace",
+              "type": "DOMString | null",
+              "description": "名前空間URI。",
+              "required": true
+            },
+            {
+              "name": "qualifiedName",
+              "type": "DOMString",
+              "description": "修飾名。",
+              "required": true
+            },
+            {
+              "name": "options",
+              "type": "ElementCreationOptions | DOMString",
+              "description": "要素生成オプション。通常のSVG生成では省略します。",
+              "required": false,
+              "defaultValue": "{}"
+            }
+          ],
+          "returns": {
+            "type": "Element",
+            "description": "作成した要素。SVGのrectならSVGRectElement。"
+          },
+          "exceptions": [
+            {
+              "name": "InvalidCharacterError",
+              "condition": "修飾名が有効な名前でない場合。"
+            },
+            {
+              "name": "NamespaceError",
+              "condition": "修飾名と名前空間の組合せが不正な場合。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const r = document.createElementNS('http://www.w3.org/2000/svg', 'rect');\nconsole.log(r.namespaceURI, r.isConnected); // SVG URI, false",
+            "context": "独立したHTMLページのbodyが存在する状態でclassic scriptとして実行します。",
+            "labId": "LAB-21"
+          }
+        },
+        {
+          "id": "REF-2.3.2-set-attribute",
+          "kind": "method",
+          "name": "Element.setAttribute()",
+          "summary": "指定した属性を設定・更新します。",
+          "aliases": [
+            "setAttribute",
+            "属性更新"
+          ],
+          "constraints": [
+            "SVGのxやcxのような属性を変更しても同じDOM要素を保持します。名前空間付き属性はsetAttributeNSを使用します。"
+          ],
+          "relatedIds": [
+            "DAY-21",
+            "LAB-21",
+            "REF-2.3.2-rect",
+            "REF-2.3.2-dom-events"
+          ],
+          "sourceIds": [
+            "dom-standard",
+            "svg"
+          ],
+          "scopeDetailIds": [
+            "2.3.2-svg"
+          ],
+          "syntax": "element.setAttribute(qualifiedName, value)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "qualifiedName",
+              "type": "DOMString",
+              "description": "属性名。",
+              "required": true
+            },
+            {
+              "name": "value",
+              "type": "DOMString",
+              "description": "属性値。",
+              "required": true
+            }
+          ],
+          "returns": {
+            "type": "undefined",
+            "description": "値を返しません。"
+          },
+          "exceptions": [
+            {
+              "name": "InvalidCharacterError",
+              "condition": "属性名に無効な文字が含まれる場合。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const r = document.createElementNS('http://www.w3.org/2000/svg', 'rect');\nr.setAttribute('x', '30');\nconsole.log(r.x.baseVal.value); // 30",
+            "context": "独立したHTMLページのbodyが存在する状態でclassic scriptとして実行します。",
+            "labId": "LAB-21"
+          }
+        },
+        {
+          "id": "REF-2.3.2-append",
+          "kind": "method",
+          "name": "Element.append()",
+          "summary": "要素の末尾にノードまたは文字列を追加します。",
+          "aliases": [
+            "append",
+            "子要素追加"
+          ],
+          "constraints": [
+            "既存のノードを追加すると元の位置から移動します。文字列はTextノードとして追加します。"
+          ],
+          "relatedIds": [
+            "DAY-21",
+            "LAB-21",
+            "REF-2.3.2-create-element-ns",
+            "REF-2.3.2-dom-events"
+          ],
+          "sourceIds": [
+            "dom-standard"
+          ],
+          "scopeDetailIds": [
+            "2.3.2-svg"
+          ],
+          "syntax": "element.append(...nodes)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "nodes",
+              "type": "(Node | DOMString)...",
+              "description": "追加する0個以上のノードまたは文字列。",
+              "required": false
+            }
+          ],
+          "returns": {
+            "type": "undefined",
+            "description": "値を返しません。"
+          },
+          "exceptions": [
+            {
+              "name": "HierarchyRequestError",
+              "condition": "追加により不正なDOMツリーが生じる場合。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');\nconst r = document.createElementNS('http://www.w3.org/2000/svg', 'rect');\nsvg.append(r);\nconsole.log(svg.querySelector('rect') === r); // true",
+            "context": "独立したHTMLページのbodyが存在する状態でclassic scriptとして実行します。",
+            "labId": "LAB-21"
+          }
+        },
+        {
+          "id": "REF-2.3.2-dom-events",
+          "kind": "rule",
+          "name": "インラインSVGのDOMイベント",
+          "summary": "同一文書内の図形を選択してイベントリスナーを登録できます。",
+          "aliases": [
+            "addEventListener",
+            "click",
+            "querySelector"
+          ],
+          "constraints": [
+            "例は合成clickイベントの配送を確認します。実際のクリックやヒットテストではありません。",
+            "title・descやアクセシブル名、必要なキーボード操作も設計します。"
+          ],
+          "relatedIds": [
+            "DAY-21",
+            "LAB-21",
+            "REF-2.3.2-canvas-compare",
+            "REF-2.3.2-image"
+          ],
+          "sourceIds": [
+            "svg",
+            "dom-standard"
+          ],
+          "scopeDetailIds": [
+            "2.3.2-svg",
+            "2.3.2-compare"
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const r = document.createElementNS('http://www.w3.org/2000/svg', 'rect');\nlet hits = 0;\nr.addEventListener('click', e => { if (e.target === r) hits++; });\nr.dispatchEvent(new MouseEvent('click', { bubbles: true }));\nconsole.log(hits); // 1",
+            "context": "独立したHTMLページのbodyが存在する状態でclassic scriptとして実行します。",
+            "labId": "LAB-21"
+          }
+        },
+        {
+          "id": "REF-2.3.2-image",
+          "kind": "rule",
+          "name": "画像としてのSVGとインラインSVG",
+          "summary": "imgで表示するSVGと、同一文書のDOMに直接含むSVGを区別します。",
+          "aliases": [
+            "img",
+            "外部SVG",
+            "インラインSVG"
+          ],
+          "constraints": [
+            "img要素の内部に図形のDOMが展開されるわけではなく、親文書のquerySelectorで内部図形を直接選択できません。",
+            "画像として使うSVGにはスクリプト等の制限があります。未信頼SVGをそのままDOMへ挿入しないようにします。"
+          ],
+          "relatedIds": [
+            "DAY-21",
+            "LAB-21",
+            "REF-2.3.2-svg-element",
+            "REF-2.3.2-dom-events"
           ],
           "sourceIds": [
             "svg",
             "image"
+          ],
+          "scopeDetailIds": [
+            "2.3.2-svg"
           ]
         }
       ]
@@ -191,141 +709,238 @@
     {
       "id": "REF-2.3.2-s3",
       "title": "ユーザー座標と表示領域",
-      "blocks": [
+      "items": [
         {
-          "type": "paragraph",
-          "text": "viewBoxはmin-x、min-y、width、heightの4値で表したユーザー座標領域を、表示領域（viewport）に対応付けます。widthとheightは表示寸法にも関係しますが、viewBoxの幅・高さとは別です。初期座標のXは右、Yは下へ増加します。縦横比が違う場合にはpreserveAspectRatioの設定で余白や切り取り、非等方拡大などが変わります。",
-          "scopeDetailIds": [
-            "2.3.2-svg"
+          "id": "REF-2.3.2-viewbox",
+          "kind": "syntax",
+          "name": "viewBox属性",
+          "summary": "ユーザー座標の矩形領域をSVGの表示領域に対応付けます。",
+          "aliases": [
+            "viewBox",
+            "viewport",
+            "ユーザー座標"
+          ],
+          "constraints": [
+            "値はmin-x、min-y、width、heightの4数値です。初期座標はxが右、yが下へ増えます。",
+            "width・height属性で定まる表示寸法とviewBox内の幅・高さは別です。縦横比が同じ場合、表示幅200・viewBox幅100なら倍率2です。"
+          ],
+          "relatedIds": [
+            "DAY-21",
+            "LAB-21",
+            "REF-2.3.2-aspect",
+            "REF-2.3.2-bbox",
+            "REF-2.3.2-client-rect"
           ],
           "sourceIds": [
             "coords"
-          ]
-        },
-        {
-          "type": "diagram",
-          "text": "viewBox: 0 0 100 50\nユーザー座標の矩形 幅20 高さ10\n                 ↓ 2倍（縦横比が同じ）\nviewport: 200 × 100 CSS px\n表示上の矩形 幅40 高さ20 CSS px",
-          "alt": "100×50ユーザー座標を200×100 CSSピクセルに対応付けると、幅20高さ10の図形は幅40高さ20になります。",
+          ],
           "scopeDetailIds": [
             "2.3.2-svg"
+          ],
+          "syntax": "<svg width=\"200\" height=\"100\" viewBox=\"0 0 100 50\"><rect width=\"20\" height=\"10\"/></svg>",
+          "syntaxLanguage": "html"
+        },
+        {
+          "id": "REF-2.3.2-aspect",
+          "kind": "syntax",
+          "name": "preserveAspectRatio属性",
+          "summary": "viewBoxと表示領域の縦横比が異なるときの拡大・配置を指定します。",
+          "aliases": [
+            "xMidYMid",
+            "meet",
+            "slice",
+            "none"
+          ],
+          "constraints": [
+            "既定はxMidYMid meetです。meetは全体が収まるように、sliceは領域を覆うように等方拡大し、noneでは非等方拡大を許します。"
+          ],
+          "relatedIds": [
+            "DAY-21",
+            "LAB-21",
+            "REF-2.3.2-viewbox"
           ],
           "sourceIds": [
             "coords"
-          ]
-        },
-        {
-          "type": "code",
-          "language": "js",
-          "code": "(() => {\n  const ns='http://www.w3.org/2000/svg';\n  const svg=document.createElementNS(ns,'svg');\n  svg.setAttribute('width','200');\n  svg.setAttribute('height','100');\n  svg.setAttribute('viewBox','0 0 100 50');\n  const r=document.createElementNS(ns,'rect');\n  for(const [k,v] of Object.entries({x:5,y:5,width:20,height:10}))\n    r.setAttribute(k,String(v));\n  svg.append(r);\n  document.body.append(svg);\n  console.log(r.getBBox().width,r.getBoundingClientRect().width);\n  svg.setAttribute('width','100');\n  svg.setAttribute('height','50');\n  console.log(r.getBBox().width,r.getBoundingClientRect().width);\n  svg.remove();\n})();",
-          "context": "通常のブラウザの独立したHTMLページで、bodyが存在する状態でclassic scriptとして実行します。外部通信は不要です。",
-          "labId": "LAB-21",
+          ],
           "scopeDetailIds": [
             "2.3.2-svg"
           ],
-          "sourceIds": [
-            "coords",
-            "bbox"
-          ]
+          "syntax": "<svg viewBox=\"0 0 100 50\" width=\"200\" height=\"200\" preserveAspectRatio=\"xMidYMid meet\"/>",
+          "syntaxLanguage": "html"
         },
         {
-          "type": "paragraph",
-          "text": "出力は20 40、20 20です。getBBox()は図形のユーザー座標での外接矩形を返し、getBoundingClientRect()はビューポートに相対的なCSSピクセルの外接矩形を返します。この例ではstrokeとCSS変換を指定せず、縦横比が同じです。回転・拡大変換、枠線、非表示等の条件が変われば単純な倍率計算だけでは足りません。",
+          "id": "REF-2.3.2-bbox",
+          "kind": "method",
+          "name": "SVGGraphicsElement.getBBox()",
+          "summary": "図形の現在のユーザー座標系で外接矩形を取得します。",
+          "aliases": [
+            "getBBox",
+            "ユーザー座標の外接矩形"
+          ],
+          "constraints": [
+            "要素自身や祖先のtransformを含めた画面上の矩形とは異なります。既定は塗りの幾何学的境界です。",
+            "optionsの各機能の対応状況はブラウザで異なります。例は引数なし、表示中の矩形を使います。"
+          ],
+          "relatedIds": [
+            "DAY-21",
+            "LAB-21",
+            "REF-2.3.2-client-rect",
+            "REF-2.3.2-viewbox"
+          ],
+          "sourceIds": [
+            "svg",
+            "bbox",
+            "coords"
+          ],
           "scopeDetailIds": [
             "2.3.2-svg"
           ],
+          "syntax": "element.getBBox(options)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "options",
+              "type": "SVGBoundingBoxOptions",
+              "description": "fill、stroke、markers、clipped等の境界計算条件。",
+              "required": false,
+              "defaultValue": "{}"
+            }
+          ],
+          "returns": {
+            "type": "DOMRect",
+            "description": "ユーザー座標系でのx、y、width、height。"
+          },
+          "exceptions": [
+            {
+              "name": "InvalidStateError",
+              "condition": "非描画要素で外接矩形を計算できない場合（仕様上）。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');\nsvg.setAttribute('width', '200');\nsvg.setAttribute('height', '100');\nsvg.setAttribute('viewBox', '0 0 100 50');\nconst r = document.createElementNS('http://www.w3.org/2000/svg', 'rect');\nr.setAttribute('width', '20');\nr.setAttribute('height', '10');\nsvg.append(r);\ndocument.body.append(svg);\nconsole.log(r.getBBox().width); // 20\nsvg.remove();",
+            "context": "独立したHTMLページのbodyが存在する状態でclassic scriptとして実行します。stroke・CSS変換なし、表示領域とviewBoxの縦横比は同じです。",
+            "labId": "LAB-21"
+          }
+        },
+        {
+          "id": "REF-2.3.2-client-rect",
+          "kind": "method",
+          "name": "Element.getBoundingClientRect()",
+          "summary": "ビューポート相対のCSSピクセルで外接矩形を取得します。",
+          "aliases": [
+            "getBoundingClientRect",
+            "CSSピクセル",
+            "画面上の外接矩形"
+          ],
+          "constraints": [
+            "スクロール、変換、レイアウト等の条件で位置・寸法が変わります。getBBoxとは座標系が異なります。",
+            "例では倍率2なので幅20が40 CSS pxになります。"
+          ],
+          "relatedIds": [
+            "DAY-21",
+            "LAB-21",
+            "REF-2.3.2-bbox",
+            "REF-2.3.2-viewbox"
+          ],
           "sourceIds": [
-            "coords",
-            "bbox"
-          ]
+            "client-rect",
+            "coords"
+          ],
+          "scopeDetailIds": [
+            "2.3.2-svg"
+          ],
+          "syntax": "element.getBoundingClientRect()",
+          "syntaxLanguage": "javascript",
+          "parameters": [],
+          "returns": {
+            "type": "DOMRect",
+            "description": "ビューポート相対の外接矩形。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');\nsvg.setAttribute('width', '200');\nsvg.setAttribute('height', '100');\nsvg.setAttribute('viewBox', '0 0 100 50');\nconst r = document.createElementNS('http://www.w3.org/2000/svg', 'rect');\nr.setAttribute('width', '20');\nr.setAttribute('height', '10');\nsvg.append(r);\ndocument.body.append(svg);\nconsole.log(r.getBoundingClientRect().width); // 40\nsvg.setAttribute('width', '100'); svg.setAttribute('height', '50');\nconsole.log(r.getBBox().width, r.getBoundingClientRect().width); // 20 20\nsvg.remove();",
+            "context": "独立したHTMLページのbodyが存在する状態でclassic scriptとして実行します。stroke・CSS変換なし、表示領域とviewBoxの縦横比は同じです。",
+            "labId": "LAB-21"
+          }
         }
       ]
     },
     {
       "id": "REF-2.3.2-s4",
       "title": "Canvasとの違いを描画更新で考える",
-      "blocks": [
+      "items": [
         {
-          "type": "table",
-          "headers": [
-            "比較項目",
+          "id": "REF-2.3.2-canvas-compare",
+          "kind": "rule",
+          "name": "SVGとCanvas 2Dの描画方式",
+          "summary": "SVGは図形のDOMを保持し、Canvas 2Dは描画命令でビットマップを変更します。",
+          "aliases": [
+            "Canvas",
             "SVG",
-            "Canvas 2D"
+            "ビットマップ",
+            "ベクター",
+            "イベント",
+            "再描画"
           ],
-          "rows": [
-            [
-              "保持するもの",
-              "図形要素・属性",
-              "描画結果のビットマップ"
-            ],
-            [
-              "図形の移動",
-              "DOMや属性を更新",
-              "旧位置を消して新位置を描く等"
-            ],
-            [
-              "拡大縮小",
-              "幾何情報から再描画",
-              "既存画素の拡大では粗くなる場合がある。再描画は可能"
-            ],
-            [
-              "イベント",
-              "個別図形にリスナーを登録できる",
-              "canvas要素で受け、対象を座標等で判定する"
-            ],
-            [
-              "用途例",
-              "アイコン、少数の対話的図形",
-              "画素加工、多数の図形の頻繁な更新"
-            ]
+          "constraints": [
+            "SVGは図形属性・CSS・DOMの更新で移動し、個別図形にイベントを登録できます。Canvasは通常canvas要素でイベントを受け、座標などから対象を判断します。",
+            "Canvasもアプリケーション側で図形情報を保持して再描画できます。既存画素の拡大では粗くなる場合があります。",
+            "アイコンや対話的図形はSVG、画素加工や多数の図形の連続更新はCanvasが候補ですが、性能は図形数・更新頻度・解像度などに依存します。"
           ],
-          "scopeDetailIds": [
-            "2.3.2-compare"
+          "relatedIds": [
+            "DAY-21",
+            "LAB-21",
+            "REF-2.3.2-pixel-update",
+            "REF-2.3.2-vector",
+            "REF-2.3.2-dom-events"
           ],
           "sourceIds": [
+            "official-v25",
             "svg",
             "canvas"
+          ],
+          "scopeDetailIds": [
+            "2.3.2-compare"
           ]
         },
         {
-          "type": "code",
-          "language": "js",
-          "code": "(() => {\n  const canvas=document.createElement('canvas');\n  canvas.width=40; canvas.height=20;\n  document.body.append(canvas);\n  const ctx=canvas.getContext('2d');\n  ctx.fillStyle='red';\n  ctx.fillRect(0,0,10,10);\n  ctx.fillRect(20,0,10,10);\n  const alpha=x=>ctx.getImageData(x,5,1,1).data[3];\n  console.log(alpha(5),alpha(25));\n  ctx.clearRect(0,0,10,10);\n  console.log(alpha(5),alpha(25));\n  console.log(canvas.querySelectorAll('rect').length);\n  canvas.remove();\n})();",
-          "context": "通常のブラウザの独立したHTMLページで、bodyが存在する状態でclassic scriptとして実行します。外部通信は不要です。",
-          "labId": "LAB-21",
-          "scopeDetailIds": [
-            "2.3.2-compare"
+          "id": "REF-2.3.2-pixel-update",
+          "kind": "rule",
+          "name": "Canvasの画素更新と消去",
+          "summary": "新しい位置に描画しても、古い位置の画素は自動で消えません。",
+          "aliases": [
+            "fillRect",
+            "clearRect",
+            "getImageData",
+            "アルファ値"
+          ],
+          "constraints": [
+            "例は両方の矩形を不透明に描き、旧位置だけを透明に戻します。fillRectはDOM要素を生成しません。",
+            "SVGの属性更新とは描画内容の保持方法が異なります。"
+          ],
+          "relatedIds": [
+            "DAY-21",
+            "LAB-21",
+            "REF-2.3.2-canvas-compare"
           ],
           "sourceIds": [
             "canvas"
-          ]
-        },
-        {
-          "type": "paragraph",
-          "text": "出力は255 255、0 255、0です。新しい位置に描画しただけでは旧位置の画素は残ります。clearRectでその領域の画素を透明にするまで古い描画が見えます。また、fillRectはDOMのrect要素を作りません。これはSVGの属性変更とは異なる更新の仕組みです。",
+          ],
           "scopeDetailIds": [
             "2.3.2-compare"
           ],
-          "sourceIds": [
-            "canvas"
-          ]
-        },
-        {
-          "type": "paragraph",
-          "text": "Canvasもアプリケーション側に図形データを保存して再描画できます。SVGも最終的には画面の画素として表示されます。どちらが高速かは図形数、更新頻度、解像度、処理内容、実装などに依存し、常に一方が優位とは限りません。用途に合わせて選択します。",
-          "scopeDetailIds": [
-            "2.3.2-compare"
-          ],
-          "sourceIds": [
-            "svg",
-            "canvas"
-          ]
-        },
-        {
-          "type": "labLink",
-          "labId": "LAB-21",
-          "text": "LAB-21：SVGの図形移動・表示倍率を変えて確かめる"
+          "example": {
+            "language": "javascript",
+            "code": "const canvas = document.createElement('canvas');\ncanvas.width = 40; canvas.height = 20;\nconst ctx = canvas.getContext('2d');\nctx.fillRect(0, 0, 10, 10); ctx.fillRect(20, 0, 10, 10);\nconst alpha = x => ctx.getImageData(x, 5, 1, 1).data[3];\nconsole.log(alpha(5), alpha(25)); // 255 255\nctx.clearRect(0, 0, 10, 10);\nconsole.log(alpha(5), alpha(25)); // 0 255\nconsole.log(canvas.querySelectorAll('rect').length); // 0",
+            "context": "独立したHTMLページのbodyが存在する状態でclassic scriptとして実行します。",
+            "labId": "LAB-21"
+          }
         }
       ]
     }
-  ]
+  ],
+  "referenceVersion": 2,
+  "summary": "SVGの図形要素・名前空間・DOM操作・座標系を個別の技術辞書として整理し、Canvas 2Dとの描画方式の違いを確認します。"
 }
