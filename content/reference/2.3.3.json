@@ -39,290 +39,378 @@
     {
       "id": "REF-2.3.3-s1",
       "title": "画面の更新に合わせる",
-      "blocks": [
+      "items": [
         {
-          "type": "paragraph",
-          "text": "requestAnimationFrame（rAF）は、ブラウザが描画を更新する機会に合わせてJavaScriptコールバックを予約するAPIです。更新ごとに表示位置・色・図形を計算する処理に適しています。公式範囲はタイマーとの差、リフレッシュレート、予約と取り消しです。",
-          "scopeDetailIds": [
-            "2.3.3-frame"
+          "id": "REF-2.3.3-provider",
+          "kind": "interface",
+          "name": "AnimationFrameProvider",
+          "summary": "Windowなどが描画更新に向けたコールバックを予約・解除するインターフェースミックスインです。",
+          "aliases": [
+            "rAF",
+            "フレーム制御"
+          ],
+          "constraints": [
+            "Windowは対応対象です。DedicatedWorkerGlobalScopeは所有元に関する仕様上の対応条件があります。"
+          ],
+          "relatedIds": [
+            "DAY-21",
+            "LAB-21",
+            "REF-2.3.3-request",
+            "REF-2.3.3-cancel"
           ],
           "sourceIds": [
-            "official-v25",
             "frames",
             "mdn"
-          ]
-        },
-        {
-          "type": "table",
-          "headers": [
-            "比較",
-            "requestAnimationFrame",
-            "setInterval"
-          ],
-          "rows": [
-            [
-              "予約",
-              "1回。継続には再予約",
-              "解除されるまで繰り返し"
-            ],
-            [
-              "契機",
-              "描画更新の機会",
-              "指定した時間間隔を基準とするタイマー"
-            ],
-            [
-              "解除",
-              "cancelAnimationFrame(id)",
-              "clearInterval(id)"
-            ],
-            [
-              "間隔",
-              "リフレッシュレート・負荷・ページ状態に依存",
-              "指定値での実行は保証されない"
-            ]
           ],
           "scopeDetailIds": [
             "2.3.3-frame",
             "2.3.3-cancel"
-          ],
-          "sourceIds": [
-            "frames",
-            "timers",
-            "mdn"
           ]
         },
         {
-          "type": "paragraph",
-          "text": "60Hzの画面では更新間隔の目安は1000/60 ≒ 16.7ms、120Hzでは約8.3msです。処理が長ければ更新の機会を逃す場合があります。rAFは60回/秒を保証せず、バックグラウンド文書では一時停止や抑制される場合もあります。",
-          "scopeDetailIds": [
-            "2.3.3-frame"
+          "id": "REF-2.3.3-refresh-rate",
+          "kind": "concept",
+          "name": "リフレッシュレート（refresh rate）",
+          "summary": "画面が1秒間に更新できる回数をHzで表します。",
+          "aliases": [
+            "Hz",
+            "フレーム間隔"
+          ],
+          "constraints": [
+            "60Hzなら1000/60≒16.7ms、120Hzなら約8.3msが目安です。処理負荷や背景状態で予約の実行頻度は変わり、60回/秒は保証されません。"
+          ],
+          "relatedIds": [
+            "DAY-21",
+            "LAB-21",
+            "REF-2.3.3-request",
+            "REF-2.3.3-position"
           ],
           "sourceIds": [
             "frames",
             "mdn"
+          ],
+          "scopeDetailIds": [
+            "2.3.3-frame"
           ]
+        },
+        {
+          "id": "REF-2.3.3-interval",
+          "kind": "method",
+          "name": "Window.setInterval()",
+          "summary": "指定した時間間隔を基準に繰り返し処理を予約します。",
+          "aliases": [
+            "setInterval()",
+            "タイマー"
+          ],
+          "constraints": [
+            "描画更新とは同期せず、指定時間どおりの実行も保証されません。clearInterval(id)で解除します。"
+          ],
+          "relatedIds": [
+            "DAY-21",
+            "LAB-21",
+            "REF-2.3.3-request",
+            "REF-2.3.3-cancel"
+          ],
+          "sourceIds": [
+            "timers",
+            "mdn"
+          ],
+          "scopeDetailIds": [
+            "2.3.3-frame"
+          ],
+          "syntax": "setInterval(handler, timeout, ...args)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "handler",
+              "type": "Function | string",
+              "required": true,
+              "description": "実行する関数またはコード文字列。通常は関数を使います。"
+            },
+            {
+              "name": "timeout",
+              "type": "long",
+              "required": false,
+              "defaultValue": "0",
+              "description": "間隔の目安（ms）。"
+            },
+            {
+              "name": "args",
+              "type": "any（可変長）",
+              "required": false,
+              "description": "関数に渡す追加引数。"
+            }
+          ],
+          "returns": {
+            "type": "number",
+            "description": "タイマーID。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "const id = setInterval(() => console.log('tick'), 1000);\nclearInterval(id);",
+            "context": "表示中の専用ブラウザ文書でclassic scriptとして実行します。",
+            "labId": "LAB-21"
+          }
         }
       ]
     },
     {
       "id": "REF-2.3.3-s2",
       "title": "予約・コールバック・取り消しの契約",
-      "blocks": [
+      "items": [
         {
-          "type": "table",
-          "headers": [
-            "API・型",
-            "入力",
-            "出力・意味"
+          "id": "REF-2.3.3-request",
+          "kind": "method",
+          "name": "Window.requestAnimationFrame()",
+          "summary": "次の描画更新の機会にコールバックを一度実行するよう予約します。",
+          "aliases": [
+            "requestAnimationFrame()",
+            "rAF",
+            "予約"
           ],
-          "rows": [
-            [
-              "requestAnimationFrame(callback)",
-              "FrameRequestCallback型の関数",
-              "予約ID（unsigned long、JSのnumber）"
-            ],
-            [
-              "FrameRequestCallback(time)",
-              "DOMHighResTimeStamp（ms）",
-              "戻り値は利用されない"
-            ],
-            [
-              "cancelAnimationFrame(id)",
-              "同じ提供元の未実行の予約ID",
-              "undefined。指定予約を取り消す"
-            ]
+          "constraints": [
+            "一度限りの予約です。継続には再予約が必要です。0を無効IDと決めずnull等を使います。"
           ],
-          "scopeDetailIds": [
-            "2.3.3-frame",
-            "2.3.3-cancel"
+          "relatedIds": [
+            "DAY-21",
+            "LAB-21",
+            "REF-2.3.3-callback",
+            "REF-2.3.3-cancel",
+            "REF-2.3.3-refresh-rate",
+            "REF-2.3.3-queue"
           ],
           "sourceIds": [
             "frames",
             "mdn"
-          ]
-        },
-        {
-          "type": "paragraph",
-          "text": "予約IDは経過時間やフレーム番号ではありません。0を無効IDと決めつけず、未予約状態にはnullなどを使います。実行済みまたは存在しないIDの取り消しは、通常のWindowでは予約を追加したり効果を元に戻したりしません。対応していないAnimationFrameProviderではNotSupportedErrorが規定されますが、Windowは対応対象です。",
-          "scopeDetailIds": [
-            "2.3.3-frame",
-            "2.3.3-cancel"
           ],
-          "sourceIds": [
-            "frames",
-            "mdn"
-          ]
-        },
-        {
-          "type": "diagram",
-          "text": "予約 → 次の更新機会 → 1回実行 → 必要なら新たに予約\n  └ 未実行のうちに取消 → 実行しない",
-          "alt": "予約を取り消すには実行前にIDを指定し、連続処理には再予約します。",
-          "scopeDetailIds": [
-            "2.3.3-frame",
-            "2.3.3-cancel"
-          ],
-          "sourceIds": [
-            "frames",
-            "mdn"
-          ]
-        },
-        {
-          "type": "paragraph",
-          "text": "同一の描画更新で実行されるコールバックには同じタイムスタンプが渡されます。コールバック内で次回を予約しても、その更新の実行対象には追加されません。",
           "scopeDetailIds": [
             "2.3.3-frame"
           ],
+          "syntax": "requestAnimationFrame(callback)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "callback",
+              "type": "FrameRequestCallback",
+              "required": true,
+              "description": "タイムスタンプを受け取る関数。"
+            }
+          ],
+          "returns": {
+            "type": "unsigned long（number）",
+            "description": "予約ID。時刻やフレーム番号ではありません。"
+          },
+          "exceptions": [
+            {
+              "name": "NotSupportedError",
+              "condition": "AnimationFrameProviderが仕様上の対応条件を満たさない場合。通常のWindowは対応対象です。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "requestAnimationFrame(time => console.log(Number.isFinite(time)));",
+            "context": "表示中の専用ブラウザ文書でclassic scriptとして実行します。",
+            "labId": "LAB-21"
+          }
+        },
+        {
+          "id": "REF-2.3.3-callback",
+          "kind": "concept",
+          "name": "FrameRequestCallback",
+          "summary": "描画更新の時刻を引数として受け取るコールバック型です。",
+          "aliases": [
+            "DOMHighResTimeStamp",
+            "タイムスタンプ"
+          ],
+          "constraints": [
+            "引数はミリ秒単位のDOMHighResTimeStampです。戻り値は利用されません。",
+            "同じ描画更新の機会に実行されるコールバックには同じ時刻が渡されます。コールバック内の再予約はその更新の実行対象には追加されません。"
+          ],
+          "relatedIds": [
+            "DAY-21",
+            "LAB-21",
+            "REF-2.3.3-request",
+            "REF-2.3.3-queue",
+            "REF-2.3.3-position"
+          ],
           "sourceIds": [
             "frames",
             "mdn"
+          ],
+          "scopeDetailIds": [
+            "2.3.3-frame"
           ]
+        },
+        {
+          "id": "REF-2.3.3-cancel",
+          "kind": "method",
+          "name": "Window.cancelAnimationFrame()",
+          "summary": "同じ提供元の未実行の予約をIDで取り消します。",
+          "aliases": [
+            "cancelAnimationFrame()",
+            "取消",
+            "停止"
+          ],
+          "constraints": [
+            "通常のWindowで存在しないIDを指定しても何も起きません。実行済みコールバックの作用は取り消せません。"
+          ],
+          "relatedIds": [
+            "DAY-21",
+            "LAB-21",
+            "REF-2.3.3-request",
+            "REF-2.3.3-queue",
+            "REF-2.3.3-stop"
+          ],
+          "sourceIds": [
+            "frames",
+            "mdn"
+          ],
+          "scopeDetailIds": [
+            "2.3.3-cancel"
+          ],
+          "syntax": "cancelAnimationFrame(handle)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "handle",
+              "type": "unsigned long（number）",
+              "required": true,
+              "description": "requestAnimationFrame()が返した予約ID。"
+            }
+          ],
+          "returns": {
+            "type": "undefined",
+            "description": "値を返しません。"
+          },
+          "exceptions": [
+            {
+              "name": "NotSupportedError",
+              "condition": "AnimationFrameProviderが仕様上の対応条件を満たさない場合。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const id = requestAnimationFrame(() => console.log('not called'));\nconsole.log(cancelAnimationFrame(id) === undefined);",
+            "context": "表示中の専用ブラウザ文書でclassic scriptとして実行します。",
+            "labId": "LAB-21"
+          }
         }
       ]
     },
     {
       "id": "REF-2.3.3-s3",
       "title": "実ブラウザで予約と取消を観測する",
-      "blocks": [
+      "items": [
         {
-          "type": "code",
-          "language": "js",
-          "code": "(async () => {\n  let count = 0;\n  let firstTime;\n  const skipped = requestAnimationFrame(() => { count += 100; });\n  console.log(cancelAnimationFrame(skipped) === undefined);\n  await new Promise(resolve => {\n    requestAnimationFrame(time => {\n      count++;\n      firstTime = time;\n    });\n    requestAnimationFrame(time => {\n      console.log(firstTime === time);\n      requestAnimationFrame(nextTime => {\n        count++;\n        console.log(count, Number.isFinite(nextTime), nextTime >= time);\n        resolve();\n      });\n    });\n  });\n})();",
-          "context": "独立した表示中のブラウザ文書で実行します。非表示状態ではフレームが来ず完了まで待つことがあります。",
-          "labId": "LAB-21",
-          "scopeDetailIds": [
-            "2.3.3-frame",
-            "2.3.3-cancel"
+          "id": "REF-2.3.3-queue",
+          "kind": "rule",
+          "name": "予約キューとコールバックの実行順",
+          "summary": "一度限りの予約、同一更新の時刻、未実行の取消、次回予約を区別します。",
+          "aliases": [
+            "コールバックキュー",
+            "再予約"
+          ],
+          "constraints": [
+            "例の出力はtrue、true、2 true trueです。実際の時刻や更新間隔は固定しません。非表示状態では完了が遅れる場合があります。"
+          ],
+          "relatedIds": [
+            "DAY-21",
+            "LAB-21",
+            "REF-2.3.3-request",
+            "REF-2.3.3-callback",
+            "REF-2.3.3-cancel",
+            "REF-2.3.3-stop"
           ],
           "sourceIds": [
             "frames",
             "mdn"
-          ]
-        },
-        {
-          "type": "table",
-          "headers": [
-            "出力順",
-            "値・理由"
-          ],
-          "rows": [
-            [
-              "1",
-              "true：cancelAnimationFrameの戻り値はundefined"
-            ],
-            [
-              "2",
-              "true：同じ更新機会のコールバック時刻が等しい"
-            ],
-            [
-              "3",
-              "2 true true：取消対象は呼ばれず、次回の時刻は有限かつ前回以上"
-            ]
           ],
           "scopeDetailIds": [
             "2.3.3-frame",
             "2.3.3-cancel"
           ],
-          "sourceIds": [
-            "frames",
-            "mdn"
-          ]
+          "example": {
+            "language": "javascript",
+            "code": "(async () => {\n  let count = 0;\n  let firstTime;\n  const skipped = requestAnimationFrame(() => { count += 100; });\n  console.log(cancelAnimationFrame(skipped) === undefined);\n  await new Promise(resolve => {\n    requestAnimationFrame(time => {\n      count++;\n      firstTime = time;\n    });\n    requestAnimationFrame(time => {\n      console.log(firstTime === time);\n      requestAnimationFrame(nextTime => {\n        count++;\n        console.log(count, Number.isFinite(nextTime), nextTime >= time);\n        resolve();\n      });\n    });\n  });\n})();",
+            "context": "独立した表示中のブラウザ文書で実行します。非表示状態ではフレームが来ず完了まで待つことがあります。",
+            "labId": "LAB-21"
+          }
         },
         {
-          "type": "paragraph",
-          "text": "3行目までの実時間や更新間隔は固定しません。実行済みコールバックの作用をキャンセルすることはできません。継続処理を止めるには、再予約するたびに最新のIDを保存し、停止時にそのIDを取り消します。",
-          "scopeDetailIds": [
-            "2.3.3-frame",
-            "2.3.3-cancel"
+          "id": "REF-2.3.3-stop",
+          "kind": "rule",
+          "name": "連続アニメーションの停止",
+          "summary": "再予約するたびに最新のIDを保存し、停止時に取り消します。",
+          "aliases": [
+            "最新の予約ID",
+            "停止・再開"
+          ],
+          "constraints": [
+            "未予約状態はnullなどで区別します。開始の重複予約を防止し、再開時に休止時間を含めるか除外するかは要件に応じて決めます。"
+          ],
+          "relatedIds": [
+            "DAY-21",
+            "LAB-21",
+            "REF-2.3.3-request",
+            "REF-2.3.3-cancel",
+            "REF-2.3.3-queue",
+            "REF-2.3.3-position"
           ],
           "sourceIds": [
             "frames",
             "mdn"
+          ],
+          "scopeDetailIds": [
+            "2.3.3-frame",
+            "2.3.3-cancel"
           ]
-        },
-        {
-          "type": "labLink",
-          "labId": "LAB-21",
-          "text": "LAB-21：SVG・Canvas・アニメーションの実験"
         }
       ]
     },
     {
       "id": "REF-2.3.3-s4",
       "title": "時刻差から描画位置を計算する",
-      "blocks": [
+      "items": [
         {
-          "type": "paragraph",
-          "text": "1フレームごとに同じ距離を移動させると、更新頻度に応じて速度が変わります。一定速度を表すには開始タイムスタンプとの差（ミリ秒）を秒へ換算し、速度を掛けます。",
+          "id": "REF-2.3.3-position",
+          "kind": "rule",
+          "name": "経過時間による描画位置",
+          "summary": "開始タイムスタンプとの差を秒に変換し、速度を掛けて位置を計算します。",
+          "aliases": [
+            "一定速度",
+            "時刻差",
+            "Math.min"
+          ],
+          "constraints": [
+            "1回2pxの固定移動は60Hzで120px/s、120Hzで240px/sとなるため、更新回数でなく時刻差を使います。",
+            "例の出力は0、30、60、120、120です。Math.minで終点を超えないようにします。固定時刻の算術例であり画面描画の実測ではありません。",
+            "実際の描画はtransform、SVG属性、Canvasなどで更新します。Canvasの前フレーム消去等は別処理で、rAF自体は図形を移動しません。"
+          ],
+          "relatedIds": [
+            "DAY-21",
+            "LAB-21",
+            "REF-2.3.3-refresh-rate",
+            "REF-2.3.3-callback",
+            "REF-2.3.3-stop"
+          ],
+          "sourceIds": [
+            "frames",
+            "mdn"
+          ],
           "scopeDetailIds": [
             "2.3.3-frame"
           ],
-          "sourceIds": [
-            "frames",
-            "mdn"
-          ]
-        },
-        {
-          "type": "table",
-          "headers": [
-            "更新頻度（毎回実行できる仮定）",
-            "1回2pxの移動速度"
-          ],
-          "rows": [
-            [
-              "60Hz",
-              "120px/s"
-            ],
-            [
-              "120Hz",
-              "240px/s"
-            ]
-          ],
-          "scopeDetailIds": [
-            "2.3.3-frame"
-          ],
-          "sourceIds": [
-            "frames",
-            "mdn"
-          ]
-        },
-        {
-          "type": "code",
-          "language": "js",
-          "code": "(() => {\n  const speed = 120; // px/s\n  const start = 1000;\n  for (const time of [1000, 1250, 1500, 2000, 2300]) {\n    const x = Math.min(120, speed * (time - start) / 1000);\n    console.log(x);\n  }\n})();",
-          "context": "固定タイムスタンプを用いた算術例です。実際のフレーム間隔や画面描画の実測ではありません。",
-          "labId": "LAB-21",
-          "scopeDetailIds": [
-            "2.3.3-frame"
-          ],
-          "sourceIds": [
-            "frames",
-            "mdn"
-          ]
-        },
-        {
-          "type": "paragraph",
-          "text": "固定例の出力は0、30、60、120、120です。Math.minで終点を超えないようにします。実際にはコールバックで同じ式を使ってtransformやSVG属性、Canvasの描画座標を更新し、終点に達したら再予約を止めます。",
-          "scopeDetailIds": [
-            "2.3.3-frame"
-          ],
-          "sourceIds": [
-            "frames",
-            "mdn"
-          ]
-        },
-        {
-          "type": "paragraph",
-          "text": "停止・再開を実装するときは、休止中の経過時間を含めるか除外するかを要件で決めます。Canvasでは前フレームの描画を消すなどの処理も必要になる場合があります。rAFは描画の予約であり、図形の消去や移動を自動で行うAPIではありません。",
-          "scopeDetailIds": [
-            "2.3.3-frame",
-            "2.3.3-cancel"
-          ],
-          "sourceIds": [
-            "frames",
-            "mdn"
-          ]
+          "example": {
+            "language": "javascript",
+            "code": "(() => {\n  const speed = 120; // px/s\n  const start = 1000;\n  for (const time of [1000, 1250, 1500, 2000, 2300]) {\n    const x = Math.min(120, speed * (time - start) / 1000);\n    console.log(x);\n  }\n})();",
+            "context": "固定タイムスタンプを用いた算術例です。実際のフレーム間隔や画面描画の実測ではありません。",
+            "labId": "LAB-21"
+          }
         }
       ]
     }
-  ]
+  ],
+  "referenceVersion": 2,
+  "summary": "描画更新に合わせた予約・取消、コールバック時刻、タイマーとの違い、時刻差に基づく描画位置をAPI辞書として整理します。"
 }
