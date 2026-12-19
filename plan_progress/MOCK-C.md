@@ -1,6 +1,7 @@
 # MOCK-C 総合模試 C
 
-状態: 未着手
+状態: 実装中
+担当: ChatGPT（2026-12-20 JST）
 成果物: `content/mocks/C.json`
 依存: INFRA-SCHEMA
 対象: 横断/総合
