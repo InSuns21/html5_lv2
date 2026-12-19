@@ -1,0 +1,1105 @@
+{
+  "id": "REF-2.4.1",
+  "kind": "reference",
+  "title": "メディア要素（HTMLMediaElementと動画Canvas）",
+  "status": "verified",
+  "scope": [
+    "2.4.1"
+  ],
+  "prerequisites": [
+    "DAY-22"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "media",
+      "title": "WHATWG HTML — Media elements",
+      "url": "https://html.spec.whatwg.org/multipage/media.html#media-elements",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "autoplay",
+      "title": "MDN — Autoplay guide for media and Web Audio APIs",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Autoplay",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "canvas",
+      "title": "WHATWG HTML — Canvas image sources and drawing images",
+      "url": "https://html.spec.whatwg.org/multipage/canvas.html",
+      "checked": "2026-12-19"
+    }
+  ],
+  "referenceVersion": 2,
+  "summary": "再生要求・位置・取得状態・イベント・エラー・動画描画を、個別のAPI契約から参照します。公式範囲の誤記と仕様上の識別子を区別します。",
+  "sections": [
+    {
+      "id": "REF-2.4.1-s1",
+      "title": "再生操作と状態",
+      "items": [
+        {
+          "id": "REF-2.4.1-media-element",
+          "kind": "concept",
+          "name": "HTMLMediaElement",
+          "summary": "HTMLAudioElementとHTMLVideoElementの共通インターフェイスです。",
+          "aliases": [
+            "audio",
+            "video"
+          ],
+          "constraints": [
+            "直接newする用途ではなく、対応するHTML要素を取得して操作します。公式のautopkay/currenttimeは実際のautoplay/currentTimeと区別します。"
+          ],
+          "relatedIds": [
+            "DAY-22",
+            "LAB-22",
+            "CHEAT-2.4.1",
+            "REF-2.4.1-play",
+            "REF-2.4.1-pause",
+            "REF-2.4.1-currentTime",
+            "REF-2.4.1-networkState"
+          ],
+          "sourceIds": [
+            "media",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.4.1-playback"
+          ]
+        },
+        {
+          "id": "REF-2.4.1-autoplay",
+          "kind": "property",
+          "name": "HTMLMediaElement.autoplay",
+          "summary": "自動再生の希望を示します。",
+          "aliases": [
+            "autoplay"
+          ],
+          "constraints": [
+            "利用者の操作やブラウザのポリシーにより再生が拒否される場合があります。"
+          ],
+          "relatedIds": [
+            "DAY-22",
+            "LAB-22",
+            "CHEAT-2.4.1",
+            "REF-2.4.1-play",
+            "REF-2.4.1-controls"
+          ],
+          "sourceIds": [
+            "media",
+            "autoplay",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.4.1-playback"
+          ],
+          "syntax": "media.autoplay",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "boolean",
+            "description": "自動再生を希望する設定。",
+            "readOnly": false
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const media = document.createElement('audio');\nmedia.autoplay = true;\nconsole.log(media.autoplay);",
+            "context": "独立したブラウザのclassic script。メディアを外部取得しない最小例です。",
+            "labId": "LAB-22"
+          }
+        },
+        {
+          "id": "REF-2.4.1-controls",
+          "kind": "property",
+          "name": "HTMLMediaElement.controls",
+          "summary": "ブラウザ標準の再生コントロールを表示します。",
+          "aliases": [
+            "controls"
+          ],
+          "constraints": [
+            "表示の具体的な形は実装依存です。"
+          ],
+          "relatedIds": [
+            "DAY-22",
+            "LAB-22",
+            "CHEAT-2.4.1",
+            "REF-2.4.1-autoplay",
+            "REF-2.4.1-play"
+          ],
+          "sourceIds": [
+            "media",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.4.1-playback"
+          ],
+          "syntax": "media.controls",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "boolean",
+            "description": "標準の再生操作UIの表示設定。",
+            "readOnly": false
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const media = document.createElement('audio');\nmedia.controls = true;\nconsole.log(media.controls);",
+            "context": "独立したブラウザのclassic script。メディアを外部取得しない最小例です。",
+            "labId": "LAB-22"
+          }
+        },
+        {
+          "id": "REF-2.4.1-currentTime",
+          "kind": "property",
+          "name": "HTMLMediaElement.currentTime",
+          "summary": "再生位置を取得・設定します。",
+          "aliases": [
+            "currentTime"
+          ],
+          "constraints": [
+            "設定でシークを要求しますが、自動で再生を開始するわけではありません。シーク可能な範囲はリソースに依存します。"
+          ],
+          "relatedIds": [
+            "DAY-22",
+            "LAB-22",
+            "CHEAT-2.4.1",
+            "REF-2.4.1-played",
+            "REF-2.4.1-pause",
+            "REF-2.4.1-readyState"
+          ],
+          "sourceIds": [
+            "media",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.4.1-playback"
+          ],
+          "syntax": "media.currentTime",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "number",
+            "description": "現在の再生位置（秒）。",
+            "readOnly": false
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const media = document.createElement('audio');\nconsole.log(media.currentTime);",
+            "context": "独立したブラウザのclassic script。メディアを外部取得しない最小例です。",
+            "labId": "LAB-22"
+          }
+        },
+        {
+          "id": "REF-2.4.1-ended",
+          "kind": "property",
+          "name": "HTMLMediaElement.ended",
+          "summary": "終端到達を示します。",
+          "aliases": [
+            "ended"
+          ],
+          "constraints": [
+            "初期状態ではfalseです。pausedと同義ではありません。"
+          ],
+          "relatedIds": [
+            "DAY-22",
+            "LAB-22",
+            "CHEAT-2.4.1",
+            "REF-2.4.1-paused",
+            "REF-2.4.1-loop",
+            "REF-2.4.1-onended"
+          ],
+          "sourceIds": [
+            "media",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.4.1-playback"
+          ],
+          "syntax": "media.ended",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "boolean",
+            "description": "メディアの再生が終端に到達したか。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const media = document.createElement('audio');\nconsole.log(media.ended);",
+            "context": "独立したブラウザのclassic script。メディアを外部取得しない最小例です。",
+            "labId": "LAB-22"
+          }
+        },
+        {
+          "id": "REF-2.4.1-loop",
+          "kind": "property",
+          "name": "HTMLMediaElement.loop",
+          "summary": "メディアを繰り返し再生する設定です。",
+          "aliases": [
+            "loop"
+          ],
+          "constraints": [
+            "非負の再生速度でloopが有効な場合は通常endedイベントが発生しません。"
+          ],
+          "relatedIds": [
+            "DAY-22",
+            "LAB-22",
+            "CHEAT-2.4.1",
+            "REF-2.4.1-ended",
+            "REF-2.4.1-onended"
+          ],
+          "sourceIds": [
+            "media",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.4.1-playback"
+          ],
+          "syntax": "media.loop",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "boolean",
+            "description": "末尾に達したら繰り返す設定。",
+            "readOnly": false
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const media = document.createElement('audio');\nmedia.loop = true;\nconsole.log(media.loop);",
+            "context": "独立したブラウザのclassic script。メディアを外部取得しない最小例です。",
+            "labId": "LAB-22"
+          }
+        },
+        {
+          "id": "REF-2.4.1-paused",
+          "kind": "property",
+          "name": "HTMLMediaElement.paused",
+          "summary": "一時停止状態を取得します。",
+          "aliases": [
+            "paused"
+          ],
+          "constraints": [
+            "初期状態はtrueです。falseでも次のデータ待ちなどで映像が進まない場合があります。"
+          ],
+          "relatedIds": [
+            "DAY-22",
+            "LAB-22",
+            "CHEAT-2.4.1",
+            "REF-2.4.1-ended",
+            "REF-2.4.1-play",
+            "REF-2.4.1-onplaying"
+          ],
+          "sourceIds": [
+            "media",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.4.1-playback"
+          ],
+          "syntax": "media.paused",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "boolean",
+            "description": "現在一時停止状態か。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const media = document.createElement('audio');\nconsole.log(media.paused);",
+            "context": "独立したブラウザのclassic script。メディアを外部取得しない最小例です。",
+            "labId": "LAB-22"
+          }
+        },
+        {
+          "id": "REF-2.4.1-played",
+          "kind": "property",
+          "name": "HTMLMediaElement.played",
+          "summary": "既再生区間を取得します。",
+          "aliases": [
+            "played"
+          ],
+          "constraints": [
+            "シークで飛び越えただけの範囲は含みません。length、start(i)、end(i)で参照し、空の区間にはインデックス0が存在しません。"
+          ],
+          "relatedIds": [
+            "DAY-22",
+            "LAB-22",
+            "CHEAT-2.4.1",
+            "REF-2.4.1-currentTime",
+            "REF-2.4.1-load"
+          ],
+          "sourceIds": [
+            "media",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.4.1-playback"
+          ],
+          "syntax": "media.played",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "TimeRanges",
+            "description": "実際に再生された時刻区間の集合。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const media = document.createElement('audio');\nconsole.log(media.played.length);",
+            "context": "独立したブラウザのclassic script。メディアを外部取得しない最小例です。",
+            "labId": "LAB-22"
+          }
+        },
+        {
+          "id": "REF-2.4.1-play",
+          "kind": "method",
+          "name": "HTMLMediaElement.play()",
+          "summary": "再生を要求します。",
+          "aliases": [
+            "play()"
+          ],
+          "constraints": [
+            "成功時はPromiseが履行されます。再生状態が変化する前に同期的な成功を仮定しないでください。"
+          ],
+          "relatedIds": [
+            "DAY-22",
+            "LAB-22",
+            "CHEAT-2.4.1",
+            "REF-2.4.1-paused",
+            "REF-2.4.1-autoplay",
+            "REF-2.4.1-onplay",
+            "REF-2.4.1-onplaying",
+            "REF-2.4.1-pause"
+          ],
+          "sourceIds": [
+            "media",
+            "autoplay",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.4.1-playback"
+          ],
+          "syntax": "media.play()",
+          "syntaxLanguage": "javascript",
+          "parameters": [],
+          "returns": {
+            "type": "Promise<void>",
+            "description": "再生開始時に履行され、開始できないと拒否されます。"
+          },
+          "exceptions": [
+            {
+              "name": "NotAllowedError",
+              "condition": "再生がポリシーや権限によって許可されない場合（Promiseの拒否）。"
+            },
+            {
+              "name": "NotSupportedError",
+              "condition": "メディアの形式等が非対応の場合（Promiseの拒否）。"
+            },
+            {
+              "name": "AbortError",
+              "condition": "未解決の再生要求がpause()やload()で中断された場合など（Promiseの拒否）。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const media = document.createElement('audio');\nconst request = media.play();\nconsole.log(request instanceof Promise);\nrequest.catch(error => console.log(error.name));\nmedia.pause();",
+            "context": "独立したブラウザのclassic script。メディアを外部取得しない最小例です。",
+            "labId": "LAB-22"
+          }
+        },
+        {
+          "id": "REF-2.4.1-pause",
+          "kind": "method",
+          "name": "HTMLMediaElement.pause()",
+          "summary": "再生を一時停止します。",
+          "aliases": [
+            "pause()"
+          ],
+          "constraints": [
+            "通常、再生位置を保持します。stop()メソッドはありません。"
+          ],
+          "relatedIds": [
+            "DAY-22",
+            "LAB-22",
+            "CHEAT-2.4.1",
+            "REF-2.4.1-play",
+            "REF-2.4.1-currentTime",
+            "REF-2.4.1-paused",
+            "REF-2.4.1-onpause"
+          ],
+          "sourceIds": [
+            "media",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.4.1-playback"
+          ],
+          "syntax": "media.pause()",
+          "syntaxLanguage": "javascript",
+          "parameters": [],
+          "returns": {
+            "type": "undefined",
+            "description": "値を返しません。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "const media = document.createElement('audio');\nconsole.log(media.pause(), media.paused);",
+            "context": "独立したブラウザのclassic script。メディアを外部取得しない最小例です。",
+            "labId": "LAB-22"
+          }
+        }
+      ]
+    },
+    {
+      "id": "REF-2.4.1-s2",
+      "title": "取得状態と準備状態",
+      "items": [
+        {
+          "id": "REF-2.4.1-networkState",
+          "kind": "property",
+          "name": "HTMLMediaElement.networkState",
+          "summary": "メディアリソースの取得状態を示します。",
+          "aliases": [
+            "networkState"
+          ],
+          "constraints": [
+            "NETWORK_EMPTY=0、NETWORK_IDLE=1、NETWORK_LOADING=2、NETWORK_NO_SOURCE=3。readyStateとは別の指標です。"
+          ],
+          "relatedIds": [
+            "DAY-22",
+            "LAB-22",
+            "CHEAT-2.4.1",
+            "REF-2.4.1-readyState",
+            "REF-2.4.1-preload",
+            "REF-2.4.1-load",
+            "REF-2.4.1-onstalled"
+          ],
+          "sourceIds": [
+            "media",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.4.1-loading"
+          ],
+          "syntax": "media.networkState",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "unsigned short",
+            "description": "取得状態の定数。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const media = document.createElement('audio');\nconsole.log(media.networkState, media.NETWORK_EMPTY);",
+            "context": "独立したブラウザのclassic script。メディアを外部取得しない最小例です。",
+            "labId": "LAB-22"
+          }
+        },
+        {
+          "id": "REF-2.4.1-preload",
+          "kind": "property",
+          "name": "HTMLMediaElement.preload",
+          "summary": "読み込み方針のヒントを指定します。",
+          "aliases": [
+            "preload"
+          ],
+          "constraints": [
+            "none、metadata、auto。通信量や利用者設定、autoplayなどにより実際の取得は変わります。noneでも再生要求後の取得を禁止しません。"
+          ],
+          "relatedIds": [
+            "DAY-22",
+            "LAB-22",
+            "CHEAT-2.4.1",
+            "REF-2.4.1-networkState",
+            "REF-2.4.1-autoplay",
+            "REF-2.4.1-load"
+          ],
+          "sourceIds": [
+            "media",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.4.1-loading"
+          ],
+          "syntax": "media.preload",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "string",
+            "description": "事前取得方針を表す文字列。",
+            "readOnly": false
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const media = document.createElement('audio');\nmedia.preload = 'metadata';\nconsole.log(media.preload);",
+            "context": "独立したブラウザのclassic script。メディアを外部取得しない最小例です。",
+            "labId": "LAB-22"
+          }
+        },
+        {
+          "id": "REF-2.4.1-readyState",
+          "kind": "property",
+          "name": "HTMLMediaElement.readyState",
+          "summary": "再生に利用できるデータの程度を示します。",
+          "aliases": [
+            "readyState"
+          ],
+          "constraints": [
+            "HAVE_NOTHING=0、HAVE_METADATA=1、HAVE_CURRENT_DATA=2、HAVE_FUTURE_DATA=3、HAVE_ENOUGH_DATA=4。シーク等で低下することがあります。"
+          ],
+          "relatedIds": [
+            "DAY-22",
+            "LAB-22",
+            "CHEAT-2.4.1",
+            "REF-2.4.1-networkState",
+            "REF-2.4.1-onwaiting",
+            "REF-2.4.1-drawImage"
+          ],
+          "sourceIds": [
+            "media",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.4.1-loading"
+          ],
+          "syntax": "media.readyState",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "unsigned short",
+            "description": "現在位置付近のデータの準備状態。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const media = document.createElement('audio');\nconsole.log(media.readyState, media.HAVE_NOTHING);",
+            "context": "独立したブラウザのclassic script。メディアを外部取得しない最小例です。",
+            "labId": "LAB-22"
+          }
+        },
+        {
+          "id": "REF-2.4.1-load",
+          "kind": "method",
+          "name": "HTMLMediaElement.load()",
+          "summary": "メディアリソースの選択と読込をやり直します。",
+          "aliases": [
+            "load()"
+          ],
+          "constraints": [
+            "位置・既再生区間などを初期化します。未解決のplay()をAbortErrorで拒否する場合があります。"
+          ],
+          "relatedIds": [
+            "DAY-22",
+            "LAB-22",
+            "CHEAT-2.4.1",
+            "REF-2.4.1-networkState",
+            "REF-2.4.1-readyState",
+            "REF-2.4.1-played",
+            "REF-2.4.1-play",
+            "REF-2.4.1-onabort"
+          ],
+          "sourceIds": [
+            "media",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.4.1-loading"
+          ],
+          "syntax": "media.load()",
+          "syntaxLanguage": "javascript",
+          "parameters": [],
+          "returns": {
+            "type": "undefined",
+            "description": "値を返しません。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "const media = document.createElement('audio');\nconsole.log(media.load(), media.played.length);",
+            "context": "独立したブラウザのclassic script。メディアを外部取得しない最小例です。",
+            "labId": "LAB-22"
+          }
+        }
+      ]
+    },
+    {
+      "id": "REF-2.4.1-s3",
+      "title": "イベントとエラー",
+      "items": [
+        {
+          "id": "REF-2.4.1-onplay",
+          "kind": "property",
+          "name": "HTMLMediaElement.onplay",
+          "summary": "一時停止状態から再生要求状態に変わったとき。",
+          "aliases": [
+            "onplay",
+            "playイベント"
+          ],
+          "constraints": [
+            "pausedがfalseになったことを示し、実際の再生開始はplayingで観測します。"
+          ],
+          "relatedIds": [
+            "DAY-22",
+            "LAB-22",
+            "CHEAT-2.4.1",
+            "REF-2.4.1-paused",
+            "REF-2.4.1-onplaying",
+            "REF-2.4.1-play"
+          ],
+          "sourceIds": [
+            "media",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.4.1-events"
+          ],
+          "syntax": "media.onplay = handler",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "EventHandler",
+            "description": "Eventを受け取る関数またはnull。",
+            "readOnly": false
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const media = document.createElement('audio');\nmedia.onplay = event => console.log(event.type);",
+            "context": "独立したブラウザのclassic script。メディアを外部取得しない最小例です。",
+            "labId": "LAB-22"
+          }
+        },
+        {
+          "id": "REF-2.4.1-onplaying",
+          "kind": "property",
+          "name": "HTMLMediaElement.onplaying",
+          "summary": "データが揃い再生開始・再開できたとき。",
+          "aliases": [
+            "onplaying",
+            "playingイベント"
+          ],
+          "constraints": [
+            "playイベントとは区別します。"
+          ],
+          "relatedIds": [
+            "DAY-22",
+            "LAB-22",
+            "CHEAT-2.4.1",
+            "REF-2.4.1-onplay",
+            "REF-2.4.1-onwaiting"
+          ],
+          "sourceIds": [
+            "media",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.4.1-events"
+          ],
+          "syntax": "media.onplaying = handler",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "EventHandler",
+            "description": "Eventを受け取る関数またはnull。",
+            "readOnly": false
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const media = document.createElement('audio');\nmedia.onplaying = event => console.log(event.type);",
+            "context": "独立したブラウザのclassic script。メディアを外部取得しない最小例です。",
+            "labId": "LAB-22"
+          }
+        },
+        {
+          "id": "REF-2.4.1-ontimeupdate",
+          "kind": "property",
+          "name": "HTMLMediaElement.ontimeupdate",
+          "summary": "現在の再生位置の変化を通知するとき。",
+          "aliases": [
+            "ontimeupdate",
+            "timeupdateイベント"
+          ],
+          "constraints": [
+            "一定の通知周期を保証しません。公式のontime/onupdate表記ではなくontimeupdateを使います。"
+          ],
+          "relatedIds": [
+            "DAY-22",
+            "LAB-22",
+            "CHEAT-2.4.1",
+            "REF-2.4.1-currentTime",
+            "REF-2.4.1-onplaying"
+          ],
+          "sourceIds": [
+            "media",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.4.1-events"
+          ],
+          "syntax": "media.ontimeupdate = handler",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "EventHandler",
+            "description": "Eventを受け取る関数またはnull。",
+            "readOnly": false
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const media = document.createElement('audio');\nmedia.ontimeupdate = event => console.log(event.type);",
+            "context": "独立したブラウザのclassic script。メディアを外部取得しない最小例です。",
+            "labId": "LAB-22"
+          }
+        },
+        {
+          "id": "REF-2.4.1-onpause",
+          "kind": "property",
+          "name": "HTMLMediaElement.onpause",
+          "summary": "一時停止状態への変化を通知するとき。",
+          "aliases": [
+            "onpause",
+            "pauseイベント"
+          ],
+          "constraints": [
+            "一時停止状態で再度pause()しても新しいpauseイベントが必ず発生するわけではありません。"
+          ],
+          "relatedIds": [
+            "DAY-22",
+            "LAB-22",
+            "CHEAT-2.4.1",
+            "REF-2.4.1-pause",
+            "REF-2.4.1-paused"
+          ],
+          "sourceIds": [
+            "media",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.4.1-events"
+          ],
+          "syntax": "media.onpause = handler",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "EventHandler",
+            "description": "Eventを受け取る関数またはnull。",
+            "readOnly": false
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const media = document.createElement('audio');\nmedia.onpause = event => console.log(event.type);",
+            "context": "独立したブラウザのclassic script。メディアを外部取得しない最小例です。",
+            "labId": "LAB-22"
+          }
+        },
+        {
+          "id": "REF-2.4.1-onwaiting",
+          "kind": "property",
+          "name": "HTMLMediaElement.onwaiting",
+          "summary": "次のデータが不足して再生が待機するとき。",
+          "aliases": [
+            "onwaiting",
+            "waitingイベント"
+          ],
+          "constraints": [
+            "取得側のstalledとは異なります。"
+          ],
+          "relatedIds": [
+            "DAY-22",
+            "LAB-22",
+            "CHEAT-2.4.1",
+            "REF-2.4.1-readyState",
+            "REF-2.4.1-onstalled",
+            "REF-2.4.1-onplaying"
+          ],
+          "sourceIds": [
+            "media",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.4.1-events"
+          ],
+          "syntax": "media.onwaiting = handler",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "EventHandler",
+            "description": "Eventを受け取る関数またはnull。",
+            "readOnly": false
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const media = document.createElement('audio');\nmedia.onwaiting = event => console.log(event.type);",
+            "context": "独立したブラウザのclassic script。メディアを外部取得しない最小例です。",
+            "labId": "LAB-22"
+          }
+        },
+        {
+          "id": "REF-2.4.1-onstalled",
+          "kind": "property",
+          "name": "HTMLMediaElement.onstalled",
+          "summary": "取得を試みているがデータが届かないとき。",
+          "aliases": [
+            "onstalled",
+            "stalledイベント"
+          ],
+          "constraints": [
+            "必ずしも再生の停止やerrorを意味しません。"
+          ],
+          "relatedIds": [
+            "DAY-22",
+            "LAB-22",
+            "CHEAT-2.4.1",
+            "REF-2.4.1-networkState",
+            "REF-2.4.1-onwaiting"
+          ],
+          "sourceIds": [
+            "media",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.4.1-events"
+          ],
+          "syntax": "media.onstalled = handler",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "EventHandler",
+            "description": "Eventを受け取る関数またはnull。",
+            "readOnly": false
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const media = document.createElement('audio');\nmedia.onstalled = event => console.log(event.type);",
+            "context": "独立したブラウザのclassic script。メディアを外部取得しない最小例です。",
+            "labId": "LAB-22"
+          }
+        },
+        {
+          "id": "REF-2.4.1-onended",
+          "kind": "property",
+          "name": "HTMLMediaElement.onended",
+          "summary": "再生が終端に達したとき。",
+          "aliases": [
+            "onended",
+            "endedイベント"
+          ],
+          "constraints": [
+            "loopがtrueで非負の再生速度の場合、通常発生しません。"
+          ],
+          "relatedIds": [
+            "DAY-22",
+            "LAB-22",
+            "CHEAT-2.4.1",
+            "REF-2.4.1-loop",
+            "REF-2.4.1-ended"
+          ],
+          "sourceIds": [
+            "media",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.4.1-events"
+          ],
+          "syntax": "media.onended = handler",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "EventHandler",
+            "description": "Eventを受け取る関数またはnull。",
+            "readOnly": false
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const media = document.createElement('audio');\nmedia.onended = event => console.log(event.type);",
+            "context": "独立したブラウザのclassic script。メディアを外部取得しない最小例です。",
+            "labId": "LAB-22"
+          }
+        },
+        {
+          "id": "REF-2.4.1-onerror",
+          "kind": "property",
+          "name": "HTMLMediaElement.onerror",
+          "summary": "メディアの取得・デコード等に失敗したとき。",
+          "aliases": [
+            "onerror",
+            "errorイベント"
+          ],
+          "constraints": [
+            "MediaErrorはerrorプロパティから確認します。play()のPromise拒否とは区別します。"
+          ],
+          "relatedIds": [
+            "DAY-22",
+            "LAB-22",
+            "CHEAT-2.4.1",
+            "REF-2.4.1-error",
+            "REF-2.4.1-play",
+            "REF-2.4.1-onabort"
+          ],
+          "sourceIds": [
+            "media",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.4.1-events"
+          ],
+          "syntax": "media.onerror = handler",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "EventHandler",
+            "description": "Eventを受け取る関数またはnull。",
+            "readOnly": false
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const media = document.createElement('audio');\nmedia.onerror = event => console.log(event.type);",
+            "context": "独立したブラウザのclassic script。メディアを外部取得しない最小例です。",
+            "labId": "LAB-22"
+          }
+        },
+        {
+          "id": "REF-2.4.1-onabort",
+          "kind": "property",
+          "name": "HTMLMediaElement.onabort",
+          "summary": "取得がエラー以外の理由で中断されたとき。",
+          "aliases": [
+            "onabort",
+            "abortイベント"
+          ],
+          "constraints": [
+            "errorとは別のイベントです。"
+          ],
+          "relatedIds": [
+            "DAY-22",
+            "LAB-22",
+            "CHEAT-2.4.1",
+            "REF-2.4.1-onerror",
+            "REF-2.4.1-load"
+          ],
+          "sourceIds": [
+            "media",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.4.1-events"
+          ],
+          "syntax": "media.onabort = handler",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "EventHandler",
+            "description": "Eventを受け取る関数またはnull。",
+            "readOnly": false
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const media = document.createElement('audio');\nmedia.onabort = event => console.log(event.type);",
+            "context": "独立したブラウザのclassic script。メディアを外部取得しない最小例です。",
+            "labId": "LAB-22"
+          }
+        },
+        {
+          "id": "REF-2.4.1-error",
+          "kind": "property",
+          "name": "HTMLMediaElement.error",
+          "summary": "メディアのエラー情報を取得します。",
+          "aliases": [
+            "error"
+          ],
+          "constraints": [
+            "codeは1=MEDIA_ERR_ABORTED、2=MEDIA_ERR_NETWORK、3=MEDIA_ERR_DECODE、4=MEDIA_ERR_SRC_NOT_SUPPORTED。messageは実装依存です。"
+          ],
+          "relatedIds": [
+            "DAY-22",
+            "LAB-22",
+            "CHEAT-2.4.1",
+            "REF-2.4.1-onerror",
+            "REF-2.4.1-play",
+            "REF-2.4.1-onabort"
+          ],
+          "sourceIds": [
+            "media",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.4.1-events"
+          ],
+          "syntax": "media.error",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "MediaError | null",
+            "description": "エラーがないときnull、失敗時はMediaError。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const media = document.createElement('audio');\nconsole.log(media.error);",
+            "context": "独立したブラウザのclassic script。メディアを外部取得しない最小例です。",
+            "labId": "LAB-22"
+          }
+        }
+      ]
+    },
+    {
+      "id": "REF-2.4.1-s4",
+      "title": "動画フレーム描画",
+      "items": [
+        {
+          "id": "REF-2.4.1-drawImage",
+          "kind": "method",
+          "name": "CanvasRenderingContext2D.drawImage()",
+          "summary": "video要素の現在フレームをCanvasへ描画します。",
+          "aliases": [
+            "drawImage()",
+            "動画フレーム"
+          ],
+          "constraints": [
+            "readyStateがHAVE_CURRENT_DATA以上になってから描画します。自然寸法を使用し、描画結果は次のフレームに自動追従しません。CORS-cross-originの映像は画素読み取りを制限します。"
+          ],
+          "relatedIds": [
+            "DAY-22",
+            "LAB-22",
+            "CHEAT-2.4.1",
+            "REF-2.4.1-readyState",
+            "REF-2.4.1-currentTime"
+          ],
+          "sourceIds": [
+            "canvas",
+            "media",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.4.1-video-canvas"
+          ],
+          "syntax": "ctx.drawImage(video, dx, dy)\nctx.drawImage(video, dx, dy, dWidth, dHeight)\nctx.drawImage(video, sx, sy, sWidth, sHeight, dx, dy, dWidth, dHeight)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "video",
+              "type": "HTMLVideoElement",
+              "required": true,
+              "description": "この明細では動画を画像ソースとして指定します。一般には他のCanvasImageSource型も可能です。"
+            },
+            {
+              "name": "dx, dy",
+              "type": "number",
+              "required": true,
+              "description": "描画先の座標。"
+            },
+            {
+              "name": "dWidth, dHeight",
+              "type": "number",
+              "required": false,
+              "description": "描画先の幅・高さ。5引数または9引数形式で指定します。"
+            },
+            {
+              "name": "sx, sy, sWidth, sHeight",
+              "type": "number",
+              "required": false,
+              "description": "9引数形式で切り出す元画像矩形。"
+            }
+          ],
+          "returns": {
+            "type": "undefined",
+            "description": "値を返しません。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "const video = document.createElement('video');\nconst ctx = document.createElement('canvas').getContext('2d');\nif (video.readyState >= video.HAVE_CURRENT_DATA) {\n  ctx.drawImage(video, 0, 0);\n}",
+            "context": "未読込のvideoではガードにより描画しません。実フレーム描画・画素確認はLAB-22を参照します。",
+            "labId": "LAB-22"
+          }
+        }
+      ]
+    }
+  ]
+}
