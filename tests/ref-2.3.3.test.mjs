@@ -4,12 +4,17 @@ import vm from 'node:vm';
 import {readFileSync} from 'node:fs';
 const doc=JSON.parse(readFileSync(new URL('../content/reference/2.3.3.json',import.meta.url),'utf8'));
 const detail=JSON.parse(readFileSync(new URL('../plan/scope-detail.json',import.meta.url),'utf8'));
-const blocks=doc.sections.flatMap(s=>s.blocks);
-const [live,fixed]=blocks.filter(b=>b.type==='code').map(b=>b.code);
+const items=doc.sections.flatMap(s=>s.items);
+const find=name=>items.find(i=>i.id==='REF-2.3.3-'+name);
+const [live,fixed]=['queue','position'].map(name=>find(name).example.code);
 test('REF-2.3.3 covers assigned details, lab and both scripts',()=>{
- assert.deepEqual([...new Set(blocks.flatMap(b=>b.scopeDetailIds??[]))].sort(),detail.items.filter(d=>d.scope==='2.3.3').map(d=>d.id).sort());
- assert.ok(blocks.some(b=>b.type==='labLink'&&b.labId==='LAB-21'));
- new vm.Script(live);new vm.Script(fixed);
+ assert.deepEqual([...new Set(items.flatMap(b=>b.scopeDetailIds??[]))].sort(),detail.items.filter(d=>d.scope==='2.3.3').map(d=>d.id).sort());
+ assert.equal(doc.referenceVersion,2);
+ assert.deepEqual(doc.sections.map(s=>s.id),[1,2,3,4].map(n=>'REF-2.3.3-s'+n));
+ assert.equal(find('request').parameters[0].type,'FrameRequestCallback');
+ assert.equal(find('cancel').returns.type,'undefined');
+ for(const i of items)if(i.example){assert.equal(i.example.labId,'LAB-21');new vm.Script(i.example.code);}
+ for(const d of detail.items.filter(d=>d.scope==='2.3.3'))for(const term of d.terms)assert.ok(items.some(i=>[i.name,...i.aliases].some(n=>n.includes(term))),term);
 });
 test('REF-2.3.3 fixed callback queue verifies cancellation, one-shot and requeue',async()=>{
  const callbacks=new Map();let seq=0;const logs=[];
