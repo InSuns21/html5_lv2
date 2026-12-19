@@ -33,71 +33,164 @@
       "title": "MDN — The structured clone algorithm",
       "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Structured_clone_algorithm",
       "checked": "2026-12-19"
+    },
+    {
+      "id": "structured",
+      "title": "WHATWG HTML — Safe passing of structured data",
+      "url": "https://html.spec.whatwg.org/multipage/structured-data.html",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "error",
+      "title": "WHATWG HTML — ErrorEvent",
+      "url": "https://html.spec.whatwg.org/multipage/webappapis.html#the-errorevent-interface",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "constructor",
+      "title": "MDN — Worker() constructor",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Worker/Worker",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "postmessage",
+      "title": "MDN — Worker.postMessage()",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Worker/postMessage",
+      "checked": "2026-12-19"
     }
   ],
   "sections": [
     {
       "id": "REF-2.8.1-s1",
       "title": "メインスレッドから処理を分離する",
-      "blocks": [
+      "items": [
         {
-          "type": "paragraph",
-          "text": "Web Workersはページのメイン側とは別の実行環境でJavaScriptを動かす仕組みです。重い集計や画像処理などを分離すると、入力イベントや描画の応答性を改善できます。ただしWorkerの生成、データの受け渡しにもコストがあり、小さな処理が必ず高速化するわけではありません。",
-          "scopeDetailIds": [
-            "2.8.1-worker"
+          "id": "REF-2.8.1-workers",
+          "kind": "concept",
+          "name": "Web Workers",
+          "summary": "メインスレッドとは別の実行環境に処理を分離する仕組みです。重い計算による画面操作の遅延を減らせます。",
+          "aliases": [
+            "Web Worker",
+            "スレッド"
+          ],
+          "constraints": [
+            "生成・通信・データ複製にも費用があり、処理が必ず高速になるわけではありません。"
+          ],
+          "relatedIds": [
+            "DAY-31",
+            "LAB-31",
+            "REF-2.8.1-worker",
+            "REF-2.8.1-global-scope"
           ],
           "sourceIds": [
-            "official-v25",
-            "workers"
-          ]
-        },
-        {
-          "type": "diagram",
-          "text": "ページ（Window）         Dedicated Worker（self）\n 入力・DOM更新  ─ postMessage →  計算\n 結果の反映    ← message ─────  結果の送信",
-          "alt": "メイン側はDOMを担当し、Workerは別実行環境で処理してメッセージを返します。",
-          "scopeDetailIds": [
-            "2.8.1-worker",
-            "2.8.1-messages"
-          ],
-          "sourceIds": [
-            "workers"
-          ]
-        },
-        {
-          "type": "table",
-          "headers": [
-            "種類",
-            "用途"
-          ],
-          "rows": [
-            [
-              "Dedicated Worker",
-              "作成元と個別に通信するWorker"
-            ],
-            [
-              "Shared Worker",
-              "複数の実行環境が条件を満たすと同じWorkerに接続可能"
-            ],
-            [
-              "Service Worker",
-              "ネットワーク要求等のイベントを処理する固有ライフサイクル"
-            ]
+            "workers",
+            "official-v25"
           ],
           "scopeDetailIds": [
             "2.8.1-worker"
-          ],
-          "sourceIds": [
-            "workers"
           ]
         },
         {
-          "type": "paragraph",
-          "text": "以下はDedicated Workerを扱います。Workerは独自のグローバル環境とイベントループを持ち、メイン側の変数やDOMに直接アクセスできません。",
+          "id": "REF-2.8.1-worker",
+          "kind": "interface",
+          "name": "Worker",
+          "summary": "Dedicated Workerを作成元から操作するインターフェースです。",
+          "aliases": [
+            "Dedicated Worker"
+          ],
+          "constraints": [
+            "Worker内部の変数やDOMを直接操作するインターフェースではありません。"
+          ],
+          "relatedIds": [
+            "DAY-31",
+            "LAB-31",
+            "REF-2.8.1-constructor",
+            "REF-2.8.1-post-message",
+            "REF-2.8.1-terminate",
+            "REF-2.8.1-onmessage",
+            "REF-2.8.1-onerror"
+          ],
+          "sourceIds": [
+            "workers",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.8.1-worker"
+          ]
+        },
+        {
+          "id": "REF-2.8.1-global-scope",
+          "kind": "interface",
+          "name": "DedicatedWorkerGlobalScope",
+          "summary": "Dedicated Worker自身のグローバル環境です。独立したイベントループを持ちます。",
+          "aliases": [
+            "WorkerGlobalScope",
+            "self"
+          ],
+          "constraints": [
+            "WindowやDocumentとは別の実行環境です。"
+          ],
+          "relatedIds": [
+            "DAY-31",
+            "LAB-31",
+            "REF-2.8.1-self",
+            "REF-2.8.1-worker-post-message",
+            "REF-2.8.1-close"
+          ],
+          "sourceIds": [
+            "workers",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.8.1-worker"
+          ]
+        },
+        {
+          "id": "REF-2.8.1-shared-worker",
+          "kind": "concept",
+          "name": "Shared Worker",
+          "summary": "条件を満たす複数の実行環境から同じWorkerに接続できる仕組みです。",
+          "aliases": [],
+          "constraints": [
+            "Dedicated Workerと異なり接続ポートを使用します。"
+          ],
+          "relatedIds": [
+            "DAY-31",
+            "LAB-31"
+          ],
+          "sourceIds": [
+            "workers",
+            "official-v25"
+          ],
           "scopeDetailIds": [
             "2.8.1-worker"
           ],
+          "tags": [
+            "supplement"
+          ]
+        },
+        {
+          "id": "REF-2.8.1-service-worker",
+          "kind": "concept",
+          "name": "Service Worker",
+          "summary": "ネットワーク要求などのイベントを処理する固有のライフサイクルを持つWorkerです。",
+          "aliases": [],
+          "constraints": [
+            "Dedicated Workerの生成・終了APIとは異なります。"
+          ],
+          "relatedIds": [
+            "DAY-31",
+            "LAB-31"
+          ],
           "sourceIds": [
-            "workers"
+            "workers",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.8.1-worker"
+          ],
+          "tags": [
+            "supplement"
           ]
         }
       ]
@@ -105,177 +198,526 @@
     {
       "id": "REF-2.8.1-s2",
       "title": "生成・送受信・終了",
-      "blocks": [
+      "items": [
         {
-          "type": "paragraph",
-          "text": "new Worker(url, options?)でWorkerを生成します。相対URLは作成側のベースURLを基準に解決されます。既定はclassic workerで、{type:'module'}を指定するとmodule workerになります。スクリプト取得にはオリジンやCSP（Content Security Policy）の制約があります。",
+          "id": "REF-2.8.1-constructor",
+          "kind": "constructor",
+          "name": "Worker()",
+          "summary": "指定スクリプトを使うDedicated Workerを生成します。",
+          "aliases": [
+            "new Worker",
+            "WorkerOptions"
+          ],
+          "constraints": [
+            "既定typeはclassic、nameは空文字列、credentialsはsame-origin（moduleで使用）。",
+            "オリジン、CSP、スクリプト取得条件に従います。読み込み失敗はerrorイベントで通知される場合があります。"
+          ],
+          "relatedIds": [
+            "DAY-31",
+            "LAB-31",
+            "REF-2.8.1-worker",
+            "REF-2.8.1-error-event",
+            "REF-2.8.1-terminate"
+          ],
+          "sourceIds": [
+            "workers",
+            "constructor",
+            "official-v25"
+          ],
           "scopeDetailIds": [
             "2.8.1-worker"
           ],
-          "sourceIds": [
-            "workers"
-          ]
+          "syntax": "new Worker(scriptURL, options)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "scriptURL",
+              "type": "USVString | TrustedScriptURL",
+              "required": true,
+              "description": "WorkerスクリプトのURL。相対URLは作成側の基準URLで解決します。"
+            },
+            {
+              "name": "options",
+              "type": "WorkerOptions",
+              "required": false,
+              "description": "type: classic/module、name: 名前、credentials: module取得時の資格情報。",
+              "defaultValue": "{}"
+            }
+          ],
+          "returns": {
+            "type": "Worker",
+            "description": "生成されたWorkerオブジェクト。"
+          },
+          "exceptions": [
+            {
+              "name": "SyntaxError",
+              "condition": "URLを解析できない場合。"
+            },
+            {
+              "name": "SecurityError",
+              "condition": "許可されないオリジン等のセキュリティ条件。"
+            },
+            {
+              "name": "TypeError",
+              "condition": "Trusted Typesが要求される環境で許可されない文字列を渡す場合など。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const worker = new Worker('worker.js');",
+            "context": "Window側のclassic script。同一オリジンのworker.jsを用意します。",
+            "labId": "LAB-31"
+          }
         },
         {
-          "type": "table",
-          "headers": [
-            "操作",
-            "呼び出す側",
-            "戻り値・意味"
+          "id": "REF-2.8.1-post-message",
+          "kind": "method",
+          "name": "Worker.postMessage()",
+          "summary": "作成元からWorkerにメッセージを送ります。相手側で非同期に受信します。",
+          "aliases": [
+            "postMessage",
+            "送信",
+            "メッセージ送信"
           ],
-          "rows": [
-            [
-              "new Worker(url)",
-              "メイン側",
-              "Workerオブジェクト"
-            ],
-            [
-              "postMessage(data, transfer?)",
-              "両側",
-              "undefined。相手にメッセージを送信"
-            ],
-            [
-              "onmessage / message",
-              "両側",
-              "MessageEvent.dataで受信データを読む"
-            ],
-            [
-              "terminate()",
-              "メイン側",
-              "undefined。Workerを終了"
-            ],
-            [
-              "self.close()",
-              "Worker側",
-              "自身の終了を要求"
-            ]
+          "constraints": [
+            "戻り値はWorkerの計算結果ではありません。結果を受け取るにはmessageイベントを使います。"
           ],
-          "scopeDetailIds": [
-            "2.8.1-worker",
-            "2.8.1-messages"
+          "relatedIds": [
+            "DAY-31",
+            "LAB-31",
+            "REF-2.8.1-clone",
+            "REF-2.8.1-transfer",
+            "REF-2.8.1-onmessage",
+            "REF-2.8.1-worker-post-message"
           ],
           "sourceIds": [
-            "workers"
-          ]
+            "workers",
+            "structured",
+            "postmessage"
+          ],
+          "scopeDetailIds": [
+            "2.8.1-messages"
+          ],
+          "syntax": "worker.postMessage(message, transfer)\nworker.postMessage(message, options)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "message",
+              "type": "any",
+              "required": true,
+              "description": "構造化複製可能な送信データ。"
+            },
+            {
+              "name": "transfer / options",
+              "type": "sequence<object> | StructuredSerializeOptions",
+              "required": false,
+              "description": "転送リスト、またはtransferを含むオプション。省略時は転送なし。",
+              "defaultValue": "{}"
+            }
+          ],
+          "returns": {
+            "type": "undefined",
+            "description": "値を返しません。"
+          },
+          "exceptions": [
+            {
+              "name": "DataCloneError",
+              "condition": "複製できない値、無効な転送対象、重複した転送対象など。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "worker.postMessage({x: 5});",
+            "context": "Window側のclassic script。workerは生成済みのDedicated Workerです。 受信側はmessageイベントで処理します。",
+            "labId": "LAB-31"
+          }
         },
         {
-          "type": "code",
-          "language": "js",
-          "code": "(async () => {\n  const url = URL.createObjectURL(new Blob([\n    \"self.onmessage = e => self.postMessage(e.data * 2);\"\n  ], {type: \"text/javascript\"}));\n  const worker = new Worker(url);\n  try {\n    const result = new Promise((resolve, reject) => {\n      worker.onmessage = e => resolve(e.data);\n      worker.onerror = reject;\n    });\n    worker.postMessage(21);\n    console.log(\"sent\");\n    console.log(await result);\n  } finally {\n    worker.terminate();\n    URL.revokeObjectURL(url);\n  }\n})();",
-          "context": "専用の空白ローカルページでclassic scriptとして単独実行します。固定のBlob URLからDedicated Workerを起動し、終了とURLの解放を行います。教材本体・公開隔離エディターでは実行しません。",
-          "labId": "LAB-31",
-          "scopeDetailIds": [
-            "2.8.1-worker",
-            "2.8.1-messages"
+          "id": "REF-2.8.1-worker-post-message",
+          "kind": "method",
+          "name": "DedicatedWorkerGlobalScope.postMessage()",
+          "summary": "Workerから作成元へメッセージを送ります。",
+          "aliases": [
+            "self.postMessage",
+            "Worker側送信"
+          ],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-31",
+            "LAB-31",
+            "REF-2.8.1-post-message",
+            "REF-2.8.1-message-event"
           ],
           "sourceIds": [
-            "workers"
-          ]
+            "workers",
+            "structured"
+          ],
+          "scopeDetailIds": [
+            "2.8.1-messages"
+          ],
+          "syntax": "self.postMessage(message, transfer)\nself.postMessage(message, options)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "message",
+              "type": "any",
+              "required": true,
+              "description": "構造化複製可能な送信データ。"
+            },
+            {
+              "name": "transfer / options",
+              "type": "sequence<object> | StructuredSerializeOptions",
+              "required": false,
+              "description": "転送リスト、またはtransferを含むオプション。省略時は転送なし。",
+              "defaultValue": "{}"
+            }
+          ],
+          "returns": {
+            "type": "undefined",
+            "description": "値を返しません。"
+          },
+          "exceptions": [
+            {
+              "name": "DataCloneError",
+              "condition": "複製できない値、無効な転送対象、重複した転送対象など。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "self.postMessage(42);",
+            "context": "Dedicated Worker側のclassic script（worker.js）。",
+            "labId": "LAB-31"
+          }
         },
         {
-          "type": "paragraph",
-          "text": "出力はsent、42です。postMessageの戻り値は計算結果ではありません。Workerからのmessageイベントで結果を受け取るまでPromiseを待機します。21を10に変えると結果は20になります。terminate()で直ちに終了させる場合はWorker内のfinallyや未完了処理の実行を期待せず、必要な結果を受け取ってから終了してください。Blob URLも解放します。",
-          "scopeDetailIds": [
-            "2.8.1-worker",
-            "2.8.1-messages"
+          "id": "REF-2.8.1-terminate",
+          "kind": "method",
+          "name": "Worker.terminate()",
+          "summary": "作成元からWorkerを終了させます。",
+          "aliases": [
+            "terminate()",
+            "終了"
+          ],
+          "constraints": [
+            "実行途中の処理が中断され得ます。Worker内のfinallyや残処理の実行は保証されません。必要な結果を先に受け取ります。"
+          ],
+          "relatedIds": [
+            "DAY-31",
+            "LAB-31",
+            "REF-2.8.1-close",
+            "REF-2.8.1-constructor"
           ],
           "sourceIds": [
-            "workers"
-          ]
+            "workers",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.8.1-worker"
+          ],
+          "syntax": "worker.terminate()",
+          "syntaxLanguage": "javascript",
+          "parameters": [],
+          "returns": {
+            "type": "undefined",
+            "description": "値を返しません。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "worker.terminate();",
+            "context": "Window側のclassic script。workerは生成済みのDedicated Workerです。",
+            "labId": "LAB-31"
+          }
+        },
+        {
+          "id": "REF-2.8.1-close",
+          "kind": "method",
+          "name": "DedicatedWorkerGlobalScope.close()",
+          "summary": "Worker自身を終了状態にします。",
+          "aliases": [
+            "self.close()",
+            "close()"
+          ],
+          "constraints": [
+            "待機中のタスクを破棄します。実行中のタスクはその場で強制中断されるとは限りません。"
+          ],
+          "relatedIds": [
+            "DAY-31",
+            "LAB-31",
+            "REF-2.8.1-terminate"
+          ],
+          "sourceIds": [
+            "workers",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.8.1-worker"
+          ],
+          "syntax": "self.close()",
+          "syntaxLanguage": "javascript",
+          "parameters": [],
+          "returns": {
+            "type": "undefined",
+            "description": "値を返しません。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "self.close();",
+            "context": "Dedicated Worker側のclassic script（worker.js）。",
+            "labId": "LAB-31"
+          }
+        },
+        {
+          "id": "REF-2.8.1-onmessage",
+          "kind": "property",
+          "name": "Worker.onmessage",
+          "summary": "Workerからメッセージを受け取るハンドラーを設定します。",
+          "aliases": [
+            "onmessage"
+          ],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-31",
+            "LAB-31",
+            "REF-2.8.1-message-event",
+            "REF-2.8.1-message-data",
+            "REF-2.8.1-post-message"
+          ],
+          "sourceIds": [
+            "workers",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.8.1-messages"
+          ],
+          "syntax": "worker.onmessage = handler",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "EventHandler",
+            "description": "MessageEventを受け取る関数またはnull。",
+            "readOnly": false
+          },
+          "example": {
+            "language": "javascript",
+            "code": "worker.onmessage = e => console.log(e.data);",
+            "context": "Window側のclassic script。workerは生成済みのDedicated Workerです。",
+            "labId": "LAB-31"
+          }
+        },
+        {
+          "id": "REF-2.8.1-worker-onmessage",
+          "kind": "property",
+          "name": "DedicatedWorkerGlobalScope.onmessage",
+          "summary": "作成元からメッセージを受け取るハンドラーです。",
+          "aliases": [
+            "self.onmessage"
+          ],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-31",
+            "LAB-31",
+            "REF-2.8.1-worker-post-message",
+            "REF-2.8.1-message-data"
+          ],
+          "sourceIds": [
+            "workers",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.8.1-messages"
+          ],
+          "syntax": "self.onmessage = handler",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "EventHandler",
+            "description": "MessageEventを受け取る関数またはnull。",
+            "readOnly": false
+          },
+          "example": {
+            "language": "javascript",
+            "code": "self.onmessage = e => self.postMessage(e.data * 2);",
+            "context": "Dedicated Worker側のclassic script（worker.js）。",
+            "labId": "LAB-31"
+          }
+        },
+        {
+          "id": "REF-2.8.1-message-event",
+          "kind": "event",
+          "name": "Worker.message",
+          "summary": "Workerからメッセージが到着した際に通知されます。",
+          "aliases": [
+            "message",
+            "messageイベント"
+          ],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-31",
+            "LAB-31",
+            "REF-2.8.1-onmessage",
+            "REF-2.8.1-message-data"
+          ],
+          "sourceIds": [
+            "workers",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.8.1-messages"
+          ],
+          "syntax": "worker.addEventListener('message', handler)",
+          "syntaxLanguage": "javascript",
+          "event": {
+            "type": "MessageEvent",
+            "target": "Worker",
+            "description": "Worker側のpostMessageで送信された値が到着したとき。"
+          },
+          "example": {
+            "language": "javascript",
+            "code": "worker.addEventListener('message', e => console.log(e.data));",
+            "context": "Window側のclassic script。workerは生成済みのDedicated Workerです。",
+            "labId": "LAB-31"
+          }
+        },
+        {
+          "id": "REF-2.8.1-message-data",
+          "kind": "property",
+          "name": "MessageEvent.data",
+          "summary": "受信したメッセージの内容です。",
+          "aliases": [
+            "data"
+          ],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-31",
+            "LAB-31",
+            "REF-2.8.1-message-event",
+            "REF-2.8.1-clone",
+            "REF-2.8.1-transfer"
+          ],
+          "sourceIds": [
+            "workers",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.8.1-messages"
+          ],
+          "syntax": "event.data",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "any",
+            "description": "受信側で構造化複製・転送等により得られた値。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "worker.onmessage = event => console.log(event.data);",
+            "context": "Window側のclassic script。workerは生成済みのDedicated Workerです。",
+            "labId": "LAB-31"
+          }
         }
       ]
     },
     {
       "id": "REF-2.8.1-s3",
       "title": "構造化複製・転送・共有",
-      "blocks": [
+      "items": [
         {
-          "type": "paragraph",
-          "text": "通常のメッセージ送信は構造化複製（structured clone）を利用します。オブジェクトの値や構造を別の実行環境で再構成するため、送信元の後からの変更は通常の複製先には反映されません。循環参照、Date、Map、ArrayBufferなども対象であり、JSON文字列化とは異なります。関数やDOMノードは複製できません。",
+          "id": "REF-2.8.1-clone",
+          "kind": "concept",
+          "name": "構造化複製（structured clone）",
+          "summary": "別の実行環境へ値と構造を再構成して渡す仕組みです。普通のオブジェクトは別個の値となり、送信後の変更は反映されません。",
+          "aliases": [
+            "structured clone",
+            "構造化クローン"
+          ],
+          "constraints": [
+            "循環参照、Map、Date、ArrayBufferなどを扱えます。関数やDOMノードなどは複製できません。JSON文字列化とは異なります。",
+            "大きなデータの複製には時間・メモリが必要ですが、常にメモリが2倍になるとは限りません。"
+          ],
+          "relatedIds": [
+            "DAY-31",
+            "LAB-31",
+            "REF-2.8.1-post-message",
+            "REF-2.8.1-transfer",
+            "REF-2.8.1-clone-error"
+          ],
+          "sourceIds": [
+            "clone",
+            "structured",
+            "workers"
+          ],
           "scopeDetailIds": [
             "2.8.1-messages"
           ],
+          "example": {
+            "language": "javascript",
+            "code": "const obj = {x: 5};\nworker.postMessage(obj);\nobj.x = 99;",
+            "context": "Window側のclassic script。workerは生成済みのDedicated Workerです。 Workerは送信時のx=5を受け取ります。",
+            "labId": "LAB-31"
+          }
+        },
+        {
+          "id": "REF-2.8.1-transfer",
+          "kind": "concept",
+          "name": "転送可能オブジェクト（transferable）",
+          "summary": "ArrayBufferなどの所有権を転送リストで受信側へ移します。",
+          "aliases": [
+            "transferable",
+            "transfer",
+            "ArrayBuffer"
+          ],
+          "constraints": [
+            "ArrayBufferは転送後に送信側で切り離され、byteLengthは0になります。TypedArray自体ではなくbufferを転送します。",
+            "転送対象はメッセージからも参照できるようにします。転送リストを省くと通常の複製です。"
+          ],
+          "relatedIds": [
+            "DAY-31",
+            "LAB-31",
+            "REF-2.8.1-clone",
+            "REF-2.8.1-shared-buffer",
+            "REF-2.8.1-post-message"
+          ],
           "sourceIds": [
+            "structured",
             "workers",
-            "clone"
-          ]
-        },
-        {
-          "type": "code",
-          "language": "js",
-          "code": "(async () => {\n  const url = URL.createObjectURL(new Blob([\n    \"self.onmessage = e => { e.data.x++; self.postMessage(e.data); };\"\n  ], {type: \"text/javascript\"}));\n  const worker = new Worker(url);\n  try {\n    const result = new Promise((resolve, reject) => {\n      worker.onmessage = e => resolve(e.data);\n      worker.onerror = reject;\n    });\n    const obj = {x: 5};\n    worker.postMessage(obj);\n    obj.x = 99;\n    const returned = await result;\n    console.log(obj.x, returned.x, obj === returned);\n  } finally {\n    worker.terminate();\n    URL.revokeObjectURL(url);\n  }\n})();",
-          "context": "専用の空白ローカルページでclassic scriptとして単独実行します。固定のBlob URLからDedicated Workerを起動し、終了とURLの解放を行います。教材本体・公開隔離エディターでは実行しません。",
-          "labId": "LAB-31",
+            "postmessage"
+          ],
           "scopeDetailIds": [
             "2.8.1-messages"
           ],
+          "example": {
+            "language": "javascript",
+            "code": "const buffer = new Uint8Array([7, 8, 9]).buffer;\nworker.postMessage(buffer, [buffer]);\nconsole.log(buffer.byteLength); // 0",
+            "context": "Window側のclassic script。workerは生成済みのDedicated Workerです。",
+            "labId": "LAB-31"
+          }
+        },
+        {
+          "id": "REF-2.8.1-shared-buffer",
+          "kind": "concept",
+          "name": "SharedArrayBuffer",
+          "summary": "複数の実行環境から同じメモリ領域を参照できる仕組みです。",
+          "aliases": [
+            "共有メモリ"
+          ],
+          "constraints": [
+            "通常のArrayBufferの転送とは異なります。クロスオリジン分離等の要件とAtomics等による同期が必要です。"
+          ],
+          "relatedIds": [
+            "DAY-31",
+            "LAB-31",
+            "REF-2.8.1-transfer",
+            "REF-2.8.1-clone"
+          ],
           "sourceIds": [
+            "structured",
             "workers"
-          ]
-        },
-        {
-          "type": "paragraph",
-          "text": "出力は99 6 falseです。送信時のxは5、Worker側で1を加えて6となります。送信後に元のxを99にしても、複製先は変化しません。返ったオブジェクトの参照も同一ではありません。大量データの複製は処理時間やメモリを消費しますが、使用量が常に2倍になるとは限りません。",
-          "scopeDetailIds": [
-            "2.8.1-messages"
-          ],
-          "sourceIds": [
-            "workers"
-          ]
-        },
-        {
-          "type": "table",
-          "headers": [
-            "受け渡し",
-            "送信側の状態",
-            "メモリ上の特徴"
-          ],
-          "rows": [
-            [
-              "通常の構造化複製",
-              "元データは使用可能",
-              "別のデータ表現を作る"
-            ],
-            [
-              "ArrayBufferの転送（transferable）",
-              "元バッファが切り離される",
-              "データ領域の所有権を移す"
-            ],
-            [
-              "SharedArrayBuffer（補足）",
-              "双方がアクセスできる",
-              "共有データ領域。同期と利用条件が必要"
-            ]
           ],
           "scopeDetailIds": [
             "2.8.1-messages"
           ],
-          "sourceIds": [
-            "workers"
-          ]
-        },
-        {
-          "type": "code",
-          "language": "js",
-          "code": "(async () => {\n  const url = URL.createObjectURL(new Blob([\n    \"self.onmessage = e => self.postMessage(new Uint8Array(e.data)[0]);\"\n  ], {type: \"text/javascript\"}));\n  const worker = new Worker(url);\n  try {\n    const result = new Promise((resolve, reject) => {\n      worker.onmessage = e => resolve(e.data);\n      worker.onerror = reject;\n    });\n    const buffer = new Uint8Array([7, 8, 9]).buffer;\n    worker.postMessage(buffer, [buffer]);\n    console.log(buffer.byteLength);\n    console.log(await result);\n  } finally {\n    worker.terminate();\n    URL.revokeObjectURL(url);\n  }\n})();",
-          "context": "専用の空白ローカルページでclassic scriptとして単独実行します。固定のBlob URLからDedicated Workerを起動し、終了とURLの解放を行います。教材本体・公開隔離エディターでは実行しません。",
-          "labId": "LAB-31",
-          "scopeDetailIds": [
-            "2.8.1-messages"
-          ],
-          "sourceIds": [
-            "workers"
-          ]
-        },
-        {
-          "type": "paragraph",
-          "text": "出力は0、7です。転送リストにbufferを指定すると送信元のbyteLengthは0となり、受信側は元のバイト列を読み取れます。リストを省けば通常の複製で送信元のbyteLengthは3のままです。TypedArrayそのものではなく、そのArrayBufferを転送します。転送対象は受信側が参照できるメッセージにも含めます。SharedArrayBufferは転送とは違う共有メモリで、クロスオリジン分離や同期の制約があります。",
-          "scopeDetailIds": [
-            "2.8.1-messages"
-          ],
-          "sourceIds": [
-            "workers",
-            "clone"
+          "tags": [
+            "supplement"
           ]
         }
       ]
@@ -283,132 +725,367 @@
     {
       "id": "REF-2.8.1-s4",
       "title": "利用できない機能と同期例外",
-      "blocks": [
+      "items": [
         {
-          "type": "paragraph",
-          "text": "Dedicated Worker内ではdocumentやwindowは利用できません。selfはWorkerのグローバル環境を指し、fetchやタイマーなど対応するAPIは使えます。画面の変更が必要なら結果をメイン側へ通知し、メイン側でDOMを操作します。",
+          "id": "REF-2.8.1-self",
+          "kind": "property",
+          "name": "WorkerGlobalScope.self",
+          "summary": "Worker自身のグローバル環境を参照します。",
+          "aliases": [
+            "self",
+            "globalThis"
+          ],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-31",
+            "LAB-31",
+            "REF-2.8.1-global-scope",
+            "REF-2.8.1-environment"
+          ],
+          "sourceIds": [
+            "workers",
+            "official-v25"
+          ],
           "scopeDetailIds": [
             "2.8.1-worker"
           ],
-          "sourceIds": [
-            "workers"
-          ]
+          "syntax": "self",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "WorkerGlobalScope",
+            "description": "現在のWorkerのグローバルオブジェクト。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "console.log(typeof self); // object",
+            "context": "Dedicated Worker側のclassic script（worker.js）。",
+            "labId": "LAB-31"
+          }
         },
         {
-          "type": "code",
-          "language": "js",
-          "code": "(async () => {\n  const url = URL.createObjectURL(new Blob([\n    \"self.onmessage = () => self.postMessage([typeof document, typeof window, typeof self]);\"\n  ], {type: \"text/javascript\"}));\n  const worker = new Worker(url);\n  try {\n    try {\n      worker.postMessage(() => 1);\n    } catch (e) {\n      console.log(e.name);\n    }\n    const result = new Promise((resolve, reject) => {\n      worker.onmessage = e => resolve(e.data);\n      worker.onerror = reject;\n    });\n    worker.postMessage(null);\n    console.log((await result).join(\" \"));\n  } finally {\n    worker.terminate();\n    URL.revokeObjectURL(url);\n  }\n})();",
-          "context": "専用の空白ローカルページでclassic scriptとして単独実行します。固定のBlob URLからDedicated Workerを起動し、終了とURLの解放を行います。教材本体・公開隔離エディターでは実行しません。",
-          "labId": "LAB-31",
-          "scopeDetailIds": [
-            "2.8.1-worker",
-            "2.8.1-messages",
-            "2.8.1-errors"
+          "id": "REF-2.8.1-environment",
+          "kind": "concept",
+          "name": "Workerの利用可能API",
+          "summary": "Dedicated WorkerにはWindowやDocumentがありません。対応するfetch、タイマー等は利用できます。",
+          "aliases": [
+            "document",
+            "window",
+            "DOM"
+          ],
+          "constraints": [
+            "画面更新は作成元へ通知してWindow側で行います。利用可能なAPIはWorkerの種類や環境に依存します。"
+          ],
+          "relatedIds": [
+            "DAY-31",
+            "LAB-31",
+            "REF-2.8.1-self",
+            "REF-2.8.1-post-message"
           ],
           "sourceIds": [
-            "workers"
-          ]
+            "workers",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.8.1-worker"
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "console.log(typeof document, typeof window, typeof self); // undefined undefined object",
+            "context": "Dedicated Worker側のclassic script（worker.js）。",
+            "labId": "LAB-31"
+          }
         },
         {
-          "type": "paragraph",
-          "text": "出力はDataCloneError、undefined undefined objectです。関数をpostMessageすると複製できず送信側で同期的に例外が発生するので、try/catchで捕捉できます。Worker内にdocumentとwindowはなく、selfはオブジェクトです。Workerの種類や環境で利用可能なAPIは異なります。",
-          "scopeDetailIds": [
-            "2.8.1-worker",
-            "2.8.1-messages",
-            "2.8.1-errors"
+          "id": "REF-2.8.1-clone-error",
+          "kind": "concept",
+          "name": "DataCloneError",
+          "summary": "複製・転送できない値を送信する際にpostMessageが同期的に送出するDOMExceptionです。",
+          "aliases": [
+            "同期例外"
+          ],
+          "constraints": [
+            "送信側のtry/catchで捕捉できます。Worker内で後から発生する例外とは異なります。"
+          ],
+          "relatedIds": [
+            "DAY-31",
+            "LAB-31",
+            "REF-2.8.1-clone",
+            "REF-2.8.1-error-event"
           ],
           "sourceIds": [
+            "structured",
             "workers"
-          ]
+          ],
+          "scopeDetailIds": [
+            "2.8.1-errors"
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "try { worker.postMessage(() => 1); }\ncatch (e) { console.log(e.name); } // DataCloneError",
+            "context": "Window側のclassic script。workerは生成済みのDedicated Workerです。",
+            "labId": "LAB-31"
+          }
         }
       ]
     },
     {
       "id": "REF-2.8.1-s5",
       "title": "Worker側の例外とエラー情報",
-      "blocks": [
+      "items": [
         {
-          "type": "paragraph",
-          "text": "Worker内で後から起きた未捕捉例外は、送信元のpostMessageを囲むtry/catchでは捕捉できません。Workerオブジェクトのonerrorまたはerrorイベントを登録して観測します。スクリプトの読み込み失敗も考慮します。",
-          "scopeDetailIds": [
-            "2.8.1-errors"
+          "id": "REF-2.8.1-onerror",
+          "kind": "property",
+          "name": "Worker.onerror",
+          "summary": "Workerのエラー通知を受け取るハンドラーを設定します。",
+          "aliases": [
+            "onerror"
+          ],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-31",
+            "LAB-31",
+            "REF-2.8.1-error-event",
+            "REF-2.8.1-error-interface"
           ],
           "sourceIds": [
-            "workers"
-          ]
-        },
-        {
-          "type": "table",
-          "headers": [
-            "ErrorEventのプロパティ",
-            "意味"
-          ],
-          "rows": [
-            [
-              "message",
-              "エラーの説明"
-            ],
-            [
-              "filename",
-              "エラーに関連するスクリプトのURL"
-            ],
-            [
-              "lineno",
-              "行番号"
-            ],
-            [
-              "colno（補足）",
-              "列番号"
-            ]
+            "workers",
+            "official-v25"
           ],
           "scopeDetailIds": [
             "2.8.1-errors"
           ],
-          "sourceIds": [
-            "workers"
-          ]
+          "syntax": "worker.onerror = handler",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "EventHandler",
+            "description": "エラーイベントを受け取る関数またはnull。",
+            "readOnly": false
+          },
+          "example": {
+            "language": "javascript",
+            "code": "worker.onerror = e => console.log(e.message);",
+            "context": "Window側のclassic script。workerは生成済みのDedicated Workerです。 Worker内で実行時例外を発生させます。",
+            "labId": "LAB-31"
+          }
         },
         {
-          "type": "code",
-          "language": "js",
-          "code": "(async () => {\n  const url = URL.createObjectURL(new Blob([\n    \"self.onmessage = () => { throw new Error('worker-failure'); };\"\n  ], {type: \"text/javascript\"}));\n  const worker = new Worker(url);\n  try {\n    const result = new Promise(resolve => {\n      worker.onerror = e => {\n        e.preventDefault();\n        resolve([\n          e.message.includes(\"worker-failure\"),\n          typeof e.filename === \"string\",\n          e.lineno > 0\n        ]);\n      };\n    });\n    worker.postMessage(null);\n    console.log((await result).join(\" \"));\n  } finally {\n    worker.terminate();\n    URL.revokeObjectURL(url);\n  }\n})();",
-          "context": "専用の空白ローカルページでclassic scriptとして単独実行します。固定のBlob URLからDedicated Workerを起動し、終了とURLの解放を行います。教材本体・公開隔離エディターでは実行しません。",
-          "labId": "LAB-31",
+          "id": "REF-2.8.1-error-event",
+          "kind": "event",
+          "name": "Worker.error",
+          "summary": "Workerの未捕捉例外やスクリプト読み込み失敗等を通知します。",
+          "aliases": [
+            "errorイベント",
+            "非同期エラー"
+          ],
+          "constraints": [
+            "postMessageを囲むtry/catchではWorker内の後発例外を捕捉できません。preventDefault()は既定の報告を抑える操作で、失敗した処理を再開しません。"
+          ],
+          "relatedIds": [
+            "DAY-31",
+            "LAB-31",
+            "REF-2.8.1-onerror",
+            "REF-2.8.1-error-interface",
+            "REF-2.8.1-clone-error"
+          ],
+          "sourceIds": [
+            "workers",
+            "official-v25"
+          ],
           "scopeDetailIds": [
             "2.8.1-errors"
           ],
+          "syntax": "worker.addEventListener('error', handler)",
+          "syntaxLanguage": "javascript",
+          "event": {
+            "type": "ErrorEvent（実行時例外）またはEvent（取得失敗等）",
+            "target": "Worker",
+            "description": "エラー報告が作成元に伝播した場合。"
+          },
+          "example": {
+            "language": "javascript",
+            "code": "worker.addEventListener('error', e => { e.preventDefault(); console.log(e.type); });",
+            "context": "Window側のclassic script。workerは生成済みのDedicated Workerです。",
+            "labId": "LAB-31"
+          }
+        },
+        {
+          "id": "REF-2.8.1-error-interface",
+          "kind": "interface",
+          "name": "ErrorEvent",
+          "summary": "実行時エラーに関連するメッセージ、ファイル名、行番号などを持つイベントです。",
+          "aliases": [],
+          "constraints": [
+            "エラーの種類やセキュリティ条件により詳細情報が空または制限される場合があります。"
+          ],
+          "relatedIds": [
+            "DAY-31",
+            "LAB-31",
+            "REF-2.8.1-error-message",
+            "REF-2.8.1-error-filename",
+            "REF-2.8.1-error-lineno",
+            "REF-2.8.1-error-colno"
+          ],
           "sourceIds": [
+            "error",
             "workers"
+          ],
+          "scopeDetailIds": [
+            "2.8.1-errors"
           ]
         },
         {
-          "type": "paragraph",
-          "text": "固定したChromiumの実験ではtrue true trueです。エラーの説明にworker-failureが含まれ、filenameが文字列、linenoが正の数です。実際のエラー情報は失敗の種類や環境・セキュリティ制約によって異なり、常に詳細を取得できるとは限りません。preventDefault()は既定のエラー報告を抑える操作であり、失敗した処理を再開するものではありません。",
+          "id": "REF-2.8.1-error-message",
+          "kind": "property",
+          "name": "ErrorEvent.message",
+          "summary": "エラーの説明。",
+          "aliases": [
+            "message"
+          ],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-31",
+            "LAB-31",
+            "REF-2.8.1-error-interface",
+            "REF-2.8.1-onerror"
+          ],
+          "sourceIds": [
+            "error",
+            "workers"
+          ],
           "scopeDetailIds": [
             "2.8.1-errors"
           ],
-          "sourceIds": [
-            "workers"
-          ]
+          "syntax": "event.message",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "DOMString",
+            "description": "文字列。情報を取得できない場合は空文字列または0になり得ます。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "worker.onerror = event => console.log(event.message);",
+            "context": "Window側のclassic script。workerは生成済みのDedicated Workerです。 実行時エラーのErrorEventを受け取ります。",
+            "labId": "LAB-31"
+          }
         },
         {
-          "type": "paragraph",
-          "text": "コード読解では実行環境、送受信順序、複製・転送・共有、同期例外と非同期エラーの順に確認します。Workerを終了する責務も確認しましょう。",
-          "scopeDetailIds": [
-            "2.8.1-worker",
-            "2.8.1-messages",
-            "2.8.1-errors"
+          "id": "REF-2.8.1-error-filename",
+          "kind": "property",
+          "name": "ErrorEvent.filename",
+          "summary": "エラーに関連するスクリプトのURL。",
+          "aliases": [
+            "filename"
+          ],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-31",
+            "LAB-31",
+            "REF-2.8.1-error-interface",
+            "REF-2.8.1-onerror"
           ],
           "sourceIds": [
+            "error",
             "workers"
-          ]
+          ],
+          "scopeDetailIds": [
+            "2.8.1-errors"
+          ],
+          "syntax": "event.filename",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "USVString",
+            "description": "文字列。情報を取得できない場合は空文字列または0になり得ます。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "worker.onerror = event => console.log(event.filename);",
+            "context": "Window側のclassic script。workerは生成済みのDedicated Workerです。 実行時エラーのErrorEventを受け取ります。",
+            "labId": "LAB-31"
+          }
         },
         {
-          "type": "labLink",
-          "labId": "LAB-31",
-          "text": "LAB-31：実Workerで複製・転送・エラー・終了を確認する"
+          "id": "REF-2.8.1-error-lineno",
+          "kind": "property",
+          "name": "ErrorEvent.lineno",
+          "summary": "エラーに関連する行番号。",
+          "aliases": [
+            "lineno"
+          ],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-31",
+            "LAB-31",
+            "REF-2.8.1-error-interface",
+            "REF-2.8.1-onerror"
+          ],
+          "sourceIds": [
+            "error",
+            "workers"
+          ],
+          "scopeDetailIds": [
+            "2.8.1-errors"
+          ],
+          "syntax": "event.lineno",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "unsigned long",
+            "description": "数値。情報を取得できない場合は空文字列または0になり得ます。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "worker.onerror = event => console.log(event.lineno);",
+            "context": "Window側のclassic script。workerは生成済みのDedicated Workerです。 実行時エラーのErrorEventを受け取ります。",
+            "labId": "LAB-31"
+          }
+        },
+        {
+          "id": "REF-2.8.1-error-colno",
+          "kind": "property",
+          "name": "ErrorEvent.colno",
+          "summary": "エラーに関連する列番号。",
+          "aliases": [
+            "colno"
+          ],
+          "constraints": [
+            "列番号は補足です。環境やエラーの種類により0となり得ます。"
+          ],
+          "relatedIds": [
+            "DAY-31",
+            "LAB-31",
+            "REF-2.8.1-error-interface",
+            "REF-2.8.1-onerror"
+          ],
+          "sourceIds": [
+            "error",
+            "workers"
+          ],
+          "scopeDetailIds": [
+            "2.8.1-errors"
+          ],
+          "syntax": "event.colno",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "unsigned long",
+            "description": "数値。情報を取得できない場合は空文字列または0になり得ます。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "worker.onerror = event => console.log(event.colno);",
+            "context": "Window側のclassic script。workerは生成済みのDedicated Workerです。 実行時エラーのErrorEventを受け取ります。",
+            "labId": "LAB-31"
+          },
+          "tags": [
+            "supplement"
+          ]
         }
       ]
     }
-  ]
+  ],
+  "referenceVersion": 2,
+  "summary": "Web Workersは独立した実行環境で処理を行う仕組みです。ここではDedicated Workerの生成・通信・終了、データの複製と転送、エラー通知をAPI・用語別に引けます。処理の流れと実験はDAY-31・LAB-31を参照してください。"
 }
