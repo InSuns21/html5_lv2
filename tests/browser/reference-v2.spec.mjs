@@ -47,7 +47,7 @@ test('REF v2 search, dictionary, history, keyboard and responsive themes',async(
 });
 test('REF v2 public subpath renders item; actual legacy REF remains readable',async({page})=>{
  await mock(page);await page.goto('http://127.0.0.1:4174/html5_lv2/#ref-2.8.1/'+method);
- await expect(page.locator('[id="'+method+'"]').getByRole('heading')).toBeFocused();
+ await expect(page.locator('[id="'+method+'"]').getByRole('heading',{level:3})).toBeFocused();
  await expect(page.getByRole('navigation',{name:'種類別索引'})).toBeVisible();
  await page.unrouteAll();await page.goto('http://127.0.0.1:4174/html5_lv2/#ref-2.8.4');await page.reload();
  await expect(page.getByRole('heading',{level:1})).toContainText('REF-2.8.4');
