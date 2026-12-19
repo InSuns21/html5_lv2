@@ -163,29 +163,29 @@
       "options": [
         {
           "id": "a",
-          "text": "[4,false,true]"
+          "text": "[5,false,true]"
         },
         {
           "id": "b",
-          "text": "[5,true,true]"
+          "text": "[4,false,true]"
         },
         {
           "id": "c",
-          "text": "[5,false,false]"
+          "text": "[5,true,true]"
         },
         {
           "id": "d",
-          "text": "[5,false,true]"
+          "text": "[5,false,false]"
         }
       ],
       "correct": [
-        "d"
+        "a"
       ],
       "rationales": {
-        "a": "lengthは要素数ではなく、この場合は最大の添字4より1大きい5です。",
-        "b": "欠落した添字と、undefinedを値に持つ既存のプロパティは異なります。",
-        "c": "存在しない添字の読み取り値はundefinedです。",
-        "d": "添字4の代入でlengthは5になります。添字1は欠落しておりinは偽ですが、読み取り値はundefinedです。"
+        "a": "添字4の代入でlengthは5になります。添字1は欠落しておりinは偽ですが、読み取り値はundefinedです。",
+        "b": "lengthは要素数ではなく、この場合は最大の添字4より1大きい5です。",
+        "c": "欠落した添字と、undefinedを値に持つ既存のプロパティは異なります。",
+        "d": "存在しない添字の読み取り値はundefinedです。"
       }
     },
     {
@@ -199,35 +199,35 @@
         "official",
         "ecma"
       ],
-      "code": "\"use strict\";\nconst base = { n: 3 };\nconst child = Object.create(base);\nchild.n = 7;\nconst before = child.n;\ndelete child.n;\nconsole.log(JSON.stringify([before, child.n, Object.hasOwn(child, 'n')]));",
+      "code": "\"use strict\";\nconst base = { n: 3 };\nconst child = Object.create(base);\nchild.n = 7;\nconst before = child.n;\ndelete child.n;\nconsole.log(JSON.stringify([before, child.n, Object.prototype.hasOwnProperty.call(child, 'n')]));",
       "context": "独立したclassic script（strict mode）。出力はconsole.logに渡した1個の文字列です。",
       "testId": "LAB-07-prototype",
       "options": [
         {
           "id": "a",
-          "text": "[7,3,false]"
+          "text": "[7,null,false]"
         },
         {
           "id": "b",
-          "text": "[7,undefined,false]"
-        },
-        {
-          "id": "c",
           "text": "[3,3,true]"
         },
         {
-          "id": "d",
+          "id": "c",
           "text": "[7,7,false]"
+        },
+        {
+          "id": "d",
+          "text": "[7,3,false]"
         }
       ],
       "correct": [
-        "a"
+        "d"
       ],
       "rationales": {
-        "a": "子のnを削除すると継承元のnが見えます。削除前の値は7、継承元は3、子の自身のnは存在しません。",
-        "b": "削除後もプロトタイプのnを探索します。JSON配列にundefinedがあればnullになります。",
-        "c": "子への代入は自身のプロパティを作り、削除後は自身のnがなくなります。",
-        "d": "通常の書き込み可能な継承プロパティへの代入は、継承元そのものを書き換えません。"
+        "a": "削除後もプロトタイプのnを探索します。JSON配列にundefinedがあればnullになります。",
+        "b": "子への代入は自身のプロパティを作り、削除後は自身のnがなくなります。",
+        "c": "通常の書き込み可能な継承プロパティへの代入は、継承元そのものを書き換えません。",
+        "d": "子のnを削除すると継承元のnが見えます。削除前の値は7、継承元は3、子の自身のnは存在しません。"
       }
     },
     {
@@ -270,25 +270,25 @@
         },
         {
           "id": "b",
-          "text": "[1,2,2]"
+          "text": "[1,1,2]"
         },
         {
           "id": "c",
-          "text": "[9,1,2]"
+          "text": "[1,2,2]"
         },
         {
           "id": "d",
-          "text": "[1,1,2]"
+          "text": "[9,1,2]"
         }
       ],
       "correct": [
-        "c"
+        "d"
       ],
       "rationales": {
         "a": "bへのpushはaの要素を増やしません。",
-        "b": "外側は別配列、内部オブジェクトは共有です。",
-        "c": "外側の配列は別ですが、内部オブジェクトの参照は共有されます。b.pushはaの長さを変えません。",
-        "d": "スプレッドは内部オブジェクトまで再帰的に複製しません。"
+        "b": "スプレッドは内部オブジェクトまで再帰的に複製しません。",
+        "c": "外側は別配列、内部オブジェクトは共有です。",
+        "d": "外側の配列は別ですが、内部オブジェクトの参照は共有されます。b.pushはaの長さを変えません。"
       }
     },
     {
@@ -308,29 +308,29 @@
       "options": [
         {
           "id": "a",
-          "text": "9"
-        },
-        {
-          "id": "b",
-          "text": "undefined"
-        },
-        {
-          "id": "c",
           "text": "TypeError"
         },
         {
-          "id": "d",
+          "id": "b",
           "text": "4"
+        },
+        {
+          "id": "c",
+          "text": "undefined"
+        },
+        {
+          "id": "d",
+          "text": "9"
         }
       ],
       "correct": [
-        "d"
+        "b"
       ],
       "rationales": {
-        "a": "後のobj.f()という呼び出し方ではアロー関数のthisを変更できません。",
-        "b": "makeは元のオブジェクトをレシーバーとして呼び出しています。",
-        "c": "makeもアロー関数も正常に呼び出せます。",
-        "d": "アロー関数はmakeの呼び出し時のthisをレキシカルに参照します。"
+        "a": "makeもアロー関数も正常に呼び出せます。",
+        "b": "アロー関数はmakeの呼び出し時のthisをレキシカルに参照します。",
+        "c": "makeは元のオブジェクトをレシーバーとして呼び出しています。",
+        "d": "後のobj.f()という呼び出し方ではアロー関数のthisを変更できません。"
       }
     },
     {
@@ -349,7 +349,7 @@
       "options": [
         {
           "id": "a",
-          "text": "then()の戻り値は新しいPromiseである。"
+          "text": "履行済みPromiseのthenハンドラーは登録時の呼び出しスタック内で同期実行される。"
         },
         {
           "id": "b",
@@ -357,22 +357,22 @@
         },
         {
           "id": "c",
-          "text": "履行済みPromiseのthenハンドラーは登録時の呼び出しスタック内で同期実行される。"
+          "text": "catch()を呼ぶと元のPromise自体が履行状態に変わる。"
         },
         {
           "id": "d",
-          "text": "catch()を呼ぶと元のPromise自体が履行状態に変わる。"
+          "text": "then()の戻り値は新しいPromiseである。"
         }
       ],
       "correct": [
-        "a",
-        "b"
+        "b",
+        "d"
       ],
       "rationales": {
-        "a": "thenは元のPromiseとは別のPromiseを返します。",
+        "a": "履行済みでも反応ジョブとして非同期実行されます。",
         "b": "ハンドラーの急激な完了は連鎖先の拒否に変換されます。",
-        "c": "履行済みでも反応ジョブとして非同期実行されます。",
-        "d": "元の状態は変わらず、catchが返す新しいPromiseがハンドラーの結果に従います。"
+        "c": "元の状態は変わらず、catchが返す新しいPromiseがハンドラーの結果に従います。",
+        "d": "thenは元のPromiseとは別のPromiseを返します。"
       }
     },
     {
@@ -396,7 +396,7 @@
         },
         {
           "id": "b",
-          "text": "capture,target,bubble"
+          "text": "bubble,target,capture"
         },
         {
           "id": "c",
@@ -404,17 +404,17 @@
         },
         {
           "id": "d",
-          "text": "bubble,target,capture"
+          "text": "capture,target,bubble"
         }
       ],
       "correct": [
-        "b"
+        "d"
       ],
       "rationales": {
         "a": "バブリングへ移る前に対象のリスナーを処理します。",
-        "b": "祖先の捕捉リスナー、対象のリスナー、祖先のバブリングリスナーの順に呼び出されます。",
+        "b": "祖先のバブリングは対象の処理後です。",
         "c": "対象に到達する前に祖先の捕捉段階があります。",
-        "d": "祖先のバブリングは対象の処理後です。"
+        "d": "祖先の捕捉リスナー、対象のリスナー、祖先のバブリングリスナーの順に呼び出されます。"
       }
     },
     {
@@ -432,11 +432,11 @@
       "options": [
         {
           "id": "a",
-          "text": "preventDefault()を呼ぶと必ず祖先へのイベント伝播も止まる。"
+          "text": "passive: trueのリスナーでpreventDefault()を呼べば常に既定動作がキャンセルされる。"
         },
         {
           "id": "b",
-          "text": "passive: trueのリスナーでpreventDefault()を呼べば常に既定動作がキャンセルされる。"
+          "text": "preventDefault()を呼ぶと必ず祖先へのイベント伝播も止まる。"
         },
         {
           "id": "c",
@@ -452,8 +452,8 @@
         "d"
       ],
       "rationales": {
-        "a": "既定動作のキャンセルと伝播の停止は独立した操作です。",
-        "b": "passiveリスナー内のpreventDefault()はキャンセルフラグを設定できません。",
+        "a": "passiveリスナー内のpreventDefault()はキャンセルフラグを設定できません。",
+        "b": "既定動作のキャンセルと伝播の停止は独立した操作です。",
         "c": "キャンセル可能なイベントに対しキャンセルフラグを設定できます。",
         "d": "同一対象の後続リスナーまで止めるにはstopImmediatePropagation()を使います。"
       }
@@ -501,11 +501,11 @@
         },
         {
           "id": "c",
-          "text": "[0,0,\"<b>X</b>\"]"
+          "text": "[1,0,\"X\"]"
         },
         {
           "id": "d",
-          "text": "[1,0,\"X\"]"
+          "text": "[0,0,\"<b>X</b>\"]"
         }
       ],
       "correct": [
@@ -514,8 +514,8 @@
       "rationales": {
         "a": "textContentへの代入はHTMLとして解析せず、1個のテキストノードを作ります。子要素はありません。",
         "b": "これはinnerHTMLでマークアップとして挿入した場合の結果です。",
-        "c": "文字列はテキストノードとしてchildNodesに含まれます。",
-        "d": "山括弧を含む元の文字列がそのままtextContentになります。"
+        "c": "山括弧を含む元の文字列がそのままtextContentになります。",
+        "d": "文字列はテキストノードとしてchildNodesに含まれます。"
       }
     },
     {
@@ -539,7 +539,7 @@
         },
         {
           "id": "b",
-          "text": "[0,1,true]"
+          "text": "[1,0,true]"
         },
         {
           "id": "c",
@@ -547,17 +547,17 @@
         },
         {
           "id": "d",
-          "text": "[1,0,true]"
+          "text": "[0,1,true]"
         }
       ],
       "correct": [
-        "b"
+        "d"
       ],
       "rationales": {
         "a": "移動されるのは元のノード自身であり、cloneではありません。",
-        "b": "既存ノードは元の親から取り除かれ、新しい親に移動します。同じノードが返されます。",
+        "b": "正常な親子関係を作れる場合、新しい親に追加されます。",
         "c": "appendChildは自動複製しません。複製にはcloneNode等が必要です。",
-        "d": "正常な親子関係を作れる場合、新しい親に追加されます。"
+        "d": "既存ノードは元の親から取り除かれ、新しい親に移動します。同じノードが返されます。"
       }
     },
     {
@@ -581,25 +581,25 @@
         },
         {
           "id": "b",
-          "text": "空文字列"
-        },
-        {
-          "id": "c",
           "text": "B"
         },
         {
-          "id": "d",
+          "id": "c",
           "text": "A,B"
+        },
+        {
+          "id": "d",
+          "text": "空文字列"
         }
       ],
       "correct": [
-        "c"
+        "b"
       ],
       "rationales": {
         "a": "解除されたAは後からも実行されません。",
-        "b": "Bのタイマーは解除しておらず、コールバック内でBを記録してから出力します。",
-        "c": "clearTimeoutでAの未実行タイマーを解除したため、Bだけが記録されます。",
-        "d": "Aのタイマーは現在の同期処理中に解除されています。"
+        "b": "clearTimeoutでAの未実行タイマーを解除したため、Bだけが記録されます。",
+        "c": "Aのタイマーは現在の同期処理中に解除されています。",
+        "d": "Bのタイマーは解除しておらず、コールバック内でBを記録してから出力します。"
       }
     },
     {
@@ -616,15 +616,15 @@
       "options": [
         {
           "id": "a",
-          "text": "event.sourceが期待するウィンドウであるか。"
+          "text": "event.originを無視して、event.dataの型がobjectなら受理してよい。"
         },
         {
           "id": "b",
-          "text": "event.dataが期待する形式・値の範囲に合うか。"
+          "text": "event.sourceが期待するウィンドウであるか。"
         },
         {
           "id": "c",
-          "text": "event.originを無視して、event.dataの型がobjectなら受理してよい。"
+          "text": "event.dataが期待する形式・値の範囲に合うか。"
         },
         {
           "id": "d",
@@ -632,14 +632,14 @@
         }
       ],
       "correct": [
-        "a",
         "b",
+        "c",
         "d"
       ],
       "rationales": {
-        "a": "対象ウィンドウを特定できる構成では送信元のウィンドウも確認します。",
-        "b": "信頼済み送信元からでも入力の形式と内容を検証します。",
-        "c": "データ型だけでは送信元の信頼性を証明できません。",
+        "a": "データ型だけでは送信元の信頼性を証明できません。",
+        "b": "対象ウィンドウを特定できる構成では送信元のウィンドウも確認します。",
+        "c": "信頼済み送信元からでも入力の形式と内容を検証します。",
         "d": "送信時点の送信元オリジンを確認します。"
       }
     },
@@ -657,29 +657,29 @@
       "options": [
         {
           "id": "a",
-          "text": "ユーザー操作やブラウザの制限によっては新しい閲覧コンテキストを開けず、nullが返ることがある。"
+          "text": "window.open()は現在のタブを閉じるメソッドである。"
         },
         {
           "id": "b",
-          "text": "常に新しいタブが開き、WindowProxyが必ず返る。"
+          "text": "ユーザー操作やブラウザの制限によっては新しい閲覧コンテキストを開けず、nullが返ることがある。"
         },
         {
           "id": "c",
-          "text": "別オリジンを開いた場合でも、そのDOMを自由に書き換えられる。"
+          "text": "常に新しいタブが開き、WindowProxyが必ず返る。"
         },
         {
           "id": "d",
-          "text": "window.open()は現在のタブを閉じるメソッドである。"
+          "text": "別オリジンを開いた場合でも、そのDOMを自由に書き換えられる。"
         }
       ],
       "correct": [
-        "a"
+        "b"
       ],
       "rationales": {
-        "a": "ポップアップ制限などを考慮し、戻り値を確認する必要があります。",
-        "b": "新規タブになる保証も、成功の保証もありません。",
-        "c": "同一オリジン制約により別オリジンのDOMには原則アクセスできません。",
-        "d": "閉じる操作はclose()ですが、その利用も制限されます。"
+        "a": "閉じる操作はclose()ですが、その利用も制限されます。",
+        "b": "ポップアップ制限などを考慮し、戻り値を確認する必要があります。",
+        "c": "新規タブになる保証も、成功の保証もありません。",
+        "d": "同一オリジン制約により別オリジンのDOMには原則アクセスできません。"
       }
     },
     {
@@ -699,29 +699,29 @@
       "options": [
         {
           "id": "a",
-          "text": "[0,2]"
+          "text": "[1,1]"
         },
         {
           "id": "b",
-          "text": "[1,2]"
-        },
-        {
-          "id": "c",
           "text": "[2,2]"
         },
         {
+          "id": "c",
+          "text": "[0,2]"
+        },
+        {
           "id": "d",
-          "text": "[1,1]"
+          "text": "[1,2]"
         }
       ],
       "correct": [
-        "b"
+        "d"
       ],
       "rationales": {
-        "a": "最初の検索時点で1件の要素が存在します。",
-        "b": "querySelectorAllの結果は静的です。追加後に再取得すると2件になります。",
-        "c": "最初のNodeListは自動更新されません。",
-        "d": "新しい検索は追加された要素も取得します。"
+        "a": "新しい検索は追加された要素も取得します。",
+        "b": "最初のNodeListは自動更新されません。",
+        "c": "最初の検索時点で1件の要素が存在します。",
+        "d": "querySelectorAllの結果は静的です。追加後に再取得すると2件になります。"
       }
     },
     {
@@ -747,11 +747,11 @@
         },
         {
           "id": "c",
-          "text": "該当要素がなければnullを返す。"
+          "text": "構文が不正なCSSセレクターを指定するとSyntaxErrorが発生する。"
         },
         {
           "id": "d",
-          "text": "構文が不正なCSSセレクターを指定するとSyntaxErrorが発生する。"
+          "text": "該当要素がなければnullを返す。"
         }
       ],
       "correct": [
@@ -761,8 +761,8 @@
       "rationales": {
         "a": "querySelectorは最初の要素、querySelectorAllは静的NodeListを返します。",
         "b": "戻るのはElementまたはnullで、HTML文字列ではありません。",
-        "c": "正常なセレクターで一致がない場合の戻り値はnullです。",
-        "d": "不正なセレクターは単なる一致なしとは区別されます。"
+        "c": "不正なセレクターは単なる一致なしとは区別されます。",
+        "d": "正常なセレクターで一致がない場合の戻り値はnullです。"
       }
     },
     {
@@ -783,25 +783,25 @@
         },
         {
           "id": "b",
-          "text": "location.assign()"
-        },
-        {
-          "id": "c",
           "text": "location.reload()"
         },
         {
-          "id": "d",
+          "id": "c",
           "text": "history.replaceState()"
+        },
+        {
+          "id": "d",
+          "text": "location.assign()"
         }
       ],
       "correct": [
-        "d"
+        "c"
       ],
       "rationales": {
-        "a": "現在の項目だけでなく新しい履歴項目を追加します。",
-        "b": "指定URLへのナビゲーションを開始します。",
-        "c": "現在の文書を再読み込みし、指定した新しい状態へ置換するAPIではありません。",
-        "d": "現在の履歴項目を置き換え、同一文書内でURLや状態を更新します。"
+        "a": "新しい履歴項目を追加するため、現在の項目だけを変更する要件を満たしません。",
+        "b": "現在の文書を再読み込みするため、同一文書を保ったまま履歴の状態を更新する操作ではありません。",
+        "c": "現在の履歴項目を置き換え、同一文書内でURLや状態を更新します。",
+        "d": "指定URLへのナビゲーションを開始し、同一文書の履歴状態をそのまま変更するAPIではありません。"
       }
     },
     {
@@ -818,29 +818,29 @@
       "options": [
         {
           "id": "a",
-          "text": "host = example.test:8443、hostname = example.test、search = ?q=cat"
+          "text": "host = example.test:8443、hostname = search、search = ?q=cat#top"
         },
         {
           "id": "b",
-          "text": "host = example.test、hostname = example.test:8443、search = q=cat"
-        },
-        {
-          "id": "c",
           "text": "host = https://example.test:8443、hostname = example.test、search = #top"
         },
         {
+          "id": "c",
+          "text": "host = example.test:8443、hostname = example.test、search = ?q=cat"
+        },
+        {
           "id": "d",
-          "text": "host = example.test:8443、hostname = search、search = ?q=cat#top"
+          "text": "host = example.test、hostname = example.test:8443、search = q=cat"
         }
       ],
       "correct": [
-        "a"
+        "c"
       ],
       "rationales": {
-        "a": "hostはポートを含み、hostnameは含みません。searchには先頭の?が含まれます。",
-        "b": "hostとhostnameのポートの扱いが逆で、searchの?も必要です。",
-        "c": "hostにスキームは含まれず、#topはhashです。",
-        "d": "hostnameはホスト名、searchにはフラグメントを含みません。"
+        "a": "hostnameはホスト名、searchにはフラグメントを含みません。",
+        "b": "hostにスキームは含まれず、#topはhashです。",
+        "c": "hostはポートを含み、hostnameは含みません。searchには先頭の?が含まれます。",
+        "d": "hostとhostnameのポートの扱いが逆で、searchの?も必要です。"
       }
     },
     {
@@ -861,7 +861,7 @@
         },
         {
           "id": "b",
-          "text": "console.assert(condition, message)"
+          "text": "console.error(condition, message)"
         },
         {
           "id": "c",
@@ -869,17 +869,17 @@
         },
         {
           "id": "d",
-          "text": "console.error(condition, message)"
+          "text": "console.assert(condition, message)"
         }
       ],
       "correct": [
-        "b"
+        "d"
       ],
       "rationales": {
         "a": "dirxmlは可能であればDOMツリーのような表現を出力します。",
-        "b": "条件が偽の場合にアサーション失敗を診断出力します。通常のブラウザのConsole仕様では例外を投げる命令ではありません。",
+        "b": "errorはエラーレベルのログで、第一引数が偽のときだけ出力するAPIではありません。",
         "c": "traceは呼び出しスタックの診断に使い、条件による出力制御ではありません。",
-        "d": "errorはエラーレベルのログで、第一引数が偽のときだけ出力するAPIではありません。"
+        "d": "条件が偽の場合にアサーション失敗を診断出力します。通常のブラウザのConsole仕様では例外を投げる命令ではありません。"
       }
     },
     {
@@ -896,29 +896,29 @@
       "options": [
         {
           "id": "a",
-          "text": "console.warn()"
+          "text": "console.info()"
         },
         {
           "id": "b",
-          "text": "console.clear()"
+          "text": "console.warn()"
         },
         {
           "id": "c",
-          "text": "console.trace()"
+          "text": "console.clear()"
         },
         {
           "id": "d",
-          "text": "console.info()"
+          "text": "console.trace()"
         }
       ],
       "correct": [
-        "c"
+        "d"
       ],
       "rationales": {
-        "a": "警告レベルのメッセージを出力します。",
-        "b": "コンソールの表示をクリアする目的のAPIです。",
-        "c": "現在の呼び出しスタックを診断出力する目的のAPIです。",
-        "d": "一般的な情報レベルのメッセージを出力します。"
+        "a": "一般的な情報レベルのメッセージを出力します。",
+        "b": "警告レベルのメッセージを出力します。",
+        "c": "コンソールの表示をクリアする目的のAPIです。",
+        "d": "現在の呼び出しスタックを診断出力する目的のAPIです。"
       }
     },
     {
@@ -938,29 +938,29 @@
       "options": [
         {
           "id": "a",
-          "text": "#0000ff"
-        },
-        {
-          "id": "b",
-          "text": "#000000"
-        },
-        {
-          "id": "c",
           "text": "透明"
         },
         {
-          "id": "d",
+          "id": "b",
+          "text": "#0000ff"
+        },
+        {
+          "id": "c",
           "text": "#ff0000"
+        },
+        {
+          "id": "d",
+          "text": "#000000"
         }
       ],
       "correct": [
-        "d"
+        "c"
       ],
       "rationales": {
-        "a": "青はsave後に設定した状態で、restoreにより上書きされます。",
-        "b": "restoreは初期状態ではなく最後に保存した状態へ戻します。",
-        "c": "restoreは描画済み画素を消去せず、fillStyleも透明には変更しません。",
-        "d": "save時点の赤いfillStyleがrestoreで復元されるためです。"
+        "a": "restoreは描画済み画素を消去せず、fillStyleも透明には変更しません。",
+        "b": "青はsave後に設定した状態で、restoreにより上書きされます。",
+        "c": "save時点の赤いfillStyleがrestoreで復元されるためです。",
+        "d": "restoreは初期状態ではなく最後に保存した状態へ戻します。"
       }
     },
     {
@@ -980,15 +980,15 @@
       "options": [
         {
           "id": "a",
-          "text": "[0,0,0,0]"
+          "text": "[255,255,255,255]"
         },
         {
           "id": "b",
-          "text": "[255,0,0,255]"
+          "text": "[0,0,0,0]"
         },
         {
           "id": "c",
-          "text": "[255,255,255,255]"
+          "text": "[255,0,0,255]"
         },
         {
           "id": "d",
@@ -996,12 +996,12 @@
         }
       ],
       "correct": [
-        "a"
+        "b"
       ],
       "rationales": {
-        "a": "clearRectは該当画素を透明な黒にクリアします。",
-        "b": "先に描画した不透明な赤はクリアにより消えています。",
-        "c": "clearRectは白色で塗りつぶすAPIではありません。",
+        "a": "clearRectは白色で塗りつぶすAPIではありません。",
+        "b": "clearRectは該当画素を透明な黒にクリアします。",
+        "c": "先に描画した不透明な赤はクリアにより消えています。",
         "d": "アルファ値は255ではなく0になります。"
       }
     },
@@ -1020,15 +1020,15 @@
       "options": [
         {
           "id": "a",
-          "text": "document.querySelector('circle')"
+          "text": "document.createElement('circle')"
         },
         {
           "id": "b",
-          "text": "document.createElementNS('http://www.w3.org/2000/svg', 'circle')"
+          "text": "document.querySelector('circle')"
         },
         {
           "id": "c",
-          "text": "document.createElement('circle')"
+          "text": "document.createElementNS('http://www.w3.org/2000/svg', 'circle')"
         },
         {
           "id": "d",
@@ -1036,12 +1036,12 @@
         }
       ],
       "correct": [
-        "b"
+        "c"
       ],
       "rationales": {
-        "a": "既存の一致要素を探すAPIであり、新しい要素を生成しません。",
-        "b": "SVGの名前空間を指定してcircle要素を生成します。",
-        "c": "HTML文書でcreateElementを呼ぶだけではHTML名前空間の要素になります。",
+        "a": "HTML文書でcreateElementを呼ぶだけではHTML名前空間の要素になります。",
+        "b": "既存の一致要素を探すAPIであり、新しい要素を生成しません。",
+        "c": "SVGの名前空間を指定してcircle要素を生成します。",
         "d": "文字列をテキストノードにするだけで、SVGの図形要素にはなりません。"
       }
     },
@@ -1059,29 +1059,29 @@
       "options": [
         {
           "id": "a",
-          "text": "戻り値のIDをclearTimeout()へ渡す。"
+          "text": "コールバック関数をclearInterval()へ渡す。"
         },
         {
           "id": "b",
-          "text": "requestAnimationFrame(null)を呼ぶ。"
-        },
-        {
-          "id": "c",
           "text": "戻り値のIDをcancelAnimationFrame()へ渡す。"
         },
         {
+          "id": "c",
+          "text": "戻り値のIDをclearTimeout()へ渡す。"
+        },
+        {
           "id": "d",
-          "text": "コールバック関数をclearInterval()へ渡す。"
+          "text": "requestAnimationFrame(null)を呼ぶ。"
         }
       ],
       "correct": [
-        "c"
+        "b"
       ],
       "rationales": {
-        "a": "フレーム予約のハンドルはタイマーIDとは別管理です。",
-        "b": "nullは有効なコールバックではなく、以前の予約を解除しません。",
-        "c": "予約時に得たハンドルで該当フレームの呼び出しを取り消します。",
-        "d": "clearIntervalはタイマーのIDを解除するAPIです。"
+        "a": "clearIntervalはタイマーのIDを解除するAPIです。",
+        "b": "予約時に得たハンドルで該当フレームの呼び出しを取り消します。",
+        "c": "フレーム予約のハンドルはタイマーIDとは別管理です。",
+        "d": "nullは有効なコールバックではなく、以前の予約を解除しません。"
       }
     },
     {
@@ -1098,7 +1098,7 @@
       "options": [
         {
           "id": "a",
-          "text": "duration"
+          "text": "volume"
         },
         {
           "id": "b",
@@ -1106,21 +1106,21 @@
         },
         {
           "id": "c",
-          "text": "volume"
+          "text": "currentTime"
         },
         {
           "id": "d",
-          "text": "currentTime"
+          "text": "duration"
         }
       ],
       "correct": [
-        "d"
+        "c"
       ],
       "rationales": {
-        "a": "メディアの長さを示す読み取り専用プロパティです。",
+        "a": "音量の値で、時間とは無関係です。",
         "b": "再生速度を変更する値で、再生位置そのものではありません。",
-        "c": "音量の値で、時間とは無関係です。",
-        "d": "秒単位の現在の再生位置を読み書きできます。"
+        "c": "秒単位の現在の再生位置を読み書きできます。",
+        "d": "メディアの長さを示す読み取り専用プロパティです。"
       }
     },
     {
@@ -1137,11 +1137,11 @@
       "options": [
         {
           "id": "a",
-          "text": "play()はPromiseを返し、開始が許可されない場合は拒否され得る。"
+          "text": "pause()は再生を一時停止し、通常は再生位置を先頭へ戻さない。"
         },
         {
           "id": "b",
-          "text": "pause()は再生を一時停止し、通常は再生位置を先頭へ戻さない。"
+          "text": "play()はPromiseを返し、開始が許可されない場合は拒否され得る。"
         },
         {
           "id": "c",
@@ -1157,8 +1157,8 @@
         "b"
       ],
       "rationales": {
-        "a": "自動再生ポリシー等で開始が認められない場合を考慮します。",
-        "b": "再生位置の変更はcurrentTime等で別に行います。",
+        "a": "再生位置の変更はcurrentTime等で別に行います。",
+        "b": "自動再生ポリシー等で開始が認められない場合を考慮します。",
         "c": "ブラウザの再生許可条件などに依存します。",
         "d": "一時停止はリソース選択の解除や属性削除ではありません。"
       }
@@ -1180,7 +1180,7 @@
       "options": [
         {
           "id": "a",
-          "text": "[12,\"undefined\"]"
+          "text": "[12,null]"
         },
         {
           "id": "b",
@@ -1188,21 +1188,21 @@
         },
         {
           "id": "c",
-          "text": "[12,null]"
+          "text": "[\"12\",\"null\"]"
         },
         {
           "id": "d",
-          "text": "[\"12\",\"null\"]"
+          "text": "[12,\"undefined\"]"
         }
       ],
       "correct": [
         "b"
       ],
       "rationales": {
-        "a": "格納値の型も欠落時の戻り値も異なります。",
+        "a": "数値として格納しても取得値は文字列です。",
         "b": "setItemの値は文字列化され、削除後のgetItemはnullを返します。",
-        "c": "数値として格納しても取得値は文字列です。",
-        "d": "存在しないキーの戻り値は文字列ではなくnullです。"
+        "c": "存在しないキーの戻り値は文字列ではなくnullです。",
+        "d": "格納値の型も欠落時の戻り値も異なります。"
       }
     },
     {
@@ -1219,29 +1219,29 @@
       "options": [
         {
           "id": "a",
-          "text": "AとBで必ず同時刻にイベントが同期実行される。"
-        },
-        {
-          "id": "b",
           "text": "localStorageはイベントを提供しない。"
         },
         {
-          "id": "c",
+          "id": "b",
           "text": "Bでstorageイベントを受け取れるが、変更したA自身にはその変更によるstorageイベントは配送されない。"
         },
         {
-          "id": "d",
+          "id": "c",
           "text": "Aだけでstorageイベントが発生する。"
+        },
+        {
+          "id": "d",
+          "text": "AとBで必ず同時刻にイベントが同期実行される。"
         }
       ],
       "correct": [
-        "c"
+        "b"
       ],
       "rationales": {
-        "a": "変更元には配送されず、他文書への通知も非同期です。",
-        "b": "共有領域の変更を他文書に通知するstorageイベントがあります。",
-        "c": "ストレージの変更は対象領域を共有する他の文書に通知されます。",
-        "d": "変更元の文書への通知ではありません。"
+        "a": "共有領域の変更を他文書に通知するstorageイベントがあります。",
+        "b": "ストレージの変更は対象領域を共有する他の文書に通知されます。",
+        "c": "変更元の文書への通知ではありません。",
+        "d": "変更元には配送されず、他文書への通知も非同期です。"
       }
     },
     {
@@ -1258,29 +1258,29 @@
       "options": [
         {
           "id": "a",
-          "text": "通常のreadonlyトランザクション内でcreateObjectStore()を呼ぶ。"
+          "text": "データベースのバージョン更新に伴うupgradeneededのversionchangeトランザクション内でcreateObjectStore()を呼ぶ。"
         },
         {
           "id": "b",
-          "text": "open()直後に戻り値のIDBOpenDBRequestへcreateObjectStore()を呼ぶ。"
+          "text": "通常のreadonlyトランザクション内でcreateObjectStore()を呼ぶ。"
         },
         {
           "id": "c",
-          "text": "既存storeへのadd()が成功するたびに自動で新しいstoreが作成される。"
+          "text": "open()直後に戻り値のIDBOpenDBRequestへcreateObjectStore()を呼ぶ。"
         },
         {
           "id": "d",
-          "text": "データベースのバージョン更新に伴うupgradeneededのversionchangeトランザクション内でcreateObjectStore()を呼ぶ。"
+          "text": "既存storeへのadd()が成功するたびに自動で新しいstoreが作成される。"
         }
       ],
       "correct": [
-        "d"
+        "a"
       ],
       "rationales": {
-        "a": "readonlyは既存データの読み取り用で、スキーマ変更はできません。",
-        "b": "createObjectStoreはIDBDatabaseのメソッドです。",
-        "c": "addはstoreへレコードを追加する処理で、storeの作成とは異なります。",
-        "d": "スキーマの変更はversionchangeトランザクションで行います。"
+        "a": "スキーマの変更はversionchangeトランザクションで行います。",
+        "b": "通常のトランザクションではスキーマ変更できません。versionchangeトランザクションが必要です。",
+        "c": "open()はIDBOpenDBRequestを返し、createObjectStoreはIDBDatabaseのメソッドです。",
+        "d": "addはstoreへレコードを追加する処理で、storeの作成とは異なります。"
       }
     },
     {
@@ -1301,11 +1301,11 @@
         },
         {
           "id": "b",
-          "text": "add()は既存キーを常に上書きし、put()は新規キーにしか使えない。"
+          "text": "どちらも読み取り専用のAPIである。"
         },
         {
           "id": "c",
-          "text": "どちらも読み取り専用のAPIである。"
+          "text": "add()は既存キーを常に上書きし、put()は新規キーにしか使えない。"
         },
         {
           "id": "d",
@@ -1317,8 +1317,8 @@
       ],
       "rationales": {
         "a": "addは挿入専用、putは挿入または更新です。",
-        "b": "両者の挙動が逆です。",
-        "c": "いずれもレコードを書き込むAPIです。",
+        "b": "いずれもレコードを書き込むAPIです。",
+        "c": "両者の挙動が逆です。",
         "d": "object storeはトランザクションに関連し、書き込みには適切なモードが必要です。"
       }
     },
@@ -1342,25 +1342,25 @@
         },
         {
           "id": "b",
-          "text": "4"
+          "text": "6"
         },
         {
           "id": "c",
-          "text": "2"
+          "text": "4"
         },
         {
           "id": "d",
-          "text": "6"
+          "text": "2"
         }
       ],
       "correct": [
-        "b"
+        "c"
       ],
       "rationales": {
         "a": "JavaScript文字列の内部表現をそのままBlob.sizeに使うわけではありません。",
-        "b": "文字列はUTF-8に符号化され、ASCIIのAが1バイト、あが3バイトです。",
-        "c": "文字数は2ですがBlob.sizeはバイト数です。",
-        "d": "AはASCIIの1バイトであり、2文字とも3バイトではありません。"
+        "b": "AはASCIIの1バイトであり、2文字とも3バイトではありません。",
+        "c": "文字列はUTF-8に符号化され、ASCIIのAが1バイト、あが3バイトです。",
+        "d": "文字数は2ですがBlob.sizeはバイト数です。"
       }
     },
     {
@@ -1419,29 +1419,29 @@
       "options": [
         {
           "id": "a",
-          "text": "[18,52,4660]"
+          "text": "[52,18,13330]"
         },
         {
           "id": "b",
-          "text": "[52,18,4660]"
-        },
-        {
-          "id": "c",
           "text": "[18,52,13330]"
         },
         {
+          "id": "c",
+          "text": "[18,52,4660]"
+        },
+        {
           "id": "d",
-          "text": "[52,18,13330]"
+          "text": "[52,18,4660]"
         }
       ],
       "correct": [
-        "d"
+        "a"
       ],
       "rationales": {
-        "a": "書き込み時のtrueはリトルエンディアン指定です。",
-        "b": "読み取り時のfalseはビッグエンディアンなので元の整数とは異なります。",
-        "c": "書き込み順はリトルエンディアンであり、先頭は52です。",
-        "d": "0x1234をリトルエンディアンで書くと0x34,0x12です。ビッグエンディアンで読むと0x3412=13330です。"
+        "a": "0x1234をリトルエンディアンで書くと0x34,0x12です。ビッグエンディアンで読むと0x3412=13330です。",
+        "b": "書き込み順はリトルエンディアンであり、先頭は52です。",
+        "c": "書き込み時のtrueはリトルエンディアン指定です。",
+        "d": "読み取り時のfalseはビッグエンディアンなので元の整数とは異なります。"
       }
     },
     {
@@ -1458,11 +1458,11 @@
       "options": [
         {
           "id": "a",
-          "text": "readyStateがWebSocket.OPENであることを確認してsend()を呼び出す。"
+          "text": "CONNECTING状態でもsend()は必ず送信キューへ積み、例外は発生しない。"
         },
         {
           "id": "b",
-          "text": "CONNECTING状態でもsend()は必ず送信キューへ積み、例外は発生しない。"
+          "text": "readyStateがWebSocket.OPENであることを確認してsend()を呼び出す。"
         },
         {
           "id": "c",
@@ -1470,17 +1470,17 @@
         },
         {
           "id": "d",
-          "text": "送信が成功するたびにWebSocketの接続を新規作成する必要がある。"
+          "text": "send()から戻った時点でサーバーが受信したことを確認できる。"
         }
       ],
       "correct": [
-        "a"
+        "b"
       ],
       "rationales": {
-        "a": "接続確立後にデータを送信します。OPENを確認するかopenイベントを利用します。",
-        "b": "CONNECTINGでsendを呼ぶとInvalidStateErrorが発生します。",
+        "a": "CONNECTINGでsendを呼ぶとInvalidStateErrorが発生します。",
+        "b": "接続確立後にデータを送信します。OPENを確認するかopenイベントを利用します。",
         "c": "sendには自動再接続の機能はありません。",
-        "d": "確立済みの接続上で繰り返しメッセージを送れます。"
+        "d": "send()はデータの送信をキューへ積みますが、サーバーが受信したことまでは保証しません。必要ならアプリケーションの応答を確認します。"
       }
     },
     {
@@ -1497,29 +1497,29 @@
       "options": [
         {
           "id": "a",
-          "text": "HTTP応答の読み取りはまだ一度も開始していない。"
+          "text": "responseTextはresponseTypeにかかわらず常に取得できる。"
         },
         {
           "id": "b",
-          "text": "処理が終了したこと。HTTP成功か通信エラーかはstatusやイベント等も確認する必要がある。"
-        },
-        {
-          "id": "c",
           "text": "HTTPステータスが必ず200である。"
         },
         {
+          "id": "c",
+          "text": "HTTP応答の読み取りはまだ一度も開始していない。"
+        },
+        {
           "id": "d",
-          "text": "responseTextはresponseTypeにかかわらず常に取得できる。"
+          "text": "処理が終了したこと。HTTP成功か通信エラーかはstatusやイベント等も確認する必要がある。"
         }
       ],
       "correct": [
-        "b"
+        "d"
       ],
       "rationales": {
-        "a": "DONEは処理の最終状態であり、開始前の状態はUNSENTです。",
-        "b": "DONEは成功だけでなく失敗時にも到達します。",
-        "c": "404や500、ネットワークエラーでも処理は終了し得ます。",
-        "d": "responseTypeによってはresponseTextの取得がInvalidStateErrorになります。"
+        "a": "responseTypeによってはresponseTextの取得がInvalidStateErrorになります。",
+        "b": "404や500、ネットワークエラーでも処理は終了し得ます。",
+        "c": "DONEは処理の最終状態であり、開始前の状態はUNSENTです。",
+        "d": "DONEは成功だけでなく失敗時にも到達します。"
       }
     },
     {
@@ -1536,11 +1536,11 @@
       "options": [
         {
           "id": "a",
-          "text": "send()直後の同期処理で必ずresponseを読める。"
+          "text": "setRequestHeader('Content-Type', 'application/json')だけでresponseが自動解析される。"
         },
         {
           "id": "b",
-          "text": "setRequestHeader('Content-Type', 'application/json')だけでresponseが自動解析される。"
+          "text": "send()直後の同期処理で必ずresponseを読める。"
         },
         {
           "id": "c",
@@ -1555,8 +1555,8 @@
         "c"
       ],
       "rationales": {
-        "a": "非同期通信はまだ完了していない可能性があります。",
-        "b": "リクエストのContent-Typeは応答の読み取り形式を決めません。",
+        "a": "リクエストのContent-Typeは応答の読み取り形式を決めません。",
+        "b": "非同期通信はまだ完了していない可能性があります。",
         "c": "json型を指定した場合はresponseが解析結果を返します。解析不能な場合などはnullとなることにも注意します。",
         "d": "json型ではresponseTextへのアクセスが許可されません。"
       }
@@ -1575,29 +1575,29 @@
       "options": [
         {
           "id": "a",
-          "text": "EventSource.send()により任意のバイナリデータを双方向送信できる。"
+          "text": "主にサーバーからクライアントへのテキストイベントを受け取り、クライアントからの任意送信には別の通信手段を使う。"
         },
         {
           "id": "b",
-          "text": "接続切断時にはどの状況でも必ず再接続せず終了する。"
+          "text": "EventSourceのmessageイベントで受信するdataは、常にJSONを解析済みのオブジェクトである。"
         },
         {
           "id": "c",
-          "text": "イベントストリームはapplication/jsonでなければならない。"
+          "text": "接続切断時にはどの状況でも必ず再接続せず終了する。"
         },
         {
           "id": "d",
-          "text": "主にサーバーからクライアントへのテキストイベントを受け取り、クライアントからの任意送信には別の通信手段を使う。"
+          "text": "イベントストリームはapplication/jsonでなければならない。"
         }
       ],
       "correct": [
-        "d"
+        "a"
       ],
       "rationales": {
-        "a": "EventSourceにはそのsendメソッドはありません。",
-        "b": "通常の接続断では仕様に基づく再接続があり、close等で終了する場合と区別します。",
-        "c": "SSEのメディアタイプはtext/event-streamです。",
-        "d": "EventSourceはサーバー送信イベントの受信APIで、WebSocketのsendのような送信メソッドはありません。"
+        "a": "EventSourceはサーバー送信イベントの受信APIで、WebSocketのsendのような送信メソッドはありません。",
+        "b": "MessageEvent.dataは文字列です。JSONとして送られている場合も必要に応じてJSON.parseします。",
+        "c": "通常の接続断では仕様に基づく再接続があり、close等で終了する場合と区別します。",
+        "d": "SSEのメディアタイプはtext/event-streamです。"
       }
     },
     {
@@ -1618,15 +1618,15 @@
         },
         {
           "id": "b",
-          "text": "getCurrentPosition()の成功コールバックをclearTimeout()に渡す。"
+          "text": "watchPosition()の返したIDをclearTimeout()へ渡す。"
         },
         {
           "id": "c",
-          "text": "navigator.geolocation = nullと代入する。"
+          "text": "getCurrentPosition()の成功コールバックをclearTimeout()に渡す。"
         },
         {
           "id": "d",
-          "text": "成功コールバックでaccuracyを0に設定する。"
+          "text": "watchPosition()を呼び直すと以前の監視は自動解除される。"
         }
       ],
       "correct": [
@@ -1634,9 +1634,9 @@
       ],
       "rationales": {
         "a": "監視開始時に得た識別子で該当監視を解除します。",
-        "b": "単発取得のコールバックをタイマー解除しても位置監視は止まりません。",
-        "c": "位置監視の解除はGeolocationの専用メソッドを用います。",
-        "d": "accuracyは計測精度の情報であり、監視の制御には使用しません。"
+        "b": "Geolocationの監視IDはタイマーIDとは別です。clearWatch()を利用します。",
+        "c": "単発取得のコールバックをタイマー解除しても位置監視は止まりません。",
+        "d": "watchPosition()は新しい監視を登録します。以前の監視を止めるにはそのIDをclearWatch()へ渡します。"
       }
     },
     {
@@ -1653,29 +1653,29 @@
       "options": [
         {
           "id": "a",
-          "text": "どの端末でも許可なしで同じ値が取得できる。"
-        },
-        {
-          "id": "b",
           "text": "alphaはZ軸周りの回転角を示し、端末や取得条件により値がnullのことがある。"
         },
         {
-          "id": "c",
+          "id": "b",
           "text": "alphaは常に地理的な北からの時計回り方位そのものである。"
         },
         {
-          "id": "d",
+          "id": "c",
           "text": "betaとgammaは常にメートル単位の座標である。"
+        },
+        {
+          "id": "d",
+          "text": "どの端末でも許可なしで同じ値が取得できる。"
         }
       ],
       "correct": [
-        "b"
+        "a"
       ],
       "rationales": {
-        "a": "センサーの有無、権限、ブラウザ実装等の制約があります。",
-        "b": "alphaは度単位の姿勢角で、利用できない測定値はnullになり得ます。",
-        "c": "相対姿勢か絶対姿勢か、端末の向きなどの前提が関係します。",
-        "d": "いずれも姿勢を示す角度です。"
+        "a": "alphaは度単位の姿勢角で、利用できない測定値はnullになり得ます。",
+        "b": "相対姿勢か絶対姿勢か、端末の向きなどの前提が関係します。",
+        "c": "いずれも姿勢を示す角度です。",
+        "d": "センサーの有無、権限、ブラウザ実装等の制約があります。"
       }
     },
     {
@@ -1692,30 +1692,30 @@
       "options": [
         {
           "id": "a",
-          "text": "メイン側の任意の関数オブジェクトをそのままpostMessage()で共有できる。"
+          "text": "メイン側とWorker側はpostMessage()等でデータを送受信できる。"
         },
         {
           "id": "b",
-          "text": "Worker内の変数とメイン側の同名変数は常に同一の束縛である。"
-        },
-        {
-          "id": "c",
           "text": "Worker内のグローバル環境には通常のWindowのdocumentがない。"
         },
         {
+          "id": "c",
+          "text": "メイン側の任意の関数オブジェクトをそのままpostMessage()で共有できる。"
+        },
+        {
           "id": "d",
-          "text": "メイン側とWorker側はpostMessage()等でデータを送受信できる。"
+          "text": "Worker内の変数とメイン側の同名変数は常に同一の束縛である。"
         }
       ],
       "correct": [
-        "c",
-        "d"
+        "a",
+        "b"
       ],
       "rationales": {
-        "a": "関数は構造化複製の対象ではなく、そのまま送ることはできません。",
-        "b": "実行環境が別であり、通常の変数束縛は共有されません。",
-        "c": "Workerはメイン文書と異なるグローバル環境で動作し、DOMを直接操作できません。",
-        "d": "メッセージ配送により別の実行環境間で情報をやり取りできます。"
+        "a": "メッセージ配送により別の実行環境間で情報をやり取りできます。",
+        "b": "Workerはメイン文書と異なるグローバル環境で動作し、DOMを直接操作できません。",
+        "c": "関数は構造化複製の対象ではなく、そのまま送ることはできません。",
+        "d": "実行環境が別であり、通常の変数束縛は共有されません。"
       }
     },
     {
@@ -1732,7 +1732,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Unixエポックからの秒数を必ず返す。"
+          "text": "Unixエポックからのミリ秒数を返す点でDate.now()と同じである。"
         },
         {
           "id": "b",
@@ -1740,21 +1740,21 @@
         },
         {
           "id": "c",
-          "text": "すべての異なる文書のperformance.now()を基準の調整なしに比較できる。"
+          "text": "time originを基準とする単調な時刻をミリ秒単位で返す。精度が制限される場合もある。"
         },
         {
           "id": "d",
-          "text": "time originを基準とする単調な時刻をミリ秒単位で返す。精度が制限される場合もある。"
+          "text": "すべての異なる文書のperformance.now()を基準の調整なしに比較できる。"
         }
       ],
       "correct": [
-        "d"
+        "c"
       ],
       "rationales": {
-        "a": "単位はミリ秒で、基準は実行環境のtime originです。",
+        "a": "単位はミリ秒ですが、performance.now()の基準は実行環境のtime originです。",
         "b": "単調時計に基づき、壁時計の調整とは区別されます。",
-        "c": "文書等によりtime originが異なるため、そのまま比較できるとは限りません。",
-        "d": "経過時間は2回の値の差から求められます。プライバシー保護等により分解能が調整されます。"
+        "c": "経過時間は2回の値の差から求められます。プライバシー保護等により分解能が調整されます。",
+        "d": "文書等によりtime originが異なるため、そのまま比較できるとは限りません。"
       }
     },
     {
@@ -1776,11 +1776,11 @@
         },
         {
           "id": "b",
-          "text": "UNCACHED"
+          "text": "DOWNLOADING"
         },
         {
           "id": "c",
-          "text": "DOWNLOADING"
+          "text": "UNCACHED"
         },
         {
           "id": "d",
@@ -1792,8 +1792,8 @@
       ],
       "rationales": {
         "a": "旧仕様では完全な新版が利用可能になり、swapCache等で切替可能となる段階です。現代ChromiumではAppCacheは削除済みです。",
-        "b": "キャッシュに関連付けられていない状態です。",
-        "c": "資源を取得している途中の状態であり、新版の取得完了後ではありません。",
+        "b": "資源を取得している途中の状態であり、新版の取得完了後ではありません。",
+        "c": "キャッシュに関連付けられていない状態です。",
         "d": "更新があるかを確認している段階です。"
       }
     },
@@ -1811,29 +1811,29 @@
       "options": [
         {
           "id": "a",
-          "text": "windowのonlineイベントとnavigator.onLine"
-        },
-        {
-          "id": "b",
-          "text": "documentのvisibilitychangeイベントとdocument.visibilityState"
-        },
-        {
-          "id": "c",
           "text": "windowのresizeイベントとwindow.outerWidth"
         },
         {
-          "id": "d",
+          "id": "b",
           "text": "documentのDOMContentLoadedイベントとdocument.readyState"
+        },
+        {
+          "id": "c",
+          "text": "windowのblurイベントとdocument.hasFocus()"
+        },
+        {
+          "id": "d",
+          "text": "documentのvisibilitychangeイベントとdocument.visibilityState"
         }
       ],
       "correct": [
-        "b"
+        "d"
       ],
       "rationales": {
-        "a": "ネットワーク接続状態の推定であり、タブの可視性とは無関係です。",
-        "b": "Page Visibilityは文書の可視状態の変化を通知し、現在の状態を取得できます。",
-        "c": "サイズの変更を観測しても文書の可視状態を直接知ることはできません。",
-        "d": "読み込み・解析状態と可視状態は異なります。"
+        "a": "サイズの変更を観測しても文書の可視状態を直接知ることはできません。",
+        "b": "読み込み・解析状態と可視状態は異なります。",
+        "c": "フォーカス喪失と文書が非表示になったことは同義ではありません。可視状態はPage Visibility APIで確認します。",
+        "d": "Page Visibilityは文書の可視状態の変化を通知し、現在の状態を取得できます。"
       }
     },
     {
@@ -1850,29 +1850,29 @@
       "options": [
         {
           "id": "a",
-          "text": "プリフライトの可否はJavaScriptがAccess-Control-Allow-Originを要求ヘッダーへ追加すれば決められる。"
+          "text": "同じ親ドメインなので同一オリジンである。"
         },
         {
           "id": "b",
-          "text": "HTTPSであれば全ての別オリジン応答がJavaScriptから読める。"
-        },
-        {
-          "id": "c",
           "text": "別オリジンであり、このヘッダーはCORS-safelistedではないため、許可がキャッシュされていなければプリフライトが必要となる。"
         },
         {
+          "id": "c",
+          "text": "プリフライトの可否はJavaScriptがAccess-Control-Allow-Originを要求ヘッダーへ追加すれば決められる。"
+        },
+        {
           "id": "d",
-          "text": "同じ親ドメインなので同一オリジンである。"
+          "text": "要求のメソッドがGETであれば、カスタムヘッダーの有無にかかわらずプリフライトは行われない。"
         }
       ],
       "correct": [
-        "c"
+        "b"
       ],
       "rationales": {
-        "a": "CORSの許可を示すAccess-Control-Allow-Originは応答ヘッダーです。",
-        "b": "TLSとCORSは異なる仕組みで、HTTPSだけで読み取り許可にはなりません。",
-        "c": "ホストが異なり、非セーフリストのリクエストヘッダーには事前許可が必要です。",
-        "d": "オリジンはスキーム、ホスト、ポートで比較し、サブドメインが異なれば別です。"
+        "a": "オリジンはスキーム、ホスト、ポートで比較し、サブドメインが異なれば別です。",
+        "b": "ホストが異なり、非セーフリストのリクエストヘッダーには事前許可が必要です。",
+        "c": "CORSの許可を示すAccess-Control-Allow-Originは応答ヘッダーです。",
+        "d": "GETでもCORS-safelistedでないヘッダーがあると、プリフライトの対象になります。"
       }
     },
     {
@@ -1894,7 +1894,7 @@
         },
         {
           "id": "b",
-          "text": "https:であればどの祖先iframeの条件も無関係に常に安全なコンテキストとなる。"
+          "text": "HTTPSで読み込んだ文書が信頼できないHTTPのscriptを読み込む場合、通常はMixed Contentとしてブロックされる。"
         },
         {
           "id": "c",
@@ -1902,18 +1902,18 @@
         },
         {
           "id": "d",
-          "text": "HTTPSで読み込んだ文書が信頼できないHTTPのscriptを読み込む場合、通常はMixed Contentとしてブロックされる。"
+          "text": "https:であればどの祖先iframeの条件も無関係に常に安全なコンテキストとなる。"
         }
       ],
       "correct": [
         "a",
-        "d"
+        "b"
       ],
       "rationales": {
         "a": "APIごとにSecure Context要件や別途権限の条件が定められます。",
-        "b": "埋め込み元の祖先の信頼条件も評価されます。",
+        "b": "アクティブなスクリプト資源は通常の自動アップグレード対象ではなく、ブロックの対象です。",
         "c": "localhostやループバックは潜在的に信頼できると扱われ得ます。",
-        "d": "アクティブなスクリプト資源は通常の自動アップグレード対象ではなく、ブロックの対象です。"
+        "d": "埋め込み元の祖先の信頼条件も評価されます。"
       }
     }
   ]
