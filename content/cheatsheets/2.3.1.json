@@ -1,0 +1,1349 @@
+{
+  "id": "CHEAT-2.3.1",
+  "kind": "cheatsheet",
+  "title": "Canvas 2D（パス・描画・画像）",
+  "status": "verified",
+  "scope": [
+    "2.3.1"
+  ],
+  "prerequisites": [
+    "DAY-19",
+    "DAY-20"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "canvas",
+      "title": "WHATWG HTML Standard — Canvas",
+      "url": "https://html.spec.whatwg.org/multipage/canvas.html",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "mdn",
+      "title": "MDN CanvasRenderingContext2D",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "svg",
+      "title": "W3C SVG 2",
+      "url": "https://www.w3.org/TR/SVG2/",
+      "checked": "2026-12-19"
+    }
+  ],
+  "sections": [
+    {
+      "id": "CHEAT-2.3.1-s1",
+      "title": "描画面とコンテキスト",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "各設問は通常のブラウザの独立したcanvas要素で、ctxは取得済みの2Dコンテキスト、初期状態は特記のない限り透過可能な既定設定とします。座標は左上を原点とし、右がxの正、下がyの正です。",
+          "scopeDetailIds": [
+            "2.3.1-context"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "canvas",
+            "mdn",
+            "svg"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.1-h01",
+          "prompt": "canvas.［　］('2d') は2D描画コンテキストを取得します。",
+          "answer": "getContext",
+          "reason": "対応しない場合などはnullが返るため確認します。",
+          "scopeDetailIds": [
+            "2.3.1-context"
+          ],
+          "sourceIds": [
+            "canvas",
+            "mdn",
+            "svg"
+          ],
+          "relatedIds": [
+            "DAY-19",
+            "REF-2.3.1"
+          ],
+          "labId": "LAB-19"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.1-h02",
+          "prompt": "HTMLCanvasElement.getContext('2d') の成功時の型は［　］です。",
+          "answer": "CanvasRenderingContext2D",
+          "reason": "Canvasの2D描画命令と状態を提供するインターフェースです。",
+          "scopeDetailIds": [
+            "2.3.1-context"
+          ],
+          "sourceIds": [
+            "canvas",
+            "mdn",
+            "svg"
+          ],
+          "relatedIds": [
+            "DAY-19",
+            "REF-2.3.1"
+          ],
+          "labId": "LAB-19"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.1-h03",
+          "prompt": "canvas.width=100、CSSのwidth:200pxの場合、描画面の幅は［　］画素です。",
+          "answer": "100",
+          "reason": "CSSのサイズは描画面を画面上にどう表示するかを指定します。",
+          "scopeDetailIds": [
+            "2.3.1-context"
+          ],
+          "sourceIds": [
+            "canvas",
+            "mdn",
+            "svg"
+          ],
+          "relatedIds": [
+            "DAY-19",
+            "REF-2.3.1"
+          ],
+          "labId": "LAB-19"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.1-h04",
+          "prompt": "Canvasの描画結果は通常［　］で保持され、SVGは図形を要素や属性として表現します。",
+          "answer": "ビットマップ",
+          "reason": "Canvasの描画命令で描いた矩形は個別のDOM要素にはなりません。",
+          "scopeDetailIds": [
+            "2.3.1-context"
+          ],
+          "sourceIds": [
+            "canvas",
+            "mdn",
+            "svg"
+          ],
+          "relatedIds": [
+            "DAY-19",
+            "REF-2.3.1"
+          ],
+          "labId": "LAB-19"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.1-h05",
+          "prompt": "Canvasで個別の描画図形をクリック判定するには、座標や形状に基づく判定を［　］で行います。",
+          "answer": "JavaScript",
+          "reason": "canvas要素へのイベント登録は可能ですが、各描画図形にDOMイベントが直接届くわけではありません。",
+          "scopeDetailIds": [
+            "2.3.1-context"
+          ],
+          "sourceIds": [
+            "canvas",
+            "mdn",
+            "svg"
+          ],
+          "relatedIds": [
+            "DAY-19",
+            "REF-2.3.1"
+          ],
+          "labId": "LAB-19"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.3.1-s2",
+      "title": "パスの構築と描画",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "パスは線や図形の経路を記述するデータで、描画済みの画素とは別です。各コード片は独立です。",
+          "scopeDetailIds": [
+            "2.3.1-paths"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "canvas",
+            "mdn"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.1-h06",
+          "prompt": "現在のデフォルトパスを空にするメソッドは［　］です。",
+          "answer": "beginPath()",
+          "reason": "既に描かれた画素は消えません。",
+          "scopeDetailIds": [
+            "2.3.1-paths"
+          ],
+          "sourceIds": [
+            "canvas",
+            "mdn"
+          ],
+          "relatedIds": [
+            "DAY-19",
+            "REF-2.3.1"
+          ],
+          "labId": "LAB-19"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.1-h07",
+          "prompt": "ctx.［　］(10,10) は新しいサブパスの開始点を設定します。",
+          "answer": "moveTo",
+          "reason": "この呼び出しだけでは線を描きません。",
+          "scopeDetailIds": [
+            "2.3.1-paths"
+          ],
+          "sourceIds": [
+            "canvas",
+            "mdn"
+          ],
+          "relatedIds": [
+            "DAY-19",
+            "REF-2.3.1"
+          ],
+          "labId": "LAB-19"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.1-h08",
+          "prompt": "現在点から(50,10)へ線分を追加するのはctx.［　］(50,10)です。",
+          "answer": "lineTo",
+          "reason": "現在のパスを構築し、画素の描画は後で行います。",
+          "scopeDetailIds": [
+            "2.3.1-paths"
+          ],
+          "sourceIds": [
+            "canvas",
+            "mdn"
+          ],
+          "relatedIds": [
+            "DAY-19",
+            "REF-2.3.1"
+          ],
+          "labId": "LAB-19"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.1-h09",
+          "prompt": "ctx.［　］() は現在のパスの輪郭を描きます。",
+          "answer": "stroke",
+          "reason": "strokeStyleやlineWidthなどが反映されます。",
+          "scopeDetailIds": [
+            "2.3.1-paths"
+          ],
+          "sourceIds": [
+            "canvas",
+            "mdn"
+          ],
+          "relatedIds": [
+            "DAY-19",
+            "REF-2.3.1"
+          ],
+          "labId": "LAB-19"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.1-h10",
+          "prompt": "ctx.［　］() は現在のパスの内側を塗ります。",
+          "answer": "fill",
+          "reason": "開いたサブパスも塗りの計算上は閉じますが、パス自体を変更しません。",
+          "scopeDetailIds": [
+            "2.3.1-paths"
+          ],
+          "sourceIds": [
+            "canvas",
+            "mdn"
+          ],
+          "relatedIds": [
+            "DAY-19",
+            "REF-2.3.1"
+          ],
+          "labId": "LAB-19"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.1-h11",
+          "prompt": "ctx.［　］(0,0,20,20) は矩形を現在のパスへ追加しますが、描画は行いません。",
+          "answer": "rect",
+          "reason": "fillRectとは異なります。",
+          "scopeDetailIds": [
+            "2.3.1-paths"
+          ],
+          "sourceIds": [
+            "canvas",
+            "mdn"
+          ],
+          "relatedIds": [
+            "DAY-19",
+            "REF-2.3.1"
+          ],
+          "labId": "LAB-19"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.1-h12",
+          "prompt": "ctx.beginPath(); ctx.rect(0,0,20,20); ctx.fillRect(50,50,10,10); の後でctx.isPointInPath(55,55)は［　］です。",
+          "answer": "false",
+          "reason": "fillRectはパスに追加されません。",
+          "scopeDetailIds": [
+            "2.3.1-paths"
+          ],
+          "sourceIds": [
+            "canvas",
+            "mdn"
+          ],
+          "relatedIds": [
+            "DAY-19",
+            "REF-2.3.1"
+          ],
+          "labId": "LAB-19"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.1-h13",
+          "prompt": "ctx.rect(0,0,20,20); ctx.beginPath(); の後でctx.isPointInPath(10,10)は［　］です。",
+          "answer": "false",
+          "reason": "beginPathは現在のパスを空にします。",
+          "scopeDetailIds": [
+            "2.3.1-paths"
+          ],
+          "sourceIds": [
+            "canvas",
+            "mdn"
+          ],
+          "relatedIds": [
+            "DAY-19",
+            "REF-2.3.1"
+          ],
+          "labId": "LAB-19"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.3.1-s3",
+      "title": "矩形の直接描画",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "次の矩形描画は通常の変換・クリッピング・合成の初期状態で行います。RGBAは赤・緑・青・アルファ（不透明度）の順です。",
+          "scopeDetailIds": [
+            "2.3.1-rectangles"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "canvas",
+            "mdn"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.1-h14",
+          "prompt": "ctx.［　］(x,y,w,h) は塗りつぶした矩形を直ちに描きます。",
+          "answer": "fillRect",
+          "reason": "現在のfillStyleを使います。",
+          "scopeDetailIds": [
+            "2.3.1-rectangles"
+          ],
+          "sourceIds": [
+            "canvas",
+            "mdn"
+          ],
+          "relatedIds": [
+            "DAY-19",
+            "REF-2.3.1"
+          ],
+          "labId": "LAB-19"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.1-h15",
+          "prompt": "ctx.［　］(x,y,w,h) は矩形の輪郭を直ちに描きます。",
+          "answer": "strokeRect",
+          "reason": "現在のstrokeStyleなどを使います。",
+          "scopeDetailIds": [
+            "2.3.1-rectangles"
+          ],
+          "sourceIds": [
+            "canvas",
+            "mdn"
+          ],
+          "relatedIds": [
+            "DAY-19",
+            "REF-2.3.1"
+          ],
+          "labId": "LAB-19"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.1-h16",
+          "prompt": "指定矩形内を消去するのはctx.［　］(x,y,w,h)です。",
+          "answer": "clearRect",
+          "reason": "既定の透過可能なコンテキストでは透明黒にします。現在の変換とクリッピングが反映されます。",
+          "scopeDetailIds": [
+            "2.3.1-rectangles"
+          ],
+          "sourceIds": [
+            "canvas",
+            "mdn"
+          ],
+          "relatedIds": [
+            "DAY-19",
+            "REF-2.3.1"
+          ],
+          "labId": "LAB-19"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.1-h17",
+          "prompt": "ctx.fillStyle='#ff0000'; ctx.fillRect(10,10,20,20); の後、(12,12)のRGBAをカンマ区切りで表すと［　］です。",
+          "answer": "255,0,0,255",
+          "reason": "赤の不透明な矩形の内部です。",
+          "scopeDetailIds": [
+            "2.3.1-rectangles"
+          ],
+          "sourceIds": [
+            "canvas",
+            "mdn"
+          ],
+          "relatedIds": [
+            "DAY-19",
+            "REF-2.3.1"
+          ],
+          "labId": "LAB-19"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.1-h18",
+          "prompt": "直前の矩形にctx.clearRect(15,15,5,5)を行った後、(16,16)のRGBAは［　］です。",
+          "answer": "0,0,0,0",
+          "reason": "白を描くのではなく透明にします。",
+          "scopeDetailIds": [
+            "2.3.1-rectangles"
+          ],
+          "sourceIds": [
+            "canvas",
+            "mdn"
+          ],
+          "relatedIds": [
+            "DAY-19",
+            "REF-2.3.1"
+          ],
+          "labId": "LAB-19"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.1-h19",
+          "prompt": "ctx.rect(0,0,20,20); ctx.clearRect(0,0,100,100); の後も矩形パスは［　］。",
+          "answer": "残る",
+          "reason": "画素の消去とパスの初期化は別の操作です。",
+          "scopeDetailIds": [
+            "2.3.1-rectangles"
+          ],
+          "sourceIds": [
+            "canvas",
+            "mdn"
+          ],
+          "relatedIds": [
+            "DAY-19",
+            "REF-2.3.1"
+          ],
+          "labId": "LAB-19"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.3.1-s4",
+      "title": "円弧と曲線",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "角度はラジアンで指定します。初期座標系では角度0は右方向、正角は時計回りです。",
+          "scopeDetailIds": [
+            "2.3.1-curves"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "canvas",
+            "mdn"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.1-h20",
+          "prompt": "ctx.［　］(40,40,20,0,2*Math.PI) は中心(40,40)、半径20の円周をパスに追加します。",
+          "answer": "arc",
+          "reason": "円弧の構築であり、strokeやfillで描画します。",
+          "scopeDetailIds": [
+            "2.3.1-curves"
+          ],
+          "sourceIds": [
+            "canvas",
+            "mdn"
+          ],
+          "relatedIds": [
+            "DAY-19",
+            "REF-2.3.1"
+          ],
+          "labId": "LAB-19"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.1-h21",
+          "prompt": "ctx.arc(0,0,10,0,Math.PI/2)の終点は［　］です（理論座標をx,yの順で記入）。",
+          "answer": "0,10",
+          "reason": "初期座標系で90度時計回りに進みます。",
+          "scopeDetailIds": [
+            "2.3.1-curves"
+          ],
+          "sourceIds": [
+            "canvas",
+            "mdn"
+          ],
+          "relatedIds": [
+            "DAY-19",
+            "REF-2.3.1"
+          ],
+          "labId": "LAB-19"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.1-h22",
+          "prompt": "arcの半径が負の場合に発生するDOMExceptionの名前は［　］です。",
+          "answer": "IndexSizeError",
+          "reason": "負の半径は認められません。",
+          "scopeDetailIds": [
+            "2.3.1-curves"
+          ],
+          "sourceIds": [
+            "canvas",
+            "mdn"
+          ],
+          "relatedIds": [
+            "DAY-19",
+            "REF-2.3.1"
+          ],
+          "labId": "LAB-19"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.1-h23",
+          "prompt": "ctx.［　］(x1,y1,x2,y2,r) は現在点・2点から作る折れ線に接する円弧を追加します。",
+          "answer": "arcTo",
+          "reason": "指定した角の点を必ず通るわけではありません。",
+          "scopeDetailIds": [
+            "2.3.1-curves"
+          ],
+          "sourceIds": [
+            "canvas",
+            "mdn"
+          ],
+          "relatedIds": [
+            "DAY-19",
+            "REF-2.3.1"
+          ],
+          "labId": "LAB-19"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.1-h24",
+          "prompt": "1個の制御点と終点を指定する2次ベジェ曲線のメソッドは［　］です。",
+          "answer": "quadraticCurveTo",
+          "reason": "制御点は曲線の形を決めます。",
+          "scopeDetailIds": [
+            "2.3.1-curves"
+          ],
+          "sourceIds": [
+            "canvas",
+            "mdn"
+          ],
+          "relatedIds": [
+            "DAY-19",
+            "REF-2.3.1"
+          ],
+          "labId": "LAB-19"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.1-h25",
+          "prompt": "2個の制御点と終点を指定する3次ベジェ曲線のメソッドは［　］です。",
+          "answer": "bezierCurveTo",
+          "reason": "一般に制御点を曲線が通過するわけではありません。",
+          "scopeDetailIds": [
+            "2.3.1-curves"
+          ],
+          "sourceIds": [
+            "canvas",
+            "mdn"
+          ],
+          "relatedIds": [
+            "DAY-19",
+            "REF-2.3.1"
+          ],
+          "labId": "LAB-19"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.3.1-s5",
+      "title": "文字描画",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "文字の測定と描画を分けます。フォントの違いで測定値は変わるため固定のピクセル幅は仮定しません。",
+          "scopeDetailIds": [
+            "2.3.1-text"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "canvas",
+            "mdn"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.1-h26",
+          "prompt": "ctx.［　］='20px sans-serif' は文字のフォントを設定します。",
+          "answer": "font",
+          "reason": "CSS fontの構文を使います。",
+          "scopeDetailIds": [
+            "2.3.1-text"
+          ],
+          "sourceIds": [
+            "canvas",
+            "mdn"
+          ],
+          "relatedIds": [
+            "DAY-19",
+            "REF-2.3.1"
+          ],
+          "labId": "LAB-19"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.1-h27",
+          "prompt": "ctx.［　］('Map').width は現在のフォント設定に基づく文字幅を返します。",
+          "answer": "measureText",
+          "reason": "TextMetricsを返し、widthはそのプロパティです。",
+          "scopeDetailIds": [
+            "2.3.1-text"
+          ],
+          "sourceIds": [
+            "canvas",
+            "mdn"
+          ],
+          "relatedIds": [
+            "DAY-19",
+            "REF-2.3.1"
+          ],
+          "labId": "LAB-19"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.1-h28",
+          "prompt": "ctx.［　］('Map',10,30) は文字の内部を塗って描きます。",
+          "answer": "fillText",
+          "reason": "fillStyleを使います。",
+          "scopeDetailIds": [
+            "2.3.1-text"
+          ],
+          "sourceIds": [
+            "canvas",
+            "mdn"
+          ],
+          "relatedIds": [
+            "DAY-19",
+            "REF-2.3.1"
+          ],
+          "labId": "LAB-19"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.1-h29",
+          "prompt": "ctx.［　］('Map',10,30) は文字の輪郭を描きます。",
+          "answer": "strokeText",
+          "reason": "strokeStyleなどを使います。",
+          "scopeDetailIds": [
+            "2.3.1-text"
+          ],
+          "sourceIds": [
+            "canvas",
+            "mdn"
+          ],
+          "relatedIds": [
+            "DAY-19",
+            "REF-2.3.1"
+          ],
+          "labId": "LAB-19"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.1-h30",
+          "prompt": "既定のtextBaselineで指定するyは文字の上端ではなく［　］の位置です。",
+          "answer": "基準線",
+          "reason": "既定値alphabeticの基準線を表します。",
+          "scopeDetailIds": [
+            "2.3.1-text"
+          ],
+          "sourceIds": [
+            "canvas",
+            "mdn"
+          ],
+          "relatedIds": [
+            "DAY-19",
+            "REF-2.3.1"
+          ],
+          "labId": "LAB-19"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.1-h31",
+          "prompt": "fillTextとstrokeTextは現在のデフォルトパスを［　］。",
+          "answer": "変更しない",
+          "reason": "パスを作る処理ではなく文字を直接描画します。",
+          "scopeDetailIds": [
+            "2.3.1-text"
+          ],
+          "sourceIds": [
+            "canvas",
+            "mdn"
+          ],
+          "relatedIds": [
+            "DAY-19",
+            "REF-2.3.1"
+          ],
+          "labId": "LAB-19"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.3.1-s6",
+      "title": "描画状態とクリッピング",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "描画状態は色、変換行列、クリッピング領域などの設定で、画素や現在のデフォルトパスとは別です。",
+          "scopeDetailIds": [
+            "2.3.1-state"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "canvas",
+            "mdn"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.1-h32",
+          "prompt": "現在の描画状態をスタックに保存するメソッドは［　］です。",
+          "answer": "save()",
+          "reason": "複数回保存すると後から保存した状態が先に戻ります。",
+          "scopeDetailIds": [
+            "2.3.1-state"
+          ],
+          "sourceIds": [
+            "canvas",
+            "mdn"
+          ],
+          "relatedIds": [
+            "DAY-20",
+            "REF-2.3.1"
+          ],
+          "labId": "LAB-20"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.1-h33",
+          "prompt": "最後に保存した状態に戻すメソッドは［　］です。",
+          "answer": "restore()",
+          "reason": "スタックが空なら何もしません。",
+          "scopeDetailIds": [
+            "2.3.1-state"
+          ],
+          "sourceIds": [
+            "canvas",
+            "mdn"
+          ],
+          "relatedIds": [
+            "DAY-20",
+            "REF-2.3.1"
+          ],
+          "labId": "LAB-20"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.1-h34",
+          "prompt": "save/restoreでは描画済みの画素を［　］。",
+          "answer": "戻さない",
+          "reason": "画像の履歴ではなく描画設定を保存します。",
+          "scopeDetailIds": [
+            "2.3.1-state"
+          ],
+          "sourceIds": [
+            "canvas",
+            "mdn"
+          ],
+          "relatedIds": [
+            "DAY-20",
+            "REF-2.3.1"
+          ],
+          "labId": "LAB-20"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.1-h35",
+          "prompt": "ctx.beginPath(); ctx.rect(0,0,20,20); ctx.［　］() は以後の通常の描画領域を制限します。",
+          "answer": "clip",
+          "reason": "クリッピング領域とパスの共通部分を新しい領域とします。",
+          "scopeDetailIds": [
+            "2.3.1-state"
+          ],
+          "sourceIds": [
+            "canvas",
+            "mdn"
+          ],
+          "relatedIds": [
+            "DAY-20",
+            "REF-2.3.1"
+          ],
+          "labId": "LAB-20"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.1-h36",
+          "prompt": "clip()の後にbeginPath()を呼んでもクリッピング領域は［　］。",
+          "answer": "戻らない",
+          "reason": "クリッピングはパスとは別の描画状態です。",
+          "scopeDetailIds": [
+            "2.3.1-state"
+          ],
+          "sourceIds": [
+            "canvas",
+            "mdn"
+          ],
+          "relatedIds": [
+            "DAY-20",
+            "REF-2.3.1"
+          ],
+          "labId": "LAB-20"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.1-h37",
+          "prompt": "ctx.save(); ctx.rect(0,0,20,20); ctx.clip(); ctx.restore(); の後では、クリッピング領域は保存時の状態に［　］。",
+          "answer": "戻る",
+          "reason": "制限の前に保存する必要があります。",
+          "scopeDetailIds": [
+            "2.3.1-state"
+          ],
+          "sourceIds": [
+            "canvas",
+            "mdn"
+          ],
+          "relatedIds": [
+            "DAY-20",
+            "REF-2.3.1"
+          ],
+          "labId": "LAB-20"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.1-h38",
+          "prompt": "save()/restore()の間にrect()で追加した現在のパスはrestore()後も［　］。",
+          "answer": "残る",
+          "reason": "現在のデフォルトパスは描画状態に含まれません。",
+          "scopeDetailIds": [
+            "2.3.1-state"
+          ],
+          "sourceIds": [
+            "canvas",
+            "mdn"
+          ],
+          "relatedIds": [
+            "DAY-20",
+            "REF-2.3.1"
+          ],
+          "labId": "LAB-20"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.3.1-s7",
+      "title": "座標変換と適用順",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "点(x,y)は変換行列Mにより描画面の座標へ移ります。以下の例では各操作列を単位行列から開始します。",
+          "scopeDetailIds": [
+            "2.3.1-transform"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "canvas",
+            "mdn"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.1-h39",
+          "prompt": "平行移動を現在の変換に合成するのはctx.［　］(20,10)です。",
+          "answer": "translate",
+          "reason": "xとyの移動量です。",
+          "scopeDetailIds": [
+            "2.3.1-transform"
+          ],
+          "sourceIds": [
+            "canvas",
+            "mdn"
+          ],
+          "relatedIds": [
+            "DAY-20",
+            "REF-2.3.1"
+          ],
+          "labId": "LAB-20"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.1-h40",
+          "prompt": "拡大・縮小を合成するのはctx.［　］(2,3)です。",
+          "answer": "scale",
+          "reason": "xを2倍、yを3倍する行列を合成します。",
+          "scopeDetailIds": [
+            "2.3.1-transform"
+          ],
+          "sourceIds": [
+            "canvas",
+            "mdn"
+          ],
+          "relatedIds": [
+            "DAY-20",
+            "REF-2.3.1"
+          ],
+          "labId": "LAB-20"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.1-h41",
+          "prompt": "回転を合成するのはctx.［　］(Math.PI/2)です。",
+          "answer": "rotate",
+          "reason": "角度はラジアンです。",
+          "scopeDetailIds": [
+            "2.3.1-transform"
+          ],
+          "sourceIds": [
+            "canvas",
+            "mdn"
+          ],
+          "relatedIds": [
+            "DAY-20",
+            "REF-2.3.1"
+          ],
+          "labId": "LAB-20"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.1-h42",
+          "prompt": "ctx.translate(20,10); ctx.scale(2,3); のとき(5,5)の変換先をx,yで表すと［　］です。",
+          "answer": "30,25",
+          "reason": "T×Sなので点には先に拡大、後に平行移動が作用します。",
+          "scopeDetailIds": [
+            "2.3.1-transform"
+          ],
+          "sourceIds": [
+            "canvas",
+            "mdn"
+          ],
+          "relatedIds": [
+            "DAY-20",
+            "REF-2.3.1"
+          ],
+          "labId": "LAB-20"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.1-h43",
+          "prompt": "ctx.scale(2,3); ctx.translate(20,10); のとき(5,5)の変換先は［　］です。",
+          "answer": "50,45",
+          "reason": "S×Tなので移動後に拡大します。",
+          "scopeDetailIds": [
+            "2.3.1-transform"
+          ],
+          "sourceIds": [
+            "canvas",
+            "mdn"
+          ],
+          "relatedIds": [
+            "DAY-20",
+            "REF-2.3.1"
+          ],
+          "labId": "LAB-20"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.1-h44",
+          "prompt": "現在の行列を直接置き換えるのはctx.［　］(1,0,0,1,0,0)です。",
+          "answer": "setTransform",
+          "reason": "この引数は単位行列を表します。",
+          "scopeDetailIds": [
+            "2.3.1-transform"
+          ],
+          "sourceIds": [
+            "canvas",
+            "mdn"
+          ],
+          "relatedIds": [
+            "DAY-20",
+            "REF-2.3.1"
+          ],
+          "labId": "LAB-20"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.1-h45",
+          "prompt": "変換を変更すると既に描いた画素は［　］。",
+          "answer": "移動しない",
+          "reason": "以後の描画に適用される設定です。",
+          "scopeDetailIds": [
+            "2.3.1-transform"
+          ],
+          "sourceIds": [
+            "canvas",
+            "mdn"
+          ],
+          "relatedIds": [
+            "DAY-20",
+            "REF-2.3.1"
+          ],
+          "labId": "LAB-20"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.3.1-s8",
+      "title": "透明度と合成",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "sourceは新しく描く図形、destinationは既に描画された画素です。初期合成はsource-overです。",
+          "scopeDetailIds": [
+            "2.3.1-composite"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "canvas",
+            "mdn"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.1-h46",
+          "prompt": "新しい描画の不透明度へ掛ける係数はctx.［　］です。",
+          "answer": "globalAlpha",
+          "reason": "0から1の範囲で指定します。",
+          "scopeDetailIds": [
+            "2.3.1-composite"
+          ],
+          "sourceIds": [
+            "canvas",
+            "mdn"
+          ],
+          "relatedIds": [
+            "DAY-20",
+            "REF-2.3.1"
+          ],
+          "labId": "LAB-20"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.1-h47",
+          "prompt": "globalAlphaの既定値は［　］です。",
+          "answer": "1",
+          "reason": "追加の透明化を行いません。",
+          "scopeDetailIds": [
+            "2.3.1-composite"
+          ],
+          "sourceIds": [
+            "canvas",
+            "mdn"
+          ],
+          "relatedIds": [
+            "DAY-20",
+            "REF-2.3.1"
+          ],
+          "labId": "LAB-20"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.1-h48",
+          "prompt": "globalAlpha=0.5 の直後に globalAlpha=2 と代入した場合、値は［　］のままです。",
+          "answer": "0.5",
+          "reason": "範囲外の代入は無視されます。",
+          "scopeDetailIds": [
+            "2.3.1-composite"
+          ],
+          "sourceIds": [
+            "canvas",
+            "mdn"
+          ],
+          "relatedIds": [
+            "DAY-20",
+            "REF-2.3.1"
+          ],
+          "labId": "LAB-20"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.1-h49",
+          "prompt": "新旧の画素の合成方法を指定するプロパティはctx.［　］です。",
+          "answer": "globalCompositeOperation",
+          "reason": "合成演算子またはブレンドモードを指定します。",
+          "scopeDetailIds": [
+            "2.3.1-composite"
+          ],
+          "sourceIds": [
+            "canvas",
+            "mdn"
+          ],
+          "relatedIds": [
+            "DAY-20",
+            "REF-2.3.1"
+          ],
+          "labId": "LAB-20"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.1-h50",
+          "prompt": "新しい図形を既存の上に重ねる既定値は［　］です。",
+          "answer": "source-over",
+          "reason": "半透明のsourceではdestinationも透けます。",
+          "scopeDetailIds": [
+            "2.3.1-composite"
+          ],
+          "sourceIds": [
+            "canvas",
+            "mdn"
+          ],
+          "relatedIds": [
+            "DAY-20",
+            "REF-2.3.1"
+          ],
+          "labId": "LAB-20"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.1-h51",
+          "prompt": "globalAlpha=1、globalCompositeOperation='destination-out' で不透明な矩形を重ねると、その重複部分の既存画素は［　］になります。",
+          "answer": "透明",
+          "reason": "sourceの不透明度に応じてdestinationを消します。",
+          "scopeDetailIds": [
+            "2.3.1-composite"
+          ],
+          "sourceIds": [
+            "canvas",
+            "mdn"
+          ],
+          "relatedIds": [
+            "DAY-20",
+            "REF-2.3.1"
+          ],
+          "labId": "LAB-20"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.3.1-s9",
+      "title": "画像とピクセルデータ",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "drawImageは描画命令です。ImageDataは画素配列を扱うオブジェクトです。既定の8ビット形式ではRGBAの4要素が1画素です。",
+          "scopeDetailIds": [
+            "2.3.1-pixels"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "canvas",
+            "mdn"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.1-h52",
+          "prompt": "別のCanvasや読み込み済みの画像を描くメソッドは［　］です。",
+          "answer": "drawImage()",
+          "reason": "画像ソースと描画先を指定します。",
+          "scopeDetailIds": [
+            "2.3.1-pixels"
+          ],
+          "sourceIds": [
+            "canvas",
+            "mdn"
+          ],
+          "relatedIds": [
+            "DAY-20",
+            "REF-2.3.1"
+          ],
+          "labId": "LAB-20"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.1-h53",
+          "prompt": "drawImage(image,dx,dy,dw,dh) のdwとdhは［　］矩形の幅・高さです。",
+          "answer": "描画先",
+          "reason": "画像全体を指定した描画先に拡大・縮小します。",
+          "scopeDetailIds": [
+            "2.3.1-pixels"
+          ],
+          "sourceIds": [
+            "canvas",
+            "mdn"
+          ],
+          "relatedIds": [
+            "DAY-20",
+            "REF-2.3.1"
+          ],
+          "labId": "LAB-20"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.1-h54",
+          "prompt": "drawImage(image,sx,sy,sw,sh,dx,dy,dw,dh) のsx,sy,sw,shは［　］の矩形を指定します。",
+          "answer": "画像元",
+          "reason": "元画像の切り出す範囲を表します。",
+          "scopeDetailIds": [
+            "2.3.1-pixels"
+          ],
+          "sourceIds": [
+            "canvas",
+            "mdn"
+          ],
+          "relatedIds": [
+            "DAY-20",
+            "REF-2.3.1"
+          ],
+          "labId": "LAB-20"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.1-h55",
+          "prompt": "新しい透明な画素データを作るメソッドはctx.［　］(w,h)です。",
+          "answer": "createImageData",
+          "reason": "ImageDataを生成するだけでCanvasには描画しません。",
+          "scopeDetailIds": [
+            "2.3.1-pixels"
+          ],
+          "sourceIds": [
+            "canvas",
+            "mdn"
+          ],
+          "relatedIds": [
+            "DAY-20",
+            "REF-2.3.1"
+          ],
+          "labId": "LAB-20"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.1-h56",
+          "prompt": "ctx.createImageData(2,1).data.length は［　］です。",
+          "answer": "8",
+          "reason": "2画素×RGBA4成分です。",
+          "scopeDetailIds": [
+            "2.3.1-pixels"
+          ],
+          "sourceIds": [
+            "canvas",
+            "mdn"
+          ],
+          "relatedIds": [
+            "DAY-20",
+            "REF-2.3.1"
+          ],
+          "labId": "LAB-20"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.1-h57",
+          "prompt": "既定のImageData.dataの型は［　］です。",
+          "answer": "Uint8ClampedArray",
+          "reason": "8ビット形式で0〜255にクランプされます。",
+          "scopeDetailIds": [
+            "2.3.1-pixels"
+          ],
+          "sourceIds": [
+            "canvas",
+            "mdn"
+          ],
+          "relatedIds": [
+            "DAY-20",
+            "REF-2.3.1"
+          ],
+          "labId": "LAB-20"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.1-h58",
+          "prompt": "幅10のImageDataで(x,y)=(2,3)のR成分の配列添字は［　］です。",
+          "answer": "128",
+          "reason": "4*(3*10+2)で算出します。",
+          "scopeDetailIds": [
+            "2.3.1-pixels"
+          ],
+          "sourceIds": [
+            "canvas",
+            "mdn"
+          ],
+          "relatedIds": [
+            "DAY-20",
+            "REF-2.3.1"
+          ],
+          "labId": "LAB-20"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.1-h59",
+          "prompt": "ImageDataをビットマップへ直接書き込むメソッドはctx.［　］(data,x,y)です。",
+          "answer": "putImageData",
+          "reason": "現在の変換、合成、globalAlpha、クリッピングに左右されません。",
+          "scopeDetailIds": [
+            "2.3.1-pixels"
+          ],
+          "sourceIds": [
+            "canvas",
+            "mdn"
+          ],
+          "relatedIds": [
+            "DAY-20",
+            "REF-2.3.1"
+          ],
+          "labId": "LAB-20"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.1-h60",
+          "prompt": "画像の描画によってorigin-cleanでなくなったCanvasからgetImageDataすると［　］が発生します。",
+          "answer": "SecurityError",
+          "reason": "CORS許可のない別オリジン画像等の画素読取りを防ぎます。",
+          "scopeDetailIds": [
+            "2.3.1-pixels"
+          ],
+          "sourceIds": [
+            "canvas",
+            "mdn"
+          ],
+          "relatedIds": [
+            "DAY-20",
+            "REF-2.3.1"
+          ],
+          "labId": "LAB-20"
+        }
+      ]
+    }
+  ]
+}
