@@ -106,7 +106,7 @@
           "id": "CHEAT-2.2.1-h01",
           "prompt": "HTML解析と遅延実行されるスクリプトの処理完了後、画像などの完了を待たずにDocumentで発火するイベントは［　］です。",
           "answer": "DOMContentLoaded",
-          "reason": "通常のdeferやmoduleスクリプトの処理を待ちますが、画像やasyncスクリプトの完了を直接待つイベントではありません。",
+          "reason": "通常のdeferやmoduleスクリプトの実行開始までの処理を待ちますが、画像やasyncスクリプトの完了を直接待つイベントではありません。非同期の継続処理（await以降など）の完了は保証されません。",
           "scopeDetailIds": [
             "2.2.1-load-order"
           ],
@@ -673,7 +673,7 @@
           "id": "CHEAT-2.2.1-h28",
           "prompt": "onformchangeとonforminputは旧Web Forms 2.0の提案であり、現行標準のinput/changeの代替として使用［　］。",
           "answer": "しない",
-          "reason": "公式試験の旧用語として覚え、現行ブラウザでの動作は保証しません。",
+          "reason": "2005年の提案では、一般のフォームコントロールのchangeを契機に各コントロールとフォームへformchangeを、inputを契機にforminputを通知することで依存関係を扱いました。現行標準のイベントとしては利用せず、試験の旧用語として区別します。",
           "scopeDetailIds": [
             "2.2.1-form"
           ],
