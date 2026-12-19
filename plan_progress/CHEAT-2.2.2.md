@@ -1,6 +1,8 @@
 # CHEAT-2.2.2 DOM
 
-状態: 未着手
+状態: 作業中
+担当: ChatGPT
+着手: 2026-12-19 20:39:42 JST
 成果物: `content/cheatsheets/2.2.2.json`
 依存: INFRA-SCHEMA, INFRA-SCOPE
 対象: 2.2.2
