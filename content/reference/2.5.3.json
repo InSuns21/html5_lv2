@@ -39,6 +39,12 @@
       "title": "MDN — FileReader",
       "url": "https://developer.mozilla.org/en-US/docs/Web/API/FileReader",
       "checked": "2026-12-19"
+    },
+    {
+      "id": "html-dnd",
+      "title": "WHATWG HTML — The DataTransfer interface",
+      "url": "https://html.spec.whatwg.org/multipage/dnd.html#the-datatransfer-interface",
+      "checked": "2026-12-19"
     }
   ],
   "sections": [
@@ -111,7 +117,8 @@
           "summary": "ドラッグ＆ドロップ等で提供されたファイル一覧です。",
           "aliases": [],
           "constraints": [
-            "dropイベントなどデータへのアクセスが許可される間に参照します。"
+            "dropイベントなどデータへのアクセスが許可される間に参照します。",
+            "dropイベント等で取得したFileListを使用します。"
           ],
           "relatedIds": [
             "DAY-25",
@@ -123,7 +130,7 @@
           "sourceIds": [
             "official-v25",
             "file-spec",
-            "html-input"
+            "html-dnd"
           ],
           "syntax": "event.dataTransfer.files",
           "syntaxLanguage": "javascript",
@@ -401,7 +408,7 @@
           "syntaxLanguage": "javascript",
           "value": {
             "type": "DOMString",
-            "description": "小文字化された型。未知の場合は空文字。",
+            "description": "小文字化された型。不明な場合や、指定文字列にASCIIの許容範囲外の文字を含む場合は空文字。",
             "readOnly": true
           },
           "example": {
@@ -436,14 +443,14 @@
           "parameters": [
             {
               "name": "start",
-              "type": "long long",
+              "type": "[Clamp] long long",
               "description": "開始バイト位置。負値は末尾から。",
               "required": false,
               "defaultValue": "0"
             },
             {
               "name": "end",
-              "type": "long long",
+              "type": "[Clamp] long long",
               "description": "終端（含まない）。",
               "required": false,
               "defaultValue": "blob.size"
@@ -569,7 +576,7 @@
           "syntax": "file.name",
           "syntaxLanguage": "javascript",
           "value": {
-            "type": "USVString",
+            "type": "DOMString",
             "description": "通常はパスを含まない名前。",
             "readOnly": true
           },
@@ -637,7 +644,7 @@
           "syntaxLanguage": "javascript",
           "parameters": [],
           "returns": {
-            "type": "Promise<string>",
+            "type": "Promise<USVString>",
             "description": "UTF-8で復号した文字列を解決値にします。"
           },
           "exceptions": [],
