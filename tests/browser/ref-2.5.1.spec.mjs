@@ -1,8 +1,9 @@
 import {test,expect} from '@playwright/test';
 import {readFileSync} from 'node:fs';
-import {expected} from '../fixtures/day-23.mjs';
+import {examples,expected} from '../fixtures/day-23.mjs';
 const doc=JSON.parse(readFileSync(new URL('../../content/reference/2.5.1.json',import.meta.url),'utf8'));
-const examples=doc.sections.flatMap(s=>s.blocks.filter(b=>b.type==='code').map(b=>b.code));
+const items=doc.sections.flatMap(s=>s.items);
+const byId=id=>items.find(i=>i.id==='REF-2.5.1-'+id);
 import {startFixtures} from '../../fixtures/server.mjs';
 let f;
 test.beforeAll(async()=>{f=await startFixtures({portA:0,portB:0});});
@@ -10,17 +11,22 @@ test.afterAll(async()=>{await f?.close();});
 test('REF-2.5.1 visible code and real storage on isolated fixture origin',async({page,context})=>{
  await page.goto('/#ref-2.5.1');
  await expect(page.getByRole('heading',{level:1})).toContainText('REF-2.5.1');
- await expect(page.locator('main pre code')).toHaveCount(examples.length);
+ const anchor=page.locator('[id="REF-2.5.1-set-item"]');
+ await page.goto('/#ref-2.5.1/REF-2.5.1-set-item');await expect(anchor.getByRole('heading',{level:3})).toBeFocused();
+ await expect(anchor.locator('pre code').last()).toHaveText(byId('set-item').example.code);
  const isolated=await context.newPage();await isolated.goto(f.originA);
  for(const [i,code] of examples.entries()){
-  expect(await page.locator('main pre code').nth(i).textContent()).toBe(code);
   const logs=await isolated.evaluate(code=>{const logs=[];new Function('console',code)({log:v=>logs.push(String(v))});return logs;},code);
   expect(logs,'REF-2.5.1 example '+(i+1)).toEqual(expected[i]);
  }
+ for(const [id,expected] of [['set-item',['7']],['get-item',['null']],['remove-item',['null']],['string-conversion',['string']],['json',['3']],['missing',['true','true']],['key',['null']],['clear',['0']]]){
+  const logs=await isolated.evaluate(code=>{const logs=[];new Function('console',code)({log:v=>logs.push(String(v))});return logs;},byId(id).example.code);
+  expect(logs,id).toEqual(expected);
+ }
  await isolated.close();
- for(const width of [360,1280]){await page.setViewportSize({width,height:900});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();}
+ for(const colorScheme of ['light','dark']){await page.emulateMedia({colorScheme});for(const width of [360,1280]){await page.setViewportSize({width,height:900});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();}}
  await page.goto('/#ref-2.5.1/REF-2.5.1-s5');await expect(page.getByRole('heading',{name:'storageイベントで他文書の変更を受け取る',exact:true})).toBeFocused();
- await page.goto('http://127.0.0.1:4174/html5_lv2/#ref-2.5.1');await expect(page.locator('main pre code')).toHaveCount(examples.length);
+ await page.goto('http://127.0.0.1:4174/html5_lv2/#ref-2.5.1/REF-2.5.1-storage-event');await expect(page.locator('[id="REF-2.5.1-storage-event"]').getByRole('heading',{level:3})).toBeFocused();
 });
 test('REF-2.5.1 actual shared storage, events and origin boundaries',async({context})=>{
  const a=await context.newPage(),b=await context.newPage(),other=await context.newPage();

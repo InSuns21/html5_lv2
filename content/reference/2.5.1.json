@@ -27,85 +27,196 @@
       "title": "MDN — Web Storage API",
       "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API",
       "checked": "2026-12-19"
+    },
+    {
+      "id": "storage",
+      "title": "MDN — Storage",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Storage",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "storage-event",
+      "title": "MDN — Window: storage event",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/storage_event",
+      "checked": "2026-12-19"
     }
   ],
   "sections": [
     {
       "id": "REF-2.5.1-s1",
       "title": "保存範囲と寿命を選ぶ",
-      "blocks": [
+      "items": [
         {
-          "type": "paragraph",
-          "text": "Web Storageはブラウザに文字列のキーと値を保存する仕組みです。localStorageとsessionStorageはいずれもStorageインターフェースを使用しますが、保存領域を共有する範囲と寿命が異なります。読み書きは同期的に行われるため、大量データの保存にはIndexedDBも検討します。",
+          "id": "REF-2.5.1-web-storage",
+          "kind": "concept",
+          "name": "Web Storage",
+          "summary": "ブラウザのキー・値型の文字列保存機構です。",
+          "aliases": [],
+          "constraints": [
+            "同期APIなので大量データではメインスレッドを阻害し得ます。IndexedDBなどの非同期APIも検討します。Cookieと違い値はHTTPリクエストへ自動添付されません。"
+          ],
+          "relatedIds": [
+            "DAY-23",
+            "LAB-23",
+            "REF-2.5.1-local-storage",
+            "REF-2.5.1-session-storage",
+            "REF-2.5.1-storage"
+          ],
+          "sourceIds": [
+            "html",
+            "mdn",
+            "official-v25"
+          ],
           "scopeDetailIds": [
             "2.5.1-lifetime",
             "2.5.1-crud"
-          ],
-          "sourceIds": [
-            "official-v25",
-            "html",
-            "mdn"
           ]
         },
         {
-          "type": "table",
-          "headers": [
-            "比較",
-            "localStorage",
-            "sessionStorage"
+          "id": "REF-2.5.1-local-storage",
+          "kind": "property",
+          "name": "Window.localStorage",
+          "summary": "通常オリジン単位で共有する永続的な保存領域を取得します。",
+          "aliases": [
+            "window.localStorage"
           ],
-          "rows": [
-            [
-              "領域",
-              "通常はオリジン（origin）単位",
-              "オリジンと最上位閲覧コンテキスト（タブ等）単位"
-            ],
-            [
-              "再読み込み",
-              "通常維持",
-              "通常維持"
-            ],
-            [
-              "タブを閉じる",
-              "通常は維持",
-              "原則終了"
-            ],
-            [
-              "例",
-              "表示設定",
-              "タブ内の入力途中データ"
-            ]
+          "constraints": [
+            "再読み込み・タブ終了後も通常維持されますが、利用者による消去やプライバシー設定などがあるため永続性は保証されません。"
           ],
-          "scopeDetailIds": [
-            "2.5.1-lifetime",
-            "2.5.1-security"
-          ],
-          "sourceIds": [
-            "html"
-          ]
-        },
-        {
-          "type": "diagram",
-          "text": "オリジン A、タブ1 ─┬─ localStorage A ─┬─ オリジン A、タブ2\n  sessionStorage A1 ┘                   └ sessionStorage A2\nオリジン B → 別の領域",
-          "alt": "同じオリジンの別タブは通常localStorageを共有しますが、sessionStorageはタブごとに分かれます。",
-          "scopeDetailIds": [
-            "2.5.1-lifetime",
-            "2.5.1-security"
-          ],
-          "sourceIds": [
-            "html"
-          ]
-        },
-        {
-          "type": "paragraph",
-          "text": "オリジンは原則としてスキーム・ホスト・ポートの組です。同じホストでもポートが異なれば別オリジンです。openerを持つ新しいタブではsessionStorageの初期コピーが作られる場合がありますが、その後の変更は別々です。プライバシー設定による分割や消去があり、永続性の絶対保証はありません。Cookieと異なり、保存値はHTTP要求に自動送信されません。",
-          "scopeDetailIds": [
-            "2.5.1-lifetime",
-            "2.5.1-security"
+          "relatedIds": [
+            "DAY-23",
+            "LAB-23",
+            "REF-2.5.1-session-storage",
+            "REF-2.5.1-storage",
+            "REF-2.5.1-origin"
           ],
           "sourceIds": [
             "html",
-            "mdn"
+            "mdn",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.5.1-lifetime",
+            "2.5.1-security"
+          ],
+          "syntax": "window.localStorage",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "Storage",
+            "description": "同一オリジンの別タブで通常共有されるStorage。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "console.log(window.localStorage.length);",
+            "context": "Windowのclassic script。専用ローカル実験オリジンだけで実行します。教材本体・実データには実行しません。",
+            "labId": "LAB-23"
+          },
+          "exceptions": [
+            {
+              "name": "SecurityError",
+              "condition": "不透明なオリジン、保存を許可しない利用者設定・方針などにより領域を取得できない場合。"
+            }
+          ]
+        },
+        {
+          "id": "REF-2.5.1-session-storage",
+          "kind": "property",
+          "name": "Window.sessionStorage",
+          "summary": "オリジンと最上位閲覧コンテキスト単位の保存領域を取得します。",
+          "aliases": [
+            "window.sessionStorage"
+          ],
+          "constraints": [
+            "再読み込みでは通常維持され、タブ終了で原則終了します。openerを持つ新規タブには初期コピーが作られることがありますが以後の変更は独立します。"
+          ],
+          "relatedIds": [
+            "DAY-23",
+            "LAB-23",
+            "REF-2.5.1-local-storage",
+            "REF-2.5.1-storage",
+            "REF-2.5.1-origin"
+          ],
+          "sourceIds": [
+            "html",
+            "mdn",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.5.1-lifetime",
+            "2.5.1-security"
+          ],
+          "syntax": "window.sessionStorage",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "Storage",
+            "description": "そのページセッション内のStorage。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "console.log(window.sessionStorage.length);",
+            "context": "Windowのclassic script。専用ローカル実験オリジンだけで実行します。教材本体・実データには実行しません。",
+            "labId": "LAB-23"
+          },
+          "exceptions": [
+            {
+              "name": "SecurityError",
+              "condition": "不透明なオリジン、保存を許可しない利用者設定・方針などにより領域を取得できない場合。"
+            }
+          ]
+        },
+        {
+          "id": "REF-2.5.1-storage",
+          "kind": "interface",
+          "name": "Storage",
+          "summary": "文字列のキーと値を管理するインターフェースです。",
+          "aliases": [],
+          "constraints": [
+            "localStorageとsessionStorageで共通の操作を提供します。"
+          ],
+          "relatedIds": [
+            "DAY-23",
+            "LAB-23",
+            "REF-2.5.1-length",
+            "REF-2.5.1-key",
+            "REF-2.5.1-set-item",
+            "REF-2.5.1-get-item",
+            "REF-2.5.1-remove-item",
+            "REF-2.5.1-clear"
+          ],
+          "sourceIds": [
+            "html",
+            "mdn",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.5.1-crud"
+          ]
+        },
+        {
+          "id": "REF-2.5.1-origin",
+          "kind": "concept",
+          "name": "origin（オリジン）",
+          "summary": "通常スキーム、ホスト、ポートの組で保存領域を区別します。",
+          "aliases": [],
+          "constraints": [
+            "同じホストでもポートやスキームが違えば通常別オリジンです。プライバシー保護による領域の分割もあり得ます。"
+          ],
+          "relatedIds": [
+            "DAY-23",
+            "LAB-23",
+            "REF-2.5.1-local-storage",
+            "REF-2.5.1-session-storage"
+          ],
+          "sourceIds": [
+            "html",
+            "mdn",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.5.1-lifetime",
+            "2.5.1-security"
           ]
         }
       ]
@@ -113,271 +224,685 @@
     {
       "id": "REF-2.5.1-s2",
       "title": "Storageの操作と戻り値",
-      "blocks": [
+      "items": [
         {
-          "type": "table",
-          "headers": [
-            "API",
-            "動作",
-            "戻り値"
+          "id": "REF-2.5.1-set-item",
+          "kind": "method",
+          "name": "Storage.setItem()",
+          "summary": "指定キーを追加・更新します。",
+          "aliases": [
+            "setItem()"
           ],
-          "rows": [
-            [
-              "length",
-              "項目数",
-              "数値"
-            ],
-            [
-              "key(index)",
-              "指定位置のキー",
-              "文字列、存在しなければnull"
-            ],
-            [
-              "setItem(key,value)",
-              "追加または更新",
-              "undefined"
-            ],
-            [
-              "getItem(key)",
-              "値を取得",
-              "文字列、未登録ならnull"
-            ],
-            [
-              "removeItem(key)",
-              "指定キーを削除",
-              "undefined"
-            ],
-            [
-              "clear()",
-              "当該保存領域の全項目を削除",
-              "undefined"
-            ]
+          "constraints": [
+            "同じキーの更新では項目数が増えません。同じ値への更新では変更通知が発生しません。"
+          ],
+          "relatedIds": [
+            "DAY-23",
+            "LAB-23",
+            "REF-2.5.1-get-item",
+            "REF-2.5.1-remove-item",
+            "REF-2.5.1-string-conversion",
+            "REF-2.5.1-quota"
+          ],
+          "sourceIds": [
+            "html",
+            "mdn",
+            "official-v25"
           ],
           "scopeDetailIds": [
             "2.5.1-crud"
           ],
-          "sourceIds": [
-            "html"
-          ]
+          "syntax": "storage.setItem(key, value)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "key",
+              "type": "DOMString",
+              "required": true,
+              "description": "保存キー。"
+            },
+            {
+              "name": "value",
+              "type": "DOMString",
+              "required": true,
+              "description": "保存する文字列。数値なども文字列へ変換されます。"
+            }
+          ],
+          "returns": {
+            "type": "undefined",
+            "description": "値を返しません。"
+          },
+          "exceptions": [
+            {
+              "name": "QuotaExceededError",
+              "condition": "容量制限や保存の禁止などにより書き込めない場合。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "sessionStorage.setItem('ref251:count', 7);\nconsole.log(sessionStorage.getItem('ref251:count'));\nsessionStorage.removeItem('ref251:count');",
+            "context": "Windowのclassic script。専用ローカル実験オリジンだけで実行します。教材本体・実データには実行しません。",
+            "labId": "LAB-23"
+          }
         },
         {
-          "type": "paragraph",
-          "text": "キーと値は文字列化されます。同じキーへのsetItemは更新であり、項目を増やしません。存在しないキーをremoveItemしてもエラーにはなりません。専用の実験オリジンで実行します。",
+          "id": "REF-2.5.1-get-item",
+          "kind": "method",
+          "name": "Storage.getItem()",
+          "summary": "指定キーの保存値を取得します。",
+          "aliases": [
+            "getItem()"
+          ],
+          "constraints": [
+            "未登録と空文字を区別するにはnullとの厳密比較を使います。"
+          ],
+          "relatedIds": [
+            "DAY-23",
+            "LAB-23",
+            "REF-2.5.1-set-item",
+            "REF-2.5.1-missing"
+          ],
+          "sourceIds": [
+            "html",
+            "mdn",
+            "official-v25"
+          ],
           "scopeDetailIds": [
             "2.5.1-crud"
           ],
-          "sourceIds": [
-            "html"
-          ]
+          "syntax": "storage.getItem(key)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "key",
+              "type": "DOMString",
+              "required": true,
+              "description": "読み出すキー。"
+            }
+          ],
+          "returns": {
+            "type": "DOMString | null",
+            "description": "保存済みなら文字列、存在しなければnull。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "sessionStorage.removeItem('ref251:missing');\nconsole.log(sessionStorage.getItem('ref251:missing'));",
+            "context": "Windowのclassic script。専用ローカル実験オリジンだけで実行します。教材本体・実データには実行しません。",
+            "labId": "LAB-23"
+          }
         },
         {
-          "type": "code",
-          "language": "js",
-          "code": "\"use strict\";\nconst s = localStorage;\nconst k = \"day23:count\";\ns.removeItem(k);\ntry {\n  console.log(s.getItem(k));\n  s.setItem(k, 7);\n  console.log(typeof s.getItem(k));\n  console.log(s.getItem(k));\n  s.setItem(k, 8);\n  console.log(s.getItem(k));\n  s.removeItem(k);\n  console.log(s.getItem(k));\n} finally { s.removeItem(k); }",
-          "context": "専用のローカル実験オリジンで実行します。同名の実験キーを初期化します。",
-          "labId": "LAB-23",
+          "id": "REF-2.5.1-remove-item",
+          "kind": "method",
+          "name": "Storage.removeItem()",
+          "summary": "指定キーだけを削除します。",
+          "aliases": [
+            "removeItem()"
+          ],
+          "constraints": [
+            "存在しないキーは何も変更せず、変更通知もありません。"
+          ],
+          "relatedIds": [
+            "DAY-23",
+            "LAB-23",
+            "REF-2.5.1-clear",
+            "REF-2.5.1-storage-event"
+          ],
           "sourceIds": [
-            "html"
+            "html",
+            "mdn",
+            "official-v25"
           ],
           "scopeDetailIds": [
             "2.5.1-crud"
-          ]
-        },
-        {
-          "type": "paragraph",
-          "text": "出力はnull、string、7、8、nullです。数値として渡した7も文字列として読み出されます。",
-          "scopeDetailIds": [
-            "2.5.1-crud"
           ],
-          "sourceIds": [
-            "html"
-          ]
+          "syntax": "storage.removeItem(key)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "key",
+              "type": "DOMString",
+              "required": true,
+              "description": "削除対象のキー。"
+            }
+          ],
+          "returns": {
+            "type": "undefined",
+            "description": "値を返しません。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "sessionStorage.setItem('ref251:remove','A');\nsessionStorage.removeItem('ref251:remove');\nconsole.log(sessionStorage.getItem('ref251:remove'));",
+            "context": "Windowのclassic script。専用ローカル実験オリジンだけで実行します。教材本体・実データには実行しません。",
+            "labId": "LAB-23"
+          }
         }
       ]
     },
     {
       "id": "REF-2.5.1-s3",
       "title": "型変換・JSON・未登録の違い",
-      "blocks": [
+      "items": [
         {
-          "type": "code",
-          "language": "js",
-          "code": "\"use strict\";\nconst s = sessionStorage;\nconst k = \"day23:profile\";\ntry {\n  s.setItem(k, {name:\"A\"});\n  console.log(s.getItem(k));\n  s.setItem(k, JSON.stringify({name:\"A\", score:3}));\n  const value = JSON.parse(s.getItem(k));\n  console.log(value.name + \":\" + value.score);\n} finally { s.removeItem(k); }",
-          "context": "専用のローカル実験オリジンで実行します。オブジェクトを直接渡した場合とJSON化した場合を比較します。",
-          "labId": "LAB-23",
+          "id": "REF-2.5.1-string-conversion",
+          "kind": "concept",
+          "name": "文字列変換",
+          "summary": "Storageのキーと値はDOMStringとして扱われます。",
+          "aliases": [
+            "DOMString"
+          ],
+          "constraints": [
+            "数値7は文字列の7、nullは文字列のnull、通常のオブジェクトは[object Object]になり構造は失われます。"
+          ],
+          "relatedIds": [
+            "DAY-23",
+            "LAB-23",
+            "REF-2.5.1-set-item",
+            "REF-2.5.1-get-item",
+            "REF-2.5.1-json",
+            "REF-2.5.1-missing"
+          ],
           "sourceIds": [
-            "html"
+            "html",
+            "mdn",
+            "official-v25"
           ],
           "scopeDetailIds": [
             "2.5.1-crud"
-          ]
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "sessionStorage.setItem('ref251:string', null);\nconsole.log(typeof sessionStorage.getItem('ref251:string'));\nsessionStorage.removeItem('ref251:string');",
+            "context": "Windowのclassic script。専用ローカル実験オリジンだけで実行します。教材本体・実データには実行しません。",
+            "labId": "LAB-23"
+          }
         },
         {
-          "type": "paragraph",
-          "text": "結果は[object Object]とA:3です。普通のオブジェクトをそのまま渡しても構造は保持されません。JSON.stringifyとJSON.parseで明示的に変換します。ただし循環参照などJSONに変換できない値もあります。取得した値の構文・型を検証してください。",
+          "id": "REF-2.5.1-json",
+          "kind": "concept",
+          "name": "JSONによる構造の保存",
+          "summary": "JSON.stringify()とJSON.parse()を使い、対応するデータを文字列化・復元します。",
+          "aliases": [
+            "JSON.stringify",
+            "JSON.parse"
+          ],
+          "constraints": [
+            "循環参照などJSONへ変換できない値があります。取得値の構文・型を検証し、解析失敗を処理してください。"
+          ],
+          "relatedIds": [
+            "DAY-23",
+            "LAB-23",
+            "REF-2.5.1-string-conversion",
+            "REF-2.5.1-get-item",
+            "REF-2.5.1-safe-data"
+          ],
+          "sourceIds": [
+            "html",
+            "mdn",
+            "official-v25"
+          ],
           "scopeDetailIds": [
             "2.5.1-crud",
             "2.5.1-security"
           ],
-          "sourceIds": [
-            "html"
-          ]
+          "example": {
+            "language": "javascript",
+            "code": "sessionStorage.setItem('ref251:json', JSON.stringify({score:3}));\nconsole.log(JSON.parse(sessionStorage.getItem('ref251:json')).score);\nsessionStorage.removeItem('ref251:json');",
+            "context": "Windowのclassic script。専用ローカル実験オリジンだけで実行します。教材本体・実データには実行しません。",
+            "labId": "LAB-23"
+          }
         },
         {
-          "type": "code",
-          "language": "js",
-          "code": "\"use strict\";\nconst s = localStorage;\nconst k = \"day23:null\";\ntry {\n  s.removeItem(k);\n  console.log(s.getItem(k) === null);\n  s.setItem(k, null);\n  console.log(s.getItem(k) === null);\n  console.log(s.getItem(k) === \"null\");\n  s.setItem(k, \"\");\n  console.log(s.getItem(k) === \"\");\n} finally { s.removeItem(k); }",
-          "context": "専用のローカル実験オリジンで実行します。未登録、文字列null、空文字を区別します。",
-          "labId": "LAB-23",
+          "id": "REF-2.5.1-missing",
+          "kind": "concept",
+          "name": "未登録・文字列null・空文字",
+          "summary": "未登録のnullと保存済みの文字列を区別します。",
+          "aliases": [],
+          "constraints": [
+            "真偽値への暗黙変換では空文字と未登録を区別できません。"
+          ],
+          "relatedIds": [
+            "DAY-23",
+            "LAB-23",
+            "REF-2.5.1-get-item",
+            "REF-2.5.1-set-item"
+          ],
           "sourceIds": [
-            "html"
+            "html",
+            "mdn",
+            "official-v25"
           ],
           "scopeDetailIds": [
             "2.5.1-crud"
-          ]
-        },
-        {
-          "type": "paragraph",
-          "text": "結果はtrue、false、true、trueです。未登録はnull、nullを保存した結果は文字列のnull、空文字は空文字です。真偽値への暗黙変換だけで欠損を判断すると区別できません。",
-          "scopeDetailIds": [
-            "2.5.1-crud"
           ],
-          "sourceIds": [
-            "html"
-          ]
+          "example": {
+            "language": "javascript",
+            "code": "sessionStorage.removeItem('ref251:null');\nconsole.log(sessionStorage.getItem('ref251:null') === null);\nsessionStorage.setItem('ref251:null', null);\nconsole.log(sessionStorage.getItem('ref251:null') === 'null');\nsessionStorage.removeItem('ref251:null');",
+            "context": "Windowのclassic script。専用ローカル実験オリジンだけで実行します。教材本体・実データには実行しません。",
+            "labId": "LAB-23"
+          }
         }
       ]
     },
     {
       "id": "REF-2.5.1-s4",
       "title": "列挙と削除の注意点",
-      "blocks": [
+      "items": [
         {
-          "type": "code",
-          "language": "js",
-          "code": "\"use strict\";\nconst s = sessionStorage;\n// 専用の空の実験領域だけで実行する\ns.clear();\ntry {\n  s.setItem(\"a\", \"1\");\n  s.setItem(\"b\", \"2\");\n  console.log(s.length);\n  const keys = Array.from({length:s.length}, (_,i)=>s.key(i));\n  console.log(keys.sort().join(\",\"));\n  console.log(s.key(s.length));\n  s.clear();\n  console.log(s.length);\n} finally { s.clear(); }",
-          "context": "専用のローカル実験オリジンで実行します。専用オリジンの新規タブのみ。clear()は全項目を削除します。",
-          "labId": "LAB-23",
+          "id": "REF-2.5.1-length",
+          "kind": "property",
+          "name": "Storage.length",
+          "summary": "保存項目数を取得します。",
+          "aliases": [
+            "storage.length"
+          ],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-23",
+            "LAB-23",
+            "REF-2.5.1-key",
+            "REF-2.5.1-set-item"
+          ],
           "sourceIds": [
-            "html"
+            "html",
+            "mdn",
+            "official-v25"
           ],
           "scopeDetailIds": [
             "2.5.1-crud"
-          ]
+          ],
+          "syntax": "storage.length",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "unsigned long",
+            "description": "現在の項目数。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "console.log(sessionStorage.length);",
+            "context": "Windowのclassic script。専用ローカル実験オリジンだけで実行します。教材本体・実データには実行しません。",
+            "labId": "LAB-23"
+          }
         },
         {
-          "type": "paragraph",
-          "text": "空の専用実験領域では2、a,b、null、0となります。key(index)の順序は実装依存であり、挿入順を前提にせず必要ならソートします。clear()は同じ領域にある他用途の項目も削除するため、共有環境では対象キーだけremoveItemする方が安全です。",
-          "scopeDetailIds": [
-            "2.5.1-crud",
-            "2.5.1-security"
+          "id": "REF-2.5.1-key",
+          "kind": "method",
+          "name": "Storage.key()",
+          "summary": "指定位置のキーを取得します。",
+          "aliases": [
+            "key()"
+          ],
+          "constraints": [
+            "キーの列挙順は実装に依存し、挿入順を前提にしません。必要なら取得後にソートします。"
+          ],
+          "relatedIds": [
+            "DAY-23",
+            "LAB-23",
+            "REF-2.5.1-length",
+            "REF-2.5.1-clear"
           ],
           "sourceIds": [
-            "html"
-          ]
+            "html",
+            "mdn",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.5.1-crud"
+          ],
+          "syntax": "storage.key(index)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "index",
+              "type": "unsigned long",
+              "required": true,
+              "description": "0始まりの位置。"
+            }
+          ],
+          "returns": {
+            "type": "DOMString | null",
+            "description": "キー文字列。範囲外ならnull。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "console.log(sessionStorage.key(sessionStorage.length));",
+            "context": "Windowのclassic script。専用ローカル実験オリジンだけで実行します。教材本体・実データには実行しません。",
+            "labId": "LAB-23"
+          }
+        },
+        {
+          "id": "REF-2.5.1-clear",
+          "kind": "method",
+          "name": "Storage.clear()",
+          "summary": "当該保存領域の全項目を削除します。",
+          "aliases": [
+            "clear()"
+          ],
+          "constraints": [
+            "接頭辞に関係なく全項目を削除します。共有・実データのある領域では実行せず、必要なキーのみremoveItem()してください。空領域では通知されません。"
+          ],
+          "relatedIds": [
+            "DAY-23",
+            "LAB-23",
+            "REF-2.5.1-remove-item",
+            "REF-2.5.1-storage-event"
+          ],
+          "sourceIds": [
+            "html",
+            "mdn",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.5.1-crud"
+          ],
+          "syntax": "storage.clear()",
+          "syntaxLanguage": "javascript",
+          "parameters": [],
+          "returns": {
+            "type": "undefined",
+            "description": "値を返しません。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "// 専用の空の実験領域のみ\nsessionStorage.setItem('ref251:clear','1');\nsessionStorage.clear();\nconsole.log(sessionStorage.length);",
+            "context": "Windowのclassic script。専用ローカル実験オリジンだけで実行します。教材本体・実データには実行しません。",
+            "labId": "LAB-23"
+          }
         }
       ]
     },
     {
       "id": "REF-2.5.1-s5",
       "title": "storageイベントで他文書の変更を受け取る",
-      "blocks": [
+      "items": [
         {
-          "type": "paragraph",
-          "text": "storageイベントは変更を行った文書自身ではなく、同じ保存領域を共有する他文書のWindowで発生します。localStorageは通常同一オリジンの別タブも対象です。sessionStorageは同一の最上位閲覧コンテキスト内で同じオリジンの文書（iframe等）が対象であり、独立した別タブとは共有されません。",
+          "id": "REF-2.5.1-storage-event",
+          "kind": "event",
+          "name": "Window.storage",
+          "summary": "同じ保存領域を共有する他文書に変更を通知します。",
+          "aliases": [
+            "storage",
+            "onstorage"
+          ],
+          "constraints": [
+            "変更元のWindowには発生しません。localStorageは通常同一オリジンの別タブ、sessionStorageは同一の最上位閲覧コンテキスト内の同一オリジン文書に通知されます。"
+          ],
+          "relatedIds": [
+            "DAY-23",
+            "LAB-23",
+            "REF-2.5.1-storage-event-interface",
+            "REF-2.5.1-event-key",
+            "REF-2.5.1-old-value",
+            "REF-2.5.1-new-value",
+            "REF-2.5.1-event-url",
+            "REF-2.5.1-storage-area",
+            "REF-2.5.1-no-op"
+          ],
+          "sourceIds": [
+            "html",
+            "mdn",
+            "official-v25"
+          ],
           "scopeDetailIds": [
             "2.5.1-events",
             "2.5.1-lifetime"
           ],
+          "syntax": "window.addEventListener('storage', handler)",
+          "syntaxLanguage": "javascript",
+          "event": {
+            "type": "StorageEvent",
+            "target": "Window",
+            "description": "共有領域の変更を別文書で非同期に受け取ります。"
+          },
+          "example": {
+            "language": "javascript",
+            "code": "window.addEventListener('storage', e => console.log(e.newValue));",
+            "context": "Windowのclassic script。専用ローカル実験オリジンだけで実行します。教材本体・実データには実行しません。 別の同一オリジンタブでlocalStorageを変更してください。",
+            "labId": "LAB-23"
+          }
+        },
+        {
+          "id": "REF-2.5.1-storage-event-interface",
+          "kind": "interface",
+          "name": "StorageEvent",
+          "summary": "変更前後の値と変更元を表すイベントです。",
+          "aliases": [],
+          "constraints": [
+            "通常の通知は変更が実際に発生した場合だけ送られます。"
+          ],
+          "relatedIds": [
+            "DAY-23",
+            "LAB-23",
+            "REF-2.5.1-storage-event",
+            "REF-2.5.1-event-key",
+            "REF-2.5.1-old-value",
+            "REF-2.5.1-new-value",
+            "REF-2.5.1-event-url",
+            "REF-2.5.1-storage-area"
+          ],
           "sourceIds": [
-            "html"
+            "html",
+            "mdn",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.5.1-events"
           ]
         },
         {
-          "type": "table",
-          "headers": [
-            "StorageEventプロパティ",
-            "意味"
+          "id": "REF-2.5.1-event-key",
+          "kind": "property",
+          "name": "StorageEvent.key",
+          "summary": "変更されたキーを取得します。",
+          "aliases": [
+            "event.key"
           ],
-          "rows": [
-            [
-              "key",
-              "変更されたキー。clear時はnull"
-            ],
-            [
-              "oldValue",
-              "変更前の値。新規追加時はnull"
-            ],
-            [
-              "newValue",
-              "変更後の値。削除時はnull"
-            ],
-            [
-              "url",
-              "変更を発生させた文書のURL"
-            ],
-            [
-              "storageArea",
-              "受信側の対応するStorageオブジェクト"
-            ]
+          "constraints": [],
+          "relatedIds": [
+            "DAY-23",
+            "LAB-23",
+            "REF-2.5.1-storage-event",
+            "REF-2.5.1-clear"
+          ],
+          "sourceIds": [
+            "html",
+            "mdn",
+            "official-v25"
           ],
           "scopeDetailIds": [
             "2.5.1-events"
           ],
-          "sourceIds": [
-            "html"
-          ]
+          "syntax": "event.key",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "DOMString | null",
+            "description": "clear()ではnull。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "window.addEventListener('storage', e => console.log(e.key));",
+            "context": "Windowのclassic script。専用ローカル実験オリジンだけで実行します。教材本体・実データには実行しません。",
+            "labId": "LAB-23"
+          }
         },
         {
-          "type": "table",
-          "headers": [
-            "操作",
-            "key",
-            "oldValue",
-            "newValue"
+          "id": "REF-2.5.1-old-value",
+          "kind": "property",
+          "name": "StorageEvent.oldValue",
+          "summary": "変更前の値を取得します。",
+          "aliases": [
+            "event.oldValue"
           ],
-          "rows": [
-            [
-              "新規 k=1",
-              "k",
-              "null",
-              "1"
-            ],
-            [
-              "kを2へ更新",
-              "k",
-              "1",
-              "2"
-            ],
-            [
-              "kを削除",
-              "k",
-              "2",
-              "null"
-            ],
-            [
-              "非空領域をclear",
-              "null",
-              "null",
-              "null"
-            ]
+          "constraints": [],
+          "relatedIds": [
+            "DAY-23",
+            "LAB-23",
+            "REF-2.5.1-new-value",
+            "REF-2.5.1-storage-event"
+          ],
+          "sourceIds": [
+            "html",
+            "mdn",
+            "official-v25"
           ],
           "scopeDetailIds": [
             "2.5.1-events"
           ],
-          "sourceIds": [
-            "html"
-          ]
+          "syntax": "event.oldValue",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "DOMString | null",
+            "description": "新規追加・clear()ではnull。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "window.addEventListener('storage', e => console.log(e.oldValue));",
+            "context": "Windowのclassic script。専用ローカル実験オリジンだけで実行します。教材本体・実データには実行しません。",
+            "labId": "LAB-23"
+          }
         },
         {
-          "type": "paragraph",
-          "text": "同じ文字列への再設定、存在しない項目の削除、空領域のclearでは変更が起こらないため通知もありません。通知を受けた文書では表示を更新し、無条件の再書込みを避けます。複数タブをまたぐ読取り・更新に排他制御があると仮定してはいけません。LAB-23で実際の配送とオリジンの境界を観察できます。",
-          "scopeDetailIds": [
-            "2.5.1-events",
-            "2.5.1-security"
+          "id": "REF-2.5.1-new-value",
+          "kind": "property",
+          "name": "StorageEvent.newValue",
+          "summary": "変更後の値を取得します。",
+          "aliases": [
+            "event.newValue"
+          ],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-23",
+            "LAB-23",
+            "REF-2.5.1-old-value",
+            "REF-2.5.1-storage-event"
           ],
           "sourceIds": [
-            "html"
+            "html",
+            "mdn",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.5.1-events"
+          ],
+          "syntax": "event.newValue",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "DOMString | null",
+            "description": "削除・clear()ではnull。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "window.addEventListener('storage', e => console.log(e.newValue));",
+            "context": "Windowのclassic script。専用ローカル実験オリジンだけで実行します。教材本体・実データには実行しません。",
+            "labId": "LAB-23"
+          }
+        },
+        {
+          "id": "REF-2.5.1-event-url",
+          "kind": "property",
+          "name": "StorageEvent.url",
+          "summary": "変更を発生させた文書のURLを取得します。",
+          "aliases": [
+            "event.url"
+          ],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-23",
+            "LAB-23",
+            "REF-2.5.1-storage-event"
+          ],
+          "sourceIds": [
+            "html",
+            "mdn",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.5.1-events"
+          ],
+          "syntax": "event.url",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "USVString",
+            "description": "変更元の文書URL。受信側のURLではありません。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "window.addEventListener('storage', e => console.log(e.url));",
+            "context": "Windowのclassic script。専用ローカル実験オリジンだけで実行します。教材本体・実データには実行しません。",
+            "labId": "LAB-23"
+          }
+        },
+        {
+          "id": "REF-2.5.1-storage-area",
+          "kind": "property",
+          "name": "StorageEvent.storageArea",
+          "summary": "変更に対応する保存領域を取得します。",
+          "aliases": [
+            "event.storageArea"
+          ],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-23",
+            "LAB-23",
+            "REF-2.5.1-storage-event",
+            "REF-2.5.1-local-storage",
+            "REF-2.5.1-session-storage"
+          ],
+          "sourceIds": [
+            "html",
+            "mdn",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.5.1-events"
+          ],
+          "syntax": "event.storageArea",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "Storage | null",
+            "description": "通常の変更通知では受信側の対応するStorage。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "window.addEventListener('storage', e => console.log(e.storageArea === localStorage));",
+            "context": "Windowのclassic script。専用ローカル実験オリジンだけで実行します。教材本体・実データには実行しません。",
+            "labId": "LAB-23"
+          }
+        },
+        {
+          "id": "REF-2.5.1-no-op",
+          "kind": "concept",
+          "name": "変更通知がない操作",
+          "summary": "実際に保存内容が変化しない操作では通知が発生しません。",
+          "aliases": [],
+          "constraints": [
+            "同じ文字列への再設定、未登録キー削除、空領域のclear()が該当します。clear()で変更があった場合、key・oldValue・newValueはすべてnullです。"
+          ],
+          "relatedIds": [
+            "DAY-23",
+            "LAB-23",
+            "REF-2.5.1-storage-event",
+            "REF-2.5.1-set-item",
+            "REF-2.5.1-remove-item",
+            "REF-2.5.1-clear"
+          ],
+          "sourceIds": [
+            "html",
+            "mdn",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.5.1-events"
           ]
         }
       ]
@@ -385,62 +910,91 @@
     {
       "id": "REF-2.5.1-s6",
       "title": "例外と機密情報の扱い",
-      "blocks": [
+      "items": [
         {
-          "type": "table",
-          "headers": [
-            "例外",
-            "発生し得る条件"
+          "id": "REF-2.5.1-security-error",
+          "kind": "concept",
+          "name": "SecurityError",
+          "summary": "保存領域を取得できない場合などのDOMExceptionです。",
+          "aliases": [],
+          "constraints": [
+            "取得そのものが例外になるため、取得から操作までをtry/catchで扱います。"
           ],
-          "rows": [
-            [
-              "SecurityError",
-              "不透明オリジンや保存禁止の方針などで領域を取得できない"
-            ],
-            [
-              "QuotaExceededError",
-              "quota超過などでsetItemが値を保存できない"
-            ]
+          "relatedIds": [
+            "DAY-23",
+            "LAB-23",
+            "REF-2.5.1-local-storage",
+            "REF-2.5.1-session-storage",
+            "REF-2.5.1-origin"
+          ],
+          "sourceIds": [
+            "html",
+            "mdn",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.5.1-security"
+          ]
+        },
+        {
+          "id": "REF-2.5.1-quota",
+          "kind": "concept",
+          "name": "QuotaExceededError（quota）",
+          "summary": "保存の容量制限などにより値を書き込めない場合のDOMExceptionです。",
+          "aliases": [],
+          "constraints": [
+            "容量や利用可否はブラウザ・設定・領域によって異なります。固定の容量を保証しません。"
+          ],
+          "relatedIds": [
+            "DAY-23",
+            "LAB-23",
+            "REF-2.5.1-set-item",
+            "REF-2.5.1-security-error"
+          ],
+          "sourceIds": [
+            "html",
+            "mdn",
+            "official-v25"
           ],
           "scopeDetailIds": [
             "2.5.1-security",
             "2.5.1-crud"
-          ],
-          "sourceIds": [
-            "html"
           ]
         },
         {
-          "type": "code",
-          "language": "js",
-          "code": "\"use strict\";\nconst k = \"day23:safe\";\ntry {\n  const s = localStorage;\n  s.setItem(k, \"dark\");\n  console.log(s.getItem(k));\n  s.removeItem(k);\n} catch (error) {\n  console.log(error.name);\n}",
-          "context": "専用のローカル実験オリジンで実行します。通常の保存が許可された専用オリジン。禁止設定では例外名が出ます。",
-          "labId": "LAB-23",
+          "id": "REF-2.5.1-safe-data",
+          "kind": "concept",
+          "name": "保存値の安全な扱い",
+          "summary": "同一オリジンで実行できるスクリプトから保存値へアクセスできる点に注意します。",
+          "aliases": [],
+          "constraints": [
+            "XSS対策が必要です。認証情報・機密データを安易に保存せず、保存文字列をinnerHTMLに直接挿入しません。複数タブでの読み取り・更新を排他制御された操作と仮定しません。通知を受けた文書で無条件に再書き込みしないでください。"
+          ],
+          "relatedIds": [
+            "DAY-23",
+            "LAB-23",
+            "REF-2.5.1-origin",
+            "REF-2.5.1-json",
+            "REF-2.5.1-storage-event"
+          ],
           "sourceIds": [
-            "html"
+            "html",
+            "mdn",
+            "official-v25"
           ],
           "scopeDetailIds": [
-            "2.5.1-security",
-            "2.5.1-crud"
-          ]
-        },
-        {
-          "type": "paragraph",
-          "text": "通常の専用実験領域ではdarkが表示されます。設定や容量によって例外が起こるため、取得と書込みを例外処理の対象にします。容量は環境依存で、保存は保証されません。同一オリジンで実行できるスクリプトは保存値を読めるため、XSS対策が必要です。認証情報や機密データを安易に保存せず、保存した文字列をHTMLとして直接挿入しないでください。",
-          "scopeDetailIds": [
-            "2.5.1-security",
-            "2.5.1-crud"
+            "2.5.1-security"
           ],
-          "sourceIds": [
-            "html"
-          ]
-        },
-        {
-          "type": "labLink",
-          "labId": "LAB-23",
-          "text": "実ブラウザの保存・共有・storageイベントを検証する"
+          "example": {
+            "language": "javascript",
+            "code": "try {\n  const s = sessionStorage;\n  s.setItem('ref251:safe','dark');\n  console.log(s.getItem('ref251:safe'));\n  s.removeItem('ref251:safe');\n} catch (e) { console.log(e.name); }",
+            "context": "Windowのclassic script。専用ローカル実験オリジンだけで実行します。教材本体・実データには実行しません。",
+            "labId": "LAB-23"
+          }
         }
       ]
     }
-  ]
+  ],
+  "referenceVersion": 2,
+  "summary": "Web Storageの保存範囲、Storageの操作、文字列変換、変更通知、例外と安全な利用条件をAPI単位で参照できます。"
 }
