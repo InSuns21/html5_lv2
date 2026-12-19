@@ -1,0 +1,591 @@
+{
+  "id": "CHEAT-2.6.3",
+  "kind": "cheatsheet",
+  "title": "Server-Sent Events（SSE）",
+  "status": "verified",
+  "scope": [
+    "2.6.3"
+  ],
+  "prerequisites": [
+    "DAY-29",
+    "REF-2.6.3"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "html",
+      "title": "WHATWG HTML — Server-sent events",
+      "url": "https://html.spec.whatwg.org/multipage/server-sent-events.html",
+      "checked": "2026-12-19"
+    }
+  ],
+  "sections": [
+    {
+      "title": "接続の方向と状態",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "SSEはHTTPの応答を継続して受け取る仕組みです。進捗や通知など、サーバーからの更新を受け取る用途に向きます。",
+          "scopeDetailIds": [
+            "2.6.3-connection"
+          ],
+          "sourceIds": [
+            "html"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.3-h01",
+          "prompt": "SSEの接続に用いるインターフェースは［　］です。",
+          "answer": "EventSource",
+          "reason": "new EventSource(url) で接続を開始します。",
+          "scopeDetailIds": [
+            "2.6.3-connection"
+          ],
+          "sourceIds": [
+            "html"
+          ],
+          "relatedIds": [
+            "DAY-29",
+            "REF-2.6.3"
+          ],
+          "labId": "LAB-29"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.3-h02",
+          "prompt": "イベントストリームでメッセージを送る方向は［　］です。",
+          "answer": "サーバーからクライアント",
+          "reason": "クライアントからのデータ送信は別のHTTP要求などで行います。",
+          "scopeDetailIds": [
+            "2.6.3-connection"
+          ],
+          "sourceIds": [
+            "html"
+          ],
+          "relatedIds": [
+            "DAY-29",
+            "REF-2.6.3"
+          ],
+          "labId": "LAB-29"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.3-h03",
+          "prompt": "接続状態を取得するプロパティは［　］です。",
+          "answer": "readyState",
+          "reason": "HTTPステータスではなく接続状態の数値を返します。",
+          "scopeDetailIds": [
+            "2.6.3-connection"
+          ],
+          "sourceIds": [
+            "html"
+          ],
+          "relatedIds": [
+            "DAY-29",
+            "REF-2.6.3"
+          ],
+          "labId": "LAB-29"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.3-h04",
+          "prompt": "CONNECTING の数値は［　］です。",
+          "answer": "0",
+          "reason": "初回接続中または再接続待ちです。",
+          "scopeDetailIds": [
+            "2.6.3-connection"
+          ],
+          "sourceIds": [
+            "html"
+          ],
+          "relatedIds": [
+            "DAY-29",
+            "REF-2.6.3"
+          ],
+          "labId": "LAB-29"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.3-h05",
+          "prompt": "OPEN の数値は［　］です。",
+          "answer": "1",
+          "reason": "ストリームへの接続が確立しています。",
+          "scopeDetailIds": [
+            "2.6.3-connection"
+          ],
+          "sourceIds": [
+            "html"
+          ],
+          "relatedIds": [
+            "DAY-29",
+            "REF-2.6.3"
+          ],
+          "labId": "LAB-29"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.3-h06",
+          "prompt": "CLOSED の数値は［　］です。",
+          "answer": "2",
+          "reason": "明示停止または回復不能な失敗です。WebSocketのCLOSEDは3なので混同に注意します。",
+          "scopeDetailIds": [
+            "2.6.3-connection"
+          ],
+          "sourceIds": [
+            "html"
+          ],
+          "relatedIds": [
+            "DAY-29",
+            "REF-2.6.3"
+          ],
+          "labId": "LAB-29"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.3-h07",
+          "prompt": "接続を明示的に停止し、再接続も止めるメソッドは［　］です。",
+          "answer": "close()",
+          "reason": "要求を中断してreadyStateをCLOSEDにします。",
+          "scopeDetailIds": [
+            "2.6.3-connection"
+          ],
+          "sourceIds": [
+            "html"
+          ],
+          "relatedIds": [
+            "DAY-29",
+            "REF-2.6.3"
+          ],
+          "labId": "LAB-29"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "方式",
+            "通信の特徴"
+          ],
+          "rows": [
+            [
+              "SSE",
+              "HTTPによるサーバーからの継続通知"
+            ],
+            [
+              "WebSocket",
+              "双方向メッセージ交換"
+            ],
+            [
+              "XHR / Fetch",
+              "要求に対応する応答の処理"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.6.3-connection"
+          ],
+          "sourceIds": [
+            "html"
+          ]
+        }
+      ],
+      "id": "CHEAT-2.6.3-s1"
+    },
+    {
+      "title": "イベントを受け取る",
+      "blocks": [
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.3-h08",
+          "prompt": "接続確立を受け取るイベントハンドラは［　］です。",
+          "answer": "onopen",
+          "reason": "再接続が成功した場合にもopenイベントが発生します。",
+          "scopeDetailIds": [
+            "2.6.3-connection"
+          ],
+          "sourceIds": [
+            "html"
+          ],
+          "relatedIds": [
+            "DAY-29",
+            "REF-2.6.3"
+          ],
+          "labId": "LAB-29"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.3-h09",
+          "prompt": "既定のmessageイベントを受け取るイベントハンドラは［　］です。",
+          "answer": "onmessage",
+          "reason": "eventフィールドで別名を指定したイベントは対応するリスナーで受け取ります。",
+          "scopeDetailIds": [
+            "2.6.3-connection"
+          ],
+          "sourceIds": [
+            "html"
+          ],
+          "relatedIds": [
+            "DAY-29",
+            "REF-2.6.3"
+          ],
+          "labId": "LAB-29"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.3-h10",
+          "prompt": "接続の失敗や再接続への移行を通知するイベントハンドラは［　］です。",
+          "answer": "onerror",
+          "reason": "errorが発生しても必ずCLOSEDになるとは限りません。",
+          "scopeDetailIds": [
+            "2.6.3-connection"
+          ],
+          "sourceIds": [
+            "html"
+          ],
+          "relatedIds": [
+            "DAY-29",
+            "REF-2.6.3"
+          ],
+          "labId": "LAB-29"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.3-h11",
+          "prompt": "MessageEventから受信した本文を取得するプロパティは［　］です。",
+          "answer": "data",
+          "reason": "文字列です。JSONを送った場合も自動でオブジェクトには変換されません。",
+          "scopeDetailIds": [
+            "2.6.3-connection"
+          ],
+          "sourceIds": [
+            "html"
+          ],
+          "relatedIds": [
+            "DAY-29",
+            "REF-2.6.3"
+          ],
+          "labId": "LAB-29"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.3-h12",
+          "prompt": "event: progress で指定されたイベントを登録するには source.addEventListener('［　］', handler) とします。",
+          "answer": "progress",
+          "reason": "イベント名はサーバーが指定した文字列と一致させます。",
+          "scopeDetailIds": [
+            "2.6.3-format"
+          ],
+          "sourceIds": [
+            "html"
+          ],
+          "relatedIds": [
+            "DAY-29",
+            "REF-2.6.3"
+          ],
+          "labId": "LAB-29"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.3-h13",
+          "prompt": "別オリジンで資格情報付きの接続を要求するオプション名は［　］です。",
+          "answer": "withCredentials",
+          "reason": "new EventSource(url, {withCredentials: true}) とし、サーバーのCORS許可も必要です。",
+          "scopeDetailIds": [
+            "2.6.3-connection"
+          ],
+          "sourceIds": [
+            "html"
+          ],
+          "relatedIds": [
+            "DAY-29",
+            "REF-2.6.3"
+          ],
+          "labId": "LAB-29"
+        }
+      ],
+      "id": "CHEAT-2.6.3-s2"
+    },
+    {
+      "title": "ストリームの書式",
+      "blocks": [
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.3-h14",
+          "prompt": "SSEの応答MIME型は［　］です。",
+          "answer": "text/event-stream",
+          "reason": "application/jsonを返すだけではSSE接続は確立しません。",
+          "scopeDetailIds": [
+            "2.6.3-format"
+          ],
+          "sourceIds": [
+            "html"
+          ],
+          "relatedIds": [
+            "DAY-29",
+            "REF-2.6.3"
+          ],
+          "labId": "LAB-29"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.3-h15",
+          "prompt": "イベントストリームの文字エンコーディングは［　］です。",
+          "answer": "UTF-8",
+          "reason": "別の文字エンコーディングは指定できません。",
+          "scopeDetailIds": [
+            "2.6.3-format"
+          ],
+          "sourceIds": [
+            "html"
+          ],
+          "relatedIds": [
+            "DAY-29",
+            "REF-2.6.3"
+          ],
+          "labId": "LAB-29"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.3-h16",
+          "prompt": "イベントの本文を指定するフィールド名は［　］です。",
+          "answer": "data",
+          "reason": "各data行の値を蓄積します。",
+          "scopeDetailIds": [
+            "2.6.3-format"
+          ],
+          "sourceIds": [
+            "html"
+          ],
+          "relatedIds": [
+            "DAY-29",
+            "REF-2.6.3"
+          ],
+          "labId": "LAB-29"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.3-h17",
+          "prompt": "イベントを区切るのは［　］です。",
+          "answer": "空行",
+          "reason": "応答の終端だけでは未完成のイベントは配送されません。",
+          "scopeDetailIds": [
+            "2.6.3-format"
+          ],
+          "sourceIds": [
+            "html"
+          ],
+          "relatedIds": [
+            "DAY-29",
+            "REF-2.6.3"
+          ],
+          "labId": "LAB-29"
+        },
+        {
+          "type": "paragraph",
+          "text": "次の例では各行の末尾に改行があり、最後に空行があります。data: 地図、data: 更新という2行が一つのイベントになります。",
+          "scopeDetailIds": [
+            "2.6.3-format"
+          ],
+          "sourceIds": [
+            "html"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.3-h18",
+          "prompt": "このときevent.dataに含まれる改行文字の個数は［　］です。",
+          "answer": "1",
+          "reason": "複数のdata行はLFで連結され、末尾に追加されたLFは一つ取り除かれます。",
+          "scopeDetailIds": [
+            "2.6.3-format"
+          ],
+          "sourceIds": [
+            "html"
+          ],
+          "relatedIds": [
+            "DAY-29",
+            "REF-2.6.3"
+          ],
+          "labId": "LAB-29"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.3-h19",
+          "prompt": "イベントの名前を指定するフィールド名は［　］です。",
+          "answer": "event",
+          "reason": "省略すると既定のmessageになります。",
+          "scopeDetailIds": [
+            "2.6.3-format"
+          ],
+          "sourceIds": [
+            "html"
+          ],
+          "relatedIds": [
+            "DAY-29",
+            "REF-2.6.3"
+          ],
+          "labId": "LAB-29"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.3-h20",
+          "prompt": "最後のイベントIDを設定するフィールド名は［　］です。",
+          "answer": "id",
+          "reason": "後続イベントにidがなければ以前の値を引き継ぎます。",
+          "scopeDetailIds": [
+            "2.6.3-format"
+          ],
+          "sourceIds": [
+            "html"
+          ],
+          "relatedIds": [
+            "DAY-29",
+            "REF-2.6.3"
+          ],
+          "labId": "LAB-29"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.3-h21",
+          "prompt": "コロンで始まる行は［　］として処理します。",
+          "answer": "コメント",
+          "reason": "イベントの本文には加えません。",
+          "scopeDetailIds": [
+            "2.6.3-format"
+          ],
+          "sourceIds": [
+            "html"
+          ],
+          "relatedIds": [
+            "DAY-29",
+            "REF-2.6.3"
+          ],
+          "labId": "LAB-29"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.3-h22",
+          "prompt": "空行がないまま接続が終了した未完成イベントは［　］。",
+          "answer": "配送されません",
+          "reason": "ストリーム終端はイベント境界の代わりになりません。",
+          "scopeDetailIds": [
+            "2.6.3-format"
+          ],
+          "sourceIds": [
+            "html"
+          ],
+          "relatedIds": [
+            "DAY-29",
+            "REF-2.6.3"
+          ],
+          "labId": "LAB-29"
+        }
+      ],
+      "id": "CHEAT-2.6.3-s3"
+    },
+    {
+      "title": "切断・再接続",
+      "blocks": [
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.3-h23",
+          "prompt": "回復可能な切断後に再接続待ちとなったときのreadyStateは［　］です。",
+          "answer": "0",
+          "reason": "CONNECTINGに戻ります。",
+          "scopeDetailIds": [
+            "2.6.3-format"
+          ],
+          "sourceIds": [
+            "html"
+          ],
+          "relatedIds": [
+            "DAY-29",
+            "REF-2.6.3"
+          ],
+          "labId": "LAB-29"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.3-h24",
+          "prompt": "再接続待ち時間の基準を指定するフィールド名は［　］です。",
+          "answer": "retry",
+          "reason": "ASCII数字のみの値がミリ秒単位で処理されます。実際の待ち時間は負荷等で変動します。",
+          "scopeDetailIds": [
+            "2.6.3-format"
+          ],
+          "sourceIds": [
+            "html"
+          ],
+          "relatedIds": [
+            "DAY-29",
+            "REF-2.6.3"
+          ],
+          "labId": "LAB-29"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.3-h25",
+          "prompt": "最後のIDが空でないとき再接続要求に付くヘッダーは［　］です。",
+          "answer": "Last-Event-ID",
+          "reason": "サーバーはこの値を用いて再開位置を決められますが、再送や重複防止は自動保証されません。",
+          "scopeDetailIds": [
+            "2.6.3-format"
+          ],
+          "sourceIds": [
+            "html"
+          ],
+          "relatedIds": [
+            "DAY-29",
+            "REF-2.6.3"
+          ],
+          "labId": "LAB-29"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.3-h26",
+          "prompt": "id: と値なしで指定すると最後のIDは［　］になります。",
+          "answer": "空文字列",
+          "reason": "以後、別のIDが設定されるまで再接続要求にLast-Event-IDは含まれません。",
+          "scopeDetailIds": [
+            "2.6.3-format"
+          ],
+          "sourceIds": [
+            "html"
+          ],
+          "relatedIds": [
+            "DAY-29",
+            "REF-2.6.3"
+          ],
+          "labId": "LAB-29"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.3-h27",
+          "prompt": "再接続の停止を指示するHTTPステータスは［　］です。",
+          "answer": "204",
+          "reason": "No Contentを受信すると接続を終了します。",
+          "scopeDetailIds": [
+            "2.6.3-format"
+          ],
+          "sourceIds": [
+            "html"
+          ],
+          "relatedIds": [
+            "DAY-29",
+            "REF-2.6.3"
+          ],
+          "labId": "LAB-29"
+        },
+        {
+          "type": "labLink",
+          "labId": "LAB-29",
+          "text": "ローカル実験で複数行データ、名前付きイベント、再接続と204停止を確認する"
+        }
+      ],
+      "id": "CHEAT-2.6.3-s4"
+    }
+  ]
+}
