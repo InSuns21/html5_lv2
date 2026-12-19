@@ -1,0 +1,671 @@
+{
+  "id": "CHEAT-2.2.6",
+  "kind": "cheatsheet",
+  "title": "テスト・デバッグ（Consoleとプロファイラ）",
+  "status": "verified",
+  "scope": [
+    "2.2.6"
+  ],
+  "prerequisites": [
+    "DAY-18",
+    "REF-2.2.6"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "console",
+      "title": "WHATWG Console Standard",
+      "url": "https://console.spec.whatwg.org/",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "mdn-profile",
+      "title": "MDN — console.profile()",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/console/profile_static",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "mdn-profile-end",
+      "title": "MDN — console.profileEnd()",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/console/profileEnd_static",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "devtools-break",
+      "title": "Chrome DevTools — Breakpoints",
+      "url": "https://developer.chrome.com/docs/devtools/javascript/breakpoints",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "devtools-perf",
+      "title": "Chrome DevTools — Performance",
+      "url": "https://developer.chrome.com/docs/devtools/performance/",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "devtools-console",
+      "title": "Chrome DevTools — Console API reference",
+      "url": "https://developer.chrome.com/docs/devtools/console/api",
+      "checked": "2026-12-18"
+    }
+  ],
+  "sections": [
+    {
+      "id": "CHEAT-2.2.6-s1",
+      "title": "出力の用途と重要度",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Console（console）は開発者向けの診断情報を扱います。HTML本文への表示とは区別します。まず用途に合うメソッドを選び、必要なログレベルを表示して処理の経過を追います。",
+          "scopeDetailIds": [
+            "2.2.6-console"
+          ],
+          "sourceIds": [
+            "console"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.6-h01",
+          "prompt": "通常の値・処理経過を出力する標準メソッドは［　］です。",
+          "answer": "console.log()",
+          "reason": "一般的なログレベルに対応します。",
+          "scopeDetailIds": [
+            "2.2.6-console"
+          ],
+          "sourceIds": [
+            "console"
+          ],
+          "relatedIds": [
+            "DAY-18",
+            "REF-2.2.6"
+          ],
+          "labId": "LAB-18"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.6-h02",
+          "prompt": "詳細なデバッグ情報を出力するメソッドは［　］です。",
+          "answer": "console.debug()",
+          "reason": "詳細ログのフィルター設定によって見えない場合があります。",
+          "scopeDetailIds": [
+            "2.2.6-console"
+          ],
+          "sourceIds": [
+            "console"
+          ],
+          "relatedIds": [
+            "DAY-18",
+            "REF-2.2.6"
+          ],
+          "labId": "LAB-18"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.6-h03",
+          "prompt": "一般的な情報レベルのメッセージを出力するメソッドは［　］です。",
+          "answer": "console.info()",
+          "reason": "情報レベルの出力です。表示の装飾は実装に依存します。",
+          "scopeDetailIds": [
+            "2.2.6-console"
+          ],
+          "sourceIds": [
+            "console"
+          ],
+          "relatedIds": [
+            "DAY-18",
+            "REF-2.2.6"
+          ],
+          "labId": "LAB-18"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.6-h04",
+          "prompt": "警告レベルのメッセージを出力するメソッドは［　］です。",
+          "answer": "console.warn()",
+          "reason": "例外を発生させる操作ではなく、警告として記録します。",
+          "scopeDetailIds": [
+            "2.2.6-console"
+          ],
+          "sourceIds": [
+            "console"
+          ],
+          "relatedIds": [
+            "DAY-18",
+            "REF-2.2.6"
+          ],
+          "labId": "LAB-18"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.6-h05",
+          "prompt": "エラーレベルのメッセージを出力するメソッドは［　］です。",
+          "answer": "console.error()",
+          "reason": "メッセージを記録する操作であり、throw文とは異なります。",
+          "scopeDetailIds": [
+            "2.2.6-console"
+          ],
+          "sourceIds": [
+            "console"
+          ],
+          "relatedIds": [
+            "DAY-18",
+            "REF-2.2.6"
+          ],
+          "labId": "LAB-18"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.6-h06",
+          "prompt": "独立したブラウザのclassic scriptで console.error('failed'); console.log('after'); を順に実行します。一般的なログとして次に呼ばれる値は［　］です。",
+          "answer": "after",
+          "reason": "error() はそれ自体で例外を投げる処理ではありません。",
+          "scopeDetailIds": [
+            "2.2.6-console"
+          ],
+          "sourceIds": [
+            "console"
+          ],
+          "relatedIds": [
+            "DAY-18",
+            "REF-2.2.6"
+          ],
+          "labId": "LAB-18"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.6-h07",
+          "prompt": "debugの出力が画面に見えない場合、呼び出しが行われなかったと断定できますか。［　］",
+          "answer": "いいえ",
+          "reason": "開発者ツールのフィルターなどにより出力が表示されない場合があります。",
+          "scopeDetailIds": [
+            "2.2.6-console"
+          ],
+          "sourceIds": [
+            "console"
+          ],
+          "relatedIds": [
+            "DAY-18",
+            "REF-2.2.6"
+          ],
+          "labId": "LAB-18"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.6-h08",
+          "prompt": "console.log('count', 3) の通常の戻り値は［　］です。",
+          "answer": "undefined",
+          "reason": "Console Standardのlogは値を返さない診断操作です。",
+          "scopeDetailIds": [
+            "2.2.6-console"
+          ],
+          "sourceIds": [
+            "console"
+          ],
+          "relatedIds": [
+            "DAY-18",
+            "REF-2.2.6"
+          ],
+          "labId": "LAB-18"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.6-h09",
+          "prompt": "consoleのログを出すだけでHTMLの本文が更新されますか。［　］",
+          "answer": "いいえ",
+          "reason": "Consoleへの診断出力とDOMの変更は別の操作です。",
+          "scopeDetailIds": [
+            "2.2.6-console"
+          ],
+          "sourceIds": [
+            "console"
+          ],
+          "relatedIds": [
+            "DAY-18",
+            "REF-2.2.6"
+          ],
+          "labId": "LAB-18"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.2.6-s2",
+      "title": "条件の診断と呼び出し経路",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "予想した条件が成立するか、どの関数を経由したか、どのDOM要素が選ばれたかを区別して調べます。以下のコードは独立したブラウザページで実行し、Consoleの診断を観測します。",
+          "scopeDetailIds": [
+            "2.2.6-console"
+          ],
+          "sourceIds": [
+            "console"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.6-h10",
+          "prompt": "条件が偽の場合に診断を出力するメソッドは［　］です。",
+          "answer": "console.assert()",
+          "reason": "第1引数を真偽値として評価し、偽なら後続のデータを診断に使います。",
+          "scopeDetailIds": [
+            "2.2.6-console"
+          ],
+          "sourceIds": [
+            "console"
+          ],
+          "relatedIds": [
+            "DAY-18",
+            "REF-2.2.6"
+          ],
+          "labId": "LAB-18"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.6-h11",
+          "prompt": "console.assert(3 > 2, 'A'); console.assert(3 < 2, 'B'); で失敗側のメッセージに含まれる文字は［　］です。",
+          "answer": "B",
+          "reason": "Aの条件は真、Bの条件は偽です。診断の表示書式は実装依存です。",
+          "scopeDetailIds": [
+            "2.2.6-console"
+          ],
+          "sourceIds": [
+            "console"
+          ],
+          "relatedIds": [
+            "DAY-18",
+            "REF-2.2.6"
+          ],
+          "labId": "LAB-18"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.6-h12",
+          "prompt": "console.assert(0, 'zero') の条件は真・偽のどちらとして扱われますか。［　］",
+          "answer": "偽",
+          "reason": "0を真偽値に変換するとfalseです。",
+          "scopeDetailIds": [
+            "2.2.6-console"
+          ],
+          "sourceIds": [
+            "console"
+          ],
+          "relatedIds": [
+            "DAY-18",
+            "REF-2.2.6"
+          ],
+          "labId": "LAB-18"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.6-h13",
+          "prompt": "console.assert(false, 'bad'); console.log('next'); の後続のlogは［　］。",
+          "answer": "実行される",
+          "reason": "Consoleのassertは通常の失敗診断であり、JavaScriptのthrowやテストライブラリのassertとは異なります。",
+          "scopeDetailIds": [
+            "2.2.6-console"
+          ],
+          "sourceIds": [
+            "console"
+          ],
+          "relatedIds": [
+            "DAY-18",
+            "REF-2.2.6"
+          ],
+          "labId": "LAB-18"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.6-h14",
+          "prompt": "現在の関数呼び出しスタックを調べる標準メソッドは［　］です。",
+          "answer": "console.trace()",
+          "reason": "どこから現在の処理が呼ばれたかを診断します。",
+          "scopeDetailIds": [
+            "2.2.6-console"
+          ],
+          "sourceIds": [
+            "console"
+          ],
+          "relatedIds": [
+            "DAY-18",
+            "REF-2.2.6"
+          ],
+          "labId": "LAB-18"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.6-h15",
+          "prompt": "function outer(){ inner(); } function inner(){ console.trace('path'); } outer(); のスタックでinnerを呼んだ関数は［　］です。",
+          "answer": "outer",
+          "reason": "実際の表示文字列・行番号は実行環境によって異なります。",
+          "scopeDetailIds": [
+            "2.2.6-console"
+          ],
+          "sourceIds": [
+            "console"
+          ],
+          "relatedIds": [
+            "DAY-18",
+            "REF-2.2.6"
+          ],
+          "labId": "LAB-18"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.6-h16",
+          "prompt": "DOM要素を可能ならツリー表現として出力するメソッドは［　］です。",
+          "answer": "console.dirxml()",
+          "reason": "DOMツリーに適した表現を試み、利用できなければ対象に適した形式で出力します。",
+          "scopeDetailIds": [
+            "2.2.6-console"
+          ],
+          "sourceIds": [
+            "console"
+          ],
+          "relatedIds": [
+            "DAY-18",
+            "REF-2.2.6"
+          ],
+          "labId": "LAB-18"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.6-h17",
+          "prompt": "dirxml() の表示形式はすべてのブラウザで完全に同じですか。［　］",
+          "answer": "いいえ",
+          "reason": "Consoleの実際の表示は実装に依存します。",
+          "scopeDetailIds": [
+            "2.2.6-console"
+          ],
+          "sourceIds": [
+            "console"
+          ],
+          "relatedIds": [
+            "DAY-18",
+            "REF-2.2.6"
+          ],
+          "labId": "LAB-18"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.2.6-s3",
+      "title": "停止して変数を調べる（補足）",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "ログだけで状態を特定できない場合は、開発者ツールで実行を停止して変数や呼び出し経路を確認します。これは公式列挙メソッドに加えた実務上の補足です。",
+          "scopeDetailIds": [
+            "2.2.6-console"
+          ],
+          "sourceIds": [
+            "devtools-break"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.6-h18",
+          "prompt": "実行を特定行で停止して変数を調べるための設定は［　］です。",
+          "answer": "ブレークポイント",
+          "reason": "デバッガを使うと、停止中のスコープやコールスタックを確認できます。",
+          "scopeDetailIds": [
+            "2.2.6-console"
+          ],
+          "sourceIds": [
+            "devtools-break"
+          ],
+          "relatedIds": [
+            "DAY-18",
+            "REF-2.2.6"
+          ],
+          "labId": "LAB-18"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.6-h19",
+          "prompt": "呼び出し先の関数の内部へ進むステップ操作は［　］です。",
+          "answer": "Step into",
+          "reason": "Step overは呼び出し内部に逐次入らず次の処理へ進みます。",
+          "scopeDetailIds": [
+            "2.2.6-console"
+          ],
+          "sourceIds": [
+            "devtools-break"
+          ],
+          "relatedIds": [
+            "DAY-18",
+            "REF-2.2.6"
+          ],
+          "labId": "LAB-18"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.6-h20",
+          "prompt": "現在の関数を抜けるまで進める操作は［　］です。",
+          "answer": "Step out",
+          "reason": "呼び出し元へ戻って処理の続きを調べます。",
+          "scopeDetailIds": [
+            "2.2.6-console"
+          ],
+          "sourceIds": [
+            "devtools-break"
+          ],
+          "relatedIds": [
+            "DAY-18",
+            "REF-2.2.6"
+          ],
+          "labId": "LAB-18"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.2.6-s4",
+      "title": "プロファイリングで時間を調べる",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "JavaScript profilerは実行中の関数や呼び出し構造・時間を観測する仕組みです。console.profile/profileEndは公式範囲に含まれますが、非標準であり実際の記録可否・表示方法は環境によって異なります。",
+          "scopeDetailIds": [
+            "2.2.6-profiling"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "mdn-profile",
+            "mdn-profile-end",
+            "devtools-perf"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.6-h21",
+          "prompt": "処理時間や関数の呼び出し構造から遅い部分を探す道具は［　］です。",
+          "answer": "JavaScript profiler",
+          "reason": "ログに値を出すだけでは時間の分布を特定できません。",
+          "scopeDetailIds": [
+            "2.2.6-profiling"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "devtools-perf"
+          ],
+          "relatedIds": [
+            "DAY-18",
+            "REF-2.2.6"
+          ],
+          "labId": "LAB-18"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.6-h22",
+          "prompt": "対応環境でプロファイル記録を開始するメソッドは［　］です。",
+          "answer": "console.profile()",
+          "reason": "任意のラベルで記録を識別できます。",
+          "scopeDetailIds": [
+            "2.2.6-profiling"
+          ],
+          "sourceIds": [
+            "mdn-profile"
+          ],
+          "relatedIds": [
+            "DAY-18",
+            "REF-2.2.6"
+          ],
+          "labId": "LAB-18"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.6-h23",
+          "prompt": "開始したプロファイル記録を終了するメソッドは［　］です。",
+          "answer": "console.profileEnd()",
+          "reason": "対応する記録を止めます。",
+          "scopeDetailIds": [
+            "2.2.6-profiling"
+          ],
+          "sourceIds": [
+            "mdn-profile-end"
+          ],
+          "relatedIds": [
+            "DAY-18",
+            "REF-2.2.6"
+          ],
+          "labId": "LAB-18"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.6-h24",
+          "prompt": "console.profile('work') に対応するラベル付きの終了呼び出しは［　］です。",
+          "answer": "console.profileEnd('work')",
+          "reason": "開始と終了で同じラベルを使います。",
+          "scopeDetailIds": [
+            "2.2.6-profiling"
+          ],
+          "sourceIds": [
+            "mdn-profile",
+            "mdn-profile-end"
+          ],
+          "relatedIds": [
+            "DAY-18",
+            "REF-2.2.6"
+          ],
+          "labId": "LAB-18"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.6-h25",
+          "prompt": "profile() と profileEnd() はWHATWG Console Standardに規定された標準メソッドですか。［　］",
+          "answer": "いいえ",
+          "reason": "どちらも非標準です。試験範囲に含まれることと標準化の有無は別です。",
+          "scopeDetailIds": [
+            "2.2.6-profiling"
+          ],
+          "sourceIds": [
+            "console",
+            "mdn-profile",
+            "mdn-profile-end"
+          ],
+          "relatedIds": [
+            "DAY-18",
+            "REF-2.2.6"
+          ],
+          "labId": "LAB-18"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.6-h26",
+          "prompt": "typeof console.profile === 'function' がtrueなら、実際のプロファイル記録が成功すると保証できますか。［　］",
+          "answer": "いいえ",
+          "reason": "関数の存在と、開発者ツールで実際に記録できることは別です。",
+          "scopeDetailIds": [
+            "2.2.6-profiling"
+          ],
+          "sourceIds": [
+            "mdn-profile",
+            "devtools-perf"
+          ],
+          "relatedIds": [
+            "DAY-18",
+            "REF-2.2.6"
+          ],
+          "labId": "LAB-18"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.6-h27",
+          "prompt": "対応する記録の終了を例外発生時にも呼ぶため、tryと組み合わせる節は［　］です。",
+          "answer": "finally",
+          "reason": "開始済み記録の終了処理を通常終了と例外終了の双方で行う設計にできます。",
+          "scopeDetailIds": [
+            "2.2.6-profiling"
+          ],
+          "sourceIds": [
+            "mdn-profile-end"
+          ],
+          "relatedIds": [
+            "DAY-18",
+            "REF-2.2.6"
+          ],
+          "labId": "LAB-18"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.6-h28",
+          "prompt": "処理区間の簡易計測を始める標準Consoleメソッドは［　］です。",
+          "answer": "console.time()",
+          "reason": "補足：同じラベルのtimeEnd()と組み合わせます。CPUプロファイルの代替ではありません。",
+          "scopeDetailIds": [
+            "2.2.6-profiling"
+          ],
+          "sourceIds": [
+            "console"
+          ],
+          "relatedIds": [
+            "DAY-18",
+            "REF-2.2.6"
+          ],
+          "labId": "LAB-18"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.6-h29",
+          "prompt": "console.time('work') に対応し経過時間を出力してタイマーを終了する標準メソッド呼び出しは［　］です。",
+          "answer": "console.timeEnd('work')",
+          "reason": "補足：計測時間の値・表示精度は実行環境に依存します。",
+          "scopeDetailIds": [
+            "2.2.6-profiling"
+          ],
+          "sourceIds": [
+            "console"
+          ],
+          "relatedIds": [
+            "DAY-18",
+            "REF-2.2.6"
+          ],
+          "labId": "LAB-18"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.6-h30",
+          "prompt": "同じコードのプロファイル結果の時間をすべての環境で固定値とみなせますか。［　］",
+          "answer": "いいえ",
+          "reason": "負荷、端末、実行条件によって計測値が変化します。比較時は条件をそろえます。",
+          "scopeDetailIds": [
+            "2.2.6-profiling"
+          ],
+          "sourceIds": [
+            "devtools-perf"
+          ],
+          "relatedIds": [
+            "DAY-18",
+            "REF-2.2.6"
+          ],
+          "labId": "LAB-18"
+        }
+      ]
+    }
+  ]
+}
