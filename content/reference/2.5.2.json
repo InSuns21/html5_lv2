@@ -33,79 +33,70 @@
     {
       "id": "REF-2.5.2-s1",
       "title": "Web StorageとIndexedDBを使い分ける",
-      "blocks": [
+      "items": [
         {
-          "type": "paragraph",
-          "text": "IndexedDB（Indexed Database API）はブラウザ内でキーと構造化された値を管理する非同期データベースです。設定文字列を少量保存するWeb Storageとは異なり、複数レコードの更新をまとめたりキーやインデックスで検索したりできます。SQLを実行するAPIではありません。",
-          "scopeDetailIds": [
-            "2.5.2-compare"
+          "id": "REF-2.5.2-indexeddb",
+          "kind": "concept",
+          "name": "IndexedDB",
+          "summary": "キーと構造化データを非同期で管理するブラウザ内データベースです。SQLではなくオブジェクトストアと要求で操作します。",
+          "aliases": [],
+          "constraints": [
+            "Web Storageは文字列の同期操作、IndexedDBは構造化クローン可能な値と非同期要求を扱います。",
+            "IndexedDBは複数操作をトランザクションでまとめられます。"
           ],
-          "sourceIds": [
-            "idb-spec"
-          ]
-        },
-        {
-          "type": "table",
-          "headers": [
-            "観点",
-            "Web Storage",
-            "IndexedDB"
-          ],
-          "rows": [
-            [
-              "値",
-              "文字列",
-              "構造化クローン可能な値（オブジェクト、配列、Blob等）"
-            ],
-            [
-              "処理",
-              "同期",
-              "非同期の要求とイベント"
-            ],
-            [
-              "データ構造",
-              "キーと文字列",
-              "DB内のオブジェクトストアとレコード"
-            ],
-            [
-              "複数更新",
-              "専用トランザクションなし",
-              "トランザクションでまとめる"
-            ],
-            [
-              "用途",
-              "表示設定など",
-              "検索可能なローカルデータなど"
-            ]
+          "relatedIds": [
+            "DAY-24",
+            "LAB-24"
           ],
           "scopeDetailIds": [
             "2.5.2-compare"
           ],
           "sourceIds": [
+            "official-v25",
             "idb-spec"
           ]
         },
         {
-          "type": "paragraph",
-          "text": "両方とも通常はオリジン等で保存領域が分かれ、サーバーへ自動送信されません。ブラウザの保存ポリシー、容量、利用者の消去操作により保存内容を失う可能性があります。機密情報の扱いには同一オリジンのスクリプトから読み出せる点にも注意します。",
+          "id": "REF-2.5.2-storage-isolation",
+          "kind": "rule",
+          "name": "保存領域と寿命",
+          "summary": "通常はオリジン等の保存キーで分離され、サーバーに自動送信されません。",
+          "aliases": [],
+          "constraints": [
+            "容量制限、利用者の消去、ブラウザの保存ポリシーにより失われる可能性があります。",
+            "同一オリジンのスクリプトから読めるため機密情報の保存には注意します。"
+          ],
+          "relatedIds": [
+            "DAY-24",
+            "LAB-24"
+          ],
           "scopeDetailIds": [
             "2.5.2-compare"
           ],
           "sourceIds": [
+            "official-v25",
             "idb-spec"
           ]
         },
         {
-          "type": "diagram",
-          "text": "indexedDB（IDBFactory）\n  open → IDBOpenDBRequest → IDBDatabase\n    transaction → IDBTransaction\n      objectStore → IDBObjectStore\n        get / add / put → IDBRequest",
-          "alt": "ファクトリから接続を開き、トランザクションとストアを取得して各操作の要求を発行します。",
+          "id": "REF-2.5.2-object-store-model",
+          "kind": "concept",
+          "name": "オブジェクトストア・キー・レコード",
+          "summary": "DB内のストアはキーでレコードを識別します。インデックスは別のキーで検索する仕組みです。",
+          "aliases": [],
+          "constraints": [
+            "DB→トランザクション→ストア→要求の順に操作します。"
+          ],
+          "relatedIds": [
+            "DAY-24",
+            "LAB-24"
+          ],
           "scopeDetailIds": [
-            "2.5.2-factory",
-            "2.5.2-request",
-            "2.5.2-database",
+            "2.5.2-compare",
             "2.5.2-records"
           ],
           "sourceIds": [
+            "official-v25",
             "idb-spec"
           ]
         }
@@ -114,200 +105,1059 @@
     {
       "id": "REF-2.5.2-s2",
       "title": "IDBFactoryとIDBDatabase：接続と版",
-      "blocks": [
+      "items": [
         {
-          "type": "paragraph",
-          "text": "IDBFactoryは通常window.indexedDBから取得します。open()は接続そのものではなくIDBOpenDBRequestを返します。DBが新規または既存より高い版の場合、upgradeneededイベント中のversionchangeトランザクションでストアを作成・削除し、完了後にsuccessイベントで接続を受け取ります。",
+          "id": "REF-2.5.2-factory",
+          "kind": "interface",
+          "name": "IDBFactory",
+          "summary": "接続の開始とDBの削除要求を発行します。",
+          "aliases": [],
+          "constraints": [
+            "window.indexedDBまたはWorkerのindexedDBから取得します。"
+          ],
+          "relatedIds": [
+            "DAY-24",
+            "LAB-24"
+          ],
           "scopeDetailIds": [
-            "2.5.2-factory",
-            "2.5.2-database"
+            "2.5.2-factory"
           ],
           "sourceIds": [
+            "official-v25",
             "idb-spec"
           ]
         },
         {
-          "type": "table",
-          "headers": [
-            "API",
-            "入力・戻り値と制約"
-          ],
-          "rows": [
-            [
-              "open(name, version)",
-              "名前と省略可能な版。IDBOpenDBRequestを返す。既存の現在版より低い版は非同期のVersionError"
-            ],
-            [
-              "deleteDatabase(name)",
-              "DB全体の削除要求（IDBOpenDBRequest）。成功時resultはundefined"
-            ],
-            [
-              "IDBDatabase.name / version",
-              "DBの名前（文字列）と版（数値）"
-            ],
-            [
-              "objectStoreNames",
-              "ストア名のDOMStringList"
-            ],
-            [
-              "createObjectStore(name, options)",
-              "IDBObjectStoreを返す。版変更トランザクション中のみ"
-            ],
-            [
-              "deleteObjectStore(name)",
-              "ストアを削除。版変更トランザクション中のみ。戻り値undefined"
-            ],
-            [
-              "transaction(storeNames, mode)",
-              "対象ストア名とモードからIDBTransactionを作成"
-            ],
-            [
-              "close()",
-              "新規トランザクションを禁止し、実行中の処理終了後に接続を閉じる。DBは残る"
-            ]
+          "id": "REF-2.5.2-indexeddb-global",
+          "kind": "property",
+          "name": "Window.indexedDB",
+          "summary": "IndexedDBファクトリを取得します。",
+          "aliases": [],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-24",
+            "LAB-24"
           ],
           "scopeDetailIds": [
-            "2.5.2-factory",
+            "2.5.2-factory"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "idb-spec"
+          ],
+          "syntax": "window.indexedDB",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "IDBFactory",
+            "description": "接続を開くためのファクトリ。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "console.log(typeof indexedDB.open);",
+            "context": "ローカルの専用テストオリジンのブラウザclassic script。既存DBを使わず、実験終了後に接続を閉じてDBを削除します。",
+            "labId": "LAB-24"
+          }
+        },
+        {
+          "id": "REF-2.5.2-open",
+          "kind": "method",
+          "name": "IDBFactory.open()",
+          "summary": "DBを開く要求を発行します。新規作成や版上げの場合はupgradeneededが発生します。",
+          "aliases": [],
+          "constraints": [
+            "既存接続が版変更を妨げる場合はblockedを受け取ります。"
+          ],
+          "relatedIds": [
+            "DAY-24",
+            "LAB-24"
+          ],
+          "scopeDetailIds": [
+            "2.5.2-factory"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "idb-spec"
+          ],
+          "syntax": "indexedDB.open(name, version)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "name",
+              "type": "DOMString",
+              "description": "DB名。",
+              "required": true
+            },
+            {
+              "name": "version",
+              "type": "[EnforceRange] unsigned long long",
+              "description": "正の版番号。省略時は既存DBの版、新規なら1。",
+              "required": false,
+              "defaultValue": "既存の版または1"
+            }
+          ],
+          "returns": {
+            "type": "IDBOpenDBRequest",
+            "description": "成功時resultがIDBDatabaseになります。"
+          },
+          "exceptions": [
+            {
+              "name": "TypeError",
+              "condition": "版番号が0、またはWeb IDLの範囲変換に失敗した。"
+            },
+            {
+              "name": "SecurityError",
+              "condition": "保存キーを取得できないなど、IndexedDBへのアクセスが許可されない。"
+            },
+            {
+              "name": "VersionError",
+              "condition": "指定版が既存版より小さい場合の非同期要求エラー。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const q=indexedDB.open('ref-idb-demo',1); q.onupgradeneeded=()=>q.result.createObjectStore('notes'); q.onsuccess=()=>{console.log(q.result.version);q.result.close();};",
+            "context": "ローカルの専用テストオリジンのブラウザclassic script。既存DBを使わず、実験終了後に接続を閉じてDBを削除します。",
+            "labId": "LAB-24"
+          }
+        },
+        {
+          "id": "REF-2.5.2-delete-database",
+          "kind": "method",
+          "name": "IDBFactory.deleteDatabase()",
+          "summary": "指定DBを削除する要求を発行します。",
+          "aliases": [],
+          "constraints": [
+            "他の接続が開いているとversionchangeを送り、閉じるまで待つことがあります。"
+          ],
+          "relatedIds": [
+            "DAY-24",
+            "LAB-24"
+          ],
+          "scopeDetailIds": [
+            "2.5.2-factory"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "idb-spec"
+          ],
+          "syntax": "indexedDB.deleteDatabase(name)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "name",
+              "type": "DOMString",
+              "description": "削除するDBの名前。",
+              "required": true
+            }
+          ],
+          "returns": {
+            "type": "IDBOpenDBRequest",
+            "description": "成功時のresultはundefined。"
+          },
+          "exceptions": [
+            {
+              "name": "SecurityError",
+              "condition": "保存キーを取得できないなどアクセスが許可されない。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const q=indexedDB.deleteDatabase('ref-idb-demo'); q.onsuccess=()=>console.log(q.result);",
+            "context": "ローカルの専用テストオリジンのブラウザclassic script。既存DBを使わず、実験終了後に接続を閉じてDBを削除します。",
+            "labId": "LAB-24"
+          }
+        },
+        {
+          "id": "REF-2.5.2-database",
+          "kind": "interface",
+          "name": "IDBDatabase",
+          "summary": "開いたDBへの接続。ストア構造やトランザクションを管理します。",
+          "aliases": [],
+          "constraints": [
+            "接続を閉じてもデータは削除されません。"
+          ],
+          "relatedIds": [
+            "DAY-24",
+            "LAB-24"
+          ],
+          "scopeDetailIds": [
             "2.5.2-database"
           ],
           "sourceIds": [
+            "official-v25",
             "idb-spec"
           ]
         },
         {
-          "type": "paragraph",
-          "text": "versionは正の整数として扱います。省略すると既存DBの版、新規DBなら1です。古い接続が残ると版変更や削除が待機することがあるため、versionchangeを受けた接続を閉じ、要求側でblockedも扱います。",
+          "id": "REF-2.5.2-database-name",
+          "kind": "property",
+          "name": "IDBDatabase.name",
+          "summary": "DB名を取得します。",
+          "aliases": [],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-24",
+            "LAB-24"
+          ],
           "scopeDetailIds": [
-            "2.5.2-factory",
             "2.5.2-database"
           ],
           "sourceIds": [
+            "official-v25",
             "idb-spec"
-          ]
+          ],
+          "syntax": "db.name",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "DOMString",
+            "description": "接続先DB名。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "console.log(db.name);",
+            "context": "ローカルの専用テストオリジンのブラウザclassic script。既存DBを使わず、実験終了後に接続を閉じてDBを削除します。 dbは開いた接続で、notesストアが存在します。",
+            "labId": "LAB-24"
+          }
         },
         {
-          "type": "code",
-          "language": "js",
-          "code": "(async () => {\n  const name = 'day24-' + crypto.randomUUID();\n  const request = q => new Promise((resolve, reject) => {\n    q.onsuccess = () => resolve(q.result);\n    q.onerror = () => reject(q.error);\n  });\n  let db;\n  try {\n    const open = indexedDB.open(name, 1);\n    console.log(open.readyState, open.source === null,\n                open.transaction === null);\n    try { void open.result; } catch (e) { console.log(e.name); }\n    open.onupgradeneeded = e => {\n      console.log(e.oldVersion, e.newVersion, open.transaction.mode);\n      open.result.createObjectStore('notes', {keyPath: 'id'});\n    };\n    db = await request(open);\n    console.log(open.readyState, open.error === null);\n    console.log(db.name === name, db.version,\n                [...db.objectStoreNames].join(','));\n    console.log(open.transaction === null);\n  } finally {\n    db?.close();\n    await request(indexedDB.deleteDatabase(name));\n  }\n})();",
-          "context": "専用ローカルHTTPオリジン上の独立したブラウザclassic script。非同期処理の完了を待ちます。毎回ランダム名の実験用DBのみ作成し、接続を閉じて削除します。既存の利用者データは変更しません。新規DBを開く例です。",
-          "labId": "LAB-24",
+          "id": "REF-2.5.2-database-version",
+          "kind": "property",
+          "name": "IDBDatabase.version",
+          "summary": "DBの版を取得します。",
+          "aliases": [],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-24",
+            "LAB-24"
+          ],
           "scopeDetailIds": [
-            "2.5.2-factory",
-            "2.5.2-request",
             "2.5.2-database"
           ],
           "sourceIds": [
-            "idb-spec",
-            "idb-guide"
-          ]
+            "official-v25",
+            "idb-spec"
+          ],
+          "syntax": "db.version",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "unsigned long long",
+            "description": "DBの版番号。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "console.log(db.version);",
+            "context": "ローカルの専用テストオリジンのブラウザclassic script。既存DBを使わず、実験終了後に接続を閉じてDBを削除します。 dbは開いた接続で、notesストアが存在します。",
+            "labId": "LAB-24"
+          }
         },
         {
-          "type": "paragraph",
-          "text": "新規DBでは最初のreadyStateがpendingで、sourceとtransactionはnullです。版変更では0から1へ進み、ストアを作った後にdoneとなります。接続の版は1、ストア名はnotesです。完了前のresult参照はInvalidStateErrorです。",
+          "id": "REF-2.5.2-database-store-names",
+          "kind": "property",
+          "name": "IDBDatabase.objectStoreNames",
+          "summary": "DBにあるストアの名前一覧を取得します。",
+          "aliases": [],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-24",
+            "LAB-24"
+          ],
           "scopeDetailIds": [
-            "2.5.2-factory",
-            "2.5.2-request",
             "2.5.2-database"
           ],
           "sourceIds": [
+            "official-v25",
             "idb-spec"
-          ]
+          ],
+          "syntax": "db.objectStoreNames",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "DOMStringList",
+            "description": "ストア名の一覧。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "console.log(Array.from(db.objectStoreNames).join(','));",
+            "context": "ローカルの専用テストオリジンのブラウザclassic script。既存DBを使わず、実験終了後に接続を閉じてDBを削除します。 dbは開いた接続で、notesストアが存在します。",
+            "labId": "LAB-24"
+          }
+        },
+        {
+          "id": "REF-2.5.2-create-store",
+          "kind": "method",
+          "name": "IDBDatabase.createObjectStore()",
+          "summary": "版変更中にストアを作成します。",
+          "aliases": [],
+          "constraints": [
+            "通常のreadwriteでは実行できません。"
+          ],
+          "relatedIds": [
+            "DAY-24",
+            "LAB-24"
+          ],
+          "scopeDetailIds": [
+            "2.5.2-database"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "idb-spec"
+          ],
+          "syntax": "db.createObjectStore(name, options)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "name",
+              "type": "DOMString",
+              "description": "ストア名。",
+              "required": true
+            },
+            {
+              "name": "options",
+              "type": "IDBObjectStoreParameters",
+              "description": "keyPathとautoIncrementを指定。既定はkeyPath:null、autoIncrement:false。",
+              "required": false,
+              "defaultValue": "{}"
+            }
+          ],
+          "returns": {
+            "type": "IDBObjectStore",
+            "description": "作成したストア。"
+          },
+          "exceptions": [
+            {
+              "name": "InvalidStateError",
+              "condition": "版変更トランザクションがない。"
+            },
+            {
+              "name": "TransactionInactiveError",
+              "condition": "トランザクションが活動中でない。"
+            },
+            {
+              "name": "ConstraintError",
+              "condition": "同名のストアが存在する。"
+            },
+            {
+              "name": "SyntaxError",
+              "condition": "keyPathが無効。"
+            },
+            {
+              "name": "InvalidAccessError",
+              "condition": "autoIncrementと空文字または配列のkeyPathを組み合わせた。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const store=db.createObjectStore('notes',{keyPath:'id'}); console.log(store.keyPath);",
+            "context": "ローカルの専用テストオリジンのブラウザclassic script。既存DBを使わず、実験終了後に接続を閉じてDBを削除します。 open.onupgradeneeded内でdb=open.resultを取得した状態です。",
+            "labId": "LAB-24"
+          }
+        },
+        {
+          "id": "REF-2.5.2-delete-store",
+          "kind": "method",
+          "name": "IDBDatabase.deleteObjectStore()",
+          "summary": "版変更中にストアを削除します。",
+          "aliases": [],
+          "constraints": [
+            "レコードも削除されます。必要な移行を先に行います。"
+          ],
+          "relatedIds": [
+            "DAY-24",
+            "LAB-24"
+          ],
+          "scopeDetailIds": [
+            "2.5.2-database"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "idb-spec"
+          ],
+          "syntax": "db.deleteObjectStore(name)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "name",
+              "type": "DOMString",
+              "description": "削除対象のストア名。",
+              "required": true
+            }
+          ],
+          "returns": {
+            "type": "undefined",
+            "description": "戻り値なし。"
+          },
+          "exceptions": [
+            {
+              "name": "InvalidStateError",
+              "condition": "版変更トランザクションがない。"
+            },
+            {
+              "name": "TransactionInactiveError",
+              "condition": "トランザクションが活動中でない。"
+            },
+            {
+              "name": "NotFoundError",
+              "condition": "対象ストアがない。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "db.deleteObjectStore('notes');",
+            "context": "ローカルの専用テストオリジンのブラウザclassic script。既存DBを使わず、実験終了後に接続を閉じてDBを削除します。 open.onupgradeneeded内でdb=open.resultを取得した状態です。 notesが存在します。",
+            "labId": "LAB-24"
+          }
+        },
+        {
+          "id": "REF-2.5.2-transaction",
+          "kind": "method",
+          "name": "IDBDatabase.transaction()",
+          "summary": "対象ストアとモードを指定してトランザクションを開始します。",
+          "aliases": [],
+          "constraints": [
+            "versionchangeはopen要求で必要に応じて開始され、自分では指定できません。"
+          ],
+          "relatedIds": [
+            "DAY-24",
+            "LAB-24"
+          ],
+          "scopeDetailIds": [
+            "2.5.2-database"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "idb-spec"
+          ],
+          "syntax": "db.transaction(storeNames, mode, options)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "storeNames",
+              "type": "DOMString | sequence<DOMString>",
+              "description": "対象のストア名または一覧。",
+              "required": true
+            },
+            {
+              "name": "mode",
+              "type": "IDBTransactionMode",
+              "description": "readonlyまたはreadwrite。",
+              "required": false,
+              "defaultValue": "readonly"
+            },
+            {
+              "name": "options",
+              "type": "IDBTransactionOptions",
+              "description": "durability等のヒント。",
+              "required": false,
+              "defaultValue": "{}"
+            }
+          ],
+          "returns": {
+            "type": "IDBTransaction",
+            "description": "開始したトランザクション。"
+          },
+          "exceptions": [
+            {
+              "name": "InvalidStateError",
+              "condition": "接続を閉じようとしている、または版変更トランザクションが実行中。"
+            },
+            {
+              "name": "NotFoundError",
+              "condition": "存在しないストア名。"
+            },
+            {
+              "name": "InvalidAccessError",
+              "condition": "対象ストア一覧が空。"
+            },
+            {
+              "name": "TypeError",
+              "condition": "指定できないモード。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "console.log(db.transaction('notes').mode);",
+            "context": "ローカルの専用テストオリジンのブラウザclassic script。既存DBを使わず、実験終了後に接続を閉じてDBを削除します。 dbは開いた接続で、notesストアが存在します。",
+            "labId": "LAB-24"
+          }
+        },
+        {
+          "id": "REF-2.5.2-close",
+          "kind": "method",
+          "name": "IDBDatabase.close()",
+          "summary": "接続を閉じる処理を開始します。",
+          "aliases": [],
+          "constraints": [
+            "新規トランザクションを作れなくなり、進行中のトランザクションの終了を待って接続が閉じます。"
+          ],
+          "relatedIds": [
+            "DAY-24",
+            "LAB-24"
+          ],
+          "scopeDetailIds": [
+            "2.5.2-database"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "idb-spec"
+          ],
+          "syntax": "db.close()",
+          "syntaxLanguage": "javascript",
+          "parameters": [],
+          "returns": {
+            "type": "undefined",
+            "description": "戻り値なし。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "db.close();",
+            "context": "ローカルの専用テストオリジンのブラウザclassic script。既存DBを使わず、実験終了後に接続を閉じてDBを削除します。 dbは開いた接続で、notesストアが存在します。",
+            "labId": "LAB-24"
+          }
         }
       ]
     },
     {
       "id": "REF-2.5.2-s3",
       "title": "IDBRequestとIDBTransaction：要求成功と確定を区別する",
-      "blocks": [
+      "items": [
         {
-          "type": "table",
-          "headers": [
-            "IDBRequestのプロパティ",
-            "意味"
+          "id": "REF-2.5.2-request",
+          "kind": "interface",
+          "name": "IDBRequest",
+          "summary": "個々の操作の非同期結果を表すEventTargetです。",
+          "aliases": [],
+          "constraints": [
+            "成功・失敗はsuccess/errorで通知されます。"
           ],
-          "rows": [
-            [
-              "readyState",
-              "pending / done"
-            ],
-            [
-              "result",
-              "成功結果。pending中はInvalidStateError"
-            ],
-            [
-              "error",
-              "失敗時のDOMException、成功時null。pending中はInvalidStateError"
-            ],
-            [
-              "source",
-              "要求元のストア・インデックス・カーソルなど。open/deleteDatabaseはnull"
-            ],
-            [
-              "transaction",
-              "所属トランザクション。openでは版変更中だけ関連する"
-            ]
+          "relatedIds": [
+            "DAY-24",
+            "LAB-24"
           ],
           "scopeDetailIds": [
             "2.5.2-request"
           ],
           "sourceIds": [
+            "official-v25",
             "idb-spec"
           ]
         },
         {
-          "type": "paragraph",
-          "text": "IDBTransactionは対象ストアへの一連の要求をまとめる処理単位です。要求ごとのsuccessは全体の確定ではありません。確定はtransactionのcompleteで確認し、abortも監視します。",
+          "id": "REF-2.5.2-open-request",
+          "kind": "interface",
+          "name": "IDBOpenDBRequest",
+          "summary": "openとdeleteDatabaseが返すIDBRequestの派生インターフェースです。",
+          "aliases": [],
+          "constraints": [
+            "upgradeneededとblockedも通知できます。"
+          ],
+          "relatedIds": [
+            "DAY-24",
+            "LAB-24"
+          ],
           "scopeDetailIds": [
             "2.5.2-request",
-            "2.5.2-records"
+            "2.5.2-factory"
           ],
           "sourceIds": [
+            "official-v25",
             "idb-spec"
           ]
         },
         {
-          "type": "table",
-          "headers": [
-            "モード",
-            "読取り",
-            "値の書込み",
-            "構造変更"
+          "id": "REF-2.5.2-request-result",
+          "kind": "property",
+          "name": "IDBRequest.result",
+          "summary": "完了した要求の結果です。",
+          "aliases": [],
+          "constraints": [
+            "pending中に取得するとInvalidStateError。openのupgradeneededでは接続を取得できます。"
           ],
-          "rows": [
-            [
-              "readonly（既定）",
-              "可",
-              "不可",
-              "不可"
-            ],
-            [
-              "readwrite",
-              "可",
-              "可",
-              "不可"
-            ],
-            [
-              "versionchange",
-              "可",
-              "可",
-              "可（DB版更新時）"
-            ]
+          "relatedIds": [
+            "DAY-24",
+            "LAB-24"
           ],
           "scopeDetailIds": [
-            "2.5.2-database",
+            "2.5.2-request"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "idb-spec"
+          ],
+          "syntax": "q.result",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "any",
+            "description": "結果は操作に依存。失敗時はundefined。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "q.onsuccess=()=>console.log(q.result);",
+            "context": "ローカルの専用テストオリジンのブラウザclassic script。既存DBを使わず、実験終了後に接続を閉じてDBを削除します。 qは発行済みのIDBRequestです。",
+            "labId": "LAB-24"
+          }
+        },
+        {
+          "id": "REF-2.5.2-request-error",
+          "kind": "property",
+          "name": "IDBRequest.error",
+          "summary": "要求の失敗理由を取得します。",
+          "aliases": [],
+          "constraints": [
+            "pending中に取得するとInvalidStateError。"
+          ],
+          "relatedIds": [
+            "DAY-24",
+            "LAB-24"
+          ],
+          "scopeDetailIds": [
+            "2.5.2-request"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "idb-spec"
+          ],
+          "syntax": "q.error",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "DOMException | null",
+            "description": "成功時null、失敗時DOMException。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "q.onerror=()=>console.log(q.error.name);",
+            "context": "ローカルの専用テストオリジンのブラウザclassic script。既存DBを使わず、実験終了後に接続を閉じてDBを削除します。 qは発行済みのIDBRequestです。",
+            "labId": "LAB-24"
+          }
+        },
+        {
+          "id": "REF-2.5.2-request-source",
+          "kind": "property",
+          "name": "IDBRequest.source",
+          "summary": "要求の発行元を取得します。",
+          "aliases": [],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-24",
+            "LAB-24"
+          ],
+          "scopeDetailIds": [
+            "2.5.2-request"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "idb-spec"
+          ],
+          "syntax": "q.source",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "IDBObjectStore | IDBIndex | IDBCursor | null",
+            "description": "発行元。openとdeleteDatabaseはnull。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "console.log(q.source===null);",
+            "context": "ローカルの専用テストオリジンのブラウザclassic script。既存DBを使わず、実験終了後に接続を閉じてDBを削除します。 qは発行済みのIDBRequestです。",
+            "labId": "LAB-24"
+          }
+        },
+        {
+          "id": "REF-2.5.2-request-transaction",
+          "kind": "property",
+          "name": "IDBRequest.transaction",
+          "summary": "関連するトランザクションを取得します。",
+          "aliases": [],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-24",
+            "LAB-24"
+          ],
+          "scopeDetailIds": [
+            "2.5.2-request"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "idb-spec"
+          ],
+          "syntax": "q.transaction",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "IDBTransaction | null",
+            "description": "発行元のトランザクション。openは版変更中のみ設定されます。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "console.log(q.transaction?.mode);",
+            "context": "ローカルの専用テストオリジンのブラウザclassic script。既存DBを使わず、実験終了後に接続を閉じてDBを削除します。 qは発行済みのIDBRequestです。",
+            "labId": "LAB-24"
+          }
+        },
+        {
+          "id": "REF-2.5.2-request-ready-state",
+          "kind": "property",
+          "name": "IDBRequest.readyState",
+          "summary": "要求の処理状態を取得します。",
+          "aliases": [],
+          "constraints": [
+            "doneは成功の保証ではありません。"
+          ],
+          "relatedIds": [
+            "DAY-24",
+            "LAB-24"
+          ],
+          "scopeDetailIds": [
+            "2.5.2-request"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "idb-spec"
+          ],
+          "syntax": "q.readyState",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "IDBRequestReadyState",
+            "description": "pendingまたはdone。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "console.log(q.readyState);",
+            "context": "ローカルの専用テストオリジンのブラウザclassic script。既存DBを使わず、実験終了後に接続を閉じてDBを削除します。 qは発行済みのIDBRequestです。",
+            "labId": "LAB-24"
+          }
+        },
+        {
+          "id": "REF-2.5.2-request-success",
+          "kind": "event",
+          "name": "IDBRequest.success",
+          "summary": "要求の成功を通知します。",
+          "aliases": [],
+          "constraints": [
+            "トランザクション全体の確定はcompleteで確認します。"
+          ],
+          "relatedIds": [
+            "DAY-24",
+            "LAB-24"
+          ],
+          "scopeDetailIds": [
+            "2.5.2-request"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "idb-spec"
+          ],
+          "syntax": "q.addEventListener('success', handler)",
+          "syntaxLanguage": "javascript",
+          "event": {
+            "type": "Event",
+            "target": "IDBRequest",
+            "description": "個別要求が成功したとき。"
+          },
+          "example": {
+            "language": "javascript",
+            "code": "q.onsuccess=()=>console.log(q.result);",
+            "context": "ローカルの専用テストオリジンのブラウザclassic script。既存DBを使わず、実験終了後に接続を閉じてDBを削除します。 qは発行済みのIDBRequestです。",
+            "labId": "LAB-24"
+          }
+        },
+        {
+          "id": "REF-2.5.2-request-error-event",
+          "kind": "event",
+          "name": "IDBRequest.error event",
+          "summary": "要求の失敗を通知します。",
+          "aliases": [],
+          "constraints": [
+            "バブリングし、キャンセル可能。既定動作でトランザクションを中断します。"
+          ],
+          "relatedIds": [
+            "DAY-24",
+            "LAB-24"
+          ],
+          "scopeDetailIds": [
+            "2.5.2-request"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "idb-spec"
+          ],
+          "syntax": "q.addEventListener('error', handler)",
+          "syntaxLanguage": "javascript",
+          "event": {
+            "type": "Event",
+            "target": "IDBRequest",
+            "description": "要求が失敗したとき。"
+          },
+          "example": {
+            "language": "javascript",
+            "code": "q.onerror=e=>console.log(q.error.name,e.cancelable);",
+            "context": "ローカルの専用テストオリジンのブラウザclassic script。既存DBを使わず、実験終了後に接続を閉じてDBを削除します。 qは発行済みのIDBRequestです。",
+            "labId": "LAB-24"
+          }
+        },
+        {
+          "id": "REF-2.5.2-transaction-interface",
+          "kind": "interface",
+          "name": "IDBTransaction",
+          "summary": "複数の要求をまとめるトランザクションです。",
+          "aliases": [],
+          "constraints": [
+            "成功した要求もトランザクションがabortすればロールバックされます。"
+          ],
+          "relatedIds": [
+            "DAY-24",
+            "LAB-24"
+          ],
+          "scopeDetailIds": [
             "2.5.2-records"
           ],
           "sourceIds": [
+            "official-v25",
             "idb-spec"
           ]
         },
         {
-          "type": "paragraph",
-          "text": "要求はトランザクションが活動中に発行します。無関係なfetchやタイマーの完了をawaitした後に同じトランザクションを使うと、すでに非活動・完了になっていることがあります。必要な入力は先に用意します。completeは論理的確定であり、電源断への物理的な書込み保証を一律に意味しません。",
+          "id": "REF-2.5.2-tx-mode",
+          "kind": "property",
+          "name": "IDBTransaction.mode",
+          "summary": "トランザクションのモードを取得します。",
+          "aliases": [],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-24",
+            "LAB-24"
+          ],
           "scopeDetailIds": [
             "2.5.2-records"
           ],
           "sourceIds": [
+            "official-v25",
+            "idb-spec"
+          ],
+          "syntax": "tx.mode",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "IDBTransactionMode",
+            "description": "readonly、readwrite、versionchange。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "console.log(tx.mode);",
+            "context": "ローカルの専用テストオリジンのブラウザclassic script。既存DBを使わず、実験終了後に接続を閉じてDBを削除します。 dbは開いた接続で、notesストアが存在します。 txはnotesを対象とする活動中のトランザクションです。",
+            "labId": "LAB-24"
+          }
+        },
+        {
+          "id": "REF-2.5.2-tx-error",
+          "kind": "property",
+          "name": "IDBTransaction.error",
+          "summary": "中断の原因を取得します。",
+          "aliases": [],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-24",
+            "LAB-24"
+          ],
+          "scopeDetailIds": [
+            "2.5.2-records"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "idb-spec"
+          ],
+          "syntax": "tx.error",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "DOMException | null",
+            "description": "エラーによる中断の理由。通常の成功・明示的abortなどではnull。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "tx.onabort=()=>console.log(tx.error?.name);",
+            "context": "ローカルの専用テストオリジンのブラウザclassic script。既存DBを使わず、実験終了後に接続を閉じてDBを削除します。 dbは開いた接続で、notesストアが存在します。 txはnotesを対象とする活動中のトランザクションです。",
+            "labId": "LAB-24"
+          }
+        },
+        {
+          "id": "REF-2.5.2-tx-object-store",
+          "kind": "method",
+          "name": "IDBTransaction.objectStore()",
+          "summary": "トランザクションの対象ストアを取得します。",
+          "aliases": [],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-24",
+            "LAB-24"
+          ],
+          "scopeDetailIds": [
+            "2.5.2-records"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "idb-spec"
+          ],
+          "syntax": "tx.objectStore(name)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "name",
+              "type": "DOMString",
+              "description": "対象ストア名。",
+              "required": true
+            }
+          ],
+          "returns": {
+            "type": "IDBObjectStore",
+            "description": "このトランザクションに属するストア。"
+          },
+          "exceptions": [
+            {
+              "name": "InvalidStateError",
+              "condition": "トランザクションが終了済み。"
+            },
+            {
+              "name": "NotFoundError",
+              "condition": "対象に含まれないストア名。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "console.log(tx.objectStore('notes').name);",
+            "context": "ローカルの専用テストオリジンのブラウザclassic script。既存DBを使わず、実験終了後に接続を閉じてDBを削除します。 dbは開いた接続で、notesストアが存在します。 txはnotesを対象とする活動中のトランザクションです。",
+            "labId": "LAB-24"
+          }
+        },
+        {
+          "id": "REF-2.5.2-tx-abort",
+          "kind": "method",
+          "name": "IDBTransaction.abort()",
+          "summary": "トランザクションを中断し変更をロールバックします。",
+          "aliases": [],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-24",
+            "LAB-24"
+          ],
+          "scopeDetailIds": [
+            "2.5.2-records"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "idb-spec"
+          ],
+          "syntax": "tx.abort()",
+          "syntaxLanguage": "javascript",
+          "parameters": [],
+          "returns": {
+            "type": "undefined",
+            "description": "戻り値なし。"
+          },
+          "exceptions": [
+            {
+              "name": "InvalidStateError",
+              "condition": "コミット処理中または終了済み。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "tx.onabort=()=>console.log('abort'); tx.abort();",
+            "context": "ローカルの専用テストオリジンのブラウザclassic script。既存DBを使わず、実験終了後に接続を閉じてDBを削除します。 dbは開いた接続で、notesストアが存在します。 txはnotesを対象とする活動中のトランザクションです。",
+            "labId": "LAB-24"
+          }
+        },
+        {
+          "id": "REF-2.5.2-tx-complete",
+          "kind": "event",
+          "name": "IDBTransaction.complete",
+          "summary": "トランザクションが確定したことを通知します。",
+          "aliases": [],
+          "constraints": [
+            "論理的な確定を示します。電源断時の永続性を一律に保証するものではありません。"
+          ],
+          "relatedIds": [
+            "DAY-24",
+            "LAB-24"
+          ],
+          "scopeDetailIds": [
+            "2.5.2-records"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "idb-spec"
+          ],
+          "syntax": "tx.addEventListener('complete', handler)",
+          "syntaxLanguage": "javascript",
+          "event": {
+            "type": "Event",
+            "target": "IDBTransaction",
+            "description": "全操作のコミット成功時。"
+          },
+          "example": {
+            "language": "javascript",
+            "code": "tx.oncomplete=()=>console.log('complete');",
+            "context": "ローカルの専用テストオリジンのブラウザclassic script。既存DBを使わず、実験終了後に接続を閉じてDBを削除します。 dbは開いた接続で、notesストアが存在します。 txはnotesを対象とする活動中のトランザクションです。",
+            "labId": "LAB-24"
+          }
+        },
+        {
+          "id": "REF-2.5.2-tx-abort-event",
+          "kind": "event",
+          "name": "IDBTransaction.abort event",
+          "summary": "トランザクションの中断を通知します。",
+          "aliases": [],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-24",
+            "LAB-24"
+          ],
+          "scopeDetailIds": [
+            "2.5.2-records"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "idb-spec"
+          ],
+          "syntax": "tx.addEventListener('abort', handler)",
+          "syntaxLanguage": "javascript",
+          "event": {
+            "type": "Event",
+            "target": "IDBTransaction",
+            "description": "明示中断またはエラーなどによる中断時。"
+          },
+          "example": {
+            "language": "javascript",
+            "code": "tx.onabort=()=>console.log('abort');",
+            "context": "ローカルの専用テストオリジンのブラウザclassic script。既存DBを使わず、実験終了後に接続を閉じてDBを削除します。 dbは開いた接続で、notesストアが存在します。 txはnotesを対象とする活動中のトランザクションです。",
+            "labId": "LAB-24"
+          }
+        },
+        {
+          "id": "REF-2.5.2-transaction-modes",
+          "kind": "rule",
+          "name": "トランザクションのモード",
+          "summary": "readonlyは読取のみ、readwriteはレコード変更可、versionchangeはストア構造変更も可能です。",
+          "aliases": [],
+          "constraints": [
+            "外部通信やタイマーをawaitすると、再開時にトランザクションが非活動または終了済みの場合があります。要求は活動中に発行します。"
+          ],
+          "relatedIds": [
+            "DAY-24",
+            "LAB-24"
+          ],
+          "scopeDetailIds": [
+            "2.5.2-records",
+            "2.5.2-database"
+          ],
+          "sourceIds": [
+            "official-v25",
             "idb-spec"
           ]
         }
@@ -316,165 +1166,511 @@
     {
       "id": "REF-2.5.2-s4",
       "title": "IDBObjectStore：キーとCRUD",
-      "blocks": [
+      "items": [
         {
-          "type": "paragraph",
-          "text": "オブジェクトストアはキーと値の組を保持する領域です。keyPathを設定すると値のプロパティからキーを取り出し、設定しない場合は別指定キーなどを利用します。autoIncrementはキー生成機能です。キーには有効な数値（NaNを除く）、文字列、Date、バイナリ、妥当なキーの配列などを使用でき、任意のオブジェクトをそのままキーにはできません。",
+          "id": "REF-2.5.2-store",
+          "kind": "interface",
+          "name": "IDBObjectStore",
+          "summary": "レコードをキーで管理するストアへのトランザクション内のハンドルです。",
+          "aliases": [],
+          "constraints": [
+            "別のトランザクションではそのトランザクションから取得し直します。"
+          ],
+          "relatedIds": [
+            "DAY-24",
+            "LAB-24"
+          ],
           "scopeDetailIds": [
             "2.5.2-records"
           ],
           "sourceIds": [
+            "official-v25",
             "idb-spec"
           ]
         },
         {
-          "type": "table",
-          "headers": [
-            "メソッド",
-            "成功時のIDBRequest.result",
-            "注意"
-          ],
-          "rows": [
-            [
-              "add(value[, key])",
-              "追加されたキー",
-              "重複キーはConstraintError"
-            ],
-            [
-              "put(value[, key])",
-              "格納されたキー",
-              "既存キーなら置換、なければ追加"
-            ],
-            [
-              "get(key)",
-              "対応する値",
-              "該当なしはundefined"
-            ],
-            [
-              "delete(key)（補足）",
-              "undefined",
-              "対象レコードを削除"
-            ],
-            [
-              "clear()（補足）",
-              "undefined",
-              "ストア全体のレコードを削除"
-            ]
+          "id": "REF-2.5.2-store-key-path",
+          "kind": "property",
+          "name": "IDBObjectStore.keyPath",
+          "summary": "値の中からキーを取り出すパスを取得します。",
+          "aliases": [],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-24",
+            "LAB-24"
           ],
           "scopeDetailIds": [
-            "2.5.2-request",
             "2.5.2-records"
           ],
           "sourceIds": [
+            "official-v25",
             "idb-spec"
-          ]
-        },
-        {
-          "type": "code",
-          "language": "js",
-          "code": "(async () => {\n  const name = 'day24-' + crypto.randomUUID();\n  const request = q => new Promise((resolve, reject) => {\n    q.onsuccess = () => resolve(q.result);\n    q.onerror = () => reject(q.error);\n  });\n  let db;\n  try {\n    const open = indexedDB.open(name, 1);\n    open.onupgradeneeded = () => {\n      open.result.createObjectStore('notes', {keyPath: 'id'});\n    };\n    db = await request(open);\n    const tx = db.transaction('notes', 'readwrite');\n    const done = new Promise((resolve, reject) => {\n      tx.oncomplete = resolve;\n      tx.onabort = () => reject(tx.error);\n    });\n    const store = tx.objectStore('notes');\n    const note = {id: 1, text: 'first'};\n    const add = store.add(note);\n    note.text = 'changed';\n    add.onsuccess = () => console.log(add.result,\n      add.source === store, add.transaction === tx);\n    store.get(1).onsuccess = e => console.log(e.target.result.text);\n    store.put({id: 1, text: 'second'});\n    store.get(1).onsuccess = e => console.log(e.target.result.text);\n    store.get(9).onsuccess = e => console.log(e.target.result === undefined);\n    await done;\n    console.log('complete');\n  } finally {\n    db?.close();\n    await request(indexedDB.deleteDatabase(name));\n  }\n})();",
-          "context": "専用ローカルHTTPオリジン上の独立したブラウザclassic script。非同期処理の完了を待ちます。毎回ランダム名の実験用DBのみ作成し、接続を閉じて削除します。既存の利用者データは変更しません。",
-          "labId": "LAB-24",
-          "scopeDetailIds": [
-            "2.5.2-records",
-            "2.5.2-request",
-            "2.5.2-database"
           ],
-          "sourceIds": [
-            "idb-spec",
-            "idb-guide"
-          ]
+          "syntax": "store.keyPath",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "any",
+            "description": "文字列、文字列の配列またはnull。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "console.log(store.keyPath);",
+            "context": "ローカルの専用テストオリジンのブラウザclassic script。既存DBを使わず、実験終了後に接続を閉じてDBを削除します。 dbは開いた接続で、notesストアが存在します。 txはnotesを対象とする活動中のトランザクションです。 store=tx.objectStore('notes')。キーは別引数で指定する構成です。",
+            "labId": "LAB-24"
+          }
         },
         {
-          "type": "paragraph",
-          "text": "出力は順に1 true true、first、second、true、completeです。add時点で値は構造化クローンされるため、元オブジェクトを後から変更しても保存内容は変わりません。putは既存キーを置換します。getのundefinedは、undefined自体を格納できる構成では欠損と区別できません。必要に応じてcountやgetKeyを使います。インデックスとカーソルは検索・走査の補足機能です。",
+          "id": "REF-2.5.2-store-auto-increment",
+          "kind": "property",
+          "name": "IDBObjectStore.autoIncrement",
+          "summary": "自動採番の有無を取得します。",
+          "aliases": [],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-24",
+            "LAB-24"
+          ],
           "scopeDetailIds": [
-            "2.5.2-request",
             "2.5.2-records"
           ],
           "sourceIds": [
+            "official-v25",
+            "idb-spec"
+          ],
+          "syntax": "store.autoIncrement",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "boolean",
+            "description": "キー生成器を使うかどうか。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "console.log(store.autoIncrement);",
+            "context": "ローカルの専用テストオリジンのブラウザclassic script。既存DBを使わず、実験終了後に接続を閉じてDBを削除します。 dbは開いた接続で、notesストアが存在します。 txはnotesを対象とする活動中のトランザクションです。 store=tx.objectStore('notes')。キーは別引数で指定する構成です。",
+            "labId": "LAB-24"
+          }
+        },
+        {
+          "id": "REF-2.5.2-keys",
+          "kind": "rule",
+          "name": "有効なキーとkeyPath",
+          "summary": "数値（NaNを除く）、文字列、妥当なDate、バイナリ、有効なキーの配列がキーになります。",
+          "aliases": [],
+          "constraints": [
+            "任意のオブジェクトはキーにできません。keyPathがnullなら別引数などでキーを指定します。",
+            "自動採番とインラインキーの組合せには制約があります。"
+          ],
+          "relatedIds": [
+            "DAY-24",
+            "LAB-24"
+          ],
+          "scopeDetailIds": [
+            "2.5.2-records"
+          ],
+          "sourceIds": [
+            "official-v25",
             "idb-spec"
           ]
+        },
+        {
+          "id": "REF-2.5.2-clone",
+          "kind": "rule",
+          "name": "値の構造化クローン",
+          "summary": "値は保存要求を発行する際に構造化クローンされ、元オブジェクトの後の変更は保存値に反映しません。",
+          "aliases": [],
+          "constraints": [
+            "関数などクローンできない値はDataCloneError。"
+          ],
+          "relatedIds": [
+            "DAY-24",
+            "LAB-24"
+          ],
+          "scopeDetailIds": [
+            "2.5.2-records"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "idb-spec"
+          ]
+        },
+        {
+          "id": "REF-2.5.2-get",
+          "kind": "method",
+          "name": "IDBObjectStore.get()",
+          "summary": "キーまたはキー範囲に一致する最初のレコードの値を取得する要求です。",
+          "aliases": [],
+          "constraints": [
+            "格納されたundefinedとの区別が必要ならcountやgetKeyを利用します。"
+          ],
+          "relatedIds": [
+            "DAY-24",
+            "LAB-24"
+          ],
+          "scopeDetailIds": [
+            "2.5.2-records"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "idb-spec"
+          ],
+          "syntax": "store.get(query)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "query",
+              "type": "any",
+              "description": "有効なキーまたはIDBKeyRange。",
+              "required": true
+            }
+          ],
+          "returns": {
+            "type": "IDBRequest",
+            "description": "成功時resultは値。該当なしはundefined。"
+          },
+          "exceptions": [
+            {
+              "name": "InvalidStateError",
+              "condition": "ストアが削除済み。"
+            },
+            {
+              "name": "TransactionInactiveError",
+              "condition": "トランザクションが活動中でない。"
+            },
+            {
+              "name": "DataError",
+              "condition": "有効なキーまたはキー範囲ではない。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const q=store.get(1); q.onsuccess=()=>console.log(q.result);",
+            "context": "ローカルの専用テストオリジンのブラウザclassic script。既存DBを使わず、実験終了後に接続を閉じてDBを削除します。 dbは開いた接続で、notesストアが存在します。 txはnotesを対象とする活動中のトランザクションです。 store=tx.objectStore('notes')。キーは別引数で指定する構成です。",
+            "labId": "LAB-24"
+          }
+        },
+        {
+          "id": "REF-2.5.2-add",
+          "kind": "method",
+          "name": "IDBObjectStore.add()",
+          "summary": "新規レコードを追加する要求です。",
+          "aliases": [],
+          "constraints": [
+            "既存キーの上書きにはputを使用します。"
+          ],
+          "relatedIds": [
+            "DAY-24",
+            "LAB-24"
+          ],
+          "scopeDetailIds": [
+            "2.5.2-records"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "idb-spec"
+          ],
+          "syntax": "store.add(value, key)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "any",
+              "description": "構造化クローン可能な値。",
+              "required": true
+            },
+            {
+              "name": "key",
+              "type": "any",
+              "description": "外部キー。インラインキー構成では省略。",
+              "required": false,
+              "defaultValue": "省略"
+            }
+          ],
+          "returns": {
+            "type": "IDBRequest",
+            "description": "成功時resultはレコードのキー。"
+          },
+          "exceptions": [
+            {
+              "name": "InvalidStateError",
+              "condition": "ストアが削除済み。"
+            },
+            {
+              "name": "TransactionInactiveError",
+              "condition": "トランザクションが活動中でない。"
+            },
+            {
+              "name": "ReadOnlyError",
+              "condition": "readonlyトランザクションで変更を要求した。"
+            },
+            {
+              "name": "DataError",
+              "condition": "キーが無効、またはキーの指定方法がストア設定に合わない。"
+            },
+            {
+              "name": "DataCloneError",
+              "condition": "値を構造化クローンできない。"
+            },
+            {
+              "name": "ConstraintError",
+              "condition": "キーが重複するなど一意性制約に違反した場合の非同期要求エラー。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const q=store.add('A',1); q.onsuccess=()=>console.log(q.result);",
+            "context": "ローカルの専用テストオリジンのブラウザclassic script。既存DBを使わず、実験終了後に接続を閉じてDBを削除します。 dbは開いた接続で、notesストアが存在します。 txはnotesを対象とする活動中のトランザクションです。 store=tx.objectStore('notes')。キーは別引数で指定する構成です。 readwriteでキー1は未使用です。",
+            "labId": "LAB-24"
+          }
+        },
+        {
+          "id": "REF-2.5.2-put",
+          "kind": "method",
+          "name": "IDBObjectStore.put()",
+          "summary": "既存キーなら更新、なければ追加する要求です。",
+          "aliases": [],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-24",
+            "LAB-24"
+          ],
+          "scopeDetailIds": [
+            "2.5.2-records"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "idb-spec"
+          ],
+          "syntax": "store.put(value, key)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "any",
+              "description": "構造化クローン可能な値。",
+              "required": true
+            },
+            {
+              "name": "key",
+              "type": "any",
+              "description": "外部キー。インラインキー構成では省略。",
+              "required": false,
+              "defaultValue": "省略"
+            }
+          ],
+          "returns": {
+            "type": "IDBRequest",
+            "description": "成功時resultはレコードのキー。"
+          },
+          "exceptions": [
+            {
+              "name": "InvalidStateError",
+              "condition": "ストアが削除済み。"
+            },
+            {
+              "name": "TransactionInactiveError",
+              "condition": "トランザクションが活動中でない。"
+            },
+            {
+              "name": "ReadOnlyError",
+              "condition": "readonlyトランザクションで変更を要求した。"
+            },
+            {
+              "name": "DataError",
+              "condition": "キーが無効、またはキーの指定方法がストア設定に合わない。"
+            },
+            {
+              "name": "DataCloneError",
+              "condition": "値を構造化クローンできない。"
+            },
+            {
+              "name": "ConstraintError",
+              "condition": "一意インデックスなどの制約違反時の非同期要求エラー。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const q=store.put('B',1); q.onsuccess=()=>console.log(q.result);",
+            "context": "ローカルの専用テストオリジンのブラウザclassic script。既存DBを使わず、実験終了後に接続を閉じてDBを削除します。 dbは開いた接続で、notesストアが存在します。 txはnotesを対象とする活動中のトランザクションです。 store=tx.objectStore('notes')。キーは別引数で指定する構成です。 readwriteです。",
+            "labId": "LAB-24"
+          }
+        },
+        {
+          "id": "REF-2.5.2-delete-record",
+          "kind": "method",
+          "name": "IDBObjectStore.delete()",
+          "summary": "キーまたは範囲のレコードを削除する要求です。",
+          "aliases": [],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-24",
+            "LAB-24"
+          ],
+          "scopeDetailIds": [
+            "2.5.2-records"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "idb-spec"
+          ],
+          "syntax": "store.delete(query)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "query",
+              "type": "any",
+              "description": "有効なキーまたはIDBKeyRange。",
+              "required": true
+            }
+          ],
+          "returns": {
+            "type": "IDBRequest",
+            "description": "成功時resultはundefined。"
+          },
+          "exceptions": [
+            {
+              "name": "InvalidStateError",
+              "condition": "ストアが削除済み。"
+            },
+            {
+              "name": "TransactionInactiveError",
+              "condition": "トランザクションが活動中でない。"
+            },
+            {
+              "name": "ReadOnlyError",
+              "condition": "readonlyトランザクションで変更を要求した。"
+            },
+            {
+              "name": "DataError",
+              "condition": "有効なキーまたは範囲ではない。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const q=store.delete(1); q.onsuccess=()=>console.log(q.result);",
+            "context": "ローカルの専用テストオリジンのブラウザclassic script。既存DBを使わず、実験終了後に接続を閉じてDBを削除します。 dbは開いた接続で、notesストアが存在します。 txはnotesを対象とする活動中のトランザクションです。 store=tx.objectStore('notes')。キーは別引数で指定する構成です。 readwriteです。",
+            "labId": "LAB-24"
+          }
+        },
+        {
+          "id": "REF-2.5.2-clear",
+          "kind": "method",
+          "name": "IDBObjectStore.clear()",
+          "summary": "ストアの全レコードを削除する要求です。",
+          "aliases": [],
+          "constraints": [
+            "ストアの定義自体は残ります。"
+          ],
+          "relatedIds": [
+            "DAY-24",
+            "LAB-24"
+          ],
+          "scopeDetailIds": [
+            "2.5.2-records"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "idb-spec"
+          ],
+          "syntax": "store.clear()",
+          "syntaxLanguage": "javascript",
+          "parameters": [],
+          "returns": {
+            "type": "IDBRequest",
+            "description": "成功時resultはundefined。"
+          },
+          "exceptions": [
+            {
+              "name": "InvalidStateError",
+              "condition": "ストアが削除済み。"
+            },
+            {
+              "name": "TransactionInactiveError",
+              "condition": "トランザクションが活動中でない。"
+            },
+            {
+              "name": "ReadOnlyError",
+              "condition": "readonlyトランザクションで変更を要求した。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const q=store.clear(); q.onsuccess=()=>console.log(q.result);",
+            "context": "ローカルの専用テストオリジンのブラウザclassic script。既存DBを使わず、実験終了後に接続を閉じてDBを削除します。 dbは開いた接続で、notesストアが存在します。 txはnotesを対象とする活動中のトランザクションです。 store=tx.objectStore('notes')。キーは別引数で指定する構成です。 readwriteです。",
+            "labId": "LAB-24"
+          }
         }
       ]
     },
     {
       "id": "REF-2.5.2-s5",
       "title": "例外とロールバック",
-      "blocks": [
+      "items": [
         {
-          "type": "table",
-          "headers": [
-            "エラー",
-            "典型的な条件"
+          "id": "REF-2.5.2-sync-exceptions",
+          "kind": "rule",
+          "name": "同期例外と非同期エラー",
+          "summary": "引数、状態、モードなどの違反は呼出時に例外となる場合があります。要求が発行された後の失敗はerrorイベントで観測します。",
+          "aliases": [],
+          "constraints": [
+            "ReadOnlyError、DataError、DataCloneError、TransactionInactiveError、InvalidStateErrorなどは同期例外の代表です。",
+            "ConstraintError（重複キー）、VersionError（版の逆行）、QuotaExceededError（容量不足）などは要求やトランザクションの失敗として観測される場合があります。"
           ],
-          "rows": [
-            [
-              "ConstraintError",
-              "addのキー重複など"
-            ],
-            [
-              "ReadOnlyError",
-              "readonlyでの書込み"
-            ],
-            [
-              "DataError",
-              "不正なキー、キー不足など"
-            ],
-            [
-              "DataCloneError",
-              "関数などクローンできない値"
-            ],
-            [
-              "TransactionInactiveError",
-              "非活動トランザクションへの要求"
-            ],
-            [
-              "InvalidStateError",
-              "完了前のresult/error参照、構造変更を許されない時点での操作など"
-            ],
-            [
-              "VersionError",
-              "現在より低いDB版のopen"
-            ],
-            [
-              "QuotaExceededError",
-              "保存容量不足など"
-            ]
+          "relatedIds": [
+            "DAY-24",
+            "LAB-24"
           ],
           "scopeDetailIds": [
-            "2.5.2-factory",
             "2.5.2-request",
-            "2.5.2-database",
             "2.5.2-records"
           ],
           "sourceIds": [
+            "official-v25",
             "idb-spec"
           ]
         },
         {
-          "type": "code",
-          "language": "js",
-          "code": "(async () => {\n  const name = 'day24-' + crypto.randomUUID();\n  const request = q => new Promise((resolve, reject) => {\n    q.onsuccess = () => resolve(q.result);\n    q.onerror = () => reject(q.error);\n  });\n  let db;\n  try {\n    const open = indexedDB.open(name, 1);\n    open.onupgradeneeded = () => {\n      open.result.createObjectStore('notes', {keyPath: 'id'});\n    };\n    db = await request(open);\n    const tx = db.transaction('notes', 'readwrite');\n    const store = tx.objectStore('notes');\n    const ended = new Promise(resolve => {\n      tx.onabort = () => resolve('abort');\n      tx.oncomplete = () => resolve('complete');\n    });\n    store.add({id: 1}).onsuccess = () => console.log('first success');\n    store.add({id: 1}).onerror = e => console.log(e.target.error.name);\n    console.log(await ended, tx.error.name);\n    const read = db.transaction('notes');\n    const done = new Promise((resolve, reject) => {\n      read.oncomplete = resolve;\n      read.onabort = () => reject(read.error);\n    });\n    console.log(read.mode);\n    try { read.objectStore('notes').put({id: 2}); }\n    catch (e) { console.log(e.name); }\n    const value = await request(read.objectStore('notes').get(1));\n    console.log(value === undefined);\n    await done;\n  } finally {\n    db?.close();\n    await request(indexedDB.deleteDatabase(name));\n  }\n})();",
-          "context": "専用ローカルHTTPオリジン上の独立したブラウザclassic script。非同期処理の完了を待ちます。毎回ランダム名の実験用DBのみ作成し、接続を閉じて削除します。既存の利用者データは変更しません。",
-          "labId": "LAB-24",
-          "scopeDetailIds": [
-            "2.5.2-records",
-            "2.5.2-request"
+          "id": "REF-2.5.2-rollback",
+          "kind": "rule",
+          "name": "要求成功とロールバック",
+          "summary": "一部の要求が成功しても、トランザクションが中断されると一連の変更が取り消されます。",
+          "aliases": [],
+          "constraints": [
+            "request.successだけで保存完了と判断せずtransaction.completeを確認します。",
+            "要求errorのpreventDefault()で既定の中断を防げる場合がありますが、失敗した要求が成功に変わるわけではありません。"
           ],
-          "sourceIds": [
-            "idb-spec",
-            "idb-guide"
-          ]
-        },
-        {
-          "type": "paragraph",
-          "text": "1件目の要求は成功しますが、2件目の重複キーエラーによって既定の動作でトランザクションがabortし、最初の追加も取り消されます。その後のreadonlyではputが同期的にReadOnlyErrorとなり、get(1)の結果はundefinedです。同期例外のtry/catchと非同期のerror/abortは別に監視します。要求errorのpreventDefault()で既定のabortを抑えられる場合がありますが、失敗を無視する設計は避けます。",
+          "relatedIds": [
+            "DAY-24",
+            "LAB-24"
+          ],
           "scopeDetailIds": [
-            "2.5.2-request",
             "2.5.2-records"
           ],
           "sourceIds": [
+            "official-v25",
+            "idb-spec"
+          ]
+        },
+        {
+          "id": "REF-2.5.2-quota",
+          "kind": "rule",
+          "name": "容量と保存失敗",
+          "summary": "保存容量はブラウザや保存領域の状態に依存します。QuotaExceededErrorなどの失敗を扱います。",
+          "aliases": [],
+          "constraints": [
+            "固定容量を仮定せず、要求とトランザクションのエラーを確認します。"
+          ],
+          "relatedIds": [
+            "DAY-24",
+            "LAB-24"
+          ],
+          "scopeDetailIds": [
+            "2.5.2-compare",
+            "2.5.2-records"
+          ],
+          "sourceIds": [
+            "official-v25",
             "idb-spec"
           ]
         }
@@ -483,52 +1679,139 @@
     {
       "id": "REF-2.5.2-s6",
       "title": "版変更と実験データの後始末",
-      "blocks": [
+      "items": [
         {
-          "type": "code",
-          "language": "js",
-          "code": "(async () => {\n  const name = 'day24-' + crypto.randomUUID();\n  const request = q => new Promise((resolve, reject) => {\n    q.onsuccess = () => resolve(q.result);\n    q.onerror = () => reject(q.error);\n  });\n  let db;\n  try {\n    const first = indexedDB.open(name, 1);\n    first.onupgradeneeded = () => {\n      first.result.createObjectStore('old');\n    };\n    db = await request(first);\n    db.onversionchange = e => {\n      console.log('versionchange', e.oldVersion, e.newVersion);\n      db.close();\n    };\n    const second = indexedDB.open(name, 2);\n    second.onupgradeneeded = () => {\n      second.result.deleteObjectStore('old');\n      second.result.createObjectStore('new');\n    };\n    db = await request(second);\n    console.log(db.version, [...db.objectStoreNames].join(','));\n    try { await request(indexedDB.open(name, 1)); }\n    catch (e) { console.log(e.name); }\n  } finally {\n    db?.close();\n    await request(indexedDB.deleteDatabase(name));\n  }\n})();",
-          "context": "専用ローカルHTTPオリジン上の独立したブラウザclassic script。非同期処理の完了を待ちます。毎回ランダム名の実験用DBのみ作成し、接続を閉じて削除します。既存の利用者データは変更しません。",
-          "labId": "LAB-24",
-          "scopeDetailIds": [
-            "2.5.2-factory",
-            "2.5.2-database",
-            "2.5.2-request"
+          "id": "REF-2.5.2-upgrade",
+          "kind": "event",
+          "name": "IDBOpenDBRequest.upgradeneeded",
+          "summary": "新規DBまたは版上げのための構造変更を通知します。",
+          "aliases": [],
+          "constraints": [
+            "ストア作成・削除はこのトランザクション内で行います。"
           ],
-          "sourceIds": [
-            "idb-spec",
-            "idb-guide"
-          ]
-        },
-        {
-          "type": "paragraph",
-          "text": "旧接続はversionchangeイベントで閉じます。版2で旧ストアを削除して新ストアを作成し、その後の版1指定はVersionErrorになります。実運用の版変更では既存データの移行を設計し、不要でないストアを無条件に削除しません。削除と版更新のblockedは別タブの接続を閉じるなどして解消します。",
+          "relatedIds": [
+            "DAY-24",
+            "LAB-24"
+          ],
           "scopeDetailIds": [
             "2.5.2-factory",
             "2.5.2-database"
           ],
           "sourceIds": [
+            "official-v25",
             "idb-spec"
-          ]
+          ],
+          "syntax": "open.addEventListener('upgradeneeded', handler)",
+          "syntaxLanguage": "javascript",
+          "event": {
+            "type": "IDBVersionChangeEvent",
+            "target": "IDBOpenDBRequest",
+            "description": "版変更トランザクション開始時。"
+          },
+          "example": {
+            "language": "javascript",
+            "code": "open.onupgradeneeded=e=>console.log(e.oldVersion,e.newVersion);",
+            "context": "ローカルの専用テストオリジンのブラウザclassic script。既存DBを使わず、実験終了後に接続を閉じてDBを削除します。 openはindexedDB.open()の要求です。",
+            "labId": "LAB-24"
+          }
         },
         {
-          "type": "paragraph",
-          "text": "各例は専用ローカルHTTPオリジン上でランダム名の実験DBを作り、finallyで閉じて削除します。隔離された不透明オリジンのiframeではIndexedDBを利用できない場合があります。LAB-24で実ブラウザの結果を確認してください。",
+          "id": "REF-2.5.2-blocked",
+          "kind": "event",
+          "name": "IDBOpenDBRequest.blocked",
+          "summary": "既存接続が版上げ・削除を妨げていることを通知します。",
+          "aliases": [],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-24",
+            "LAB-24"
+          ],
           "scopeDetailIds": [
-            "2.5.2-compare",
+            "2.5.2-factory"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "idb-spec"
+          ],
+          "syntax": "open.addEventListener('blocked', handler)",
+          "syntaxLanguage": "javascript",
+          "event": {
+            "type": "IDBVersionChangeEvent",
+            "target": "IDBOpenDBRequest",
+            "description": "他の接続が閉じるのを待つとき。"
+          },
+          "example": {
+            "language": "javascript",
+            "code": "open.onblocked=()=>console.log('close other connections');",
+            "context": "ローカルの専用テストオリジンのブラウザclassic script。既存DBを使わず、実験終了後に接続を閉じてDBを削除します。 openはopenまたはdeleteDatabase要求です。",
+            "labId": "LAB-24"
+          }
+        },
+        {
+          "id": "REF-2.5.2-versionchange",
+          "kind": "event",
+          "name": "IDBDatabase.versionchange",
+          "summary": "他の要求によりこの接続先の版変更または削除が必要になったことを通知します。",
+          "aliases": [],
+          "constraints": [
+            "削除要求のnewVersionはnull。既存接続を閉じることで相手の要求を進められます。"
+          ],
+          "relatedIds": [
+            "DAY-24",
+            "LAB-24"
+          ],
+          "scopeDetailIds": [
+            "2.5.2-database"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "idb-spec"
+          ],
+          "syntax": "db.addEventListener('versionchange', handler)",
+          "syntaxLanguage": "javascript",
+          "event": {
+            "type": "IDBVersionChangeEvent",
+            "target": "IDBDatabase",
+            "description": "版変更または削除の要求時。"
+          },
+          "example": {
+            "language": "javascript",
+            "code": "db.onversionchange=e=>{console.log(e.oldVersion,e.newVersion);db.close();};",
+            "context": "ローカルの専用テストオリジンのブラウザclassic script。既存DBを使わず、実験終了後に接続を閉じてDBを削除します。 dbは開いた接続で、notesストアが存在します。",
+            "labId": "LAB-24"
+          }
+        },
+        {
+          "id": "REF-2.5.2-cleanup",
+          "kind": "rule",
+          "name": "実験DBの後始末",
+          "summary": "実験には専用オリジンと新規DBを用い、接続を閉じて削除要求の完了を待ちます。",
+          "aliases": [],
+          "constraints": [
+            "隔離iframeの不透明オリジンでは利用できない場合があります。既存の学習データを削除しないでください。"
+          ],
+          "relatedIds": [
+            "DAY-24",
+            "LAB-24"
+          ],
+          "scopeDetailIds": [
             "2.5.2-factory",
             "2.5.2-database"
           ],
           "sourceIds": [
+            "official-v25",
             "idb-spec"
-          ]
-        },
-        {
-          "type": "labLink",
-          "labId": "LAB-24",
-          "text": "IndexedDBの接続・保存・ロールバックを実ブラウザで検証する"
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "db.close(); const q=indexedDB.deleteDatabase(db.name); q.onsuccess=()=>console.log('deleted');",
+            "context": "ローカルの専用テストオリジンのブラウザclassic script。既存DBを使わず、実験終了後に接続を閉じてDBを削除します。 dbは開いた接続で、notesストアが存在します。 このDBが実験専用であることを確認済みです。",
+            "labId": "LAB-24"
+          }
         }
       ]
     }
-  ]
+  ],
+  "referenceVersion": 2,
+  "summary": "IndexedDBのファクトリ、接続、要求、トランザクション、ストアのAPIと例外を個別に引くためのリファレンスです。要求の成功とトランザクションの確定を区別します。"
 }
