@@ -1,0 +1,839 @@
+{
+  "id": "CHEAT-2.2.4",
+  "kind": "cheatsheet",
+  "title": "Selectors API（要素の検索と操作）",
+  "status": "verified",
+  "scope": [
+    "2.2.4"
+  ],
+  "prerequisites": [
+    "DAY-12",
+    "REF-2.2.4"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "dom",
+      "title": "WHATWG DOM Standard",
+      "url": "https://dom.spec.whatwg.org/",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "css",
+      "title": "W3C Selectors Level 4",
+      "url": "https://www.w3.org/TR/selectors-4/",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "escape",
+      "title": "MDN CSS.escape()",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/CSS/escape_static",
+      "checked": "2026-12-19"
+    }
+  ],
+  "sections": [
+    {
+      "id": "CHEAT-2.2.4-s1",
+      "title": "検索条件とメソッド",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Selectors APIは、CSS selector（CSSセレクター）でDOM要素を検索します。検索だけでは要素の見た目や内容は変わりません。",
+          "scopeDetailIds": [
+            "2.2.4-selectors"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom",
+            "css"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.4-h01",
+          "prompt": "最初に一致した要素を返すメソッドは ［　］ です。",
+          "answer": "querySelector()",
+          "reason": "複数の条件を指定してもツリー順の最初の一致です。",
+          "scopeDetailIds": [
+            "2.2.4-selectors"
+          ],
+          "sourceIds": [
+            "dom"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "REF-2.2.4"
+          ],
+          "labId": "LAB-12"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.4-h02",
+          "prompt": "一致する全要素を返すメソッドは ［　］ です。",
+          "answer": "querySelectorAll()",
+          "reason": "結果は静的NodeListです。",
+          "scopeDetailIds": [
+            "2.2.4-selectors"
+          ],
+          "sourceIds": [
+            "dom"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "REF-2.2.4"
+          ],
+          "labId": "LAB-12"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.4-h03",
+          "prompt": "id が menu の要素を指定するセレクターは ［　］ です。",
+          "answer": "#menu",
+          "reason": "# はIDセレクターです。",
+          "scopeDetailIds": [
+            "2.2.4-selectors"
+          ],
+          "sourceIds": [
+            "css"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "REF-2.2.4"
+          ],
+          "labId": "LAB-12"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.4-h04",
+          "prompt": "active クラスを持つ要素を指定するセレクターは ［　］ です。",
+          "answer": ".active",
+          "reason": "ドットはクラスセレクターです。",
+          "scopeDetailIds": [
+            "2.2.4-selectors"
+          ],
+          "sourceIds": [
+            "css"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "REF-2.2.4"
+          ],
+          "labId": "LAB-12"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.4-h05",
+          "prompt": "li要素であり同時にactiveクラスを持つ条件は ［　］ です。",
+          "answer": "li.active",
+          "reason": "空白を挟まない複合セレクターは同じ要素に複数条件を課します。",
+          "scopeDetailIds": [
+            "2.2.4-selectors"
+          ],
+          "sourceIds": [
+            "css"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "REF-2.2.4"
+          ],
+          "labId": "LAB-12"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.4-h06",
+          "prompt": "data-state 属性の値が open の要素を検索する条件は ［　］ です。",
+          "answer": "[data-state='open']",
+          "reason": "属性値に一致する条件です。",
+          "scopeDetailIds": [
+            "2.2.4-selectors"
+          ],
+          "sourceIds": [
+            "css"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "REF-2.2.4"
+          ],
+          "labId": "LAB-12"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.4-h07",
+          "prompt": "ul の直接の子である li を選択する条件は ［　］ です。",
+          "answer": "ul > li",
+          "reason": "子結合子は親子1段だけを対象にします。",
+          "scopeDetailIds": [
+            "2.2.4-selectors"
+          ],
+          "sourceIds": [
+            "css"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "REF-2.2.4"
+          ],
+          "labId": "LAB-12"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.4-h08",
+          "prompt": "ul のすべての子孫 li を選択する条件は ［　］ です。",
+          "answer": "ul li",
+          "reason": "子孫結合子は1段以上離れた子孫にも一致します。",
+          "scopeDetailIds": [
+            "2.2.4-selectors"
+          ],
+          "sourceIds": [
+            "css"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "REF-2.2.4"
+          ],
+          "labId": "LAB-12"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.4-h09",
+          "prompt": "h2 の直後の兄弟pを指定する条件は ［　］ です。",
+          "answer": "h2 + p",
+          "reason": "隣接する後続兄弟に限定します。",
+          "scopeDetailIds": [
+            "2.2.4-selectors"
+          ],
+          "sourceIds": [
+            "css"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "REF-2.2.4"
+          ],
+          "labId": "LAB-12"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.4-h10",
+          "prompt": "h2 に続く同じ親のすべてのpを指定する条件は ［　］ です。",
+          "answer": "h2 ~ p",
+          "reason": "後続兄弟結合子は隣接している必要がありません。",
+          "scopeDetailIds": [
+            "2.2.4-selectors"
+          ],
+          "sourceIds": [
+            "css"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "REF-2.2.4"
+          ],
+          "labId": "LAB-12"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.4-h11",
+          "prompt": "active または urgent クラスの条件を区切る記号は ［　］ です。",
+          "answer": ",",
+          "reason": "セレクターリストはOR条件で、同じ要素は重複しません。",
+          "scopeDetailIds": [
+            "2.2.4-selectors"
+          ],
+          "sourceIds": [
+            "css",
+            "dom"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "REF-2.2.4"
+          ],
+          "labId": "LAB-12"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.2.4-s2",
+      "title": "検索範囲とエラー",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "次のHTMLを独立した文書のbodyに置いたと仮定します。<section id=\"menu\"><p class=\"pick\">A</p><div><p class=\"pick special\">B</p></div><p class=\"special\">C</p></section><p class=\"pick\">D</p>。menu は document.getElementById('menu') の結果です。",
+          "scopeDetailIds": [
+            "2.2.4-selectors"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom",
+            "css"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.4-h12",
+          "prompt": "menu.querySelector('.special, .pick').textContent の結果は ［　］ です。",
+          "answer": "A",
+          "reason": "条件の列挙順ではなく文書内の順番で最初の一致を選びます。",
+          "scopeDetailIds": [
+            "2.2.4-selectors"
+          ],
+          "sourceIds": [
+            "dom",
+            "css"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "REF-2.2.4"
+          ],
+          "labId": "LAB-12"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.4-h13",
+          "prompt": "menu.querySelectorAll('.special, .pick').length の結果は ［　］ です。",
+          "answer": "3",
+          "reason": "A、B、Cが一致し、Bは重複しません。Dは検索範囲外です。",
+          "scopeDetailIds": [
+            "2.2.4-selectors"
+          ],
+          "sourceIds": [
+            "dom",
+            "css"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "REF-2.2.4"
+          ],
+          "labId": "LAB-12"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.4-h14",
+          "prompt": "menu.querySelectorAll(':scope > .pick').length は ［　］ です。",
+          "answer": "1",
+          "reason": ":scope は検索起点のmenuを表し、その直下ではAだけがpickです。",
+          "scopeDetailIds": [
+            "2.2.4-selectors"
+          ],
+          "sourceIds": [
+            "dom",
+            "css"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "REF-2.2.4"
+          ],
+          "labId": "LAB-12"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.4-h15",
+          "prompt": "menu.querySelectorAll('body .pick').length は ［　］ です。",
+          "answer": "2",
+          "reason": "結果はmenuの子孫だけですが、祖先条件はmenuの外のbodyにも照合できます。",
+          "scopeDetailIds": [
+            "2.2.4-selectors"
+          ],
+          "sourceIds": [
+            "dom",
+            "css"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "REF-2.2.4"
+          ],
+          "labId": "LAB-12"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.4-h16",
+          "prompt": "menu.querySelector('#menu') の結果は ［　］ です。",
+          "answer": "null",
+          "reason": "Element.querySelector() は自身ではなく子孫を返します。",
+          "scopeDetailIds": [
+            "2.2.4-selectors"
+          ],
+          "sourceIds": [
+            "dom",
+            "css"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "REF-2.2.4"
+          ],
+          "labId": "LAB-12"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.4-h17",
+          "prompt": "document.querySelectorAll('.missing').length は ［　］ です。",
+          "answer": "0",
+          "reason": "有効な条件で一致がない場合、空のNodeListを返します。",
+          "scopeDetailIds": [
+            "2.2.4-selectors"
+          ],
+          "sourceIds": [
+            "dom",
+            "css"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "REF-2.2.4"
+          ],
+          "labId": "LAB-12"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.4-h18",
+          "prompt": "document.querySelectorAll('[') が投げるDOMExceptionの名前は ［　］ です。",
+          "answer": "SyntaxError",
+          "reason": "不正な構文と有効な条件で一致しない場合は区別します。",
+          "scopeDetailIds": [
+            "2.2.4-selectors"
+          ],
+          "sourceIds": [
+            "dom",
+            "css"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "REF-2.2.4"
+          ],
+          "labId": "LAB-12"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.4-h19",
+          "prompt": "id の文字列をセレクターの識別子部分として安全に組み立てるには ［　］ を使います。",
+          "answer": "CSS.escape()",
+          "reason": "任意のセレクター全体ではなく識別子部分をエスケープします。",
+          "scopeDetailIds": [
+            "2.2.4-selectors"
+          ],
+          "sourceIds": [
+            "escape"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "REF-2.2.4"
+          ],
+          "labId": "LAB-12"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.4-h20",
+          "prompt": "IDをCSSセレクターとして解釈せずに検索するDocumentのメソッドは ［　］ です。",
+          "answer": "getElementById()",
+          "reason": "ID文字列をそのまま渡せます。Elementにはこのメソッドはありません。",
+          "scopeDetailIds": [
+            "2.2.4-selectors"
+          ],
+          "sourceIds": [
+            "dom"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "REF-2.2.4"
+          ],
+          "labId": "LAB-12"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.2.4-s3",
+      "title": "取得結果とDOM変更",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "単一要素の取得結果はElementまたはnull、複数検索はNodeListです。静的リストも中身は要素への参照なので、要素の属性や内容の変更は観測できます。",
+          "scopeDetailIds": [
+            "2.2.4-results"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.4-h21",
+          "prompt": "querySelector() で一致した要素のインターフェースは ［　］ です。",
+          "answer": "Element",
+          "reason": "単一要素を返します。",
+          "scopeDetailIds": [
+            "2.2.4-results"
+          ],
+          "sourceIds": [
+            "dom"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "REF-2.2.4"
+          ],
+          "labId": "LAB-12"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.4-h22",
+          "prompt": "querySelectorAll() の戻り値の型は ［　］ です。",
+          "answer": "NodeList",
+          "reason": "Arrayとは異なるコレクションです。",
+          "scopeDetailIds": [
+            "2.2.4-results"
+          ],
+          "sourceIds": [
+            "dom"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "REF-2.2.4"
+          ],
+          "labId": "LAB-12"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.4-h23",
+          "prompt": "querySelectorAll() のNodeListのメンバー集合は ［　］ です。",
+          "answer": "静的",
+          "reason": "後からDOMが変わっても自動的に再検索されません。",
+          "scopeDetailIds": [
+            "2.2.4-results"
+          ],
+          "sourceIds": [
+            "dom"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "REF-2.2.4"
+          ],
+          "labId": "LAB-12"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.4-h24",
+          "prompt": "NodeListの要素数を得るプロパティは ［　］ です。",
+          "answer": "length",
+          "reason": "空リストなら0です。",
+          "scopeDetailIds": [
+            "2.2.4-results"
+          ],
+          "sourceIds": [
+            "dom"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "REF-2.2.4"
+          ],
+          "labId": "LAB-12"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.4-h25",
+          "prompt": "NodeList.item(100) で範囲外なら ［　］ が返ります。",
+          "answer": "null",
+          "reason": "添字で直接参照するとundefinedになります。",
+          "scopeDetailIds": [
+            "2.2.4-results"
+          ],
+          "sourceIds": [
+            "dom"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "REF-2.2.4"
+          ],
+          "labId": "LAB-12"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.4-h26",
+          "prompt": "getElementsByClassName() が返すコレクションの型は ［　］ です。",
+          "answer": "HTMLCollection",
+          "reason": "ライブなので一致する要素がDOMの変更に従って変わります。",
+          "scopeDetailIds": [
+            "2.2.4-results"
+          ],
+          "sourceIds": [
+            "dom"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "REF-2.2.4"
+          ],
+          "labId": "LAB-12"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.4-h27",
+          "prompt": "childNodesのNodeListは静的ではなく ［　］ です。",
+          "answer": "ライブ",
+          "reason": "型名NodeListだけでは更新方式を判断できません。",
+          "scopeDetailIds": [
+            "2.2.4-results"
+          ],
+          "sourceIds": [
+            "dom"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "REF-2.2.4"
+          ],
+          "labId": "LAB-12"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.4-h28",
+          "prompt": "要素にHTMLではなく文字列として内容を設定するプロパティは ［　］ です。",
+          "answer": "textContent",
+          "reason": "HTMLとして解釈されず、既存の子はテキストに置き換わります。",
+          "scopeDetailIds": [
+            "2.2.4-results"
+          ],
+          "sourceIds": [
+            "dom"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "REF-2.2.4"
+          ],
+          "labId": "LAB-12"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.4-h29",
+          "prompt": "属性を追加・変更するElementのメソッドは ［　］ です。",
+          "answer": "setAttribute()",
+          "reason": "属性の存在・値に基づく検索結果は再検索で確認します。",
+          "scopeDetailIds": [
+            "2.2.4-results"
+          ],
+          "sourceIds": [
+            "dom"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "REF-2.2.4"
+          ],
+          "labId": "LAB-12"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.4-h30",
+          "prompt": "新しい要素を作るDocumentのメソッドは ［　］ です。",
+          "answer": "createElement()",
+          "reason": "生成しただけでは文書に挿入されません。",
+          "scopeDetailIds": [
+            "2.2.4-results"
+          ],
+          "sourceIds": [
+            "dom"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "REF-2.2.4"
+          ],
+          "labId": "LAB-12"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.4-h31",
+          "prompt": "親要素の末尾に生成済みのノードを追加するメソッドは ［　］ です。",
+          "answer": "append()",
+          "reason": "コレクションを変更するのではなくDOMを変更します。",
+          "scopeDetailIds": [
+            "2.2.4-results"
+          ],
+          "sourceIds": [
+            "dom"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "REF-2.2.4"
+          ],
+          "labId": "LAB-12"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.4-h32",
+          "prompt": "対象要素自身を親から取り除くメソッドは ［　］ です。",
+          "answer": "remove()",
+          "reason": "静的NodeListにその参照が残る場合があります。",
+          "scopeDetailIds": [
+            "2.2.4-results"
+          ],
+          "sourceIds": [
+            "dom"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "REF-2.2.4"
+          ],
+          "labId": "LAB-12"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.4-h33",
+          "prompt": "クラスを追加するメソッドは element.classList.［　］ です。",
+          "answer": "add()",
+          "reason": "検索条件を変えるには要素自体を操作します。",
+          "scopeDetailIds": [
+            "2.2.4-results"
+          ],
+          "sourceIds": [
+            "dom"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "REF-2.2.4"
+          ],
+          "labId": "LAB-12"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.4-h34",
+          "prompt": "クラスを削除するメソッドは element.classList.［　］ です。",
+          "answer": "remove()",
+          "reason": "静的NodeListはこの変更で再検索されません。",
+          "scopeDetailIds": [
+            "2.2.4-results"
+          ],
+          "sourceIds": [
+            "dom"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "REF-2.2.4"
+          ],
+          "labId": "LAB-12"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.2.4-s4",
+      "title": "追加・変更・削除を予測する",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "独立したulの子に <li class=\"pick\">A</li><li class=\"pick\">B</li> があるとします。snapshot = ul.querySelectorAll('.pick')、live = ul.getElementsByClassName('pick') と取得します。その後 snapshot[0].textContent = 'A!'、snapshot[1].remove() を実行し、classがpickでテキストCのliを末尾に追加します。",
+          "scopeDetailIds": [
+            "2.2.4-results"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.4-h35",
+          "prompt": "[...snapshot].map(p => p.textContent).join(',') の結果は ［　］ です。",
+          "answer": "A!,B",
+          "reason": "静的リストのメンバーは元の要素のままで、Aの内容変更は参照から見えます。",
+          "scopeDetailIds": [
+            "2.2.4-results"
+          ],
+          "sourceIds": [
+            "dom"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "REF-2.2.4"
+          ],
+          "labId": "LAB-12"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.4-h36",
+          "prompt": "[...live].map(p => p.textContent).join(',') の結果は ［　］ です。",
+          "answer": "A!,C",
+          "reason": "ライブコレクションは削除・追加を反映します。",
+          "scopeDetailIds": [
+            "2.2.4-results"
+          ],
+          "sourceIds": [
+            "dom"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "REF-2.2.4"
+          ],
+          "labId": "LAB-12"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.4-h37",
+          "prompt": "snapshot[1].parentNode === null の結果は ［　］ です。",
+          "answer": "true",
+          "reason": "BはDOMから削除されましたが参照は残ります。",
+          "scopeDetailIds": [
+            "2.2.4-results"
+          ],
+          "sourceIds": [
+            "dom"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "REF-2.2.4"
+          ],
+          "labId": "LAB-12"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.4-h38",
+          "prompt": "ul.querySelectorAll('.pick').length は ［　］ です。",
+          "answer": "2",
+          "reason": "改めて検索すればAとCが得られます。",
+          "scopeDetailIds": [
+            "2.2.4-results"
+          ],
+          "sourceIds": [
+            "dom"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "REF-2.2.4"
+          ],
+          "labId": "LAB-12"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.4-h39",
+          "prompt": "さらに snapshot[0].classList.remove('pick') を実行した直後、live.length は ［　］ です。",
+          "answer": "1",
+          "reason": "クラスを外すとAは検索条件に一致しなくなります。",
+          "scopeDetailIds": [
+            "2.2.4-results"
+          ],
+          "sourceIds": [
+            "dom"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "REF-2.2.4"
+          ],
+          "labId": "LAB-12"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.4-h40",
+          "prompt": "同じ操作の直後、snapshot.length は ［　］ です。",
+          "answer": "2",
+          "reason": "静的リストのメンバーは変化しません。",
+          "scopeDetailIds": [
+            "2.2.4-results"
+          ],
+          "sourceIds": [
+            "dom"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "REF-2.2.4"
+          ],
+          "labId": "LAB-12"
+        }
+      ]
+    }
+  ]
+}
