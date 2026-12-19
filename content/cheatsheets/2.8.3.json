@@ -1,0 +1,1035 @@
+{
+  "id": "CHEAT-2.8.3",
+  "kind": "cheatsheet",
+  "title": "オフライン・旧ApplicationCache",
+  "status": "verified",
+  "scope": [
+    "2.8.3"
+  ],
+  "prerequisites": [
+    "DAY-33",
+    "REF-2.8.3"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "historic",
+      "title": "W3C HTML5 Recommendation (2014) — Offline Web applications",
+      "url": "https://www.w3.org/TR/2014/REC-html5-20141028/browsers.html#offline",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "removal",
+      "title": "Chromium / web.dev — Preparing for AppCache removal",
+      "url": "https://web.dev/articles/appcache-removal",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "online",
+      "title": "WHATWG HTML — Browser state",
+      "url": "https://html.spec.whatwg.org/multipage/system-state.html#dom-navigator-online",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "fetch",
+      "title": "MDN — Window: fetch() method",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/fetch",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "response-ok",
+      "title": "MDN — Response: ok property",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Response/ok",
+      "checked": "2026-12-19"
+    }
+  ],
+  "sections": [
+    {
+      "id": "CHEAT-2.8.3-s1",
+      "title": "旧ApplicationCacheとマニフェスト",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "この節から第3節は2014年HTML5の旧仕様です。AppCacheは現行Chromiumでは廃止済みであり、実行可能な現行APIとしては扱いません。",
+          "scopeDetailIds": [
+            "2.8.3-appcache"
+          ],
+          "sourceIds": [
+            "historic",
+            "removal"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.3-h01",
+          "prompt": "旧HTML5でオフライン用資源を管理するインターフェースは［　］です。",
+          "answer": "ApplicationCache",
+          "reason": "AppCacheとも呼ばれる旧機能です。",
+          "scopeDetailIds": [
+            "2.8.3-appcache"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "historic",
+            "removal"
+          ],
+          "relatedIds": [
+            "DAY-33",
+            "REF-2.8.3"
+          ],
+          "labId": "LAB-33"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.3-h02",
+          "prompt": "旧html要素でキャッシュマニフェストを指定する属性は［　］です。",
+          "answer": "manifest",
+          "reason": "同一オリジンのマニフェストを指定します。",
+          "scopeDetailIds": [
+            "2.8.3-appcache"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "historic",
+            "removal"
+          ],
+          "relatedIds": [
+            "DAY-33",
+            "REF-2.8.3"
+          ],
+          "labId": "LAB-33"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.3-h03",
+          "prompt": "旧マニフェストの先頭行は［　］です。",
+          "answer": "CACHE MANIFEST",
+          "reason": "マニフェスト形式を識別します。",
+          "scopeDetailIds": [
+            "2.8.3-appcache"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "historic",
+            "removal"
+          ],
+          "relatedIds": [
+            "DAY-33",
+            "REF-2.8.3"
+          ],
+          "labId": "LAB-33"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.3-h04",
+          "prompt": "旧マニフェストのMIMEタイプは［　］です。",
+          "answer": "text/cache-manifest",
+          "reason": "UTF-8で記述する旧形式です。",
+          "scopeDetailIds": [
+            "2.8.3-appcache"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "historic",
+            "removal"
+          ],
+          "relatedIds": [
+            "DAY-33",
+            "REF-2.8.3"
+          ],
+          "labId": "LAB-33"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.3-h05",
+          "prompt": "明示的に保存する資源を列挙する区分は［　］です。",
+          "answer": "CACHE:",
+          "reason": "例としてapp.jsなどを指定します。",
+          "scopeDetailIds": [
+            "2.8.3-appcache"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "historic",
+            "removal"
+          ],
+          "relatedIds": [
+            "DAY-33",
+            "REF-2.8.3"
+          ],
+          "labId": "LAB-33"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.3-h06",
+          "prompt": "通常のネットワーク取得を許可する範囲の区分は［　］です。",
+          "answer": "NETWORK:",
+          "reason": "通常のHTTPキャッシュが利用されることもあります。",
+          "scopeDetailIds": [
+            "2.8.3-appcache"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "historic",
+            "removal"
+          ],
+          "relatedIds": [
+            "DAY-33",
+            "REF-2.8.3"
+          ],
+          "labId": "LAB-33"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.3-h07",
+          "prompt": "ネットワーク取得失敗時の代替資源を指定する区分は［　］です。",
+          "answer": "FALLBACK:",
+          "reason": "対象範囲と代替URLの組を指定します。",
+          "scopeDetailIds": [
+            "2.8.3-appcache"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "historic",
+            "removal"
+          ],
+          "relatedIds": [
+            "DAY-33",
+            "REF-2.8.3"
+          ],
+          "labId": "LAB-33"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.3-h08",
+          "prompt": "旧キャッシュの更新を誘発するため、通常は資源だけでなく［　］の内容を変更します。",
+          "answer": "マニフェスト",
+          "reason": "内容が同一なら資源変更だけでは更新されないことがあります。",
+          "scopeDetailIds": [
+            "2.8.3-appcache"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "historic",
+            "removal"
+          ],
+          "relatedIds": [
+            "DAY-33",
+            "REF-2.8.3"
+          ],
+          "labId": "LAB-33"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.3-h09",
+          "prompt": "新版の必須資源取得に失敗した場合、不完全な新版は［　］。",
+          "answer": "採用しない",
+          "reason": "完全な版を利用する設計です。",
+          "scopeDetailIds": [
+            "2.8.3-appcache"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "historic",
+            "removal"
+          ],
+          "relatedIds": [
+            "DAY-33",
+            "REF-2.8.3"
+          ],
+          "labId": "LAB-33"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.3-h10",
+          "prompt": "現行のオフライン設計で利用される代表的な仕組みは［　］です。",
+          "answer": "Service Worker",
+          "reason": "Cache APIと組み合わせられますが、旧AppCacheの直接の互換APIではありません。",
+          "scopeDetailIds": [
+            "2.8.3-appcache"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "historic",
+            "removal"
+          ],
+          "relatedIds": [
+            "DAY-33",
+            "REF-2.8.3"
+          ],
+          "labId": "LAB-33"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.8.3-s2",
+      "title": "旧状態定数と更新・切替",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "以下の数値は旧ApplicationCache.statusの定数です。状態定数（大文字）とイベント名（小文字）を混同しないようにします。",
+          "scopeDetailIds": [
+            "2.8.3-state"
+          ],
+          "sourceIds": [
+            "historic"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.3-h11",
+          "prompt": "旧Windowでキャッシュオブジェクトを得るプロパティは window.［　］ です。",
+          "answer": "applicationCache",
+          "reason": "旧仕様ではキャッシュ未関連付けでもオブジェクトが存在します。",
+          "scopeDetailIds": [
+            "2.8.3-state"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "historic"
+          ],
+          "relatedIds": [
+            "DAY-33",
+            "REF-2.8.3"
+          ],
+          "labId": "LAB-33"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.3-h12",
+          "prompt": "現在の旧キャッシュ状態を読むプロパティは［　］です。",
+          "answer": "status",
+          "reason": "読み取り専用の数値を返します。",
+          "scopeDetailIds": [
+            "2.8.3-state"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "historic"
+          ],
+          "relatedIds": [
+            "DAY-33",
+            "REF-2.8.3"
+          ],
+          "labId": "LAB-33"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.3-h13",
+          "prompt": "未関連付けを示すUNCACHEDの数値は［　］です。",
+          "answer": "0",
+          "reason": "キャッシュとの関連付けがない状態です。",
+          "scopeDetailIds": [
+            "2.8.3-state"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "historic"
+          ],
+          "relatedIds": [
+            "DAY-33",
+            "REF-2.8.3"
+          ],
+          "labId": "LAB-33"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.3-h14",
+          "prompt": "最新の版に関連付けられ更新処理中でないIDLEは［　］です。",
+          "answer": "1",
+          "reason": "廃止されていない状態を前提とします。",
+          "scopeDetailIds": [
+            "2.8.3-state"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "historic"
+          ],
+          "relatedIds": [
+            "DAY-33",
+            "REF-2.8.3"
+          ],
+          "labId": "LAB-33"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.3-h15",
+          "prompt": "更新確認中のCHECKINGは［　］です。",
+          "answer": "2",
+          "reason": "マニフェストの確認段階です。",
+          "scopeDetailIds": [
+            "2.8.3-state"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "historic"
+          ],
+          "relatedIds": [
+            "DAY-33",
+            "REF-2.8.3"
+          ],
+          "labId": "LAB-33"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.3-h16",
+          "prompt": "資源取得中のDOWNLOADINGは［　］です。",
+          "answer": "3",
+          "reason": "まだ完了ではありません。",
+          "scopeDetailIds": [
+            "2.8.3-state"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "historic"
+          ],
+          "relatedIds": [
+            "DAY-33",
+            "REF-2.8.3"
+          ],
+          "labId": "LAB-33"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.3-h17",
+          "prompt": "完全な新版があり古い版を使用中のUPDATEREADYは［　］です。",
+          "answer": "4",
+          "reason": "更新処理がidleでグループが廃止されていない状態です。",
+          "scopeDetailIds": [
+            "2.8.3-state"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "historic"
+          ],
+          "relatedIds": [
+            "DAY-33",
+            "REF-2.8.3"
+          ],
+          "labId": "LAB-33"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.3-h18",
+          "prompt": "廃止状態を示すOBSOLETEは［　］です。",
+          "answer": "5",
+          "reason": "関連するキャッシュグループが廃止されています。",
+          "scopeDetailIds": [
+            "2.8.3-state"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "historic"
+          ],
+          "relatedIds": [
+            "DAY-33",
+            "REF-2.8.3"
+          ],
+          "labId": "LAB-33"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.3-h19",
+          "prompt": "旧キャッシュのバックグラウンド更新を要求するメソッドは［　］です。",
+          "answer": "update()",
+          "reason": "その場で新版へ切り替えるメソッドではありません。",
+          "scopeDetailIds": [
+            "2.8.3-state"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "historic"
+          ],
+          "relatedIds": [
+            "DAY-33",
+            "REF-2.8.3"
+          ],
+          "labId": "LAB-33"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.3-h20",
+          "prompt": "新しい完全な版に関連付けを切り替えるメソッドは［　］です。",
+          "answer": "swapCache()",
+          "reason": "既にロード済みのDOMやスクリプトは自動で再読み込みされません。",
+          "scopeDetailIds": [
+            "2.8.3-state"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "historic"
+          ],
+          "relatedIds": [
+            "DAY-33",
+            "REF-2.8.3"
+          ],
+          "labId": "LAB-33"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.3-h21",
+          "prompt": "未関連付けのキャッシュで update() を呼ぶと［　］が発生します。",
+          "answer": "InvalidStateError",
+          "reason": "廃止グループでもupdate()は同じ例外になります。",
+          "scopeDetailIds": [
+            "2.8.3-state"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "historic"
+          ],
+          "relatedIds": [
+            "DAY-33",
+            "REF-2.8.3"
+          ],
+          "labId": "LAB-33"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.3-h22",
+          "prompt": "未関連付けで swapCache() を呼ぶと［　］が発生します。",
+          "answer": "InvalidStateError",
+          "reason": "切替対象のキャッシュがありません。",
+          "scopeDetailIds": [
+            "2.8.3-state"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "historic"
+          ],
+          "relatedIds": [
+            "DAY-33",
+            "REF-2.8.3"
+          ],
+          "labId": "LAB-33"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.3-h23",
+          "prompt": "関連付け済みで廃止されておらず、完全な新版がない場合の swapCache() は［　］になります。",
+          "answer": "InvalidStateError",
+          "reason": "新しい完全な版が必要です。",
+          "scopeDetailIds": [
+            "2.8.3-state"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "historic"
+          ],
+          "relatedIds": [
+            "DAY-33",
+            "REF-2.8.3"
+          ],
+          "labId": "LAB-33"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.3-h24",
+          "prompt": "廃止されたグループで swapCache() を呼ぶと、キャッシュとの関連付けを［　］します。",
+          "answer": "解除",
+          "reason": "旧仕様ではネットワークから取得する状態へ移ります。",
+          "scopeDetailIds": [
+            "2.8.3-state"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "historic"
+          ],
+          "relatedIds": [
+            "DAY-33",
+            "REF-2.8.3"
+          ],
+          "labId": "LAB-33"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.8.3-s3",
+      "title": "旧イベントの流れ",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "初回保存・変更なし・更新・廃止・失敗という代表的なイベント列を区別します。progressの回数は資源数などに依存し、固定されません。",
+          "scopeDetailIds": [
+            "2.8.3-events"
+          ],
+          "sourceIds": [
+            "historic"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.3-h25",
+          "prompt": "更新確認や初回マニフェスト取得の開始イベントは［　］です。",
+          "answer": "checking",
+          "reason": "代表的な更新イベント列の先頭です。",
+          "scopeDetailIds": [
+            "2.8.3-events"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "historic"
+          ],
+          "relatedIds": [
+            "DAY-33",
+            "REF-2.8.3"
+          ],
+          "labId": "LAB-33"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.3-h26",
+          "prompt": "マニフェスト変更なしの通知は［　］です。",
+          "answer": "noupdate",
+          "reason": "現在の版を維持します。",
+          "scopeDetailIds": [
+            "2.8.3-events"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "historic"
+          ],
+          "relatedIds": [
+            "DAY-33",
+            "REF-2.8.3"
+          ],
+          "labId": "LAB-33"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.3-h27",
+          "prompt": "初回または新版の資源取得開始は［　］です。",
+          "answer": "downloading",
+          "reason": "取得完了を意味しません。",
+          "scopeDetailIds": [
+            "2.8.3-events"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "historic"
+          ],
+          "relatedIds": [
+            "DAY-33",
+            "REF-2.8.3"
+          ],
+          "labId": "LAB-33"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.3-h28",
+          "prompt": "取得の進捗を通知するイベントは［　］です。",
+          "answer": "progress",
+          "reason": "ProgressEventとして通知されます。",
+          "scopeDetailIds": [
+            "2.8.3-events"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "historic"
+          ],
+          "relatedIds": [
+            "DAY-33",
+            "REF-2.8.3"
+          ],
+          "labId": "LAB-33"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.3-h29",
+          "prompt": "旧progressイベントのloadedとtotalが表す量は主に［　］です。",
+          "answer": "ファイル数",
+          "reason": "旧仕様のAppCache進捗であり、一般のバイト単位の進捗と区別します。",
+          "scopeDetailIds": [
+            "2.8.3-events"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "historic"
+          ],
+          "relatedIds": [
+            "DAY-33",
+            "REF-2.8.3"
+          ],
+          "labId": "LAB-33"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.3-h30",
+          "prompt": "初回の完全な版の保存完了は［　］です。",
+          "answer": "cached",
+          "reason": "更新版の準備完了とは区別します。",
+          "scopeDetailIds": [
+            "2.8.3-events"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "historic"
+          ],
+          "relatedIds": [
+            "DAY-33",
+            "REF-2.8.3"
+          ],
+          "labId": "LAB-33"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.3-h31",
+          "prompt": "新しい完全な版が準備された通知は［　］です。",
+          "answer": "updateready",
+          "reason": "swapCache()による切替を検討できます。",
+          "scopeDetailIds": [
+            "2.8.3-events"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "historic"
+          ],
+          "relatedIds": [
+            "DAY-33",
+            "REF-2.8.3"
+          ],
+          "labId": "LAB-33"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.3-h32",
+          "prompt": "既存グループのマニフェストが404または410となり廃止された通知は［　］です。",
+          "answer": "obsolete",
+          "reason": "初回の取得失敗はerrorとなる場合があります。",
+          "scopeDetailIds": [
+            "2.8.3-events"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "historic"
+          ],
+          "relatedIds": [
+            "DAY-33",
+            "REF-2.8.3"
+          ],
+          "labId": "LAB-33"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.3-h33",
+          "prompt": "必須資源の取得失敗など更新失敗を通知するイベントは［　］です。",
+          "answer": "error",
+          "reason": "既存の完全な版が直ちに消えるとは限りません。",
+          "scopeDetailIds": [
+            "2.8.3-events"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "historic"
+          ],
+          "relatedIds": [
+            "DAY-33",
+            "REF-2.8.3"
+          ],
+          "labId": "LAB-33"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.3-h34",
+          "prompt": "初回成功の代表列 checking → downloading → progress → ［　］。",
+          "answer": "cached",
+          "reason": "初回の保存完了を表します。",
+          "scopeDetailIds": [
+            "2.8.3-events"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "historic"
+          ],
+          "relatedIds": [
+            "DAY-33",
+            "REF-2.8.3"
+          ],
+          "labId": "LAB-33"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.3-h35",
+          "prompt": "更新版成功の代表列 checking → downloading → progress → ［　］。",
+          "answer": "updateready",
+          "reason": "新しい版への切替は別操作です。",
+          "scopeDetailIds": [
+            "2.8.3-events"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "historic"
+          ],
+          "relatedIds": [
+            "DAY-33",
+            "REF-2.8.3"
+          ],
+          "labId": "LAB-33"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.3-h36",
+          "prompt": "変更なしの代表列 checking → ［　］。",
+          "answer": "noupdate",
+          "reason": "更新版の取得には進みません。",
+          "scopeDetailIds": [
+            "2.8.3-events"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "historic"
+          ],
+          "relatedIds": [
+            "DAY-33",
+            "REF-2.8.3"
+          ],
+          "labId": "LAB-33"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.8.3-s4",
+      "title": "現行Navigator.onLineと実際の通信",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "ここからは現行ブラウザのAPIです。接続指標とHTTP応答、ネットワークエラーを独立に判定します。",
+          "scopeDetailIds": [
+            "2.8.3-online"
+          ],
+          "sourceIds": [
+            "online",
+            "fetch"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.3-h37",
+          "prompt": "window.navigator のインターフェース名は［　］です。",
+          "answer": "Navigator",
+          "reason": "ブラウザの状態などを参照します。",
+          "scopeDetailIds": [
+            "2.8.3-online"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "online",
+            "fetch"
+          ],
+          "relatedIds": [
+            "DAY-33",
+            "REF-2.8.3"
+          ],
+          "labId": "LAB-33"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.3-h38",
+          "prompt": "ネットワーク接続可能性を取得するプロパティは navigator.［　］ です。",
+          "answer": "onLine",
+          "reason": "大文字のLに注意します。",
+          "scopeDetailIds": [
+            "2.8.3-online"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "online",
+            "fetch"
+          ],
+          "relatedIds": [
+            "DAY-33",
+            "REF-2.8.3"
+          ],
+          "labId": "LAB-33"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.3-h39",
+          "prompt": "navigator.onLine の型は［　］です。",
+          "answer": "boolean",
+          "reason": "読み取り専用の真偽値です。",
+          "scopeDetailIds": [
+            "2.8.3-online"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "online",
+            "fetch"
+          ],
+          "relatedIds": [
+            "DAY-33",
+            "REF-2.8.3"
+          ],
+          "labId": "LAB-33"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.3-h40",
+          "prompt": "ブラウザが確実にオフラインと判断した場合の値は［　］です。",
+          "answer": "false",
+          "reason": "オンラインの可能性がある場合はtrueです。",
+          "scopeDetailIds": [
+            "2.8.3-online"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "online",
+            "fetch"
+          ],
+          "relatedIds": [
+            "DAY-33",
+            "REF-2.8.3"
+          ],
+          "labId": "LAB-33"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.3-h41",
+          "prompt": "navigator.onLine がtrueなら特定のサーバーへ必ず到達できる、という説明は［　］です。",
+          "answer": "誤り",
+          "reason": "実通信の成功は保証しません。",
+          "scopeDetailIds": [
+            "2.8.3-online"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "online",
+            "fetch"
+          ],
+          "relatedIds": [
+            "DAY-33",
+            "REF-2.8.3"
+          ],
+          "labId": "LAB-33"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.3-h42",
+          "prompt": "接続指標がtrueからfalseに変化したときのイベント名は［　］です。",
+          "answer": "offline",
+          "reason": "Windowなどに通知されます。",
+          "scopeDetailIds": [
+            "2.8.3-online"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "online",
+            "fetch"
+          ],
+          "relatedIds": [
+            "DAY-33",
+            "REF-2.8.3"
+          ],
+          "labId": "LAB-33"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.3-h43",
+          "prompt": "接続指標がfalseからtrueに変化したときのイベント名は［　］です。",
+          "answer": "online",
+          "reason": "接続可能性の変化を通知します。",
+          "scopeDetailIds": [
+            "2.8.3-online"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "online",
+            "fetch"
+          ],
+          "relatedIds": [
+            "DAY-33",
+            "REF-2.8.3"
+          ],
+          "labId": "LAB-33"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.3-h44",
+          "prompt": "合成offlineイベントをdispatchすれば実際の接続状態も変化する、という説明は［　］です。",
+          "answer": "誤り",
+          "reason": "イベントの通知とネットワークの状態は別です。",
+          "scopeDetailIds": [
+            "2.8.3-online"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "online",
+            "fetch"
+          ],
+          "relatedIds": [
+            "DAY-33",
+            "REF-2.8.3"
+          ],
+          "labId": "LAB-33"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.3-h45",
+          "prompt": "実験のfetchがHTTP 200を受け取ったとき、Response.ok は［　］です。",
+          "answer": "true",
+          "reason": "HTTP成功ステータスです。",
+          "scopeDetailIds": [
+            "2.8.3-online"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "online",
+            "fetch",
+            "response-ok"
+          ],
+          "relatedIds": [
+            "DAY-33",
+            "REF-2.8.3"
+          ],
+          "labId": "LAB-33"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.3-h46",
+          "prompt": "実験のfetchがHTTP 503を受け取ったとき、Response.ok は［　］です。",
+          "answer": "false",
+          "reason": "HTTP応答は受信できており、fetchのPromiseは通常fulfilledです。",
+          "scopeDetailIds": [
+            "2.8.3-online"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "online",
+            "fetch",
+            "response-ok"
+          ],
+          "relatedIds": [
+            "DAY-33",
+            "REF-2.8.3"
+          ],
+          "labId": "LAB-33"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.3-h47",
+          "prompt": "Chromiumのオフライン実験でfetchがネットワーク失敗した場合の例外名は［　］です。",
+          "answer": "TypeError",
+          "reason": "HTTP 503を受信する場合とは異なります。",
+          "scopeDetailIds": [
+            "2.8.3-online"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "online",
+            "fetch"
+          ],
+          "relatedIds": [
+            "DAY-33",
+            "REF-2.8.3"
+          ],
+          "labId": "LAB-33"
+        }
+      ]
+    }
+  ]
+}
