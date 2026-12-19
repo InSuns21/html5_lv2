@@ -37,8 +37,14 @@
     },
     {
       "id": "fetch",
-      "title": "WHATWG Fetch",
-      "url": "https://fetch.spec.whatwg.org/",
+      "title": "MDN — Window: fetch() method",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/fetch",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "response-ok",
+      "title": "MDN — Response: ok property",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Response/ok",
       "checked": "2026-12-19"
     }
   ],
@@ -973,7 +979,8 @@
           "sourceIds": [
             "official-v25",
             "online",
-            "fetch"
+            "fetch",
+            "response-ok"
           ],
           "relatedIds": [
             "DAY-33",
@@ -993,7 +1000,8 @@
           "sourceIds": [
             "official-v25",
             "online",
-            "fetch"
+            "fetch",
+            "response-ok"
           ],
           "relatedIds": [
             "DAY-33",
