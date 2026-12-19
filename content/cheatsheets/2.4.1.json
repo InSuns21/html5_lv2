@@ -1,0 +1,895 @@
+{
+  "id": "CHEAT-2.4.1",
+  "kind": "cheatsheet",
+  "title": "メディア要素",
+  "status": "verified",
+  "scope": [
+    "2.4.1"
+  ],
+  "prerequisites": [
+    "DAY-22",
+    "REF-2.4.1"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "media",
+      "title": "WHATWG HTML — Media elements",
+      "url": "https://html.spec.whatwg.org/multipage/media.html#media-elements",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "autoplay",
+      "title": "MDN — Autoplay guide for media and Web Audio APIs",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Autoplay",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "canvas",
+      "title": "WHATWG HTML — Canvas image sources and drawing images",
+      "url": "https://html.spec.whatwg.org/multipage/canvas.html",
+      "checked": "2026-12-19"
+    }
+  ],
+  "sections": [
+    {
+      "id": "CHEAT-2.4.1-s1",
+      "title": "再生の要求・状態・位置",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "audioとvideoは共通のインターフェイスを持ちます。再生を要求する操作と、実際の再生状態、過去に再生した区間を分けて考えます。",
+          "scopeDetailIds": [
+            "2.4.1-playback"
+          ],
+          "sourceIds": [
+            "media"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.4.1-h01",
+          "prompt": "audioとvideoが共通に継承するメディアAPIのインターフェイスは［　］です。",
+          "answer": "HTMLMediaElement",
+          "reason": "HTMLAudioElementとHTMLVideoElementはこのインターフェイスを継承します。",
+          "scopeDetailIds": [
+            "2.4.1-playback"
+          ],
+          "sourceIds": [
+            "media"
+          ],
+          "relatedIds": [
+            "DAY-22",
+            "REF-2.4.1"
+          ],
+          "labId": "LAB-22"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.4.1-h02",
+          "prompt": "標準の再生操作UIを表示する設定は［　］です。",
+          "answer": "controls",
+          "reason": "真偽値の設定であり、実際の再生開始とは別です。",
+          "scopeDetailIds": [
+            "2.4.1-playback"
+          ],
+          "sourceIds": [
+            "media"
+          ],
+          "relatedIds": [
+            "DAY-22",
+            "REF-2.4.1"
+          ],
+          "labId": "LAB-22"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.4.1-h03",
+          "prompt": "自動再生を希望する真偽値プロパティは［　］です。",
+          "answer": "autoplay",
+          "reason": "自動再生を許可するかはブラウザの方針にも依存します。",
+          "scopeDetailIds": [
+            "2.4.1-playback"
+          ],
+          "sourceIds": [
+            "media",
+            "autoplay"
+          ],
+          "relatedIds": [
+            "DAY-22",
+            "REF-2.4.1"
+          ],
+          "labId": "LAB-22"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.4.1-h04",
+          "prompt": "末尾に達した後に繰り返す設定は［　］です。",
+          "answer": "loop",
+          "reason": "非負の再生速度でloopがtrueの場合、通常endedイベントは発生しません。",
+          "scopeDetailIds": [
+            "2.4.1-playback"
+          ],
+          "sourceIds": [
+            "media"
+          ],
+          "relatedIds": [
+            "DAY-22",
+            "REF-2.4.1"
+          ],
+          "labId": "LAB-22"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.4.1-h05",
+          "prompt": "一時停止しているかを表す読取専用の真偽値は［　］です。",
+          "answer": "paused",
+          "reason": "リソースを設定していない初期状態でもtrueです。",
+          "scopeDetailIds": [
+            "2.4.1-playback"
+          ],
+          "sourceIds": [
+            "media"
+          ],
+          "relatedIds": [
+            "DAY-22",
+            "REF-2.4.1"
+          ],
+          "labId": "LAB-22"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.4.1-h06",
+          "prompt": "再生が終端に到達したかを表す読取専用の真偽値は［　］です。",
+          "answer": "ended",
+          "reason": "単なる一時停止と終端到達は別の状態です。",
+          "scopeDetailIds": [
+            "2.4.1-playback"
+          ],
+          "sourceIds": [
+            "media"
+          ],
+          "relatedIds": [
+            "DAY-22",
+            "REF-2.4.1"
+          ],
+          "labId": "LAB-22"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.4.1-h07",
+          "prompt": "再生位置を秒で取得・設定するプロパティは［　］です。",
+          "answer": "currentTime",
+          "reason": "値の設定はシークを要求します。停止中に設定しても再生開始とはなりません。",
+          "scopeDetailIds": [
+            "2.4.1-playback"
+          ],
+          "sourceIds": [
+            "media"
+          ],
+          "relatedIds": [
+            "DAY-22",
+            "REF-2.4.1"
+          ],
+          "labId": "LAB-22"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.4.1-h08",
+          "prompt": "既に再生した区間を表すプロパティは［　］です。",
+          "answer": "played",
+          "reason": "TimeRangesを返します。シークで飛び越えただけの区間は再生済みになりません。",
+          "scopeDetailIds": [
+            "2.4.1-playback"
+          ],
+          "sourceIds": [
+            "media"
+          ],
+          "relatedIds": [
+            "DAY-22",
+            "REF-2.4.1"
+          ],
+          "labId": "LAB-22"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.4.1-h09",
+          "prompt": "playedの区間数はTimeRangesの［　］で取得します。",
+          "answer": "length",
+          "reason": "start(i)とend(i)で各区間の開始・終了秒を取得します。空の場合は0番を参照できません。",
+          "scopeDetailIds": [
+            "2.4.1-playback"
+          ],
+          "sourceIds": [
+            "media"
+          ],
+          "relatedIds": [
+            "DAY-22",
+            "REF-2.4.1"
+          ],
+          "labId": "LAB-22"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.4.1-h10",
+          "prompt": "再生を要求するメソッドは［　］です。",
+          "answer": "play()",
+          "reason": "戻り値はPromiseです。再生開始が成功すれば履行され、拒否もあり得ます。",
+          "scopeDetailIds": [
+            "2.4.1-playback"
+          ],
+          "sourceIds": [
+            "media"
+          ],
+          "relatedIds": [
+            "DAY-22",
+            "REF-2.4.1"
+          ],
+          "labId": "LAB-22"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.4.1-h11",
+          "prompt": "play()の戻り値は［　］です。",
+          "answer": "Promise",
+          "reason": "同期的な成功値ではありません。awaitやcatchで失敗を扱います。",
+          "scopeDetailIds": [
+            "2.4.1-playback"
+          ],
+          "sourceIds": [
+            "media"
+          ],
+          "relatedIds": [
+            "DAY-22",
+            "REF-2.4.1"
+          ],
+          "labId": "LAB-22"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.4.1-h12",
+          "prompt": "再生位置を通常保持して一時停止するメソッドは［　］です。",
+          "answer": "pause()",
+          "reason": "戻り値はundefinedです。有限ファイルの先頭へ戻したい場合には別途currentTimeを設定します。",
+          "scopeDetailIds": [
+            "2.4.1-playback"
+          ],
+          "sourceIds": [
+            "media"
+          ],
+          "relatedIds": [
+            "DAY-22",
+            "REF-2.4.1"
+          ],
+          "labId": "LAB-22"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.4.1-h13",
+          "prompt": "新規作成したaudio要素にリソース未設定の場合、pausedは［　］です。",
+          "answer": "true",
+          "reason": "一時停止状態で初期化されます。endedはfalse、currentTimeは0です。",
+          "scopeDetailIds": [
+            "2.4.1-playback"
+          ],
+          "sourceIds": [
+            "media"
+          ],
+          "relatedIds": [
+            "DAY-22",
+            "REF-2.4.1"
+          ],
+          "labId": "LAB-22"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.4.1-h14",
+          "prompt": "同じ初期状態のendedは［　］です。",
+          "answer": "false",
+          "reason": "再生が終端に達したわけではありません。",
+          "scopeDetailIds": [
+            "2.4.1-playback"
+          ],
+          "sourceIds": [
+            "media"
+          ],
+          "relatedIds": [
+            "DAY-22",
+            "REF-2.4.1"
+          ],
+          "labId": "LAB-22"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.4.1-h15",
+          "prompt": "音声付きの自動再生が方針により拒否されたplay()の例外名は［　］です。",
+          "answer": "NotAllowedError",
+          "reason": "拒否理由を扱い、利用者が再生ボタンで再試行できるようにします。",
+          "scopeDetailIds": [
+            "2.4.1-playback"
+          ],
+          "sourceIds": [
+            "media",
+            "autoplay"
+          ],
+          "relatedIds": [
+            "DAY-22",
+            "REF-2.4.1"
+          ],
+          "labId": "LAB-22"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.4.1-h16",
+          "prompt": "HTMLMediaElementにstop()メソッドはありますか。［　］",
+          "answer": "いいえ",
+          "reason": "一時停止にはpause()を使い、必要に応じて再生位置を別に設定します。",
+          "scopeDetailIds": [
+            "2.4.1-playback"
+          ],
+          "sourceIds": [
+            "media"
+          ],
+          "relatedIds": [
+            "DAY-22",
+            "REF-2.4.1"
+          ],
+          "labId": "LAB-22"
+        },
+        {
+          "type": "paragraph",
+          "text": "公式範囲の一部にはautopkay、currenttime、ontime、onupdateという表記があります。実際のAPI名はautoplay、currentTime、ontimeupdateです。",
+          "scopeDetailIds": [
+            "2.4.1-playback",
+            "2.4.1-events"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "media"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.4.1-s2",
+      "title": "取得状態と再生準備状態",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "networkStateは取得側、readyStateは再生位置付近のデータ側の指標です。どちらも読取専用ですが、表している状態は異なります。",
+          "scopeDetailIds": [
+            "2.4.1-loading"
+          ],
+          "sourceIds": [
+            "media"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.4.1-h17",
+          "prompt": "取得状態を表すプロパティは［　］です。",
+          "answer": "networkState",
+          "reason": "NETWORK_EMPTYからNETWORK_NO_SOURCEまでの定数で区別します。",
+          "scopeDetailIds": [
+            "2.4.1-loading"
+          ],
+          "sourceIds": [
+            "media"
+          ],
+          "relatedIds": [
+            "DAY-22",
+            "REF-2.4.1"
+          ],
+          "labId": "LAB-22"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.4.1-h18",
+          "prompt": "NETWORK_EMPTY、NETWORK_IDLE、NETWORK_LOADING、NETWORK_NO_SOURCEの値は順に［　］です。",
+          "answer": "0, 1, 2, 3",
+          "reason": "初期化前、取得していない、取得中、適切なリソースがない状態です。",
+          "scopeDetailIds": [
+            "2.4.1-loading"
+          ],
+          "sourceIds": [
+            "media"
+          ],
+          "relatedIds": [
+            "DAY-22",
+            "REF-2.4.1"
+          ],
+          "labId": "LAB-22"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.4.1-h19",
+          "prompt": "現在の再生位置付近で利用可能なデータの程度を表すプロパティは［　］です。",
+          "answer": "readyState",
+          "reason": "取得の進行そのものとは異なり、シークやバッファ不足で低下し得ます。",
+          "scopeDetailIds": [
+            "2.4.1-loading"
+          ],
+          "sourceIds": [
+            "media"
+          ],
+          "relatedIds": [
+            "DAY-22",
+            "REF-2.4.1"
+          ],
+          "labId": "LAB-22"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.4.1-h20",
+          "prompt": "HAVE_NOTHINGからHAVE_ENOUGH_DATAまでの5段階の値は順に［　］です。",
+          "answer": "0, 1, 2, 3, 4",
+          "reason": "HAVE_METADATA、HAVE_CURRENT_DATA、HAVE_FUTURE_DATAが中間の3段階です。",
+          "scopeDetailIds": [
+            "2.4.1-loading"
+          ],
+          "sourceIds": [
+            "media"
+          ],
+          "relatedIds": [
+            "DAY-22",
+            "REF-2.4.1"
+          ],
+          "labId": "LAB-22"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.4.1-h21",
+          "prompt": "長さや寸法などのメタデータが得られた最初の段階は［　］です。",
+          "answer": "HAVE_METADATA",
+          "reason": "映像の現在フレームが利用可能とは限りません。",
+          "scopeDetailIds": [
+            "2.4.1-loading"
+          ],
+          "sourceIds": [
+            "media"
+          ],
+          "relatedIds": [
+            "DAY-22",
+            "REF-2.4.1"
+          ],
+          "labId": "LAB-22"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.4.1-h22",
+          "prompt": "現在位置のデータが利用可能になる段階は［　］です。",
+          "answer": "HAVE_CURRENT_DATA",
+          "reason": "動画フレーム描画ではこの状態以上を確認します。",
+          "scopeDetailIds": [
+            "2.4.1-loading"
+          ],
+          "sourceIds": [
+            "media"
+          ],
+          "relatedIds": [
+            "DAY-22",
+            "REF-2.4.1"
+          ],
+          "labId": "LAB-22"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.4.1-h23",
+          "prompt": "事前取得の方針を指定するプロパティは［　］です。",
+          "answer": "preload",
+          "reason": "none、metadata、autoはヒントであり、実際の取得量を強制しません。",
+          "scopeDetailIds": [
+            "2.4.1-loading"
+          ],
+          "sourceIds": [
+            "media"
+          ],
+          "relatedIds": [
+            "DAY-22",
+            "REF-2.4.1"
+          ],
+          "labId": "LAB-22"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.4.1-h24",
+          "prompt": "現在の読込・再生を初期化してリソースを選び直すメソッドは［　］です。",
+          "answer": "load()",
+          "reason": "pause()とは異なり、進行中の読込を中断し、再生位置や既再生区間を初期化します。戻り値はundefinedです。",
+          "scopeDetailIds": [
+            "2.4.1-loading"
+          ],
+          "sourceIds": [
+            "media"
+          ],
+          "relatedIds": [
+            "DAY-22",
+            "REF-2.4.1"
+          ],
+          "labId": "LAB-22"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.4.1-h25",
+          "prompt": "load()で未解決のplay()が中断された場合の拒否理由は［　］になり得ます。",
+          "answer": "AbortError",
+          "reason": "再生要求を保持したまま読込をやり直す操作ではありません。",
+          "scopeDetailIds": [
+            "2.4.1-loading"
+          ],
+          "sourceIds": [
+            "media"
+          ],
+          "relatedIds": [
+            "DAY-22",
+            "REF-2.4.1"
+          ],
+          "labId": "LAB-22"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.4.1-h26",
+          "prompt": "readyStateがHAVE_ENOUGH_DATAなら将来の通信速度まで保証されますか。［　］",
+          "answer": "いいえ",
+          "reason": "十分なデータがあるという見込みで、通信状況は変動します。",
+          "scopeDetailIds": [
+            "2.4.1-loading"
+          ],
+          "sourceIds": [
+            "media"
+          ],
+          "relatedIds": [
+            "DAY-22",
+            "REF-2.4.1"
+          ],
+          "labId": "LAB-22"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.4.1-s3",
+      "title": "イベントとエラーの識別",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "イベント名とonから始まるハンドラプロパティを区別します。発生時刻を固定せず、意味のある状態変化に応じて処理します。",
+          "scopeDetailIds": [
+            "2.4.1-events"
+          ],
+          "sourceIds": [
+            "media"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.4.1-h27",
+          "prompt": "pausedがfalseになったことを通知するハンドラは［　］です。",
+          "answer": "onplay",
+          "reason": "playイベントに対応します。実際に再生できたことを示すplayingとは区別します。",
+          "scopeDetailIds": [
+            "2.4.1-events"
+          ],
+          "sourceIds": [
+            "media"
+          ],
+          "relatedIds": [
+            "DAY-22",
+            "REF-2.4.1"
+          ],
+          "labId": "LAB-22"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.4.1-h28",
+          "prompt": "再生開始・再開が可能になったことを通知するハンドラは［　］です。",
+          "answer": "onplaying",
+          "reason": "playingイベントに対応します。",
+          "scopeDetailIds": [
+            "2.4.1-events"
+          ],
+          "sourceIds": [
+            "media"
+          ],
+          "relatedIds": [
+            "DAY-22",
+            "REF-2.4.1"
+          ],
+          "labId": "LAB-22"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.4.1-h29",
+          "prompt": "再生位置の変化を通知するハンドラは［　］です。",
+          "answer": "ontimeupdate",
+          "reason": "timeupdateイベントの周期は固定ではありません。",
+          "scopeDetailIds": [
+            "2.4.1-events"
+          ],
+          "sourceIds": [
+            "media"
+          ],
+          "relatedIds": [
+            "DAY-22",
+            "REF-2.4.1"
+          ],
+          "labId": "LAB-22"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.4.1-h30",
+          "prompt": "一時停止状態になったことを通知するハンドラは［　］です。",
+          "answer": "onpause",
+          "reason": "pauseイベントに対応します。",
+          "scopeDetailIds": [
+            "2.4.1-events"
+          ],
+          "sourceIds": [
+            "media"
+          ],
+          "relatedIds": [
+            "DAY-22",
+            "REF-2.4.1"
+          ],
+          "labId": "LAB-22"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.4.1-h31",
+          "prompt": "次のデータが足りず再生が待機したことを通知するハンドラは［　］です。",
+          "answer": "onwaiting",
+          "reason": "再生側の状態です。",
+          "scopeDetailIds": [
+            "2.4.1-events"
+          ],
+          "sourceIds": [
+            "media"
+          ],
+          "relatedIds": [
+            "DAY-22",
+            "REF-2.4.1"
+          ],
+          "labId": "LAB-22"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.4.1-h32",
+          "prompt": "取得しようとしているのにデータが届かないことを通知するハンドラは［　］です。",
+          "answer": "onstalled",
+          "reason": "取得側の状態です。waitingと同義ではありません。",
+          "scopeDetailIds": [
+            "2.4.1-events"
+          ],
+          "sourceIds": [
+            "media"
+          ],
+          "relatedIds": [
+            "DAY-22",
+            "REF-2.4.1"
+          ],
+          "labId": "LAB-22"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.4.1-h33",
+          "prompt": "終端到達を通知するハンドラは［　］です。",
+          "answer": "onended",
+          "reason": "通常、loopが有効で非負の再生速度の場合は終端で繰り返します。",
+          "scopeDetailIds": [
+            "2.4.1-events"
+          ],
+          "sourceIds": [
+            "media"
+          ],
+          "relatedIds": [
+            "DAY-22",
+            "REF-2.4.1"
+          ],
+          "labId": "LAB-22"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.4.1-h34",
+          "prompt": "取得やデコード等のエラーを通知するハンドラは［　］です。",
+          "answer": "onerror",
+          "reason": "errorイベントに対応します。",
+          "scopeDetailIds": [
+            "2.4.1-events"
+          ],
+          "sourceIds": [
+            "media"
+          ],
+          "relatedIds": [
+            "DAY-22",
+            "REF-2.4.1"
+          ],
+          "labId": "LAB-22"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.4.1-h35",
+          "prompt": "取得がエラー以外の理由で中断されたことを通知するハンドラは［　］です。",
+          "answer": "onabort",
+          "reason": "abortイベントに対応します。errorイベントと区別します。",
+          "scopeDetailIds": [
+            "2.4.1-events"
+          ],
+          "sourceIds": [
+            "media"
+          ],
+          "relatedIds": [
+            "DAY-22",
+            "REF-2.4.1"
+          ],
+          "labId": "LAB-22"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.4.1-h36",
+          "prompt": "エラーがなければnull、あればMediaErrorを返すプロパティは［　］です。",
+          "answer": "error",
+          "reason": "play()のPromise拒否と別の観測点です。",
+          "scopeDetailIds": [
+            "2.4.1-events"
+          ],
+          "sourceIds": [
+            "media"
+          ],
+          "relatedIds": [
+            "DAY-22",
+            "REF-2.4.1"
+          ],
+          "labId": "LAB-22"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.4.1-h37",
+          "prompt": "MediaError.codeが1、2、3、4のとき、原因は順に［　］です。",
+          "answer": "中断、通信、デコード、非対応",
+          "reason": "MEDIA_ERR_ABORTED、MEDIA_ERR_NETWORK、MEDIA_ERR_DECODE、MEDIA_ERR_SRC_NOT_SUPPORTEDに対応します。",
+          "scopeDetailIds": [
+            "2.4.1-events"
+          ],
+          "sourceIds": [
+            "media"
+          ],
+          "relatedIds": [
+            "DAY-22",
+            "REF-2.4.1"
+          ],
+          "labId": "LAB-22"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.4.1-h38",
+          "prompt": "addEventListenerで再生位置の変化を購読するイベント名は［　］です。",
+          "answer": "timeupdate",
+          "reason": "onを含むのはハンドラプロパティ名です。",
+          "scopeDetailIds": [
+            "2.4.1-events"
+          ],
+          "sourceIds": [
+            "media"
+          ],
+          "relatedIds": [
+            "DAY-22",
+            "REF-2.4.1"
+          ],
+          "labId": "LAB-22"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.4.1-s4",
+      "title": "動画フレームをCanvasへ描画",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "動画は時々刻々変化しますが、Canvasに描画した画素は自動的に追従しません。再生状態とCanvasの描画結果を分けます。",
+          "scopeDetailIds": [
+            "2.4.1-video-canvas"
+          ],
+          "sourceIds": [
+            "canvas"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.4.1-h39",
+          "prompt": "Canvas 2Dでvideo要素を画像ソースにできるメソッドは［　］です。",
+          "answer": "drawImage()",
+          "reason": "呼び出し時の再生位置のフレームを描画します。",
+          "scopeDetailIds": [
+            "2.4.1-video-canvas"
+          ],
+          "sourceIds": [
+            "canvas"
+          ],
+          "relatedIds": [
+            "DAY-22",
+            "REF-2.4.1"
+          ],
+          "labId": "LAB-22"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.4.1-h40",
+          "prompt": "動画の描画前に確認するreadyStateの最小段階は［　］です。",
+          "answer": "HAVE_CURRENT_DATA",
+          "reason": "HAVE_NOTHINGやHAVE_METADATAでは利用可能なフレームがありません。",
+          "scopeDetailIds": [
+            "2.4.1-video-canvas"
+          ],
+          "sourceIds": [
+            "media",
+            "canvas"
+          ],
+          "relatedIds": [
+            "DAY-22",
+            "REF-2.4.1"
+          ],
+          "labId": "LAB-22"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.4.1-h41",
+          "prompt": "動画の自然寸法を取得するプロパティは［　］です。",
+          "answer": "videoWidth, videoHeight",
+          "reason": "CSSの表示寸法とは異なります。",
+          "scopeDetailIds": [
+            "2.4.1-video-canvas"
+          ],
+          "sourceIds": [
+            "media",
+            "canvas"
+          ],
+          "relatedIds": [
+            "DAY-22",
+            "REF-2.4.1"
+          ],
+          "labId": "LAB-22"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.4.1-h42",
+          "prompt": "一度drawImage(video, 0, 0)したCanvasは動画の次のフレームへ自動追従しますか。［　］",
+          "answer": "いいえ",
+          "reason": "描画済み画素は別個です。更新するにはdrawImage()を再び呼びます。",
+          "scopeDetailIds": [
+            "2.4.1-video-canvas"
+          ],
+          "sourceIds": [
+            "canvas"
+          ],
+          "relatedIds": [
+            "DAY-22",
+            "REF-2.4.1"
+          ],
+          "labId": "LAB-22"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.4.1-h43",
+          "prompt": "CORS許可のない別オリジン動画を描画した場合、getImageData()の画素読み取りは［　］され得ます。",
+          "answer": "制限",
+          "reason": "origin-cleanフラグがfalseとなり、読み取り時にSecurityErrorが発生します。",
+          "scopeDetailIds": [
+            "2.4.1-video-canvas"
+          ],
+          "sourceIds": [
+            "canvas"
+          ],
+          "relatedIds": [
+            "DAY-22",
+            "REF-2.4.1"
+          ],
+          "labId": "LAB-22"
+        }
+      ]
+    }
+  ]
+}
