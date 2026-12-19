@@ -27,98 +27,244 @@
       "title": "W3C — File API (2013 Working Draft)",
       "url": "https://www.w3.org/TR/2013/WD-FileAPI-20130912/",
       "checked": "2026-12-19"
+    },
+    {
+      "id": "html-input",
+      "title": "WHATWG HTML — File Upload state",
+      "url": "https://html.spec.whatwg.org/multipage/input.html#file-upload-state-(type=file)",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "mdn-reader",
+      "title": "MDN — FileReader",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/FileReader",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "html-dnd",
+      "title": "WHATWG HTML — The DataTransfer interface",
+      "url": "https://html.spec.whatwg.org/multipage/dnd.html#the-datatransfer-interface",
+      "checked": "2026-12-19"
     }
   ],
   "sections": [
     {
       "id": "REF-2.5.3-s1",
       "title": "FileList：利用者が提供したファイルを取得する",
-      "blocks": [
+      "items": [
         {
-          "type": "paragraph",
-          "text": "File APIは利用者の選択などで得られたファイルや、JavaScriptで生成したバイトデータを扱う仕組みです。通常のWebページはOS上の任意のファイルパスを指定して読み取れません。ファイル選択は送信そのものではありませんが、読み取ったデータはページのコードによって外部に送信され得ます。",
-          "scopeDetailIds": [
-            "2.5.3-selection"
+          "id": "REF-2.5.3-file-list",
+          "kind": "interface",
+          "name": "FileList",
+          "summary": "選択・ドロップされたFileの一覧です。通常のArrayではなく、直接new FileList()で生成するAPIはありません。",
+          "aliases": [
+            "ファイル一覧"
           ],
-          "sourceIds": [
-            "file-spec"
-          ]
-        },
-        {
-          "type": "diagram",
-          "text": "input.files / DataTransfer.files\n  ↓ FileList\n  ↓ item(index) → File（Blobを継承）\n  ↓ FileReader.readAs… → result",
-          "alt": "選択したファイル一覧からFileを取得し、用途に応じた形式で読み取ります。",
-          "scopeDetailIds": [
-            "2.5.3-selection",
-            "2.5.3-reader"
+          "constraints": [
+            "ファイル入力欄またはDataTransferから取得します。"
           ],
-          "sourceIds": [
-            "file-spec"
-          ]
-        },
-        {
-          "type": "table",
-          "headers": [
-            "API",
-            "入力・戻り値"
-          ],
-          "rows": [
-            [
-              "input.files",
-              "ファイル入力欄のFileList"
-            ],
-            [
-              "FileList.length",
-              "件数（数値）"
-            ],
-            [
-              "FileList.item(index)",
-              "0始まりの位置のFile。範囲外ならnull"
-            ],
-            [
-              "files[index]",
-              "添字でFileを取得。範囲外ならundefined"
-            ]
+          "relatedIds": [
+            "DAY-25",
+            "LAB-25",
+            "REF-2.5.3-file-list-item",
+            "REF-2.5.3-input-files"
           ],
           "scopeDetailIds": [
             "2.5.3-selection"
           ],
           "sourceIds": [
+            "official-v25",
             "file-spec"
           ]
         },
         {
-          "type": "code",
-          "language": "js",
-          "code": "(() => {\n  const files = document.querySelector('#pick').files;\n  console.log(files.length);\n  console.log(files.item(0)?.name ?? 'none');\n  console.log(files.item(files.length) === null);\n  console.log(files[files.length] === undefined);\n})();",
-          "context": "ブラウザclassic script。HTMLに <input id=\"pick\" type=\"file\" multiple> を用意し、a.txtとb.txtを選択した後に実行します。未選択の場合も実行できます。専用テストでは合成したファイルを入力欄に渡します。",
-          "labId": "LAB-25",
+          "id": "REF-2.5.3-input-files",
+          "kind": "property",
+          "name": "HTMLInputElement.files",
+          "summary": "type=fileの入力欄のファイル一覧を取得します。",
+          "aliases": [],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-25",
+            "LAB-25"
+          ],
           "scopeDetailIds": [
             "2.5.3-selection"
           ],
           "sourceIds": [
-            "file-spec"
-          ]
+            "official-v25",
+            "file-spec",
+            "html-input"
+          ],
+          "syntax": "input.files",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "FileList | null",
+            "description": "選択一覧。FileListの代入による変更も可能です。",
+            "readOnly": false
+          },
+          "example": {
+            "language": "javascript",
+            "code": "console.log(document.querySelector('#pick').files.length);",
+            "context": "ブラウザclassic script。<input id=\"pick\" type=\"file\" multiple> が存在します。",
+            "labId": "LAB-25"
+          }
         },
         {
-          "type": "paragraph",
-          "text": "入力欄にa.txt、b.txtを選択した場合の出力は2、a.txt、true、trueです。未選択では0、none、true、trueです。FileListは通常のArrayそのものではありません。複数選択にはmultipleを指定し、通常はchangeイベントで入力を取得します。",
+          "id": "REF-2.5.3-data-transfer-files",
+          "kind": "property",
+          "name": "DataTransfer.files",
+          "summary": "ドラッグ＆ドロップ等で提供されたファイル一覧です。",
+          "aliases": [],
+          "constraints": [
+            "dropイベントなどデータへのアクセスが許可される間に参照します。",
+            "dropイベント等で取得したFileListを使用します。"
+          ],
+          "relatedIds": [
+            "DAY-25",
+            "LAB-25"
+          ],
           "scopeDetailIds": [
             "2.5.3-selection"
           ],
           "sourceIds": [
-            "file-spec"
-          ]
+            "official-v25",
+            "file-spec",
+            "html-dnd"
+          ],
+          "syntax": "event.dataTransfer.files",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "FileList",
+            "description": "ファイル一覧。保護モードでは空。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "document.addEventListener('drop', event => console.log(event.dataTransfer.files.length));",
+            "context": "ブラウザclassic script。実際のドロップ操作に応じて結果が変わります。",
+            "labId": "LAB-25"
+          }
         },
         {
-          "type": "paragraph",
-          "text": "acceptは形式選択のヒントであり、安全なファイルであることを保証しません。input.valueから実パスを得ることもできません。ファイル名・型・サイズを検証し、テキスト表示にはtextContentなどを使い、未信頼の内容をHTMLとして挿入しません。",
+          "id": "REF-2.5.3-file-list-length",
+          "kind": "property",
+          "name": "FileList.length",
+          "summary": "一覧に含まれるファイル数です。",
+          "aliases": [],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-25",
+            "LAB-25"
+          ],
           "scopeDetailIds": [
-            "2.5.3-selection",
-            "2.5.3-blob"
+            "2.5.3-selection"
           ],
           "sourceIds": [
+            "official-v25",
             "file-spec"
+          ],
+          "syntax": "files.length",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "unsigned long",
+            "description": "0以上の件数。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "console.log(document.querySelector('#pick').files.length);",
+            "context": "ブラウザclassic script。<input id=\"pick\" type=\"file\" multiple> が存在します。",
+            "labId": "LAB-25"
+          }
+        },
+        {
+          "id": "REF-2.5.3-file-list-item",
+          "kind": "method",
+          "name": "FileList.item()",
+          "summary": "指定位置のFileを取り出します。",
+          "aliases": [],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-25",
+            "LAB-25"
+          ],
+          "scopeDetailIds": [
+            "2.5.3-selection"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "file-spec"
+          ],
+          "syntax": "files.item(index)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "index",
+              "type": "unsigned long",
+              "description": "0始まりの位置。",
+              "required": true
+            }
+          ],
+          "returns": {
+            "type": "File | null",
+            "description": "範囲外はnull。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "console.log(document.querySelector('#pick').files.item(0)?.name ?? 'none');",
+            "context": "ブラウザclassic script。<input id=\"pick\" type=\"file\" multiple> が存在します。",
+            "labId": "LAB-25"
+          }
+        },
+        {
+          "id": "REF-2.5.3-index-access",
+          "kind": "rule",
+          "name": "FileListの添字アクセス",
+          "summary": "files[index]でFileを参照できます。item(index)と異なり、存在しない添字はundefinedになります。",
+          "aliases": [],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-25",
+            "LAB-25"
+          ],
+          "scopeDetailIds": [
+            "2.5.3-selection"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "file-spec"
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const files = document.querySelector('#pick').files; console.log(files.item(files.length) === null, files[files.length] === undefined);",
+            "context": "ブラウザclassic script。<input id=\"pick\" type=\"file\" multiple> が存在します。",
+            "labId": "LAB-25"
+          }
+        },
+        {
+          "id": "REF-2.5.3-local-access",
+          "kind": "rule",
+          "name": "ローカルファイルアクセスの制限",
+          "summary": "通常のWebページは任意のOSパスからファイルを読めません。利用者が選択・ドロップしたデータを扱います。",
+          "aliases": [],
+          "constraints": [
+            "選択自体はアップロードではありませんが、ページは取得したデータを送信できるため信頼できるサイトだけに提供します。",
+            "acceptは選択のヒントであり、ファイルの形式や安全性を保証しません。input.valueは実際のパスではありません。",
+            "ファイル名・型・サイズ・内容を検証し、未信頼の文字列はtextContentで表示します。"
+          ],
+          "relatedIds": [
+            "DAY-25",
+            "LAB-25"
+          ],
+          "scopeDetailIds": [
+            "2.5.3-selection"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "file-spec",
+            "html-input"
           ]
         }
       ]
@@ -126,73 +272,428 @@
     {
       "id": "REF-2.5.3-s2",
       "title": "BlobとFile：バイト列・メタデータ・部分取得",
-      "blocks": [
+      "items": [
         {
-          "type": "paragraph",
-          "text": "Blobは不変のバイト列です。文字列、バイト配列、別のBlobから生成できます。FileはBlobを継承し、名前と更新日時を追加します。new Fileで合成したデータもFileなので、必ずしもディスク上のファイルに対応しません。",
+          "id": "REF-2.5.3-blob-interface",
+          "kind": "interface",
+          "name": "Blob",
+          "summary": "変更不能なバイト列を表すインターフェースです。文字列、バイト配列、別のBlobを組み合わせて生成できます。",
+          "aliases": [],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-25",
+            "LAB-25",
+            "REF-2.5.4",
+            "REF-2.5.3-file-interface"
+          ],
           "scopeDetailIds": [
             "2.5.3-blob"
           ],
           "sourceIds": [
+            "official-v25",
             "file-spec"
           ]
         },
         {
-          "type": "table",
-          "headers": [
-            "項目",
-            "意味と制約"
+          "id": "REF-2.5.3-new-blob",
+          "kind": "constructor",
+          "name": "new Blob()",
+          "summary": "メモリ上でBlobを生成します。",
+          "aliases": [],
+          "constraints": [
+            "文字列はUTF-8のバイト列になります。endingsは改行の扱いを指定します。"
           ],
-          "rows": [
-            [
-              "Blob.size",
-              "バイト数（読み取り専用）。文字列のlengthとは別"
-            ],
-            [
-              "Blob.type",
-              "MIME型の文字列。未知なら空文字。内容を保証しない"
-            ],
-            [
-              "Blob.slice(start, end, contentType)",
-              "指定バイト範囲の新しいBlob。endは含まない。省略した型は空文字"
-            ],
-            [
-              "File.name",
-              "名前（通常パスを含まない）"
-            ],
-            [
-              "File.lastModified",
-              "Unixエポックからのミリ秒数。現行標準"
-            ]
+          "relatedIds": [
+            "DAY-25",
+            "LAB-25"
           ],
           "scopeDetailIds": [
             "2.5.3-blob"
           ],
           "sourceIds": [
+            "official-v25",
+            "file-spec"
+          ],
+          "syntax": "new Blob(blobParts, options)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "blobParts",
+              "type": "sequence<BlobPart>",
+              "description": "文字列、BufferSource、Blobの列。",
+              "required": false,
+              "defaultValue": "[]"
+            },
+            {
+              "name": "options",
+              "type": "BlobPropertyBag",
+              "description": "type（既定値は空文字）とendings（既定値はtransparent）を指定します。",
+              "required": false,
+              "defaultValue": "{}"
+            }
+          ],
+          "returns": {
+            "type": "Blob",
+            "description": "生成したオブジェクト。"
+          },
+          "exceptions": [
+            {
+              "name": "TypeError",
+              "condition": "Web IDLの引数変換に失敗する場合。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "console.log(new Blob(['AあB']).size);",
+            "context": "ブラウザの独立したclassic script。合成データのみを使用します。",
+            "labId": "LAB-25"
+          }
+        },
+        {
+          "id": "REF-2.5.3-blob-size",
+          "kind": "property",
+          "name": "Blob.size",
+          "summary": "バイト単位のデータ長です。",
+          "aliases": [],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-25",
+            "LAB-25"
+          ],
+          "scopeDetailIds": [
+            "2.5.3-blob"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "file-spec"
+          ],
+          "syntax": "blob.size",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "unsigned long long",
+            "description": "バイト数。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "console.log('AあB'.length, new Blob(['AあB']).size);",
+            "context": "ブラウザの独立したclassic script。合成データのみを使用します。",
+            "labId": "LAB-25"
+          },
+          "notes": [
+            "文字列のlength（UTF-16コード単位数）とバイト数は異なります。"
+          ]
+        },
+        {
+          "id": "REF-2.5.3-blob-type",
+          "kind": "property",
+          "name": "Blob.type",
+          "summary": "MIME型を表す文字列です。",
+          "aliases": [],
+          "constraints": [
+            "実際のバイト内容の型を保証するものではありません。"
+          ],
+          "relatedIds": [
+            "DAY-25",
+            "LAB-25"
+          ],
+          "scopeDetailIds": [
+            "2.5.3-blob"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "file-spec"
+          ],
+          "syntax": "blob.type",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "DOMString",
+            "description": "小文字化された型。不明な場合や、指定文字列にASCIIの許容範囲外の文字を含む場合は空文字。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "console.log(new Blob(['AB'], {type:'TEXT/PLAIN'}).type);",
+            "context": "ブラウザの独立したclassic script。合成データのみを使用します。",
+            "labId": "LAB-25"
+          }
+        },
+        {
+          "id": "REF-2.5.3-blob-slice",
+          "kind": "method",
+          "name": "Blob.slice()",
+          "summary": "指定範囲のバイト列を新しいBlobにします。",
+          "aliases": [],
+          "constraints": [
+            "位置はバイト数です。範囲はデータ長内に調整され、終端が始点より前なら空です。文字の途中で切ると正しく復号できない場合があります。"
+          ],
+          "relatedIds": [
+            "DAY-25",
+            "LAB-25"
+          ],
+          "scopeDetailIds": [
+            "2.5.3-blob"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "file-spec"
+          ],
+          "syntax": "blob.slice(start, end, contentType)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "start",
+              "type": "[Clamp] long long",
+              "description": "開始バイト位置。負値は末尾から。",
+              "required": false,
+              "defaultValue": "0"
+            },
+            {
+              "name": "end",
+              "type": "[Clamp] long long",
+              "description": "終端（含まない）。",
+              "required": false,
+              "defaultValue": "blob.size"
+            },
+            {
+              "name": "contentType",
+              "type": "DOMString",
+              "description": "結果のMIME型。",
+              "required": false,
+              "defaultValue": "空文字"
+            }
+          ],
+          "returns": {
+            "type": "Blob",
+            "description": "元のBlobを変更せずに部分データを返します。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "(async () => { const b=new Blob(['AあB']); const p=b.slice(1,4); console.log(p.size, await p.text(), b.size, b.slice(-1).size, b.slice(4,1).size); })();",
+            "context": "ブラウザの独立したclassic script。合成データのみを使用します。",
+            "labId": "LAB-25"
+          }
+        },
+        {
+          "id": "REF-2.5.3-file-interface",
+          "kind": "interface",
+          "name": "File",
+          "summary": "Blobを継承し、ファイル名と更新日時を追加します。実ファイルに対応しない合成Fileもあります。",
+          "aliases": [],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-25",
+            "LAB-25",
+            "REF-2.5.3-blob-interface"
+          ],
+          "scopeDetailIds": [
+            "2.5.3-blob"
+          ],
+          "sourceIds": [
+            "official-v25",
             "file-spec"
           ]
         },
         {
-          "type": "code",
-          "language": "js",
-          "code": "(async () => {\n  const file = new File(['AあB'], 'note.txt', {\n    type: 'TEXT/PLAIN', lastModified: 0\n  });\n  console.log(file instanceof Blob, file.name, file.lastModified);\n  console.log('AあB'.length, file.size, file.type);\n  const part = file.slice(1, 4, 'text/plain');\n  console.log(part.size, await part.text());\n  console.log(file.size, file.slice(-1).size, file.slice(4, 1).size);\n})();",
-          "context": "独立したブラウザclassic script。利用者のファイルや通信を使わず、メモリ上のデータで実行します。 Blob.text()は現代の補足APIです。",
-          "labId": "LAB-25",
+          "id": "REF-2.5.3-new-file",
+          "kind": "constructor",
+          "name": "new File()",
+          "summary": "ファイル名を持つFileを生成します。",
+          "aliases": [],
+          "constraints": [
+            "lastModified省略時は現在時刻（ミリ秒）を用います。"
+          ],
+          "relatedIds": [
+            "DAY-25",
+            "LAB-25"
+          ],
           "scopeDetailIds": [
             "2.5.3-blob"
           ],
           "sourceIds": [
+            "official-v25",
             "file-spec"
+          ],
+          "syntax": "new File(fileBits, fileName, options)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "fileBits",
+              "type": "sequence<BlobPart>",
+              "description": "文字列、BufferSource、Blobの列。",
+              "required": true
+            },
+            {
+              "name": "fileName",
+              "type": "USVString",
+              "description": "ファイル名。",
+              "required": true
+            },
+            {
+              "name": "options",
+              "type": "FilePropertyBag",
+              "description": "type、endings、lastModifiedを指定します。",
+              "required": false,
+              "defaultValue": "{}"
+            }
+          ],
+          "returns": {
+            "type": "File",
+            "description": "生成したオブジェクト。"
+          },
+          "exceptions": [
+            {
+              "name": "TypeError",
+              "condition": "必須引数の不足または引数変換に失敗する場合。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const f=new File(['AB'],'note.txt',{lastModified:0}); console.log(f instanceof Blob, f.name, f.lastModified);",
+            "context": "ブラウザの独立したclassic script。合成データのみを使用します。",
+            "labId": "LAB-25"
+          }
+        },
+        {
+          "id": "REF-2.5.3-file-name",
+          "kind": "property",
+          "name": "File.name",
+          "summary": "ファイル名を取得します。",
+          "aliases": [],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-25",
+            "LAB-25"
+          ],
+          "scopeDetailIds": [
+            "2.5.3-blob"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "file-spec"
+          ],
+          "syntax": "file.name",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "DOMString",
+            "description": "通常はパスを含まない名前。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "console.log(new File(['x'],'note.txt').name);",
+            "context": "ブラウザの独立したclassic script。合成データのみを使用します。",
+            "labId": "LAB-25"
+          }
+        },
+        {
+          "id": "REF-2.5.3-file-last-modified",
+          "kind": "property",
+          "name": "File.lastModified",
+          "summary": "最終更新日時を数値で取得します。",
+          "aliases": [],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-25",
+            "LAB-25",
+            "REF-2.5.3-file-last-modified-date"
+          ],
+          "scopeDetailIds": [
+            "2.5.3-blob"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "file-spec"
+          ],
+          "syntax": "file.lastModified",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "long long",
+            "description": "Unixエポックからのミリ秒数。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "console.log(new File(['x'],'note.txt',{lastModified:0}).lastModified);",
+            "context": "ブラウザの独立したclassic script。合成データのみを使用します。",
+            "labId": "LAB-25"
+          }
+        },
+        {
+          "id": "REF-2.5.3-blob-text",
+          "kind": "method",
+          "name": "Blob.text()",
+          "summary": "Blobの内容をUTF-8文字列として非同期取得します。",
+          "aliases": [],
+          "constraints": [
+            "現代のPromiseベースAPIです。FileReaderの状態・イベントとは異なります。"
+          ],
+          "relatedIds": [
+            "DAY-25",
+            "LAB-25"
+          ],
+          "scopeDetailIds": [
+            "2.5.3-blob"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "file-spec"
+          ],
+          "syntax": "blob.text()",
+          "syntaxLanguage": "javascript",
+          "parameters": [],
+          "returns": {
+            "type": "Promise<USVString>",
+            "description": "UTF-8で復号した文字列を解決値にします。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "(async () => console.log(await new Blob(['地図']).text()))();",
+            "context": "ブラウザの独立したclassic script。合成データのみを使用します。",
+            "labId": "LAB-25"
+          },
+          "tags": [
+            "supplement"
           ]
         },
         {
-          "type": "paragraph",
-          "text": "AとBはUTF-8で各1バイト、あは3バイトなので、文字列のlengthは3でもFileのsizeは5です。slice(1,4)はあの3バイトを取り出します。負の位置は末尾基準、範囲はデータ長に調整され、終点が始点より前なら空のBlobです。元のBlobは変わりません。文字の途中を切ると復号結果が意図と異なることがあります。",
+          "id": "REF-2.5.3-blob-array-buffer",
+          "kind": "method",
+          "name": "Blob.arrayBuffer()",
+          "summary": "内容をArrayBufferとして非同期取得します。",
+          "aliases": [],
+          "constraints": [
+            "現代のPromiseベースAPIです。大量データではメモリ使用量に注意します。"
+          ],
+          "relatedIds": [
+            "DAY-25",
+            "LAB-25"
+          ],
           "scopeDetailIds": [
             "2.5.3-blob"
           ],
           "sourceIds": [
+            "official-v25",
             "file-spec"
+          ],
+          "syntax": "blob.arrayBuffer()",
+          "syntaxLanguage": "javascript",
+          "parameters": [],
+          "returns": {
+            "type": "Promise<ArrayBuffer>",
+            "description": "バイト列を格納したArrayBufferを解決値にします。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "(async () => console.log([...new Uint8Array(await new Blob(['AB']).arrayBuffer())].join(',')))();",
+            "context": "ブラウザの独立したclassic script。合成データのみを使用します。",
+            "labId": "LAB-25"
+          },
+          "tags": [
+            "supplement"
           ]
         }
       ]
@@ -200,25 +701,20 @@
     {
       "id": "REF-2.5.3-s3",
       "title": "旧仕様のcloseとlastModifiedDate",
-      "blocks": [
+      "items": [
         {
-          "type": "table",
-          "headers": [
-            "試験範囲に残る名称",
-            "2013年草案での意味",
-            "現行仕様"
+          "id": "REF-2.5.3-blob-close",
+          "kind": "method",
+          "name": "Blob.close()",
+          "summary": "2013年のFile API草案で、Blobを閉じた状態にして読み取り不能にする操作です。",
+          "aliases": [],
+          "constraints": [
+            "現行標準に存在しません。旧草案ではsizeが0になり、既にsliceしたBlobや進行中の読み取りは影響を受けません。",
+            "URL.revokeObjectURL()とは別の機能です。"
           ],
-          "rows": [
-            [
-              "Blob.close()",
-              "Blobを無効化しsizeを0にする。既にsliceしたBlobや進行中の読取りには影響しない",
-              "現行標準には存在しない"
-            ],
-            [
-              "File.lastModifiedDate",
-              "更新日時をDateオブジェクトで取得",
-              "File.lastModified（数値）。必要ならnew Date(file.lastModified)"
-            ]
+          "relatedIds": [
+            "DAY-25",
+            "LAB-25"
           ],
           "scopeDetailIds": [
             "2.5.3-blob"
@@ -227,11 +723,40 @@
             "official-v25",
             "file-2013",
             "file-spec"
+          ],
+          "syntax": "blob.close()",
+          "syntaxLanguage": "javascript",
+          "parameters": [],
+          "returns": {
+            "type": "undefined",
+            "description": "旧草案の戻り値なし。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "// 旧仕様の記法: blob.close();",
+            "context": "2013年草案の説明用。現行環境では実行しません。",
+            "labId": "LAB-25"
+          },
+          "tags": [
+            "legacy",
+            "obsolete"
           ]
         },
         {
-          "type": "paragraph",
-          "text": "2013年の草案と現行仕様は区別してください。Blob.close()を現行コードで動作する前提にしません。Blob URLの解放に使うURL.revokeObjectURL()はURLとBlobの対応付けを解除する別機能で、Blobそのものを閉じる操作ではありません。",
+          "id": "REF-2.5.3-file-last-modified-date",
+          "kind": "property",
+          "name": "File.lastModifiedDate",
+          "summary": "旧草案での更新日時のDateオブジェクトです。",
+          "aliases": [],
+          "constraints": [
+            "現行標準ではlastModified（数値）を使用します。実装に残っていても依存しません。"
+          ],
+          "relatedIds": [
+            "DAY-25",
+            "LAB-25",
+            "REF-2.5.3-file-last-modified"
+          ],
           "scopeDetailIds": [
             "2.5.3-blob"
           ],
@@ -239,6 +764,23 @@
             "official-v25",
             "file-2013",
             "file-spec"
+          ],
+          "syntax": "file.lastModifiedDate",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "Date",
+            "description": "更新日時を表す旧仕様のDate。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const f = new File(['x'],'note.txt',{lastModified:0}); console.log(new Date(f.lastModified).toISOString());",
+            "context": "現行ブラウザclassic scriptでの代替例。",
+            "labId": "LAB-25"
+          },
+          "tags": [
+            "legacy",
+            "deprecated"
           ]
         }
       ]
@@ -246,70 +788,276 @@
     {
       "id": "REF-2.5.3-s4",
       "title": "FileReader：読み取り形式と結果型",
-      "blocks": [
+      "items": [
         {
-          "type": "paragraph",
-          "text": "FileReaderはBlobやFileを非同期に読み込みます。readAs系メソッドの戻り値はundefinedで、内容は成功イベントの後にresultから取得します。用途によって結果型が異なります。",
+          "id": "REF-2.5.3-reader-interface",
+          "kind": "interface",
+          "name": "FileReader",
+          "summary": "BlobまたはFileを非同期でメモリに読み込むインターフェースです。EventTargetを継承します。",
+          "aliases": [],
+          "constraints": [
+            "読み取りの成功・失敗・中断は別のイベントで通知されます。ファイルの一括読み込みは容量に注意します。"
+          ],
+          "relatedIds": [
+            "DAY-25",
+            "LAB-25"
+          ],
           "scopeDetailIds": [
             "2.5.3-reader"
           ],
           "sourceIds": [
+            "official-v25",
             "file-spec"
           ]
         },
         {
-          "type": "table",
-          "headers": [
-            "メソッド",
-            "成功時result",
-            "選択基準"
-          ],
-          "rows": [
-            [
-              "readAsText(blob, encoding)",
-              "文字列",
-              "文字コードを考慮したテキスト表示"
-            ],
-            [
-              "readAsArrayBuffer(blob)",
-              "ArrayBuffer",
-              "バイト単位の解析、TypedArrayなど"
-            ],
-            [
-              "readAsDataURL(blob)",
-              "data:から始まるURL文字列",
-              "データをURL形式で扱う"
-            ]
+          "id": "REF-2.5.3-new-reader",
+          "kind": "constructor",
+          "name": "new FileReader()",
+          "summary": "読み取りインスタンスを生成します。",
+          "aliases": [],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-25",
+            "LAB-25"
           ],
           "scopeDetailIds": [
             "2.5.3-reader"
           ],
           "sourceIds": [
+            "official-v25",
             "file-spec"
-          ]
+          ],
+          "syntax": "new FileReader()",
+          "syntaxLanguage": "javascript",
+          "parameters": [],
+          "returns": {
+            "type": "FileReader",
+            "description": "生成したオブジェクト。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "const r=new FileReader(); console.log(r.readyState, r.result, r.error);",
+            "context": "ブラウザの独立したclassic script。合成データのみを使用します。",
+            "labId": "LAB-25"
+          }
         },
         {
-          "type": "code",
-          "language": "js",
-          "code": "(async () => {\n  const blob = new Blob(['AB'], {type: 'text/plain'});\n  function read(method) {\n    return new Promise((resolve, reject) => {\n      const reader = new FileReader();\n      reader.onload = () => resolve(reader.result);\n      reader.onerror = () => reject(reader.error);\n      reader.onabort = () => reject(new Error('aborted'));\n      reader[method](blob);\n    });\n  }\n  console.log(await read('readAsText'));\n  const bytes = await read('readAsArrayBuffer');\n  console.log(bytes.byteLength, [...new Uint8Array(bytes)].join(','));\n  console.log(await read('readAsDataURL'));\n})();",
-          "context": "独立したブラウザclassic script。利用者のファイルや通信を使わず、メモリ上のデータで実行します。",
-          "labId": "LAB-25",
+          "id": "REF-2.5.3-read-as-text",
+          "kind": "method",
+          "name": "FileReader.readAsText()",
+          "summary": "テキストとして非同期に読み込みます。",
+          "aliases": [],
+          "constraints": [
+            "成功時にloadイベントが発生し、resultに結果が入ります。同期的な戻り値は内容ではありません。"
+          ],
+          "relatedIds": [
+            "DAY-25",
+            "LAB-25"
+          ],
           "scopeDetailIds": [
             "2.5.3-reader"
           ],
           "sourceIds": [
+            "official-v25",
             "file-spec"
-          ]
+          ],
+          "syntax": "reader.readAsText(blob, encoding)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "blob",
+              "type": "Blob",
+              "description": "読み取り対象。Fileも指定できます。",
+              "required": true
+            },
+            {
+              "name": "encoding",
+              "type": "DOMString",
+              "description": "文字エンコーディングのラベル。省略時はBOM・MIME型等を考慮し、最終的にはUTF-8にフォールバックします。",
+              "required": false,
+              "defaultValue": "省略"
+            }
+          ],
+          "returns": {
+            "type": "undefined",
+            "description": "内容は成功時resultに文字列で入ります。"
+          },
+          "exceptions": [
+            {
+              "name": "InvalidStateError",
+              "condition": "同じFileReaderがLOADINGの場合。"
+            },
+            {
+              "name": "TypeError",
+              "condition": "必須のBlob引数がないか型が不正な場合。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "(async () => { const r=new FileReader(); const p=new Promise((resolve,reject)=>{r.onload=()=>resolve(r.result);r.onerror=()=>reject(r.error);}); r.readAsText(new Blob(['AB'],{type:'text/plain'})); const result=await p; console.log(result); })();",
+            "context": "ブラウザの独立したclassic script。合成データのみを使用します。",
+            "labId": "LAB-25"
+          }
         },
         {
-          "type": "paragraph",
-          "text": "ABを読むと文字列AB、2バイトのArrayBuffer（65,66）、data:text/plain;base64,QUI=となります。Data URL全体はBase64文字列だけではありません。大きなファイルの一括読み込みはメモリを消費します。必要ならsliceで分割します。Blob.text()やarrayBuffer()は現代のPromiseベースAPIですが、FileReaderのイベントや状態を問う試験問題では混同しないようにします。",
+          "id": "REF-2.5.3-read-as-array-buffer",
+          "kind": "method",
+          "name": "FileReader.readAsArrayBuffer()",
+          "summary": "バイト列として非同期に読み込みます。",
+          "aliases": [],
+          "constraints": [
+            "成功時にloadイベントが発生し、resultに結果が入ります。同期的な戻り値は内容ではありません。"
+          ],
+          "relatedIds": [
+            "DAY-25",
+            "LAB-25"
+          ],
           "scopeDetailIds": [
-            "2.5.3-blob",
             "2.5.3-reader"
           ],
           "sourceIds": [
+            "official-v25",
             "file-spec"
+          ],
+          "syntax": "reader.readAsArrayBuffer(blob)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "blob",
+              "type": "Blob",
+              "description": "読み取り対象。Fileも指定できます。",
+              "required": true
+            }
+          ],
+          "returns": {
+            "type": "undefined",
+            "description": "成功時resultはArrayBufferです。"
+          },
+          "exceptions": [
+            {
+              "name": "InvalidStateError",
+              "condition": "同じFileReaderがLOADINGの場合。"
+            },
+            {
+              "name": "TypeError",
+              "condition": "必須のBlob引数がないか型が不正な場合。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "(async () => { const r=new FileReader(); const p=new Promise((resolve,reject)=>{r.onload=()=>resolve(r.result);r.onerror=()=>reject(r.error);}); r.readAsArrayBuffer(new Blob(['AB'],{type:'text/plain'})); const result=await p; console.log(result.byteLength, [...new Uint8Array(result)].join(',')); })();",
+            "context": "ブラウザの独立したclassic script。合成データのみを使用します。",
+            "labId": "LAB-25"
+          }
+        },
+        {
+          "id": "REF-2.5.3-read-as-data-url",
+          "kind": "method",
+          "name": "FileReader.readAsDataURL()",
+          "summary": "Data URLとして非同期に読み込みます。",
+          "aliases": [],
+          "constraints": [
+            "成功時にloadイベントが発生し、resultに結果が入ります。同期的な戻り値は内容ではありません。",
+            "Data URL全体はBase64文字列だけではなく、型などを含みます。"
+          ],
+          "relatedIds": [
+            "DAY-25",
+            "LAB-25"
+          ],
+          "scopeDetailIds": [
+            "2.5.3-reader"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "file-spec"
+          ],
+          "syntax": "reader.readAsDataURL(blob)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "blob",
+              "type": "Blob",
+              "description": "読み取り対象。Fileも指定できます。",
+              "required": true
+            }
+          ],
+          "returns": {
+            "type": "undefined",
+            "description": "成功時resultはdata:から始まる文字列です。"
+          },
+          "exceptions": [
+            {
+              "name": "InvalidStateError",
+              "condition": "同じFileReaderがLOADINGの場合。"
+            },
+            {
+              "name": "TypeError",
+              "condition": "必須のBlob引数がないか型が不正な場合。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "(async () => { const r=new FileReader(); const p=new Promise((resolve,reject)=>{r.onload=()=>resolve(r.result);r.onerror=()=>reject(r.error);}); r.readAsDataURL(new Blob(['AB'],{type:'text/plain'})); const result=await p; console.log(result); })();",
+            "context": "ブラウザの独立したclassic script。合成データのみを使用します。",
+            "labId": "LAB-25"
+          }
+        },
+        {
+          "id": "REF-2.5.3-read-as-binary-string",
+          "kind": "method",
+          "name": "FileReader.readAsBinaryString()",
+          "summary": "各バイトを文字コードに対応させた文字列として読み込みます。",
+          "aliases": [],
+          "constraints": [
+            "成功時にloadイベントが発生し、resultに結果が入ります。同期的な戻り値は内容ではありません。",
+            "新規コードではreadAsArrayBuffer()を優先します。"
+          ],
+          "relatedIds": [
+            "DAY-25",
+            "LAB-25"
+          ],
+          "scopeDetailIds": [
+            "2.5.3-reader"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "file-spec"
+          ],
+          "syntax": "reader.readAsBinaryString(blob)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "blob",
+              "type": "Blob",
+              "description": "読み取り対象。Fileも指定できます。",
+              "required": true
+            }
+          ],
+          "returns": {
+            "type": "undefined",
+            "description": "成功時resultはバイナリ文字列です。"
+          },
+          "exceptions": [
+            {
+              "name": "InvalidStateError",
+              "condition": "同じFileReaderがLOADINGの場合。"
+            },
+            {
+              "name": "TypeError",
+              "condition": "必須のBlob引数がないか型が不正な場合。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "(async () => { const r=new FileReader(); const p=new Promise((resolve,reject)=>{r.onload=()=>resolve(r.result);r.onerror=()=>reject(r.error);}); r.readAsBinaryString(new Blob(['AB'],{type:'text/plain'})); const result=await p; console.log(result.charCodeAt(0), result.charCodeAt(1)); })();",
+            "context": "ブラウザの独立したclassic script。合成データのみを使用します。",
+            "labId": "LAB-25"
+          },
+          "tags": [
+            "deprecated",
+            "supplement"
           ]
         }
       ]
@@ -317,148 +1065,410 @@
     {
       "id": "REF-2.5.3-s5",
       "title": "readyState・result・errorと終了イベント",
-      "blocks": [
+      "items": [
         {
-          "type": "table",
-          "headers": [
-            "プロパティ",
-            "意味"
+          "id": "REF-2.5.3-reader-ready-state",
+          "kind": "property",
+          "name": "FileReader.readyState",
+          "summary": "読み取りの進行状態です。",
+          "aliases": [],
+          "constraints": [
+            "DONEは成功・失敗・中断を含み、成功の保証ではありません。"
           ],
-          "rows": [
-            [
-              "readyState",
-              "EMPTY=0、LOADING=1、DONE=2"
-            ],
-            [
-              "result",
-              "読み取り結果。未完了・失敗・中断ではnull"
-            ],
-            [
-              "error",
-              "読み取り失敗時のDOMException。初期・正常時はnull"
-            ]
+          "relatedIds": [
+            "DAY-25",
+            "LAB-25"
           ],
           "scopeDetailIds": [
             "2.5.3-reader"
           ],
           "sourceIds": [
+            "official-v25",
             "file-spec"
-          ]
+          ],
+          "syntax": "reader.readyState",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "unsigned short",
+            "description": "EMPTY=0、LOADING=1、DONE=2。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const r=new FileReader(); console.log(r.readyState, FileReader.EMPTY, FileReader.LOADING, FileReader.DONE);",
+            "context": "ブラウザの独立したclassic script。合成データのみを使用します。",
+            "labId": "LAB-25"
+          }
         },
         {
-          "type": "diagram",
-          "text": "EMPTY (0) → readAs… → LOADING (1)\n  ├ 成功 → DONE (2) / load\n  ├ 失敗 → DONE (2) / error\n  └ 中断 → DONE (2) / abort\n通常は最後に loadend",
-          "alt": "DONEは成功・失敗・中断のすべてを含むため、終了イベントを区別します。",
+          "id": "REF-2.5.3-reader-result",
+          "kind": "property",
+          "name": "FileReader.result",
+          "summary": "読み取りの結果です。",
+          "aliases": [],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-25",
+            "LAB-25"
+          ],
           "scopeDetailIds": [
             "2.5.3-reader"
           ],
           "sourceIds": [
+            "official-v25",
             "file-spec"
-          ]
+          ],
+          "syntax": "reader.result",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "DOMString | ArrayBuffer | null",
+            "description": "形式に対応するデータ。未完了、失敗、中断ではnull。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "console.log(new FileReader().result === null);",
+            "context": "ブラウザの独立したclassic script。合成データのみを使用します。",
+            "labId": "LAB-25"
+          }
         },
         {
-          "type": "table",
-          "headers": [
-            "イベント",
-            "役割"
+          "id": "REF-2.5.3-reader-error",
+          "kind": "property",
+          "name": "FileReader.error",
+          "summary": "読み取りの失敗に関する情報です。",
+          "aliases": [],
+          "constraints": [
+            "error.nameで失敗の種類を確認します。同期的なInvalidStateErrorとは区別します。"
           ],
-          "rows": [
-            [
-              "loadstart / progress",
-              "開始・進行状況。回数やタイミングは固定されない"
-            ],
-            [
-              "load",
-              "成功。resultを利用できる"
-            ],
-            [
-              "error",
-              "失敗。error.name等を確認"
-            ],
-            [
-              "abort",
-              "中断"
-            ],
-            [
-              "loadend",
-              "通常の終了通知。終了イベント中に次の読み取りが開始される場合などは例外"
-            ]
+          "relatedIds": [
+            "DAY-25",
+            "LAB-25"
           ],
           "scopeDetailIds": [
             "2.5.3-reader"
           ],
           "sourceIds": [
+            "official-v25",
             "file-spec"
-          ]
+          ],
+          "syntax": "reader.error",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "DOMException | null",
+            "description": "失敗時のDOMException。初期・正常時はnull。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "console.log(new FileReader().error === null);",
+            "context": "ブラウザの独立したclassic script。合成データのみを使用します。",
+            "labId": "LAB-25"
+          }
         },
         {
-          "type": "code",
-          "language": "js",
-          "code": "(async () => {\n  const reader = new FileReader();\n  const blob = new Blob(['ok']);\n  console.log(reader.readyState, reader.result, reader.error);\n  const end = new Promise(resolve => {\n    reader.onload = () => console.log('load', reader.readyState, reader.result);\n    reader.onloadend = () => { console.log('end'); resolve(); };\n  });\n  console.log(reader.readAsText(blob) === undefined, reader.readyState);\n  try { reader.readAsText(blob); }\n  catch (e) { console.log(e.name); }\n  await end;\n  console.log(reader.readyState, reader.error === null);\n})();",
-          "context": "独立したブラウザclassic script。利用者のファイルや通信を使わず、メモリ上のデータで実行します。",
-          "labId": "LAB-25",
+          "id": "REF-2.5.3-event-loadstart",
+          "kind": "event",
+          "name": "FileReader.loadstart",
+          "summary": "読み取りの開始を通知するイベントです。",
+          "aliases": [
+            "onloadstart"
+          ],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-25",
+            "LAB-25"
+          ],
           "scopeDetailIds": [
             "2.5.3-reader"
           ],
           "sourceIds": [
+            "official-v25",
             "file-spec"
-          ]
+          ],
+          "syntax": "reader.addEventListener('loadstart', handler)",
+          "syntaxLanguage": "javascript",
+          "event": {
+            "type": "ProgressEvent",
+            "target": "FileReader",
+            "description": "読み取りの開始時に通知します。"
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const r=new FileReader(); r.addEventListener('loadstart', e => console.log(e.type)); r.readAsText(new Blob(['AB']));",
+            "context": "ブラウザclassic script。イベント通知を観測します。",
+            "labId": "LAB-25"
+          }
         },
         {
-          "type": "paragraph",
-          "text": "開始前は0 null null、開始直後はtrue 1です。同じFileReaderに別の読取りを同時に要求するとInvalidStateErrorが同期的に発生します。成功時はload 2 ok、end、2 trueの順です。DONEだけで成功と判断せずload・error・abortを区別します。",
+          "id": "REF-2.5.3-event-progress",
+          "kind": "event",
+          "name": "FileReader.progress",
+          "summary": "読み取りの進行を通知するイベントです。",
+          "aliases": [
+            "onprogress"
+          ],
+          "constraints": [
+            "回数とタイミングは固定されません。"
+          ],
+          "relatedIds": [
+            "DAY-25",
+            "LAB-25"
+          ],
           "scopeDetailIds": [
             "2.5.3-reader"
           ],
           "sourceIds": [
+            "official-v25",
             "file-spec"
-          ]
+          ],
+          "syntax": "reader.addEventListener('progress', handler)",
+          "syntaxLanguage": "javascript",
+          "event": {
+            "type": "ProgressEvent",
+            "target": "FileReader",
+            "description": "読み取りの進行時に通知します。"
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const r=new FileReader(); r.addEventListener('progress', e => console.log(e.type)); r.readAsText(new Blob(['AB']));",
+            "context": "ブラウザclassic script。イベント通知を観測します。",
+            "labId": "LAB-25"
+          }
+        },
+        {
+          "id": "REF-2.5.3-event-load",
+          "kind": "event",
+          "name": "FileReader.load",
+          "summary": "読み取りの成功を通知するイベントです。",
+          "aliases": [
+            "onload"
+          ],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-25",
+            "LAB-25"
+          ],
+          "scopeDetailIds": [
+            "2.5.3-reader"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "file-spec"
+          ],
+          "syntax": "reader.addEventListener('load', handler)",
+          "syntaxLanguage": "javascript",
+          "event": {
+            "type": "ProgressEvent",
+            "target": "FileReader",
+            "description": "読み取りの成功時に通知します。"
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const r=new FileReader(); r.addEventListener('load', e => console.log(e.type)); r.readAsText(new Blob(['AB']));",
+            "context": "ブラウザclassic script。イベント通知を観測します。",
+            "labId": "LAB-25"
+          }
+        },
+        {
+          "id": "REF-2.5.3-event-error",
+          "kind": "event",
+          "name": "FileReader.error",
+          "summary": "読み取りの失敗を通知するイベントです。",
+          "aliases": [
+            "onerror"
+          ],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-25",
+            "LAB-25"
+          ],
+          "scopeDetailIds": [
+            "2.5.3-reader"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "file-spec"
+          ],
+          "syntax": "reader.addEventListener('error', handler)",
+          "syntaxLanguage": "javascript",
+          "event": {
+            "type": "ProgressEvent",
+            "target": "FileReader",
+            "description": "読み取りの失敗時に通知します。"
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const r=new FileReader(); r.addEventListener('error', e => console.log(e.type)); r.readAsText(new Blob(['AB']));",
+            "context": "ブラウザclassic script。実際に読めないファイル等ではerrorを通知します。この合成Blobは通常成功します。",
+            "labId": "LAB-25"
+          }
+        },
+        {
+          "id": "REF-2.5.3-event-abort",
+          "kind": "event",
+          "name": "FileReader.abort",
+          "summary": "読み取りの中断を通知するイベントです。",
+          "aliases": [
+            "onabort"
+          ],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-25",
+            "LAB-25"
+          ],
+          "scopeDetailIds": [
+            "2.5.3-reader"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "file-spec"
+          ],
+          "syntax": "reader.addEventListener('abort', handler)",
+          "syntaxLanguage": "javascript",
+          "event": {
+            "type": "ProgressEvent",
+            "target": "FileReader",
+            "description": "読み取りの中断時に通知します。"
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const r=new FileReader(); r.addEventListener('abort', e => console.log(e.type)); r.readAsText(new Blob(['AB'])); r.abort();",
+            "context": "ブラウザclassic script。イベント通知を観測します。",
+            "labId": "LAB-25"
+          }
+        },
+        {
+          "id": "REF-2.5.3-event-loadend",
+          "kind": "event",
+          "name": "FileReader.loadend",
+          "summary": "通常の読み取り終了を通知するイベントです。",
+          "aliases": [
+            "onloadend"
+          ],
+          "constraints": [
+            "load・error・abortのハンドラー内で新しい読み取りを始めた場合など、前の読み取りのloadendが発生しないことがあります。"
+          ],
+          "relatedIds": [
+            "DAY-25",
+            "LAB-25"
+          ],
+          "scopeDetailIds": [
+            "2.5.3-reader"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "file-spec"
+          ],
+          "syntax": "reader.addEventListener('loadend', handler)",
+          "syntaxLanguage": "javascript",
+          "event": {
+            "type": "ProgressEvent",
+            "target": "FileReader",
+            "description": "通常の読み取り終了時に通知します。"
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const r=new FileReader(); r.addEventListener('loadend', e => console.log(e.type)); r.readAsText(new Blob(['AB']));",
+            "context": "ブラウザclassic script。イベント通知を観測します。",
+            "labId": "LAB-25"
+          }
+        },
+        {
+          "id": "REF-2.5.3-concurrent-read",
+          "kind": "rule",
+          "name": "同一FileReaderの同時読み取り",
+          "summary": "LOADING中に同じReaderへ別の読み取りを要求すると同期的にInvalidStateErrorが発生します。完了を待つか別のReaderを用意します。",
+          "aliases": [],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-25",
+            "LAB-25"
+          ],
+          "scopeDetailIds": [
+            "2.5.3-reader"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "file-spec"
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "(async () => { const r=new FileReader(); const p=new Promise(resolve=>r.onloadend=resolve); console.log(r.readAsText(new Blob(['ok']))===undefined,r.readyState); try{r.readAsText(new Blob(['x']));}catch(e){console.log(e.name);} await p; console.log(r.readyState,r.result,r.error===null); })();",
+            "context": "ブラウザの独立したclassic script。合成データのみを使用します。",
+            "labId": "LAB-25"
+          }
         }
       ]
     },
     {
       "id": "REF-2.5.3-s6",
       "title": "abort：読み取りを中断する",
-      "blocks": [
+      "items": [
         {
-          "type": "paragraph",
-          "text": "LOADING中のabort()は読み取りを中断し、readyStateをDONE、resultをnullにします。通常はabortとloadendが通知されます。EMPTYまたはDONEで呼ぶ場合はresultをnullにしますが、新たな中断イベントを発生させるわけではありません。",
+          "id": "REF-2.5.3-reader-abort",
+          "kind": "method",
+          "name": "FileReader.abort()",
+          "summary": "実行中の読み取りを中断します。",
+          "aliases": [],
+          "constraints": [
+            "LOADING中はDONE、resultはnullになり、通常abortとloadendを通知します。",
+            "現行File API仕様ではEMPTYまたはDONEで呼ぶとresultをnullにするだけで、新たな中断イベントは発生しません。",
+            "Chromium 160.0.8195.19のCI実測では、成功後のDONEでabort()を呼んでもresultが残りました。実装差があるため、結果の破棄が必要ならアプリ側の参照を破棄してください。"
+          ],
+          "relatedIds": [
+            "DAY-25",
+            "LAB-25"
+          ],
           "scopeDetailIds": [
             "2.5.3-reader"
           ],
           "sourceIds": [
+            "official-v25",
             "file-spec"
+          ],
+          "syntax": "reader.abort()",
+          "syntaxLanguage": "javascript",
+          "parameters": [],
+          "returns": {
+            "type": "undefined",
+            "description": "戻り値なし。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "const r=new FileReader(); r.onabort=()=>console.log('abort',r.readyState,r.result); r.onloadend=()=>console.log('end'); r.readAsText(new Blob(['x'])); r.abort(); console.log('after',r.readyState,r.result);",
+            "context": "ブラウザの独立したclassic script。合成データのみを使用します。",
+            "labId": "LAB-25"
+          },
+          "notes": [
+            "試験では仕様上の挙動と、進行中の読み取りの中断を区別します。完了済みの成功通知は取り消せません。"
           ]
         },
         {
-          "type": "code",
-          "language": "js",
-          "code": "(() => {\n  const reader = new FileReader();\n  reader.onabort = () => console.log('abort', reader.readyState, reader.result);\n  reader.onload = () => console.log('unexpected load');\n  reader.onloadend = () => console.log('end');\n  reader.readAsText(new Blob(['cancel']));\n  reader.abort();\n  console.log('after', reader.readyState, reader.result);\n})();",
-          "context": "独立したブラウザclassic script。利用者のファイルや通信を使わず、メモリ上のデータで実行します。 同じ同期処理内で開始直後に中断します。",
-          "labId": "LAB-25",
+          "id": "REF-2.5.3-read-failure",
+          "kind": "rule",
+          "name": "読み取り失敗と中断の区別",
+          "summary": "読み取り不能などの失敗はerrorイベント、利用者による中断はabortイベントで区別します。loadendだけでは成功を判定できません。",
+          "aliases": [],
+          "constraints": [
+            "失敗の詳細はFileReader.errorを確認します。"
+          ],
+          "relatedIds": [
+            "DAY-25",
+            "LAB-25"
+          ],
           "scopeDetailIds": [
             "2.5.3-reader"
           ],
           "sourceIds": [
+            "official-v25",
             "file-spec"
           ]
-        },
-        {
-          "type": "paragraph",
-          "text": "同じ同期処理内で開始直後に中断するとabort 2 null、end、after 2 nullの順になります。同期例外、非同期のerror、利用者による中断は区別して処理します。ファイルが読めなくなった場合はerrorイベントとerror.nameを確認します。",
-          "scopeDetailIds": [
-            "2.5.3-reader"
-          ],
-          "sourceIds": [
-            "file-spec"
-          ]
-        },
-        {
-          "type": "labLink",
-          "labId": "LAB-25",
-          "text": "ファイル選択・読み取り形式・中断を実験する"
         }
       ]
     }
-  ]
+  ],
+  "referenceVersion": 2,
+  "summary": "利用者が提供したファイル一覧（FileList）、不変のバイト列（Blob）、ファイルのメタデータ（File）、非同期読み取り（FileReader）の仕様を引く辞書です。公式範囲の旧APIと現行標準を区別します。"
 }
