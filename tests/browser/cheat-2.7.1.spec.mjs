@@ -39,15 +39,22 @@ test('CHEAT-2.7.1 fixed geolocation and error answers',async({page,context})=>{
   });
   out.coordinates={latitude:p.coords.latitude,longitude:p.coords.longitude,accuracy:p.coords.accuracy,altitude:p.coords.altitude,heading:p.coords.heading,speed:p.coords.speed};
   out.timestamp=Number.isFinite(p.timestamp);
-  await new Promise((resolve,reject)=>{
-   const id=navigator.geolocation.watchPosition(position=>{navigator.geolocation.clearWatch(id);out.watchLatitude=position.coords.latitude;resolve();},e=>{navigator.geolocation.clearWatch(id);reject(Error('watchPosition: '+e.code+' '+e.message));},{timeout:10000});
-   out.idIsInteger=Number.isInteger(id);
-  });
   return out;
  });
- expect(result.returnValue).toBe(answer('h03'));expect(result.idIsInteger).toBe(true);
+ expect(result.returnValue).toBe(answer('h03'));
  expect(result.coordinates).toEqual({latitude:35.5,longitude:139.5,accuracy:12,altitude:null,heading:null,speed:null});
- expect(String(result.coordinates.altitude)).toBe(answer('h18'));expect(result.timestamp).toBe(true);expect(result.watchLatitude).toBe(35.5);
+ expect(String(result.coordinates.altitude)).toBe(answer('h18'));expect(result.timestamp).toBe(true);
+ const idIsInteger=await isolated.evaluate(()=>{
+  window.__geoWatch={positions:[],errors:[]};
+  const id=navigator.geolocation.watchPosition(p=>window.__geoWatch.positions.push(p.coords.latitude),e=>window.__geoWatch.errors.push({code:e.code,message:e.message}),{maximumAge:0,timeout:15000});
+  window.__geoWatch.id=id;
+  return Number.isInteger(id);
+ });
+ expect(idIsInteger).toBe(true);
+ try{
+  await context.setGeolocation({latitude:36,longitude:140,accuracy:8});
+  await expect.poll(()=>isolated.evaluate(()=>window.__geoWatch.positions),{timeout:10000}).toContain(36);
+ }finally{await isolated.evaluate(()=>navigator.geolocation.clearWatch(window.__geoWatch.id));}
  await context.setGeolocation(null);
  const error=await isolated.evaluate(()=>new Promise((resolve,reject)=>navigator.geolocation.getCurrentPosition(()=>reject(Error('unexpected position')),e=>resolve({code:String(e.code),message:typeof e.message,constants:[e.PERMISSION_DENIED,e.POSITION_UNAVAILABLE,e.TIMEOUT].map(String)}),{maximumAge:0,timeout:10000})));
  expect(error.code).toBe(answer('h27'));expect(error.message).toBe('string');expect(error.constants).toEqual([answer('h26'),answer('h27'),answer('h28')]);
