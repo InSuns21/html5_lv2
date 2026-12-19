@@ -1,0 +1,556 @@
+{
+  "id": "CHEAT-2.7.2",
+  "kind": "cheatsheet",
+  "title": "端末方向・姿勢・運動",
+  "status": "verified",
+  "scope": [
+    "2.7.2"
+  ],
+  "prerequisites": [
+    "DAY-30",
+    "REF-2.7.2"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "orientation",
+      "title": "W3C Device Orientation and Motion — Candidate Recommendation Draft (2026-11-18)",
+      "url": "https://www.w3.org/TR/2026/CRD-orientation-event-20261118/",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "mdn-rate",
+      "title": "MDN — DeviceMotionEvent: rotationRate property",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/DeviceMotionEvent/rotationRate",
+      "checked": "2026-12-19"
+    }
+  ],
+  "sections": [
+    {
+      "id": "CHEAT-2.7.2-s1",
+      "title": "端末の姿勢と座標系",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Geolocationは地理的な位置を取得します。端末方向APIは端末の向き・動きという別の情報を扱います。自然な端末方向を基準に、X軸は右、Y軸は上、Z軸は画面から手前です。CSSの下向きY軸とは異なります。",
+          "scopeDetailIds": [
+            "2.7.2-orientation"
+          ],
+          "sourceIds": [
+            "orientation"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.7.2-h01",
+          "prompt": "端末の姿勢角を通知するWindowのイベント名は［　］です。",
+          "answer": "deviceorientation",
+          "reason": "端末の運動量を通知するdevicemotionとは異なります。",
+          "scopeDetailIds": [
+            "2.7.2-orientation"
+          ],
+          "sourceIds": [
+            "orientation"
+          ],
+          "relatedIds": [
+            "DAY-30",
+            "REF-2.7.2"
+          ],
+          "labId": "LAB-30"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.7.2-h02",
+          "prompt": "このイベントで受け取るインターフェースは［　］です。",
+          "answer": "DeviceOrientationEvent",
+          "reason": "Eventを継承し、姿勢角と基準座標系の情報を持ちます。",
+          "scopeDetailIds": [
+            "2.7.2-orientation"
+          ],
+          "sourceIds": [
+            "orientation"
+          ],
+          "relatedIds": [
+            "DAY-30",
+            "REF-2.7.2"
+          ],
+          "labId": "LAB-30"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.7.2-h03",
+          "prompt": "最初のZ軸周りの姿勢角は［　］です。",
+          "answer": "alpha",
+          "reason": "通常の測定値の範囲は0度以上360度未満です。",
+          "scopeDetailIds": [
+            "2.7.2-orientation"
+          ],
+          "sourceIds": [
+            "orientation"
+          ],
+          "relatedIds": [
+            "DAY-30",
+            "REF-2.7.2"
+          ],
+          "labId": "LAB-30"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.7.2-h04",
+          "prompt": "続く回転後のX軸周りの姿勢角は［　］です。",
+          "answer": "beta",
+          "reason": "通常の測定値の範囲は-180度以上180度未満です。",
+          "scopeDetailIds": [
+            "2.7.2-orientation"
+          ],
+          "sourceIds": [
+            "orientation"
+          ],
+          "relatedIds": [
+            "DAY-30",
+            "REF-2.7.2"
+          ],
+          "labId": "LAB-30"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.7.2-h05",
+          "prompt": "最後の回転後のY軸周りの姿勢角は［　］です。",
+          "answer": "gamma",
+          "reason": "通常の測定値の範囲は-90度以上90度未満です。姿勢はZ-X'-Y''の順で表現します。",
+          "scopeDetailIds": [
+            "2.7.2-orientation"
+          ],
+          "sourceIds": [
+            "orientation"
+          ],
+          "relatedIds": [
+            "DAY-30",
+            "REF-2.7.2"
+          ],
+          "labId": "LAB-30"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.7.2-h06",
+          "prompt": "姿勢角が取得できない場合、該当する角度の値は［　］です。",
+          "answer": "null",
+          "reason": "0度は有効な角度です。欠測値と区別します。",
+          "scopeDetailIds": [
+            "2.7.2-orientation"
+          ],
+          "sourceIds": [
+            "orientation"
+          ],
+          "relatedIds": [
+            "DAY-30",
+            "REF-2.7.2"
+          ],
+          "labId": "LAB-30"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.7.2-h07",
+          "prompt": "地球座標系に基づく絶対姿勢かを示すbooleanプロパティは［　］です。",
+          "answer": "absolute",
+          "reason": "trueは絶対姿勢、falseは相対姿勢を表します。",
+          "scopeDetailIds": [
+            "2.7.2-orientation"
+          ],
+          "sourceIds": [
+            "orientation"
+          ],
+          "relatedIds": [
+            "DAY-30",
+            "REF-2.7.2"
+          ],
+          "labId": "LAB-30"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.7.2-s2",
+      "title": "方角を判断する条件",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "画面が水平で自然な端末方向の上端を基準とする場合、絶対姿勢なら時計回りのコンパス方位を (360 - alpha) % 360 で求められます。端末の傾きや画面の表示回転がある場合は一般化できません。",
+          "scopeDetailIds": [
+            "2.7.2-orientation"
+          ],
+          "sourceIds": [
+            "orientation"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.7.2-h08",
+          "prompt": "absoluteがtrue、betaとgammaが0、alphaが90度のとき、上端の時計回り方位は［　］度です。",
+          "answer": "270",
+          "reason": "(360 - 90) % 360 = 270です。",
+          "scopeDetailIds": [
+            "2.7.2-orientation"
+          ],
+          "sourceIds": [
+            "orientation"
+          ],
+          "relatedIds": [
+            "DAY-30",
+            "REF-2.7.2"
+          ],
+          "labId": "LAB-30"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.7.2-h09",
+          "prompt": "同じ姿勢角でもabsoluteがfalseなら、地球基準の北からの方位を決定できるとは［　］。",
+          "answer": "限りません",
+          "reason": "相対姿勢の参照枠は実装に依存します。",
+          "scopeDetailIds": [
+            "2.7.2-orientation"
+          ],
+          "sourceIds": [
+            "orientation"
+          ],
+          "relatedIds": [
+            "DAY-30",
+            "REF-2.7.2"
+          ],
+          "labId": "LAB-30"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.7.2-h10",
+          "prompt": "絶対姿勢専用のイベント名は［　］です。",
+          "answer": "deviceorientationabsolute",
+          "reason": "仕様草案のat risk項目です。実装の対応差があるため、利用可能性を確認します。",
+          "scopeDetailIds": [
+            "2.7.2-orientation"
+          ],
+          "sourceIds": [
+            "orientation"
+          ],
+          "relatedIds": [
+            "DAY-30",
+            "REF-2.7.2"
+          ],
+          "labId": "LAB-30"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.7.2-s3",
+      "title": "加速度・角速度・時間間隔",
+      "blocks": [
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.7.2-h11",
+          "prompt": "端末の加速度と角速度を通知するWindowのイベント名は［　］です。",
+          "answer": "devicemotion",
+          "reason": "姿勢角を通知するdeviceorientationとは別のイベントです。",
+          "scopeDetailIds": [
+            "2.7.2-motion"
+          ],
+          "sourceIds": [
+            "orientation"
+          ],
+          "relatedIds": [
+            "DAY-30",
+            "REF-2.7.2"
+          ],
+          "labId": "LAB-30"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.7.2-h12",
+          "prompt": "運動イベントで受け取るインターフェースは［　］です。",
+          "answer": "DeviceMotionEvent",
+          "reason": "加速度、角速度、計測間隔を提供します。",
+          "scopeDetailIds": [
+            "2.7.2-motion"
+          ],
+          "sourceIds": [
+            "orientation"
+          ],
+          "relatedIds": [
+            "DAY-30",
+            "REF-2.7.2"
+          ],
+          "labId": "LAB-30"
+        },
+        {
+          "type": "paragraph",
+          "text": "試験の旧称DeviceAccelerationとDeviceRotationRateは、現行のW3C草案ではDeviceMotionEventAccelerationとDeviceMotionEventRotationRateに対応します。",
+          "scopeDetailIds": [
+            "2.7.2-motion"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "orientation"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.7.2-h13",
+          "prompt": "重力成分を除いた加速度はevent.［　］で取得します。",
+          "answer": "acceleration",
+          "reason": "x・y・zの成分を取得します。静止時は概ね0です。",
+          "scopeDetailIds": [
+            "2.7.2-motion"
+          ],
+          "sourceIds": [
+            "orientation"
+          ],
+          "relatedIds": [
+            "DAY-30",
+            "REF-2.7.2"
+          ],
+          "labId": "LAB-30"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.7.2-h14",
+          "prompt": "重力成分を含める場合のプロパティは［　］です。",
+          "answer": "accelerationIncludingGravity",
+          "reason": "静止時の大きさは概ね9.8 m/s²です。方向と各成分は端末姿勢に依存します。",
+          "scopeDetailIds": [
+            "2.7.2-motion"
+          ],
+          "sourceIds": [
+            "orientation"
+          ],
+          "relatedIds": [
+            "DAY-30",
+            "REF-2.7.2"
+          ],
+          "labId": "LAB-30"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.7.2-h15",
+          "prompt": "加速度の単位は［　］です。",
+          "answer": "m/s²",
+          "reason": "速度の時間変化であり、速度そのもののm/sとは異なります。",
+          "scopeDetailIds": [
+            "2.7.2-motion"
+          ],
+          "sourceIds": [
+            "orientation"
+          ],
+          "relatedIds": [
+            "DAY-30",
+            "REF-2.7.2"
+          ],
+          "labId": "LAB-30"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.7.2-h16",
+          "prompt": "端末座標の各軸周りの角速度を格納するプロパティは［　］です。",
+          "answer": "rotationRate",
+          "reason": "姿勢角とは異なる量で、alpha・beta・gammaの成分があります。",
+          "scopeDetailIds": [
+            "2.7.2-motion"
+          ],
+          "sourceIds": [
+            "orientation"
+          ],
+          "relatedIds": [
+            "DAY-30",
+            "REF-2.7.2"
+          ],
+          "labId": "LAB-30"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.7.2-h17",
+          "prompt": "角速度の単位は［　］です。",
+          "answer": "度/s",
+          "reason": "角度の時間変化を表す単位です。姿勢角の度とは異なります。",
+          "scopeDetailIds": [
+            "2.7.2-motion"
+          ],
+          "sourceIds": [
+            "orientation"
+          ],
+          "relatedIds": [
+            "DAY-30",
+            "REF-2.7.2"
+          ],
+          "labId": "LAB-30"
+        },
+        {
+          "type": "paragraph",
+          "text": "W3Cの2026-11-18草案と確認時点のMDNでは、rotationRateのalpha・beta・gammaはそれぞれX・Y・Z軸周りです。姿勢角の軸対応とは異なります。旧資料や実装の説明に差があるため物理軸との対応は実機で確認します。",
+          "scopeDetailIds": [
+            "2.7.2-motion"
+          ],
+          "sourceIds": [
+            "orientation",
+            "mdn-rate"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.7.2-h18",
+          "prompt": "計測間隔を表すプロパティは［　］です。",
+          "answer": "interval",
+          "reason": "単位はミリ秒です。",
+          "scopeDetailIds": [
+            "2.7.2-motion"
+          ],
+          "sourceIds": [
+            "orientation"
+          ],
+          "relatedIds": [
+            "DAY-30",
+            "REF-2.7.2"
+          ],
+          "labId": "LAB-30"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.7.2-h19",
+          "prompt": "intervalが20ミリ秒なら、計測間隔の逆数は［　］Hzです。",
+          "answer": "50",
+          "reason": "1000 / 20 = 50です。イベント配送の頻度を保証する値ではありません。",
+          "scopeDetailIds": [
+            "2.7.2-motion"
+          ],
+          "sourceIds": [
+            "orientation"
+          ],
+          "relatedIds": [
+            "DAY-30",
+            "REF-2.7.2"
+          ],
+          "labId": "LAB-30"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.7.2-h20",
+          "prompt": "合成運動イベントで acceleration: {x:0} と指定し、yを省略したとき、acceleration.yは［　］です。",
+          "answer": "null",
+          "reason": "省略した成分と有効な数値0は別です。",
+          "scopeDetailIds": [
+            "2.7.2-motion"
+          ],
+          "sourceIds": [
+            "orientation"
+          ],
+          "relatedIds": [
+            "DAY-30",
+            "REF-2.7.2"
+          ],
+          "labId": "LAB-30"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.7.2-s4",
+      "title": "権限と実測・合成イベントの区別",
+      "blocks": [
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.7.2-h21",
+          "prompt": "通常のWebサイトで姿勢・運動APIを利用するには［　］などの安全なコンテキストが必要です。",
+          "answer": "HTTPS",
+          "reason": "信頼できるlocalhostなども該当します。権限やブラウザ対応も確認します。",
+          "scopeDetailIds": [
+            "2.7.2-orientation"
+          ],
+          "sourceIds": [
+            "orientation"
+          ],
+          "relatedIds": [
+            "DAY-30",
+            "REF-2.7.2"
+          ],
+          "labId": "LAB-30"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.7.2-h22",
+          "prompt": "対応環境で利用者にセンサー利用を求める静的メソッドは［　］です。",
+          "answer": "requestPermission()",
+          "reason": "草案ではユーザー操作を要する場合があります。メソッドの実装差を確認し、拒否・失敗も扱います。",
+          "scopeDetailIds": [
+            "2.7.2-orientation"
+          ],
+          "sourceIds": [
+            "orientation"
+          ],
+          "relatedIds": [
+            "DAY-30",
+            "REF-2.7.2"
+          ],
+          "labId": "LAB-30"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.7.2-h23",
+          "prompt": "requestPermission() の成功結果のうち、利用が許可されたことを示す文字列は［　］です。",
+          "answer": "granted",
+          "reason": "Promiseが解決してもdeniedのことがあります。",
+          "scopeDetailIds": [
+            "2.7.2-orientation"
+          ],
+          "sourceIds": [
+            "orientation"
+          ],
+          "relatedIds": [
+            "DAY-30",
+            "REF-2.7.2"
+          ],
+          "labId": "LAB-30"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.7.2-h24",
+          "prompt": "new DeviceMotionEvent('devicemotion', {interval:20}) をdispatchEvent()した場合、isTrustedは［　］です。",
+          "answer": "false",
+          "reason": "JavaScriptによる合成イベントです。実機センサーの測定や権限の取得を意味しません。",
+          "scopeDetailIds": [
+            "2.7.2-motion"
+          ],
+          "sourceIds": [
+            "orientation"
+          ],
+          "relatedIds": [
+            "DAY-30",
+            "REF-2.7.2"
+          ],
+          "labId": "LAB-30"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.7.2-h25",
+          "prompt": "登録済みのイベントリスナーを解除するメソッドは［　］です。",
+          "answer": "removeEventListener()",
+          "reason": "同じイベント名・関数・capture条件を指定します。不要なセンサー監視を残さず、データの保存・送信を最小限にします。",
+          "scopeDetailIds": [
+            "2.7.2-motion"
+          ],
+          "sourceIds": [
+            "orientation"
+          ],
+          "relatedIds": [
+            "DAY-30",
+            "REF-2.7.2"
+          ],
+          "labId": "LAB-30"
+        },
+        {
+          "type": "labLink",
+          "labId": "LAB-30",
+          "text": "専用ローカル環境で姿勢角・加速度・角速度の合成イベントを確認する"
+        }
+      ]
+    }
+  ]
+}
