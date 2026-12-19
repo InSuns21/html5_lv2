@@ -20,6 +20,7 @@ test('CHEAT-2.8.5 actual sheet controls, weak filter, print, theme and links',as
  const theme=page.getByRole('button',{name:/テーマ/});await theme.click();await expect(page.locator('html')).toHaveAttribute('data-theme','light');await theme.click();await expect(page.locator('html')).toHaveAttribute('data-theme','dark');
  for(const width of [360,1280]){await page.setViewportSize({width,height:900});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();}
  await page.reload();await expect(page.getByText('要復習 1 / '+holes.length+' 項目')).toBeVisible();
+ await page.getByRole('button',{name:'全解答を表示'}).click();
  await expect(page.locator('a[href="#lab-32"]').last()).toBeVisible();
  await page.goto('http://127.0.0.1:4174/html5_lv2/#cheat-2.8.5');await expect(page.locator('details.cloze')).toHaveCount(holes.length);
 });
