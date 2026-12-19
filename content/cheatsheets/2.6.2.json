@@ -1,0 +1,1122 @@
+{
+  "id": "CHEAT-2.6.2",
+  "kind": "cheatsheet",
+  "title": "XMLHttpRequest",
+  "status": "verified",
+  "scope": [
+    "2.6.2"
+  ],
+  "prerequisites": [
+    "DAY-27",
+    "REF-2.6.2"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "xhr",
+      "title": "WHATWG XMLHttpRequest Standard",
+      "url": "https://xhr.spec.whatwg.org/",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "fetch",
+      "title": "WHATWG Fetch Standard",
+      "url": "https://fetch.spec.whatwg.org/",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "cache",
+      "title": "RFC 9111 — HTTP Caching",
+      "url": "https://www.rfc-editor.org/rfc/rfc9111.html",
+      "checked": "2026-12-19"
+    }
+  ],
+  "sections": [
+    {
+      "id": "CHEAT-2.6.2-s1",
+      "title": "HTTP要求を組み立てる",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "ページ全体を再読込せず、HTTP要求を発行して応答を処理します。名前にXMLとありますが、JSON・テキスト・バイナリも扱えます。",
+          "scopeDetailIds": [
+            "2.6.2-request"
+          ],
+          "sourceIds": [
+            "xhr"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.2-h01",
+          "prompt": "HTTP要求をJavaScriptから発行するオブジェクトは［　］です。",
+          "answer": "XMLHttpRequest",
+          "reason": "new XMLHttpRequest() で生成します。XHRと略されます。",
+          "scopeDetailIds": [
+            "2.6.2-request"
+          ],
+          "sourceIds": [
+            "xhr"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "REF-2.6.2"
+          ],
+          "labId": "LAB-27"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.2-h02",
+          "prompt": "メソッドとURLを指定して要求を初期化するメソッドは［　］です。",
+          "answer": "open()",
+          "reason": "呼ぶだけでは通常の非同期通信は開始しません。",
+          "scopeDetailIds": [
+            "2.6.2-request"
+          ],
+          "sourceIds": [
+            "xhr"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "REF-2.6.2"
+          ],
+          "labId": "LAB-27"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.2-h03",
+          "prompt": "xhr.open('GET', '/api/json') の省略されたasync引数は［　］です。",
+          "answer": "true",
+          "reason": "非同期要求です。メインスレッドを停止させる同期XHRは避けます。",
+          "scopeDetailIds": [
+            "2.6.2-request"
+          ],
+          "sourceIds": [
+            "xhr"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "REF-2.6.2"
+          ],
+          "labId": "LAB-27"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.2-h04",
+          "prompt": "open()の後、send()の前に要求ヘッダーを設定するメソッドは［　］です。",
+          "answer": "setRequestHeader()",
+          "reason": "同名ヘッダーの値は結合されます。Cookieなど禁止要求ヘッダーは自由に設定できません。",
+          "scopeDetailIds": [
+            "2.6.2-request"
+          ],
+          "sourceIds": [
+            "xhr"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "REF-2.6.2"
+          ],
+          "labId": "LAB-27"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.2-h05",
+          "prompt": "通信を開始するメソッドは［　］です。",
+          "answer": "send()",
+          "reason": "非同期要求は応答を待たずに戻ります。POSTでは必要に応じて本文を渡し、GET/HEADの本文は無視されます。",
+          "scopeDetailIds": [
+            "2.6.2-request"
+          ],
+          "sourceIds": [
+            "xhr"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "REF-2.6.2"
+          ],
+          "labId": "LAB-27"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.2-h06",
+          "prompt": "new XMLHttpRequest() の直後にopen()せずsend()を呼ぶと［　］になります。",
+          "answer": "InvalidStateError",
+          "reason": "要求が初期化されていないためです。",
+          "scopeDetailIds": [
+            "2.6.2-request"
+          ],
+          "sourceIds": [
+            "xhr"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "REF-2.6.2"
+          ],
+          "labId": "LAB-27"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.2-h07",
+          "prompt": "進行中の要求をクライアント側で中断するメソッドは［　］です。",
+          "answer": "abort()",
+          "reason": "サーバー側で開始済みの処理の取り消しは保証しません。",
+          "scopeDetailIds": [
+            "2.6.2-request"
+          ],
+          "sourceIds": [
+            "xhr"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "REF-2.6.2"
+          ],
+          "labId": "LAB-27"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.6.2-s2",
+      "title": "readyStateとHTTP結果は別に判定する",
+      "blocks": [
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.2-h08",
+          "prompt": "XHRの通信処理の状態を表す属性は［　］です。",
+          "answer": "readyState",
+          "reason": "HTTPステータスとは別の数値です。",
+          "scopeDetailIds": [
+            "2.6.2-state"
+          ],
+          "sourceIds": [
+            "xhr"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "REF-2.6.2"
+          ],
+          "labId": "LAB-27"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.2-h09",
+          "prompt": "生成直後のUNSENTの数値は［　］です。",
+          "answer": "0",
+          "reason": "要求はまだ初期化されていません。",
+          "scopeDetailIds": [
+            "2.6.2-state"
+          ],
+          "sourceIds": [
+            "xhr"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "REF-2.6.2"
+          ],
+          "labId": "LAB-27"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.2-h10",
+          "prompt": "open()が成功した直後のOPENEDの数値は［　］です。",
+          "answer": "1",
+          "reason": "要求ヘッダー設定とsend()が可能になります。",
+          "scopeDetailIds": [
+            "2.6.2-state"
+          ],
+          "sourceIds": [
+            "xhr"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "REF-2.6.2"
+          ],
+          "labId": "LAB-27"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.2-h11",
+          "prompt": "応答ヘッダー受信後のHEADERS_RECEIVEDの数値は［　］です。",
+          "answer": "2",
+          "reason": "応答本文の受信完了とは限りません。",
+          "scopeDetailIds": [
+            "2.6.2-state"
+          ],
+          "sourceIds": [
+            "xhr"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "REF-2.6.2"
+          ],
+          "labId": "LAB-27"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.2-h12",
+          "prompt": "応答本文を受信中のLOADINGの数値は［　］です。",
+          "answer": "3",
+          "reason": "通知回数は通信状況に依存します。",
+          "scopeDetailIds": [
+            "2.6.2-state"
+          ],
+          "sourceIds": [
+            "xhr"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "REF-2.6.2"
+          ],
+          "labId": "LAB-27"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.2-h13",
+          "prompt": "通信処理が終了したDONEの数値は［　］です。",
+          "answer": "4",
+          "reason": "HTTPエラーや通信失敗でもこの状態になり得ます。",
+          "scopeDetailIds": [
+            "2.6.2-state"
+          ],
+          "sourceIds": [
+            "xhr"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "REF-2.6.2"
+          ],
+          "labId": "LAB-27"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.2-h14",
+          "prompt": "readyStateの変化を監視するイベントハンドラ属性は［　］です。",
+          "answer": "onreadystatechange",
+          "reason": "LOADINGの通知回数を固定的に仮定しないようにします。",
+          "scopeDetailIds": [
+            "2.6.2-state"
+          ],
+          "sourceIds": [
+            "xhr"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "REF-2.6.2"
+          ],
+          "labId": "LAB-27"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.2-h15",
+          "prompt": "HTTPの応答ステータスコードを数値として取得する属性は［　］です。",
+          "answer": "status",
+          "reason": "例えば200や404です。応答未受信・通信失敗などでは0になります。",
+          "scopeDetailIds": [
+            "2.6.2-state"
+          ],
+          "sourceIds": [
+            "xhr"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "REF-2.6.2"
+          ],
+          "labId": "LAB-27"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.2-h16",
+          "prompt": "HTTPの理由句を文字列として取得する属性は［　］です。",
+          "answer": "statusText",
+          "reason": "例えばOKですが、HTTP/2など理由句のない場合は空文字列です。成功判断はstatusを使います。",
+          "scopeDetailIds": [
+            "2.6.2-state"
+          ],
+          "sourceIds": [
+            "xhr"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "REF-2.6.2"
+          ],
+          "labId": "LAB-27"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.2-h17",
+          "prompt": "HTTP 404の応答をネットワーク障害なく受信し終えたときのイベントは［　］です。",
+          "answer": "load",
+          "reason": "応答の受信完了を表し、HTTPとしての成功を意味しません。",
+          "scopeDetailIds": [
+            "2.6.2-events"
+          ],
+          "sourceIds": [
+            "xhr"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "REF-2.6.2"
+          ],
+          "labId": "LAB-27"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.2-h18",
+          "prompt": "上記の404応答を受信完了したXHRのstatusは［　］です。",
+          "answer": "404",
+          "reason": "readyStateは4です。2xxかどうか等をアプリケーション側で判定します。",
+          "scopeDetailIds": [
+            "2.6.2-state"
+          ],
+          "sourceIds": [
+            "xhr"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "REF-2.6.2"
+          ],
+          "labId": "LAB-27"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.2-h19",
+          "prompt": "CORS拒否などでネットワークエラーとして処理された場合のstatusは［　］です。",
+          "answer": "0",
+          "reason": "HTTP 0というサーバーの成功コードを受信したという意味ではありません。",
+          "scopeDetailIds": [
+            "2.6.2-state"
+          ],
+          "sourceIds": [
+            "xhr"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "REF-2.6.2"
+          ],
+          "labId": "LAB-27"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "状況",
+            "終端イベント",
+            "statusの例"
+          ],
+          "rows": [
+            [
+              "正常な200応答",
+              "load",
+              "200"
+            ],
+            [
+              "HTTP 404応答",
+              "load",
+              "404"
+            ],
+            [
+              "CORS拒否",
+              "error",
+              "0"
+            ],
+            [
+              "タイムアウト",
+              "timeout",
+              "0"
+            ],
+            [
+              "中断",
+              "abort",
+              "0"
+            ]
+          ],
+          "scopeDetailIds": [
+            "2.6.2-state",
+            "2.6.2-events"
+          ],
+          "sourceIds": [
+            "xhr",
+            "fetch"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.6.2-s3",
+      "title": "応答の型とヘッダーを読み取る",
+      "blocks": [
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.2-h20",
+          "prompt": "応答データの表現形式を指定する属性は［　］です。",
+          "answer": "responseType",
+          "reason": "空文字列、text、json、arraybuffer、blob、documentなどを指定できます。通常はopen()後send()前に設定します。",
+          "scopeDetailIds": [
+            "2.6.2-response"
+          ],
+          "sourceIds": [
+            "xhr"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "REF-2.6.2"
+          ],
+          "labId": "LAB-27"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.2-h21",
+          "prompt": "JSONを解析済みの値で取得するためのresponseTypeは［　］です。",
+          "answer": "json",
+          "reason": "無効なJSONの解析ではnullになることがあります。",
+          "scopeDetailIds": [
+            "2.6.2-response"
+          ],
+          "sourceIds": [
+            "xhr"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "REF-2.6.2"
+          ],
+          "labId": "LAB-27"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.2-h22",
+          "prompt": "responseTypeに応じた応答を取得する属性は［　］です。",
+          "answer": "response",
+          "reason": "JSONなら解析済みの値、arraybufferならArrayBufferです。",
+          "scopeDetailIds": [
+            "2.6.2-response"
+          ],
+          "sourceIds": [
+            "xhr"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "REF-2.6.2"
+          ],
+          "labId": "LAB-27"
+        },
+        {
+          "type": "paragraph",
+          "text": "LAB-27の固定 /api/json はHTTP 200で本文に {\"value\":42} を返し、応答ヘッダー X-Lab: fixed を持ちます。",
+          "scopeDetailIds": [
+            "2.6.2-response"
+          ],
+          "sourceIds": [
+            "xhr"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.2-h23",
+          "prompt": "responseType='json' で上記の応答を受信完了したとき、xhr.response.valueは［　］です。",
+          "answer": "42",
+          "reason": "JSON文字列ではなく解析済みのオブジェクトを取得します。",
+          "scopeDetailIds": [
+            "2.6.2-response"
+          ],
+          "sourceIds": [
+            "xhr"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "REF-2.6.2"
+          ],
+          "labId": "LAB-27"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.2-h24",
+          "prompt": "responseType='arraybuffer' の正常応答でxhr.responseの型は［　］です。",
+          "answer": "ArrayBuffer",
+          "reason": "バイト列として解析できます。",
+          "scopeDetailIds": [
+            "2.6.2-response"
+          ],
+          "sourceIds": [
+            "xhr"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "REF-2.6.2"
+          ],
+          "labId": "LAB-27"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.2-h25",
+          "prompt": "responseTypeが空文字列またはtextの場合、応答を文字列として読む属性は［　］です。",
+          "answer": "responseText",
+          "reason": "LOADING中には受信済みのテキストを取得できる場合があります。",
+          "scopeDetailIds": [
+            "2.6.2-response"
+          ],
+          "sourceIds": [
+            "xhr"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "REF-2.6.2"
+          ],
+          "labId": "LAB-27"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.2-h26",
+          "prompt": "responseType='arraybuffer' のときにresponseTextを参照すると［　］が発生します。",
+          "answer": "InvalidStateError",
+          "reason": "テキスト用の取得属性をバイナリ形式に対して使用できません。",
+          "scopeDetailIds": [
+            "2.6.2-response"
+          ],
+          "sourceIds": [
+            "xhr"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "REF-2.6.2"
+          ],
+          "labId": "LAB-27"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.2-h27",
+          "prompt": "XMLなどの解析済み文書を取得する属性は［　］です。",
+          "answer": "responseXML",
+          "reason": "空文字列またはdocumentのresponseTypeで使用でき、解析条件によってnullになります。",
+          "scopeDetailIds": [
+            "2.6.2-response"
+          ],
+          "sourceIds": [
+            "xhr"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "REF-2.6.2"
+          ],
+          "labId": "LAB-27"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.2-h28",
+          "prompt": "指定した名前の応答ヘッダーを取得するメソッドは［　］です。",
+          "answer": "getResponseHeader()",
+          "reason": "要求ヘッダーを読み取る機能ではありません。",
+          "scopeDetailIds": [
+            "2.6.2-response"
+          ],
+          "sourceIds": [
+            "xhr"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "REF-2.6.2"
+          ],
+          "labId": "LAB-27"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.2-h29",
+          "prompt": "上記の固定応答でxhr.getResponseHeader('X-Lab')の結果は［　］です。",
+          "answer": "fixed",
+          "reason": "サーバーから返されたヘッダー値です。",
+          "scopeDetailIds": [
+            "2.6.2-response"
+          ],
+          "sourceIds": [
+            "xhr"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "REF-2.6.2"
+          ],
+          "labId": "LAB-27"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.2-h30",
+          "prompt": "存在しない応答ヘッダーをgetResponseHeader()で読むと［　］です。",
+          "answer": "null",
+          "reason": "CORSで公開されていないヘッダーなども取得できません。",
+          "scopeDetailIds": [
+            "2.6.2-response"
+          ],
+          "sourceIds": [
+            "xhr"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "REF-2.6.2"
+          ],
+          "labId": "LAB-27"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.2-h31",
+          "prompt": "参照可能な応答ヘッダーをまとめて文字列として取得するメソッドは［　］です。",
+          "answer": "getAllResponseHeaders()",
+          "reason": "Set-Cookieなど禁止応答ヘッダーは読み取れません。",
+          "scopeDetailIds": [
+            "2.6.2-response"
+          ],
+          "sourceIds": [
+            "xhr"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "REF-2.6.2"
+          ],
+          "labId": "LAB-27"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.2-h32",
+          "prompt": "応答本文を解釈するMIME型を上書きするメソッドは［　］です。",
+          "answer": "overrideMimeType()",
+          "reason": "実際の応答ヘッダーは変更しません。LOADING/DONEではInvalidStateErrorです。",
+          "scopeDetailIds": [
+            "2.6.2-response"
+          ],
+          "sourceIds": [
+            "xhr"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "REF-2.6.2"
+          ],
+          "labId": "LAB-27"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.6.2-s4",
+      "title": "進捗・タイムアウト・中断",
+      "blocks": [
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.2-h33",
+          "prompt": "XHR本体とxhr.uploadが共通の通信イベントを継承するインターフェイス名は［　］です。",
+          "answer": "XMLHttpRequestEventTarget",
+          "reason": "開始、進捗、成功、エラー、中断、時間超過、終了のイベントを持ちます。",
+          "scopeDetailIds": [
+            "2.6.2-events"
+          ],
+          "sourceIds": [
+            "xhr"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "REF-2.6.2"
+          ],
+          "labId": "LAB-27"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.2-h34",
+          "prompt": "通信の開始時のイベントハンドラは［　］です。",
+          "answer": "onloadstart",
+          "reason": "実際の送信処理が始まる際に通知されます。",
+          "scopeDetailIds": [
+            "2.6.2-events"
+          ],
+          "sourceIds": [
+            "xhr"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "REF-2.6.2"
+          ],
+          "labId": "LAB-27"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.2-h35",
+          "prompt": "受信中の進捗を取得するイベントハンドラは［　］です。",
+          "answer": "onprogress",
+          "reason": "XHR本体のprogressは受信進捗です。",
+          "scopeDetailIds": [
+            "2.6.2-events"
+          ],
+          "sourceIds": [
+            "xhr"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "REF-2.6.2"
+          ],
+          "labId": "LAB-27"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.2-h36",
+          "prompt": "ProgressEventで転送済みの量を表す属性は［　］です。",
+          "answer": "loaded",
+          "reason": "totalは全体量で、計測できるかをlengthComputableで確認します。",
+          "scopeDetailIds": [
+            "2.6.2-events"
+          ],
+          "sourceIds": [
+            "xhr"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "REF-2.6.2"
+          ],
+          "labId": "LAB-27"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.2-h37",
+          "prompt": "totalを使って進捗割合を計算する前に真であることを確認する属性は［　］です。",
+          "answer": "lengthComputable",
+          "reason": "totalが正であることも確認します。",
+          "scopeDetailIds": [
+            "2.6.2-events"
+          ],
+          "sourceIds": [
+            "xhr"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "REF-2.6.2"
+          ],
+          "labId": "LAB-27"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.2-h38",
+          "prompt": "要求本文の送信進捗を監視するために利用するxhrの属性は［　］です。",
+          "answer": "upload",
+          "reason": "xhr.upload.onprogressなどを使います。XHR本体の受信進捗と区別します。",
+          "scopeDetailIds": [
+            "2.6.2-options"
+          ],
+          "sourceIds": [
+            "xhr"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "REF-2.6.2"
+          ],
+          "labId": "LAB-27"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.2-h39",
+          "prompt": "要求の時間制限をミリ秒で設定する属性は［　］です。",
+          "answer": "timeout",
+          "reason": "非同期要求の時間制限です。",
+          "scopeDetailIds": [
+            "2.6.2-options"
+          ],
+          "sourceIds": [
+            "xhr"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "REF-2.6.2"
+          ],
+          "labId": "LAB-27"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.2-h40",
+          "prompt": "timeoutの既定値は［　］です。",
+          "answer": "0",
+          "reason": "0はXHRによる制限なしを意味します。",
+          "scopeDetailIds": [
+            "2.6.2-options"
+          ],
+          "sourceIds": [
+            "xhr"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "REF-2.6.2"
+          ],
+          "labId": "LAB-27"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.2-h41",
+          "prompt": "設定した時間制限を超過したときのイベントハンドラは［　］です。",
+          "answer": "ontimeout",
+          "reason": "非同期XHRではtimeoutイベントが通知されます。",
+          "scopeDetailIds": [
+            "2.6.2-events"
+          ],
+          "sourceIds": [
+            "xhr"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "REF-2.6.2"
+          ],
+          "labId": "LAB-27"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.2-h42",
+          "prompt": "通信の中断が起きたときのイベントハンドラは［　］です。",
+          "answer": "onabort",
+          "reason": "abort()で中断する場合などに利用します。",
+          "scopeDetailIds": [
+            "2.6.2-events"
+          ],
+          "sourceIds": [
+            "xhr"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "REF-2.6.2"
+          ],
+          "labId": "LAB-27"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.2-h43",
+          "prompt": "ネットワークエラー時のイベントハンドラは［　］です。",
+          "answer": "onerror",
+          "reason": "HTTP 404などを受信完了した場合のloadとは異なります。",
+          "scopeDetailIds": [
+            "2.6.2-events"
+          ],
+          "sourceIds": [
+            "xhr"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "REF-2.6.2"
+          ],
+          "labId": "LAB-27"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.2-h44",
+          "prompt": "HTTP応答を受信し終えたときのイベントハンドラは［　］です。",
+          "answer": "onload",
+          "reason": "HTTPステータスを別に確認します。",
+          "scopeDetailIds": [
+            "2.6.2-events"
+          ],
+          "sourceIds": [
+            "xhr"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "REF-2.6.2"
+          ],
+          "labId": "LAB-27"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.2-h45",
+          "prompt": "load、error、abort、timeoutの後で後片付けに使うイベントハンドラは［　］です。",
+          "answer": "onloadend",
+          "reason": "結果にかかわらず終端処理を行うのに適しています。",
+          "scopeDetailIds": [
+            "2.6.2-events"
+          ],
+          "sourceIds": [
+            "xhr"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "REF-2.6.2"
+          ],
+          "labId": "LAB-27"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.2-h46",
+          "prompt": "非同期要求をsend()の直後、完了前にabort()した場合、loadstart・abort・load・loadendのうち通知される順序は［　］です。",
+          "answer": "loadstart,abort,loadend",
+          "reason": "成功のloadは起きません。readystatechangeなどはこの列挙の対象外です。",
+          "scopeDetailIds": [
+            "2.6.2-events"
+          ],
+          "sourceIds": [
+            "xhr"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "REF-2.6.2"
+          ],
+          "labId": "LAB-27"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.2-h47",
+          "prompt": "上記のabort()から戻った直後のreadyStateは［　］です。",
+          "answer": "0",
+          "reason": "進行中の通信の中断ではDONEを経由した後UNSENTに戻ります。イベント内と中断後の状態を区別します。",
+          "scopeDetailIds": [
+            "2.6.2-state"
+          ],
+          "sourceIds": [
+            "xhr"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "REF-2.6.2"
+          ],
+          "labId": "LAB-27"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.6.2-s5",
+      "title": "別オリジンとHTTPキャッシュ",
+      "blocks": [
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.2-h48",
+          "prompt": "別オリジン要求で資格情報を含めるために設定するXHRの属性は［　］です。",
+          "answer": "withCredentials",
+          "reason": "サーバーの資格情報付きCORS許可やブラウザのCookie制約も必要です。",
+          "scopeDetailIds": [
+            "2.6.2-options"
+          ],
+          "sourceIds": [
+            "xhr",
+            "fetch"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "REF-2.6.2"
+          ],
+          "labId": "LAB-27"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.2-h49",
+          "prompt": "new XMLHttpRequest() のwithCredentialsの既定値は［　］です。",
+          "answer": "false",
+          "reason": "同一オリジンの資格情報まで常に送られないという意味ではありません。",
+          "scopeDetailIds": [
+            "2.6.2-options"
+          ],
+          "sourceIds": [
+            "xhr"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "REF-2.6.2"
+          ],
+          "labId": "LAB-27"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.2-h50",
+          "prompt": "別オリジンの応答をJavaScriptから参照するための許可の仕組みは［　］です。",
+          "answer": "CORS",
+          "reason": "許可条件を満たさない場合は応答を参照できません。認可・CSRF対策の代わりではありません。",
+          "scopeDetailIds": [
+            "2.6.2-options"
+          ],
+          "sourceIds": [
+            "fetch"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "REF-2.6.2"
+          ],
+          "labId": "LAB-27"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.2-h51",
+          "prompt": "別オリジン応答で独自の応答ヘッダーX-Labを参照可能にするために使う応答ヘッダーは［　］です。",
+          "answer": "Access-Control-Expose-Headers",
+          "reason": "許可された応答で追加のヘッダーを公開します。",
+          "scopeDetailIds": [
+            "2.6.2-response"
+          ],
+          "sourceIds": [
+            "fetch"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "REF-2.6.2"
+          ],
+          "labId": "LAB-27"
+        },
+        {
+          "type": "paragraph",
+          "text": "HTTP cacheは取得済みの応答を再利用します。最新データの取得が必要な場合、保存と再検証を区別します。",
+          "scopeDetailIds": [
+            "2.6.2-cache"
+          ],
+          "sourceIds": [
+            "cache"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.2-h52",
+          "prompt": "HTTPキャッシュの扱いを指示する代表的なヘッダーは［　］です。",
+          "answer": "Cache-Control",
+          "reason": "要求と応答のディレクティブの意味は区別します。",
+          "scopeDetailIds": [
+            "2.6.2-cache"
+          ],
+          "sourceIds": [
+            "cache"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "REF-2.6.2"
+          ],
+          "labId": "LAB-27"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.2-h53",
+          "prompt": "応答の保存を禁止したいときの代表的な応答ディレクティブは［　］です。",
+          "answer": "no-store",
+          "reason": "保存済みの他の応答をすべて消去する指示とは異なります。",
+          "scopeDetailIds": [
+            "2.6.2-cache"
+          ],
+          "sourceIds": [
+            "cache"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "REF-2.6.2"
+          ],
+          "labId": "LAB-27"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.6.2-h54",
+          "prompt": "応答の保存は許し得るものの、再利用前に検証を要求する応答ディレクティブは［　］です。",
+          "answer": "no-cache",
+          "reason": "保存禁止ではありません。異なるURLにする方法も保存禁止とは異なります。",
+          "scopeDetailIds": [
+            "2.6.2-cache"
+          ],
+          "sourceIds": [
+            "cache"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "REF-2.6.2"
+          ],
+          "labId": "LAB-27"
+        },
+        {
+          "type": "labLink",
+          "labId": "LAB-27",
+          "text": "XHRの状態・応答型・タイムアウト・アップロード・CORSをローカル実験で確認する"
+        }
+      ]
+    }
+  ]
+}
