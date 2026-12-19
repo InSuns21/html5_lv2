@@ -753,7 +753,7 @@
     {
       "id": "MOCK-C-q16",
       "kind": "single",
-      "stem": "querySelectorを不正なCSSセレクターで呼び出した場合の説明はどれですか。",
+      "stem": "id属性を持たないinput要素から、name属性の値がsearchであるものだけを取得するセレクターとして適切なものはどれですか。",
       "scope": [
         "2.2.4"
       ],
@@ -764,29 +764,29 @@
       "options": [
         {
           "id": "a",
-          "text": "常にnullが返る。"
+          "text": "input#search"
         },
         {
           "id": "b",
-          "text": "空のNodeListが返る。"
+          "text": "input.search"
         },
         {
           "id": "c",
-          "text": "SyntaxErrorのDOMExceptionが発生する。"
+          "text": "input[name=\"search\"]"
         },
         {
           "id": "d",
-          "text": "セレクターの不正箇所が自動的に取り除かれる。"
+          "text": "input search"
         }
       ],
       "correct": [
         "c"
       ],
       "rationales": {
-        "a": "nullは正常なセレクターに一致がない場合です。",
-        "b": "querySelectorの正常な返値はElementまたはnullです。",
-        "c": "構文解析不能なセレクターは、正常なセレクターに一致する要素がない場合と異なります。",
-        "d": "そのような自動修正は規定されません。"
+        "a": "idがsearchであるinput要素を選びます。",
+        "b": "classにsearchを含むinput要素を選びます。",
+        "c": "属性セレクターは指定の属性と値に一致するinput要素を選びます。",
+        "d": "input要素の子孫にあるsearchという要素名に一致します。"
       },
       "testId": "LAB-12-selectors"
     },
@@ -873,7 +873,7 @@
     {
       "id": "MOCK-C-q19",
       "kind": "single",
-      "stem": "条件がfalseのときに限って診断メッセージを出力する用途に直接対応するConsole APIはどれですか。",
+      "stem": "デバッグ用のログを記録し、開発者ツールのログレベルによる絞り込みで一般の情報ログや警告と区別したい場合に適するConsole APIはどれですか。",
       "scope": [
         "2.2.6"
       ],
@@ -884,29 +884,29 @@
       "options": [
         {
           "id": "a",
-          "text": "console.debug(condition, message)"
+          "text": "console.warn(value)"
         },
         {
           "id": "b",
-          "text": "console.assert(condition, message)"
+          "text": "console.debug(value)"
         },
         {
           "id": "c",
-          "text": "console.trace(condition, message)"
+          "text": "console.error(value)"
         },
         {
           "id": "d",
-          "text": "console.dir(condition, message)"
+          "text": "console.info(value)"
         }
       ],
       "correct": [
         "b"
       ],
       "rationales": {
-        "a": "debugは条件によって出力を抑制するAPIではありません。",
-        "b": "条件がfalseと評価された場合に診断メッセージを記録するためのAPIです。",
-        "c": "スタックトレースを出力する用途です。",
-        "d": "値の表現を出力する用途です。"
+        "a": "警告のログレベルに対応します。",
+        "b": "debugはdebugログレベルに対応します。表示されるかはコンソール側のフィルター設定に依存します。",
+        "c": "エラーのログレベルに対応します。",
+        "d": "情報のログレベルに対応します。"
       }
     },
     {
@@ -954,7 +954,7 @@
     {
       "id": "MOCK-C-q21",
       "kind": "code",
-      "stem": "Canvas 2Dで矩形の即時描画と現在のパスを区別します。最後に黒で描かれている画素のアルファ値の組合せはどれですか。",
+      "stem": "Canvas 2Dで矩形の即時描画と現在のパスを区別します。最後の左右2画素のアルファ値を順に選んでください。",
       "scope": [
         "2.3.1"
       ],
@@ -1038,7 +1038,7 @@
     {
       "id": "MOCK-C-q23",
       "kind": "single",
-      "stem": "SVGのcircle要素を描画後にJavaScriptから移動したい場合、DOMに関する正しい説明はどれですか。",
+      "stem": "同じ地図の線画を小さな画面から高解像度の画面まで拡大して表示します。SVGのベクター図形とCanvas 2Dの描画済みビットマップの違いとして適切な説明はどれですか。",
       "scope": [
         "2.3.2"
       ],
@@ -1049,29 +1049,29 @@
       "options": [
         {
           "id": "a",
-          "text": "SVGの図形はHTML文書からDOMで取得できない。"
+          "text": "SVGのパスは初回表示時の固定画素配列だけで保存される。"
         },
         {
           "id": "b",
-          "text": "cxはピクセル配列のアルファ値を指定する。"
+          "text": "Canvasの描画済み画素を拡大すれば新たな図形の細部が必ず復元される。"
         },
         {
           "id": "c",
-          "text": "Canvasと同様、必ず全画素を自前で消去して描き直す必要がある。"
+          "text": "SVGでは埋め込んだビットマップ画像も常にベクター図形へ変換される。"
         },
         {
           "id": "d",
-          "text": "対象のcircle要素のcx属性などを変更すれば、対応する図形が更新される。"
+          "text": "SVGのパスは座標と描画命令に基づいて表示倍率に応じて描画される。Canvasの既存ビットマップを拡大するだけでは同じ精細さを保証できない。"
         }
       ],
       "correct": [
         "d"
       ],
       "rationales": {
-        "a": "インラインSVGの図形はDOMを通じて取得できます。",
-        "b": "cxは円の中心のx座標を指定します。",
-        "c": "SVGは保持された図形要素の属性を更新できます。",
-        "d": "SVGの図形はDOM要素として保持され、属性の更新が表示に反映されます。"
+        "a": "SVGのパスはベクター形状として保持されます。",
+        "b": "元の画素情報だけから存在しない細部を復元できる保証はありません。",
+        "c": "SVGに含まれる画像が必ずベクター化されるわけではありません。",
+        "d": "SVGのベクター図形は拡大後の解像度に合わせて描画できます。Canvasは描画バッファの解像度が不足する場合、適切なサイズで再描画する必要があります。"
       },
       "testId": "LAB-21-svg"
     },
@@ -1804,7 +1804,7 @@
     {
       "id": "MOCK-C-q42",
       "kind": "single",
-      "stem": "タブが非表示になったときに不要な描画処理を止め、再表示で再開したい場合、状態を直接確認する組合せはどれですか。",
+      "stem": "2つのブラウザウィンドウが並んで表示され、片方からもう片方へキーボードフォーカスを移しました。フォーカスを失った文書の可視性に関する正しい説明はどれですか。",
       "scope": [
         "2.8.4"
       ],
@@ -1815,29 +1815,29 @@
       "options": [
         {
           "id": "a",
-          "text": "navigator.onLineとonlineイベント"
+          "text": "blurが発生した文書は仕様上必ずhiddenとなる。"
         },
         {
           "id": "b",
-          "text": "windowのresizeイベントとinnerWidth"
+          "text": "visibilitychangeはフォーカス移動のたびに必ず発生する。"
         },
         {
           "id": "c",
-          "text": "documentのDOMContentLoadedとreadyState"
+          "text": "document.hiddenがfalseならその文書は必ずキーボードフォーカスを持つ。"
         },
         {
           "id": "d",
-          "text": "documentのvisibilitychangeイベントとdocument.hidden"
+          "text": "blurが発生しても文書がhiddenになったとは限らない。描画停止の判断にはvisibilityState等を別途確認する。"
         }
       ],
       "correct": [
         "d"
       ],
       "rationales": {
-        "a": "ネットワーク状態の判定であり、タブ表示状態ではありません。",
-        "b": "サイズ変更は文書の可視性変化と同じではありません。",
-        "c": "文書読み込み状態と可視状態は異なります。",
-        "d": "可視性の変化を受け取り、hiddenで現在の非表示状態を確認できます。"
+        "a": "フォーカス喪失だけでは可視性を決定できません。",
+        "b": "文書の可視性が変わる場合に発生します。",
+        "c": "可視状態でも別のウィンドウにフォーカスがある場合があります。",
+        "d": "フォーカスと表示・非表示は異なる状態です。非アクティブでも画面上に見えている場合があります。"
       },
       "testId": "LAB-32-clock-visibility"
     },
