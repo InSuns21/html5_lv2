@@ -1,6 +1,8 @@
 # INFRA-REF-V2 APIリファレンス専用基盤 v2
 
-状態: 未着手
+状態: 作業中
+担当: ChatGPT
+着手: 2026-12-19 09:36 JST
 成果物: `docs/content-schema.md`、スキーマ・索引/ビルド・専用レンダラー・検索・回帰テスト
 依存: INFRA-SCOPE, INFRA-SCHEMA, INFRA-SHELL, REV-SYNTAX-HIGHLIGHT
 対象: REF全28小項目の基盤
