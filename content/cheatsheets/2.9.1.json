@@ -1,0 +1,960 @@
+{
+  "id": "CHEAT-2.9.1",
+  "kind": "cheatsheet",
+  "title": "同一オリジン・CORS（要求と応答の許可）",
+  "status": "verified",
+  "scope": [
+    "2.9.1"
+  ],
+  "prerequisites": [
+    "DAY-34",
+    "REF-2.9.1"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "url",
+      "title": "WHATWG URL Standard — Origin",
+      "url": "https://url.spec.whatwg.org/#origin",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "fetch",
+      "title": "WHATWG Fetch Standard — CORS protocol",
+      "url": "https://fetch.spec.whatwg.org/#http-cors-protocol",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "xhr",
+      "title": "WHATWG XMLHttpRequest Standard",
+      "url": "https://xhr.spec.whatwg.org/",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "mdn",
+      "title": "MDN — Cross-Origin Resource Sharing (CORS)",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS",
+      "checked": "2026-12-19"
+    }
+  ],
+  "sections": [
+    {
+      "id": "CHEAT-2.9.1-s1",
+      "title": "オリジンの比較",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "HTTP・HTTPSのオリジン（origin）はスキーム・ホスト・実効ポートの組です。基準URLを https://app.example.test/a とし、以下のURLを比較します。",
+          "scopeDetailIds": [
+            "2.9.1-origin"
+          ],
+          "sourceIds": [
+            "url"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.1-h01",
+          "prompt": "オリジンを構成する3要素はスキーム、ホスト、［　］です。",
+          "answer": "ポート",
+          "reason": "パス・クエリ・フラグメントはオリジンの構成要素ではありません。",
+          "scopeDetailIds": [
+            "2.9.1-origin"
+          ],
+          "sourceIds": [
+            "url"
+          ],
+          "relatedIds": [
+            "DAY-34",
+            "REF-2.9.1"
+          ],
+          "labId": "LAB-34"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.1-h02",
+          "prompt": "https://app.example.test:443/b は基準URLと［　］オリジンです。",
+          "answer": "同一",
+          "reason": "HTTPSの標準ポートは443です。明示しても実効ポートが同じです。",
+          "scopeDetailIds": [
+            "2.9.1-origin"
+          ],
+          "sourceIds": [
+            "url"
+          ],
+          "relatedIds": [
+            "DAY-34",
+            "REF-2.9.1"
+          ],
+          "labId": "LAB-34"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.1-h03",
+          "prompt": "http://app.example.test/a は基準URLと［　］オリジンです。",
+          "answer": "別",
+          "reason": "HTTPとHTTPSではスキームが異なります。",
+          "scopeDetailIds": [
+            "2.9.1-origin"
+          ],
+          "sourceIds": [
+            "url"
+          ],
+          "relatedIds": [
+            "DAY-34",
+            "REF-2.9.1"
+          ],
+          "labId": "LAB-34"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.1-h04",
+          "prompt": "https://api.example.test/a は基準URLと［　］オリジンです。",
+          "answer": "別",
+          "reason": "親ドメインが同じでもホストが異なります。",
+          "scopeDetailIds": [
+            "2.9.1-origin"
+          ],
+          "sourceIds": [
+            "url"
+          ],
+          "relatedIds": [
+            "DAY-34",
+            "REF-2.9.1"
+          ],
+          "labId": "LAB-34"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.1-h05",
+          "prompt": "https://app.example.test:444/a は基準URLと［　］オリジンです。",
+          "answer": "別",
+          "reason": "実効ポートが異なります。",
+          "scopeDetailIds": [
+            "2.9.1-origin"
+          ],
+          "sourceIds": [
+            "url"
+          ],
+          "relatedIds": [
+            "DAY-34",
+            "REF-2.9.1"
+          ],
+          "labId": "LAB-34"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.1-h06",
+          "prompt": "https://app.example.test/b?q=1#top は基準URLと［　］オリジンです。",
+          "answer": "同一",
+          "reason": "変更されたのはパス・クエリ・フラグメントです。",
+          "scopeDetailIds": [
+            "2.9.1-origin"
+          ],
+          "sourceIds": [
+            "url"
+          ],
+          "relatedIds": [
+            "DAY-34",
+            "REF-2.9.1"
+          ],
+          "labId": "LAB-34"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.1-h07",
+          "prompt": "HTTPの省略ポートは［　］です。",
+          "answer": "80",
+          "reason": "HTTPSの省略ポート443と区別します。",
+          "scopeDetailIds": [
+            "2.9.1-origin"
+          ],
+          "sourceIds": [
+            "url"
+          ],
+          "relatedIds": [
+            "DAY-34",
+            "REF-2.9.1"
+          ],
+          "labId": "LAB-34"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.1-h08",
+          "prompt": "data: URLのようにオリジンが不透明な場合、URL.originの直列化値の例は文字列［　］です。",
+          "answer": "null",
+          "reason": "文字列が一致しても、不透明なオリジン同士が同一とは限りません。",
+          "scopeDetailIds": [
+            "2.9.1-origin"
+          ],
+          "sourceIds": [
+            "url"
+          ],
+          "relatedIds": [
+            "DAY-34",
+            "REF-2.9.1"
+          ],
+          "labId": "LAB-34"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.1-h09",
+          "prompt": "異なるオリジンのDOM・応答本文へのアクセスを制約する仕組みは［　］です。",
+          "answer": "同一オリジンポリシー",
+          "reason": "same-origin / cross-origin を区別します。すべての別オリジン通信が禁止されるわけではありません。",
+          "scopeDetailIds": [
+            "2.9.1-origin"
+          ],
+          "sourceIds": [
+            "url",
+            "fetch"
+          ],
+          "relatedIds": [
+            "DAY-34",
+            "REF-2.9.1"
+          ],
+          "labId": "LAB-34"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.1-h10",
+          "prompt": "CORSを許可すれば別オリジンのiframe内部のDOMを直接操作できますか。［　］",
+          "answer": "いいえ",
+          "reason": "CORSはHTTP応答の共有であり、別オリジン文書のDOMアクセス権を付与しません。",
+          "scopeDetailIds": [
+            "2.9.1-origin"
+          ],
+          "sourceIds": [
+            "fetch",
+            "mdn"
+          ],
+          "relatedIds": [
+            "DAY-34",
+            "REF-2.9.1"
+          ],
+          "labId": "LAB-34"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.9.1-s2",
+      "title": "要求ヘッダーと事前確認",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "CORS（Cross-Origin Resource Sharing）ではブラウザが要求元を伝え、必要に応じ事前確認（preflight）を行います。以下では事前確認キャッシュがなく、他の事前確認条件がない通常のfetchを想定します。",
+          "scopeDetailIds": [
+            "2.9.1-request"
+          ],
+          "sourceIds": [
+            "fetch"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.1-h11",
+          "prompt": "要求元のオリジンを伝えるHTTP要求ヘッダーは［　］です。",
+          "answer": "Origin",
+          "reason": "ブラウザが設定します。通常のWeb JavaScriptで任意に設定できる要求ヘッダーではありません。",
+          "scopeDetailIds": [
+            "2.9.1-request"
+          ],
+          "sourceIds": [
+            "fetch"
+          ],
+          "relatedIds": [
+            "DAY-34",
+            "REF-2.9.1"
+          ],
+          "labId": "LAB-34"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.1-h12",
+          "prompt": "プリフライトで使うHTTPメソッドは［　］です。",
+          "answer": "OPTIONS",
+          "reason": "本要求を送る前にサーバーへ条件を問い合わせます。",
+          "scopeDetailIds": [
+            "2.9.1-request"
+          ],
+          "sourceIds": [
+            "fetch"
+          ],
+          "relatedIds": [
+            "DAY-34",
+            "REF-2.9.1"
+          ],
+          "labId": "LAB-34"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.1-h13",
+          "prompt": "プリフライトで本要求のメソッドを伝えるヘッダーは［　］です。",
+          "answer": "Access-Control-Request-Method",
+          "reason": "要求方向のヘッダーです。サーバーの許可はAllow-Methodsで表します。",
+          "scopeDetailIds": [
+            "2.9.1-request"
+          ],
+          "sourceIds": [
+            "fetch"
+          ],
+          "relatedIds": [
+            "DAY-34",
+            "REF-2.9.1"
+          ],
+          "labId": "LAB-34"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.1-h14",
+          "prompt": "プリフライトで必要な非セーフリスト要求ヘッダー名を伝えるヘッダーは［　］です。",
+          "answer": "Access-Control-Request-Headers",
+          "reason": "本要求で送りたいヘッダー名を通知します。値そのものの通知ではありません。",
+          "scopeDetailIds": [
+            "2.9.1-request"
+          ],
+          "sourceIds": [
+            "fetch"
+          ],
+          "relatedIds": [
+            "DAY-34",
+            "REF-2.9.1"
+          ],
+          "labId": "LAB-34"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.1-h15",
+          "prompt": "事前確認を省略できるメソッドのセーフリストはGET、HEAD、［　］です。",
+          "answer": "POST",
+          "reason": "メソッドだけでなく要求ヘッダーの名前・値などの条件も必要です。",
+          "scopeDetailIds": [
+            "2.9.1-request"
+          ],
+          "sourceIds": [
+            "fetch"
+          ],
+          "relatedIds": [
+            "DAY-34",
+            "REF-2.9.1"
+          ],
+          "labId": "LAB-34"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.1-h16",
+          "prompt": "追加ヘッダーのない別オリジンGETは通常プリフライトが［　］です。",
+          "answer": "不要",
+          "reason": "セーフリストを満たす通常の要求です。応答のCORS検査は必要です。",
+          "scopeDetailIds": [
+            "2.9.1-request"
+          ],
+          "sourceIds": [
+            "fetch"
+          ],
+          "relatedIds": [
+            "DAY-34",
+            "REF-2.9.1"
+          ],
+          "labId": "LAB-34"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.1-h17",
+          "prompt": "追加ヘッダーのない別オリジンPUTは通常プリフライトが［　］です。",
+          "answer": "必要",
+          "reason": "PUTはセーフリストのメソッドではありません。",
+          "scopeDetailIds": [
+            "2.9.1-request"
+          ],
+          "sourceIds": [
+            "fetch"
+          ],
+          "relatedIds": [
+            "DAY-34",
+            "REF-2.9.1"
+          ],
+          "labId": "LAB-34"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.1-h18",
+          "prompt": "Content-Type: application/json の別オリジンPOSTは通常プリフライトが［　］です。",
+          "answer": "必要",
+          "reason": "application/jsonはContent-TypeのCORSセーフリストに含まれません。",
+          "scopeDetailIds": [
+            "2.9.1-request"
+          ],
+          "sourceIds": [
+            "fetch"
+          ],
+          "relatedIds": [
+            "DAY-34",
+            "REF-2.9.1"
+          ],
+          "labId": "LAB-34"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.1-h19",
+          "prompt": "Content-TypeのセーフリストのMIME型はapplication/x-www-form-urlencoded、multipart/form-data、［　］です。",
+          "answer": "text/plain",
+          "reason": "ヘッダー値のバイトなどの条件も満たす必要があります。",
+          "scopeDetailIds": [
+            "2.9.1-request"
+          ],
+          "sourceIds": [
+            "fetch"
+          ],
+          "relatedIds": [
+            "DAY-34",
+            "REF-2.9.1"
+          ],
+          "labId": "LAB-34"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.1-h20",
+          "prompt": "GETに独自要求ヘッダーX-Traceを追加すると通常プリフライトが［　］です。",
+          "answer": "必要",
+          "reason": "独自の要求ヘッダー名はCORSセーフリストにありません。",
+          "scopeDetailIds": [
+            "2.9.1-request"
+          ],
+          "sourceIds": [
+            "fetch"
+          ],
+          "relatedIds": [
+            "DAY-34",
+            "REF-2.9.1"
+          ],
+          "labId": "LAB-34"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.1-h21",
+          "prompt": "プリフライトが拒否された場合、後続の本要求は［　］。",
+          "answer": "送信されない",
+          "reason": "事前確認が成功してから本要求を送ります。fetchは拒否されます。",
+          "scopeDetailIds": [
+            "2.9.1-request"
+          ],
+          "sourceIds": [
+            "fetch"
+          ],
+          "relatedIds": [
+            "DAY-34",
+            "REF-2.9.1"
+          ],
+          "labId": "LAB-34"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.9.1-s3",
+      "title": "サーバーの許可条件",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "応答のAccess-Control-Allow-*ヘッダーは、オリジン・メソッド・要求ヘッダーを別々に指定します。事前確認が成功しても本応答のCORS検査は必要です。",
+          "scopeDetailIds": [
+            "2.9.1-allow"
+          ],
+          "sourceIds": [
+            "fetch"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.1-h22",
+          "prompt": "応答を共有する許可オリジンを指定する応答ヘッダーは［　］です。",
+          "answer": "Access-Control-Allow-Origin",
+          "reason": "Originと同じ直列化オリジン、または認証情報を含めない条件で*を指定します。",
+          "scopeDetailIds": [
+            "2.9.1-allow"
+          ],
+          "sourceIds": [
+            "fetch"
+          ],
+          "relatedIds": [
+            "DAY-34",
+            "REF-2.9.1"
+          ],
+          "labId": "LAB-34"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.1-h23",
+          "prompt": "本要求のメソッドを許可する事前確認応答ヘッダーは［　］です。",
+          "answer": "Access-Control-Allow-Methods",
+          "reason": "通常のHTTP Allowヘッダーとは異なります。",
+          "scopeDetailIds": [
+            "2.9.1-allow"
+          ],
+          "sourceIds": [
+            "fetch"
+          ],
+          "relatedIds": [
+            "DAY-34",
+            "REF-2.9.1"
+          ],
+          "labId": "LAB-34"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.1-h24",
+          "prompt": "本要求の非セーフリスト要求ヘッダー名を許可する事前確認応答ヘッダーは［　］です。",
+          "answer": "Access-Control-Allow-Headers",
+          "reason": "応答ヘッダーの読み取り許可ではありません。",
+          "scopeDetailIds": [
+            "2.9.1-allow"
+          ],
+          "sourceIds": [
+            "fetch"
+          ],
+          "relatedIds": [
+            "DAY-34",
+            "REF-2.9.1"
+          ],
+          "labId": "LAB-34"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.1-h25",
+          "prompt": "事前確認結果のキャッシュ期間を秒で示す応答ヘッダーは［　］です。",
+          "answer": "Access-Control-Max-Age",
+          "reason": "実際の保持時間にはブラウザ側の上限がある場合があります。",
+          "scopeDetailIds": [
+            "2.9.1-allow"
+          ],
+          "sourceIds": [
+            "fetch"
+          ],
+          "relatedIds": [
+            "DAY-34",
+            "REF-2.9.1"
+          ],
+          "labId": "LAB-34"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.1-h26",
+          "prompt": "要求元 https://app.example.test に対して、明示的なAllow-Originの正しい値は［　］です。",
+          "answer": "https://app.example.test",
+          "reason": "直列化したオリジンには末尾スラッシュを付けません。",
+          "scopeDetailIds": [
+            "2.9.1-allow"
+          ],
+          "sourceIds": [
+            "fetch"
+          ],
+          "relatedIds": [
+            "DAY-34",
+            "REF-2.9.1"
+          ],
+          "labId": "LAB-34"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.1-h27",
+          "prompt": "Allow-Originに複数のオリジンをカンマ区切りで指定できますか。［　］",
+          "answer": "いいえ",
+          "reason": "許可する要求元を照合し、一つのオリジンを応答に設定します。",
+          "scopeDetailIds": [
+            "2.9.1-allow"
+          ],
+          "sourceIds": [
+            "fetch"
+          ],
+          "relatedIds": [
+            "DAY-34",
+            "REF-2.9.1"
+          ],
+          "labId": "LAB-34"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.1-h28",
+          "prompt": "Originごとに許可応答を変える場合、キャッシュの区別に使う応答ヘッダーの指定は［　］です。",
+          "answer": "Vary: Origin",
+          "reason": "共有キャッシュが異なるオリジン用応答を混同しないようにします。",
+          "scopeDetailIds": [
+            "2.9.1-allow"
+          ],
+          "sourceIds": [
+            "fetch"
+          ],
+          "relatedIds": [
+            "DAY-34",
+            "REF-2.9.1"
+          ],
+          "labId": "LAB-34"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.1-h29",
+          "prompt": "プリフライトの成功後、本応答のCORS検査は［　］です。",
+          "answer": "必要",
+          "reason": "事前確認は要求の送信許可であり、実際の応答共有とは別です。",
+          "scopeDetailIds": [
+            "2.9.1-allow"
+          ],
+          "sourceIds": [
+            "fetch"
+          ],
+          "relatedIds": [
+            "DAY-34",
+            "REF-2.9.1"
+          ],
+          "labId": "LAB-34"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.1-h30",
+          "prompt": "HTTP 200の本応答でもCORS検査に失敗したfetchのPromiseは［　］されます。",
+          "answer": "拒否",
+          "reason": "JavaScriptからはネットワークエラー相当となりTypeErrorで拒否されます。サーバーの処理が実行されていないとは限りません。",
+          "scopeDetailIds": [
+            "2.9.1-allow"
+          ],
+          "sourceIds": [
+            "fetch"
+          ],
+          "relatedIds": [
+            "DAY-34",
+            "REF-2.9.1"
+          ],
+          "labId": "LAB-34"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.9.1-s4",
+      "title": "公開する応答ヘッダーと認証情報",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "本文を共有できてもすべての応答ヘッダーが読めるわけではありません。認証情報の設定と応答公開は別々に確認します。",
+          "scopeDetailIds": [
+            "2.9.1-expose"
+          ],
+          "sourceIds": [
+            "fetch"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.1-h31",
+          "prompt": "独自の応答ヘッダーX-Quotaを読み取れるようにする応答ヘッダーは［　］です。",
+          "answer": "Access-Control-Expose-Headers",
+          "reason": "Access-Control-Allow-Headersは要求側の許可なので混同しません。",
+          "scopeDetailIds": [
+            "2.9.1-expose"
+          ],
+          "sourceIds": [
+            "fetch"
+          ],
+          "relatedIds": [
+            "DAY-34",
+            "REF-2.9.1"
+          ],
+          "labId": "LAB-34"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.1-h32",
+          "prompt": "標準で読める応答ヘッダーの一つであるMIME型のヘッダー名は［　］です。",
+          "answer": "Content-Type",
+          "reason": "Cache-Control、Content-Language、Content-Length、Expires、Last-Modified、Pragmaもセーフリストに含まれます。",
+          "scopeDetailIds": [
+            "2.9.1-expose"
+          ],
+          "sourceIds": [
+            "fetch"
+          ],
+          "relatedIds": [
+            "DAY-34",
+            "REF-2.9.1"
+          ],
+          "labId": "LAB-34"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.1-h33",
+          "prompt": "CORSが成功し、応答にX-Quota: 7があるがExpose-Headersに指定されない場合、response.headers.get('X-Quota') は［　］を返します。",
+          "answer": "null",
+          "reason": "応答ヘッダーがネットワーク上にあってもJavaScriptには公開されません。",
+          "scopeDetailIds": [
+            "2.9.1-expose"
+          ],
+          "sourceIds": [
+            "fetch"
+          ],
+          "relatedIds": [
+            "DAY-34",
+            "REF-2.9.1"
+          ],
+          "labId": "LAB-34"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.1-h34",
+          "prompt": "応答にX-Quota: 7があり、Expose-Headers: X-Quotaもある場合、response.headers.get('X-Quota')の値は文字列［　］です。",
+          "answer": "7",
+          "reason": "ヘッダーの取得結果は文字列またはnullです。",
+          "scopeDetailIds": [
+            "2.9.1-expose"
+          ],
+          "sourceIds": [
+            "fetch"
+          ],
+          "relatedIds": [
+            "DAY-34",
+            "REF-2.9.1"
+          ],
+          "labId": "LAB-34"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.1-h35",
+          "prompt": "Set-CookieをExpose-Headersで指定すればJavaScriptの応答ヘッダーAPIから読めますか。［　］",
+          "answer": "いいえ",
+          "reason": "Set-Cookieは禁止応答ヘッダーです。",
+          "scopeDetailIds": [
+            "2.9.1-expose"
+          ],
+          "sourceIds": [
+            "fetch"
+          ],
+          "relatedIds": [
+            "DAY-34",
+            "REF-2.9.1"
+          ],
+          "labId": "LAB-34"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.1-h36",
+          "prompt": "fetchのcredentialsの既定値は［　］です。",
+          "answer": "same-origin",
+          "reason": "omitは認証情報を含めない、includeは別オリジンも対象にするモードです。",
+          "scopeDetailIds": [
+            "2.9.1-expose"
+          ],
+          "sourceIds": [
+            "fetch"
+          ],
+          "relatedIds": [
+            "DAY-34",
+            "REF-2.9.1"
+          ],
+          "labId": "LAB-34"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.1-h37",
+          "prompt": "fetchで別オリジンも認証情報の対象にするcredentialsの値は［　］です。",
+          "answer": "include",
+          "reason": "Cookieの実送信はSameSite等やブラウザ方針にも依存します。",
+          "scopeDetailIds": [
+            "2.9.1-expose"
+          ],
+          "sourceIds": [
+            "fetch"
+          ],
+          "relatedIds": [
+            "DAY-34",
+            "REF-2.9.1"
+          ],
+          "labId": "LAB-34"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.1-h38",
+          "prompt": "XHRで別オリジンへの認証情報を許可するプロパティの設定は［　］です。",
+          "answer": "withCredentials = true",
+          "reason": "fetchのcredentials: 'include'と対応します。",
+          "scopeDetailIds": [
+            "2.9.1-expose"
+          ],
+          "sourceIds": [
+            "xhr",
+            "fetch"
+          ],
+          "relatedIds": [
+            "DAY-34",
+            "REF-2.9.1"
+          ],
+          "labId": "LAB-34"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.1-h39",
+          "prompt": "認証情報付きCORSを許可する応答ヘッダー名は［　］です。",
+          "answer": "Access-Control-Allow-Credentials",
+          "reason": "値trueと明示オリジンが必要です。",
+          "scopeDetailIds": [
+            "2.9.1-expose"
+          ],
+          "sourceIds": [
+            "fetch"
+          ],
+          "relatedIds": [
+            "DAY-34",
+            "REF-2.9.1"
+          ],
+          "labId": "LAB-34"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.1-h40",
+          "prompt": "Access-Control-Allow-Credentialsの有効な値は大文字小文字を区別した［　］です。",
+          "answer": "true",
+          "reason": "Trueは有効な値ではありません。",
+          "scopeDetailIds": [
+            "2.9.1-expose"
+          ],
+          "sourceIds": [
+            "fetch"
+          ],
+          "relatedIds": [
+            "DAY-34",
+            "REF-2.9.1"
+          ],
+          "labId": "LAB-34"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.1-h41",
+          "prompt": "credentials: includeに対してAllow-Origin: *とAllow-Credentials: trueの組合せで応答を共有できますか。［　］",
+          "answer": "いいえ",
+          "reason": "includeでは実際にCookieがない場合でもワイルドカードは使えません。",
+          "scopeDetailIds": [
+            "2.9.1-expose"
+          ],
+          "sourceIds": [
+            "fetch"
+          ],
+          "relatedIds": [
+            "DAY-34",
+            "REF-2.9.1"
+          ],
+          "labId": "LAB-34"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.1-h42",
+          "prompt": "credentials: includeに対して要求元と一致するAllow-OriginとAllow-Credentials: trueがあり、他の条件も満たす場合は［　］。",
+          "answer": "共有できる",
+          "reason": "明示オリジンと認証情報の許可を両方確認します。",
+          "scopeDetailIds": [
+            "2.9.1-expose"
+          ],
+          "sourceIds": [
+            "fetch"
+          ],
+          "relatedIds": [
+            "DAY-34",
+            "REF-2.9.1"
+          ],
+          "labId": "LAB-34"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.1-h43",
+          "prompt": "プリフライトのOPTIONS要求自体にCookieは原則［　］。",
+          "answer": "含めない",
+          "reason": "仕様上プリフライトのcredentials modeはsame-originであり、別オリジンへの事前確認には認証情報を付けません。本要求のincludeの許可は事前確認応答でも必要です。",
+          "scopeDetailIds": [
+            "2.9.1-expose"
+          ],
+          "sourceIds": [
+            "fetch"
+          ],
+          "relatedIds": [
+            "DAY-34",
+            "REF-2.9.1"
+          ],
+          "labId": "LAB-34"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.1-h44",
+          "prompt": "認証情報なしの要求でAllow-Origin: *、他の条件も満たす場合は［　］。",
+          "answer": "共有できる",
+          "reason": "ワイルドカードはcredentials modeがincludeでない場合に使用できます。",
+          "scopeDetailIds": [
+            "2.9.1-expose"
+          ],
+          "sourceIds": [
+            "fetch"
+          ],
+          "relatedIds": [
+            "DAY-34",
+            "REF-2.9.1"
+          ],
+          "labId": "LAB-34"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.1-h45",
+          "prompt": "no-corsで不透明なResponseを得た場合、response.typeは［　］です。",
+          "answer": "opaque",
+          "reason": "別オリジン応答の本文やヘッダーは公開されません。",
+          "scopeDetailIds": [
+            "2.9.1-expose"
+          ],
+          "sourceIds": [
+            "fetch"
+          ],
+          "relatedIds": [
+            "DAY-34",
+            "REF-2.9.1"
+          ],
+          "labId": "LAB-34"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.1-h46",
+          "prompt": "opaqueなResponseのstatusは［　］です。",
+          "answer": "0",
+          "reason": "実際のHTTPステータスを公開する値ではありません。",
+          "scopeDetailIds": [
+            "2.9.1-expose"
+          ],
+          "sourceIds": [
+            "fetch"
+          ],
+          "relatedIds": [
+            "DAY-34",
+            "REF-2.9.1"
+          ],
+          "labId": "LAB-34"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.1-h47",
+          "prompt": "CORSはAPI認証・認可やCSRF対策を代替できますか。［　］",
+          "answer": "いいえ",
+          "reason": "応答共有の制御であり、サーバー上の操作の認可は別途必要です。",
+          "scopeDetailIds": [
+            "2.9.1-expose"
+          ],
+          "sourceIds": [
+            "fetch"
+          ],
+          "relatedIds": [
+            "DAY-34",
+            "REF-2.9.1"
+          ],
+          "labId": "LAB-34"
+        }
+      ]
+    }
+  ]
+}
