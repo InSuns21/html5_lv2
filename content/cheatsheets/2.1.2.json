@@ -1,0 +1,1169 @@
+{
+  "id": "CHEAT-2.1.2",
+  "kind": "cheatsheet",
+  "title": "ES2015以降（束縛・クラス・非同期処理）",
+  "status": "verified",
+  "scope": [
+    "2.1.2"
+  ],
+  "prerequisites": [
+    "DAY-02",
+    "DAY-06",
+    "DAY-07",
+    "DAY-08",
+    "DAY-09",
+    "DAY-10"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "ecma",
+      "title": "ECMA-262 ECMAScript Language Specification",
+      "url": "https://tc39.es/ecma262/",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "promise",
+      "title": "MDN Promise",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "html",
+      "title": "WHATWG HTML — Event loops",
+      "url": "https://html.spec.whatwg.org/multipage/webappapis.html#event-loops",
+      "checked": "2026-12-19"
+    }
+  ],
+  "sections": [
+    {
+      "id": "CHEAT-2.1.2-s1",
+      "title": "変数宣言と束縛",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "コードは各設問で独立して実行します。letとconstはブロック単位、varは関数単位で束縛を作るという違いに注目します。",
+          "scopeDetailIds": [
+            "2.1.2-bindings"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.2-h01",
+          "prompt": "再代入できるブロックスコープの変数宣言は［　］です。",
+          "answer": "let",
+          "reason": "同じスコープで同名を再宣言することはできません。",
+          "scopeDetailIds": [
+            "2.1.2-bindings"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-06",
+            "REF-2.1.2"
+          ],
+          "labId": "LAB-06"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.2-h02",
+          "prompt": "初期化後に束縛の再代入ができない宣言は［　］です。",
+          "answer": "const",
+          "reason": "参照先オブジェクトの変更を禁止するものではありません。",
+          "scopeDetailIds": [
+            "2.1.2-bindings"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-06",
+            "REF-2.1.2"
+          ],
+          "labId": "LAB-06"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.2-h03",
+          "prompt": "関数内のifブロックで宣言しても関数全体から参照できる従来の宣言は［　］です。",
+          "answer": "var",
+          "reason": "varは通常のブロックスコープを作りません。",
+          "scopeDetailIds": [
+            "2.1.2-bindings"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-06",
+            "REF-2.1.2"
+          ],
+          "labId": "LAB-06"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.2-h04",
+          "prompt": "let x=1; { let x=2; } の後のxは［　］です。",
+          "answer": "1",
+          "reason": "内側のxは別の束縛です。",
+          "scopeDetailIds": [
+            "2.1.2-bindings"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-06",
+            "REF-2.1.2"
+          ],
+          "labId": "LAB-06"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.2-h05",
+          "prompt": "const o={n:1}; o.n=2; の後のo.nは［　］です。",
+          "answer": "2",
+          "reason": "constが固定するのは変数の束縛であり、オブジェクトのプロパティではありません。",
+          "scopeDetailIds": [
+            "2.1.2-bindings"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-06",
+            "REF-2.1.2"
+          ],
+          "labId": "LAB-06"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.2-h06",
+          "prompt": "const n=1; n=2; は実行時に［　］を発生させます。",
+          "answer": "TypeError",
+          "reason": "constへの再代入は許可されません。",
+          "scopeDetailIds": [
+            "2.1.2-bindings"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-06",
+            "REF-2.1.2"
+          ],
+          "labId": "LAB-06"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.2-h07",
+          "prompt": "{ console.log(x); let x=1; } で発生する例外は［　］です。",
+          "answer": "ReferenceError",
+          "reason": "letの束縛はブロック開始から存在しますが初期化前には参照できません。",
+          "scopeDetailIds": [
+            "2.1.2-bindings"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-06",
+            "REF-2.1.2"
+          ],
+          "labId": "LAB-06"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.2-h08",
+          "prompt": "let/constの宣言前に参照できない期間は［　］と呼ばれます。",
+          "answer": "TDZ",
+          "reason": "Temporal Dead Zone（一時的デッドゾーン）です。",
+          "scopeDetailIds": [
+            "2.1.2-bindings"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-06",
+            "REF-2.1.2"
+          ],
+          "labId": "LAB-06"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.2-h09",
+          "prompt": "const a=[]; for(let i=0;i<3;i++) a.push(()=>i); a.map(f=>f()).join(',') は［　］です。",
+          "answer": "0,1,2",
+          "reason": "各反復で新しい束縛を捕捉します。",
+          "scopeDetailIds": [
+            "2.1.2-bindings"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-06",
+            "REF-2.1.2"
+          ],
+          "labId": "LAB-06"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.2-h10",
+          "prompt": "直前のforをvar iに変更した場合の結果は［　］です。",
+          "answer": "3,3,3",
+          "reason": "各関数は同一のiを捕捉し、ループ終了時には3です。",
+          "scopeDetailIds": [
+            "2.1.2-bindings"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-06",
+            "REF-2.1.2"
+          ],
+          "labId": "LAB-06"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.1.2-s2",
+      "title": "アロー関数の構文とthis",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "アロー関数の式本体とブロック本体、通常関数とのthisの違いを区別します。",
+          "scopeDetailIds": [
+            "2.1.2-arrow"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.2-h11",
+          "prompt": "アロー関数の記号は［　］です。",
+          "answer": "=>",
+          "reason": "引数と本体を結びます。",
+          "scopeDetailIds": [
+            "2.1.2-arrow"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-07",
+            "REF-2.1.2"
+          ],
+          "labId": "LAB-07"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.2-h12",
+          "prompt": "const f=x=>x*2; f(3) は［　］です。",
+          "answer": "6",
+          "reason": "式本体の評価結果が暗黙に返ります。",
+          "scopeDetailIds": [
+            "2.1.2-arrow"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-07",
+            "REF-2.1.2"
+          ],
+          "labId": "LAB-07"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.2-h13",
+          "prompt": "const f=x=>{x*2}; f(3) は［　］です。",
+          "answer": "undefined",
+          "reason": "ブロック本体では明示的なreturnが必要です。",
+          "scopeDetailIds": [
+            "2.1.2-arrow"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-07",
+            "REF-2.1.2"
+          ],
+          "labId": "LAB-07"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.2-h14",
+          "prompt": "const f=()=>({n:1}); f().n は［　］です。",
+          "answer": "1",
+          "reason": "丸括弧で囲むとオブジェクトリテラルを式として返せます。",
+          "scopeDetailIds": [
+            "2.1.2-arrow"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-07",
+            "REF-2.1.2"
+          ],
+          "labId": "LAB-07"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.2-h15",
+          "prompt": "アロー関数のthisは呼び出し方ではなく［　］スコープから取得されます。",
+          "answer": "外側のレキシカル",
+          "reason": "アロー関数には独自のthis束縛がありません。",
+          "scopeDetailIds": [
+            "2.1.2-arrow"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-07",
+            "REF-2.1.2"
+          ],
+          "labId": "LAB-07"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.2-h16",
+          "prompt": "const o={n:7,f(){return ()=>this.n}}; o.f().call({n:8}) は［　］です。",
+          "answer": "7",
+          "reason": "callでアロー関数のthisを変更できません。",
+          "scopeDetailIds": [
+            "2.1.2-arrow"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-07",
+            "REF-2.1.2"
+          ],
+          "labId": "LAB-07"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.2-h17",
+          "prompt": "const F=()=>{}; new F() は［　］を発生させます。",
+          "answer": "TypeError",
+          "reason": "アロー関数はコンストラクターではありません。",
+          "scopeDetailIds": [
+            "2.1.2-arrow"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-07",
+            "REF-2.1.2"
+          ],
+          "labId": "LAB-07"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.2-h18",
+          "prompt": "アロー関数は独自のargumentsオブジェクトを［　］。",
+          "answer": "持たない",
+          "reason": "必要なら残余引数などを利用します。",
+          "scopeDetailIds": [
+            "2.1.2-arrow"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-07",
+            "REF-2.1.2"
+          ],
+          "labId": "LAB-07"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.1.2-s3",
+      "title": "残余引数とスプレッド",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "同じ三点リーダーでも、関数の仮引数では集約、実引数や配列の位置では展開です。",
+          "scopeDetailIds": [
+            "2.1.2-rest-spread"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.2-h19",
+          "prompt": "function f(...args) のargsは［　］です。",
+          "answer": "Array",
+          "reason": "残余引数は実引数を配列にまとめます。",
+          "scopeDetailIds": [
+            "2.1.2-rest-spread"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-08",
+            "REF-2.1.2"
+          ],
+          "labId": "LAB-08"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.2-h20",
+          "prompt": "function f(a,...rest){return rest.length} f(1,2,3) は［　］です。",
+          "answer": "2",
+          "reason": "先頭のaを除いた2つの値が集約されます。",
+          "scopeDetailIds": [
+            "2.1.2-rest-spread"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-08",
+            "REF-2.1.2"
+          ],
+          "labId": "LAB-08"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.2-h21",
+          "prompt": "残余引数は仮引数リストの［　］に置きます。",
+          "answer": "末尾",
+          "reason": "後ろに別の仮引数を置くと構文エラーになります。",
+          "scopeDetailIds": [
+            "2.1.2-rest-spread"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-08",
+            "REF-2.1.2"
+          ],
+          "labId": "LAB-08"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.2-h22",
+          "prompt": "Math.max(...[3,8,2]) は［　］です。",
+          "answer": "8",
+          "reason": "配列の要素を個々の実引数として渡します。",
+          "scopeDetailIds": [
+            "2.1.2-rest-spread"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-08",
+            "REF-2.1.2"
+          ],
+          "labId": "LAB-08"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.2-h23",
+          "prompt": "[0,...[1,2],3].join(',') は［　］です。",
+          "answer": "0,1,2,3",
+          "reason": "配列の中に要素が順に展開されます。",
+          "scopeDetailIds": [
+            "2.1.2-rest-spread"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-08",
+            "REF-2.1.2"
+          ],
+          "labId": "LAB-08"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.2-h24",
+          "prompt": "配列を[...a]でコピーしたとき、コピーは［　］です。",
+          "answer": "浅いコピー",
+          "reason": "配列自体は別ですが、内部オブジェクトへの参照は共有されます。",
+          "scopeDetailIds": [
+            "2.1.2-rest-spread"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-08",
+            "REF-2.1.2"
+          ],
+          "labId": "LAB-08"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.2-h25",
+          "prompt": "const a=[{n:1}]; const b=[...a]; b[0].n=9; a[0].n は［　］です。",
+          "answer": "9",
+          "reason": "内部オブジェクトは同じです。",
+          "scopeDetailIds": [
+            "2.1.2-rest-spread"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-08",
+            "REF-2.1.2"
+          ],
+          "labId": "LAB-08"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.2-h26",
+          "prompt": "補足：({...{n:1},n:2}).n は［　］です。",
+          "answer": "2",
+          "reason": "オブジェクトスプレッド（ES2018）では後の同名プロパティが優先されます。",
+          "scopeDetailIds": [
+            "2.1.2-rest-spread"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-08",
+            "REF-2.1.2"
+          ],
+          "labId": "LAB-08"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.1.2-s4",
+      "title": "class・extends・super",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "クラス宣言の生成・継承と、親メソッド実行時のthisを確認します。",
+          "scopeDetailIds": [
+            "2.1.2-classes"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.2-h27",
+          "prompt": "class C { constructor(n){this.n=n} } でインスタンスを作る式は［　］です（引数は3）。",
+          "answer": "new C(3)",
+          "reason": "newはコンストラクターを呼び出します。",
+          "scopeDetailIds": [
+            "2.1.2-classes"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-08",
+            "REF-2.1.2"
+          ],
+          "labId": "LAB-08"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.2-h28",
+          "prompt": "class宣言の初期化前にその名前を参照すると［　］になります。",
+          "answer": "ReferenceError",
+          "reason": "class宣言にもTDZがあります。",
+          "scopeDetailIds": [
+            "2.1.2-classes"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-08",
+            "REF-2.1.2"
+          ],
+          "labId": "LAB-08"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.2-h29",
+          "prompt": "class B ［　］ A {} はAの派生クラスを定義します。",
+          "answer": "extends",
+          "reason": "親クラスのインスタンスメソッドを継承します。",
+          "scopeDetailIds": [
+            "2.1.2-classes"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-08",
+            "REF-2.1.2"
+          ],
+          "labId": "LAB-08"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.2-h30",
+          "prompt": "派生コンストラクターで親のコンストラクターを呼ぶ構文は［　］です（引数はn）。",
+          "answer": "super(n)",
+          "reason": "通常はthisを使う前に呼び出します。",
+          "scopeDetailIds": [
+            "2.1.2-classes"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-08",
+            "REF-2.1.2"
+          ],
+          "labId": "LAB-08"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.2-h31",
+          "prompt": "派生コンストラクターでsuper()の前にthis.n=1を実行すると［　］になります。",
+          "answer": "ReferenceError",
+          "reason": "派生クラスのthisはsuper()による初期化が必要です。",
+          "scopeDetailIds": [
+            "2.1.2-classes"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-08",
+            "REF-2.1.2"
+          ],
+          "labId": "LAB-08"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.2-h32",
+          "prompt": "親のメソッドreadを呼ぶ式は［　］です。",
+          "answer": "super.read()",
+          "reason": "親側からメソッドを探索します。",
+          "scopeDetailIds": [
+            "2.1.2-classes"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-08",
+            "REF-2.1.2"
+          ],
+          "labId": "LAB-08"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.2-h33",
+          "prompt": "class A{constructor(n){this.n=n} read(){return this.n}} class B extends A{read(){return super.read()+1}} new B(4).read() は［　］です。",
+          "answer": "5",
+          "reason": "親のreadでもthisはBのインスタンスです。",
+          "scopeDetailIds": [
+            "2.1.2-classes"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-08",
+            "REF-2.1.2"
+          ],
+          "labId": "LAB-08"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.2-h34",
+          "prompt": "class C{static f(){return 2}} C.f() は［　］です。",
+          "answer": "2",
+          "reason": "staticメソッドはクラス自身のメソッドです。",
+          "scopeDetailIds": [
+            "2.1.2-classes"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-08",
+            "REF-2.1.2"
+          ],
+          "labId": "LAB-08"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.2-h35",
+          "prompt": "直前のクラスでnew C().fは［　］です。",
+          "answer": "undefined",
+          "reason": "staticメソッドは通常インスタンスには存在しません。",
+          "scopeDetailIds": [
+            "2.1.2-classes"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-08",
+            "REF-2.1.2"
+          ],
+          "labId": "LAB-08"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.1.2-s5",
+      "title": "テンプレートリテラル",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "バッククォートと式の埋め込みは、普通の引用符の文字列と区別します。",
+          "scopeDetailIds": [
+            "2.1.2-template"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.2-h36",
+          "prompt": "テンプレートリテラルを囲む文字は［　］です。",
+          "answer": "バッククォート",
+          "reason": "シングルクォートやダブルクォートでは式の埋め込みが機能しません。",
+          "scopeDetailIds": [
+            "2.1.2-template"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-08",
+            "REF-2.1.2"
+          ],
+          "labId": "LAB-08"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.2-h37",
+          "prompt": "テンプレートリテラルに式xを埋め込む構文は［　］です。",
+          "answer": "${x}",
+          "reason": "中の式が評価され文字列に変換されます。",
+          "scopeDetailIds": [
+            "2.1.2-template"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-08",
+            "REF-2.1.2"
+          ],
+          "labId": "LAB-08"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.2-h38",
+          "prompt": "`合計:${1+2}` の値は［　］です。",
+          "answer": "合計:3",
+          "reason": "加算式を評価して文字列に埋め込みます。",
+          "scopeDetailIds": [
+            "2.1.2-template"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-08",
+            "REF-2.1.2"
+          ],
+          "labId": "LAB-08"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.2-h39",
+          "prompt": "typeof `${123}` の結果は［　］です。",
+          "answer": "string",
+          "reason": "埋め込んだ数値は文字列に変換されます。",
+          "scopeDetailIds": [
+            "2.1.2-template"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-08",
+            "REF-2.1.2"
+          ],
+          "labId": "LAB-08"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.2-h40",
+          "prompt": "通常のテンプレートリテラルはソース中の改行を文字列に［　］。",
+          "answer": "含める",
+          "reason": "複数行文字列を記述できます。",
+          "scopeDetailIds": [
+            "2.1.2-template"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-08",
+            "REF-2.1.2"
+          ],
+          "labId": "LAB-08"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.1.2-s6",
+      "title": "Promise・async/await",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Promiseの状態と連鎖、実行順序を追います。thenの反応は同期処理の完了後に実行されます。各設問は独立したコードです。",
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma",
+            "promise",
+            "html"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.2-h41",
+          "prompt": "Promiseの初期状態は［　］です。",
+          "answer": "pending",
+          "reason": "未確定の状態です。",
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ],
+          "sourceIds": [
+            "ecma",
+            "promise",
+            "html"
+          ],
+          "relatedIds": [
+            "DAY-10",
+            "REF-2.1.2"
+          ],
+          "labId": "LAB-10"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.2-h42",
+          "prompt": "Promiseが成功して確定した状態は［　］です。",
+          "answer": "fulfilled",
+          "reason": "成功値を保持します。",
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ],
+          "sourceIds": [
+            "ecma",
+            "promise",
+            "html"
+          ],
+          "relatedIds": [
+            "DAY-10",
+            "REF-2.1.2"
+          ],
+          "labId": "LAB-10"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.2-h43",
+          "prompt": "Promiseが失敗して確定した状態は［　］です。",
+          "answer": "rejected",
+          "reason": "失敗理由を保持します。",
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ],
+          "sourceIds": [
+            "ecma",
+            "promise",
+            "html"
+          ],
+          "relatedIds": [
+            "DAY-10",
+            "REF-2.1.2"
+          ],
+          "labId": "LAB-10"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.2-h44",
+          "prompt": "fulfilledまたはrejectedになった状態の総称は［　］です。",
+          "answer": "settled",
+          "reason": "確定後は別の状態に変わりません。",
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ],
+          "sourceIds": [
+            "ecma",
+            "promise",
+            "html"
+          ],
+          "relatedIds": [
+            "DAY-10",
+            "REF-2.1.2"
+          ],
+          "labId": "LAB-10"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.2-h45",
+          "prompt": "Promise.resolve(2).then(x=>x+3) の成功値は［　］です。",
+          "answer": "5",
+          "reason": "thenは新しいPromiseを返し、戻り値が次の成功値になります。",
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ],
+          "sourceIds": [
+            "ecma",
+            "promise",
+            "html"
+          ],
+          "relatedIds": [
+            "DAY-10",
+            "REF-2.1.2"
+          ],
+          "labId": "LAB-10"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.2-h46",
+          "prompt": "Promise.reject('NG').catch(()=>7) の成功値は［　］です。",
+          "answer": "7",
+          "reason": "catchが値を返して成功に回復します。",
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ],
+          "sourceIds": [
+            "ecma",
+            "promise",
+            "html"
+          ],
+          "relatedIds": [
+            "DAY-10",
+            "REF-2.1.2"
+          ],
+          "labId": "LAB-10"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.2-h47",
+          "prompt": "Promise.resolve(3).then(()=>{throw new Error('x')}) の新しいPromiseは［　］になります。",
+          "answer": "rejected",
+          "reason": "thenのハンドラーで投げた例外は新しいPromiseの拒否理由になります。",
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ],
+          "sourceIds": [
+            "ecma",
+            "promise",
+            "html"
+          ],
+          "relatedIds": [
+            "DAY-10",
+            "REF-2.1.2"
+          ],
+          "labId": "LAB-10"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.2-h48",
+          "prompt": "new Promise(r=>{log.push('executor');r()}).then(()=>log.push('then')); log.push('sync'); の実行順は［　］です。",
+          "answer": "executor,sync,then",
+          "reason": "executorは同期実行され、thenの反応はマイクロタスクとして後で実行されます。",
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ],
+          "sourceIds": [
+            "ecma",
+            "promise",
+            "html"
+          ],
+          "relatedIds": [
+            "DAY-10",
+            "REF-2.1.2"
+          ],
+          "labId": "LAB-10"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.2-h49",
+          "prompt": "async function f(){return 4} のf()が返すのは［　］です。",
+          "answer": "Promise",
+          "reason": "値4で成功するPromiseを返します。",
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ],
+          "sourceIds": [
+            "ecma",
+            "promise",
+            "html"
+          ],
+          "relatedIds": [
+            "DAY-10",
+            "REF-2.1.2"
+          ],
+          "labId": "LAB-10"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.2-h50",
+          "prompt": "async function f(){throw new Error('x')} のf()は［　］されたPromiseを返します。",
+          "answer": "拒否",
+          "reason": "通常の同期例外として呼び出し元には投げません。",
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ],
+          "sourceIds": [
+            "ecma",
+            "promise",
+            "html"
+          ],
+          "relatedIds": [
+            "DAY-10",
+            "REF-2.1.2"
+          ],
+          "labId": "LAB-10"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.2-h51",
+          "prompt": "async function f(){return await Promise.resolve(6)} の成功値は［　］です。",
+          "answer": "6",
+          "reason": "awaitはPromiseの成功値を取り出します。",
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ],
+          "sourceIds": [
+            "ecma",
+            "promise",
+            "html"
+          ],
+          "relatedIds": [
+            "DAY-10",
+            "REF-2.1.2"
+          ],
+          "labId": "LAB-10"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.2-h52",
+          "prompt": "awaitで拒否されたPromiseの失敗を関数内で捕捉する構文は［　］です。",
+          "answer": "try/catch",
+          "reason": "await式で拒否理由が例外として扱われます。",
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ],
+          "sourceIds": [
+            "ecma",
+            "promise",
+            "html"
+          ],
+          "relatedIds": [
+            "DAY-10",
+            "REF-2.1.2"
+          ],
+          "labId": "LAB-10"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.2-h53",
+          "prompt": "Promise.all([Promise.resolve(1),Promise.resolve(2)]) の成功値をjoin(',')した結果は［　］です。",
+          "answer": "1,2",
+          "reason": "成功値は完了順ではなく入力順に並びます。",
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ],
+          "sourceIds": [
+            "ecma",
+            "promise",
+            "html"
+          ],
+          "relatedIds": [
+            "DAY-10",
+            "REF-2.1.2"
+          ],
+          "labId": "LAB-10"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.2-h54",
+          "prompt": "Promise.allの入力の一つが拒否されると返り値のPromiseは［　］になります。",
+          "answer": "rejected",
+          "reason": "他の処理が自動的にキャンセルされるわけではありません。",
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ],
+          "sourceIds": [
+            "ecma",
+            "promise",
+            "html"
+          ],
+          "relatedIds": [
+            "DAY-10",
+            "REF-2.1.2"
+          ],
+          "labId": "LAB-10"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.2-h55",
+          "prompt": "Promise.resolve(3).finally(()=>9) の成功値は［　］です。",
+          "answer": "3",
+          "reason": "finallyの正常終了は通常、元の成功値を置き換えません。",
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ],
+          "sourceIds": [
+            "ecma",
+            "promise",
+            "html"
+          ],
+          "relatedIds": [
+            "DAY-10",
+            "REF-2.1.2"
+          ],
+          "labId": "LAB-10"
+        }
+      ]
+    }
+  ]
+}
