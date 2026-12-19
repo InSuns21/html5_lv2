@@ -1412,7 +1412,9 @@
           "summary": "実行中の読み取りを中断します。",
           "aliases": [],
           "constraints": [
-            "LOADING中はDONE、resultはnullになり、通常abortとloadendを通知します。EMPTYまたはDONEでの呼び出しはresultをnullにするだけで、新たな中断イベントは通知しません。"
+            "LOADING中はDONE、resultはnullになり、通常abortとloadendを通知します。",
+            "現行File API仕様ではEMPTYまたはDONEで呼ぶとresultをnullにするだけで、新たな中断イベントは発生しません。",
+            "Chromium 160.0.8195.19のCI実測では、成功後のDONEでabort()を呼んでもresultが残りました。実装差があるため、結果の破棄が必要ならアプリ側の参照を破棄してください。"
           ],
           "relatedIds": [
             "DAY-25",
@@ -1438,7 +1440,10 @@
             "code": "const r=new FileReader(); r.onabort=()=>console.log('abort',r.readyState,r.result); r.onloadend=()=>console.log('end'); r.readAsText(new Blob(['x'])); r.abort(); console.log('after',r.readyState,r.result);",
             "context": "ブラウザの独立したclassic script。合成データのみを使用します。",
             "labId": "LAB-25"
-          }
+          },
+          "notes": [
+            "試験では仕様上の挙動と、進行中の読み取りの中断を区別します。完了済みの成功通知は取り消せません。"
+          ]
         },
         {
           "id": "REF-2.5.3-read-failure",
