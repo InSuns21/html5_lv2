@@ -39,410 +39,1803 @@
     {
       "id": "REF-2.5.4-s1",
       "title": "バッファ・ビュー・Blobの役割",
-      "blocks": [
+      "items": [
         {
-          "type": "paragraph",
-          "text": "画像・音声・通信データはバイト列として扱えます。ArrayBufferはバイト列を置く領域、TypedArrayとDataViewはその領域を数値として読み書きするビュー、Blobは不変のバイト列を表すオブジェクトです。公式範囲は型付き配列、ビュー、バイトオーダー、Blob、Blob URLです。",
-          "scopeDetailIds": [
-            "2.5.4-views",
-            "2.5.4-endian",
-            "2.5.4-blob-url"
+          "id": "REF-2.5.4-buffer-view",
+          "kind": "concept",
+          "name": "バッファとビュー",
+          "summary": "ArrayBufferはバイト列の記憶領域、TypedArrayとDataViewは数値として読み書きするビューです。",
+          "aliases": [
+            "Typed Array",
+            "TypedArray",
+            "ArrayBuffer",
+            "DataView"
+          ],
+          "constraints": [
+            "Blobは不変のバイト列であり、生成時に対象範囲の内容をコピーします。固定長バッファを中心に説明します。リサイズ可能なバッファ等は別の条件があります。"
+          ],
+          "relatedIds": [
+            "DAY-26",
+            "LAB-26"
           ],
           "sourceIds": [
-            "official-v25",
-            "structured",
-            "indexed",
-            "file-api"
-          ]
-        },
-        {
-          "type": "diagram",
-          "text": "ArrayBuffer (8バイト)\n  ↑ 同じ領域を参照     ↑\nUint8Array (8要素)    DataView (任意の型・バイト順)\n  └── Blob生成 → その時点のバイト列をコピー\n                      └→ blob: URLで参照",
-          "alt": "型付き配列とDataViewはバッファのビューで、Blobを生成すると対象範囲のバイト列がコピーされます。Blob URLはBlobへの参照です。",
-          "scopeDetailIds": [
-            "2.5.4-views",
-            "2.5.4-endian",
-            "2.5.4-blob-url"
-          ],
-          "sourceIds": [
-            "structured",
-            "indexed",
-            "file-api"
-          ]
-        },
-        {
-          "type": "table",
-          "headers": [
-            "API",
-            "引数と戻り値",
-            "単位・特徴"
-          ],
-          "rows": [
-            [
-              "new ArrayBuffer(n)",
-              "nバイトを0で初期化したバッファ",
-              "byteLengthはバイト数"
-            ],
-            [
-              "new Uint8Array(buffer, offset, length)",
-              "同じバッファのビュー",
-              "offsetはバイト、lengthは要素数"
-            ],
-            [
-              "new Uint16Array(buffer, offset, length)",
-              "2バイトを1要素とするビュー",
-              "offsetは2の倍数、lengthは要素数"
-            ],
-            [
-              "new DataView(buffer, offset, byteLength)",
-              "バイト単位で型を指定するビュー",
-              "offsetとbyteLengthはバイト"
-            ],
-            [
-              "new Blob(parts, options)",
-              "不変のバイト列",
-              "sizeはバイト、typeはMIME型の文字列"
-            ]
+            "file-api",
+            "official-v25"
           ],
           "scopeDetailIds": [
             "2.5.4-views",
             "2.5.4-endian",
             "2.5.4-blob-url"
+          ]
+        },
+        {
+          "id": "REF-2.5.4-array-buffer",
+          "kind": "constructor",
+          "name": "ArrayBuffer()",
+          "summary": "指定バイト数のゼロ初期化された記憶領域を生成します。",
+          "aliases": [
+            "ArrayBuffer"
+          ],
+          "constraints": [
+            "直接の添字アクセスではなくビューを使用します。"
+          ],
+          "relatedIds": [
+            "DAY-26",
+            "LAB-26"
           ],
           "sourceIds": [
             "structured",
             "indexed",
-            "file-api"
-          ]
-        },
-        {
-          "type": "paragraph",
-          "text": "TypedArrayは具象クラス群の総称であり、通常はUint8Arrayなどの具体的なコンストラクターをnewで呼びます。固定長ArrayBufferではビューの範囲や位置を作成後に変更できません。現行仕様にはリサイズ可能なバッファもありますが、以下は固定長に限定します。",
+            "official-v25"
+          ],
           "scopeDetailIds": [
             "2.5.4-views"
           ],
+          "syntax": "new ArrayBuffer(length)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "length",
+              "type": "number",
+              "required": true,
+              "description": "バイト数。"
+            }
+          ],
+          "returns": {
+            "type": "ArrayBuffer",
+            "description": "新しいバッファ。"
+          },
+          "exceptions": [
+            {
+              "name": "RangeError",
+              "condition": "負の長さ・範囲外の位置・要素サイズに合わない配置など、指定範囲が不正な場合。"
+            }
+          ],
+          "example": {
+            "language": "js",
+            "code": "(() => {\n  console.log(new ArrayBuffer(8).byteLength);\n})();",
+            "context": "固定長バッファと合成データを使用し、独立したclassic scriptとして実行します。",
+            "labId": "LAB-26"
+          }
+        },
+        {
+          "id": "REF-2.5.4-uint8-array",
+          "kind": "constructor",
+          "name": "Uint8Array()",
+          "summary": "1要素1バイトの符号なし整数ビューを生成します。",
+          "aliases": [
+            "Uint8Array"
+          ],
+          "constraints": [
+            "長さ、配列状オブジェクト、他のTypedArrayを指定するオーバーロードもあります。既存TypedArrayからは要素をコピーします。"
+          ],
+          "relatedIds": [
+            "DAY-26",
+            "LAB-26"
+          ],
           "sourceIds": [
             "structured",
-            "indexed"
-          ]
+            "indexed",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.5.4-views"
+          ],
+          "syntax": "new Uint8Array(buffer, byteOffset?, length?)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "buffer",
+              "type": "ArrayBuffer",
+              "required": true,
+              "description": "共有するバッファ。"
+            },
+            {
+              "name": "byteOffset",
+              "type": "number",
+              "required": false,
+              "description": "バッファ先頭からのバイト位置。",
+              "defaultValue": "0"
+            },
+            {
+              "name": "length",
+              "type": "number",
+              "required": false,
+              "description": "ビューの要素数。省略時は残りの範囲。"
+            }
+          ],
+          "returns": {
+            "type": "Uint8Array",
+            "description": "既存バッファを参照するビュー。"
+          },
+          "exceptions": [
+            {
+              "name": "RangeError",
+              "condition": "負の長さ・範囲外の位置・要素サイズに合わない配置など、指定範囲が不正な場合。"
+            },
+            {
+              "name": "TypeError",
+              "condition": "適切でないレシーバーまたは型の引数、切り離されたバッファなど。"
+            }
+          ],
+          "example": {
+            "language": "js",
+            "code": "(() => {\n  const b = new ArrayBuffer(4); const v = new Uint8Array(b); console.log(v.length, v.buffer === b);\n})();",
+            "context": "固定長バッファと合成データを使用し、独立したclassic scriptとして実行します。",
+            "labId": "LAB-26"
+          }
+        },
+        {
+          "id": "REF-2.5.4-uint16-array",
+          "kind": "constructor",
+          "name": "Uint16Array()",
+          "summary": "1要素2バイトの符号なし整数ビューを生成します。",
+          "aliases": [
+            "Uint16Array"
+          ],
+          "constraints": [
+            "byteOffsetは2の倍数、lengthは要素数です。"
+          ],
+          "relatedIds": [
+            "DAY-26",
+            "LAB-26"
+          ],
+          "sourceIds": [
+            "structured",
+            "indexed",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.5.4-views"
+          ],
+          "syntax": "new Uint16Array(buffer, byteOffset?, length?)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "buffer",
+              "type": "ArrayBuffer",
+              "required": true,
+              "description": "共有するバッファ。"
+            },
+            {
+              "name": "byteOffset",
+              "type": "number",
+              "required": false,
+              "description": "バッファ先頭からのバイト位置。",
+              "defaultValue": "0"
+            },
+            {
+              "name": "length",
+              "type": "number",
+              "required": false,
+              "description": "ビューの要素数。省略時は残りの範囲。"
+            }
+          ],
+          "returns": {
+            "type": "Uint16Array",
+            "description": "既存バッファを参照するビュー。"
+          },
+          "exceptions": [
+            {
+              "name": "RangeError",
+              "condition": "負の長さ・範囲外の位置・要素サイズに合わない配置など、指定範囲が不正な場合。"
+            },
+            {
+              "name": "TypeError",
+              "condition": "適切でないレシーバーまたは型の引数、切り離されたバッファなど。"
+            }
+          ],
+          "example": {
+            "language": "js",
+            "code": "(() => {\n  const v = new Uint16Array(new ArrayBuffer(8), 2, 2); console.log(v.length, v.byteLength, v.byteOffset);\n})();",
+            "context": "固定長バッファと合成データを使用し、独立したclassic scriptとして実行します。",
+            "labId": "LAB-26"
+          }
+        },
+        {
+          "id": "REF-2.5.4-data-view",
+          "kind": "constructor",
+          "name": "DataView()",
+          "summary": "バイト位置と数値型を指定して読み書きするビューを生成します。",
+          "aliases": [
+            "DataView"
+          ],
+          "constraints": [
+            "byteOffsetの整列条件はありません。"
+          ],
+          "relatedIds": [
+            "DAY-26",
+            "LAB-26"
+          ],
+          "sourceIds": [
+            "structured",
+            "indexed",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.5.4-views",
+            "2.5.4-endian"
+          ],
+          "syntax": "new DataView(buffer, byteOffset?, byteLength?)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "buffer",
+              "type": "ArrayBuffer",
+              "required": true,
+              "description": "共有するバッファ。"
+            },
+            {
+              "name": "byteOffset",
+              "type": "number",
+              "required": false,
+              "description": "バッファ先頭からのバイト位置。",
+              "defaultValue": "0"
+            },
+            {
+              "name": "byteLength",
+              "type": "number",
+              "required": false,
+              "description": "ビューのバイト数。省略時は残りの範囲。"
+            }
+          ],
+          "returns": {
+            "type": "DataView",
+            "description": "指定した範囲のビュー。"
+          },
+          "exceptions": [
+            {
+              "name": "RangeError",
+              "condition": "負の長さ・範囲外の位置・要素サイズに合わない配置など、指定範囲が不正な場合。"
+            },
+            {
+              "name": "TypeError",
+              "condition": "適切でないレシーバーまたは型の引数、切り離されたバッファなど。"
+            }
+          ],
+          "example": {
+            "language": "js",
+            "code": "(() => {\n  const d = new DataView(new ArrayBuffer(8), 1, 4); console.log(d.byteOffset, d.byteLength);\n})();",
+            "context": "固定長バッファと合成データを使用し、独立したclassic scriptとして実行します。",
+            "labId": "LAB-26"
+          }
         }
       ]
     },
     {
       "id": "REF-2.5.4-s2",
       "title": "要素型・単位・共有とコピー",
-      "blocks": [
+      "items": [
         {
-          "type": "table",
-          "headers": [
-            "型",
-            "1要素のサイズ",
-            "値の種類"
+          "id": "REF-2.5.4-typed-array",
+          "kind": "concept",
+          "name": "TypedArray",
+          "summary": "具象型付き配列クラス群の共通名称です。",
+          "aliases": [
+            "Typed Array",
+            "型付き配列"
           ],
-          "rows": [
-            [
-              "Int8Array / Uint8Array",
-              "1バイト",
-              "符号付き -128〜127 / 符号なし 0〜255"
-            ],
-            [
-              "Uint8ClampedArray",
-              "1バイト",
-              "0〜255へ制限、最近接整数へ丸める（中間は偶数）"
-            ],
-            [
-              "Int16Array / Uint16Array",
-              "2バイト",
-              "16ビット整数"
-            ],
-            [
-              "Int32Array / Uint32Array",
-              "4バイト",
-              "32ビット整数"
-            ],
-            [
-              "Float16Array / Float32Array / Float64Array",
-              "2 / 4 / 8バイト",
-              "浮動小数点数（Float16Arrayは比較的新しい型）"
-            ],
-            [
-              "BigInt64Array / BigUint64Array",
-              "8バイト",
-              "BigInt値の64ビット整数"
-            ]
+          "constraints": [
+            "通常はUint8Arrayなど具体的なコンストラクターをnewで呼びます。多バイト型は実装のバイト順に依存します。"
           ],
-          "scopeDetailIds": [
-            "2.5.4-views"
+          "relatedIds": [
+            "DAY-26",
+            "LAB-26"
           ],
           "sourceIds": [
             "structured",
-            "indexed"
+            "indexed",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.5.4-views"
           ]
         },
         {
-          "type": "paragraph",
-          "text": "TypedArrayのlengthは要素数、byteLengthはバイト数、byteOffsetはバッファ先頭からのバイト位置です。BYTES_PER_ELEMENTは要素のバイト数です。DataViewにはlengthやBYTES_PER_ELEMENTはありません。固定長ビューではbyteLength = length × BYTES_PER_ELEMENTとなります。",
-          "scopeDetailIds": [
-            "2.5.4-views"
+          "id": "REF-2.5.4-type-int8",
+          "kind": "concept",
+          "name": "Int8Array の要素型",
+          "summary": "1バイト、符号付き整数 -128〜127。",
+          "aliases": [
+            "Int8Array"
+          ],
+          "constraints": [
+            "固定長の通常の型付き配列を前提とします。"
+          ],
+          "relatedIds": [
+            "DAY-26",
+            "LAB-26"
           ],
           "sourceIds": [
             "structured",
-            "indexed"
+            "indexed",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.5.4-views"
           ]
         },
         {
-          "type": "table",
-          "headers": [
-            "操作",
-            "結果"
+          "id": "REF-2.5.4-type-uint8",
+          "kind": "concept",
+          "name": "Uint8Array の要素型",
+          "summary": "1バイト、符号なし整数 0〜255。",
+          "aliases": [
+            "Uint8Array"
           ],
-          "rows": [
-            [
-              "new Uint8Array(buffer)",
-              "既存バッファと共有"
-            ],
-            [
-              "new Uint8Array(typedArray)",
-              "要素をコピーして新しい領域を作る"
-            ],
-            [
-              "typedArray.subarray(begin, end)",
-              "要素範囲の共有ビュー（endを含まない）"
-            ],
-            [
-              "typedArray.slice(begin, end)",
-              "通常の組み込み型では独立したコピー"
-            ],
-            [
-              "typedArray.set(source, offset)",
-              "指定した要素位置から書き込む。収まらない場合RangeError"
-            ],
-            [
-              "ArrayBuffer.isView(value)",
-              "TypedArrayまたはDataViewならtrue、ArrayBuffer本体はfalse"
-            ]
+          "constraints": [
+            "固定長の通常の型付き配列を前提とします。"
           ],
-          "scopeDetailIds": [
-            "2.5.4-views"
+          "relatedIds": [
+            "DAY-26",
+            "LAB-26"
           ],
           "sourceIds": [
             "structured",
-            "indexed"
+            "indexed",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.5.4-views"
           ]
         },
         {
-          "type": "code",
-          "language": "js",
-          "code": "(() => {\n  const bytes = new Uint8Array([10,20,30,40,50,60]);\n  const shared = bytes.subarray(1,4);\n  const copy = bytes.slice(1,4);\n  shared[0] = 99; copy[1] = 77;\n  console.log(bytes.join(','), shared.join(','), copy.join(','));\n  console.log(shared.buffer === bytes.buffer, copy.buffer === bytes.buffer);\n  const words = new Uint16Array(bytes.buffer,2,2);\n  console.log(words.length,words.byteLength,words.byteOffset,\n              words.BYTES_PER_ELEMENT);\n  console.log(ArrayBuffer.isView(words),ArrayBuffer.isView(bytes.buffer));\n  try { new Uint16Array(bytes.buffer,1); } catch(e) { console.log(e.name); }\n})();",
-          "context": "固定長バッファを用い、独立したclassic scriptとして実行します。",
-          "labId": "LAB-26",
-          "scopeDetailIds": [
-            "2.5.4-views"
+          "id": "REF-2.5.4-type-uint8-clamped",
+          "kind": "concept",
+          "name": "Uint8ClampedArray の要素型",
+          "summary": "1バイト、0〜255に制限し最近接整数に丸めます。中間値は偶数側。",
+          "aliases": [
+            "Uint8ClampedArray"
+          ],
+          "constraints": [
+            "固定長の通常の型付き配列を前提とします。"
+          ],
+          "relatedIds": [
+            "DAY-26",
+            "LAB-26"
           ],
           "sourceIds": [
             "structured",
-            "indexed"
+            "indexed",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.5.4-views"
           ]
         },
         {
-          "type": "paragraph",
-          "text": "出力は10,99,30,40,50,60 99,30,40 20,77,40、true false、2 4 2 2、true false、RangeErrorです。Uint16Arrayの多バイト要素自体はこの例では読み取らず、実装のバイト順に依存しない結果を確認します。",
-          "scopeDetailIds": [
-            "2.5.4-views"
+          "id": "REF-2.5.4-type-int16",
+          "kind": "concept",
+          "name": "Int16Array の要素型",
+          "summary": "2バイト、符号付き16ビット整数。",
+          "aliases": [
+            "Int16Array"
+          ],
+          "constraints": [
+            "固定長の通常の型付き配列を前提とします。"
+          ],
+          "relatedIds": [
+            "DAY-26",
+            "LAB-26"
           ],
           "sourceIds": [
             "structured",
-            "indexed"
+            "indexed",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.5.4-views"
           ]
+        },
+        {
+          "id": "REF-2.5.4-type-uint16",
+          "kind": "concept",
+          "name": "Uint16Array の要素型",
+          "summary": "2バイト、符号なし16ビット整数。",
+          "aliases": [
+            "Uint16Array"
+          ],
+          "constraints": [
+            "固定長の通常の型付き配列を前提とします。"
+          ],
+          "relatedIds": [
+            "DAY-26",
+            "LAB-26"
+          ],
+          "sourceIds": [
+            "structured",
+            "indexed",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.5.4-views"
+          ]
+        },
+        {
+          "id": "REF-2.5.4-type-int32",
+          "kind": "concept",
+          "name": "Int32Array の要素型",
+          "summary": "4バイト、符号付き32ビット整数。",
+          "aliases": [
+            "Int32Array"
+          ],
+          "constraints": [
+            "固定長の通常の型付き配列を前提とします。"
+          ],
+          "relatedIds": [
+            "DAY-26",
+            "LAB-26"
+          ],
+          "sourceIds": [
+            "structured",
+            "indexed",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.5.4-views"
+          ]
+        },
+        {
+          "id": "REF-2.5.4-type-uint32",
+          "kind": "concept",
+          "name": "Uint32Array の要素型",
+          "summary": "4バイト、符号なし32ビット整数。",
+          "aliases": [
+            "Uint32Array"
+          ],
+          "constraints": [
+            "固定長の通常の型付き配列を前提とします。"
+          ],
+          "relatedIds": [
+            "DAY-26",
+            "LAB-26"
+          ],
+          "sourceIds": [
+            "structured",
+            "indexed",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.5.4-views"
+          ]
+        },
+        {
+          "id": "REF-2.5.4-type-float16",
+          "kind": "concept",
+          "name": "Float16Array の要素型",
+          "summary": "2バイト、浮動小数点数。比較的新しい型で実装対応を確認します。",
+          "aliases": [
+            "Float16Array"
+          ],
+          "constraints": [
+            "固定長の通常の型付き配列を前提とします。"
+          ],
+          "relatedIds": [
+            "DAY-26",
+            "LAB-26"
+          ],
+          "sourceIds": [
+            "structured",
+            "indexed",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.5.4-views"
+          ]
+        },
+        {
+          "id": "REF-2.5.4-type-float32",
+          "kind": "concept",
+          "name": "Float32Array の要素型",
+          "summary": "4バイト、浮動小数点数。",
+          "aliases": [
+            "Float32Array"
+          ],
+          "constraints": [
+            "固定長の通常の型付き配列を前提とします。"
+          ],
+          "relatedIds": [
+            "DAY-26",
+            "LAB-26"
+          ],
+          "sourceIds": [
+            "structured",
+            "indexed",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.5.4-views"
+          ]
+        },
+        {
+          "id": "REF-2.5.4-type-float64",
+          "kind": "concept",
+          "name": "Float64Array の要素型",
+          "summary": "8バイト、浮動小数点数。",
+          "aliases": [
+            "Float64Array"
+          ],
+          "constraints": [
+            "固定長の通常の型付き配列を前提とします。"
+          ],
+          "relatedIds": [
+            "DAY-26",
+            "LAB-26"
+          ],
+          "sourceIds": [
+            "structured",
+            "indexed",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.5.4-views"
+          ]
+        },
+        {
+          "id": "REF-2.5.4-type-bigint64",
+          "kind": "concept",
+          "name": "BigInt64Array の要素型",
+          "summary": "8バイト、符号付きBigInt値。",
+          "aliases": [
+            "BigInt64Array"
+          ],
+          "constraints": [
+            "固定長の通常の型付き配列を前提とします。"
+          ],
+          "relatedIds": [
+            "DAY-26",
+            "LAB-26"
+          ],
+          "sourceIds": [
+            "structured",
+            "indexed",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.5.4-views"
+          ]
+        },
+        {
+          "id": "REF-2.5.4-type-biguint64",
+          "kind": "concept",
+          "name": "BigUint64Array の要素型",
+          "summary": "8バイト、符号なしBigInt値。",
+          "aliases": [
+            "BigUint64Array"
+          ],
+          "constraints": [
+            "固定長の通常の型付き配列を前提とします。"
+          ],
+          "relatedIds": [
+            "DAY-26",
+            "LAB-26"
+          ],
+          "sourceIds": [
+            "structured",
+            "indexed",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.5.4-views"
+          ]
+        },
+        {
+          "id": "REF-2.5.4-buffer-length",
+          "kind": "property",
+          "name": "ArrayBuffer.byteLength",
+          "summary": "バッファ全体のバイト数です。",
+          "aliases": [
+            "byteLength"
+          ],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-26",
+            "LAB-26"
+          ],
+          "sourceIds": [
+            "structured",
+            "indexed",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.5.4-views"
+          ],
+          "syntax": "buffer.byteLength",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "number",
+            "description": "バイト単位の長さ。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "js",
+            "code": "(() => {\n  console.log(new ArrayBuffer(8).byteLength);\n})();",
+            "context": "固定長バッファと合成データを使用し、独立したclassic scriptとして実行します。",
+            "labId": "LAB-26"
+          }
+        },
+        {
+          "id": "REF-2.5.4-typed-length",
+          "kind": "property",
+          "name": "TypedArray.length",
+          "summary": "要素数。",
+          "aliases": [
+            "length"
+          ],
+          "constraints": [
+            "固定長ではbyteLength = length × BYTES_PER_ELEMENTです。DataViewにlengthやBYTES_PER_ELEMENTはありません。"
+          ],
+          "relatedIds": [
+            "DAY-26",
+            "LAB-26"
+          ],
+          "sourceIds": [
+            "structured",
+            "indexed",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.5.4-views"
+          ],
+          "syntax": "view.length",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "number",
+            "description": "要素数。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "js",
+            "code": "(() => {\n  const view = new Uint16Array(new ArrayBuffer(8), 2, 2); console.log(view.length);\n})();",
+            "context": "固定長バッファと合成データを使用し、独立したclassic scriptとして実行します。",
+            "labId": "LAB-26"
+          }
+        },
+        {
+          "id": "REF-2.5.4-typed-byte-length",
+          "kind": "property",
+          "name": "TypedArray.byteLength",
+          "summary": "ビューが参照するバイト数。",
+          "aliases": [
+            "byteLength"
+          ],
+          "constraints": [
+            "固定長ではbyteLength = length × BYTES_PER_ELEMENTです。DataViewにlengthやBYTES_PER_ELEMENTはありません。"
+          ],
+          "relatedIds": [
+            "DAY-26",
+            "LAB-26"
+          ],
+          "sourceIds": [
+            "structured",
+            "indexed",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.5.4-views"
+          ],
+          "syntax": "view.byteLength",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "number",
+            "description": "ビューが参照するバイト数。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "js",
+            "code": "(() => {\n  const view = new Uint16Array(new ArrayBuffer(8), 2, 2); console.log(view.byteLength);\n})();",
+            "context": "固定長バッファと合成データを使用し、独立したclassic scriptとして実行します。",
+            "labId": "LAB-26"
+          }
+        },
+        {
+          "id": "REF-2.5.4-typed-byte-offset",
+          "kind": "property",
+          "name": "TypedArray.byteOffset",
+          "summary": "バッファ先頭からのバイト位置。",
+          "aliases": [
+            "byteOffset"
+          ],
+          "constraints": [
+            "固定長ではbyteLength = length × BYTES_PER_ELEMENTです。DataViewにlengthやBYTES_PER_ELEMENTはありません。"
+          ],
+          "relatedIds": [
+            "DAY-26",
+            "LAB-26"
+          ],
+          "sourceIds": [
+            "structured",
+            "indexed",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.5.4-views"
+          ],
+          "syntax": "view.byteOffset",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "number",
+            "description": "バッファ先頭からのバイト位置。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "js",
+            "code": "(() => {\n  const view = new Uint16Array(new ArrayBuffer(8), 2, 2); console.log(view.byteOffset);\n})();",
+            "context": "固定長バッファと合成データを使用し、独立したclassic scriptとして実行します。",
+            "labId": "LAB-26"
+          }
+        },
+        {
+          "id": "REF-2.5.4-typed-bytes-per-element",
+          "kind": "property",
+          "name": "TypedArray.BYTES_PER_ELEMENT",
+          "summary": "1要素のバイト数。",
+          "aliases": [
+            "BYTES_PER_ELEMENT"
+          ],
+          "constraints": [
+            "固定長ではbyteLength = length × BYTES_PER_ELEMENTです。DataViewにlengthやBYTES_PER_ELEMENTはありません。"
+          ],
+          "relatedIds": [
+            "DAY-26",
+            "LAB-26"
+          ],
+          "sourceIds": [
+            "structured",
+            "indexed",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.5.4-views"
+          ],
+          "syntax": "view.BYTES_PER_ELEMENT",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "number",
+            "description": "1要素のバイト数。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "js",
+            "code": "(() => {\n  const view = new Uint16Array(new ArrayBuffer(8), 2, 2); console.log(view.BYTES_PER_ELEMENT);\n})();",
+            "context": "固定長バッファと合成データを使用し、独立したclassic scriptとして実行します。",
+            "labId": "LAB-26"
+          }
+        },
+        {
+          "id": "REF-2.5.4-view-length",
+          "kind": "property",
+          "name": "DataView.byteLength",
+          "summary": "ビューのバイト数です。",
+          "aliases": [
+            "byteLength"
+          ],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-26",
+            "LAB-26"
+          ],
+          "sourceIds": [
+            "structured",
+            "indexed",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.5.4-views"
+          ],
+          "syntax": "view.byteLength",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "number",
+            "description": "バイト数。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "js",
+            "code": "(() => {\n  console.log(new DataView(new ArrayBuffer(8), 1, 4).byteLength);\n})();",
+            "context": "固定長バッファと合成データを使用し、独立したclassic scriptとして実行します。",
+            "labId": "LAB-26"
+          }
+        },
+        {
+          "id": "REF-2.5.4-view-offset",
+          "kind": "property",
+          "name": "DataView.byteOffset",
+          "summary": "ビューの開始バイト位置です。",
+          "aliases": [
+            "byteOffset"
+          ],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-26",
+            "LAB-26"
+          ],
+          "sourceIds": [
+            "structured",
+            "indexed",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.5.4-views"
+          ],
+          "syntax": "view.byteOffset",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "number",
+            "description": "バッファ先頭からのバイト数。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "js",
+            "code": "(() => {\n  console.log(new DataView(new ArrayBuffer(8), 1, 4).byteOffset);\n})();",
+            "context": "固定長バッファと合成データを使用し、独立したclassic scriptとして実行します。",
+            "labId": "LAB-26"
+          }
+        },
+        {
+          "id": "REF-2.5.4-subarray",
+          "kind": "method",
+          "name": "TypedArray.subarray()",
+          "summary": "同じバッファを参照する部分ビューを生成します。",
+          "aliases": [
+            "TypedArray.subarray"
+          ],
+          "constraints": [
+            "通常の組み込み型ではコピーしません。"
+          ],
+          "relatedIds": [
+            "DAY-26",
+            "LAB-26"
+          ],
+          "sourceIds": [
+            "structured",
+            "indexed",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.5.4-views"
+          ],
+          "syntax": "view.subarray(start?, end?)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "start",
+              "type": "number",
+              "required": false,
+              "description": "開始位置。負数は末尾から。",
+              "defaultValue": "0"
+            },
+            {
+              "name": "end",
+              "type": "number",
+              "required": false,
+              "description": "終端位置。終端は含みません。",
+              "defaultValue": "length"
+            }
+          ],
+          "returns": {
+            "type": "TypedArray",
+            "description": "共有ビュー。"
+          },
+          "exceptions": [
+            {
+              "name": "TypeError",
+              "condition": "適切でないレシーバーまたは型の引数、切り離されたバッファなど。"
+            }
+          ],
+          "example": {
+            "language": "js",
+            "code": "(() => {\n  const a = new Uint8Array([1,2,3]); const v = a.subarray(1); v[0]=9; console.log(a.join(','), v.buffer === a.buffer);\n})();",
+            "context": "固定長バッファと合成データを使用し、独立したclassic scriptとして実行します。",
+            "labId": "LAB-26"
+          }
+        },
+        {
+          "id": "REF-2.5.4-slice",
+          "kind": "method",
+          "name": "TypedArray.slice()",
+          "summary": "要素範囲の独立したコピーを生成します。",
+          "aliases": [
+            "TypedArray.slice"
+          ],
+          "constraints": [
+            "subarrayと異なります。"
+          ],
+          "relatedIds": [
+            "DAY-26",
+            "LAB-26"
+          ],
+          "sourceIds": [
+            "structured",
+            "indexed",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.5.4-views"
+          ],
+          "syntax": "view.slice(start?, end?)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "start",
+              "type": "number",
+              "required": false,
+              "description": "開始位置。負数は末尾から。",
+              "defaultValue": "0"
+            },
+            {
+              "name": "end",
+              "type": "number",
+              "required": false,
+              "description": "終端位置。終端は含みません。",
+              "defaultValue": "length"
+            }
+          ],
+          "returns": {
+            "type": "TypedArray",
+            "description": "通常の組み込み型では新しい領域。"
+          },
+          "exceptions": [
+            {
+              "name": "TypeError",
+              "condition": "適切でないレシーバーまたは型の引数、切り離されたバッファなど。"
+            }
+          ],
+          "example": {
+            "language": "js",
+            "code": "(() => {\n  const a = new Uint8Array([1,2,3]); const v=a.slice(1); v[0]=9; console.log(a.join(','), v.buffer === a.buffer);\n})();",
+            "context": "固定長バッファと合成データを使用し、独立したclassic scriptとして実行します。",
+            "labId": "LAB-26"
+          }
+        },
+        {
+          "id": "REF-2.5.4-set",
+          "kind": "method",
+          "name": "TypedArray.set()",
+          "summary": "指定要素位置から要素列を書き込みます。",
+          "aliases": [
+            "TypedArray.set"
+          ],
+          "constraints": [
+            "offsetはバイトではなく要素単位です。"
+          ],
+          "relatedIds": [
+            "DAY-26",
+            "LAB-26"
+          ],
+          "sourceIds": [
+            "structured",
+            "indexed",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.5.4-views"
+          ],
+          "syntax": "view.set(source, offset?)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "source",
+              "type": "TypedArray | ArrayLike",
+              "required": true,
+              "description": "書き込む要素列。"
+            },
+            {
+              "name": "offset",
+              "type": "number",
+              "required": false,
+              "description": "書き込み先の要素位置。",
+              "defaultValue": "0"
+            }
+          ],
+          "returns": {
+            "type": "undefined",
+            "description": "値を返しません。"
+          },
+          "exceptions": [
+            {
+              "name": "RangeError",
+              "condition": "負の長さ・範囲外の位置・要素サイズに合わない配置など、指定範囲が不正な場合。"
+            },
+            {
+              "name": "TypeError",
+              "condition": "適切でないレシーバーまたは型の引数、切り離されたバッファなど。"
+            }
+          ],
+          "example": {
+            "language": "js",
+            "code": "(() => {\n  const v=new Uint16Array(3); v.set([100,200],1); console.log(v.join(','));\n})();",
+            "context": "固定長バッファと合成データを使用し、独立したclassic scriptとして実行します。",
+            "labId": "LAB-26"
+          }
+        },
+        {
+          "id": "REF-2.5.4-is-view",
+          "kind": "method",
+          "name": "ArrayBuffer.isView()",
+          "summary": "値がTypedArrayまたはDataViewかを判定します。",
+          "aliases": [
+            "ArrayBuffer.isView"
+          ],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-26",
+            "LAB-26"
+          ],
+          "sourceIds": [
+            "structured",
+            "indexed",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.5.4-views"
+          ],
+          "syntax": "ArrayBuffer.isView(value)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "any",
+              "required": true,
+              "description": "判定する値。"
+            }
+          ],
+          "returns": {
+            "type": "boolean",
+            "description": "ビューならtrue、バッファ本体はfalse。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "js",
+            "code": "(() => {\n  const b=new ArrayBuffer(4); console.log(ArrayBuffer.isView(new DataView(b)), ArrayBuffer.isView(b));\n})();",
+            "context": "固定長バッファと合成データを使用し、独立したclassic scriptとして実行します。",
+            "labId": "LAB-26"
+          }
+        },
+        {
+          "id": "REF-2.5.4-sharing",
+          "kind": "concept",
+          "name": "共有ビューとコピーの比較",
+          "summary": "同じバッファの変更は他の共有ビューに反映され、コピーには反映されません。",
+          "aliases": [
+            "shared",
+            "copy"
+          ],
+          "constraints": [
+            "固定長ビューの例です。範囲外添字読み取りはundefinedになります。"
+          ],
+          "relatedIds": [
+            "DAY-26",
+            "LAB-26"
+          ],
+          "sourceIds": [
+            "structured",
+            "indexed",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.5.4-views"
+          ],
+          "example": {
+            "language": "js",
+            "code": "(() => {\n  const bytes = new Uint8Array([10,20,30,40,50,60]);\n  const shared = bytes.subarray(1,4);\n  const copy = bytes.slice(1,4);\n  shared[0] = 99; copy[1] = 77;\n  console.log(bytes.join(','), shared.join(','), copy.join(','));\n  console.log(shared.buffer === bytes.buffer, copy.buffer === bytes.buffer);\n  const words = new Uint16Array(bytes.buffer,2,2);\n  console.log(words.length,words.byteLength,words.byteOffset,\n              words.BYTES_PER_ELEMENT);\n  console.log(ArrayBuffer.isView(words),ArrayBuffer.isView(bytes.buffer));\n  try { new Uint16Array(bytes.buffer,1); } catch(e) { console.log(e.name); }\n})();",
+            "context": "固定長バッファと合成データを使用し、独立したclassic scriptとして実行します。",
+            "labId": "LAB-26"
+          }
         }
       ]
     },
     {
       "id": "REF-2.5.4-s3",
       "title": "整数型の変換とバイト順",
-      "blocks": [
+      "items": [
         {
-          "type": "paragraph",
-          "text": "通常の整数型は小数部を切り捨て、型のビット数に応じて値を変換します。例えばUint8Arrayの-1は255、256は0になります。Uint8ClampedArrayは値を0〜255へ制限し、小数は最近接整数へ丸めます。ちょうど中間では偶数側です。BigInt型のビューにはBigIntを用います。",
-          "scopeDetailIds": [
-            "2.5.4-views"
+          "id": "REF-2.5.4-integer-conversion",
+          "kind": "concept",
+          "name": "整数型の変換",
+          "summary": "通常の整数型は小数部を切り捨て、ビット幅に応じて値を変換します。",
+          "aliases": [
+            "Uint8ClampedArray",
+            "整数変換"
+          ],
+          "constraints": [
+            "Uint8Arrayの-1は255、256は0です。クランプ型は範囲内に制限し中間は偶数に丸めます。BigInt型にはBigIntを使用します。"
+          ],
+          "relatedIds": [
+            "DAY-26",
+            "LAB-26"
           ],
           "sourceIds": [
             "structured",
-            "indexed"
-          ]
-        },
-        {
-          "type": "code",
-          "language": "js",
-          "code": "(() => {\n  const input = [-1,256,2.5,3.5,128];\n  console.log(new Uint8Array(input).join(','));\n  console.log(new Uint8ClampedArray(input).join(','));\n  console.log(new Int8Array(input).join(','));\n})();",
-          "context": "固定長バッファを用い、独立したclassic scriptとして実行します。",
-          "labId": "LAB-26",
+            "indexed",
+            "official-v25"
+          ],
           "scopeDetailIds": [
             "2.5.4-views"
           ],
-          "sourceIds": [
-            "structured",
-            "indexed"
-          ]
+          "example": {
+            "language": "js",
+            "code": "(() => {\n  const input = [-1,256,2.5,3.5,128];\n  console.log(new Uint8Array(input).join(','));\n  console.log(new Uint8ClampedArray(input).join(','));\n  console.log(new Int8Array(input).join(','));\n})();",
+            "context": "固定長バッファと合成データを使用し、独立したclassic scriptとして実行します。",
+            "labId": "LAB-26"
+          }
         },
         {
-          "type": "paragraph",
-          "text": "出力は255,0,2,3,128、0,255,2,4,128、-1,0,2,3,-128です。画像の色成分に用いられるクランプ型と、通常の符号なし整数型を区別します。",
+          "id": "REF-2.5.4-big-endian",
+          "kind": "concept",
+          "name": "big endian（ビッグエンディアン）",
+          "summary": "上位バイトを先に配置するバイト順です。",
+          "aliases": [
+            "big endian",
+            "ビッグエンディアン"
+          ],
+          "constraints": [
+            "0x12 0x34は0x1234 = 4660です。"
+          ],
+          "relatedIds": [
+            "DAY-26",
+            "LAB-26"
+          ],
+          "sourceIds": [
+            "structured",
+            "indexed",
+            "official-v25"
+          ],
           "scopeDetailIds": [
-            "2.5.4-views"
-          ],
-          "sourceIds": [
-            "structured",
-            "indexed"
+            "2.5.4-endian"
           ]
         },
         {
-          "type": "table",
-          "headers": [
-            "バイトオーダー",
-            "格納順序",
-            "0x12 0x34の解釈"
+          "id": "REF-2.5.4-little-endian",
+          "kind": "concept",
+          "name": "little endian（リトルエンディアン）",
+          "summary": "下位バイトを先に配置するバイト順です。",
+          "aliases": [
+            "little endian",
+            "リトルエンディアン"
           ],
-          "rows": [
-            [
-              "big endian（ビッグエンディアン）",
-              "上位バイトから",
-              "0x1234 = 4660"
-            ],
-            [
-              "little endian（リトルエンディアン）",
-              "下位バイトから",
-              "0x3412 = 13330"
-            ]
+          "constraints": [
+            "0x12 0x34は0x3412 = 13330です。"
+          ],
+          "relatedIds": [
+            "DAY-26",
+            "LAB-26"
+          ],
+          "sourceIds": [
+            "structured",
+            "indexed",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.5.4-endian"
+          ]
+        },
+        {
+          "id": "REF-2.5.4-get-uint16",
+          "kind": "method",
+          "name": "DataView.getUint16()",
+          "summary": "2バイトを符号なし16ビット整数として読み取ります。",
+          "aliases": [
+            "DataView.getUint16"
+          ],
+          "constraints": [
+            "省略時はビッグエンディアン。非整列位置でも読み取れます。"
+          ],
+          "relatedIds": [
+            "DAY-26",
+            "LAB-26"
+          ],
+          "sourceIds": [
+            "structured",
+            "indexed",
+            "official-v25"
           ],
           "scopeDetailIds": [
             "2.5.4-endian"
           ],
-          "sourceIds": [
-            "structured",
-            "indexed"
-          ]
+          "syntax": "view.getUint16(byteOffset, littleEndian?)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "byteOffset",
+              "type": "number",
+              "required": true,
+              "description": "ビュー内のバイト位置。"
+            },
+            {
+              "name": "littleEndian",
+              "type": "boolean",
+              "required": false,
+              "description": "trueならリトル、falseならビッグ。",
+              "defaultValue": "false"
+            }
+          ],
+          "returns": {
+            "type": "number",
+            "description": "0〜65535の数値。"
+          },
+          "exceptions": [
+            {
+              "name": "RangeError",
+              "condition": "負の長さ・範囲外の位置・要素サイズに合わない配置など、指定範囲が不正な場合。"
+            },
+            {
+              "name": "TypeError",
+              "condition": "適切でないレシーバーまたは型の引数、切り離されたバッファなど。"
+            }
+          ],
+          "example": {
+            "language": "js",
+            "code": "(() => {\n  const d=new DataView(new Uint8Array([0x12,0x34]).buffer); console.log(d.getUint16(0),d.getUint16(0,true));\n})();",
+            "context": "固定長バッファと合成データを使用し、独立したclassic scriptとして実行します。",
+            "labId": "LAB-26"
+          }
         },
         {
-          "type": "paragraph",
-          "text": "TypedArrayの多バイト要素の読み書きは実装のバイト順に依存します。外部データの形式が決まっている場合はDataViewで明示的に指定します。getUint16(offset, littleEndian)は指定位置の2バイトを数値として返します。第2引数がtrueならリトル、falseまたは省略ならビッグです。setUint16(offset, value, littleEndian)はバッファに書き込み、undefinedを返します。getUint8では1バイトなのでバイト順引数は不要です。",
-          "scopeDetailIds": [
-            "2.5.4-endian"
+          "id": "REF-2.5.4-set-uint16",
+          "kind": "method",
+          "name": "DataView.setUint16()",
+          "summary": "指定位置に2バイトを書き込みます。",
+          "aliases": [
+            "DataView.setUint16"
+          ],
+          "constraints": [
+            "範囲外はRangeErrorです。"
+          ],
+          "relatedIds": [
+            "DAY-26",
+            "LAB-26"
           ],
           "sourceIds": [
             "structured",
-            "indexed"
-          ]
+            "indexed",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.5.4-endian"
+          ],
+          "syntax": "view.setUint16(byteOffset, value, littleEndian?)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "byteOffset",
+              "type": "number",
+              "required": true,
+              "description": "ビュー内のバイト位置。"
+            },
+            {
+              "name": "value",
+              "type": "number",
+              "required": true,
+              "description": "書き込む数値。"
+            },
+            {
+              "name": "littleEndian",
+              "type": "boolean",
+              "required": false,
+              "description": "trueならリトル、falseならビッグ。",
+              "defaultValue": "false"
+            }
+          ],
+          "returns": {
+            "type": "undefined",
+            "description": "値を返しません。"
+          },
+          "exceptions": [
+            {
+              "name": "RangeError",
+              "condition": "負の長さ・範囲外の位置・要素サイズに合わない配置など、指定範囲が不正な場合。"
+            },
+            {
+              "name": "TypeError",
+              "condition": "適切でないレシーバーまたは型の引数、切り離されたバッファなど。"
+            }
+          ],
+          "example": {
+            "language": "js",
+            "code": "(() => {\n  const b=new Uint8Array(4); new DataView(b.buffer).setUint16(1,0xABCD,true); console.log(b.join(','));\n})();",
+            "context": "固定長バッファと合成データを使用し、独立したclassic scriptとして実行します。",
+            "labId": "LAB-26"
+          }
         },
         {
-          "type": "code",
-          "language": "js",
-          "code": "(() => {\n  const bytes = new Uint8Array([0x12,0x34,0,0]);\n  const d = new DataView(bytes.buffer);\n  console.log(d.getUint16(0),d.getUint16(0,true));\n  d.setUint16(1,0xABCD,true);\n  console.log(bytes.join(','));\n  d.setUint16(1,0xABCD);\n  console.log(bytes.join(','));\n  try { d.getUint16(3); } catch(e) { console.log(e.name); }\n  console.log(bytes[4]);\n})();",
-          "context": "固定長バッファを用い、独立したclassic scriptとして実行します。",
-          "labId": "LAB-26",
+          "id": "REF-2.5.4-get-uint8",
+          "kind": "method",
+          "name": "DataView.getUint8()",
+          "summary": "1バイトを符号なし整数として読み取ります。",
+          "aliases": [
+            "DataView.getUint8"
+          ],
+          "constraints": [
+            "1バイトなのでバイト順引数は不要です。"
+          ],
+          "relatedIds": [
+            "DAY-26",
+            "LAB-26"
+          ],
+          "sourceIds": [
+            "structured",
+            "indexed",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.5.4-endian"
+          ],
+          "syntax": "view.getUint8(byteOffset)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "byteOffset",
+              "type": "number",
+              "required": true,
+              "description": "ビュー内のバイト位置。"
+            }
+          ],
+          "returns": {
+            "type": "number",
+            "description": "0〜255の数値。"
+          },
+          "exceptions": [
+            {
+              "name": "RangeError",
+              "condition": "負の長さ・範囲外の位置・要素サイズに合わない配置など、指定範囲が不正な場合。"
+            },
+            {
+              "name": "TypeError",
+              "condition": "適切でないレシーバーまたは型の引数、切り離されたバッファなど。"
+            }
+          ],
+          "example": {
+            "language": "js",
+            "code": "(() => {\n  console.log(new DataView(new Uint8Array([255]).buffer).getUint8(0));\n})();",
+            "context": "固定長バッファと合成データを使用し、独立したclassic scriptとして実行します。",
+            "labId": "LAB-26"
+          }
+        },
+        {
+          "id": "REF-2.5.4-endian-comparison",
+          "kind": "concept",
+          "name": "DataViewのバイト順・境界の比較",
+          "summary": "同じバイト列を異なるバイト順で読み書きし、範囲外アクセスを区別します。",
+          "aliases": [
+            "DataView",
+            "RangeError"
+          ],
+          "constraints": [
+            "DataViewは非整列位置でもアクセスできますが、範囲外の読み書きはRangeErrorです。TypedArrayの範囲外添字読み取りはundefinedです。"
+          ],
+          "relatedIds": [
+            "DAY-26",
+            "LAB-26"
+          ],
+          "sourceIds": [
+            "structured",
+            "indexed",
+            "official-v25"
+          ],
           "scopeDetailIds": [
             "2.5.4-views",
             "2.5.4-endian"
           ],
-          "sourceIds": [
-            "structured",
-            "indexed"
-          ]
-        },
-        {
-          "type": "paragraph",
-          "text": "出力は4660 13330、18,205,171,0、18,171,205,0、RangeError、undefinedです。DataViewのoffsetはビュー内のバイト位置で、型の幅による整列制約がありませんが、範囲外の読み書きはRangeErrorです。TypedArrayの範囲外の添字読み取りではundefinedになります。",
-          "scopeDetailIds": [
-            "2.5.4-views",
-            "2.5.4-endian"
-          ],
-          "sourceIds": [
-            "structured",
-            "indexed"
-          ]
+          "example": {
+            "language": "js",
+            "code": "(() => {\n  const bytes = new Uint8Array([0x12,0x34,0,0]);\n  const d = new DataView(bytes.buffer);\n  console.log(d.getUint16(0),d.getUint16(0,true));\n  d.setUint16(1,0xABCD,true);\n  console.log(bytes.join(','));\n  d.setUint16(1,0xABCD);\n  console.log(bytes.join(','));\n  try { d.getUint16(3); } catch(e) { console.log(e.name); }\n  console.log(bytes[4]);\n})();",
+            "context": "固定長バッファと合成データを使用し、独立したclassic scriptとして実行します。",
+            "labId": "LAB-26"
+          }
         }
       ]
     },
     {
       "id": "REF-2.5.4-s4",
       "title": "BlobのコピーとBlob URLの寿命",
-      "blocks": [
+      "items": [
         {
-          "type": "paragraph",
-          "text": "Blobは不変のバイト列です。new Blob([view], {type:'text/plain'})は、viewが指す範囲のバイト列をコピーします。後から元のバッファを変更してもBlobは変わりません。sizeはバイト数であり、文字数ではありません。typeは内容の正しさを保証しないMIME型の文字列です。",
-          "scopeDetailIds": [
-            "2.5.4-blob-url"
+          "id": "REF-2.5.4-blob",
+          "kind": "constructor",
+          "name": "Blob()",
+          "summary": "不変のバイト列を生成します。",
+          "aliases": [
+            "Blob"
           ],
-          "sourceIds": [
-            "file-api"
-          ]
-        },
-        {
-          "type": "table",
-          "headers": [
-            "API",
-            "戻り値・用途"
+          "constraints": [
+            "ビューの対象範囲をコピーするため、元のバッファの後続変更は反映されません。"
           ],
-          "rows": [
-            [
-              "blob.slice(start, end, type)",
-              "バイト範囲の新しいBlob（endを含まない）"
-            ],
-            [
-              "blob.arrayBuffer()",
-              "Promise<ArrayBuffer>：バイト列を数値として読みたい場合"
-            ],
-            [
-              "blob.text()",
-              "Promise<string>：UTF-8でデコード"
-            ],
-            [
-              "URL.createObjectURL(blob)",
-              "blob: URL文字列：Blobを画像等のURLとして参照"
-            ],
-            [
-              "URL.revokeObjectURL(url)",
-              "undefined：不要になった参照を解除"
-            ]
-          ],
-          "scopeDetailIds": [
-            "2.5.4-blob-url"
-          ],
-          "sourceIds": [
-            "file-api"
-          ]
-        },
-        {
-          "type": "code",
-          "language": "js",
-          "code": "(async () => {\n  const bytes = new Uint8Array([65,66,67,68]);\n  const blob = new Blob([bytes.subarray(1,3)],{type:'text/plain'});\n  bytes[1]=90;\n  console.log(blob.size,blob.type,await blob.text());\n  const url=URL.createObjectURL(blob);\n  try {\n    console.log(url.startsWith('blob:'),await (await fetch(url)).text());\n  } finally {\n    URL.revokeObjectURL(url);\n  }\n  try { await fetch(url); } catch(e) { console.log(e.name); }\n  console.log(await blob.text(),bytes.join(','));\n})();",
-          "context": "通常の独立したブラウザページでclassic scriptとして実行します。自分で生成したBlob URLのみをfetchし、外部通信は行いません。隔離Worker版LAB-26ではfetchを使わない代替実験があります。",
-          "labId": "LAB-26",
-          "scopeDetailIds": [
-            "2.5.4-blob-url"
+          "relatedIds": [
+            "DAY-26",
+            "LAB-26"
           ],
           "sourceIds": [
             "file-api",
-            "indexed"
-          ]
-        },
-        {
-          "type": "paragraph",
-          "text": "出力は2 text/plain BC、true BC、TypeError、BC 65,90,67,68です。解除後の新しい参照は失敗しますが、開始済みの取得やBlob本体の存在は別です。Blob URLはデータを直接文字列に埋め込むdata: URLと異なり、文書の寿命やストレージの分離の影響を受けます。不要になるまで解除せず、使い終えたら参照を解除します。",
+            "official-v25"
+          ],
           "scopeDetailIds": [
             "2.5.4-blob-url"
           ],
-          "sourceIds": [
-            "file-api"
-          ]
+          "syntax": "new Blob(parts?, options?)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "parts",
+              "type": "sequence<BlobPart>",
+              "required": false,
+              "description": "文字列、Blob、BufferSourceなどの列。",
+              "defaultValue": "[]"
+            },
+            {
+              "name": "options",
+              "type": "BlobPropertyBag",
+              "required": false,
+              "description": "typeやendingsを指定。",
+              "defaultValue": "{}"
+            }
+          ],
+          "returns": {
+            "type": "Blob",
+            "description": "新しい不変のバイト列。"
+          },
+          "exceptions": [
+            {
+              "name": "TypeError",
+              "condition": "引数がWeb IDLの型変換条件を満たさない場合。"
+            }
+          ],
+          "example": {
+            "language": "js",
+            "code": "(async () => {\n  const a=new Uint8Array([65,66]);const b=new Blob([a]);a[0]=90;console.log(await b.text());\n})();",
+            "context": "固定長バッファと合成データを使用し、独立したclassic scriptとして実行します。",
+            "labId": "LAB-26"
+          }
         },
         {
-          "type": "labLink",
-          "labId": "LAB-26",
-          "text": "LAB-26：共有ビュー・型変換・エンディアン・Blob"
+          "id": "REF-2.5.4-blob-size",
+          "kind": "property",
+          "name": "Blob.size",
+          "summary": "Blobのバイト数です。",
+          "aliases": [
+            "size"
+          ],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-26",
+            "LAB-26"
+          ],
+          "sourceIds": [
+            "file-api",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.5.4-blob-url"
+          ],
+          "syntax": "blob.size",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "number",
+            "description": "文字数ではなくバイト数。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "js",
+            "code": "(() => {\n  console.log(new Blob(['地図']).size);\n})();",
+            "context": "固定長バッファと合成データを使用し、独立したclassic scriptとして実行します。",
+            "labId": "LAB-26"
+          }
+        },
+        {
+          "id": "REF-2.5.4-blob-type",
+          "kind": "property",
+          "name": "Blob.type",
+          "summary": "BlobのMIME型を示す文字列です。",
+          "aliases": [
+            "type"
+          ],
+          "constraints": [
+            "内容の正しさを保証するものではありません。"
+          ],
+          "relatedIds": [
+            "DAY-26",
+            "LAB-26"
+          ],
+          "sourceIds": [
+            "file-api",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.5.4-blob-url"
+          ],
+          "syntax": "blob.type",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "string",
+            "description": "指定された型、指定なしでは空文字列。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "js",
+            "code": "(() => {\n  console.log(new Blob(['AB'],{type:'text/plain'}).type);\n})();",
+            "context": "固定長バッファと合成データを使用し、独立したclassic scriptとして実行します。",
+            "labId": "LAB-26"
+          }
+        },
+        {
+          "id": "REF-2.5.4-blob-slice",
+          "kind": "method",
+          "name": "Blob.slice()",
+          "summary": "指定バイト範囲の新しいBlobを作成します。",
+          "aliases": [
+            "Blob.slice"
+          ],
+          "constraints": [
+            "範囲の単位はバイトです。"
+          ],
+          "relatedIds": [
+            "DAY-26",
+            "LAB-26"
+          ],
+          "sourceIds": [
+            "file-api",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.5.4-blob-url"
+          ],
+          "syntax": "blob.slice(start?, end?, contentType?)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "start",
+              "type": "number",
+              "required": false,
+              "description": "開始位置。負数は末尾から。",
+              "defaultValue": "0"
+            },
+            {
+              "name": "end",
+              "type": "number",
+              "required": false,
+              "description": "終端バイト位置。",
+              "defaultValue": "size"
+            },
+            {
+              "name": "contentType",
+              "type": "string",
+              "required": false,
+              "description": "新しいBlobのMIME型。",
+              "defaultValue": "''"
+            }
+          ],
+          "returns": {
+            "type": "Blob",
+            "description": "終端を含まないバイト範囲。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "js",
+            "code": "(async () => {\n  console.log(await new Blob(['ABC']).slice(1,3).text());\n})();",
+            "context": "固定長バッファと合成データを使用し、独立したclassic scriptとして実行します。",
+            "labId": "LAB-26"
+          }
+        },
+        {
+          "id": "REF-2.5.4-blob-array-buffer",
+          "kind": "method",
+          "name": "Blob.arrayBuffer()",
+          "summary": "Blob全体をバイト列として非同期に読み取ります。",
+          "aliases": [
+            "Blob.arrayBuffer"
+          ],
+          "constraints": [
+            "読み取り失敗時はPromiseが拒否されます。"
+          ],
+          "relatedIds": [
+            "DAY-26",
+            "LAB-26"
+          ],
+          "sourceIds": [
+            "file-api",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.5.4-blob-url"
+          ],
+          "syntax": "blob.arrayBuffer()",
+          "syntaxLanguage": "javascript",
+          "parameters": [],
+          "returns": {
+            "type": "Promise<ArrayBuffer>",
+            "description": "読み取り結果のバッファ。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "js",
+            "code": "(async () => {\n  console.log(new Uint8Array(await new Blob(['AB']).arrayBuffer()).join(','));\n})();",
+            "context": "固定長バッファと合成データを使用し、独立したclassic scriptとして実行します。",
+            "labId": "LAB-26"
+          }
+        },
+        {
+          "id": "REF-2.5.4-blob-text",
+          "kind": "method",
+          "name": "Blob.text()",
+          "summary": "BlobをUTF-8でデコードします。",
+          "aliases": [
+            "Blob.text"
+          ],
+          "constraints": [
+            "読み取り失敗時はPromiseが拒否されます。"
+          ],
+          "relatedIds": [
+            "DAY-26",
+            "LAB-26"
+          ],
+          "sourceIds": [
+            "file-api",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.5.4-blob-url"
+          ],
+          "syntax": "blob.text()",
+          "syntaxLanguage": "javascript",
+          "parameters": [],
+          "returns": {
+            "type": "Promise<string>",
+            "description": "読み取り結果の文字列。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "js",
+            "code": "(async () => {\n  console.log(await new Blob(['地図']).text());\n})();",
+            "context": "固定長バッファと合成データを使用し、独立したclassic scriptとして実行します。",
+            "labId": "LAB-26"
+          }
+        },
+        {
+          "id": "REF-2.5.4-create-object-url",
+          "kind": "method",
+          "name": "URL.createObjectURL()",
+          "summary": "Blobを参照するblob: URLを生成します。",
+          "aliases": [
+            "URL.createObjectURL"
+          ],
+          "constraints": [
+            "URL文字列の具体値に依存しません。"
+          ],
+          "relatedIds": [
+            "DAY-26",
+            "LAB-26"
+          ],
+          "sourceIds": [
+            "file-api",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.5.4-blob-url"
+          ],
+          "syntax": "URL.createObjectURL(blob)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "blob",
+              "type": "Blob",
+              "required": true,
+              "description": "参照するBlob。"
+            }
+          ],
+          "returns": {
+            "type": "string",
+            "description": "生成されたBlob URL。"
+          },
+          "exceptions": [
+            {
+              "name": "TypeError",
+              "condition": "引数が適切な型でない場合。"
+            }
+          ],
+          "example": {
+            "language": "js",
+            "code": "(() => {\n  const url=URL.createObjectURL(new Blob(['AB']));try{console.log(url.startsWith('blob:'));}finally{URL.revokeObjectURL(url);}\n})();",
+            "context": "通常のブラウザページで実行し、合成Blobだけを使います。",
+            "labId": "LAB-26"
+          }
+        },
+        {
+          "id": "REF-2.5.4-revoke-object-url",
+          "kind": "method",
+          "name": "URL.revokeObjectURL()",
+          "summary": "不要になったBlob URLの参照を解除します。",
+          "aliases": [
+            "URL.revokeObjectURL"
+          ],
+          "constraints": [
+            "解除後の新しい取得は失敗します。開始済み取得やBlob本体とは別です。"
+          ],
+          "relatedIds": [
+            "DAY-26",
+            "LAB-26"
+          ],
+          "sourceIds": [
+            "file-api",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.5.4-blob-url"
+          ],
+          "syntax": "URL.revokeObjectURL(url)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "url",
+              "type": "string",
+              "required": true,
+              "description": "解除するBlob URL。"
+            }
+          ],
+          "returns": {
+            "type": "undefined",
+            "description": "値を返しません。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "js",
+            "code": "(async () => {\n  const b=new Blob(['AB']);const url=URL.createObjectURL(b);URL.revokeObjectURL(url);console.log(await b.text());\n})();",
+            "context": "通常のブラウザページで実行し、合成Blobだけを使います。",
+            "labId": "LAB-26"
+          }
+        },
+        {
+          "id": "REF-2.5.4-blob-url",
+          "kind": "concept",
+          "name": "Blob URL",
+          "summary": "BlobをURLとして参照する仕組みです。",
+          "aliases": [
+            "blob: URL",
+            "data: URL"
+          ],
+          "constraints": [
+            "data: URLのようにデータ自体を埋め込みません。文書の寿命やストレージ分離の影響を受けます。使用が終わったら解除します。"
+          ],
+          "relatedIds": [
+            "DAY-26",
+            "LAB-26"
+          ],
+          "sourceIds": [
+            "file-api",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.5.4-blob-url"
+          ],
+          "example": {
+            "language": "js",
+            "code": "(async () => {\n  const bytes = new Uint8Array([65,66,67,68]);\n  const blob = new Blob([bytes.subarray(1,3)],{type:'text/plain'});\n  bytes[1]=90;\n  console.log(blob.size,blob.type,await blob.text());\n  const url=URL.createObjectURL(blob);\n  try {\n    console.log(url.startsWith('blob:'),await (await fetch(url)).text());\n  } finally {\n    URL.revokeObjectURL(url);\n  }\n  try { await fetch(url); } catch(e) { console.log(e.name); }\n  console.log(await blob.text(),bytes.join(','));\n})();",
+            "context": "通常の独立したブラウザページでclassic scriptとして実行します。自分で生成したBlob URLのみをfetchし、外部通信は行いません。隔離Worker版LAB-26ではfetchを使わない代替実験があります。",
+            "labId": "LAB-26"
+          }
         }
       ]
     }
-  ]
+  ],
+  "referenceVersion": 2,
+  "summary": "バイト列の記憶領域とビュー、型ごとの変換、明示的なバイト順、BlobとBlob URLの契約を参照できます。"
 }

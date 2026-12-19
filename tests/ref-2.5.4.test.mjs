@@ -4,13 +4,19 @@ import vm from 'node:vm';
 import {readFileSync} from 'node:fs';
 const doc=JSON.parse(readFileSync(new URL('../content/reference/2.5.4.json',import.meta.url),'utf8'));
 const detail=JSON.parse(readFileSync(new URL('../plan/scope-detail.json',import.meta.url),'utf8'));
-const blocks=doc.sections.flatMap(s=>s.blocks);
-const codes=blocks.filter(b=>b.type==='code');
+const items=doc.sections.flatMap(s=>s.items);
+const item=id=>items.find(i=>i.id==='REF-2.5.4-'+id);
+const codes=['sharing','integer-conversion','endian-comparison','blob-url'].map(id=>item(id).example);
 test('REF-2.5.4 official detail, terminology, syntax and lab',()=>{
- assert.deepEqual([...new Set(blocks.flatMap(b=>b.scopeDetailIds??[]))].sort(),detail.items.filter(d=>d.scope==='2.5.4').map(d=>d.id).sort());
+ assert.deepEqual([...new Set(items.flatMap(b=>b.scopeDetailIds??[]))].sort(),detail.items.filter(d=>d.scope==='2.5.4').map(d=>d.id).sort());
  for(const term of ['TypedArray','ArrayBuffer','DataView','big endian','little endian','Blob','Blob URL'])assert.ok(JSON.stringify(doc).includes(term),term);
- assert.equal(codes.length,4);for(const b of codes){new vm.Script(b.code);assert.equal(b.labId,'LAB-26');}
- assert.ok(blocks.some(b=>b.type==='labLink'&&b.labId==='LAB-26'));
+ assert.equal(doc.referenceVersion,2);
+ assert.equal(new Set(items.map(i=>i.id)).size,items.length);
+ assert.deepEqual(doc.sections.map(s=>s.id),[1,2,3,4].map(n=>'REF-2.5.4-s'+n));
+ for(const i of items){assert.ok(i.relatedIds.includes('DAY-26'));assert.ok(i.relatedIds.includes('LAB-26'));if(i.example){new vm.Script(i.example.code);assert.equal(i.example.labId,'LAB-26');}}
+ assert.equal(item('get-uint16').parameters[1].defaultValue,'false');
+ assert.equal(item('set-uint16').returns.type,'undefined');
+ assert.equal(item('typed-length').value.readOnly,true);
 });
 test('REF-2.5.4 numeric views, conversion and endian fixed values',()=>{
  const expected=[
