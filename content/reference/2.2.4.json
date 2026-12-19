@@ -19,7 +19,7 @@
     {
       "id": "dom",
       "title": "WHATWG DOM Living Standard — Selectors and ParentNode",
-      "url": "https://www.w3.org/TR/dom/",
+      "url": "https://dom.spec.whatwg.org/",
       "checked": "2026-12-19"
     },
     {
@@ -39,79 +39,185 @@
       "title": "MDN — CSS.escape()",
       "url": "https://developer.mozilla.org/en-US/docs/Web/API/CSS/escape_static",
       "checked": "2026-12-19"
+    },
+    {
+      "id": "mdn-one",
+      "title": "MDN — Element.querySelector()",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Element/querySelector",
+      "checked": "2026-12-19"
     }
   ],
   "sections": [
     {
       "id": "REF-2.2.4-s1",
       "title": "要素を検索するAPIの契約",
-      "blocks": [
+      "items": [
         {
-          "type": "paragraph",
-          "text": "Selectors APIはCSSセレクターを条件にして、DOMツリーから要素を取得します。取得だけではDOMもCSSも変更しません。公式範囲は探索だけでなく取得した要素への追加・変更・削除も含みます。",
+          "id": "REF-2.2.4-parent-node",
+          "kind": "concept",
+          "name": "ParentNode",
+          "summary": "要素検索などをDocument・Element・DocumentFragmentに提供する共通mixinです。",
+          "aliases": [
+            "Selectors API"
+          ],
+          "constraints": [
+            "Document、Element、DocumentFragment（ShadowRootを含む）で使用できます。ParentNodeは共通仕様上のmixinで、直接生成する型ではありません。"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "LAB-12",
+            "REF-2.2.4-query-selector",
+            "REF-2.2.4-query-selector-all"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom"
+          ],
           "scopeDetailIds": [
             "2.2.4-selectors",
             "2.2.4-results"
+          ]
+        },
+        {
+          "id": "REF-2.2.4-query-selector",
+          "kind": "method",
+          "name": "ParentNode.querySelector()",
+          "summary": "CSSセレクターに一致する最初の子孫要素を取得します。",
+          "aliases": [
+            "Document.querySelector()",
+            "Element.querySelector()",
+            "DocumentFragment.querySelector()",
+            "querySelector()"
+          ],
+          "constraints": [
+            "Document、Element、DocumentFragment（ShadowRootを含む）で使用できます。ParentNodeは共通仕様上のmixinで、直接生成する型ではありません。",
+            "Element自身は戻り値の対象ではありません。複数条件の記述順で優先されるわけではありません。取得はDOMやCSSを変更しません。"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "LAB-12",
+            "REF-2.2.4-query-selector-all",
+            "REF-2.2.4-selector-list",
+            "REF-2.2.4-scope"
           ],
           "sourceIds": [
             "official-v25",
             "dom",
-            "css"
-          ]
-        },
-        {
-          "type": "table",
-          "headers": [
-            "API",
-            "引数",
-            "戻り値",
-            "一致なし"
-          ],
-          "rows": [
-            [
-              "querySelector(selectors)",
-              "CSSセレクター文字列",
-              "最初のElement",
-              "null"
-            ],
-            [
-              "querySelectorAll(selectors)",
-              "CSSセレクター文字列",
-              "静的NodeList",
-              "lengthが0のNodeList"
-            ]
+            "mdn-one"
           ],
           "scopeDetailIds": [
             "2.2.4-selectors",
             "2.2.4-results"
           ],
-          "sourceIds": [
-            "dom",
-            "css"
-          ]
+          "syntax": "root.querySelector(selectors)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "selectors",
+              "type": "DOMString",
+              "required": true,
+              "description": "CSSセレクター文字列。複数の条件をカンマで指定できます。"
+            }
+          ],
+          "returns": {
+            "type": "Element | null",
+            "description": "ツリー順で最初の一致。一致しなければnull。"
+          },
+          "exceptions": [
+            {
+              "name": "SyntaxError",
+              "condition": "セレクター文字列の解析に失敗した場合（DOMException）。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const d = document.implementation.createHTMLDocument();\nd.body.innerHTML = '<section id=\"menu\"><p class=\"pick\">A</p><div><p class=\"pick special\">B</p></div><p class=\"special\">C</p></section><p class=\"pick\">D</p>';\nconsole.log(d.querySelector('.special, .pick').textContent);",
+            "context": "Windowのclassic script。学習サイト本体ではなく専用の実験ページで実行します。",
+            "labId": "LAB-12"
+          }
         },
         {
-          "type": "paragraph",
-          "text": "Document・Element・DocumentFragmentから使用できます。両メソッドは検索起点の子孫要素を返し、最初の一致はツリー順で決まります。カンマで条件を並べても、条件を書いた順に並ぶわけではありません。複数条件に一致する同じ要素が重複することもありません。",
-          "scopeDetailIds": [
-            "2.2.4-selectors",
-            "2.2.4-results"
+          "id": "REF-2.2.4-query-selector-all",
+          "kind": "method",
+          "name": "ParentNode.querySelectorAll()",
+          "summary": "CSSセレクターに一致するすべての子孫要素を取得します。",
+          "aliases": [
+            "Document.querySelectorAll()",
+            "Element.querySelectorAll()",
+            "DocumentFragment.querySelectorAll()",
+            "querySelectorAll()"
+          ],
+          "constraints": [
+            "Document、Element、DocumentFragment（ShadowRootを含む）で使用できます。ParentNodeは共通仕様上のmixinで、直接生成する型ではありません。",
+            "同じ要素が複数条件に一致しても重複しません。静的なのはメンバー集合であり要素自体はコピーしません。"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "LAB-12",
+            "REF-2.2.4-query-selector",
+            "REF-2.2.4-node-list",
+            "REF-2.2.4-static-list",
+            "REF-2.2.4-scope"
           ],
           "sourceIds": [
+            "official-v25",
             "dom",
             "mdn-all"
-          ]
-        },
-        {
-          "type": "paragraph",
-          "text": "構文不正は一致なしと異なり、両メソッドともSyntaxErrorという名前のDOMExceptionを送出します。単一の結果を操作する前にはnullの可能性を確認します。",
+          ],
           "scopeDetailIds": [
             "2.2.4-selectors",
             "2.2.4-results"
           ],
+          "syntax": "root.querySelectorAll(selectors)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "selectors",
+              "type": "DOMString",
+              "required": true,
+              "description": "CSSセレクター文字列。"
+            }
+          ],
+          "returns": {
+            "type": "NodeList",
+            "description": "ツリー順の静的NodeList。一致しなければ空のNodeList。"
+          },
+          "exceptions": [
+            {
+              "name": "SyntaxError",
+              "condition": "セレクター文字列の解析に失敗した場合（DOMException）。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const d = document.implementation.createHTMLDocument();\nd.body.innerHTML = '<section id=\"menu\"><p class=\"pick\">A</p><div><p class=\"pick special\">B</p></div><p class=\"special\">C</p></section><p class=\"pick\">D</p>';\nconsole.log([...d.querySelectorAll('.special, .pick')].map(e => e.textContent).join(','));",
+            "context": "Windowのclassic script。学習サイト本体ではなく専用の実験ページで実行します。",
+            "labId": "LAB-12"
+          }
+        },
+        {
+          "id": "REF-2.2.4-element",
+          "kind": "interface",
+          "name": "Element",
+          "summary": "DOMの要素ノードを表し、取得後に属性や子ノードを変更できます。",
+          "aliases": [],
+          "constraints": [
+            "querySelector()のnullと区別します。"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "LAB-12",
+            "REF-2.2.4-query-selector",
+            "REF-2.2.4-text-content",
+            "REF-2.2.4-set-attribute",
+            "REF-2.2.4-remove"
+          ],
           "sourceIds": [
-            "dom",
-            "css"
+            "official-v25",
+            "dom"
+          ],
+          "scopeDetailIds": [
+            "2.2.4-results"
           ]
         }
       ]
@@ -119,345 +225,826 @@
     {
       "id": "REF-2.2.4-s2",
       "title": "セレクターと検索の起点",
-      "blocks": [
+      "items": [
         {
-          "type": "table",
-          "headers": [
-            "条件",
-            "例",
-            "意味"
+          "id": "REF-2.2.4-css-selector",
+          "kind": "concept",
+          "name": "CSS selector",
+          "summary": "要素の名前・属性・位置関係などの条件を表現する文字列です。",
+          "aliases": [
+            "CSSセレクター"
           ],
-          "rows": [
-            [
-              "要素名",
-              "p",
-              "p要素"
-            ],
-            [
-              "ID・クラス",
-              "#menu / .pick",
-              "指定ID / 指定クラス"
-            ],
-            [
-              "属性",
-              "[data-state='open']",
-              "指定の属性値"
-            ],
-            [
-              "同じ要素の複数条件",
-              "p.pick.special",
-              "3条件すべて"
-            ],
-            [
-              "子孫・直下",
-              "section p / section > p",
-              "任意の深さ / 直接の子"
-            ],
-            [
-              "隣接・後続",
-              "p + p / p ~ p",
-              "直後 / 後続の兄弟"
-            ],
-            [
-              "グループ",
-              ".pick, .special",
-              "少なくとも一方の条件"
-            ],
-            [
-              "起点",
-              ":scope > p",
-              "検索起点の直接のp要素"
-            ]
+          "constraints": [
+            "セレクターの検索とCSSスタイルの適用は別の処理です。"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "LAB-12",
+            "REF-2.2.4-type-selector",
+            "REF-2.2.4-id-class",
+            "REF-2.2.4-attribute",
+            "REF-2.2.4-compound",
+            "REF-2.2.4-combinators",
+            "REF-2.2.4-selector-list",
+            "REF-2.2.4-scope"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom",
+            "css"
+          ],
+          "scopeDetailIds": [
+            "2.2.4-selectors"
+          ]
+        },
+        {
+          "id": "REF-2.2.4-type-selector",
+          "kind": "syntax",
+          "name": "型セレクター",
+          "summary": "要素名に一致します。",
+          "aliases": [],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-12",
+            "LAB-12",
+            "REF-2.2.4-css-selector"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom",
+            "css"
           ],
           "scopeDetailIds": [
             "2.2.4-selectors"
           ],
-          "sourceIds": [
-            "css",
-            "mdn-all"
-          ]
+          "syntax": "p",
+          "syntaxLanguage": "css",
+          "example": {
+            "language": "javascript",
+            "code": "const d = document.implementation.createHTMLDocument();\nd.body.innerHTML = '<section id=\"menu\"><p class=\"pick\">A</p><div><p class=\"pick special\">B</p></div><p class=\"special\">C</p></section><p class=\"pick\">D</p>';\nconsole.log(d.querySelectorAll('p').length);",
+            "context": "Windowのclassic script。学習サイト本体ではなく専用の実験ページで実行します。",
+            "labId": "LAB-12"
+          }
         },
         {
-          "type": "diagram",
-          "text": "body\n├─ section#menu\n│  ├─ p.pick A\n│  ├─ div\n│  │  └─ p.pick.special B\n│  └─ p.special C\n└─ p.pick D",
-          "alt": "menuの子孫A・B・Cと、menu外のD。menuの直下はA・div・C。",
+          "id": "REF-2.2.4-id-class",
+          "kind": "syntax",
+          "name": "ID・クラスセレクター",
+          "summary": "idの値またはclassのトークンで一致を判定します。",
+          "aliases": [
+            "ID selector",
+            "class selector"
+          ],
+          "constraints": [
+            "IDの値がCSS識別子として不適切な場合はCSS.escape()などを利用します。"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "LAB-12",
+            "REF-2.2.4-escape",
+            "REF-2.2.4-css-selector"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom",
+            "css"
+          ],
           "scopeDetailIds": [
             "2.2.4-selectors"
           ],
-          "sourceIds": [
-            "css"
-          ]
+          "syntax": "#menu\n.pick",
+          "syntaxLanguage": "css",
+          "example": {
+            "language": "javascript",
+            "code": "const d = document.implementation.createHTMLDocument();\nd.body.innerHTML = '<section id=\"menu\"><p class=\"pick\">A</p><div><p class=\"pick special\">B</p></div><p class=\"special\">C</p></section><p class=\"pick\">D</p>';\nconsole.log(d.querySelector('#menu').id);",
+            "context": "Windowのclassic script。学習サイト本体ではなく専用の実験ページで実行します。",
+            "labId": "LAB-12"
+          }
         },
         {
-          "type": "code",
-          "language": "js",
-          "code": "(() => {\n  const doc = document.implementation.createHTMLDocument();\n  doc.body.innerHTML = '<section id=\"menu\"><p class=\"pick\">A</p><div><p class=\"pick special\">B</p></div><p class=\"special\">C</p></section><p class=\"pick\">D</p>';\n  const menu = doc.getElementById('menu');\n  console.log(menu.querySelector('.special, .pick').textContent);\n  console.log([...menu.querySelectorAll('.special, .pick')].map(p => p.textContent).join(','));\n  console.log(menu.querySelectorAll(':scope > .pick').length);\n  console.log(menu.querySelectorAll('body .pick').length);\n  console.log(menu.querySelector('#menu') === null);\n})();",
-          "context": "独立した文書を生成するブラウザclassic scriptです。表示中の学習ページを変更しません。",
-          "labId": "LAB-12",
-          "scopeDetailIds": [
-            "2.2.4-selectors",
-            "2.2.4-results"
+          "id": "REF-2.2.4-attribute",
+          "kind": "syntax",
+          "name": "属性セレクター",
+          "summary": "指定属性の存在や値で一致を判定します。",
+          "aliases": [],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-12",
+            "LAB-12",
+            "REF-2.2.4-css-selector"
           ],
           "sourceIds": [
+            "official-v25",
             "dom",
             "css"
-          ]
-        },
-        {
-          "type": "table",
-          "headers": [
-            "出力",
-            "理由"
-          ],
-          "rows": [
-            [
-              "A",
-              "ツリー順で最初の一致"
-            ],
-            [
-              "A,B,C",
-              "Bは両条件に一致しても1回だけ"
-            ],
-            [
-              "1",
-              "menu直下のpickはA"
-            ],
-            [
-              "2",
-              "bodyを祖先として持つmenu内のpickはAとB"
-            ],
-            [
-              "true",
-              "検索起点自身は子孫ではない"
-            ]
           ],
           "scopeDetailIds": [
-            "2.2.4-selectors",
-            "2.2.4-results"
+            "2.2.4-selectors"
+          ],
+          "syntax": "[data-state='open']",
+          "syntaxLanguage": "css",
+          "example": {
+            "language": "javascript",
+            "code": "console.log(document.querySelectorAll('[data-state=\"open\"]').length);",
+            "context": "Windowのclassic script。学習サイト本体ではなく専用の実験ページで実行します。",
+            "labId": "LAB-12"
+          }
+        },
+        {
+          "id": "REF-2.2.4-compound",
+          "kind": "syntax",
+          "name": "複合セレクター",
+          "summary": "空白を入れず複数の単純条件を連結すると同じ要素にすべての条件が適用されます。",
+          "aliases": [],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-12",
+            "LAB-12",
+            "REF-2.2.4-css-selector"
           ],
           "sourceIds": [
+            "official-v25",
             "dom",
             "css"
-          ]
+          ],
+          "scopeDetailIds": [
+            "2.2.4-selectors"
+          ],
+          "syntax": "p.pick.special",
+          "syntaxLanguage": "css",
+          "example": {
+            "language": "javascript",
+            "code": "const d = document.implementation.createHTMLDocument();\nd.body.innerHTML = '<section id=\"menu\"><p class=\"pick\">A</p><div><p class=\"pick special\">B</p></div><p class=\"special\">C</p></section><p class=\"pick\">D</p>';\nconsole.log(d.querySelector('p.pick.special').textContent);",
+            "context": "Windowのclassic script。学習サイト本体ではなく専用の実験ページで実行します。",
+            "labId": "LAB-12"
+          }
         },
         {
-          "type": "paragraph",
-          "text": "Elementを起点にした検索は、結果をその子孫に限定します。ただし祖先との関係を含むセレクターの照合には起点より外側の祖先も使われ得ます。起点自身を基準にした関係を指定したいときは:scopeを使います。",
-          "scopeDetailIds": [
-            "2.2.4-selectors",
-            "2.2.4-results"
+          "id": "REF-2.2.4-combinators",
+          "kind": "syntax",
+          "name": "結合子",
+          "summary": "空白は子孫、>は直下、+は隣接する後続兄弟、~は後続兄弟を表します。",
+          "aliases": [],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-12",
+            "LAB-12",
+            "REF-2.2.4-scope",
+            "REF-2.2.4-css-selector"
           ],
           "sourceIds": [
+            "official-v25",
             "dom",
-            "css",
-            "mdn-all"
-          ]
+            "css"
+          ],
+          "scopeDetailIds": [
+            "2.2.4-selectors"
+          ],
+          "syntax": "section p\nsection > p\np + p\np ~ p",
+          "syntaxLanguage": "css",
+          "example": {
+            "language": "javascript",
+            "code": "const d = document.implementation.createHTMLDocument();\nd.body.innerHTML = '<section id=\"menu\"><p class=\"pick\">A</p><div><p class=\"pick special\">B</p></div><p class=\"special\">C</p></section><p class=\"pick\">D</p>';\nconsole.log(d.querySelectorAll('section > p').length);",
+            "context": "Windowのclassic script。学習サイト本体ではなく専用の実験ページで実行します。",
+            "labId": "LAB-12"
+          }
+        },
+        {
+          "id": "REF-2.2.4-selector-list",
+          "kind": "syntax",
+          "name": "セレクターリスト",
+          "summary": "カンマで区切った条件のうち少なくとも一つに一致する要素を検索します。",
+          "aliases": [],
+          "constraints": [
+            "結果はツリー順であり、条件順ではありません。"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "LAB-12",
+            "REF-2.2.4-query-selector-all",
+            "REF-2.2.4-query-selector"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom",
+            "css"
+          ],
+          "scopeDetailIds": [
+            "2.2.4-selectors"
+          ],
+          "syntax": ".pick, .special",
+          "syntaxLanguage": "css",
+          "example": {
+            "language": "javascript",
+            "code": "const d = document.implementation.createHTMLDocument();\nd.body.innerHTML = '<section id=\"menu\"><p class=\"pick\">A</p><div><p class=\"pick special\">B</p></div><p class=\"special\">C</p></section><p class=\"pick\">D</p>';\nconsole.log([...d.querySelectorAll('.special, .pick')].map(e => e.textContent).join(','));",
+            "context": "Windowのclassic script。学習サイト本体ではなく専用の実験ページで実行します。",
+            "labId": "LAB-12"
+          }
+        },
+        {
+          "id": "REF-2.2.4-scope",
+          "kind": "syntax",
+          "name": "スコープ疑似クラス :scope",
+          "summary": "検索の起点を基準にした条件を指定します。",
+          "aliases": [
+            ":scope"
+          ],
+          "constraints": [
+            "Elementからの検索では返る要素は子孫に限定されますが、祖先との照合には起点より外側の祖先も使用され得ます。"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "LAB-12",
+            "REF-2.2.4-query-selector-all",
+            "REF-2.2.4-combinators"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom",
+            "css"
+          ],
+          "scopeDetailIds": [
+            "2.2.4-selectors"
+          ],
+          "syntax": ":scope > .pick",
+          "syntaxLanguage": "css",
+          "example": {
+            "language": "javascript",
+            "code": "const d = document.implementation.createHTMLDocument();\nd.body.innerHTML = '<section id=\"menu\"><p class=\"pick\">A</p><div><p class=\"pick special\">B</p></div><p class=\"special\">C</p></section><p class=\"pick\">D</p>';\nconsole.log(d.querySelector('#menu').querySelectorAll(':scope > .pick').length);",
+            "context": "Windowのclassic script。学習サイト本体ではなく専用の実験ページで実行します。",
+            "labId": "LAB-12"
+          }
         }
       ]
     },
     {
       "id": "REF-2.2.4-s3",
       "title": "取得したNodeListとDOMを操作する",
-      "blocks": [
+      "items": [
         {
-          "type": "table",
-          "headers": [
-            "取得方法",
-            "型",
-            "結果集合の更新"
+          "id": "REF-2.2.4-node-list",
+          "kind": "interface",
+          "name": "NodeList",
+          "summary": "ノードのコレクションです。length、添字、item()、反復を利用できます。",
+          "aliases": [],
+          "constraints": [
+            "Arrayではありません。配列操作が必要ならArray.from()やスプレッド構文で変換します。"
           ],
-          "rows": [
-            [
-              "querySelector",
-              "Element / null",
-              "単一参照"
-            ],
-            [
-              "querySelectorAll",
-              "NodeList",
-              "静的"
-            ],
-            [
-              "childNodes",
-              "NodeList",
-              "ライブ"
-            ],
-            [
-              "children",
-              "HTMLCollection",
-              "ライブ"
-            ],
-            [
-              "getElementsByClassName",
-              "HTMLCollection",
-              "ライブ"
-            ]
+          "relatedIds": [
+            "DAY-12",
+            "LAB-12",
+            "REF-2.2.4-length",
+            "REF-2.2.4-item",
+            "REF-2.2.4-static-list",
+            "REF-2.2.4-live-list"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom"
           ],
           "scopeDetailIds": [
             "2.2.4-results"
-          ],
-          "sourceIds": [
-            "dom"
           ]
         },
         {
-          "type": "paragraph",
-          "text": "静的NodeListは取得時のメンバー集合を保持するもので、Elementの複製ではありません。取得済み要素の属性やテキストの変更は参照先に反映されます。削除された要素も取得済みNodeList内に残り、現在の一致集合を得るには再検索します。NodeListはArrayではありません。length・添字・item()・反復を利用でき、配列操作が必要ならArray.from()やスプレッド構文を使います。",
-          "scopeDetailIds": [
-            "2.2.4-results"
+          "id": "REF-2.2.4-static-list",
+          "kind": "concept",
+          "name": "静的NodeList",
+          "summary": "検索時点のメンバー集合を保持します。",
+          "aliases": [
+            "static NodeList",
+            "snapshot"
+          ],
+          "constraints": [
+            "取得済みElementは参照であり、属性変更は反映されます。削除された要素も取得済みリストには残ります。現在の一致集合は再検索します。"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "LAB-12",
+            "REF-2.2.4-node-list",
+            "REF-2.2.4-query-selector-all",
+            "REF-2.2.4-live-list"
           ],
           "sourceIds": [
+            "official-v25",
             "dom",
             "mdn-all"
-          ]
-        },
-        {
-          "type": "code",
-          "language": "js",
-          "code": "(() => {\n  const list = document.createElement('ul');\n  list.innerHTML = '<li class=\"pick\">A</li><li class=\"pick\">B</li>';\n  const snapshot = list.querySelectorAll('.pick');\n  const live = list.getElementsByClassName('pick');\n  snapshot[0].textContent = 'A!';\n  snapshot[1].remove();\n  const item = document.createElement('li');\n  item.className = 'pick';\n  item.textContent = 'C';\n  list.append(item);\n  console.log([...snapshot].map(p => p.textContent).join(','));\n  console.log([...live].map(p => p.textContent).join(','));\n  console.log(snapshot[1].parentNode === null);\n  console.log(list.querySelectorAll('.pick').length);\n})();",
-          "context": "独立したul要素を生成し、検索結果から変更・削除・新規追加を行います。現在の表示ページには挿入しません。",
-          "labId": "LAB-12",
-          "scopeDetailIds": [
-            "2.2.4-results"
-          ],
-          "sourceIds": [
-            "dom"
-          ]
-        },
-        {
-          "type": "table",
-          "headers": [
-            "出力",
-            "意味"
-          ],
-          "rows": [
-            [
-              "A!,B",
-              "取得時のメンバーと変更後のテキスト"
-            ],
-            [
-              "A!,C",
-              "現在のクラス一致集合"
-            ],
-            [
-              "true",
-              "削除されたBの親はnull"
-            ],
-            [
-              "2",
-              "再検索した現在の一致件数"
-            ]
           ],
           "scopeDetailIds": [
             "2.2.4-results"
-          ],
-          "sourceIds": [
-            "dom"
           ]
         },
         {
-          "type": "paragraph",
-          "text": "要素の変更にはtextContent・classList・setAttribute()、追加にはcreateElement()とappend()、削除にはremove()などを使います。検索メソッドの戻り値に直接push()してもDOMの追加にはなりません。",
+          "id": "REF-2.2.4-live-list",
+          "kind": "concept",
+          "name": "ライブコレクション",
+          "summary": "DOMの変更に合わせて現在のメンバー集合を更新します。",
+          "aliases": [
+            "live NodeList",
+            "HTMLCollection"
+          ],
+          "constraints": [
+            "childNodesはライブNodeList、childrenとgetElementsByClassName()はライブHTMLCollectionです。NodeListという型名だけで静的かライブかは決まりません。"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "LAB-12",
+            "REF-2.2.4-static-list",
+            "REF-2.2.4-node-list"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom"
+          ],
+          "scopeDetailIds": [
+            "2.2.4-results"
+          ]
+        },
+        {
+          "id": "REF-2.2.4-length",
+          "kind": "property",
+          "name": "NodeList.length",
+          "summary": "リストに含まれるノードの数を取得します。",
+          "aliases": [
+            "length"
+          ],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-12",
+            "LAB-12",
+            "REF-2.2.4-node-list",
+            "REF-2.2.4-static-list"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom"
+          ],
           "scopeDetailIds": [
             "2.2.4-results"
           ],
+          "syntax": "nodes.length",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "unsigned long",
+            "description": "メンバー数。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "console.log(document.querySelectorAll('p').length);",
+            "context": "Windowのclassic script。学習サイト本体ではなく専用の実験ページで実行します。",
+            "labId": "LAB-12"
+          }
+        },
+        {
+          "id": "REF-2.2.4-item",
+          "kind": "method",
+          "name": "NodeList.item()",
+          "summary": "指定した添字のノードを取得します。",
+          "aliases": [
+            "item()"
+          ],
+          "constraints": [
+            "添字による参照nodes[index]では範囲外がundefinedとなります。"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "LAB-12",
+            "REF-2.2.4-node-list",
+            "REF-2.2.4-length"
+          ],
           "sourceIds": [
+            "official-v25",
             "dom"
+          ],
+          "scopeDetailIds": [
+            "2.2.4-results"
+          ],
+          "syntax": "nodes.item(index)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "index",
+              "type": "unsigned long",
+              "required": true,
+              "description": "0から始まる添字。"
+            }
+          ],
+          "returns": {
+            "type": "Node | null",
+            "description": "該当ノード。一致なしはnull。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "console.log(document.querySelectorAll('p').item(99999));",
+            "context": "Windowのclassic script。学習サイト本体ではなく専用の実験ページで実行します。",
+            "labId": "LAB-12"
+          }
+        },
+        {
+          "id": "REF-2.2.4-text-content",
+          "kind": "property",
+          "name": "Node.textContent",
+          "summary": "ノードのテキストを取得・置換します。",
+          "aliases": [
+            "textContent"
+          ],
+          "constraints": [
+            "Elementへ代入すると既存の子をテキストに置換します。HTMLとして解釈されません。"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "LAB-12",
+            "REF-2.2.4-element",
+            "REF-2.2.4-static-list"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom"
+          ],
+          "scopeDetailIds": [
+            "2.2.4-results"
+          ],
+          "syntax": "node.textContent",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "DOMString | null",
+            "description": "ノードに応じたテキスト値。",
+            "readOnly": false
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const el = document.createElement('p'); el.textContent = 'A'; console.log(el.textContent);",
+            "context": "Windowのclassic script。学習サイト本体ではなく専用の実験ページで実行します。",
+            "labId": "LAB-12"
+          }
+        },
+        {
+          "id": "REF-2.2.4-set-attribute",
+          "kind": "method",
+          "name": "Element.setAttribute()",
+          "summary": "指定名の属性を設定します。",
+          "aliases": [
+            "setAttribute()"
+          ],
+          "constraints": [
+            "セレクターの一致条件を変更しても既存の静的NodeListのメンバーは変わりません。"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "LAB-12",
+            "REF-2.2.4-element",
+            "REF-2.2.4-static-list"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom"
+          ],
+          "scopeDetailIds": [
+            "2.2.4-results"
+          ],
+          "syntax": "element.setAttribute(name, value)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "name",
+              "type": "DOMString",
+              "required": true,
+              "description": "属性名。"
+            },
+            {
+              "name": "value",
+              "type": "DOMString",
+              "required": true,
+              "description": "属性値。"
+            }
+          ],
+          "returns": {
+            "type": "undefined",
+            "description": "値を返しません。"
+          },
+          "exceptions": [
+            {
+              "name": "InvalidCharacterError",
+              "condition": "属性名が仕様上の属性ローカル名として無効な場合。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const el = document.createElement('p'); el.setAttribute('class','pick');",
+            "context": "Windowのclassic script。学習サイト本体ではなく専用の実験ページで実行します。",
+            "labId": "LAB-12"
+          }
+        },
+        {
+          "id": "REF-2.2.4-class-list",
+          "kind": "concept",
+          "name": "Element.classListによるクラス操作",
+          "summary": "DOMTokenListのadd()・remove()等でクラスを変更できます。",
+          "aliases": [
+            "classList"
+          ],
+          "constraints": [
+            "取得済みの静的NodeListを反復しながら条件を変更できます。"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "LAB-12",
+            "REF-2.2.4-element",
+            "REF-2.2.4-static-list",
+            "REF-2.2.4-set-attribute"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom"
+          ],
+          "scopeDetailIds": [
+            "2.2.4-results"
           ]
+        },
+        {
+          "id": "REF-2.2.4-create-element",
+          "kind": "method",
+          "name": "Document.createElement()",
+          "summary": "指定された名前で新しい要素を生成します。",
+          "aliases": [
+            "createElement()"
+          ],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-12",
+            "LAB-12",
+            "REF-2.2.4-append",
+            "REF-2.2.4-element"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom"
+          ],
+          "scopeDetailIds": [
+            "2.2.4-results"
+          ],
+          "syntax": "document.createElement(localName, options)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "localName",
+              "type": "DOMString",
+              "required": true,
+              "description": "要素名。"
+            },
+            {
+              "name": "options",
+              "type": "ElementCreationOptions | DOMString",
+              "required": false,
+              "description": "カスタム要素などのオプション。",
+              "defaultValue": "{}"
+            }
+          ],
+          "returns": {
+            "type": "Element",
+            "description": "生成した要素。まだDOMツリーに挿入されません。"
+          },
+          "exceptions": [
+            {
+              "name": "InvalidCharacterError",
+              "condition": "要素名が仕様上の有効な名前でない場合。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const el = document.createElement('li'); console.log(el.parentNode === null);",
+            "context": "Windowのclassic script。学習サイト本体ではなく専用の実験ページで実行します。",
+            "labId": "LAB-12"
+          }
+        },
+        {
+          "id": "REF-2.2.4-append",
+          "kind": "method",
+          "name": "ParentNode.append()",
+          "summary": "ノードや文字列を子の末尾に追加します。",
+          "aliases": [
+            "Element.append()",
+            "append()"
+          ],
+          "constraints": [
+            "NodeListに配列のpush()をしてもDOMへの追加にはなりません。"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "LAB-12",
+            "REF-2.2.4-create-element",
+            "REF-2.2.4-static-list",
+            "REF-2.2.4-remove"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom"
+          ],
+          "scopeDetailIds": [
+            "2.2.4-results"
+          ],
+          "syntax": "parent.append(...nodes)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "nodes",
+              "type": "(Node | DOMString)...",
+              "required": false,
+              "description": "追加する0個以上のノードまたは文字列。"
+            }
+          ],
+          "returns": {
+            "type": "undefined",
+            "description": "値を返しません。"
+          },
+          "exceptions": [
+            {
+              "name": "HierarchyRequestError",
+              "condition": "DOMの階層制約に反する挿入。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const list = document.createElement('ul'); list.append(document.createElement('li'));",
+            "context": "Windowのclassic script。学習サイト本体ではなく専用の実験ページで実行します。",
+            "labId": "LAB-12"
+          }
+        },
+        {
+          "id": "REF-2.2.4-remove",
+          "kind": "method",
+          "name": "ChildNode.remove()",
+          "summary": "対象のノードを親から取り除きます。",
+          "aliases": [
+            "Element.remove()",
+            "remove()"
+          ],
+          "constraints": [
+            "親がなければ何もしません。取得済み静的NodeListから参照が消えるわけではありません。"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "LAB-12",
+            "REF-2.2.4-element",
+            "REF-2.2.4-static-list",
+            "REF-2.2.4-append"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom"
+          ],
+          "scopeDetailIds": [
+            "2.2.4-results"
+          ],
+          "syntax": "element.remove()",
+          "syntaxLanguage": "javascript",
+          "parameters": [],
+          "returns": {
+            "type": "undefined",
+            "description": "値を返しません。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "const list = document.createElement('ul');\nlist.innerHTML = '<li class=\"pick\">A</li><li class=\"pick\">B</li>';\nconst nodes = list.querySelectorAll('.pick');\nlist.firstElementChild.remove();\nconsole.log(nodes.length, nodes[0].parentNode === null);",
+            "context": "Windowのclassic script。学習サイト本体ではなく専用の実験ページで実行します。",
+            "labId": "LAB-12"
+          }
         }
       ]
     },
     {
       "id": "REF-2.2.4-s4",
       "title": "不正構文と動的IDを処理する",
-      "blocks": [
+      "items": [
         {
-          "type": "paragraph",
-          "text": "HTMLのIDにはCSS識別子としてそのまま使えない文字を含むことがあります。ID文字列が既知ならgetElementById()を使えます。IDからセレクターを組み立てる場合はCSS.escape(id)で識別子をエスケープします。任意のセレクター全体をCSS.escape()すれば安全になる、という意味ではありません。",
+          "id": "REF-2.2.4-escape",
+          "kind": "method",
+          "name": "CSS.escape()",
+          "summary": "文字列をCSS識別子として使えるようにエスケープします。",
+          "aliases": [
+            "escape()"
+          ],
+          "constraints": [
+            "任意のセレクター全体を変換するための関数ではありません。IDなどの識別子部分に適用します。"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "LAB-12",
+            "REF-2.2.4-get-element-by-id",
+            "REF-2.2.4-query-selector",
+            "REF-2.2.4-id-class"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom",
+            "escape"
+          ],
           "scopeDetailIds": [
             "2.2.4-selectors"
           ],
-          "sourceIds": [
-            "dom",
-            "mdn-all",
-            "escape"
-          ]
+          "syntax": "CSS.escape(ident)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "ident",
+              "type": "CSSOMString",
+              "required": true,
+              "description": "セレクターへ埋め込む識別子の文字列。"
+            }
+          ],
+          "returns": {
+            "type": "CSSOMString",
+            "description": "エスケープした文字列。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "const d = document.implementation.createHTMLDocument();\nconst el = d.createElement('p'); el.id = 'item.1'; d.body.append(el);\nconsole.log(d.querySelector('#' + CSS.escape(el.id)) === el);",
+            "context": "Windowのclassic script。学習サイト本体ではなく専用の実験ページで実行します。",
+            "labId": "LAB-12"
+          }
         },
         {
-          "type": "code",
-          "language": "js",
-          "code": "(() => {\n  const doc = document.implementation.createHTMLDocument();\n  const id = 'REF-2.9.2-s4';\n  const p = doc.createElement('p');\n  p.id = id;\n  p.textContent = '対象';\n  doc.body.append(p);\n  try { doc.querySelector('#' + id); }\n  catch (e) { console.log(e.name); }\n  console.log(doc.querySelector('#' + CSS.escape(id)).textContent);\n  console.log(doc.getElementById(id) === p);\n  console.log(doc.querySelector('.missing') === null);\n  console.log(doc.querySelectorAll('.missing').length);\n  try { doc.querySelectorAll('['); }\n  catch (e) { console.log(e.name); }\n})();",
-          "context": "独立文書のIDにドットを含める例です。例外名と正常な検索結果を確認します。",
-          "labId": "LAB-12",
-          "scopeDetailIds": [
-            "2.2.4-selectors",
-            "2.2.4-results"
+          "id": "REF-2.2.4-get-element-by-id",
+          "kind": "method",
+          "name": "NonElementParentNode.getElementById()",
+          "summary": "指定IDに一致する最初の要素を取得します。",
+          "aliases": [
+            "Document.getElementById()",
+            "DocumentFragment.getElementById()",
+            "getElementById()"
+          ],
+          "constraints": [
+            "DocumentとDocumentFragmentで使用可能です。Elementにはこのメソッドがありません。IDをCSS.escape()で加工する必要はありません。"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "LAB-12",
+            "REF-2.2.4-escape",
+            "REF-2.2.4-query-selector"
           ],
           "sourceIds": [
-            "dom",
-            "mdn-all",
-            "escape"
-          ]
-        },
-        {
-          "type": "table",
-          "headers": [
-            "出力順",
-            "値"
-          ],
-          "rows": [
-            [
-              "1",
-              "SyntaxError"
-            ],
-            [
-              "2",
-              "対象"
-            ],
-            [
-              "3",
-              "true"
-            ],
-            [
-              "4",
-              "true"
-            ],
-            [
-              "5",
-              "0"
-            ],
-            [
-              "6",
-              "SyntaxError"
-            ]
+            "official-v25",
+            "dom"
           ],
           "scopeDetailIds": [
             "2.2.4-selectors",
             "2.2.4-results"
           ],
-          "sourceIds": [
-            "dom",
-            "escape"
-          ]
+          "syntax": "root.getElementById(elementId)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "elementId",
+              "type": "DOMString",
+              "required": true,
+              "description": "id属性の値。CSSセレクターではありません。"
+            }
+          ],
+          "returns": {
+            "type": "Element | null",
+            "description": "一致する最初の要素、なければnull。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "const d = document.implementation.createHTMLDocument(); const e = d.createElement('p'); e.id = 'item.1'; d.body.append(e); console.log(d.getElementById('item.1') === e);",
+            "context": "Windowのclassic script。学習サイト本体ではなく専用の実験ページで実行します。",
+            "labId": "LAB-12"
+          }
         },
         {
-          "type": "paragraph",
-          "text": "不正なセレクターは例外として処理し、正しいセレクターが一致しない場合は通常の戻り値として処理します。CSSセレクターの文字列をHTMLへ挿入する処理とは別の問題です。",
-          "scopeDetailIds": [
-            "2.2.4-selectors",
-            "2.2.4-results"
+          "id": "REF-2.2.4-syntax-error",
+          "kind": "concept",
+          "name": "セレクターのSyntaxError",
+          "summary": "不正なCSSセレクターを渡したときのDOMExceptionです。",
+          "aliases": [
+            "SyntaxError"
+          ],
+          "constraints": [
+            "有効だが一致しないセレクターは例外ではなくnullまたは空NodeListを返します。HTMLへの文字列挿入とは別の問題です。"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "LAB-12",
+            "REF-2.2.4-query-selector",
+            "REF-2.2.4-query-selector-all",
+            "REF-2.2.4-escape"
           ],
           "sourceIds": [
-            "dom",
-            "css"
+            "official-v25",
+            "dom"
+          ],
+          "scopeDetailIds": [
+            "2.2.4-selectors"
           ]
-        },
-        {
-          "type": "labLink",
-          "labId": "LAB-12",
-          "text": "LAB-12：検索・DOM操作・フォームの実験"
         }
       ]
     }
-  ]
+  ],
+  "referenceVersion": 2,
+  "summary": "CSSセレクターでDOM要素を検索するAPI、静的なNodeList、検索結果の変更・追加・削除を参照する辞書です。"
 }
