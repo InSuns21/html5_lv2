@@ -1,0 +1,463 @@
+{
+  "id": "CHEAT-2.8.4",
+  "kind": "cheatsheet",
+  "title": "可視性（Page Visibility API）",
+  "status": "verified",
+  "scope": [
+    "2.8.4"
+  ],
+  "prerequisites": [
+    "DAY-32",
+    "REF-2.8.4"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "visibility",
+      "title": "WHATWG HTML — Page visibility",
+      "url": "https://html.spec.whatwg.org/multipage/interaction.html#page-visibility",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "mdn",
+      "title": "MDN — Page Visibility API",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Page_Visibility_API",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "mdn-event",
+      "title": "MDN — Document: visibilitychange event",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Document/visibilitychange_event",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "dom",
+      "title": "WHATWG DOM — Events",
+      "url": "https://dom.spec.whatwg.org/#events",
+      "checked": "2026-12-18"
+    }
+  ],
+  "sections": [
+    {
+      "id": "CHEAT-2.8.4-s1",
+      "title": "文書の状態を読む",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "ページを見ていない間に不要な更新を減らすためのAPIです。可視状態はブラウザが決めます。",
+          "scopeDetailIds": [
+            "2.8.4-visibility"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "visibility"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.4-h01",
+          "prompt": "ページ全体の可視性を調べるAPIの名称は［　］です。",
+          "answer": "Page Visibility API",
+          "reason": "個別要素ではなく文書を対象にします。",
+          "scopeDetailIds": [
+            "2.8.4-visibility"
+          ],
+          "sourceIds": [
+            "visibility"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.4"
+          ],
+          "labId": "LAB-32"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.4-h02",
+          "prompt": "可視性プロパティを提供するインターフェースは［　］です。",
+          "answer": "Document",
+          "reason": "ブラウザでは document から利用します。",
+          "scopeDetailIds": [
+            "2.8.4-visibility"
+          ],
+          "sourceIds": [
+            "visibility"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.4"
+          ],
+          "labId": "LAB-32"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.4-h03",
+          "prompt": "可視状態を文字列で取得するプロパティは document.［　］です。",
+          "answer": "visibilityState",
+          "reason": "現在の標準では visible または hidden を返します。",
+          "scopeDetailIds": [
+            "2.8.4-visibility"
+          ],
+          "sourceIds": [
+            "visibility"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.4"
+          ],
+          "labId": "LAB-32"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.4-h04",
+          "prompt": "可視状態が表示中の場合の文字列は［　］です。",
+          "answer": "visible",
+          "reason": "入力フォーカスがあることまでは保証しません。",
+          "scopeDetailIds": [
+            "2.8.4-visibility"
+          ],
+          "sourceIds": [
+            "visibility"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.4"
+          ],
+          "labId": "LAB-32"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.4-h05",
+          "prompt": "可視状態が非表示の場合の文字列は［　］です。",
+          "answer": "hidden",
+          "reason": "背景タブなどをブラウザが判断します。",
+          "scopeDetailIds": [
+            "2.8.4-visibility"
+          ],
+          "sourceIds": [
+            "visibility"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.4"
+          ],
+          "labId": "LAB-32"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.4-h06",
+          "prompt": "非表示かどうかを真偽値で取得するプロパティは document.［　］です。",
+          "answer": "hidden",
+          "reason": "visibilityState が hidden の場合に true です。",
+          "scopeDetailIds": [
+            "2.8.4-visibility"
+          ],
+          "sourceIds": [
+            "visibility"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.4"
+          ],
+          "labId": "LAB-32"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.4-h07",
+          "prompt": "document.visibilityState が 'hidden' のとき document.hidden は［　］です。",
+          "answer": "true",
+          "reason": "文字列と真偽値を区別します。",
+          "scopeDetailIds": [
+            "2.8.4-visibility"
+          ],
+          "sourceIds": [
+            "visibility"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.4"
+          ],
+          "labId": "LAB-32"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.4-h08",
+          "prompt": "document.visibilityState が 'visible' のとき document.hidden は［　］です。",
+          "answer": "false",
+          "reason": "両プロパティは同一の状態を参照します。",
+          "scopeDetailIds": [
+            "2.8.4-visibility"
+          ],
+          "sourceIds": [
+            "visibility"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.4"
+          ],
+          "labId": "LAB-32"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.4-h09",
+          "prompt": "visibilityState と hidden は代入によって変更できない［　］プロパティです。",
+          "answer": "読み取り専用",
+          "reason": "状態はブラウザが管理します。",
+          "scopeDetailIds": [
+            "2.8.4-visibility"
+          ],
+          "sourceIds": [
+            "visibility"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.4"
+          ],
+          "labId": "LAB-32"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.8.4-s2",
+      "title": "状態変化を受け取る",
+      "blocks": [
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.4-h10",
+          "prompt": "可視状態の変化を通知するイベント名は［　］です。",
+          "answer": "visibilitychange",
+          "reason": "イベントハンドラ属性名の onvisibilitychange とは区別します。",
+          "scopeDetailIds": [
+            "2.8.4-visibility"
+          ],
+          "sourceIds": [
+            "visibility"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.4"
+          ],
+          "labId": "LAB-32"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.4-h11",
+          "prompt": "document.addEventListener('visibilitychange', handler) の通知対象のインターフェースは［　］です。",
+          "answer": "Document",
+          "reason": "状態変化時に文書でイベントが発火します。",
+          "scopeDetailIds": [
+            "2.8.4-visibility"
+          ],
+          "sourceIds": [
+            "visibility"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.4"
+          ],
+          "labId": "LAB-32"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.4-h12",
+          "prompt": "ブラウザが発火する visibilitychange の cancelable は［　］です。",
+          "answer": "false",
+          "reason": "preventDefault() で状態変化を取り消せません。",
+          "scopeDetailIds": [
+            "2.8.4-visibility"
+          ],
+          "sourceIds": [
+            "visibility",
+            "mdn-event"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.4"
+          ],
+          "labId": "LAB-32"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.4-h13",
+          "prompt": "ブラウザが発火する visibilitychange の bubbles は［　］です。",
+          "answer": "true",
+          "reason": "イベントはバブリングします。",
+          "scopeDetailIds": [
+            "2.8.4-visibility"
+          ],
+          "sourceIds": [
+            "visibility"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.4"
+          ],
+          "labId": "LAB-32"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.4-h14",
+          "prompt": "登録時点の可視状態はイベントを待つのでなく［　］から直接読み取ります。",
+          "answer": "document.visibilityState",
+          "reason": "イベント登録自体は初期状態を通知しません。",
+          "scopeDetailIds": [
+            "2.8.4-visibility"
+          ],
+          "sourceIds": [
+            "visibility"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.4"
+          ],
+          "labId": "LAB-32"
+        },
+        {
+          "type": "paragraph",
+          "text": "合成イベントとはJavaScriptで作って発火させたイベントです。以下は専用ローカルページの開発者ツールで、状態が安定している間に実行します。",
+          "scopeDetailIds": [
+            "2.8.4-visibility"
+          ],
+          "sourceIds": [
+            "visibility"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.4-h15",
+          "prompt": "const before = document.visibilityState; document.dispatchEvent(new Event('visibilitychange')); console.log(before === document.visibilityState); の出力は［　］です。",
+          "answer": "true",
+          "reason": "イベントを手動発火させてもブラウザの可視状態は変更されません。",
+          "scopeDetailIds": [
+            "2.8.4-visibility"
+          ],
+          "sourceIds": [
+            "visibility",
+            "dom"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.4"
+          ],
+          "labId": "LAB-32"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.4-h16",
+          "prompt": "登録済みリスナーを解除するメソッドは［　］です。",
+          "answer": "removeEventListener()",
+          "reason": "同じイベント名・関数・capture条件が必要です。",
+          "scopeDetailIds": [
+            "2.8.4-visibility"
+          ],
+          "sourceIds": [
+            "dom"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.4"
+          ],
+          "labId": "LAB-32"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.8.4-s3",
+      "title": "更新処理の停止・再開と混同点",
+      "blocks": [
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.4-h17",
+          "prompt": "画面が見えているが入力先が別ウィンドウへ移ったとき、可視性と区別すべきフォーカス喪失イベントは［　］です。",
+          "answer": "blur",
+          "reason": "blur は入力フォーカスの変化であり、非表示の証明ではありません。",
+          "scopeDetailIds": [
+            "2.8.4-visibility"
+          ],
+          "sourceIds": [
+            "mdn"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.4"
+          ],
+          "labId": "LAB-32"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.4-h18",
+          "prompt": "個別のHTML要素を隠す hidden 属性は文書の document.hidden と［　］の概念です。",
+          "answer": "別",
+          "reason": "要素を隠しても文書の可視状態が変わるとは限りません。",
+          "scopeDetailIds": [
+            "2.8.4-visibility"
+          ],
+          "sourceIds": [
+            "mdn"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.4"
+          ],
+          "labId": "LAB-32"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.4-h19",
+          "prompt": "定期更新に setInterval() を使用し、文書が非表示になったときに更新を止めるメソッドは［　］です。",
+          "answer": "clearInterval()",
+          "reason": "タイマーIDを保持して解除します。",
+          "scopeDetailIds": [
+            "2.8.4-visibility"
+          ],
+          "sourceIds": [
+            "mdn"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.4"
+          ],
+          "labId": "LAB-32"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.4-h20",
+          "prompt": "再表示時に同じタイマーを重複登録しないため、開始前にタイマーが［　］かを確認します。",
+          "answer": "未登録",
+          "reason": "解除したら管理変数を null に戻すなど、状態を管理します。",
+          "scopeDetailIds": [
+            "2.8.4-visibility"
+          ],
+          "sourceIds": [
+            "mdn"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.4"
+          ],
+          "labId": "LAB-32"
+        },
+        {
+          "type": "paragraph",
+          "text": "非表示でもページが破棄されたとは限りません。自動的なタイマー抑制の程度はブラウザによって異なるので、必要な停止・再開を明示します。動画の再生を再開する場合も、利用者自身が停止していた状態を尊重します。",
+          "scopeDetailIds": [
+            "2.8.4-visibility"
+          ],
+          "sourceIds": [
+            "mdn"
+          ]
+        },
+        {
+          "type": "labLink",
+          "labId": "LAB-32",
+          "text": "LAB-32：ブラウザの可視性と更新制御を確認する"
+        }
+      ]
+    }
+  ]
+}
