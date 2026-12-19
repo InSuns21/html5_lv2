@@ -1,0 +1,1215 @@
+{
+  "id": "CHEAT-2.2.2",
+  "kind": "cheatsheet",
+  "title": "DOM（文書・要素・フォーム操作）",
+  "status": "verified",
+  "scope": [
+    "2.2.2"
+  ],
+  "prerequisites": [
+    "DAY-11",
+    "DAY-12",
+    "DAY-13"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "node",
+      "title": "MDN Node",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Node",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "element",
+      "title": "MDN Element",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Element",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "attr",
+      "title": "MDN Document.createAttribute()",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Document/createAttribute",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "hidden",
+      "title": "WHATWG HTML Standard: hidden",
+      "url": "https://html.spec.whatwg.org/multipage/interaction.html#the-hidden-attribute",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "style",
+      "title": "MDN HTMLElement.style",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "markup",
+      "title": "WHATWG HTML Standard: DOM parsing",
+      "url": "https://html.spec.whatwg.org/multipage/dynamic-markup-insertion.html",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "form",
+      "title": "WHATWG HTML Standard: form control infrastructure",
+      "url": "https://html.spec.whatwg.org/multipage/form-control-infrastructure.html",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "form-api",
+      "title": "MDN HTMLFormElement",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement",
+      "checked": "2026-12-19"
+    }
+  ],
+  "sections": [
+    {
+      "id": "CHEAT-2.2.2-s1",
+      "title": "DOMツリーと取得",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "DOMは文書をノードの木として表現します。要素ノードはその一種です。以下のHTMLが空白・改行を追加せずにbodyに置かれたとします。<div id=\"panel\">前<span>A</span><!--注-->後</div>。p = document.getElementById('panel') とします。",
+          "scopeDetailIds": [
+            "2.2.2-tree"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "node",
+            "element"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.2-h01",
+          "prompt": "DOMの英語の正式名称は［　］です。",
+          "answer": "Document Object Model",
+          "reason": "HTMLの文字列ではなく、文書をオブジェクトの関係として扱うモデルです。",
+          "scopeDetailIds": [
+            "2.2.2-tree"
+          ],
+          "sourceIds": [
+            "node",
+            "element"
+          ],
+          "relatedIds": [
+            "DAY-11",
+            "REF-2.2.2"
+          ],
+          "labId": "LAB-11"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.2-h02",
+          "prompt": "文書内でIDが一致する要素を取得するメソッドは［　］です。",
+          "answer": "document.getElementById",
+          "reason": "IDの文字列を渡します。# は付けません。",
+          "scopeDetailIds": [
+            "2.2.2-tree"
+          ],
+          "sourceIds": [
+            "node",
+            "element"
+          ],
+          "relatedIds": [
+            "DAY-11",
+            "REF-2.2.2"
+          ],
+          "labId": "LAB-11"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.2-h03",
+          "prompt": "document.getElementById('missing') の結果は［　］です（このIDは存在しません）。",
+          "answer": "null",
+          "reason": "見つからない場合、要素は返りません。",
+          "scopeDetailIds": [
+            "2.2.2-tree"
+          ],
+          "sourceIds": [
+            "node",
+            "element"
+          ],
+          "relatedIds": [
+            "DAY-11",
+            "REF-2.2.2"
+          ],
+          "labId": "LAB-11"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.2-h04",
+          "prompt": "p.firstElementChild.parentNode === p は［　］です。",
+          "answer": "true",
+          "reason": "parentNodeは直接の親ノードを参照します。",
+          "scopeDetailIds": [
+            "2.2.2-tree"
+          ],
+          "sourceIds": [
+            "node",
+            "element"
+          ],
+          "relatedIds": [
+            "DAY-11",
+            "REF-2.2.2"
+          ],
+          "labId": "LAB-11"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.2-h05",
+          "prompt": "p.children.length は［　］です。",
+          "answer": "1",
+          "reason": "childrenは要素だけを含むライブHTMLCollectionです。",
+          "scopeDetailIds": [
+            "2.2.2-tree"
+          ],
+          "sourceIds": [
+            "node",
+            "element"
+          ],
+          "relatedIds": [
+            "DAY-11",
+            "REF-2.2.2"
+          ],
+          "labId": "LAB-11"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.2-h06",
+          "prompt": "p.childNodes.length は［　］です。",
+          "answer": "4",
+          "reason": "テキスト、span、コメント、テキストの4ノードを含みます。childNodesはライブNodeListです。",
+          "scopeDetailIds": [
+            "2.2.2-tree"
+          ],
+          "sourceIds": [
+            "node",
+            "element"
+          ],
+          "relatedIds": [
+            "DAY-11",
+            "REF-2.2.2"
+          ],
+          "labId": "LAB-11"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.2-h07",
+          "prompt": "p.firstChild.nodeType は［　］です。",
+          "answer": "3",
+          "reason": "先頭はテキストノードです。要素ノードは1、コメントは8です。",
+          "scopeDetailIds": [
+            "2.2.2-tree"
+          ],
+          "sourceIds": [
+            "node",
+            "element"
+          ],
+          "relatedIds": [
+            "DAY-11",
+            "REF-2.2.2"
+          ],
+          "labId": "LAB-11"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.2-h08",
+          "prompt": "p.firstElementChild.tagName は［　］です（HTML文書）。",
+          "answer": "SPAN",
+          "reason": "HTML文書内のHTML要素のtagNameは通常大文字です。",
+          "scopeDetailIds": [
+            "2.2.2-tree"
+          ],
+          "sourceIds": [
+            "node",
+            "element"
+          ],
+          "relatedIds": [
+            "DAY-11",
+            "REF-2.2.2"
+          ],
+          "labId": "LAB-11"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.2-h09",
+          "prompt": "p.textContent は［　］です。",
+          "answer": "前A後",
+          "reason": "子孫のテキストを連結し、コメントは含みません。",
+          "scopeDetailIds": [
+            "2.2.2-tree"
+          ],
+          "sourceIds": [
+            "node",
+            "element"
+          ],
+          "relatedIds": [
+            "DAY-11",
+            "REF-2.2.2"
+          ],
+          "labId": "LAB-11"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.2.2-s2",
+      "title": "表示と非表示",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "以下のelは通常のdiv要素で、非表示を上書きする特別なCSSはないものとします。表示状態とDOMの所属を別々に考えます。",
+          "scopeDetailIds": [
+            "2.2.2-visibility"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "hidden",
+            "style",
+            "node"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.2-h10",
+          "prompt": "el.hidden = true は［　］属性を設定します。",
+          "answer": "hidden",
+          "reason": "hidden状態にする通常の書き方です。",
+          "scopeDetailIds": [
+            "2.2.2-visibility"
+          ],
+          "sourceIds": [
+            "hidden",
+            "style",
+            "node"
+          ],
+          "relatedIds": [
+            "DAY-11",
+            "REF-2.2.2"
+          ],
+          "labId": "LAB-11"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.2-h11",
+          "prompt": "el.setAttribute('hidden', 'false') を行った直後の el.hidden は［　］です。",
+          "answer": "true",
+          "reason": "文字列falseでhidden状態を解除できません。until-foundは別の状態です。",
+          "scopeDetailIds": [
+            "2.2.2-visibility"
+          ],
+          "sourceIds": [
+            "hidden",
+            "style",
+            "node"
+          ],
+          "relatedIds": [
+            "DAY-11",
+            "REF-2.2.2"
+          ],
+          "labId": "LAB-11"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.2-h12",
+          "prompt": "el.hidden = false によって hidden 属性は［　］されます。",
+          "answer": "削除",
+          "reason": "表示を戻すには属性を除去します。ただし他のCSSによる非表示は残ることがあります。",
+          "scopeDetailIds": [
+            "2.2.2-visibility"
+          ],
+          "sourceIds": [
+            "hidden",
+            "style",
+            "node"
+          ],
+          "relatedIds": [
+            "DAY-11",
+            "REF-2.2.2"
+          ],
+          "labId": "LAB-11"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.2-h13",
+          "prompt": "el.style.display = '［　］' は要素を表示レイアウトから除きます。",
+          "answer": "none",
+          "reason": "display:noneでもノード自体はDOMに残ります。",
+          "scopeDetailIds": [
+            "2.2.2-visibility"
+          ],
+          "sourceIds": [
+            "hidden",
+            "style",
+            "node"
+          ],
+          "relatedIds": [
+            "DAY-11",
+            "REF-2.2.2"
+          ],
+          "labId": "LAB-11"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.2-h14",
+          "prompt": "el.style.display = '' はインラインのdisplay指定を［　］します。",
+          "answer": "解除",
+          "reason": "既存のスタイルシートのルールが再び適用されます。必ず表示されるとは限りません。",
+          "scopeDetailIds": [
+            "2.2.2-visibility"
+          ],
+          "sourceIds": [
+            "hidden",
+            "style",
+            "node"
+          ],
+          "relatedIds": [
+            "DAY-11",
+            "REF-2.2.2"
+          ],
+          "labId": "LAB-11"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.2.2-s3",
+      "title": "内容の上書き",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "boxは新しく作ったdivです。文字列 '<b>北</b>' を代入するとき、HTMLとして解析する場合と文字として表示する場合を区別します。",
+          "scopeDetailIds": [
+            "2.2.2-content"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "markup",
+            "node",
+            "element"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.2-h15",
+          "prompt": "HTMLとして解析して子ノードを置き換えるプロパティは［　］です。",
+          "answer": "innerHTML",
+          "reason": "代入は既存の子を解析結果で置換します。",
+          "scopeDetailIds": [
+            "2.2.2-content"
+          ],
+          "sourceIds": [
+            "markup",
+            "node",
+            "element"
+          ],
+          "relatedIds": [
+            "DAY-11",
+            "REF-2.2.2"
+          ],
+          "labId": "LAB-11"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.2-h16",
+          "prompt": "単なる文字列を入れるプロパティは［　］です。",
+          "answer": "textContent",
+          "reason": "HTMLとして解析しません。利用者入力を単なる文字として表示する際に適します。",
+          "scopeDetailIds": [
+            "2.2.2-content"
+          ],
+          "sourceIds": [
+            "markup",
+            "node",
+            "element"
+          ],
+          "relatedIds": [
+            "DAY-11",
+            "REF-2.2.2"
+          ],
+          "labId": "LAB-11"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.2-h17",
+          "prompt": "box.textContent = '<b>北</b>' の直後、box.children.length は［　］です。",
+          "answer": "0",
+          "reason": "文字列はテキストノードとなりb要素は生成されません。",
+          "scopeDetailIds": [
+            "2.2.2-content"
+          ],
+          "sourceIds": [
+            "markup",
+            "node",
+            "element"
+          ],
+          "relatedIds": [
+            "DAY-11",
+            "REF-2.2.2"
+          ],
+          "labId": "LAB-11"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.2-h18",
+          "prompt": "続けて box.innerHTML = '<b>北</b>' とした直後、box.children.length は［　］です。",
+          "answer": "1",
+          "reason": "b要素が1個生成されます。",
+          "scopeDetailIds": [
+            "2.2.2-content"
+          ],
+          "sourceIds": [
+            "markup",
+            "node",
+            "element"
+          ],
+          "relatedIds": [
+            "DAY-11",
+            "REF-2.2.2"
+          ],
+          "labId": "LAB-11"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.2-h19",
+          "prompt": "その直後の box.textContent は［　］です。",
+          "answer": "北",
+          "reason": "タグを含まず、子孫のテキストを取得します。",
+          "scopeDetailIds": [
+            "2.2.2-content"
+          ],
+          "sourceIds": [
+            "markup",
+            "node",
+            "element"
+          ],
+          "relatedIds": [
+            "DAY-11",
+            "REF-2.2.2"
+          ],
+          "labId": "LAB-11"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.2-h20",
+          "prompt": "old = box.firstElementChild としてから box.innerHTML = '<b>南</b>' とした場合、old === box.firstElementChild は［　］です。",
+          "answer": "false",
+          "reason": "同じタグ名でも子は新しいノードになります。外したノードへの参照は保持できます。",
+          "scopeDetailIds": [
+            "2.2.2-content"
+          ],
+          "sourceIds": [
+            "markup",
+            "node",
+            "element"
+          ],
+          "relatedIds": [
+            "DAY-11",
+            "REF-2.2.2"
+          ],
+          "labId": "LAB-11"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.2-h21",
+          "prompt": "外部入力を検証せず innerHTML に代入すると［　］の危険があります。",
+          "answer": "XSS",
+          "reason": "攻撃者のマークアップが解釈されるためです。scriptタグがそのまま実行されるとは限りませんが、安全ではありません。",
+          "scopeDetailIds": [
+            "2.2.2-content"
+          ],
+          "sourceIds": [
+            "markup",
+            "node",
+            "element"
+          ],
+          "relatedIds": [
+            "DAY-11",
+            "REF-2.2.2"
+          ],
+          "labId": "LAB-11"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.2.2-s4",
+      "title": "生成・移動・削除",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "ulにはli要素A、Cが順に存在します。bはdocument.createElement('li')で生成し、b.textContent = 'B' とした新しいノードです。各穴は前の操作を引き継ぎます。",
+          "scopeDetailIds": [
+            "2.2.2-mutation"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "node",
+            "element"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.2-h22",
+          "prompt": "新しいHTML要素を生成するDocumentのメソッドは［　］です。",
+          "answer": "createElement()",
+          "reason": "生成だけでは文書に挿入されません。",
+          "scopeDetailIds": [
+            "2.2.2-mutation"
+          ],
+          "sourceIds": [
+            "node",
+            "element"
+          ],
+          "relatedIds": [
+            "DAY-11",
+            "REF-2.2.2"
+          ],
+          "labId": "LAB-11"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.2-h23",
+          "prompt": "挿入前の b.parentNode は［　］です。",
+          "answer": "null",
+          "reason": "まだ親ノードを持ちません。",
+          "scopeDetailIds": [
+            "2.2.2-mutation"
+          ],
+          "sourceIds": [
+            "node",
+            "element"
+          ],
+          "relatedIds": [
+            "DAY-11",
+            "REF-2.2.2"
+          ],
+          "labId": "LAB-11"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.2-h24",
+          "prompt": "Cの直前にbを挿入する式は ul.［　］(b, ul.lastElementChild) です。",
+          "answer": "insertBefore",
+          "reason": "第2引数は基準となる子ノードです。",
+          "scopeDetailIds": [
+            "2.2.2-mutation"
+          ],
+          "sourceIds": [
+            "node",
+            "element"
+          ],
+          "relatedIds": [
+            "DAY-11",
+            "REF-2.2.2"
+          ],
+          "labId": "LAB-11"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.2-h25",
+          "prompt": "その後のulの子要素の文字列をカンマで連結すると［　］です。",
+          "answer": "A,B,C",
+          "reason": "参照子Cの直前にBが入ります。",
+          "scopeDetailIds": [
+            "2.2.2-mutation"
+          ],
+          "sourceIds": [
+            "node",
+            "element"
+          ],
+          "relatedIds": [
+            "DAY-11",
+            "REF-2.2.2"
+          ],
+          "labId": "LAB-11"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.2-h26",
+          "prompt": "ul.appendChild(b) の戻り値はb自身と同一か。bを渡した場合は［　］です（true/false）。",
+          "answer": "true",
+          "reason": "通常のliノードを末尾に移動して、渡されたノードを返します。DocumentFragmentの場合は別です。",
+          "scopeDetailIds": [
+            "2.2.2-mutation"
+          ],
+          "sourceIds": [
+            "node",
+            "element"
+          ],
+          "relatedIds": [
+            "DAY-11",
+            "REF-2.2.2"
+          ],
+          "labId": "LAB-11"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.2-h27",
+          "prompt": "その直後の子要素の文字列をカンマで連結すると［　］です。",
+          "answer": "A,C,B",
+          "reason": "すでに存在するノードを追加すると複製せずに移動します。",
+          "scopeDetailIds": [
+            "2.2.2-mutation"
+          ],
+          "sourceIds": [
+            "node",
+            "element"
+          ],
+          "relatedIds": [
+            "DAY-11",
+            "REF-2.2.2"
+          ],
+          "labId": "LAB-11"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.2-h28",
+          "prompt": "親から子bを取り除くメソッドは ul.［　］(b) です。",
+          "answer": "removeChild",
+          "reason": "削除した子ノードを返します。",
+          "scopeDetailIds": [
+            "2.2.2-mutation"
+          ],
+          "sourceIds": [
+            "node",
+            "element"
+          ],
+          "relatedIds": [
+            "DAY-11",
+            "REF-2.2.2"
+          ],
+          "labId": "LAB-11"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.2-h29",
+          "prompt": "削除直後の b.parentNode は［　］です。",
+          "answer": "null",
+          "reason": "参照bは残りますが、親から切り離されています。",
+          "scopeDetailIds": [
+            "2.2.2-mutation"
+          ],
+          "sourceIds": [
+            "node",
+            "element"
+          ],
+          "relatedIds": [
+            "DAY-11",
+            "REF-2.2.2"
+          ],
+          "labId": "LAB-11"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.2-h30",
+          "prompt": "ul.removeChild(b) をもう一度実行すると例外名は［　］です。",
+          "answer": "NotFoundError",
+          "reason": "対象はすでにulの子ではありません。",
+          "scopeDetailIds": [
+            "2.2.2-mutation"
+          ],
+          "sourceIds": [
+            "node",
+            "element"
+          ],
+          "relatedIds": [
+            "DAY-11",
+            "REF-2.2.2"
+          ],
+          "labId": "LAB-11"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.2-h31",
+          "prompt": "ul.insertBefore(b, null) は b を［　］に挿入します。",
+          "answer": "末尾",
+          "reason": "参照ノードにnullを明示すると末尾に追加されます。",
+          "scopeDetailIds": [
+            "2.2.2-mutation"
+          ],
+          "sourceIds": [
+            "node",
+            "element"
+          ],
+          "relatedIds": [
+            "DAY-11",
+            "REF-2.2.2"
+          ],
+          "labId": "LAB-11"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.2.2-s5",
+      "title": "属性の存在と値",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "elは新しく生成したdivです。data-zone属性の有無と文字列の値は別の情報です。",
+          "scopeDetailIds": [
+            "2.2.2-attributes"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "element",
+            "attr"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.2-h32",
+          "prompt": "el.getAttribute('data-zone') は、属性がなければ［　］を返します。",
+          "answer": "null",
+          "reason": "空文字の属性とは異なります。",
+          "scopeDetailIds": [
+            "2.2.2-attributes"
+          ],
+          "sourceIds": [
+            "element",
+            "attr"
+          ],
+          "relatedIds": [
+            "DAY-11",
+            "REF-2.2.2"
+          ],
+          "labId": "LAB-11"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.2-h33",
+          "prompt": "el.setAttribute('data-zone', '') の直後、el.hasAttribute('data-zone') は［　］です。",
+          "answer": "true",
+          "reason": "値が空でも属性は存在します。",
+          "scopeDetailIds": [
+            "2.2.2-attributes"
+          ],
+          "sourceIds": [
+            "element",
+            "attr"
+          ],
+          "relatedIds": [
+            "DAY-11",
+            "REF-2.2.2"
+          ],
+          "labId": "LAB-11"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.2-h34",
+          "prompt": "その直後の el.getAttribute('data-zone') は［　］です。",
+          "answer": "空文字列",
+          "reason": "属性が存在して値だけが空です。",
+          "scopeDetailIds": [
+            "2.2.2-attributes"
+          ],
+          "sourceIds": [
+            "element",
+            "attr"
+          ],
+          "relatedIds": [
+            "DAY-11",
+            "REF-2.2.2"
+          ],
+          "labId": "LAB-11"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.2-h35",
+          "prompt": "属性の値を変更するメソッドは el.［　］('data-zone', 'east') です。",
+          "answer": "setAttribute",
+          "reason": "同名属性があれば値を置き換えます。",
+          "scopeDetailIds": [
+            "2.2.2-attributes"
+          ],
+          "sourceIds": [
+            "element",
+            "attr"
+          ],
+          "relatedIds": [
+            "DAY-11",
+            "REF-2.2.2"
+          ],
+          "labId": "LAB-11"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.2-h36",
+          "prompt": "el.removeAttribute('data-zone') を実行した後、el.hasAttribute('data-zone') は［　］です。",
+          "answer": "false",
+          "reason": "属性そのものがなくなります。",
+          "scopeDetailIds": [
+            "2.2.2-attributes"
+          ],
+          "sourceIds": [
+            "element",
+            "attr"
+          ],
+          "relatedIds": [
+            "DAY-11",
+            "REF-2.2.2"
+          ],
+          "labId": "LAB-11"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.2-h37",
+          "prompt": "独立したAttrノードを生成するDocumentのメソッドは［　］です。",
+          "answer": "createAttribute()",
+          "reason": "生成したAttrは要素にまだ所属しません。",
+          "scopeDetailIds": [
+            "2.2.2-attributes"
+          ],
+          "sourceIds": [
+            "element",
+            "attr"
+          ],
+          "relatedIds": [
+            "DAY-11",
+            "REF-2.2.2"
+          ],
+          "labId": "LAB-11"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.2-h38",
+          "prompt": "attr = document.createAttribute('data-zone'); attr.value = 'west'; の後、attrをelに取り付ける式は el.［　］(attr) です。",
+          "answer": "setAttributeNode",
+          "reason": "Attrを要素に取り付けます。文字列を使う場合はsetAttributeが簡潔です。",
+          "scopeDetailIds": [
+            "2.2.2-attributes"
+          ],
+          "sourceIds": [
+            "element",
+            "attr"
+          ],
+          "relatedIds": [
+            "DAY-11",
+            "REF-2.2.2"
+          ],
+          "labId": "LAB-11"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.2-h39",
+          "prompt": "取り付けたattrの attr.ownerElement === el は［　］です。",
+          "answer": "true",
+          "reason": "ownerElementで所有要素を取得します。",
+          "scopeDetailIds": [
+            "2.2.2-attributes"
+          ],
+          "sourceIds": [
+            "element",
+            "attr"
+          ],
+          "relatedIds": [
+            "DAY-11",
+            "REF-2.2.2"
+          ],
+          "labId": "LAB-11"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.2.2-s6",
+      "title": "フォームの取得・検証・送信中止",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "独立したHTML文書のbodyに <form id=\"survey\"><input name=\"count\" type=\"number\" min=\"1\" max=\"5\" required value=\"8\"></form> を置きます。f = document.forms.namedItem('survey')、n = f.elements.namedItem('count') とします。実際の送信先への通信は行いません。",
+          "scopeDetailIds": [
+            "2.2.2-forms"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "form",
+            "form-api"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.2-h40",
+          "prompt": "文書中のフォームを集めたコレクションは［　］です。",
+          "answer": "document.forms",
+          "reason": "form要素をライブHTMLCollectionで取得します。",
+          "scopeDetailIds": [
+            "2.2.2-forms"
+          ],
+          "sourceIds": [
+            "form",
+            "form-api"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "DAY-13",
+            "REF-2.2.2"
+          ],
+          "labId": "LAB-12"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.2-h41",
+          "prompt": "フォームに関連付けられたコントロールを取得するプロパティは f.［　］ です。",
+          "answer": "elements",
+          "reason": "名前やIDを使って個々のフォームコントロールを取得できます。",
+          "scopeDetailIds": [
+            "2.2.2-forms"
+          ],
+          "sourceIds": [
+            "form",
+            "form-api"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "DAY-13",
+            "REF-2.2.2"
+          ],
+          "labId": "LAB-12"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.2-h42",
+          "prompt": "typeof n.value は［　］です。",
+          "answer": "string",
+          "reason": "number型入力でもvalueは文字列です。",
+          "scopeDetailIds": [
+            "2.2.2-forms"
+          ],
+          "sourceIds": [
+            "form",
+            "form-api"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "DAY-13",
+            "REF-2.2.2"
+          ],
+          "labId": "LAB-12"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.2-h43",
+          "prompt": "n.valueAsNumber は［　］です。",
+          "answer": "8",
+          "reason": "数値として解釈した値です。変換できなければNaNになります。",
+          "scopeDetailIds": [
+            "2.2.2-forms"
+          ],
+          "sourceIds": [
+            "form",
+            "form-api"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "DAY-13",
+            "REF-2.2.2"
+          ],
+          "labId": "LAB-12"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.2-h44",
+          "prompt": "最初の n.validity.rangeOverflow は［　］です。",
+          "answer": "true",
+          "reason": "8はmax=5より大きいためです。",
+          "scopeDetailIds": [
+            "2.2.2-forms"
+          ],
+          "sourceIds": [
+            "form",
+            "form-api"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "DAY-13",
+            "REF-2.2.2"
+          ],
+          "labId": "LAB-12"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.2-h45",
+          "prompt": "最初の f.checkValidity() は［　］です。",
+          "answer": "false",
+          "reason": "検証対象の入力が制約に違反しています。",
+          "scopeDetailIds": [
+            "2.2.2-forms"
+          ],
+          "sourceIds": [
+            "form",
+            "form-api"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "DAY-13",
+            "REF-2.2.2"
+          ],
+          "labId": "LAB-12"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.2-h46",
+          "prompt": "n.value = '3' とした後、f.checkValidity() は［　］です。",
+          "answer": "true",
+          "reason": "範囲内で必須条件も満たします。",
+          "scopeDetailIds": [
+            "2.2.2-forms"
+          ],
+          "sourceIds": [
+            "form",
+            "form-api"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "DAY-13",
+            "REF-2.2.2"
+          ],
+          "labId": "LAB-12"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.2-h47",
+          "prompt": "n.getAttribute('value') の値は［　］です。",
+          "answer": "8",
+          "reason": "現在の入力値と初期値を表す属性は別です。",
+          "scopeDetailIds": [
+            "2.2.2-forms"
+          ],
+          "sourceIds": [
+            "form",
+            "form-api"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "DAY-13",
+            "REF-2.2.2"
+          ],
+          "labId": "LAB-12"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.2-h48",
+          "prompt": "n.setCustomValidity('確認してください') の直後、f.checkValidity() は［　］です。",
+          "answer": "false",
+          "reason": "空でない独自エラーメッセージで制約違反となります。",
+          "scopeDetailIds": [
+            "2.2.2-forms"
+          ],
+          "sourceIds": [
+            "form",
+            "form-api"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "DAY-13",
+            "REF-2.2.2"
+          ],
+          "labId": "LAB-12"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.2-h49",
+          "prompt": "独自エラーを解除するには n.setCustomValidity(［　］) とします。",
+          "answer": "''",
+          "reason": "空文字列を指定します。",
+          "scopeDetailIds": [
+            "2.2.2-forms"
+          ],
+          "sourceIds": [
+            "form",
+            "form-api"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "DAY-13",
+            "REF-2.2.2"
+          ],
+          "labId": "LAB-12"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.2-h50",
+          "prompt": "通常の制約検証とsubmitイベントを伴うプログラムからの送信要求は f.［　］() です。",
+          "answer": "requestSubmit",
+          "reason": "送信ボタンからの送信に相当します。",
+          "scopeDetailIds": [
+            "2.2.2-forms"
+          ],
+          "sourceIds": [
+            "form",
+            "form-api"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "DAY-13",
+            "REF-2.2.2"
+          ],
+          "labId": "LAB-12"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.2-h51",
+          "prompt": "f.submit() は制約検証とsubmitイベントを［　］します。",
+          "answer": "スキップ",
+          "reason": "送信要求だけが必要な場合の旧来のメソッドです。通常の検証付き送信と異なります。",
+          "scopeDetailIds": [
+            "2.2.2-forms"
+          ],
+          "sourceIds": [
+            "form",
+            "form-api"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "DAY-13",
+            "REF-2.2.2"
+          ],
+          "labId": "LAB-12"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.2-h52",
+          "prompt": "submitイベントのリスナーで既定の送信を取り消すメソッドは e.［　］() です。",
+          "answer": "preventDefault",
+          "reason": "イベントが取り消し可能な場合に既定動作を止めます。伝播停止とは別です。",
+          "scopeDetailIds": [
+            "2.2.2-forms"
+          ],
+          "sourceIds": [
+            "form",
+            "form-api"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "DAY-13",
+            "REF-2.2.2"
+          ],
+          "labId": "LAB-12"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.2-h53",
+          "prompt": "ブラウザの入力制約検証に加えて、サーバー側の検証も［　］です。",
+          "answer": "必要",
+          "reason": "クライアントの検証は回避でき、セキュリティ境界にはなりません。",
+          "scopeDetailIds": [
+            "2.2.2-forms"
+          ],
+          "sourceIds": [
+            "form",
+            "form-api"
+          ],
+          "relatedIds": [
+            "DAY-12",
+            "DAY-13",
+            "REF-2.2.2"
+          ],
+          "labId": "LAB-12"
+        }
+      ]
+    }
+  ]
+}
