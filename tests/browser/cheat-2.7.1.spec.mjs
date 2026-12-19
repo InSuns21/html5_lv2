@@ -1,5 +1,4 @@
 import {test,expect} from '@playwright/test';
-import {startDeviceLab} from '../../content/labs/30/server.mjs';
 import {readFileSync} from 'node:fs';
 const doc=JSON.parse(readFileSync(new URL('../../content/cheatsheets/2.7.1.json',import.meta.url),'utf8'));
 const holes=doc.sections.flatMap(s=>s.blocks).filter(b=>b.type==='cloze');
@@ -27,21 +26,21 @@ test('CHEAT-2.7.1 actual sheet controls, weak filter, print, theme and links',as
 
 
 test('CHEAT-2.7.1 fixed geolocation and error answers',async({page,context})=>{
- const lab=await startDeviceLab({port:0});
  const answer=k=>holes.find(h=>h.id==='CHEAT-2.7.1-'+k).answer;
- try{
- await context.grantPermissions(['geolocation'],{origin:lab.origin});
+ await context.grantPermissions(['geolocation']);
  await context.setGeolocation({latitude:35.5,longitude:139.5,accuracy:12});
- await page.goto(lab.origin);
- const result=await page.evaluate(async()=>{
+ const isolated=await context.newPage();
+ try{
+ await isolated.goto('/');
+ const result=await isolated.evaluate(async()=>{
   const out={};
   const p=await new Promise((resolve,reject)=>{
-   out.returnValue=String(navigator.geolocation.getCurrentPosition(resolve,reject,{maximumAge:0,timeout:5000}));
+   out.returnValue=String(navigator.geolocation.getCurrentPosition(resolve,e=>reject(Error('getCurrentPosition: '+e.code+' '+e.message)),{maximumAge:0,timeout:10000}));
   });
   out.coordinates={latitude:p.coords.latitude,longitude:p.coords.longitude,accuracy:p.coords.accuracy,altitude:p.coords.altitude,heading:p.coords.heading,speed:p.coords.speed};
   out.timestamp=Number.isFinite(p.timestamp);
   await new Promise((resolve,reject)=>{
-   const id=navigator.geolocation.watchPosition(position=>{navigator.geolocation.clearWatch(id);out.watchLatitude=position.coords.latitude;resolve();},reject,{timeout:5000});
+   const id=navigator.geolocation.watchPosition(position=>{navigator.geolocation.clearWatch(id);out.watchLatitude=position.coords.latitude;resolve();},e=>{navigator.geolocation.clearWatch(id);reject(Error('watchPosition: '+e.code+' '+e.message));},{timeout:10000});
    out.idIsInteger=Number.isInteger(id);
   });
   return out;
@@ -50,7 +49,7 @@ test('CHEAT-2.7.1 fixed geolocation and error answers',async({page,context})=>{
  expect(result.coordinates).toEqual({latitude:35.5,longitude:139.5,accuracy:12,altitude:null,heading:null,speed:null});
  expect(String(result.coordinates.altitude)).toBe(answer('h18'));expect(result.timestamp).toBe(true);expect(result.watchLatitude).toBe(35.5);
  await context.setGeolocation(null);
- const error=await page.evaluate(()=>new Promise((resolve,reject)=>navigator.geolocation.getCurrentPosition(()=>reject(Error('unexpected position')),e=>resolve({code:String(e.code),message:typeof e.message,constants:[e.PERMISSION_DENIED,e.POSITION_UNAVAILABLE,e.TIMEOUT].map(String)}),{maximumAge:0,timeout:5000})));
+ const error=await isolated.evaluate(()=>new Promise((resolve,reject)=>navigator.geolocation.getCurrentPosition(()=>reject(Error('unexpected position')),e=>resolve({code:String(e.code),message:typeof e.message,constants:[e.PERMISSION_DENIED,e.POSITION_UNAVAILABLE,e.TIMEOUT].map(String)}),{maximumAge:0,timeout:10000})));
  expect(error.code).toBe(answer('h27'));expect(error.message).toBe('string');expect(error.constants).toEqual([answer('h26'),answer('h27'),answer('h28')]);
- }finally{await page.goto('about:blank');await lab.close();}
+ }finally{await isolated.close();}
 });
