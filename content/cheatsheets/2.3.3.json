@@ -398,7 +398,7 @@
         {
           "type": "cloze",
           "id": "CHEAT-2.3.3-h18",
-          "prompt": "終点50pxを超えないよう x=Math.［　］(50, 80*(timestamp-start)/1000) とするときのメソッド名は ［　］",
+          "prompt": "終点50pxを超えないよう x=Math.［　］(50, 80*(timestamp-start)/1000) とします。",
           "answer": "min",
           "reason": "小さい方を選んで終点を超えないようにします。",
           "scopeDetailIds": [
