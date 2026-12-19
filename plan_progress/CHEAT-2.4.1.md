@@ -1,6 +1,8 @@
 # CHEAT-2.4.1 メディア要素
 
-状態: 未着手
+状態: 進行中
+担当: ChatGPT
+着手: 2026-12-19 19:14 JST
 成果物: `content/cheatsheets/2.4.1.json`
 依存: INFRA-SCHEMA, INFRA-SCOPE
 対象: 2.4.1
