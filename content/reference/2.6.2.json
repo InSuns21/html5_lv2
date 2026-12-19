@@ -33,103 +33,329 @@
       "title": "RFC 9111 — HTTP Caching",
       "url": "https://www.rfc-editor.org/rfc/rfc9111.html",
       "checked": "2026-12-19"
+    },
+    {
+      "id": "mdn-xhr",
+      "title": "MDN — XMLHttpRequest",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest",
+      "checked": "2026-12-19"
     }
   ],
   "sections": [
     {
       "id": "REF-2.6.2-s1",
       "title": "HTTP要求の組立てと送信",
-      "blocks": [
+      "items": [
         {
-          "type": "paragraph",
-          "text": "XMLHttpRequest（XHR）はJavaScriptからHTTP要求を送り、ページ全体を再読み込みせずに応答を処理するAPIです。XML専用ではなく、テキスト、JSON、バイト列などを扱えます。HTTP要求にはメソッド・URL・ヘッダー・必要に応じた本文が含まれます。",
-          "scopeDetailIds": [
-            "2.6.2-request",
-            "2.6.2-response"
+          "id": "REF-2.6.2-xhr",
+          "kind": "interface",
+          "name": "XMLHttpRequest",
+          "summary": "JavaScriptからHTTP要求を行い、応答を扱うEventTargetです。XML専用ではありません。",
+          "aliases": [],
+          "constraints": [
+            "Window、DedicatedWorker、SharedWorkerで利用でき、ServiceWorkerでは提供されません。",
+            "open→必要な設定→send→イベント処理の順で利用します。"
           ],
-          "sourceIds": [
-            "xhr-spec"
-          ]
-        },
-        {
-          "type": "diagram",
-          "text": "new XMLHttpRequest()\n  → open（設定）\n  → setRequestHeader（必要に応じて）\n  → send（送信開始）\n  → 応答・イベント処理",
-          "alt": "openは設定、sendは実際の通信開始です。",
-          "scopeDetailIds": [
-            "2.6.2-request",
-            "2.6.2-events"
-          ],
-          "sourceIds": [
-            "xhr-spec"
-          ]
-        },
-        {
-          "type": "table",
-          "headers": [
-            "API",
-            "入力・戻り値と制約"
-          ],
-          "rows": [
-            [
-              "open(method, url, async = true)",
-              "要求を初期化。既定は非同期。戻り値undefined"
-            ],
-            [
-              "setRequestHeader(name, value)",
-              "open後・send前に指定。同名の値は結合される"
-            ],
-            [
-              "send(body)",
-              "要求開始。GET/HEADでは本文を無視。戻り値undefined"
-            ],
-            [
-              "abort()",
-              "進行中の通信を中断。サーバー処理の取り消しは保証しない"
-            ]
+          "relatedIds": [
+            "DAY-27",
+            "LAB-27"
           ],
           "scopeDetailIds": [
             "2.6.2-request"
           ],
           "sourceIds": [
+            "official-v25",
             "xhr-spec"
           ]
         },
         {
-          "type": "paragraph",
-          "text": "Cookieなど禁止要求ヘッダーは自由に指定できません。JSONをPOSTする場合はContent-TypeとJSON.stringifyした本文を対応させます。メインスレッドの同期XHRは操作を妨げるため避けます。",
+          "id": "REF-2.6.2-new-xhr",
+          "kind": "constructor",
+          "name": "new XMLHttpRequest()",
+          "summary": "未初期化の通信オブジェクトを作成します。",
+          "aliases": [],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-27",
+            "LAB-27"
+          ],
           "scopeDetailIds": [
             "2.6.2-request"
           ],
           "sourceIds": [
-            "xhr-spec",
-            "fetch-spec"
-          ]
-        },
-        {
-          "type": "code",
-          "language": "js",
-          "code": "(async () => {\n  const xhr = new XMLHttpRequest();\n  console.log(xhr.readyState);\n  xhr.open('GET', '/api/json');\n  console.log(xhr.readyState);\n  xhr.setRequestHeader('X-Fixture', 'demo');\n  xhr.responseType = 'json';\n  const done = new Promise((resolve, reject) => {\n    xhr.onload = resolve;\n    xhr.onerror = reject;\n  });\n  xhr.send();\n  await done;\n  console.log(xhr.readyState, xhr.status);\n  console.log(xhr.response.message, xhr.response.value);\n  console.log(xhr.getResponseHeader('X-Fixture'));\n})();",
-          "context": "npm run fixtures で起動した http://127.0.0.1:4180/ のページで、ブラウザのclassic scriptとして独立に実行します。外部通信は行いません。非同期処理の完了を待ちます。公開サイトの隔離エディターでは通信できません。",
-          "labId": "LAB-27",
-          "scopeDetailIds": [
-            "2.6.2-request",
-            "2.6.2-state",
-            "2.6.2-response",
-            "2.6.2-events"
-          ],
-          "sourceIds": [
+            "official-v25",
             "xhr-spec"
-          ]
+          ],
+          "syntax": "new XMLHttpRequest()",
+          "syntaxLanguage": "javascript",
+          "parameters": [],
+          "returns": {
+            "type": "XMLHttpRequest",
+            "description": "UNSENTの新規オブジェクト。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "console.log(new XMLHttpRequest().readyState);",
+            "context": "LAB-27またはテスト用ローカルHTTPオリジンのブラウザclassic script。外部サイトや本番学習サイトでは実行しません。",
+            "labId": "LAB-27"
+          }
         },
         {
-          "type": "paragraph",
-          "text": "最初は0、open後は1、受信完了時は4 200です。responseTypeがjsonなのでresponseは解析された値です。最後のfixedは応答ヘッダーの値であり、要求ヘッダーとして送ったdemoではありません。",
+          "id": "REF-2.6.2-open",
+          "kind": "method",
+          "name": "XMLHttpRequest.open()",
+          "summary": "要求メソッド、URL、同期・非同期などを初期化します。送信はまだ開始しません。",
+          "aliases": [],
+          "constraints": [
+            "Windowでasync=falseの同期XHRは避けます。認証情報を教材コードに埋め込まないでください。"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "LAB-27"
+          ],
           "scopeDetailIds": [
-            "2.6.2-request",
-            "2.6.2-state",
-            "2.6.2-response"
+            "2.6.2-request"
           ],
           "sourceIds": [
+            "official-v25",
+            "xhr-spec"
+          ],
+          "syntax": "xhr.open(method, url, async, username, password)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "method",
+              "type": "ByteString",
+              "description": "HTTPメソッド。",
+              "required": true
+            },
+            {
+              "name": "url",
+              "type": "USVString",
+              "description": "相対または絶対URL。",
+              "required": true
+            },
+            {
+              "name": "async",
+              "type": "boolean",
+              "description": "非同期ならtrue。省略時true。明示undefinedは省略と同一ではありません。",
+              "required": false,
+              "defaultValue": "true"
+            },
+            {
+              "name": "username",
+              "type": "USVString | null",
+              "description": "URLのユーザー名を設定するための引数。",
+              "required": false,
+              "defaultValue": "null"
+            },
+            {
+              "name": "password",
+              "type": "USVString | null",
+              "description": "URLのパスワードを設定するための引数。",
+              "required": false,
+              "defaultValue": "null"
+            }
+          ],
+          "returns": {
+            "type": "undefined",
+            "description": "戻り値なし。"
+          },
+          "exceptions": [
+            {
+              "name": "SyntaxError",
+              "condition": "不正なメソッドまたはURL。"
+            },
+            {
+              "name": "SecurityError",
+              "condition": "CONNECT、TRACE、TRACKなど禁止メソッド。"
+            },
+            {
+              "name": "InvalidAccessError",
+              "condition": "Windowの同期通信でtimeoutが非0、またはresponseTypeが空文字列でない。"
+            },
+            {
+              "name": "InvalidStateError",
+              "condition": "Windowの関連Documentが完全に活動中でない。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const xhr=new XMLHttpRequest();xhr.open('GET','/api/json');console.log(xhr.readyState);",
+            "context": "LAB-27またはテスト用ローカルHTTPオリジンのブラウザclassic script。外部サイトや本番学習サイトでは実行しません。",
+            "labId": "LAB-27"
+          }
+        },
+        {
+          "id": "REF-2.6.2-set-request-header",
+          "kind": "method",
+          "name": "XMLHttpRequest.setRequestHeader()",
+          "summary": "要求ヘッダーを追加し、同名なら値を結合します。",
+          "aliases": [],
+          "constraints": [
+            "open後かつsend前に呼びます。Cookie等の禁止要求ヘッダーは自由に指定できず、設定は無視されます。",
+            "JSON送信時はContent-TypeとJSON.stringifyした本文を対応させます。"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "LAB-27"
+          ],
+          "scopeDetailIds": [
+            "2.6.2-request"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "xhr-spec"
+          ],
+          "syntax": "xhr.setRequestHeader(name, value)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "name",
+              "type": "ByteString",
+              "description": "ヘッダー名。",
+              "required": true
+            },
+            {
+              "name": "value",
+              "type": "ByteString",
+              "description": "ヘッダー値。",
+              "required": true
+            }
+          ],
+          "returns": {
+            "type": "undefined",
+            "description": "戻り値なし。"
+          },
+          "exceptions": [
+            {
+              "name": "InvalidStateError",
+              "condition": "OPENEDでない、またはsendが既に呼び出されている。"
+            },
+            {
+              "name": "SyntaxError",
+              "condition": "不正なヘッダー名または値。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "xhr.setRequestHeader('X-Fixture','demo');",
+            "context": "LAB-27またはテスト用ローカルHTTPオリジンのブラウザclassic script。外部サイトや本番学習サイトでは実行しません。 xhrはnew XMLHttpRequest()で作成し、open('GET','/api/json')済み、send前です。",
+            "labId": "LAB-27"
+          }
+        },
+        {
+          "id": "REF-2.6.2-send",
+          "kind": "method",
+          "name": "XMLHttpRequest.send()",
+          "summary": "通信を開始します。非同期の場合、完了まで待たずに戻ります。",
+          "aliases": [],
+          "constraints": [
+            "GET/HEADの本文は無視されます。非同期失敗はerrorやtimeout等で観測します。"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "LAB-27"
+          ],
+          "scopeDetailIds": [
+            "2.6.2-request"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "xhr-spec"
+          ],
+          "syntax": "xhr.send(body)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "body",
+              "type": "Document | XMLHttpRequestBodyInit | null",
+              "description": "送信本文。文字列、Blob、FormData、BufferSource等。",
+              "required": false,
+              "defaultValue": "null"
+            }
+          ],
+          "returns": {
+            "type": "undefined",
+            "description": "戻り値なし。"
+          },
+          "exceptions": [
+            {
+              "name": "InvalidStateError",
+              "condition": "OPENEDでない、またはsendが既に呼び出されている。"
+            },
+            {
+              "name": "NetworkError",
+              "condition": "同期通信のネットワーク失敗。"
+            },
+            {
+              "name": "TimeoutError",
+              "condition": "同期通信の時間制限超過。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "(async()=>{const xhr=new XMLHttpRequest();xhr.open('GET','/api/json');const done=new Promise((resolve,reject)=>{xhr.onload=resolve;xhr.onerror=reject;});xhr.send();await done;console.log(xhr.status);})();",
+            "context": "LAB-27またはテスト用ローカルHTTPオリジンのブラウザclassic script。外部サイトや本番学習サイトでは実行しません。",
+            "labId": "LAB-27"
+          }
+        },
+        {
+          "id": "REF-2.6.2-abort",
+          "kind": "method",
+          "name": "XMLHttpRequest.abort()",
+          "summary": "進行中の通信を中断します。",
+          "aliases": [],
+          "constraints": [
+            "送信中なら通常DONEを経由してabort/loadendを通知し、戻る時点ではUNSENTになります。イベント内で再初期化した場合などは別です。",
+            "サーバー側で開始した処理の取り消しを保証しません。"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "LAB-27"
+          ],
+          "scopeDetailIds": [
+            "2.6.2-request"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "xhr-spec"
+          ],
+          "syntax": "xhr.abort()",
+          "syntaxLanguage": "javascript",
+          "parameters": [],
+          "returns": {
+            "type": "undefined",
+            "description": "戻り値なし。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "(async()=>{const xhr=new XMLHttpRequest();xhr.open('GET','/api/sse');const done=new Promise(r=>xhr.onabort=r);xhr.send();xhr.abort();await done;console.log(xhr.readyState,xhr.status);})();",
+            "context": "LAB-27またはテスト用ローカルHTTPオリジンのブラウザclassic script。外部サイトや本番学習サイトでは実行しません。",
+            "labId": "LAB-27"
+          }
+        },
+        {
+          "id": "REF-2.6.2-request-lifecycle",
+          "kind": "rule",
+          "name": "要求の設定と送信",
+          "summary": "openで設定し、setRequestHeader・responseType等を必要に応じ設定後、sendで送信します。",
+          "aliases": [],
+          "constraints": [
+            "openの再呼び出しは進行中の通信を終了させることがあります。"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "LAB-27"
+          ],
+          "scopeDetailIds": [
+            "2.6.2-request",
+            "2.6.2-state"
+          ],
+          "sourceIds": [
+            "official-v25",
             "xhr-spec"
           ]
         }
@@ -138,80 +364,164 @@
     {
       "id": "REF-2.6.2-s2",
       "title": "readyStateとHTTPステータス",
-      "blocks": [
+      "items": [
         {
-          "type": "table",
-          "headers": [
-            "値",
-            "定数",
-            "意味"
+          "id": "REF-2.6.2-ready-state",
+          "kind": "property",
+          "name": "XMLHttpRequest.readyState",
+          "summary": "通信処理の状態番号を取得します。",
+          "aliases": [],
+          "constraints": [
+            "DONEは成功・失敗を含みます。LOADINGの通知回数は一定ではありません。"
           ],
-          "rows": [
-            [
-              "0",
-              "UNSENT",
-              "未初期化"
-            ],
-            [
-              "1",
-              "OPENED",
-              "open済み"
-            ],
-            [
-              "2",
-              "HEADERS_RECEIVED",
-              "応答ヘッダー受信済み"
-            ],
-            [
-              "3",
-              "LOADING",
-              "本文受信中"
-            ],
-            [
-              "4",
-              "DONE",
-              "処理終了（成功とは限らない）"
-            ]
+          "relatedIds": [
+            "DAY-27",
+            "LAB-27"
           ],
           "scopeDetailIds": [
             "2.6.2-state"
           ],
           "sourceIds": [
+            "official-v25",
             "xhr-spec"
-          ]
+          ],
+          "syntax": "xhr.readyState",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "unsigned short",
+            "description": "0 UNSENT、1 OPENED、2 HEADERS_RECEIVED、3 LOADING、4 DONE。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const xhr=new XMLHttpRequest();console.log(xhr.readyState);xhr.open('GET','/api/json');console.log(xhr.readyState);",
+            "context": "LAB-27またはテスト用ローカルHTTPオリジンのブラウザclassic script。外部サイトや本番学習サイトでは実行しません。",
+            "labId": "LAB-27"
+          }
         },
         {
-          "type": "paragraph",
-          "text": "onreadystatechangeは状態変化を観察します。LOADING中の通知回数は固定ではありません。statusはHTTPステータスの数値、statusTextは理由句の文字列で、HTTP/2などでは空文字になる場合があります。statusが0なら応答未受信やネットワークエラーなどを疑います。",
+          "id": "REF-2.6.2-readystatechange",
+          "kind": "event",
+          "name": "XMLHttpRequest.readystatechange",
+          "summary": "readyStateの変化等を通知します。",
+          "aliases": [
+            "onreadystatechange"
+          ],
+          "constraints": [
+            "uploadにはこのイベントはありません。LOADING中に繰り返されることもあります。"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "LAB-27"
+          ],
           "scopeDetailIds": [
             "2.6.2-state"
           ],
           "sourceIds": [
+            "official-v25",
             "xhr-spec"
-          ]
+          ],
+          "syntax": "xhr.addEventListener('readystatechange', handler)",
+          "syntaxLanguage": "javascript",
+          "event": {
+            "type": "Event",
+            "target": "XMLHttpRequest",
+            "description": "readyStateの変化等を観察します。"
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const xhr=new XMLHttpRequest();xhr.onreadystatechange=()=>console.log(xhr.readyState);xhr.open('GET','/api/json');",
+            "context": "LAB-27またはテスト用ローカルHTTPオリジンのブラウザclassic script。外部サイトや本番学習サイトでは実行しません。",
+            "labId": "LAB-27"
+          }
         },
         {
-          "type": "code",
-          "language": "js",
-          "code": "(async () => {\n  for (const url of ['/api/json', '/api/status/404']) {\n    const xhr = new XMLHttpRequest();\n    xhr.open('GET', url);\n    const done = new Promise(resolve => {\n      xhr.onload = () => resolve('load');\n      xhr.onerror = () => resolve('error');\n    });\n    xhr.send();\n    console.log(await done, xhr.readyState, xhr.status,\n                xhr.status >= 200 && xhr.status < 300);\n  }\n})();",
-          "context": "npm run fixtures で起動した http://127.0.0.1:4180/ のページで、ブラウザのclassic scriptとして独立に実行します。外部通信は行いません。非同期処理の完了を待ちます。公開サイトの隔離エディターでは通信できません。",
-          "labId": "LAB-27",
+          "id": "REF-2.6.2-status",
+          "kind": "property",
+          "name": "XMLHttpRequest.status",
+          "summary": "応答のHTTPステータスを取得します。",
+          "aliases": [],
+          "constraints": [
+            "statusが0はHTTP成功コードではありません。"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "LAB-27"
+          ],
+          "scopeDetailIds": [
+            "2.6.2-state"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "xhr-spec"
+          ],
+          "syntax": "xhr.status",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "unsigned short",
+            "description": "例: 200、404。応答が未取得またはネットワークエラー等では0。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "(async()=>{const xhr=new XMLHttpRequest();xhr.open('GET','/api/status/404');const done=new Promise((resolve,reject)=>{xhr.onload=resolve;xhr.onerror=reject;});xhr.send();await done;console.log(xhr.status);})();",
+            "context": "LAB-27またはテスト用ローカルHTTPオリジンのブラウザclassic script。外部サイトや本番学習サイトでは実行しません。",
+            "labId": "LAB-27"
+          }
+        },
+        {
+          "id": "REF-2.6.2-status-text",
+          "kind": "property",
+          "name": "XMLHttpRequest.statusText",
+          "summary": "HTTPステータスの理由句を取得します。",
+          "aliases": [],
+          "constraints": [
+            "HTTP/2など理由句のないプロトコルやエラーでは空文字列になり得ます。"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "LAB-27"
+          ],
+          "scopeDetailIds": [
+            "2.6.2-state"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "xhr-spec"
+          ],
+          "syntax": "xhr.statusText",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "ByteString",
+            "description": "応答の理由句。空文字列の場合があります。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "console.log(typeof xhr.statusText);",
+            "context": "LAB-27またはテスト用ローカルHTTPオリジンのブラウザclassic script。外部サイトや本番学習サイトでは実行しません。 xhrは通信完了済みです。",
+            "labId": "LAB-27"
+          }
+        },
+        {
+          "id": "REF-2.6.2-http-vs-network",
+          "kind": "rule",
+          "name": "HTTP成功と通信成功",
+          "summary": "HTTP 404・500等の応答も受信できればloadが発生します。ネットワーク失敗やCORS拒否はerror等になります。",
+          "aliases": [],
+          "constraints": [
+            "loadだけで業務成功と判定せず、用途に応じstatusを検査します。"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "LAB-27"
+          ],
           "scopeDetailIds": [
             "2.6.2-state",
             "2.6.2-events"
           ],
           "sourceIds": [
-            "xhr-spec"
-          ]
-        },
-        {
-          "type": "paragraph",
-          "text": "200でも404でもHTTP応答を受信できればloadが発生します。出力はload 4 200 true、load 4 404 falseです。loadだけで業務上の成功と判断せず、用途に応じてstatusを判定してください。",
-          "scopeDetailIds": [
-            "2.6.2-state",
-            "2.6.2-events"
-          ],
-          "sourceIds": [
+            "official-v25",
             "xhr-spec"
           ]
         }
@@ -220,266 +530,888 @@
     {
       "id": "REF-2.6.2-s3",
       "title": "responseTypeと応答ヘッダー",
-      "blocks": [
+      "items": [
         {
-          "type": "table",
-          "headers": [
-            "responseType",
-            "responseの内容"
+          "id": "REF-2.6.2-response-type",
+          "kind": "property",
+          "name": "XMLHttpRequest.responseType",
+          "summary": "応答本文の扱い方を指定します。",
+          "aliases": [],
+          "constraints": [
+            "LOADING/DONEでの変更はInvalidStateError。Windowの同期XHRでの設定はInvalidAccessError。",
+            "Window以外ではdocumentへの設定が無視されます。"
           ],
-          "rows": [
-            [
-              "空文字列 / text",
-              "文字列"
-            ],
-            [
-              "json",
-              "解析済みのJSON値。解析失敗時null"
-            ],
-            [
-              "arraybuffer",
-              "ArrayBuffer"
-            ],
-            [
-              "blob",
-              "Blob"
-            ],
-            [
-              "document",
-              "Document（取得条件によってnull）"
-            ]
+          "relatedIds": [
+            "DAY-27",
+            "LAB-27"
           ],
           "scopeDetailIds": [
             "2.6.2-response"
           ],
           "sourceIds": [
+            "official-v25",
             "xhr-spec"
-          ]
+          ],
+          "syntax": "xhr.responseType = type",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "XMLHttpRequestResponseType",
+            "description": "空文字列（既定）、text、json、arraybuffer、blob、document。",
+            "readOnly": false
+          },
+          "example": {
+            "language": "javascript",
+            "code": "xhr.responseType='json';console.log(xhr.responseType);",
+            "context": "LAB-27またはテスト用ローカルHTTPオリジンのブラウザclassic script。外部サイトや本番学習サイトでは実行しません。 xhrはnew XMLHttpRequest()で作成し、open('GET','/api/json')済み、send前です。",
+            "labId": "LAB-27"
+          }
         },
         {
-          "type": "table",
-          "headers": [
-            "API",
-            "意味・注意"
+          "id": "REF-2.6.2-response",
+          "kind": "property",
+          "name": "XMLHttpRequest.response",
+          "summary": "指定したresponseTypeに応じた応答本文です。",
+          "aliases": [],
+          "constraints": [
+            "テキスト型ではLOADING/DONE以外で空文字列、非テキスト型ではDONE以外でnull。解析や取得失敗でnullになる場合があります。"
           ],
-          "rows": [
-            [
-              "responseText",
-              "空文字列またはtextのresponseTypeで利用。他はInvalidStateError"
-            ],
-            [
-              "responseXML",
-              "空文字列またはdocumentの場合に利用。条件によりnull"
-            ],
-            [
-              "getResponseHeader(name)",
-              "参照可能なヘッダー値。存在しない・非公開ならnull"
-            ],
-            [
-              "getAllResponseHeaders()",
-              "参照可能なヘッダー群の文字列"
-            ],
-            [
-              "overrideMimeType(mime)",
-              "本文を解釈するMIME型を上書き。LOADING/DONEで呼べない"
-            ]
+          "relatedIds": [
+            "DAY-27",
+            "LAB-27"
           ],
           "scopeDetailIds": [
             "2.6.2-response"
           ],
           "sourceIds": [
+            "official-v25",
             "xhr-spec"
-          ]
+          ],
+          "syntax": "xhr.response",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "any",
+            "description": "空文字列/textは文字列、jsonは解析値、arraybufferはArrayBuffer、blobはBlob、documentはDocument。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "(async()=>{const xhr=new XMLHttpRequest();xhr.open('GET','/api/json');xhr.responseType='json';const done=new Promise((resolve,reject)=>{xhr.onload=resolve;xhr.onerror=reject;});xhr.send();await done;console.log(xhr.response.value);})();",
+            "context": "LAB-27またはテスト用ローカルHTTPオリジンのブラウザclassic script。外部サイトや本番学習サイトでは実行しません。",
+            "labId": "LAB-27"
+          }
         },
         {
-          "type": "paragraph",
-          "text": "responseTypeはopenの後、send前に設定するのが安全です。overrideMimeTypeはサーバーのヘッダーを変更しません。Set-Cookieなど禁止応答ヘッダーは読めず、別オリジンではCORSにより公開ヘッダーも制限されます。",
+          "id": "REF-2.6.2-response-text",
+          "kind": "property",
+          "name": "XMLHttpRequest.responseText",
+          "summary": "応答本文をテキストとして取得します。",
+          "aliases": [],
+          "constraints": [
+            "responseTypeが空文字列/text以外ではInvalidStateError。LOADING/DONE以外は空文字列。"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "LAB-27"
+          ],
           "scopeDetailIds": [
             "2.6.2-response"
           ],
           "sourceIds": [
-            "xhr-spec",
-            "fetch-spec"
-          ]
+            "official-v25",
+            "xhr-spec"
+          ],
+          "syntax": "xhr.responseText",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "USVString",
+            "description": "空文字列またはtext型での文字列。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "(async()=>{const xhr=new XMLHttpRequest();xhr.open('GET','/api/json');const done=new Promise((resolve,reject)=>{xhr.onload=resolve;xhr.onerror=reject;});xhr.send();await done;console.log(JSON.parse(xhr.responseText).value);})();",
+            "context": "LAB-27またはテスト用ローカルHTTPオリジンのブラウザclassic script。外部サイトや本番学習サイトでは実行しません。",
+            "labId": "LAB-27"
+          }
         },
         {
-          "type": "code",
-          "language": "js",
-          "code": "(async () => {\n  const xhr = new XMLHttpRequest();\n  xhr.open('GET', '/api/json');\n  xhr.responseType = 'arraybuffer';\n  const done = new Promise((resolve, reject) => {\n    xhr.onload = resolve;\n    xhr.onerror = reject;\n  });\n  xhr.send();\n  await done;\n  console.log(xhr.response instanceof ArrayBuffer);\n  console.log(JSON.parse(new TextDecoder().decode(xhr.response)).value);\n  try { console.log(xhr.responseText); }\n  catch (e) { console.log(e.name); }\n  console.log(xhr.getAllResponseHeaders().includes('x-fixture: fixed'));\n})();",
-          "context": "npm run fixtures で起動した http://127.0.0.1:4180/ のページで、ブラウザのclassic scriptとして独立に実行します。外部通信は行いません。非同期処理の完了を待ちます。公開サイトの隔離エディターでは通信できません。",
-          "labId": "LAB-27",
+          "id": "REF-2.6.2-response-xml",
+          "kind": "property",
+          "name": "XMLHttpRequest.responseXML",
+          "summary": "解析した文書を取得します。",
+          "aliases": [],
+          "constraints": [
+            "Windowで提供。responseTypeが空文字列/document以外ではInvalidStateError。DONE以外、解析不能等ではnull。"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "LAB-27"
+          ],
           "scopeDetailIds": [
             "2.6.2-response"
           ],
           "sourceIds": [
+            "official-v25",
             "xhr-spec"
-          ]
+          ],
+          "syntax": "xhr.responseXML",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "Document | null",
+            "description": "条件を満たすXML文書等。document型ではHTMLも扱えます。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "(async()=>{const xhr=new XMLHttpRequest();xhr.open('GET','/api/json');const done=new Promise((resolve,reject)=>{xhr.onload=resolve;xhr.onerror=reject;});xhr.send();await done;console.log(xhr.responseXML===null);})();",
+            "context": "LAB-27またはテスト用ローカルHTTPオリジンのブラウザclassic script。外部サイトや本番学習サイトでは実行しません。",
+            "labId": "LAB-27"
+          }
         },
         {
-          "type": "paragraph",
-          "text": "ArrayBufferが取得されtrue、JSONのvalueが42、responseText参照でInvalidStateError、応答ヘッダーの検査でtrueとなります。JSON取得が目的ならjson型が簡潔です。",
+          "id": "REF-2.6.2-response-url",
+          "kind": "property",
+          "name": "XMLHttpRequest.responseURL",
+          "summary": "応答URLを取得します。",
+          "aliases": [],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-27",
+            "LAB-27"
+          ],
           "scopeDetailIds": [
             "2.6.2-response"
           ],
           "sourceIds": [
+            "official-v25",
             "xhr-spec"
-          ]
+          ],
+          "syntax": "xhr.responseURL",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "USVString",
+            "description": "フラグメントを除いた最終応答URL。取得前などは空文字列。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "(async()=>{const xhr=new XMLHttpRequest();xhr.open('GET','/api/json');const done=new Promise((resolve,reject)=>{xhr.onload=resolve;xhr.onerror=reject;});xhr.send();await done;console.log(xhr.responseURL.endsWith('/api/json'));})();",
+            "context": "LAB-27またはテスト用ローカルHTTPオリジンのブラウザclassic script。外部サイトや本番学習サイトでは実行しません。",
+            "labId": "LAB-27"
+          }
+        },
+        {
+          "id": "REF-2.6.2-get-response-header",
+          "kind": "method",
+          "name": "XMLHttpRequest.getResponseHeader()",
+          "summary": "指定された参照可能な応答ヘッダーを取得します。",
+          "aliases": [],
+          "constraints": [
+            "禁止応答ヘッダー（Set-Cookieなど）は読み取れません。別オリジンではCORSによる公開制限もあります。"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "LAB-27"
+          ],
+          "scopeDetailIds": [
+            "2.6.2-response"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "xhr-spec"
+          ],
+          "syntax": "xhr.getResponseHeader(name)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "name",
+              "type": "ByteString",
+              "description": "ヘッダー名（大文字小文字を区別しない）。",
+              "required": true
+            }
+          ],
+          "returns": {
+            "type": "ByteString | null",
+            "description": "該当なし・参照不可ならnull。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "(async()=>{const xhr=new XMLHttpRequest();xhr.open('GET','/api/json');const done=new Promise((resolve,reject)=>{xhr.onload=resolve;xhr.onerror=reject;});xhr.send();await done;console.log(xhr.getResponseHeader('X-Fixture'),xhr.getResponseHeader('X-Missing'));})();",
+            "context": "LAB-27またはテスト用ローカルHTTPオリジンのブラウザclassic script。外部サイトや本番学習サイトでは実行しません。",
+            "labId": "LAB-27"
+          }
+        },
+        {
+          "id": "REF-2.6.2-get-all-response-headers",
+          "kind": "method",
+          "name": "XMLHttpRequest.getAllResponseHeaders()",
+          "summary": "参照可能な応答ヘッダー一覧を取得します。",
+          "aliases": [],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-27",
+            "LAB-27"
+          ],
+          "scopeDetailIds": [
+            "2.6.2-response"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "xhr-spec"
+          ],
+          "syntax": "xhr.getAllResponseHeaders()",
+          "syntaxLanguage": "javascript",
+          "parameters": [],
+          "returns": {
+            "type": "ByteString",
+            "description": "各行がヘッダー名・値とCRLFの文字列。参照できるヘッダーがない場合は空文字列。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "(async()=>{const xhr=new XMLHttpRequest();xhr.open('GET','/api/json');const done=new Promise((resolve,reject)=>{xhr.onload=resolve;xhr.onerror=reject;});xhr.send();await done;console.log(xhr.getAllResponseHeaders().includes('x-fixture: fixed'));})();",
+            "context": "LAB-27またはテスト用ローカルHTTPオリジンのブラウザclassic script。外部サイトや本番学習サイトでは実行しません。",
+            "labId": "LAB-27"
+          }
+        },
+        {
+          "id": "REF-2.6.2-override-mime-type",
+          "kind": "method",
+          "name": "XMLHttpRequest.overrideMimeType()",
+          "summary": "応答本文の解釈に使うMIME型を上書きします。",
+          "aliases": [],
+          "constraints": [
+            "サーバーの応答ヘッダー自体は変わりません。不正なMIME型はapplication/octet-streamとして扱われます。"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "LAB-27"
+          ],
+          "scopeDetailIds": [
+            "2.6.2-response"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "xhr-spec"
+          ],
+          "syntax": "xhr.overrideMimeType(mime)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "mime",
+              "type": "DOMString",
+              "description": "上書きするMIME型。",
+              "required": true
+            }
+          ],
+          "returns": {
+            "type": "undefined",
+            "description": "戻り値なし。"
+          },
+          "exceptions": [
+            {
+              "name": "InvalidStateError",
+              "condition": "LOADINGまたはDONEで呼び出した。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "xhr.overrideMimeType('text/plain; charset=utf-8');",
+            "context": "LAB-27またはテスト用ローカルHTTPオリジンのブラウザclassic script。外部サイトや本番学習サイトでは実行しません。 xhrはnew XMLHttpRequest()で作成し、open('GET','/api/json')済み、send前です。",
+            "labId": "LAB-27"
+          }
         }
       ]
     },
     {
       "id": "REF-2.6.2-s4",
       "title": "進捗・終了・中断・タイムアウト",
-      "blocks": [
+      "items": [
         {
-          "type": "paragraph",
-          "text": "XMLHttpRequestEventTarget由来のイベントはXHR本体で受信進捗、uploadで送信進捗を観察できます。ProgressEventのloadedは処理済み量、totalは全体量です。lengthComputableがtrueかつtotalが正のときだけ割合を計算します。",
+          "id": "REF-2.6.2-timeout",
+          "kind": "property",
+          "name": "XMLHttpRequest.timeout",
+          "summary": "通信全体の時間制限を設定します。",
+          "aliases": [],
+          "constraints": [
+            "Windowの同期XHRでの設定はInvalidAccessError。非同期で制限超過するとtimeoutイベント。"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "LAB-27"
+          ],
+          "scopeDetailIds": [
+            "2.6.2-options"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "xhr-spec"
+          ],
+          "syntax": "xhr.timeout = milliseconds",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "unsigned long",
+            "description": "ミリ秒。0（既定）は制限なし。",
+            "readOnly": false
+          },
+          "example": {
+            "language": "javascript",
+            "code": "xhr.timeout=2000;console.log(xhr.timeout);",
+            "context": "LAB-27またはテスト用ローカルHTTPオリジンのブラウザclassic script。外部サイトや本番学習サイトでは実行しません。 xhrはnew XMLHttpRequest()で作成し、open('GET','/api/json')済み、send前です。",
+            "labId": "LAB-27"
+          }
+        },
+        {
+          "id": "REF-2.6.2-upload",
+          "kind": "property",
+          "name": "XMLHttpRequest.upload",
+          "summary": "送信進捗を監視する対象を取得します。",
+          "aliases": [],
+          "constraints": [
+            "応答の進捗はxhr本体、要求の送信進捗はxhr.upload。非同期の本文付き別オリジン要求ではuploadリスナーがプリフライトを引き起こします。"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "LAB-27"
+          ],
+          "scopeDetailIds": [
+            "2.6.2-options"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "xhr-spec"
+          ],
+          "syntax": "xhr.upload",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "XMLHttpRequestUpload",
+            "description": "要求本文側のイベントターゲット。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const xhr=new XMLHttpRequest();console.log(xhr.upload===xhr.upload);",
+            "context": "LAB-27またはテスト用ローカルHTTPオリジンのブラウザclassic script。外部サイトや本番学習サイトでは実行しません。",
+            "labId": "LAB-27"
+          }
+        },
+        {
+          "id": "REF-2.6.2-event-target",
+          "kind": "interface",
+          "name": "XMLHttpRequestEventTarget",
+          "summary": "XHR本体とuploadが継承するEventTargetです。",
+          "aliases": [],
+          "constraints": [
+            "loadstart、progress、abort、error、load、timeout、loadendのハンドラを持ちます。"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "LAB-27"
+          ],
+          "scopeDetailIds": [
+            "2.6.2-events"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "xhr-spec"
+          ]
+        },
+        {
+          "id": "REF-2.6.2-upload-interface",
+          "kind": "interface",
+          "name": "XMLHttpRequestUpload",
+          "summary": "要求本文の送信側イベントを通知するインターフェースです。",
+          "aliases": [],
+          "constraints": [
+            "xhr.uploadから取得します。直接newして送信するものではありません。"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "LAB-27"
+          ],
           "scopeDetailIds": [
             "2.6.2-options",
             "2.6.2-events"
           ],
           "sourceIds": [
+            "official-v25",
             "xhr-spec"
           ]
         },
         {
-          "type": "table",
-          "headers": [
-            "ハンドラ",
-            "意味"
+          "id": "REF-2.6.2-event-loadstart",
+          "kind": "event",
+          "name": "XMLHttpRequestEventTarget.loadstart",
+          "summary": "転送の開始を通知します。",
+          "aliases": [
+            "onloadstart"
           ],
-          "rows": [
-            [
-              "onloadstart",
-              "開始"
-            ],
-            [
-              "onprogress",
-              "進捗"
-            ],
-            [
-              "onload",
-              "通信として受信完了。HTTP成功とは別"
-            ],
-            [
-              "onerror",
-              "ネットワーク失敗等"
-            ],
-            [
-              "onabort",
-              "中断"
-            ],
-            [
-              "ontimeout",
-              "制限時間超過"
-            ],
-            [
-              "onloadend",
-              "成功・失敗・中断等の終了"
-            ]
+          "constraints": [],
+          "relatedIds": [
+            "DAY-27",
+            "LAB-27"
           ],
           "scopeDetailIds": [
             "2.6.2-events"
           ],
           "sourceIds": [
+            "official-v25",
             "xhr-spec"
-          ]
+          ],
+          "syntax": "xhr.addEventListener('loadstart', handler)",
+          "syntaxLanguage": "javascript",
+          "event": {
+            "type": "ProgressEvent",
+            "target": "XMLHttpRequest | XMLHttpRequestUpload",
+            "description": "転送の開始を通知します。"
+          },
+          "example": {
+            "language": "javascript",
+            "code": "xhr.onloadstart=e=>console.log(e.type);",
+            "context": "LAB-27またはテスト用ローカルHTTPオリジンのブラウザclassic script。外部サイトや本番学習サイトでは実行しません。 xhrはnew XMLHttpRequest()で作成し、open('GET','/api/json')済み、send前です。 通信条件により発火します。",
+            "labId": "LAB-27"
+          }
         },
         {
-          "type": "paragraph",
-          "text": "timeoutはミリ秒単位で0は既定の無制限です。非同期要求に制限時間を設定し、タイムアウト時はontimeoutを扱います。abortで中断した後にサーバー側の処理が戻るわけではありません。中断時はDONEを経由し、abortから戻る時点ではUNSENTになる場合があります。",
+          "id": "REF-2.6.2-event-progress",
+          "kind": "event",
+          "name": "XMLHttpRequestEventTarget.progress",
+          "summary": "転送の進捗を通知します。",
+          "aliases": [
+            "onprogress"
+          ],
+          "constraints": [
+            "回数や間隔は環境に依存します。"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "LAB-27"
+          ],
           "scopeDetailIds": [
-            "2.6.2-request",
-            "2.6.2-options",
             "2.6.2-events"
           ],
           "sourceIds": [
+            "official-v25",
             "xhr-spec"
-          ]
+          ],
+          "syntax": "xhr.addEventListener('progress', handler)",
+          "syntaxLanguage": "javascript",
+          "event": {
+            "type": "ProgressEvent",
+            "target": "XMLHttpRequest | XMLHttpRequestUpload",
+            "description": "転送の進捗を通知します。"
+          },
+          "example": {
+            "language": "javascript",
+            "code": "xhr.onprogress=e=>console.log(e.type);",
+            "context": "LAB-27またはテスト用ローカルHTTPオリジンのブラウザclassic script。外部サイトや本番学習サイトでは実行しません。 xhrはnew XMLHttpRequest()で作成し、open('GET','/api/json')済み、send前です。 通信条件により発火します。",
+            "labId": "LAB-27"
+          }
         },
         {
-          "type": "code",
-          "language": "js",
-          "code": "(async () => {\n  const xhr = new XMLHttpRequest();\n  xhr.open('GET', '/api/sse');\n  xhr.timeout = 2000;\n  const events = [];\n  xhr.onloadstart = () => events.push('loadstart');\n  xhr.onabort = () => events.push('abort');\n  xhr.onload = () => events.push('load');\n  xhr.ontimeout = () => events.push('timeout');\n  xhr.onloadend = () => events.push('loadend');\n  xhr.send();\n  xhr.abort();\n  console.log(events.join(','));\n  console.log(xhr.readyState, xhr.status);\n})();",
-          "context": "npm run fixtures で起動した http://127.0.0.1:4180/ のページで、ブラウザのclassic scriptとして独立に実行します。外部通信は行いません。非同期処理の完了を待ちます。公開サイトの隔離エディターでは通信できません。",
-          "labId": "LAB-27",
+          "id": "REF-2.6.2-event-load",
+          "kind": "event",
+          "name": "XMLHttpRequestEventTarget.load",
+          "summary": "転送が成功して終了したことを通知します。",
+          "aliases": [
+            "onload"
+          ],
+          "constraints": [
+            "XHR本体のloadはHTTPステータスが2xxであることを保証しません。"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "LAB-27"
+          ],
           "scopeDetailIds": [
-            "2.6.2-request",
-            "2.6.2-options",
+            "2.6.2-events"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "xhr-spec"
+          ],
+          "syntax": "xhr.addEventListener('load', handler)",
+          "syntaxLanguage": "javascript",
+          "event": {
+            "type": "ProgressEvent",
+            "target": "XMLHttpRequest | XMLHttpRequestUpload",
+            "description": "転送が成功して終了したことを通知します。"
+          },
+          "example": {
+            "language": "javascript",
+            "code": "xhr.onload=e=>console.log(e.type);",
+            "context": "LAB-27またはテスト用ローカルHTTPオリジンのブラウザclassic script。外部サイトや本番学習サイトでは実行しません。 xhrはnew XMLHttpRequest()で作成し、open('GET','/api/json')済み、send前です。 通信条件により発火します。",
+            "labId": "LAB-27"
+          }
+        },
+        {
+          "id": "REF-2.6.2-event-error",
+          "kind": "event",
+          "name": "XMLHttpRequestEventTarget.error",
+          "summary": "ネットワーク失敗などを通知します。",
+          "aliases": [
+            "onerror"
+          ],
+          "constraints": [
+            "HTTP 404など受信できた応答とは異なります。"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "LAB-27"
+          ],
+          "scopeDetailIds": [
+            "2.6.2-events"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "xhr-spec"
+          ],
+          "syntax": "xhr.addEventListener('error', handler)",
+          "syntaxLanguage": "javascript",
+          "event": {
+            "type": "ProgressEvent",
+            "target": "XMLHttpRequest | XMLHttpRequestUpload",
+            "description": "ネットワーク失敗などを通知します。"
+          },
+          "example": {
+            "language": "javascript",
+            "code": "xhr.onerror=e=>console.log(e.type);",
+            "context": "LAB-27またはテスト用ローカルHTTPオリジンのブラウザclassic script。外部サイトや本番学習サイトでは実行しません。 xhrはnew XMLHttpRequest()で作成し、open('GET','/api/json')済み、send前です。 通信条件により発火します。",
+            "labId": "LAB-27"
+          }
+        },
+        {
+          "id": "REF-2.6.2-event-abort",
+          "kind": "event",
+          "name": "XMLHttpRequestEventTarget.abort",
+          "summary": "通信の中断を通知します。",
+          "aliases": [
+            "onabort"
+          ],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-27",
+            "LAB-27"
+          ],
+          "scopeDetailIds": [
+            "2.6.2-events"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "xhr-spec"
+          ],
+          "syntax": "xhr.addEventListener('abort', handler)",
+          "syntaxLanguage": "javascript",
+          "event": {
+            "type": "ProgressEvent",
+            "target": "XMLHttpRequest | XMLHttpRequestUpload",
+            "description": "通信の中断を通知します。"
+          },
+          "example": {
+            "language": "javascript",
+            "code": "xhr.onabort=e=>console.log(e.type);",
+            "context": "LAB-27またはテスト用ローカルHTTPオリジンのブラウザclassic script。外部サイトや本番学習サイトでは実行しません。 xhrはnew XMLHttpRequest()で作成し、open('GET','/api/json')済み、send前です。 通信条件により発火します。",
+            "labId": "LAB-27"
+          }
+        },
+        {
+          "id": "REF-2.6.2-event-timeout",
+          "kind": "event",
+          "name": "XMLHttpRequestEventTarget.timeout",
+          "summary": "時間制限超過を通知します。",
+          "aliases": [
+            "ontimeout"
+          ],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-27",
+            "LAB-27"
+          ],
+          "scopeDetailIds": [
+            "2.6.2-events"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "xhr-spec"
+          ],
+          "syntax": "xhr.addEventListener('timeout', handler)",
+          "syntaxLanguage": "javascript",
+          "event": {
+            "type": "ProgressEvent",
+            "target": "XMLHttpRequest | XMLHttpRequestUpload",
+            "description": "時間制限超過を通知します。"
+          },
+          "example": {
+            "language": "javascript",
+            "code": "xhr.ontimeout=e=>console.log(e.type);",
+            "context": "LAB-27またはテスト用ローカルHTTPオリジンのブラウザclassic script。外部サイトや本番学習サイトでは実行しません。 xhrはnew XMLHttpRequest()で作成し、open('GET','/api/json')済み、send前です。 通信条件により発火します。",
+            "labId": "LAB-27"
+          }
+        },
+        {
+          "id": "REF-2.6.2-event-loadend",
+          "kind": "event",
+          "name": "XMLHttpRequestEventTarget.loadend",
+          "summary": "転送が終了したことを通知します。",
+          "aliases": [
+            "onloadend"
+          ],
+          "constraints": [
+            "load、error、abort、timeout等の終了後の後片付けに使用できます。"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "LAB-27"
+          ],
+          "scopeDetailIds": [
+            "2.6.2-events"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "xhr-spec"
+          ],
+          "syntax": "xhr.addEventListener('loadend', handler)",
+          "syntaxLanguage": "javascript",
+          "event": {
+            "type": "ProgressEvent",
+            "target": "XMLHttpRequest | XMLHttpRequestUpload",
+            "description": "転送が終了したことを通知します。"
+          },
+          "example": {
+            "language": "javascript",
+            "code": "xhr.onloadend=e=>console.log(e.type);",
+            "context": "LAB-27またはテスト用ローカルHTTPオリジンのブラウザclassic script。外部サイトや本番学習サイトでは実行しません。 xhrはnew XMLHttpRequest()で作成し、open('GET','/api/json')済み、send前です。 通信条件により発火します。",
+            "labId": "LAB-27"
+          }
+        },
+        {
+          "id": "REF-2.6.2-progress-event",
+          "kind": "interface",
+          "name": "ProgressEvent",
+          "summary": "転送量を表すイベントです。",
+          "aliases": [],
+          "constraints": [
+            "loadedは処理済み量、totalは全体量、lengthComputableは全体量を計算可能かどうかを表します。"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "LAB-27"
+          ],
+          "scopeDetailIds": [
             "2.6.2-events",
-            "2.6.2-state"
+            "2.6.2-options"
           ],
           "sourceIds": [
+            "official-v25",
             "xhr-spec"
           ]
         },
         {
-          "type": "paragraph",
-          "text": "送信直後に中断する例はloadstart,abort,loadend、0 0となります。ネットワーク条件によって進捗回数や時間は変動するため固定の回数を前提にしません。",
+          "id": "REF-2.6.2-progress-loaded",
+          "kind": "property",
+          "name": "ProgressEvent.loaded",
+          "summary": "処理済み量を取得します。",
+          "aliases": [],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-27",
+            "LAB-27"
+          ],
           "scopeDetailIds": [
-            "2.6.2-state",
-            "2.6.2-options",
-            "2.6.2-events"
+            "2.6.2-options"
           ],
           "sourceIds": [
+            "official-v25",
             "xhr-spec"
-          ]
+          ],
+          "syntax": "event.loaded",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "double",
+            "description": "処理済みの量。XHRではバイト量。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "xhr.onprogress=e=>console.log(e.loaded);",
+            "context": "LAB-27またはテスト用ローカルHTTPオリジンのブラウザclassic script。外部サイトや本番学習サイトでは実行しません。 xhrはnew XMLHttpRequest()で作成し、open('GET','/api/json')済み、send前です。",
+            "labId": "LAB-27"
+          }
+        },
+        {
+          "id": "REF-2.6.2-progress-total",
+          "kind": "property",
+          "name": "ProgressEvent.total",
+          "summary": "全体量を取得します。",
+          "aliases": [],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-27",
+            "LAB-27"
+          ],
+          "scopeDetailIds": [
+            "2.6.2-options"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "xhr-spec"
+          ],
+          "syntax": "event.total",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "double",
+            "description": "全体量。未知の場合は0など。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "xhr.onprogress=e=>console.log(e.total);",
+            "context": "LAB-27またはテスト用ローカルHTTPオリジンのブラウザclassic script。外部サイトや本番学習サイトでは実行しません。 xhrはnew XMLHttpRequest()で作成し、open('GET','/api/json')済み、send前です。",
+            "labId": "LAB-27"
+          }
+        },
+        {
+          "id": "REF-2.6.2-progress-computable",
+          "kind": "property",
+          "name": "ProgressEvent.lengthComputable",
+          "summary": "全体量が計算可能かを取得します。",
+          "aliases": [],
+          "constraints": [
+            "割合はlengthComputableがtrueかつtotalが正の場合のみ計算します。"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "LAB-27"
+          ],
+          "scopeDetailIds": [
+            "2.6.2-options"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "xhr-spec"
+          ],
+          "syntax": "event.lengthComputable",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "boolean",
+            "description": "全体量が判明している場合true。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "xhr.onprogress=e=>{if(e.lengthComputable&&e.total>0)console.log(e.loaded/e.total);};",
+            "context": "LAB-27またはテスト用ローカルHTTPオリジンのブラウザclassic script。外部サイトや本番学習サイトでは実行しません。 xhrはnew XMLHttpRequest()で作成し、open('GET','/api/json')済み、send前です。",
+            "labId": "LAB-27"
+          }
         }
       ]
     },
     {
       "id": "REF-2.6.2-s5",
       "title": "別オリジン通信と資格情報",
-      "blocks": [
+      "items": [
         {
-          "type": "paragraph",
-          "text": "オリジンは原則スキーム・ホスト・ポートの組です。別オリジンの応答をJavaScriptで読むにはCORS（Cross-Origin Resource Sharing）の許可条件を満たす必要があります。withCredentials=trueは別オリジンの要求で資格情報を含める指定ですが、Cookie方針とサーバー側の許可が必要です。資格情報付きの応答ではAccess-Control-Allow-Originに*は使えません。",
+          "id": "REF-2.6.2-with-credentials",
+          "kind": "property",
+          "name": "XMLHttpRequest.withCredentials",
+          "summary": "別オリジン要求に資格情報を含めるかを設定します。",
+          "aliases": [],
+          "constraints": [
+            "UNSENTまたはsend前のOPENED以外での設定はInvalidStateError。",
+            "同一オリジンには影響しません。別オリジンのCookie方針とサーバーの許可が別途必要です。"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "LAB-27"
+          ],
           "scopeDetailIds": [
-            "2.6.2-request",
             "2.6.2-options"
           ],
           "sourceIds": [
-            "xhr-spec",
-            "fetch-spec"
-          ]
+            "official-v25",
+            "xhr-spec"
+          ],
+          "syntax": "xhr.withCredentials = value",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "boolean",
+            "description": "既定false。trueで資格情報を含めるモード。",
+            "readOnly": false
+          },
+          "example": {
+            "language": "javascript",
+            "code": "xhr.withCredentials=true;console.log(xhr.withCredentials);",
+            "context": "LAB-27またはテスト用ローカルHTTPオリジンのブラウザclassic script。外部サイトや本番学習サイトでは実行しません。 xhrはnew XMLHttpRequest()で作成し、open('GET','/api/json')済み、send前です。",
+            "labId": "LAB-27"
+          }
         },
         {
-          "type": "paragraph",
-          "text": "独自ヘッダーやuploadのイベントリスナー登録により、ブラウザが事前確認（プリフライト）を行う場合があります。CORSは応答の読み取り制約であり、サーバーの認可やCSRF対策の代替ではありません。",
+          "id": "REF-2.6.2-cors",
+          "kind": "rule",
+          "name": "CORS（Cross-Origin Resource Sharing）",
+          "summary": "別オリジンの応答をJavaScriptで読めるかを制御します。",
+          "aliases": [],
+          "constraints": [
+            "オリジンは原則スキーム・ホスト・ポートの組です。資格情報付きではAccess-Control-Allow-Originに*を使用できず、明示オリジンとAccess-Control-Allow-Credentialsが必要です。",
+            "CORS拒否でもサーバーが要求を受け取った可能性があります。認可やCSRF対策の代用ではありません。"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "LAB-27"
+          ],
           "scopeDetailIds": [
             "2.6.2-request",
-            "2.6.2-options"
-          ],
-          "sourceIds": [
-            "xhr-spec",
-            "fetch-spec"
-          ]
-        },
-        {
-          "type": "code",
-          "language": "js",
-          "code": "(async () => {\n  const peer = document.querySelector('meta[name=\"peer\"]').content;\n  for (const path of ['/api/cors/allow', '/api/cors/deny']) {\n    const xhr = new XMLHttpRequest();\n    xhr.open('GET', peer + path);\n    const done = new Promise(resolve => {\n      xhr.onload = () => resolve('load');\n      xhr.onerror = () => resolve('error');\n    });\n    xhr.send();\n    console.log(await done, xhr.status, xhr.getResponseHeader('X-Fixture'));\n  }\n})();",
-          "context": "npm run fixtures で起動した http://127.0.0.1:4180/ のページで、ブラウザのclassic scriptとして独立に実行します。外部通信は行いません。非同期処理の完了を待ちます。公開サイトの隔離エディターでは通信できません。",
-          "labId": "LAB-27",
-          "scopeDetailIds": [
             "2.6.2-options",
-            "2.6.2-response",
-            "2.6.2-events"
+            "2.6.2-response"
           ],
           "sourceIds": [
+            "official-v25",
             "xhr-spec",
             "fetch-spec"
           ]
         },
         {
-          "type": "paragraph",
-          "text": "許可側はload 200 fixed、拒否側はerror 0 nullとなります。CORS拒否はHTTP 404のloadとは異なります。サーバー側が要求を受け取った可能性は残ります。",
+          "id": "REF-2.6.2-preflight",
+          "kind": "rule",
+          "name": "CORSプリフライト",
+          "summary": "条件によりブラウザは本要求に先立つOPTIONSを行います。",
+          "aliases": [],
+          "constraints": [
+            "非セーフリストの独自ヘッダーや、非同期・本文付き要求でのuploadリスナー等はプリフライトの原因になります。"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "LAB-27"
+          ],
           "scopeDetailIds": [
-            "2.6.2-state",
-            "2.6.2-response",
-            "2.6.2-events"
+            "2.6.2-request",
+            "2.6.2-options"
           ],
           "sourceIds": [
+            "official-v25",
+            "xhr-spec",
+            "fetch-spec"
+          ]
+        },
+        {
+          "id": "REF-2.6.2-cors-headers",
+          "kind": "rule",
+          "name": "CORSの応答ヘッダー公開",
+          "summary": "別オリジンではCORSセーフリストの応答ヘッダーやサーバーが公開したヘッダーを読み取れます。",
+          "aliases": [],
+          "constraints": [
+            "Access-Control-Expose-Headersで追加公開できます。ただし禁止応答ヘッダーは読み取れません。"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "LAB-27"
+          ],
+          "scopeDetailIds": [
+            "2.6.2-response"
+          ],
+          "sourceIds": [
+            "official-v25",
             "xhr-spec",
             "fetch-spec"
           ]
@@ -489,80 +1421,105 @@
     {
       "id": "REF-2.6.2-s6",
       "title": "HTTP cacheとFetchの補足",
-      "blocks": [
+      "items": [
         {
-          "type": "table",
-          "headers": [
-            "指定",
-            "意味"
+          "id": "REF-2.6.2-http-cache",
+          "kind": "concept",
+          "name": "HTTP cache",
+          "summary": "HTTP応答の再利用を行うキャッシュです。",
+          "aliases": [],
+          "constraints": [
+            "応答のCache-Control等で保存・再利用を制御します。XHRのresponseTypeとは無関係です。"
           ],
-          "rows": [
-            [
-              "Cache-Control: no-store",
-              "対象応答の保存を禁止する指示"
-            ],
-            [
-              "Cache-Control: no-cache",
-              "保存を禁止せず、再利用前の検証を要求"
-            ],
-            [
-              "URLへ異なるクエリを追加",
-              "別URLとしてキャッシュ再利用を避ける場合があるが保存禁止ではない"
-            ]
+          "relatedIds": [
+            "DAY-27",
+            "LAB-27"
           ],
           "scopeDetailIds": [
             "2.6.2-cache"
           ],
           "sourceIds": [
-            "http-cache"
-          ]
-        },
-        {
-          "type": "paragraph",
-          "text": "HTTP cacheを制御する場合はサーバーの応答ヘッダーを適切に設計します。XHRでCache-Control要求ヘッダーを追加する場合はCORSプリフライトにも注意してください。",
-          "scopeDetailIds": [
-            "2.6.2-request",
-            "2.6.2-cache"
-          ],
-          "sourceIds": [
+            "official-v25",
             "http-cache",
             "fetch-spec"
           ]
         },
         {
-          "type": "code",
-          "language": "js",
-          "code": "(async () => {\n  const response = await fetch('/api/status/404', {cache: 'no-store'});\n  console.log(response.status, response.ok);\n  console.log((await response.json()).message);\n})();",
-          "context": "npm run fixtures で起動した http://127.0.0.1:4180/ のページで、ブラウザのclassic scriptとして独立に実行します。外部通信は行いません。非同期処理の完了を待ちます。公開サイトの隔離エディターでは通信できません。",
-          "labId": "LAB-27",
+          "id": "REF-2.6.2-cache-control",
+          "kind": "rule",
+          "name": "Cache-Control",
+          "summary": "HTTPの要求・応答キャッシュ指示です。",
+          "aliases": [],
+          "constraints": [
+            "応答のno-storeは保存禁止、no-cacheは保存を許すが再利用前の検証を要求します。",
+            "要求側のCache-Control指定は別オリジンのプリフライトを招く場合があります。"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "LAB-27"
+          ],
           "scopeDetailIds": [
-            "2.6.2-state",
             "2.6.2-cache"
           ],
           "sourceIds": [
-            "fetch-spec",
+            "official-v25",
+            "http-cache",
+            "fetch-spec"
+          ]
+        },
+        {
+          "id": "REF-2.6.2-cache-busting",
+          "kind": "rule",
+          "name": "URL変更によるキャッシュ回避",
+          "summary": "異なるクエリ付きURLは通常別のキャッシュキーになります。",
+          "aliases": [],
+          "constraints": [
+            "保存を禁止する指示ではなく、URLの意味が変わる場合があります。"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "LAB-27"
+          ],
+          "scopeDetailIds": [
+            "2.6.2-cache"
+          ],
+          "sourceIds": [
+            "official-v25",
             "http-cache"
           ]
         },
         {
-          "type": "paragraph",
-          "text": "Fetchは補足です。404の応答を受信した場合も通常Promiseは拒否されず、statusやokを確認します。例の出力は404 false、fixture errorです。通信失敗では拒否され、中断はAbortControllerを使います。試験の中心はXHRの状態・イベント・応答処理です。",
+          "id": "REF-2.6.2-fetch-comparison",
+          "kind": "rule",
+          "name": "Fetchとの比較（補足）",
+          "summary": "fetch()のPromiseは通常HTTP 404でもfulfilledになり、ネットワーク失敗でrejectします。",
+          "aliases": [],
+          "constraints": [
+            "response.okやstatusを確認します。中断にはAbortControllerを使います。cache:'no-store'はHTTPキャッシュを使わない指定です。"
+          ],
+          "relatedIds": [
+            "DAY-27",
+            "LAB-27"
+          ],
           "scopeDetailIds": [
-            "2.6.2-state",
-            "2.6.2-events",
-            "2.6.2-cache"
+            "2.6.2-cache",
+            "2.6.2-state"
           ],
           "sourceIds": [
+            "official-v25",
             "fetch-spec",
-            "official-v25"
-          ]
-        },
-        {
-          "type": "labLink",
-          "labId": "LAB-27",
-          "text": "HTTP応答・状態・中断・CORSをローカル通信実験で確認する"
+            "http-cache"
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "(async()=>{const response=await fetch('/api/status/404',{cache:'no-store'});console.log(response.status,response.ok);})();",
+            "context": "LAB-27またはテスト用ローカルHTTPオリジンのブラウザclassic script。外部サイトや本番学習サイトでは実行しません。",
+            "labId": "LAB-27"
+          }
         }
       ]
     }
-  ]
+  ],
+  "referenceVersion": 2,
+  "summary": "XMLHttpRequestの要求、状態、応答形式、イベント、CORSとHTTPキャッシュの契約を個別に確認する技術辞書です。HTTPステータスと通信の終了理由を区別します。"
 }
