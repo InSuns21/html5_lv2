@@ -1,0 +1,889 @@
+{
+  "id": "CHEAT-2.2.5",
+  "kind": "cheatsheet",
+  "title": "History API・Location",
+  "status": "verified",
+  "scope": [
+    "2.2.5"
+  ],
+  "prerequisites": [
+    "DAY-17",
+    "REF-2.2.5"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "html",
+      "title": "WHATWG HTML — Navigation and session history",
+      "url": "https://html.spec.whatwg.org/multipage/nav-history-apis.html",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "url",
+      "title": "WHATWG URL Standard",
+      "url": "https://url.spec.whatwg.org/",
+      "checked": "2026-12-19"
+    }
+  ],
+  "sections": [
+    {
+      "id": "CHEAT-2.2.5-s1",
+      "title": "履歴の移動と件数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "History は現在の閲覧環境のセッション履歴を操作します。訪問URL全体を自由に列挙するAPIではありません。次の操作はブラウザで実際に履歴が存在することを前提に考えます。",
+          "scopeDetailIds": [
+            "2.2.5-history"
+          ],
+          "sourceIds": [
+            "html"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.5-h01",
+          "prompt": "window.history のインターフェースは［　］です。",
+          "answer": "History",
+          "reason": "現在のWindowのセッション履歴を操作します。",
+          "scopeDetailIds": [
+            "2.2.5-history"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html"
+          ],
+          "relatedIds": [
+            "DAY-17",
+            "REF-2.2.5"
+          ],
+          "labId": "LAB-17"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.5-h02",
+          "prompt": "履歴項目数を調べるプロパティは history.［　］ です。",
+          "answer": "length",
+          "reason": "現在の項目も含みます。直前のURLを返すわけではありません。",
+          "scopeDetailIds": [
+            "2.2.5-history"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html"
+          ],
+          "relatedIds": [
+            "DAY-17",
+            "REF-2.2.5"
+          ],
+          "labId": "LAB-17"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.5-h03",
+          "prompt": "1つ前へ移動するメソッドは history.［　］ です。",
+          "answer": "back()",
+          "reason": "history.go(-1) に相当します。",
+          "scopeDetailIds": [
+            "2.2.5-history"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html"
+          ],
+          "relatedIds": [
+            "DAY-17",
+            "REF-2.2.5"
+          ],
+          "labId": "LAB-17"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.5-h04",
+          "prompt": "1つ後へ移動するメソッドは history.［　］ です。",
+          "answer": "forward()",
+          "reason": "history.go(1) に相当します。",
+          "scopeDetailIds": [
+            "2.2.5-history"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html"
+          ],
+          "relatedIds": [
+            "DAY-17",
+            "REF-2.2.5"
+          ],
+          "labId": "LAB-17"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.5-h05",
+          "prompt": "相対位置を数値で指定するメソッドは history.［　］ です。",
+          "answer": "go()",
+          "reason": "負数で後退、正数で前進します。",
+          "scopeDetailIds": [
+            "2.2.5-history"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html"
+          ],
+          "relatedIds": [
+            "DAY-17",
+            "REF-2.2.5"
+          ],
+          "labId": "LAB-17"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.5-h06",
+          "prompt": "2つ前へ移動する呼び出しは history.go(［　］) です。",
+          "answer": "-2",
+          "reason": "現在の履歴項目に対する相対位置です。",
+          "scopeDetailIds": [
+            "2.2.5-history"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html"
+          ],
+          "relatedIds": [
+            "DAY-17",
+            "REF-2.2.5"
+          ],
+          "labId": "LAB-17"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.5-h07",
+          "prompt": "history.go(0) は現在の文書を［　］します。",
+          "answer": "再読み込み",
+          "reason": "現在の項目の再読み込みです。",
+          "scopeDetailIds": [
+            "2.2.5-history"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html"
+          ],
+          "relatedIds": [
+            "DAY-17",
+            "REF-2.2.5"
+          ],
+          "labId": "LAB-17"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.5-h08",
+          "prompt": "範囲外の履歴へ移動しようとすると通常は［　］。",
+          "answer": "移動しない",
+          "reason": "存在しない履歴項目を新設する操作ではありません。",
+          "scopeDetailIds": [
+            "2.2.5-history"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html"
+          ],
+          "relatedIds": [
+            "DAY-17",
+            "REF-2.2.5"
+          ],
+          "labId": "LAB-17"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.2.5-s2",
+      "title": "同一文書のURLと状態を更新する",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "専用の実験ページで、履歴の基準項目を #zero に設定してから #one を追加し、#two に置換します。追加・置換・履歴移動の違いを確認します。",
+          "scopeDetailIds": [
+            "2.2.5-state"
+          ],
+          "sourceIds": [
+            "html"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.5-h09",
+          "prompt": "現在の文書を再読み込みせずに新しい履歴項目を追加するメソッドは history.［　］ です。",
+          "answer": "pushState()",
+          "reason": "状態とURLを履歴に追加します。",
+          "scopeDetailIds": [
+            "2.2.5-state"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html"
+          ],
+          "relatedIds": [
+            "DAY-17",
+            "REF-2.2.5"
+          ],
+          "labId": "LAB-17"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.5-h10",
+          "prompt": "現在の履歴項目を更新するメソッドは history.［　］ です。",
+          "answer": "replaceState()",
+          "reason": "新規項目は追加されません。",
+          "scopeDetailIds": [
+            "2.2.5-state"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html"
+          ],
+          "relatedIds": [
+            "DAY-17",
+            "REF-2.2.5"
+          ],
+          "labId": "LAB-17"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.5-h11",
+          "prompt": "history.pushState({step:1}, '', '#one') の第1引数は［　］です。",
+          "answer": "状態オブジェクト",
+          "reason": "構造化シリアライズ可能な値を渡します。",
+          "scopeDetailIds": [
+            "2.2.5-state"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html"
+          ],
+          "relatedIds": [
+            "DAY-17",
+            "REF-2.2.5"
+          ],
+          "labId": "LAB-17"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.5-h12",
+          "prompt": "現在の履歴項目に保存された状態を読むプロパティは history.［　］ です。",
+          "answer": "state",
+          "reason": "履歴項目に対応する状態を取得します。",
+          "scopeDetailIds": [
+            "2.2.5-state"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html"
+          ],
+          "relatedIds": [
+            "DAY-17",
+            "REF-2.2.5"
+          ],
+          "labId": "LAB-17"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.5-h13",
+          "prompt": "const before = history.length; の後、末尾の履歴で pushState() を1回実行すると history.length - before は［　］です。",
+          "answer": "1",
+          "reason": "前方履歴がない状態では項目が1つ増えます。",
+          "scopeDetailIds": [
+            "2.2.5-state"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html"
+          ],
+          "relatedIds": [
+            "DAY-17",
+            "REF-2.2.5"
+          ],
+          "labId": "LAB-17"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.5-h14",
+          "prompt": "その直後 replaceState({step:2}, '', '#two') を実行した場合、history.length - before は［　］です。",
+          "answer": "1",
+          "reason": "置換は項目を増やしません。",
+          "scopeDetailIds": [
+            "2.2.5-state"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html"
+          ],
+          "relatedIds": [
+            "DAY-17",
+            "REF-2.2.5"
+          ],
+          "labId": "LAB-17"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.5-h15",
+          "prompt": "上の置換後 history.state.step は［　］です。",
+          "answer": "2",
+          "reason": "現在項目の状態が更新されます。",
+          "scopeDetailIds": [
+            "2.2.5-state"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html"
+          ],
+          "relatedIds": [
+            "DAY-17",
+            "REF-2.2.5"
+          ],
+          "labId": "LAB-17"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.5-h16",
+          "prompt": "pushState() に渡した元のオブジェクトを後で変更しても保存された状態は自動では［　］。",
+          "answer": "変わらない",
+          "reason": "状態はシリアライズして保存されます。",
+          "scopeDetailIds": [
+            "2.2.5-state"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html"
+          ],
+          "relatedIds": [
+            "DAY-17",
+            "REF-2.2.5"
+          ],
+          "labId": "LAB-17"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.5-h17",
+          "prompt": "履歴移動で状態を受け取るイベント名は［　］です。",
+          "answer": "popstate",
+          "reason": "イベントの state から移動先の保存状態を取得します。",
+          "scopeDetailIds": [
+            "2.2.5-state"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html"
+          ],
+          "relatedIds": [
+            "DAY-17",
+            "REF-2.2.5"
+          ],
+          "labId": "LAB-17"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.5-h18",
+          "prompt": "pushState() 自体を呼んだ直後、popstate は通常［　］。",
+          "answer": "発火しない",
+          "reason": "履歴移動とは区別します。",
+          "scopeDetailIds": [
+            "2.2.5-state"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html"
+          ],
+          "relatedIds": [
+            "DAY-17",
+            "REF-2.2.5"
+          ],
+          "labId": "LAB-17"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.5-h19",
+          "prompt": "#zero(step:0) → #one(step:1) → #two(step:2) を追加し、#two から back() すると移動先の e.state.step は［　］です。",
+          "answer": "1",
+          "reason": "履歴移動は非同期なので popstate を待ちます。",
+          "scopeDetailIds": [
+            "2.2.5-state"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html"
+          ],
+          "relatedIds": [
+            "DAY-17",
+            "REF-2.2.5"
+          ],
+          "labId": "LAB-17"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.5-h20",
+          "prompt": "その後 go(-1) すると e.state.step は［　］です。",
+          "answer": "0",
+          "reason": "#zero に戻ります。",
+          "scopeDetailIds": [
+            "2.2.5-state"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html"
+          ],
+          "relatedIds": [
+            "DAY-17",
+            "REF-2.2.5"
+          ],
+          "labId": "LAB-17"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.5-h21",
+          "prompt": "さらに forward() すると e.state.step は［　］です。",
+          "answer": "1",
+          "reason": "#one に進みます。",
+          "scopeDetailIds": [
+            "2.2.5-state"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html"
+          ],
+          "relatedIds": [
+            "DAY-17",
+            "REF-2.2.5"
+          ],
+          "labId": "LAB-17"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.5-h22",
+          "prompt": "pushState() に異なるオリジンのURLを指定すると通常は［　］が発生します。",
+          "answer": "SecurityError",
+          "reason": "現在のURLから許可された書き換え範囲に制限されます。",
+          "scopeDetailIds": [
+            "2.2.5-state"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html"
+          ],
+          "relatedIds": [
+            "DAY-17",
+            "REF-2.2.5"
+          ],
+          "labId": "LAB-17"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.5-h23",
+          "prompt": "pushState() に関数を状態として渡すと［　］が発生します。",
+          "answer": "DataCloneError",
+          "reason": "関数は構造化シリアライズできません。",
+          "scopeDetailIds": [
+            "2.2.5-state"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html"
+          ],
+          "relatedIds": [
+            "DAY-17",
+            "REF-2.2.5"
+          ],
+          "labId": "LAB-17"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.2.5-s3",
+      "title": "現在のURLを分解する",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "文書の現在URLが https://example.test:8443/items?q=7#top であると仮定します。Location の各プロパティを答え、記号が含まれるかも確認します。",
+          "scopeDetailIds": [
+            "2.2.5-location-parts"
+          ],
+          "sourceIds": [
+            "html"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.5-h24",
+          "prompt": "window.location のインターフェースは［　］です。",
+          "answer": "Location",
+          "reason": "文書に結び付いた現在URLの取得・設定を行います。",
+          "scopeDetailIds": [
+            "2.2.5-location-parts"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html",
+            "url"
+          ],
+          "relatedIds": [
+            "DAY-17",
+            "REF-2.2.5"
+          ],
+          "labId": "LAB-17"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.5-h25",
+          "prompt": "URL全体を表す location.href は［　］です。",
+          "answer": "https://example.test:8443/items?q=7#top",
+          "reason": "完全なURLです。",
+          "scopeDetailIds": [
+            "2.2.5-location-parts"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html",
+            "url"
+          ],
+          "relatedIds": [
+            "DAY-17",
+            "REF-2.2.5"
+          ],
+          "labId": "LAB-17"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.5-h26",
+          "prompt": "location.protocol は［　］です。",
+          "answer": "https:",
+          "reason": "末尾のコロンも含みます。",
+          "scopeDetailIds": [
+            "2.2.5-location-parts"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html",
+            "url"
+          ],
+          "relatedIds": [
+            "DAY-17",
+            "REF-2.2.5"
+          ],
+          "labId": "LAB-17"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.5-h27",
+          "prompt": "location.host は［　］です。",
+          "answer": "example.test:8443",
+          "reason": "非既定ポートが含まれます。",
+          "scopeDetailIds": [
+            "2.2.5-location-parts"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html",
+            "url"
+          ],
+          "relatedIds": [
+            "DAY-17",
+            "REF-2.2.5"
+          ],
+          "labId": "LAB-17"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.5-h28",
+          "prompt": "location.hostname は［　］です。",
+          "answer": "example.test",
+          "reason": "ポート番号は含みません。",
+          "scopeDetailIds": [
+            "2.2.5-location-parts"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html",
+            "url"
+          ],
+          "relatedIds": [
+            "DAY-17",
+            "REF-2.2.5"
+          ],
+          "labId": "LAB-17"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.5-h29",
+          "prompt": "location.port は［　］です。",
+          "answer": "8443",
+          "reason": "数値ではなく文字列です。",
+          "scopeDetailIds": [
+            "2.2.5-location-parts"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html",
+            "url"
+          ],
+          "relatedIds": [
+            "DAY-17",
+            "REF-2.2.5"
+          ],
+          "labId": "LAB-17"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.5-h30",
+          "prompt": "location.pathname は［　］です。",
+          "answer": "/items",
+          "reason": "クエリ・フラグメントは含みません。",
+          "scopeDetailIds": [
+            "2.2.5-location-parts"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html",
+            "url"
+          ],
+          "relatedIds": [
+            "DAY-17",
+            "REF-2.2.5"
+          ],
+          "labId": "LAB-17"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.5-h31",
+          "prompt": "location.search は［　］です。",
+          "answer": "?q=7",
+          "reason": "クエリがあると先頭に ? が付きます。",
+          "scopeDetailIds": [
+            "2.2.5-location-parts"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html",
+            "url"
+          ],
+          "relatedIds": [
+            "DAY-17",
+            "REF-2.2.5"
+          ],
+          "labId": "LAB-17"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.5-h32",
+          "prompt": "location.hash は［　］です。",
+          "answer": "#top",
+          "reason": "フラグメントがあると先頭に # が付きます。",
+          "scopeDetailIds": [
+            "2.2.5-location-parts"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html",
+            "url"
+          ],
+          "relatedIds": [
+            "DAY-17",
+            "REF-2.2.5"
+          ],
+          "labId": "LAB-17"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.5-h33",
+          "prompt": "https://example.test:443/ のような既定ポートの location.port は［　］です。",
+          "answer": "空文字列",
+          "reason": "URLの正規化で既定ポートは省略されます。",
+          "scopeDetailIds": [
+            "2.2.5-location-parts"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html",
+            "url"
+          ],
+          "relatedIds": [
+            "DAY-17",
+            "REF-2.2.5"
+          ],
+          "labId": "LAB-17"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.5-h34",
+          "prompt": "クエリもフラグメントもないURLの search と hash はともに［　］です。",
+          "answer": "空文字列",
+          "reason": "区切り記号だけを返すわけではありません。",
+          "scopeDetailIds": [
+            "2.2.5-location-parts"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html",
+            "url"
+          ],
+          "relatedIds": [
+            "DAY-17",
+            "REF-2.2.5"
+          ],
+          "labId": "LAB-17"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.2.5-s4",
+      "title": "ページ移動と履歴置換",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "教材本体ではなく独立した実験ページで操作します。Location は現在の文書のURLを表す一方、new URL() は独立したURLオブジェクトです。",
+          "scopeDetailIds": [
+            "2.2.5-location-nav"
+          ],
+          "sourceIds": [
+            "html"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.5-h35",
+          "prompt": "指定URLへ移動し、通常は履歴を追加するメソッドは location.［　］ です。",
+          "answer": "assign()",
+          "reason": "通常のナビゲーションです。",
+          "scopeDetailIds": [
+            "2.2.5-location-nav"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html"
+          ],
+          "relatedIds": [
+            "DAY-17",
+            "REF-2.2.5"
+          ],
+          "labId": "LAB-17"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.5-h36",
+          "prompt": "指定URLへ移動し、現在の履歴項目を置き換えるメソッドは location.［　］ です。",
+          "answer": "replace()",
+          "reason": "置換された項目には通常の戻る操作で戻れません。",
+          "scopeDetailIds": [
+            "2.2.5-location-nav"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html"
+          ],
+          "relatedIds": [
+            "DAY-17",
+            "REF-2.2.5"
+          ],
+          "labId": "LAB-17"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.5-h37",
+          "prompt": "現在のページを再読み込みするメソッドは location.［　］ です。",
+          "answer": "reload()",
+          "reason": "現在の文書を再取得・再読み込みする操作です。",
+          "scopeDetailIds": [
+            "2.2.5-location-nav"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html"
+          ],
+          "relatedIds": [
+            "DAY-17",
+            "REF-2.2.5"
+          ],
+          "labId": "LAB-17"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.5-h38",
+          "prompt": "location.href = '/frame' はURL文字列の保存だけでなく［　］を起こします。",
+          "answer": "ナビゲーション",
+          "reason": "文書に結び付いたLocationの設定だからです。",
+          "scopeDetailIds": [
+            "2.2.5-location-nav"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html"
+          ],
+          "relatedIds": [
+            "DAY-17",
+            "REF-2.2.5"
+          ],
+          "labId": "LAB-17"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.5-h39",
+          "prompt": "new URL(location.href).hash = '#other' は現在の文書を［　］。",
+          "answer": "移動しない",
+          "reason": "独立したURLオブジェクトの変更です。",
+          "scopeDetailIds": [
+            "2.2.5-location-nav"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html"
+          ],
+          "relatedIds": [
+            "DAY-17",
+            "REF-2.2.5"
+          ],
+          "labId": "LAB-17"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.5-h40",
+          "prompt": "通常のページA → assign(B) → replace(C) の後、戻る操作で到達するページは［　］です。",
+          "answer": "A",
+          "reason": "Bの履歴項目がCに置換されています。",
+          "scopeDetailIds": [
+            "2.2.5-location-nav"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html"
+          ],
+          "relatedIds": [
+            "DAY-17",
+            "REF-2.2.5"
+          ],
+          "labId": "LAB-17"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.5-h41",
+          "prompt": "location.hash だけの変更は必ず文書の再読み込みになる、という説明は［　］です。",
+          "answer": "誤り",
+          "reason": "同一文書内のフラグメント移動になり得ます。",
+          "scopeDetailIds": [
+            "2.2.5-location-nav"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html"
+          ],
+          "relatedIds": [
+            "DAY-17",
+            "REF-2.2.5"
+          ],
+          "labId": "LAB-17"
+        }
+      ]
+    }
+  ]
+}
