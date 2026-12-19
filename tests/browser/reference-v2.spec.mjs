@@ -1,4 +1,5 @@
 import {test,expect} from '@playwright/test';
+import {readdirSync,readFileSync} from 'node:fs';
 import {reference,corpus} from '../fixtures/reference-v2.mjs';
 import {publicData} from '../../scripts/build.mjs';
 const catalog=publicData(corpus()).catalog;
@@ -45,12 +46,17 @@ test('REF v2 search, dictionary, history, keyboard and responsive themes',async(
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
  }
 });
-test('REF v2 public subpath renders item; actual legacy REF remains readable',async({page})=>{
+test('REF v2 public subpath renders item',async({page})=>{
  await mock(page);await page.goto('http://127.0.0.1:4174/html5_lv2/#ref-2.8.1/'+method);
  await expect(page.locator('[id="'+method+'"]').getByRole('heading',{level:3})).toBeFocused();
  await expect(page.getByRole('navigation',{name:'種類別索引'})).toBeVisible();
- await page.unrouteAll();await page.goto('http://127.0.0.1:4174/html5_lv2/#ref-2.8.4');await page.reload();
- await expect(page.getByRole('heading',{level:1})).toContainText('REF-2.8.4');
+});
+const referenceDir=new URL('../../content/reference/',import.meta.url);
+const legacy=readdirSync(referenceDir).filter(name=>name.endsWith('.json')).sort().map(name=>JSON.parse(readFileSync(new URL(name,referenceDir),'utf8'))).find(doc=>doc.referenceVersion===undefined);
+test('actual legacy REF remains readable during migration',async({page})=>{
+ test.skip(!legacy,'No legacy reference documents remain');
+ await page.goto('http://127.0.0.1:4174/html5_lv2/#'+legacy.id.toLowerCase());await page.reload();
+ await expect(page.getByRole('heading',{level:1})).toContainText(legacy.id);
  await expect(page.locator('main section')).not.toHaveCount(0);
  await expect(page.getByRole('navigation',{name:'種類別索引'})).toHaveCount(0);
 });

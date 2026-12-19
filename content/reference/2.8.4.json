@@ -45,239 +45,437 @@
     {
       "id": "REF-2.8.4-s1",
       "title": "文書の可視状態を判断する",
-      "blocks": [
+      "items": [
         {
-          "type": "paragraph",
-          "text": "Page Visibility APIは、文書が利用者から見える状態かを調べる仕組みです。バックグラウンドタブやウィンドウの最小化などをブラウザが判断し、更新処理の停止・再開に利用できます。",
-          "scopeDetailIds": [
-            "2.8.4-visibility"
+          "id": "REF-2.8.4-api",
+          "kind": "concept",
+          "name": "Page Visibility API",
+          "summary": "ブラウザが判断する文書の可視状態を取得し、不要な更新や再生を停止・再開するための仕組みです。",
+          "aliases": [
+            "Page Visibility",
+            "可視性",
+            "画面表示制御"
           ],
-          "sourceIds": [
-            "official-v25",
-            "visibility"
-          ]
-        },
-        {
-          "type": "table",
-          "headers": [
-            "プロパティ・イベント",
-            "型・対象",
-            "意味"
+          "constraints": [
+            "背景タブ、最小化、モバイルのアプリ切替などが状態に影響します。状態はブラウザが決定します。"
           ],
-          "rows": [
-            [
-              "document.visibilityState",
-              "読み取り専用文字列",
-              "visible または hidden"
-            ],
-            [
-              "document.hidden",
-              "読み取り専用真偽値",
-              "visibilityState が hidden のとき true"
-            ],
-            [
-              "visibilitychange",
-              "Document に通知される Event",
-              "可視状態が変わったことを通知。変更後のプロパティを読む"
-            ]
-          ],
-          "scopeDetailIds": [
-            "2.8.4-visibility"
-          ],
-          "sourceIds": [
-            "visibility"
-          ]
-        },
-        {
-          "type": "paragraph",
-          "text": "visible は入力フォーカスがあるという意味ではなく、hidden は特定のHTML要素に hidden 属性が付いたという意味でもありません。表示状態はブラウザが決定します。プロパティへ代入してタブを切り替えるAPIではありません。",
-          "scopeDetailIds": [
-            "2.8.4-visibility"
+          "relatedIds": [
+            "DAY-32",
+            "LAB-32",
+            "REF-2.8.4-hidden",
+            "REF-2.8.4-visibilityState",
+            "REF-2.8.4-event"
           ],
           "sourceIds": [
             "visibility",
-            "mdn"
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.8.4-visibility"
           ]
+        },
+        {
+          "id": "REF-2.8.4-document",
+          "kind": "interface",
+          "name": "Document",
+          "summary": "文書を表すインターフェースです。可視性の取得と変更通知の対象になります。",
+          "aliases": [
+            "Documentオブジェクト"
+          ],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-32",
+            "LAB-32",
+            "REF-2.8.4-hidden",
+            "REF-2.8.4-visibilityState",
+            "REF-2.8.4-event"
+          ],
+          "sourceIds": [
+            "visibility",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.8.4-visibility"
+          ]
+        },
+        {
+          "id": "REF-2.8.4-hidden",
+          "kind": "property",
+          "name": "Document.hidden",
+          "summary": "文書が非表示と判定されたかを返します。",
+          "aliases": [
+            "document.hidden"
+          ],
+          "constraints": [
+            "読み取り専用です。HTMLElement.hiddenとは異なり、代入で画面を切り替えることはできません。"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "LAB-32",
+            "REF-2.8.4-visibilityState",
+            "REF-2.8.4-element-hidden"
+          ],
+          "sourceIds": [
+            "visibility",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.8.4-visibility"
+          ],
+          "syntax": "document.hidden",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "boolean",
+            "description": "visibilityState が hidden なら true、それ以外は false。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "console.log(document.hidden);",
+            "context": "Windowのclassic script。読み込み後の専用ページで実行します。",
+            "labId": "LAB-32"
+          }
+        },
+        {
+          "id": "REF-2.8.4-visibilityState",
+          "kind": "property",
+          "name": "Document.visibilityState",
+          "summary": "文書の現在の可視状態を返します。",
+          "aliases": [
+            "document.visibilityState",
+            "visibilityState"
+          ],
+          "constraints": [
+            "visible は入力フォーカスがあることを保証しません。値は環境依存で、読み取り専用です。"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "LAB-32",
+            "REF-2.8.4-hidden",
+            "REF-2.8.4-event"
+          ],
+          "sourceIds": [
+            "visibility",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.8.4-visibility"
+          ],
+          "syntax": "document.visibilityState",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "DocumentVisibilityState（文字列）",
+            "description": "visible または hidden。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "console.log(document.visibilityState);",
+            "context": "Windowのclassic script。読み込み後の専用ページで実行します。",
+            "labId": "LAB-32"
+          }
         }
       ]
     },
     {
       "id": "REF-2.8.4-s2",
       "title": "通知の契約と初期状態",
-      "blocks": [
+      "items": [
         {
-          "type": "table",
-          "headers": [
-            "操作",
-            "引数・結果",
-            "注意点"
+          "id": "REF-2.8.4-event",
+          "kind": "event",
+          "name": "Document.visibilitychange",
+          "summary": "文書の可視状態が変化したときに通知されます。",
+          "aliases": [
+            "visibilitychange",
+            "visibilitychangeイベント"
           ],
-          "rows": [
-            [
-              "document.addEventListener('visibilitychange', handler)",
-              "イベント名と関数。戻り値 undefined",
-              "初期状態の取得は別に実行します"
-            ],
-            [
-              "handler(event)",
-              "通常の Event。target は Document",
-              "新しい状態は document.visibilityState から取得します"
-            ],
-            [
-              "document.removeEventListener('visibilitychange', handler)",
-              "同じ関数と capture 条件で解除",
-              "匿名関数を新たに渡しても元の登録は解除できません"
-            ]
+          "constraints": [
+            "イベントに新しい状態そのものは含まれません。Document.visibilityStateまたはhiddenを読み直します。初期状態は別途読み取ります。状態が同一なら仕様上の更新処理は発火しません。preventDefault() では可視性を固定できません。"
           ],
-          "scopeDetailIds": [
-            "2.8.4-visibility"
+          "relatedIds": [
+            "DAY-32",
+            "LAB-32",
+            "REF-2.8.4-visibilityState",
+            "REF-2.8.4-listener-remove"
           ],
           "sourceIds": [
             "visibility",
             "mdn-event",
-            "dom"
-          ]
-        },
-        {
-          "type": "paragraph",
-          "text": "状態が変化したときに通知されるイベントで、同じ状態のままなら仕様上の状態更新処理は通知しません。イベントはバブリングしますがキャンセルできません。preventDefault() で可視性を固定することはできません。",
+            "official-v25"
+          ],
           "scopeDetailIds": [
             "2.8.4-visibility"
           ],
-          "sourceIds": [
-            "visibility",
-            "mdn-event"
-          ]
+          "syntax": "document.addEventListener('visibilitychange', handler)",
+          "syntaxLanguage": "javascript",
+          "event": {
+            "type": "Event",
+            "target": "Document",
+            "description": "ブラウザによる状態変更後に発火し、バブリングします。キャンセル不可です。"
+          },
+          "example": {
+            "language": "javascript",
+            "code": "document.addEventListener('visibilitychange', () => console.log(document.visibilityState));",
+            "context": "Windowのclassic script。読み込み後の専用ページで実行します。",
+            "labId": "LAB-32"
+          }
         },
         {
-          "type": "diagram",
-          "text": "初期状態を読む → visible / hidden\n      ↓\nvisibilitychange → 現在の状態を再取得\n      ↓\nvisible: 必要なら再開 / hidden: 停止",
-          "alt": "登録時と状態変化時の両方で、文書の状態を読み直して処理を決めます。",
-          "scopeDetailIds": [
-            "2.8.4-visibility"
+          "id": "REF-2.8.4-listener-add",
+          "kind": "method",
+          "name": "EventTarget.addEventListener()",
+          "summary": "可視状態の変更を処理する関数を登録します。",
+          "aliases": [],
+          "constraints": [
+            "登録するだけでは初期状態の処理は行われません。同じtype、listener、captureの登録は重複しません。"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "LAB-32",
+            "REF-2.8.4-event",
+            "REF-2.8.4-listener-remove"
           ],
           "sourceIds": [
+            "dom",
             "visibility"
-          ]
+          ],
+          "scopeDetailIds": [
+            "2.8.4-visibility"
+          ],
+          "syntax": "document.addEventListener(type, listener, options)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "type",
+              "type": "DOMString",
+              "required": true,
+              "description": "ここでは visibilitychange。"
+            },
+            {
+              "name": "listener",
+              "type": "EventListener | null",
+              "required": true,
+              "description": "イベントを受け取る関数またはhandleEventを持つオブジェクト。"
+            },
+            {
+              "name": "options",
+              "type": "AddEventListenerOptions | boolean",
+              "required": false,
+              "description": "capture、once、passive、signal等。",
+              "defaultValue": "{}"
+            }
+          ],
+          "returns": {
+            "type": "undefined",
+            "description": "値を返しません。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "function report() { console.log(document.hidden); }\ndocument.addEventListener('visibilitychange', report);\nreport();",
+            "context": "Windowのclassic script。読み込み後の専用ページで実行します。",
+            "labId": "LAB-32"
+          }
+        },
+        {
+          "id": "REF-2.8.4-listener-remove",
+          "kind": "method",
+          "name": "EventTarget.removeEventListener()",
+          "summary": "登録済みの可視性変更リスナーを解除します。",
+          "aliases": [],
+          "constraints": [
+            "別の匿名関数を渡しても解除できません。該当する登録がなければ何もしません。"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "LAB-32",
+            "REF-2.8.4-listener-add"
+          ],
+          "sourceIds": [
+            "dom"
+          ],
+          "scopeDetailIds": [
+            "2.8.4-visibility"
+          ],
+          "syntax": "document.removeEventListener(type, listener, options)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "type",
+              "type": "DOMString",
+              "required": true,
+              "description": "登録時と同じイベント名。"
+            },
+            {
+              "name": "listener",
+              "type": "EventListener | null",
+              "required": true,
+              "description": "登録時と同じ関数またはオブジェクト。"
+            },
+            {
+              "name": "options",
+              "type": "EventListenerOptions | boolean",
+              "required": false,
+              "description": "captureを登録時に合わせます。",
+              "defaultValue": "{}"
+            }
+          ],
+          "returns": {
+            "type": "undefined",
+            "description": "値を返しません。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "document.removeEventListener('visibilitychange', report);",
+            "context": "Windowのclassic script。reportは登録済みの同じ関数です。",
+            "labId": "LAB-32"
+          }
         }
       ]
     },
     {
       "id": "REF-2.8.4-s3",
       "title": "実APIの値と合成イベントの違い",
-      "blocks": [
+      "items": [
         {
-          "type": "code",
-          "language": "js",
-          "code": "(() => {\n  function report() {\n    console.log(document.visibilityState, document.hidden);\n  }\n  document.addEventListener('visibilitychange', report);\n  report();\n  document.dispatchEvent(new Event('visibilitychange'));\n  document.removeEventListener('visibilitychange', report);\n})();",
-          "context": "専用ローカルページの開発者ツールで実行します。合成イベントは登録した関数を呼び出すためのもので、実際の可視状態を変更する操作ではありません。",
-          "labId": "LAB-32",
-          "scopeDetailIds": [
-            "2.8.4-visibility"
+          "id": "REF-2.8.4-synthetic",
+          "kind": "concept",
+          "name": "合成visibilitychangeイベント",
+          "summary": "dispatchEvent() によりリスナーだけを動作させ、状態取得処理を検証できます。",
+          "aliases": [
+            "dispatchEvent",
+            "合成イベント"
           ],
-          "sourceIds": [
-            "visibility"
-          ]
-        },
-        {
-          "type": "paragraph",
-          "text": "安定して表示された文書では visible false が2回、非表示の文書では hidden true が2回出力されます。実際の値は環境に依存します。処理中は同期的に状態を読み、合成イベントの発火前後で状態を比較します。解除後に同じイベントを発火しても report は呼ばれません。",
-          "scopeDetailIds": [
-            "2.8.4-visibility"
+          "constraints": [
+            "合成イベントはブラウザの可視状態を変更しません。実際のタブ切替と区別します。"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "LAB-32",
+            "REF-2.8.4-event"
           ],
           "sourceIds": [
             "visibility",
             "dom"
-          ]
-        },
-        {
-          "type": "paragraph",
-          "text": "実際の状態変化を観測するには、LAB-32で更新を開始してからタブを切り替えて戻します。CIでは実API値と合成イベントでの関数実行を確認します。OS・実タブ操作による状態遷移は手動確認項目です。",
+          ],
           "scopeDetailIds": [
             "2.8.4-visibility"
           ],
-          "sourceIds": [
-            "visibility"
-          ]
-        },
-        {
-          "type": "labLink",
-          "labId": "LAB-32",
-          "text": "LAB-32：実ブラウザで計測と可視性を確認"
+          "example": {
+            "language": "javascript",
+            "code": "(() => {\n  function report() {\n    console.log(document.visibilityState, document.hidden);\n  }\n  document.addEventListener('visibilitychange', report);\n  report();\n  document.dispatchEvent(new Event('visibilitychange'));\n  document.removeEventListener('visibilitychange', report);\n})();",
+            "context": "専用ローカルページで実行します。状態が安定していれば visible false または hidden true を2回出力し、解除後は通知されません。",
+            "labId": "LAB-32"
+          }
         }
       ]
     },
     {
       "id": "REF-2.8.4-s4",
       "title": "重複登録を防ぐ更新制御",
-      "blocks": [
+      "items": [
         {
-          "type": "code",
-          "language": "js",
-          "code": "const stopUpdates = (() => {\n  let timer = null;\n  function stop() {\n    if (timer !== null) clearInterval(timer);\n    timer = null;\n  }\n  function sync() {\n    if (document.hidden) stop();\n    else if (timer === null) {\n      timer = setInterval(() => console.log('tick'), 1000);\n    }\n  }\n  document.addEventListener('visibilitychange', sync);\n  sync();\n  return () => {\n    document.removeEventListener('visibilitychange', sync);\n    stop();\n  };\n})();",
-          "context": "専用ローカルページでclassic scriptとして一度実行します。終了時には stopUpdates() を呼び出します。",
-          "labId": "LAB-32",
-          "scopeDetailIds": [
-            "2.8.4-visibility"
+          "id": "REF-2.8.4-update-control",
+          "kind": "rule",
+          "name": "可視性による更新制御",
+          "summary": "初期状態と変更通知を利用し、非表示なら更新を停止し、表示時に必要な更新だけを再開します。",
+          "aliases": [
+            "タイマー",
+            "停止・再開"
           ],
-          "sourceIds": [
-            "visibility"
-          ]
-        },
-        {
-          "type": "paragraph",
-          "text": "初期状態が visible ならタイマーを開始し、hidden なら開始しません。hidden への遷移で解除し、visible に戻ったときだけ必要なタイマーを再作成します。状態が変わらずに通知されても多重登録しません。stopUpdates() はイベント登録とタイマーの両方を解除します。",
-          "scopeDetailIds": [
-            "2.8.4-visibility"
+          "constraints": [
+            "タイマーの多重登録を防ぎ、終了時にはタイマーとリスナーの両方を解除します。hidden はページ終了を意味せず、認証や通信許可でもありません。"
           ],
-          "sourceIds": [
-            "visibility",
-            "mdn"
-          ]
-        },
-        {
-          "type": "table",
-          "headers": [
-            "混同しやすい対象",
-            "区別"
-          ],
-          "rows": [
-            [
-              "focus / blur",
-              "入力フォーカスの移動。表示中でも blur は発生します"
-            ],
-            [
-              "HTMLElement.hidden",
-              "個別要素の表示指定。文書の可視状態とは別です"
-            ],
-            [
-              "CSSでiframeを非表示",
-              "埋め込んだ要素の表示指定だけでは内部文書の可視状態変化を意味しません"
-            ],
-            [
-              "バックグラウンドのタイマー抑制",
-              "ブラウザ側の実行制御。アプリの停止・再開処理とは別です"
-            ]
-          ],
-          "scopeDetailIds": [
-            "2.8.4-visibility"
+          "relatedIds": [
+            "DAY-32",
+            "LAB-32",
+            "REF-2.8.4-hidden",
+            "REF-2.8.4-event",
+            "REF-2.8.4-throttling"
           ],
           "sourceIds": [
             "visibility",
             "mdn"
-          ]
-        },
-        {
-          "type": "paragraph",
-          "text": "タブの非表示をページ終了と同一視しないことが重要です。非表示のあと再表示される場合があるため、処理の再開を設計します。可視性は通信許可や利用者認証を表す値でもありません。",
+          ],
           "scopeDetailIds": [
             "2.8.4-visibility"
           ],
+          "example": {
+            "language": "javascript",
+            "code": "const stopUpdates = (() => {\n  let timer = null;\n  function stop() {\n    if (timer !== null) clearInterval(timer);\n    timer = null;\n  }\n  function sync() {\n    if (document.hidden) stop();\n    else if (timer === null) {\n      timer = setInterval(() => console.log('tick'), 1000);\n    }\n  }\n  document.addEventListener('visibilitychange', sync);\n  sync();\n  return () => {\n    document.removeEventListener('visibilitychange', sync);\n    stop();\n  };\n})();",
+            "context": "専用ローカルページで一度だけ実行し、終了時は stopUpdates() を呼びます。詳細な実験はLAB-32を参照します。",
+            "labId": "LAB-32"
+          }
+        },
+        {
+          "id": "REF-2.8.4-focus",
+          "kind": "concept",
+          "name": "focus / blur",
+          "summary": "入力フォーカスの変化を通知するイベントです。",
+          "aliases": [],
+          "constraints": [
+            "表示中でも blur が発生し得ます。文書の可視性の代用にはなりません。"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "LAB-32",
+            "REF-2.8.4-visibilityState"
+          ],
           "sourceIds": [
-            "visibility"
+            "mdn"
+          ],
+          "scopeDetailIds": [
+            "2.8.4-visibility"
+          ]
+        },
+        {
+          "id": "REF-2.8.4-element-hidden",
+          "kind": "concept",
+          "name": "HTMLElement.hidden",
+          "summary": "個別要素のhidden属性を反映するプロパティです。",
+          "aliases": [],
+          "constraints": [
+            "文書全体の可視状態を表すDocument.hiddenとは別です。CSSでiframeを非表示にするだけでは、その内部文書の可視状態は変化しません。"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "LAB-32",
+            "REF-2.8.4-hidden"
+          ],
+          "sourceIds": [
+            "visibility",
+            "mdn"
+          ],
+          "scopeDetailIds": [
+            "2.8.4-visibility"
+          ]
+        },
+        {
+          "id": "REF-2.8.4-throttling",
+          "kind": "concept",
+          "name": "バックグラウンドのタイマー抑制",
+          "summary": "ブラウザが非表示タブなどのタイマーや描画処理を制限する仕組みです。",
+          "aliases": [],
+          "constraints": [
+            "具体的な抑制条件は環境依存です。アプリによる停止・再開の設計を代替しません。"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "LAB-32",
+            "REF-2.8.4-update-control"
+          ],
+          "sourceIds": [
+            "mdn"
+          ],
+          "scopeDetailIds": [
+            "2.8.4-visibility"
           ]
         }
       ]
     }
-  ]
+  ],
+  "referenceVersion": 2,
+  "summary": "文書の可視状態の取得と変化通知を扱うAPIです。プロパティとイベントの契約を調べる辞書です。処理の流れ・実験はDAY-32とLAB-32を参照してください。"
 }

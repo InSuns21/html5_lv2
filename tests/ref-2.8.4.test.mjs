@@ -4,12 +4,18 @@ import vm from 'node:vm';
 import {readFileSync} from 'node:fs';
 const doc=JSON.parse(readFileSync(new URL('../content/reference/2.8.4.json',import.meta.url),'utf8'));
 const detail=JSON.parse(readFileSync(new URL('../plan/scope-detail.json',import.meta.url),'utf8'));
-const blocks=doc.sections.flatMap(s=>s.blocks);
-const [sample,timer]=blocks.filter(b=>b.type==='code').map(b=>b.code);
+const items=doc.sections.flatMap(s=>s.items);
+const by=id=>items.find(i=>i.id==='REF-2.8.4-'+id);
+const sample=by('synthetic').example.code,timer=by('update-control').example.code;
 test('REF-2.8.4 covers the official detail and links the lab',()=>{
- assert.deepEqual([...new Set(blocks.flatMap(b=>b.scopeDetailIds??[]))].sort(),detail.items.filter(d=>d.scope==='2.8.4').map(d=>d.id).sort());
- assert.ok(blocks.some(b=>b.type==='labLink'&&b.labId==='LAB-32'));
- new vm.Script(sample);new vm.Script(timer);
+ assert.equal(doc.referenceVersion,2);
+ assert.deepEqual(doc.sections.map(s=>s.id),[1,2,3,4].map(n=>'REF-2.8.4-s'+n));
+ assert.deepEqual([...new Set(items.flatMap(b=>b.scopeDetailIds))].sort(),detail.items.filter(d=>d.scope==='2.8.4').map(d=>d.id).sort());
+ assert.equal(by('hidden').value.type,'boolean');
+ assert.equal(by('visibilityState').value.readOnly,true);
+ assert.equal(by('event').event.target,'Document');
+ for(const i of items.filter(i=>i.example)){new vm.Script(i.example.code);assert.equal(i.example.labId,'LAB-32');}
+ for(const d of detail.items.filter(d=>d.scope==='2.8.4'))for(const term of d.terms)assert.ok(JSON.stringify(doc).includes(term.replace(/\(\)$/,'')),term);
 });
 test('REF-2.8.4 reads initial state, responds to event and removes listener',()=>{
  for(const state of ['visible','hidden']){
