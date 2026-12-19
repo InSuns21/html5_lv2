@@ -148,7 +148,7 @@ export function validateCorpus({tasks, coverage, details = null, documents, stat
           if(item.notes!==undefined)strings(item.notes,p+'.notes');
           if(item.tags!==undefined){
             for(const tag of strings(item.tags,p+'.tags'))check(['deprecated','obsolete','legacy','supplement','environment-dependent'].includes(tag),p,'unknown reference tag');
-            if(item.tags.length)check(Array.isArray(item.constraints)&&item.constraints.length>0,p,'tag needs explanatory constraint');
+            if(Array.isArray(item.tags)&&item.tags.length)check(Array.isArray(item.constraints)&&item.constraints.length>0,p,'tag needs explanatory constraint');
           }
           const callable=['constructor','method'].includes(item.kind), property=item.kind==='property', event=item.kind==='event';
           const needsSyntax=callable||property||event||['syntax','operator','header'].includes(item.kind);
