@@ -1,6 +1,8 @@
 # CHEAT-2.7.2 端末方向
 
-状態: 未着手
+状態: 進行中
+担当: ChatGPT
+着手: 2026-12-19 17:07 JST
 成果物: `content/cheatsheets/2.7.2.json`
 依存: INFRA-SCHEMA, INFRA-SCOPE
 対象: 2.7.2
