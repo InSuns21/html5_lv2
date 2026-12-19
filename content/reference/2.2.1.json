@@ -1,0 +1,2687 @@
+{
+  "id": "REF-2.2.1",
+  "kind": "reference",
+  "title": "イベント（登録・伝播・入力）",
+  "status": "verified",
+  "scope": [
+    "2.2.1"
+  ],
+  "prerequisites": [
+    "DAY-13",
+    "DAY-14"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "dom",
+      "title": "WHATWG DOM Standard — Events",
+      "url": "https://dom.spec.whatwg.org/#events",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "html",
+      "title": "WHATWG HTML — Event handlers",
+      "url": "https://html.spec.whatwg.org/multipage/webappapis.html#event-handlers",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "parsing",
+      "title": "WHATWG HTML — The end",
+      "url": "https://html.spec.whatwg.org/multipage/parsing.html#the-end",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "forms",
+      "title": "WHATWG HTML — Form control infrastructure",
+      "url": "https://html.spec.whatwg.org/multipage/form-control-infrastructure.html",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "ui",
+      "title": "W3C UI Events",
+      "url": "https://w3c.github.io/uievents/",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "drag",
+      "title": "WHATWG HTML — Drag and drop",
+      "url": "https://html.spec.whatwg.org/multipage/dnd.html",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "touch",
+      "title": "Touch Events — Level 2 (Community Group)",
+      "url": "https://w3c.github.io/touch-events/",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "screen",
+      "title": "W3C Screen Orientation",
+      "url": "https://www.w3.org/TR/screen-orientation/",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "old",
+      "title": "W3C HTML5 Working Draft 2010-06-24",
+      "url": "https://www.w3.org/TR/2010/WD-html5-20100624/Overview.html",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "mousewheel",
+      "title": "MDN — mousewheel event",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Element/mousewheel_event",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "rotation",
+      "title": "MDN — orientationchange event",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/orientationchange_event",
+      "checked": "2026-12-20"
+    }
+  ],
+  "sections": [
+    {
+      "id": "REF-2.2.1-s1",
+      "title": "読み込みとハンドラ",
+      "items": [
+        {
+          "id": "REF-2.2.1-load",
+          "kind": "event",
+          "name": "Window: load",
+          "summary": "ページの読み込み完了を通知します。",
+          "aliases": [
+            "onload"
+          ],
+          "constraints": [
+            "DOMContentLoadedより後に発生するページのloadは遅延対象のリソースを待ちます。個々の要素のloadとは区別します。",
+            "Windowのloadは互換性上targetがDocumentになります。"
+          ],
+          "relatedIds": [
+            "DAY-14",
+            "LAB-14",
+            "CHEAT-2.2.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html",
+            "parsing",
+            "dom"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-load-order"
+          ],
+          "syntax": "target.addEventListener('load', handler)",
+          "syntaxLanguage": "javascript",
+          "event": {
+            "type": "Event",
+            "target": "Window（ページ全体）または対象リソース要素",
+            "description": "ページの読み込み完了を通知します。"
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const f=()=>console.log('load');window.addEventListener('load',f,{once:true});window.dispatchEvent(new Event('load'));",
+            "context": "独立したブラウザclassic script。合成イベントの配送・データを確認し、実際の入力や既定動作を再現するものではありません。",
+            "labId": "LAB-14"
+          }
+        },
+        {
+          "id": "REF-2.2.1-DOMContentLoaded",
+          "kind": "event",
+          "name": "Document: DOMContentLoaded",
+          "summary": "HTML解析と遅延実行対象のスクリプトが完了したことを通知します。",
+          "aliases": [],
+          "constraints": [
+            "通常の画像やasyncスクリプトの完了は待ちません。スクリプトが後から登録する場合はreadyStateも確認します。"
+          ],
+          "relatedIds": [
+            "DAY-14",
+            "LAB-14",
+            "CHEAT-2.2.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html",
+            "parsing",
+            "dom"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-load-order"
+          ],
+          "syntax": "target.addEventListener('DOMContentLoaded', handler)",
+          "syntaxLanguage": "javascript",
+          "event": {
+            "type": "Event",
+            "target": "Document",
+            "description": "HTML解析と遅延実行対象のスクリプトが完了したことを通知します。"
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const d=new EventTarget();d.addEventListener('DOMContentLoaded',e=>console.log(e.type));d.dispatchEvent(new Event('DOMContentLoaded'));",
+            "context": "独立したブラウザclassic script。合成イベントの配送・データを確認し、実際の入力や既定動作を再現するものではありません。",
+            "labId": "LAB-14"
+          }
+        },
+        {
+          "id": "REF-2.2.1-handler",
+          "kind": "concept",
+          "name": "イベントハンドラプロパティ",
+          "summary": "onclickなどに関数を代入し、対応するイベントを受け取ります。",
+          "aliases": [
+            "onload",
+            "onclick"
+          ],
+          "constraints": [
+            "同一プロパティへの再代入は前のハンドラを置き換えます。addEventListenerで登録した別リスナーとは独立です。"
+          ],
+          "relatedIds": [
+            "DAY-14",
+            "LAB-14",
+            "CHEAT-2.2.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html",
+            "parsing",
+            "dom"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-load-order"
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const b=document.createElement('button');b.onclick=()=>console.log('old');b.onclick=()=>console.log('new');b.addEventListener('click',()=>console.log('listener'));b.click();",
+            "context": "独立したブラウザclassic script。合成イベントの配送・データを確認し、実際の入力や既定動作を再現するものではありません。",
+            "labId": "LAB-14"
+          }
+        }
+      ]
+    },
+    {
+      "id": "REF-2.2.1-s2",
+      "title": "イベントの登録・配送・独自データ",
+      "items": [
+        {
+          "id": "REF-2.2.1-event-target",
+          "kind": "interface",
+          "name": "EventTarget",
+          "summary": "イベントリスナーを登録・解除し、イベントを配送できるインターフェースです。",
+          "aliases": [],
+          "constraints": [
+            "Window・Document・Elementなどが実装します。独立したEventTargetも生成できます。"
+          ],
+          "relatedIds": [
+            "DAY-13",
+            "LAB-13",
+            "CHEAT-2.2.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-registration"
+          ]
+        },
+        {
+          "id": "REF-2.2.1-event-target-constructor",
+          "kind": "constructor",
+          "name": "EventTarget()",
+          "summary": "独立したイベント対象を生成します。",
+          "aliases": [],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-13",
+            "LAB-13",
+            "CHEAT-2.2.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-registration"
+          ],
+          "syntax": "new EventTarget()",
+          "syntaxLanguage": "javascript",
+          "parameters": [],
+          "returns": {
+            "type": "EventTarget",
+            "description": "新しいイベント対象。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "console.log(new EventTarget() instanceof EventTarget);",
+            "context": "独立したブラウザclassic script。合成イベントの配送・データを確認し、実際の入力や既定動作を再現するものではありません。",
+            "labId": "LAB-13"
+          }
+        },
+        {
+          "id": "REF-2.2.1-add-event-listener",
+          "kind": "method",
+          "name": "EventTarget.addEventListener()",
+          "summary": "指定種類のイベントにリスナーを登録します。",
+          "aliases": [],
+          "constraints": [
+            "type・callback・captureが同じ登録は重複しません。onceは1回で解除、passiveは既定動作を取り消さない指定、signalは中断時の解除です。passiveの省略時の値はイベント種類や対象に依存します。"
+          ],
+          "relatedIds": [
+            "DAY-13",
+            "LAB-13",
+            "CHEAT-2.2.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-registration"
+          ],
+          "syntax": "target.addEventListener(type, callback, options)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "type",
+              "type": "DOMString",
+              "description": "イベント名。",
+              "required": true
+            },
+            {
+              "name": "callback",
+              "type": "EventListener | null",
+              "description": "関数またはhandleEventを持つオブジェクト、nullなら登録しません。",
+              "required": true
+            },
+            {
+              "name": "options",
+              "type": "AddEventListenerOptions | boolean",
+              "description": "capture、once、passive、signalなど。",
+              "required": false,
+              "defaultValue": "{}"
+            }
+          ],
+          "returns": {
+            "type": "undefined",
+            "description": "戻り値なし。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "const t=new EventTarget();t.addEventListener('x',()=>console.log('once'),{once:true});t.dispatchEvent(new Event('x'));t.dispatchEvent(new Event('x'));",
+            "context": "独立したブラウザclassic script。合成イベントの配送・データを確認し、実際の入力や既定動作を再現するものではありません。",
+            "labId": "LAB-13"
+          }
+        },
+        {
+          "id": "REF-2.2.1-remove-event-listener",
+          "kind": "method",
+          "name": "EventTarget.removeEventListener()",
+          "summary": "既存リスナーを解除します。",
+          "aliases": [],
+          "constraints": [
+            "type・callbackの同一性・captureが一致する必要があります。未登録なら何もしません。"
+          ],
+          "relatedIds": [
+            "DAY-13",
+            "LAB-13",
+            "CHEAT-2.2.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-registration"
+          ],
+          "syntax": "target.removeEventListener(type, callback, options)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "type",
+              "type": "DOMString",
+              "description": "イベント名。",
+              "required": true
+            },
+            {
+              "name": "callback",
+              "type": "EventListener | null",
+              "description": "関数またはhandleEventを持つオブジェクト、nullなら登録しません。",
+              "required": true
+            },
+            {
+              "name": "options",
+              "type": "EventListenerOptions | boolean",
+              "description": "captureの指定。",
+              "required": false,
+              "defaultValue": "{}"
+            }
+          ],
+          "returns": {
+            "type": "undefined",
+            "description": "戻り値なし。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "const t=new EventTarget(), f=()=>console.log('hit');t.addEventListener('x',f,true);t.removeEventListener('x',f);t.dispatchEvent(new Event('x'));t.removeEventListener('x',f,true);t.dispatchEvent(new Event('x'));",
+            "context": "独立したブラウザclassic script。合成イベントの配送・データを確認し、実際の入力や既定動作を再現するものではありません。",
+            "labId": "LAB-13"
+          }
+        },
+        {
+          "id": "REF-2.2.1-dispatch-event",
+          "kind": "method",
+          "name": "EventTarget.dispatchEvent()",
+          "summary": "イベントを同期配送します。",
+          "aliases": [],
+          "constraints": [
+            "リスナーの例外は未捕捉例外として報告され、通常はdispatchEventの呼び出し元へ再送出されません。"
+          ],
+          "relatedIds": [
+            "DAY-13",
+            "LAB-13",
+            "CHEAT-2.2.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-registration"
+          ],
+          "syntax": "target.dispatchEvent(event)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "event",
+              "type": "Event",
+              "description": "配送するイベント。",
+              "required": true
+            }
+          ],
+          "returns": {
+            "type": "boolean",
+            "description": "取り消し可能なイベントが取り消された場合false、それ以外true。"
+          },
+          "exceptions": [
+            {
+              "name": "InvalidStateError",
+              "condition": "イベントが初期化されていない、または既に配送中の場合。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const t=new EventTarget();t.addEventListener('x',e=>{console.log('during');e.preventDefault()});console.log(t.dispatchEvent(new Event('x',{cancelable:true})));",
+            "context": "独立したブラウザclassic script。合成イベントの配送・データを確認し、実際の入力や既定動作を再現するものではありません。",
+            "labId": "LAB-13"
+          }
+        },
+        {
+          "id": "REF-2.2.1-event-constructor",
+          "kind": "constructor",
+          "name": "Event()",
+          "summary": "基本の合成イベントを生成します。",
+          "aliases": [],
+          "constraints": [
+            "生成しただけでは配送されません。"
+          ],
+          "relatedIds": [
+            "DAY-13",
+            "LAB-13",
+            "CHEAT-2.2.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-registration"
+          ],
+          "syntax": "new Event(type, eventInitDict)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "type",
+              "type": "DOMString",
+              "description": "イベント名。",
+              "required": true
+            },
+            {
+              "name": "eventInitDict",
+              "type": "EventInit",
+              "description": "bubbles・cancelable・composed（各falseが既定）。",
+              "required": false,
+              "defaultValue": "{}"
+            }
+          ],
+          "returns": {
+            "type": "Event",
+            "description": "新しいイベント。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "const e=new Event('x');console.log(e.type,e.bubbles,e.cancelable,e.composed);",
+            "context": "独立したブラウザclassic script。合成イベントの配送・データを確認し、実際の入力や既定動作を再現するものではありません。",
+            "labId": "LAB-13"
+          }
+        },
+        {
+          "id": "REF-2.2.1-custom-event",
+          "kind": "constructor",
+          "name": "CustomEvent()",
+          "summary": "独自データを持つイベントを生成します。",
+          "aliases": [],
+          "constraints": [
+            "detailはイベント固有データです。生成しただけでは通知されません。"
+          ],
+          "relatedIds": [
+            "DAY-13",
+            "LAB-13",
+            "CHEAT-2.2.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-registration"
+          ],
+          "syntax": "new CustomEvent(type, eventInitDict)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "type",
+              "type": "DOMString",
+              "description": "独自のイベント名。",
+              "required": true
+            },
+            {
+              "name": "eventInitDict",
+              "type": "CustomEventInit",
+              "description": "EventInitにdetailを加えた辞書。detail既定はnull。",
+              "required": false,
+              "defaultValue": "{}"
+            }
+          ],
+          "returns": {
+            "type": "CustomEvent",
+            "description": "新しい独自イベント。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "const t=new EventTarget();t.addEventListener('saved',e=>console.log(e.detail.id));t.dispatchEvent(new CustomEvent('saved',{detail:{id:'A'}}));",
+            "context": "独立したブラウザclassic script。合成イベントの配送・データを確認し、実際の入力や既定動作を再現するものではありません。",
+            "labId": "LAB-13"
+          }
+        },
+        {
+          "id": "REF-2.2.1-detail",
+          "kind": "property",
+          "name": "CustomEvent.detail",
+          "summary": "独自イベントのデータを取得します。",
+          "aliases": [],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-13",
+            "LAB-13",
+            "CHEAT-2.2.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-registration"
+          ],
+          "syntax": "event.detail",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "any",
+            "description": "独自イベントのデータを取得します。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "console.log(new CustomEvent('x',{detail:42}).detail);",
+            "context": "独立したブラウザclassic script。合成イベントの配送・データを確認し、実際の入力や既定動作を再現するものではありません。",
+            "labId": "LAB-13"
+          }
+        }
+      ]
+    },
+    {
+      "id": "REF-2.2.1-s3",
+      "title": "イベント伝播と取り消し",
+      "items": [
+        {
+          "id": "REF-2.2.1-capture",
+          "kind": "concept",
+          "name": "capture（キャプチャ）",
+          "summary": "祖先からターゲットへ向かう配送段階です。",
+          "aliases": [
+            "capturing phase"
+          ],
+          "constraints": [
+            "capture:trueで登録したリスナーは祖先のキャプチャ段階で呼ばれます。ターゲット上のcaptureリスナーのeventPhaseはAT_TARGETです。"
+          ],
+          "relatedIds": [
+            "DAY-13",
+            "LAB-13",
+            "CHEAT-2.2.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-propagation"
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const a=document.createElement('div'),b=document.createElement('span');a.append(b);a.addEventListener('x',e=>console.log(e.eventPhase),true);b.dispatchEvent(new Event('x'));",
+            "context": "独立したブラウザclassic script。合成イベントの配送・データを確認し、実際の入力や既定動作を再現するものではありません。",
+            "labId": "LAB-13"
+          }
+        },
+        {
+          "id": "REF-2.2.1-bubble",
+          "kind": "concept",
+          "name": "bubble（バブリング）",
+          "summary": "ターゲットから祖先へ向かう配送段階です。",
+          "aliases": [
+            "bubbling phase"
+          ],
+          "constraints": [
+            "bubbles:trueのイベントで祖先の非captureリスナーが呼ばれます。ターゲット自身はbubbles:falseでも呼ばれます。"
+          ],
+          "relatedIds": [
+            "DAY-13",
+            "LAB-13",
+            "CHEAT-2.2.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-propagation"
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const a=document.createElement('div'),b=document.createElement('span');a.append(b);a.addEventListener('x',e=>console.log(e.eventPhase));b.dispatchEvent(new Event('x',{bubbles:true}));",
+            "context": "独立したブラウザclassic script。合成イベントの配送・データを確認し、実際の入力や既定動作を再現するものではありません。",
+            "labId": "LAB-13"
+          }
+        },
+        {
+          "id": "REF-2.2.1-target",
+          "kind": "property",
+          "name": "Event.target",
+          "summary": "配送先として見えるイベントの対象です。",
+          "aliases": [],
+          "constraints": [
+            "Shadow DOMではリターゲットされる場合があります。配送前はnullです。"
+          ],
+          "relatedIds": [
+            "DAY-13",
+            "LAB-13",
+            "CHEAT-2.2.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-propagation"
+          ],
+          "syntax": "event.target",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "EventTarget | null",
+            "description": "配送先として見えるイベントの対象です。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const a=document.createElement('div'),b=document.createElement('span');a.append(b);a.addEventListener('x',e=>console.log(e.target===b));b.dispatchEvent(new Event('x',{bubbles:true}));",
+            "context": "独立したブラウザclassic script。合成イベントの配送・データを確認し、実際の入力や既定動作を再現するものではありません。",
+            "labId": "LAB-13"
+          }
+        },
+        {
+          "id": "REF-2.2.1-current-target",
+          "kind": "property",
+          "name": "Event.currentTarget",
+          "summary": "現在リスナーを呼び出している対象です。",
+          "aliases": [],
+          "constraints": [
+            "リスナーの外ではnullになります。"
+          ],
+          "relatedIds": [
+            "DAY-13",
+            "LAB-13",
+            "CHEAT-2.2.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-propagation"
+          ],
+          "syntax": "event.currentTarget",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "EventTarget | null",
+            "description": "現在リスナーを呼び出している対象です。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const a=document.createElement('div'),b=document.createElement('span');a.append(b);a.addEventListener('x',e=>console.log(e.currentTarget===a));b.dispatchEvent(new Event('x',{bubbles:true}));",
+            "context": "独立したブラウザclassic script。合成イベントの配送・データを確認し、実際の入力や既定動作を再現するものではありません。",
+            "labId": "LAB-13"
+          }
+        },
+        {
+          "id": "REF-2.2.1-phase",
+          "kind": "property",
+          "name": "Event.eventPhase",
+          "summary": "配送段階の数値を取得します。",
+          "aliases": [],
+          "constraints": [
+            "NONE=0、CAPTURING_PHASE=1、AT_TARGET=2、BUBBLING_PHASE=3。"
+          ],
+          "relatedIds": [
+            "DAY-13",
+            "LAB-13",
+            "CHEAT-2.2.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-propagation"
+          ],
+          "syntax": "event.eventPhase",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "unsigned short",
+            "description": "配送段階の数値を取得します。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const t=new EventTarget();t.addEventListener('x',e=>console.log(e.eventPhase));t.dispatchEvent(new Event('x'));",
+            "context": "独立したブラウザclassic script。合成イベントの配送・データを確認し、実際の入力や既定動作を再現するものではありません。",
+            "labId": "LAB-13"
+          }
+        },
+        {
+          "id": "REF-2.2.1-bubbles",
+          "kind": "property",
+          "name": "Event.bubbles",
+          "summary": "バブリングするイベントかを取得します。",
+          "aliases": [],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-13",
+            "LAB-13",
+            "CHEAT-2.2.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-propagation"
+          ],
+          "syntax": "event.bubbles",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "boolean",
+            "description": "バブリングするイベントかを取得します。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "console.log(new Event('x',{bubbles:true}).bubbles);",
+            "context": "独立したブラウザclassic script。合成イベントの配送・データを確認し、実際の入力や既定動作を再現するものではありません。",
+            "labId": "LAB-13"
+          }
+        },
+        {
+          "id": "REF-2.2.1-cancelable",
+          "kind": "property",
+          "name": "Event.cancelable",
+          "summary": "既定動作を取り消せるイベントかを取得します。",
+          "aliases": [],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-13",
+            "LAB-13",
+            "CHEAT-2.2.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-propagation"
+          ],
+          "syntax": "event.cancelable",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "boolean",
+            "description": "既定動作を取り消せるイベントかを取得します。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "console.log(new Event('x').cancelable);",
+            "context": "独立したブラウザclassic script。合成イベントの配送・データを確認し、実際の入力や既定動作を再現するものではありません。",
+            "labId": "LAB-13"
+          }
+        },
+        {
+          "id": "REF-2.2.1-default-prevented",
+          "kind": "property",
+          "name": "Event.defaultPrevented",
+          "summary": "取り消し済みかを取得します。",
+          "aliases": [],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-13",
+            "LAB-13",
+            "CHEAT-2.2.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-propagation"
+          ],
+          "syntax": "event.defaultPrevented",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "boolean",
+            "description": "取り消し済みかを取得します。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const e=new Event('x',{cancelable:true});e.preventDefault();console.log(e.defaultPrevented);",
+            "context": "独立したブラウザclassic script。合成イベントの配送・データを確認し、実際の入力や既定動作を再現するものではありません。",
+            "labId": "LAB-13"
+          }
+        },
+        {
+          "id": "REF-2.2.1-prevent-default",
+          "kind": "method",
+          "name": "Event.preventDefault()",
+          "summary": "取り消し可能なイベントの既定動作を取り消します。",
+          "aliases": [],
+          "constraints": [
+            "cancelableがfalse、またはpassiveリスナー内では取り消せません。伝播は停止しません。"
+          ],
+          "relatedIds": [
+            "DAY-13",
+            "LAB-13",
+            "CHEAT-2.2.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-propagation"
+          ],
+          "syntax": "event.preventDefault()",
+          "syntaxLanguage": "javascript",
+          "parameters": [],
+          "returns": {
+            "type": "undefined",
+            "description": "戻り値なし。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "const a=new Event('x'),b=new Event('x',{cancelable:true});a.preventDefault();b.preventDefault();console.log(a.defaultPrevented,b.defaultPrevented);",
+            "context": "独立したブラウザclassic script。合成イベントの配送・データを確認し、実際の入力や既定動作を再現するものではありません。",
+            "labId": "LAB-13"
+          }
+        },
+        {
+          "id": "REF-2.2.1-stop-propagation",
+          "kind": "method",
+          "name": "Event.stopPropagation()",
+          "summary": "以降の対象への伝播を止めます。",
+          "aliases": [],
+          "constraints": [
+            "同じ対象・同じ配送段階の後続リスナーは止めません。既定動作の取り消しとは別です。"
+          ],
+          "relatedIds": [
+            "DAY-13",
+            "LAB-13",
+            "CHEAT-2.2.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-propagation"
+          ],
+          "syntax": "event.stopPropagation()",
+          "syntaxLanguage": "javascript",
+          "parameters": [],
+          "returns": {
+            "type": "undefined",
+            "description": "戻り値なし。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "const a=document.createElement('div'),b=document.createElement('span');a.append(b);a.addEventListener('x',()=>console.log('parent'));b.addEventListener('x',e=>{console.log('first');e.stopPropagation()});b.addEventListener('x',()=>console.log('second'));b.dispatchEvent(new Event('x',{bubbles:true}));",
+            "context": "独立したブラウザclassic script。合成イベントの配送・データを確認し、実際の入力や既定動作を再現するものではありません。",
+            "labId": "LAB-13"
+          }
+        },
+        {
+          "id": "REF-2.2.1-stop-immediate",
+          "kind": "method",
+          "name": "Event.stopImmediatePropagation()",
+          "summary": "同じ対象の残りのリスナーも含めて配送を止めます。",
+          "aliases": [],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-13",
+            "LAB-13",
+            "CHEAT-2.2.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-propagation"
+          ],
+          "syntax": "event.stopImmediatePropagation()",
+          "syntaxLanguage": "javascript",
+          "parameters": [],
+          "returns": {
+            "type": "undefined",
+            "description": "戻り値なし。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "const t=new EventTarget();t.addEventListener('x',e=>{console.log('first');e.stopImmediatePropagation()});t.addEventListener('x',()=>console.log('second'));t.dispatchEvent(new Event('x'));",
+            "context": "独立したブラウザclassic script。合成イベントの配送・データを確認し、実際の入力や既定動作を再現するものではありません。",
+            "labId": "LAB-13"
+          }
+        }
+      ]
+    },
+    {
+      "id": "REF-2.2.1-s4",
+      "title": "フォーム・フォーカス・入力",
+      "items": [
+        {
+          "id": "REF-2.2.1-blur",
+          "kind": "event",
+          "name": "Element: blur",
+          "summary": "フォーカスが外れたときに通知します。",
+          "aliases": [
+            "onblur"
+          ],
+          "constraints": [
+            "バブリングしません。委譲にはfocusoutまたはcaptureを使います。"
+          ],
+          "relatedIds": [
+            "DAY-14",
+            "LAB-14",
+            "CHEAT-2.2.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "forms",
+            "html",
+            "ui",
+            "dom",
+            "old"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-form"
+          ],
+          "syntax": "target.addEventListener('blur', handler)",
+          "syntaxLanguage": "javascript",
+          "event": {
+            "type": "FocusEvent",
+            "target": "フォーカスを失った要素",
+            "description": "フォーカスが外れたときに通知します。"
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const t=document.createElement('input');t.addEventListener('blur',e=>console.log(e.type,e.isTrusted));t.dispatchEvent(new FocusEvent('blur',{}));",
+            "context": "独立したブラウザclassic script。合成イベントの配送・データを確認し、実際の入力や既定動作を再現するものではありません。",
+            "labId": "LAB-14"
+          }
+        },
+        {
+          "id": "REF-2.2.1-focus",
+          "kind": "event",
+          "name": "Element: focus",
+          "summary": "フォーカスを得たときに通知します。",
+          "aliases": [
+            "onfocus"
+          ],
+          "constraints": [
+            "バブリングしません。委譲にはfocusinまたはcaptureを使います。"
+          ],
+          "relatedIds": [
+            "DAY-14",
+            "LAB-14",
+            "CHEAT-2.2.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "forms",
+            "html",
+            "ui",
+            "dom",
+            "old"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-form"
+          ],
+          "syntax": "target.addEventListener('focus', handler)",
+          "syntaxLanguage": "javascript",
+          "event": {
+            "type": "FocusEvent",
+            "target": "フォーカスを得た要素",
+            "description": "フォーカスを得たときに通知します。"
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const t=document.createElement('input');t.addEventListener('focus',e=>console.log(e.type,e.isTrusted));t.dispatchEvent(new FocusEvent('focus',{}));",
+            "context": "独立したブラウザclassic script。合成イベントの配送・データを確認し、実際の入力や既定動作を再現するものではありません。",
+            "labId": "LAB-14"
+          }
+        },
+        {
+          "id": "REF-2.2.1-change",
+          "kind": "event",
+          "name": "HTMLElement: change",
+          "summary": "ユーザーが値の変更を確定したときに通知します。",
+          "aliases": [
+            "onchange"
+          ],
+          "constraints": [
+            "テキスト入力では変更後のフォーカス離脱などが確定の契機です。inputとは通知時点が異なります。"
+          ],
+          "relatedIds": [
+            "DAY-14",
+            "LAB-14",
+            "CHEAT-2.2.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "forms",
+            "html",
+            "ui",
+            "dom",
+            "old"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-form"
+          ],
+          "syntax": "target.addEventListener('change', handler)",
+          "syntaxLanguage": "javascript",
+          "event": {
+            "type": "Event",
+            "target": "入力コントロール",
+            "description": "ユーザーが値の変更を確定したときに通知します。"
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const t=document.createElement('input');t.addEventListener('change',e=>console.log(e.type,e.isTrusted));t.dispatchEvent(new Event('change',{}));",
+            "context": "独立したブラウザclassic script。合成イベントの配送・データを確認し、実際の入力や既定動作を再現するものではありません。",
+            "labId": "LAB-14"
+          }
+        },
+        {
+          "id": "REF-2.2.1-input",
+          "kind": "event",
+          "name": "HTMLElement: input",
+          "summary": "ユーザーによる値や編集内容の変更を通知します。",
+          "aliases": [
+            "oninput"
+          ],
+          "constraints": [
+            "JavaScriptでvalueを代入しただけでは通常発生しません。対象によってイベント型が異なります。"
+          ],
+          "relatedIds": [
+            "DAY-14",
+            "LAB-14",
+            "CHEAT-2.2.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "forms",
+            "html",
+            "ui",
+            "dom",
+            "old"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-form"
+          ],
+          "syntax": "target.addEventListener('input', handler)",
+          "syntaxLanguage": "javascript",
+          "event": {
+            "type": "InputEvent または Event",
+            "target": "入力コントロール・編集ホスト",
+            "description": "ユーザーによる値や編集内容の変更を通知します。"
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const t=document.createElement('input');t.addEventListener('input',e=>console.log(e.type,e.isTrusted));t.dispatchEvent(new InputEvent('input',{}));",
+            "context": "独立したブラウザclassic script。合成イベントの配送・データを確認し、実際の入力や既定動作を再現するものではありません。",
+            "labId": "LAB-14"
+          }
+        },
+        {
+          "id": "REF-2.2.1-contextmenu",
+          "kind": "event",
+          "name": "Element: contextmenu",
+          "summary": "コンテキストメニューを開く操作を通知します。",
+          "aliases": [
+            "oncontextmenu"
+          ],
+          "constraints": [
+            "右クリック以外にキーボードからも発生します。取り消せる場合はpreventDefaultでメニューを抑止できます。旧仕様ではMouseEventです。"
+          ],
+          "relatedIds": [
+            "DAY-14",
+            "LAB-14",
+            "CHEAT-2.2.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "forms",
+            "html",
+            "ui",
+            "dom",
+            "old"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-form"
+          ],
+          "syntax": "target.addEventListener('contextmenu', handler)",
+          "syntaxLanguage": "javascript",
+          "event": {
+            "type": "PointerEvent",
+            "target": "コンテキストメニューを要求した対象",
+            "description": "コンテキストメニューを開く操作を通知します。"
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const t=document.createElement('input');t.addEventListener('contextmenu',e=>console.log(e.type,e.isTrusted));t.dispatchEvent(new PointerEvent('contextmenu',{}));",
+            "context": "独立したブラウザclassic script。合成イベントの配送・データを確認し、実際の入力や既定動作を再現するものではありません。",
+            "labId": "LAB-14"
+          }
+        },
+        {
+          "id": "REF-2.2.1-invalid",
+          "kind": "event",
+          "name": "HTMLInputElement: invalid",
+          "summary": "制約検証で無効と判定されたことを通知します。",
+          "aliases": [
+            "oninvalid"
+          ],
+          "constraints": [
+            "バブリングしません。フォームのsubmitより前に検証されます。"
+          ],
+          "relatedIds": [
+            "DAY-14",
+            "LAB-14",
+            "CHEAT-2.2.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "forms",
+            "html",
+            "ui",
+            "dom",
+            "old"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-form"
+          ],
+          "syntax": "target.addEventListener('invalid', handler)",
+          "syntaxLanguage": "javascript",
+          "event": {
+            "type": "Event",
+            "target": "制約に違反したフォームコントロール",
+            "description": "制約検証で無効と判定されたことを通知します。"
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const i=document.createElement('input');i.required=true;i.addEventListener('invalid',e=>console.log(e.type,e.bubbles));console.log(i.checkValidity());",
+            "context": "独立したブラウザclassic script。実際のHTML制約検証を行います。",
+            "labId": "LAB-14"
+          }
+        },
+        {
+          "id": "REF-2.2.1-select",
+          "kind": "event",
+          "name": "HTMLInputElement: select",
+          "summary": "入力欄のテキスト選択を通知します。",
+          "aliases": [
+            "onselect"
+          ],
+          "constraints": [
+            "選択肢の値確定を示すchangeとは異なります。"
+          ],
+          "relatedIds": [
+            "DAY-14",
+            "LAB-14",
+            "CHEAT-2.2.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "forms",
+            "html",
+            "ui",
+            "dom",
+            "old"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-form"
+          ],
+          "syntax": "target.addEventListener('select', handler)",
+          "syntaxLanguage": "javascript",
+          "event": {
+            "type": "Event",
+            "target": "テキスト入力欄など",
+            "description": "入力欄のテキスト選択を通知します。"
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const t=document.createElement('input');t.addEventListener('select',e=>console.log(e.type,e.isTrusted));t.dispatchEvent(new Event('select',{}));",
+            "context": "独立したブラウザclassic script。合成イベントの配送・データを確認し、実際の入力や既定動作を再現するものではありません。",
+            "labId": "LAB-14"
+          }
+        },
+        {
+          "id": "REF-2.2.1-submit",
+          "kind": "event",
+          "name": "HTMLFormElement: submit",
+          "summary": "フォーム送信要求を通知します。",
+          "aliases": [
+            "onsubmit"
+          ],
+          "constraints": [
+            "requestSubmitは検証・submitを通りますがform.submit()は通常これらを迂回します。preventDefaultで送信を取り消せます。"
+          ],
+          "relatedIds": [
+            "DAY-14",
+            "LAB-14",
+            "CHEAT-2.2.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "forms",
+            "html",
+            "ui",
+            "dom",
+            "old"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-form"
+          ],
+          "syntax": "target.addEventListener('submit', handler)",
+          "syntaxLanguage": "javascript",
+          "event": {
+            "type": "SubmitEvent",
+            "target": "form要素",
+            "description": "フォーム送信要求を通知します。"
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const f=document.createElement('form');document.body.append(f);try{f.addEventListener('submit',e=>{e.preventDefault();console.log(e.type,e.defaultPrevented)});f.requestSubmit();}finally{f.remove()}",
+            "context": "独立したブラウザclassic script。bodyが存在する文書で実際のrequestSubmitを呼び、遷移を取り消します。",
+            "labId": "LAB-14"
+          }
+        },
+        {
+          "id": "REF-2.2.1-forminput",
+          "kind": "concept",
+          "name": "旧仕様: forminput",
+          "summary": "2010年HTML5草案ではフォーム内コントロールの入力変化を関連コントロールに通知するために提案されたイベントです。",
+          "aliases": [
+            "onforminput"
+          ],
+          "constraints": [
+            "現行HTMLでは標準イベントではありません。現代のコードはinput/changeのバブリングを使います。旧仕様の動作を実測したものではありません。"
+          ],
+          "relatedIds": [
+            "DAY-14",
+            "LAB-14",
+            "CHEAT-2.2.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "forms",
+            "html",
+            "ui",
+            "dom",
+            "old"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-form"
+          ],
+          "tags": [
+            "obsolete",
+            "legacy"
+          ]
+        },
+        {
+          "id": "REF-2.2.1-formchange",
+          "kind": "concept",
+          "name": "旧仕様: formchange",
+          "summary": "2010年HTML5草案ではフォーム内コントロールの値の確定を関連コントロールに通知するために提案されたイベントです。",
+          "aliases": [
+            "onformchange"
+          ],
+          "constraints": [
+            "現行HTMLでは標準イベントではありません。現代のコードはinput/changeのバブリングを使います。旧仕様の動作を実測したものではありません。"
+          ],
+          "relatedIds": [
+            "DAY-14",
+            "LAB-14",
+            "CHEAT-2.2.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "forms",
+            "html",
+            "ui",
+            "dom",
+            "old"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-form"
+          ],
+          "tags": [
+            "obsolete",
+            "legacy"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REF-2.2.1-s5",
+      "title": "キーボードイベント",
+      "items": [
+        {
+          "id": "REF-2.2.1-keydown",
+          "kind": "event",
+          "name": "Element: keydown",
+          "summary": "キーを押したことを通知します。",
+          "aliases": [
+            "onkeydown"
+          ],
+          "constraints": [
+            "長押しでrepeatがtrueのイベントが発生し得ます。"
+          ],
+          "relatedIds": [
+            "DAY-14",
+            "LAB-14",
+            "CHEAT-2.2.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ui",
+            "dom"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-keyboard"
+          ],
+          "syntax": "target.addEventListener('keydown', handler)",
+          "syntaxLanguage": "javascript",
+          "event": {
+            "type": "KeyboardEvent",
+            "target": "フォーカスを持つ要素など",
+            "description": "キーを押したことを通知します。"
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const t=document.createElement('input');t.addEventListener('keydown',e=>console.log(e.type,e.isTrusted));t.dispatchEvent(new KeyboardEvent('keydown',{key:'A',code:'KeyA'}));",
+            "context": "独立したブラウザclassic script。合成イベントの配送・データを確認し、実際の入力や既定動作を再現するものではありません。",
+            "labId": "LAB-14"
+          }
+        },
+        {
+          "id": "REF-2.2.1-keypress",
+          "kind": "event",
+          "name": "Element: keypress",
+          "summary": "文字を生成するキー操作などを通知した旧イベントです。",
+          "aliases": [
+            "onkeypress"
+          ],
+          "constraints": [
+            "非推奨です。キー操作にはkeydown、文字入力にはbeforeinput/inputを検討します。"
+          ],
+          "relatedIds": [
+            "DAY-14",
+            "LAB-14",
+            "CHEAT-2.2.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ui",
+            "dom"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-keyboard"
+          ],
+          "syntax": "target.addEventListener('keypress', handler)",
+          "syntaxLanguage": "javascript",
+          "event": {
+            "type": "KeyboardEvent",
+            "target": "フォーカスを持つ要素など",
+            "description": "文字を生成するキー操作などを通知した旧イベントです。"
+          },
+          "tags": [
+            "deprecated",
+            "legacy"
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const t=document.createElement('input');t.addEventListener('keypress',e=>console.log(e.type,e.isTrusted));t.dispatchEvent(new KeyboardEvent('keypress',{key:'A',code:'KeyA'}));",
+            "context": "独立したブラウザclassic script。合成イベントの配送・データを確認し、実際の入力や既定動作を再現するものではありません。",
+            "labId": "LAB-14"
+          }
+        },
+        {
+          "id": "REF-2.2.1-keyup",
+          "kind": "event",
+          "name": "Element: keyup",
+          "summary": "キーを離したことを通知します。",
+          "aliases": [
+            "onkeyup"
+          ],
+          "constraints": [
+            "押下時とフォーカス先が変わることがあります。"
+          ],
+          "relatedIds": [
+            "DAY-14",
+            "LAB-14",
+            "CHEAT-2.2.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ui",
+            "dom"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-keyboard"
+          ],
+          "syntax": "target.addEventListener('keyup', handler)",
+          "syntaxLanguage": "javascript",
+          "event": {
+            "type": "KeyboardEvent",
+            "target": "フォーカスを持つ要素など",
+            "description": "キーを離したことを通知します。"
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const t=document.createElement('input');t.addEventListener('keyup',e=>console.log(e.type,e.isTrusted));t.dispatchEvent(new KeyboardEvent('keyup',{key:'A',code:'KeyA'}));",
+            "context": "独立したブラウザclassic script。合成イベントの配送・データを確認し、実際の入力や既定動作を再現するものではありません。",
+            "labId": "LAB-14"
+          }
+        },
+        {
+          "id": "REF-2.2.1-key",
+          "kind": "property",
+          "name": "KeyboardEvent.key",
+          "summary": "修飾キーや配列を考慮したキーの意味を取得します。",
+          "aliases": [],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-14",
+            "LAB-14",
+            "CHEAT-2.2.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ui",
+            "dom"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-keyboard"
+          ],
+          "syntax": "event.key",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "DOMString",
+            "description": "修飾キーや配列を考慮したキーの意味を取得します。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "console.log(new KeyboardEvent('keydown',{key:'A'}).key);",
+            "context": "独立したブラウザclassic script。合成イベントの配送・データを確認し、実際の入力や既定動作を再現するものではありません。",
+            "labId": "LAB-14"
+          }
+        },
+        {
+          "id": "REF-2.2.1-code",
+          "kind": "property",
+          "name": "KeyboardEvent.code",
+          "summary": "物理キー位置を表す識別子を取得します。",
+          "aliases": [],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-14",
+            "LAB-14",
+            "CHEAT-2.2.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ui",
+            "dom"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-keyboard"
+          ],
+          "syntax": "event.code",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "DOMString",
+            "description": "物理キー位置を表す識別子を取得します。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "console.log(new KeyboardEvent('keydown',{code:'KeyA'}).code);",
+            "context": "独立したブラウザclassic script。合成イベントの配送・データを確認し、実際の入力や既定動作を再現するものではありません。",
+            "labId": "LAB-14"
+          }
+        },
+        {
+          "id": "REF-2.2.1-repeat",
+          "kind": "property",
+          "name": "KeyboardEvent.repeat",
+          "summary": "キー押下が自動反復かを取得します。",
+          "aliases": [],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-14",
+            "LAB-14",
+            "CHEAT-2.2.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ui",
+            "dom"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-keyboard"
+          ],
+          "syntax": "event.repeat",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "boolean",
+            "description": "キー押下が自動反復かを取得します。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "console.log(new KeyboardEvent('keydown',{repeat:true}).repeat);",
+            "context": "独立したブラウザclassic script。合成イベントの配送・データを確認し、実際の入力や既定動作を再現するものではありません。",
+            "labId": "LAB-14"
+          }
+        }
+      ]
+    },
+    {
+      "id": "REF-2.2.1-s6",
+      "title": "マウス・ホイール・スクロール",
+      "items": [
+        {
+          "id": "REF-2.2.1-click",
+          "kind": "event",
+          "name": "Element: click",
+          "summary": "主ボタン等による活性化を通知します。",
+          "aliases": [
+            "onclick"
+          ],
+          "constraints": [
+            "キーボード等でも発生し得ます。"
+          ],
+          "relatedIds": [
+            "DAY-14",
+            "LAB-14",
+            "CHEAT-2.2.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ui",
+            "html",
+            "dom",
+            "mousewheel"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-mouse"
+          ],
+          "syntax": "target.addEventListener('click', handler)",
+          "syntaxLanguage": "javascript",
+          "event": {
+            "type": "PointerEvent",
+            "target": "対象要素",
+            "description": "主ボタン等による活性化を通知します。"
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const t=document.createElement('div');t.addEventListener('click',e=>console.log(e.type,e.isTrusted));t.dispatchEvent(new PointerEvent('click',{bubbles:true,clientX:20}));",
+            "context": "独立したブラウザclassic script。合成イベントの配送・データを確認し、実際の入力や既定動作を再現するものではありません。",
+            "labId": "LAB-14"
+          }
+        },
+        {
+          "id": "REF-2.2.1-dblclick",
+          "kind": "event",
+          "name": "Element: dblclick",
+          "summary": "短時間の2回クリックを通知します。",
+          "aliases": [
+            "ondblclick"
+          ],
+          "constraints": [
+            "判定間隔は環境依存です。"
+          ],
+          "relatedIds": [
+            "DAY-14",
+            "LAB-14",
+            "CHEAT-2.2.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ui",
+            "html",
+            "dom",
+            "mousewheel"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-mouse"
+          ],
+          "syntax": "target.addEventListener('dblclick', handler)",
+          "syntaxLanguage": "javascript",
+          "event": {
+            "type": "MouseEvent",
+            "target": "対象要素",
+            "description": "短時間の2回クリックを通知します。"
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const t=document.createElement('div');t.addEventListener('dblclick',e=>console.log(e.type,e.isTrusted));t.dispatchEvent(new MouseEvent('dblclick',{bubbles:true,clientX:20}));",
+            "context": "独立したブラウザclassic script。合成イベントの配送・データを確認し、実際の入力や既定動作を再現するものではありません。",
+            "labId": "LAB-14"
+          }
+        },
+        {
+          "id": "REF-2.2.1-mousedown",
+          "kind": "event",
+          "name": "Element: mousedown",
+          "summary": "マウスボタンの押下を通知します。",
+          "aliases": [
+            "onmousedown"
+          ],
+          "constraints": [
+            "buttonは変化したボタン、buttonsは押下中のビット集合です。"
+          ],
+          "relatedIds": [
+            "DAY-14",
+            "LAB-14",
+            "CHEAT-2.2.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ui",
+            "html",
+            "dom",
+            "mousewheel"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-mouse"
+          ],
+          "syntax": "target.addEventListener('mousedown', handler)",
+          "syntaxLanguage": "javascript",
+          "event": {
+            "type": "MouseEvent",
+            "target": "対象要素",
+            "description": "マウスボタンの押下を通知します。"
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const t=document.createElement('div');t.addEventListener('mousedown',e=>console.log(e.type,e.isTrusted));t.dispatchEvent(new MouseEvent('mousedown',{bubbles:true,clientX:20}));",
+            "context": "独立したブラウザclassic script。合成イベントの配送・データを確認し、実際の入力や既定動作を再現するものではありません。",
+            "labId": "LAB-14"
+          }
+        },
+        {
+          "id": "REF-2.2.1-mouseup",
+          "kind": "event",
+          "name": "Element: mouseup",
+          "summary": "マウスボタンの離上を通知します。",
+          "aliases": [
+            "onmouseup"
+          ],
+          "constraints": [
+            "clickが成立するとは限りません。"
+          ],
+          "relatedIds": [
+            "DAY-14",
+            "LAB-14",
+            "CHEAT-2.2.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ui",
+            "html",
+            "dom",
+            "mousewheel"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-mouse"
+          ],
+          "syntax": "target.addEventListener('mouseup', handler)",
+          "syntaxLanguage": "javascript",
+          "event": {
+            "type": "MouseEvent",
+            "target": "対象要素",
+            "description": "マウスボタンの離上を通知します。"
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const t=document.createElement('div');t.addEventListener('mouseup',e=>console.log(e.type,e.isTrusted));t.dispatchEvent(new MouseEvent('mouseup',{bubbles:true,clientX:20}));",
+            "context": "独立したブラウザclassic script。合成イベントの配送・データを確認し、実際の入力や既定動作を再現するものではありません。",
+            "labId": "LAB-14"
+          }
+        },
+        {
+          "id": "REF-2.2.1-mousemove",
+          "kind": "event",
+          "name": "Element: mousemove",
+          "summary": "マウスポインターの移動を通知します。",
+          "aliases": [
+            "onmousemove"
+          ],
+          "constraints": [
+            "発火頻度は実行環境に依存します。"
+          ],
+          "relatedIds": [
+            "DAY-14",
+            "LAB-14",
+            "CHEAT-2.2.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ui",
+            "html",
+            "dom",
+            "mousewheel"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-mouse"
+          ],
+          "syntax": "target.addEventListener('mousemove', handler)",
+          "syntaxLanguage": "javascript",
+          "event": {
+            "type": "MouseEvent",
+            "target": "対象要素",
+            "description": "マウスポインターの移動を通知します。"
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const t=document.createElement('div');t.addEventListener('mousemove',e=>console.log(e.type,e.isTrusted));t.dispatchEvent(new MouseEvent('mousemove',{bubbles:true,clientX:20}));",
+            "context": "独立したブラウザclassic script。合成イベントの配送・データを確認し、実際の入力や既定動作を再現するものではありません。",
+            "labId": "LAB-14"
+          }
+        },
+        {
+          "id": "REF-2.2.1-mouseover",
+          "kind": "event",
+          "name": "Element: mouseover",
+          "summary": "ポインターが要素または子孫へ入ることを通知します。",
+          "aliases": [
+            "onmouseover"
+          ],
+          "constraints": [
+            "バブリングし、子要素間の移動でも観測されます。"
+          ],
+          "relatedIds": [
+            "DAY-14",
+            "LAB-14",
+            "CHEAT-2.2.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ui",
+            "html",
+            "dom",
+            "mousewheel"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-mouse"
+          ],
+          "syntax": "target.addEventListener('mouseover', handler)",
+          "syntaxLanguage": "javascript",
+          "event": {
+            "type": "MouseEvent",
+            "target": "対象要素",
+            "description": "ポインターが要素または子孫へ入ることを通知します。"
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const t=document.createElement('div');t.addEventListener('mouseover',e=>console.log(e.type,e.isTrusted));t.dispatchEvent(new MouseEvent('mouseover',{bubbles:true,clientX:20}));",
+            "context": "独立したブラウザclassic script。合成イベントの配送・データを確認し、実際の入力や既定動作を再現するものではありません。",
+            "labId": "LAB-14"
+          }
+        },
+        {
+          "id": "REF-2.2.1-mouseout",
+          "kind": "event",
+          "name": "Element: mouseout",
+          "summary": "ポインターが要素または子孫から出ることを通知します。",
+          "aliases": [
+            "onmouseout"
+          ],
+          "constraints": [
+            "relatedTargetは移動先です。バブリングします。"
+          ],
+          "relatedIds": [
+            "DAY-14",
+            "LAB-14",
+            "CHEAT-2.2.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ui",
+            "html",
+            "dom",
+            "mousewheel"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-mouse"
+          ],
+          "syntax": "target.addEventListener('mouseout', handler)",
+          "syntaxLanguage": "javascript",
+          "event": {
+            "type": "MouseEvent",
+            "target": "対象要素",
+            "description": "ポインターが要素または子孫から出ることを通知します。"
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const t=document.createElement('div');t.addEventListener('mouseout',e=>console.log(e.type,e.isTrusted));t.dispatchEvent(new MouseEvent('mouseout',{bubbles:true,clientX:20}));",
+            "context": "独立したブラウザclassic script。合成イベントの配送・データを確認し、実際の入力や既定動作を再現するものではありません。",
+            "labId": "LAB-14"
+          }
+        },
+        {
+          "id": "REF-2.2.1-mousewheel",
+          "kind": "concept",
+          "name": "旧仕様: mousewheel",
+          "summary": "ホイール操作を通知する非標準の旧イベントです。",
+          "aliases": [
+            "onmousewheel"
+          ],
+          "constraints": [
+            "非推奨・非標準でFirefoxでは実装されませんでした。標準のwheelを使用します。旧イベントの発火を保証しません。"
+          ],
+          "relatedIds": [
+            "DAY-14",
+            "LAB-14",
+            "CHEAT-2.2.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ui",
+            "html",
+            "dom",
+            "mousewheel"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-mouse"
+          ],
+          "tags": [
+            "deprecated",
+            "legacy"
+          ]
+        },
+        {
+          "id": "REF-2.2.1-wheel",
+          "kind": "event",
+          "name": "Element: wheel",
+          "summary": "ホイール・トラックパッドなどによる操作を通知します。",
+          "aliases": [
+            "onwheel"
+          ],
+          "constraints": [
+            "deltaModeでpixel/line/pageの単位を区別します。wheelは必ずしもスクロールを生じません。"
+          ],
+          "relatedIds": [
+            "DAY-14",
+            "LAB-14",
+            "CHEAT-2.2.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ui",
+            "html",
+            "dom",
+            "mousewheel"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-mouse"
+          ],
+          "syntax": "target.addEventListener('wheel', handler)",
+          "syntaxLanguage": "javascript",
+          "event": {
+            "type": "WheelEvent",
+            "target": "ホイール操作の対象",
+            "description": "ホイール・トラックパッドなどによる操作を通知します。"
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const t=document.createElement('div');t.addEventListener('wheel',e=>console.log(e.deltaY,e.deltaMode));t.dispatchEvent(new WheelEvent('wheel',{deltaY:3,deltaMode:1}));",
+            "context": "独立したブラウザclassic script。合成イベントの配送・データを確認し、実際の入力や既定動作を再現するものではありません。",
+            "labId": "LAB-14"
+          }
+        },
+        {
+          "id": "REF-2.2.1-scroll",
+          "kind": "event",
+          "name": "Element: scroll",
+          "summary": "スクロール位置の変化を通知します。",
+          "aliases": [
+            "onscroll"
+          ],
+          "constraints": [
+            "要素のscrollはバブリングしません。ホイール以外の操作でも発生します。"
+          ],
+          "relatedIds": [
+            "DAY-14",
+            "LAB-14",
+            "CHEAT-2.2.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ui",
+            "html",
+            "dom",
+            "mousewheel"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-mouse"
+          ],
+          "syntax": "target.addEventListener('scroll', handler)",
+          "syntaxLanguage": "javascript",
+          "event": {
+            "type": "Event",
+            "target": "スクロールした要素またはDocument",
+            "description": "スクロール位置の変化を通知します。"
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const t=document.createElement('div');t.addEventListener('scroll',e=>console.log(e.type,e.isTrusted));t.dispatchEvent(new Event('scroll',{}));",
+            "context": "独立したブラウザclassic script。合成イベントの配送・データを確認し、実際の入力や既定動作を再現するものではありません。",
+            "labId": "LAB-14"
+          }
+        },
+        {
+          "id": "REF-2.2.1-button",
+          "kind": "property",
+          "name": "MouseEvent.button",
+          "summary": "変化したマウスボタンを表す番号です。",
+          "aliases": [],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-14",
+            "LAB-14",
+            "CHEAT-2.2.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ui",
+            "html",
+            "dom",
+            "mousewheel"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-mouse"
+          ],
+          "syntax": "event.button",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "short",
+            "description": "変化したマウスボタンを表す番号です。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "console.log(new MouseEvent('mousedown',{button:0}).button);",
+            "context": "独立したブラウザclassic script。合成イベントの配送・データを確認し、実際の入力や既定動作を再現するものではありません。",
+            "labId": "LAB-14"
+          }
+        },
+        {
+          "id": "REF-2.2.1-buttons",
+          "kind": "property",
+          "name": "MouseEvent.buttons",
+          "summary": "現在押されているボタンのビット集合です。",
+          "aliases": [],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-14",
+            "LAB-14",
+            "CHEAT-2.2.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ui",
+            "html",
+            "dom",
+            "mousewheel"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-mouse"
+          ],
+          "syntax": "event.buttons",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "unsigned short",
+            "description": "現在押されているボタンのビット集合です。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "console.log(new MouseEvent('mousedown',{buttons:1}).buttons);",
+            "context": "独立したブラウザclassic script。合成イベントの配送・データを確認し、実際の入力や既定動作を再現するものではありません。",
+            "labId": "LAB-14"
+          }
+        },
+        {
+          "id": "REF-2.2.1-client-x",
+          "kind": "property",
+          "name": "MouseEvent.clientX",
+          "summary": "ビューポートに対するX座標（CSSピクセル）です。",
+          "aliases": [],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-14",
+            "LAB-14",
+            "CHEAT-2.2.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ui",
+            "html",
+            "dom",
+            "mousewheel"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-mouse"
+          ],
+          "syntax": "event.clientX",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "double",
+            "description": "ビューポートに対するX座標（CSSピクセル）です。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "console.log(new MouseEvent('mousedown',{clientX:20}).clientX);",
+            "context": "独立したブラウザclassic script。合成イベントの配送・データを確認し、実際の入力や既定動作を再現するものではありません。",
+            "labId": "LAB-14"
+          }
+        }
+      ]
+    },
+    {
+      "id": "REF-2.2.1-s7",
+      "title": "ドラッグ＆ドロップ",
+      "items": [
+        {
+          "id": "REF-2.2.1-dragstart",
+          "kind": "event",
+          "name": "HTMLElement: dragstart",
+          "summary": "ドラッグ開始を通知します。",
+          "aliases": [
+            "ondragstart"
+          ],
+          "constraints": [
+            "dataTransfer.setDataでデータを設定できます。",
+            "合成DragEventはブラウザ自身のドラッグ処理・データ保護モードを再現しません。"
+          ],
+          "relatedIds": [
+            "DAY-14",
+            "LAB-14",
+            "CHEAT-2.2.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "drag",
+            "dom"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-drag"
+          ],
+          "syntax": "target.addEventListener('dragstart', handler)",
+          "syntaxLanguage": "javascript",
+          "event": {
+            "type": "DragEvent",
+            "target": "ドラッグ元",
+            "description": "ドラッグ開始を通知します。"
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const t=document.createElement('div');t.addEventListener('dragstart',e=>console.log(e.type,e.isTrusted));t.dispatchEvent(new DragEvent('dragstart',{}));",
+            "context": "独立したブラウザclassic script。合成イベントの配送・データを確認し、実際の入力や既定動作を再現するものではありません。",
+            "labId": "LAB-14"
+          }
+        },
+        {
+          "id": "REF-2.2.1-drag",
+          "kind": "event",
+          "name": "HTMLElement: drag",
+          "summary": "ドラッグ中の動作を通知します。",
+          "aliases": [
+            "ondrag"
+          ],
+          "constraints": [
+            "発火頻度は環境に依存します。",
+            "合成DragEventはブラウザ自身のドラッグ処理・データ保護モードを再現しません。"
+          ],
+          "relatedIds": [
+            "DAY-14",
+            "LAB-14",
+            "CHEAT-2.2.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "drag",
+            "dom"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-drag"
+          ],
+          "syntax": "target.addEventListener('drag', handler)",
+          "syntaxLanguage": "javascript",
+          "event": {
+            "type": "DragEvent",
+            "target": "ドラッグ元",
+            "description": "ドラッグ中の動作を通知します。"
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const t=document.createElement('div');t.addEventListener('drag',e=>console.log(e.type,e.isTrusted));t.dispatchEvent(new DragEvent('drag',{}));",
+            "context": "独立したブラウザclassic script。合成イベントの配送・データを確認し、実際の入力や既定動作を再現するものではありません。",
+            "labId": "LAB-14"
+          }
+        },
+        {
+          "id": "REF-2.2.1-dragenter",
+          "kind": "event",
+          "name": "HTMLElement: dragenter",
+          "summary": "ドラッグ対象が新しい候補へ入ったことを通知します。",
+          "aliases": [
+            "ondragenter"
+          ],
+          "constraints": [
+            "dropEffectや受け入れ可否の判断に使用します。",
+            "合成DragEventはブラウザ自身のドラッグ処理・データ保護モードを再現しません。"
+          ],
+          "relatedIds": [
+            "DAY-14",
+            "LAB-14",
+            "CHEAT-2.2.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "drag",
+            "dom"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-drag"
+          ],
+          "syntax": "target.addEventListener('dragenter', handler)",
+          "syntaxLanguage": "javascript",
+          "event": {
+            "type": "DragEvent",
+            "target": "候補要素",
+            "description": "ドラッグ対象が新しい候補へ入ったことを通知します。"
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const t=document.createElement('div');t.addEventListener('dragenter',e=>console.log(e.type,e.isTrusted));t.dispatchEvent(new DragEvent('dragenter',{}));",
+            "context": "独立したブラウザclassic script。合成イベントの配送・データを確認し、実際の入力や既定動作を再現するものではありません。",
+            "labId": "LAB-14"
+          }
+        },
+        {
+          "id": "REF-2.2.1-dragover",
+          "kind": "event",
+          "name": "HTMLElement: dragover",
+          "summary": "ドラッグ対象が候補上にあることを通知します。",
+          "aliases": [
+            "ondragover"
+          ],
+          "constraints": [
+            "通常はpreventDefaultでドロップ受け入れを示します。",
+            "合成DragEventはブラウザ自身のドラッグ処理・データ保護モードを再現しません。"
+          ],
+          "relatedIds": [
+            "DAY-14",
+            "LAB-14",
+            "CHEAT-2.2.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "drag",
+            "dom"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-drag"
+          ],
+          "syntax": "target.addEventListener('dragover', handler)",
+          "syntaxLanguage": "javascript",
+          "event": {
+            "type": "DragEvent",
+            "target": "候補要素",
+            "description": "ドラッグ対象が候補上にあることを通知します。"
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const t=document.createElement('div');t.addEventListener('dragover',e=>console.log(e.type,e.isTrusted));t.dispatchEvent(new DragEvent('dragover',{}));",
+            "context": "独立したブラウザclassic script。合成イベントの配送・データを確認し、実際の入力や既定動作を再現するものではありません。",
+            "labId": "LAB-14"
+          }
+        },
+        {
+          "id": "REF-2.2.1-dragleave",
+          "kind": "event",
+          "name": "HTMLElement: dragleave",
+          "summary": "ドラッグ対象が候補から離れたことを通知します。",
+          "aliases": [
+            "ondragleave"
+          ],
+          "constraints": [
+            "子要素間の移動も考慮します。",
+            "合成DragEventはブラウザ自身のドラッグ処理・データ保護モードを再現しません。"
+          ],
+          "relatedIds": [
+            "DAY-14",
+            "LAB-14",
+            "CHEAT-2.2.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "drag",
+            "dom"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-drag"
+          ],
+          "syntax": "target.addEventListener('dragleave', handler)",
+          "syntaxLanguage": "javascript",
+          "event": {
+            "type": "DragEvent",
+            "target": "以前の候補要素",
+            "description": "ドラッグ対象が候補から離れたことを通知します。"
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const t=document.createElement('div');t.addEventListener('dragleave',e=>console.log(e.type,e.isTrusted));t.dispatchEvent(new DragEvent('dragleave',{}));",
+            "context": "独立したブラウザclassic script。合成イベントの配送・データを確認し、実際の入力や既定動作を再現するものではありません。",
+            "labId": "LAB-14"
+          }
+        },
+        {
+          "id": "REF-2.2.1-drop",
+          "kind": "event",
+          "name": "HTMLElement: drop",
+          "summary": "対象がドロップされたことを通知します。",
+          "aliases": [
+            "ondrop"
+          ],
+          "constraints": [
+            "dataTransfer.getDataでデータを読み取れます。",
+            "合成DragEventはブラウザ自身のドラッグ処理・データ保護モードを再現しません。"
+          ],
+          "relatedIds": [
+            "DAY-14",
+            "LAB-14",
+            "CHEAT-2.2.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "drag",
+            "dom"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-drag"
+          ],
+          "syntax": "target.addEventListener('drop', handler)",
+          "syntaxLanguage": "javascript",
+          "event": {
+            "type": "DragEvent",
+            "target": "ドロップ先",
+            "description": "対象がドロップされたことを通知します。"
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const t=document.createElement('div');t.addEventListener('drop',e=>console.log(e.type,e.isTrusted));t.dispatchEvent(new DragEvent('drop',{}));",
+            "context": "独立したブラウザclassic script。合成イベントの配送・データを確認し、実際の入力や既定動作を再現するものではありません。",
+            "labId": "LAB-14"
+          }
+        },
+        {
+          "id": "REF-2.2.1-dragend",
+          "kind": "event",
+          "name": "HTMLElement: dragend",
+          "summary": "ドラッグ操作の終了を通知します。",
+          "aliases": [
+            "ondragend"
+          ],
+          "constraints": [
+            "成功・キャンセルのどちらでも終了時に発生します。",
+            "合成DragEventはブラウザ自身のドラッグ処理・データ保護モードを再現しません。"
+          ],
+          "relatedIds": [
+            "DAY-14",
+            "LAB-14",
+            "CHEAT-2.2.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "drag",
+            "dom"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-drag"
+          ],
+          "syntax": "target.addEventListener('dragend', handler)",
+          "syntaxLanguage": "javascript",
+          "event": {
+            "type": "DragEvent",
+            "target": "ドラッグ元",
+            "description": "ドラッグ操作の終了を通知します。"
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const t=document.createElement('div');t.addEventListener('dragend',e=>console.log(e.type,e.isTrusted));t.dispatchEvent(new DragEvent('dragend',{}));",
+            "context": "独立したブラウザclassic script。合成イベントの配送・データを確認し、実際の入力や既定動作を再現するものではありません。",
+            "labId": "LAB-14"
+          }
+        },
+        {
+          "id": "REF-2.2.1-data-transfer",
+          "kind": "property",
+          "name": "DragEvent.dataTransfer",
+          "summary": "ドラッグデータへの参照を取得します。",
+          "aliases": [],
+          "constraints": [
+            "実際の操作ではドラッグデータストアのモードに応じて読み書きが制限されます。"
+          ],
+          "relatedIds": [
+            "DAY-14",
+            "LAB-14",
+            "CHEAT-2.2.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "drag",
+            "dom"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-drag"
+          ],
+          "syntax": "event.dataTransfer",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "DataTransfer | null",
+            "description": "ドラッグデータへの参照を取得します。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const d=new DataTransfer();d.setData('text/plain','A');const e=new DragEvent('drop',{dataTransfer:d});console.log(e.dataTransfer.getData('text/plain'));",
+            "context": "独立したブラウザclassic script。合成イベントの配送・データを確認し、実際の入力や既定動作を再現するものではありません。",
+            "labId": "LAB-14"
+          }
+        }
+      ]
+    },
+    {
+      "id": "REF-2.2.1-s8",
+      "title": "タッチ接触",
+      "items": [
+        {
+          "id": "REF-2.2.1-touchstart",
+          "kind": "event",
+          "name": "Element: touchstart",
+          "summary": "指などが接触したことを通知します。",
+          "aliases": [
+            "ontouchstart"
+          ],
+          "constraints": [
+            "対応環境に限ります。changedTouchesは今回変化した点、touchesは接触中の点です。"
+          ],
+          "relatedIds": [
+            "DAY-14",
+            "LAB-14",
+            "CHEAT-2.2.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "touch",
+            "dom"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-touch"
+          ],
+          "syntax": "target.addEventListener('touchstart', handler)",
+          "syntaxLanguage": "javascript",
+          "event": {
+            "type": "TouchEvent",
+            "target": "接触開始時の対象など",
+            "description": "指などが接触したことを通知します。"
+          },
+          "tags": [
+            "environment-dependent"
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const t=document.createElement('div');const point=new Touch({identifier:7,target:t,clientX:10});t.addEventListener('touchstart',e=>console.log(e.touches.length,e.changedTouches[0].identifier));t.dispatchEvent(new TouchEvent('touchstart',{touches:[point],changedTouches:[point]}));",
+            "context": "Touch・TouchEventが実装されたChromiumなどの独立したclassic script。合成接触点で、実機の接触やスクロールを再現しません。",
+            "labId": "LAB-14"
+          }
+        },
+        {
+          "id": "REF-2.2.1-touchmove",
+          "kind": "event",
+          "name": "Element: touchmove",
+          "summary": "接触点の移動を通知します。",
+          "aliases": [
+            "ontouchmove"
+          ],
+          "constraints": [
+            "対応環境に限ります。changedTouchesは今回変化した点、touchesは接触中の点です。"
+          ],
+          "relatedIds": [
+            "DAY-14",
+            "LAB-14",
+            "CHEAT-2.2.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "touch",
+            "dom"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-touch"
+          ],
+          "syntax": "target.addEventListener('touchmove', handler)",
+          "syntaxLanguage": "javascript",
+          "event": {
+            "type": "TouchEvent",
+            "target": "接触開始時の対象など",
+            "description": "接触点の移動を通知します。"
+          },
+          "tags": [
+            "environment-dependent"
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const t=document.createElement('div');const point=new Touch({identifier:7,target:t,clientX:10});t.addEventListener('touchmove',e=>console.log(e.touches.length,e.changedTouches[0].identifier));t.dispatchEvent(new TouchEvent('touchmove',{touches:[point],changedTouches:[point]}));",
+            "context": "Touch・TouchEventが実装されたChromiumなどの独立したclassic script。合成接触点で、実機の接触やスクロールを再現しません。",
+            "labId": "LAB-14"
+          }
+        },
+        {
+          "id": "REF-2.2.1-touchend",
+          "kind": "event",
+          "name": "Element: touchend",
+          "summary": "接触が終了したことを通知します。",
+          "aliases": [
+            "ontouchend"
+          ],
+          "constraints": [
+            "対応環境に限ります。changedTouchesは今回変化した点、touchesは接触中の点です。"
+          ],
+          "relatedIds": [
+            "DAY-14",
+            "LAB-14",
+            "CHEAT-2.2.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "touch",
+            "dom"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-touch"
+          ],
+          "syntax": "target.addEventListener('touchend', handler)",
+          "syntaxLanguage": "javascript",
+          "event": {
+            "type": "TouchEvent",
+            "target": "接触開始時の対象など",
+            "description": "接触が終了したことを通知します。"
+          },
+          "tags": [
+            "environment-dependent"
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const t=document.createElement('div');const point=new Touch({identifier:7,target:t,clientX:10});t.addEventListener('touchend',e=>console.log(e.touches.length,e.changedTouches[0].identifier));t.dispatchEvent(new TouchEvent('touchend',{touches:[],changedTouches:[point]}));",
+            "context": "Touch・TouchEventが実装されたChromiumなどの独立したclassic script。合成接触点で、実機の接触やスクロールを再現しません。",
+            "labId": "LAB-14"
+          }
+        },
+        {
+          "id": "REF-2.2.1-touches",
+          "kind": "property",
+          "name": "TouchEvent.touches",
+          "summary": "現在接触中のすべての点です。",
+          "aliases": [],
+          "constraints": [
+            "TouchEvent対応環境で使用します。"
+          ],
+          "relatedIds": [
+            "DAY-14",
+            "LAB-14",
+            "CHEAT-2.2.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "touch",
+            "dom"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-touch"
+          ],
+          "syntax": "event.touches",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "TouchList",
+            "description": "現在接触中のすべての点です。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "console.log(new TouchEvent('touchstart').touches.length);",
+            "context": "独立したブラウザclassic script。合成イベントの配送・データを確認し、実際の入力や既定動作を再現するものではありません。",
+            "labId": "LAB-14"
+          }
+        },
+        {
+          "id": "REF-2.2.1-changed-touches",
+          "kind": "property",
+          "name": "TouchEvent.changedTouches",
+          "summary": "今回のイベントで変化した点です。",
+          "aliases": [],
+          "constraints": [
+            "TouchEvent対応環境で使用します。"
+          ],
+          "relatedIds": [
+            "DAY-14",
+            "LAB-14",
+            "CHEAT-2.2.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "touch",
+            "dom"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-touch"
+          ],
+          "syntax": "event.changedTouches",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "TouchList",
+            "description": "今回のイベントで変化した点です。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "console.log(new TouchEvent('touchstart').changedTouches.length);",
+            "context": "独立したブラウザclassic script。合成イベントの配送・データを確認し、実際の入力や既定動作を再現するものではありません。",
+            "labId": "LAB-14"
+          }
+        },
+        {
+          "id": "REF-2.2.1-target-touches",
+          "kind": "property",
+          "name": "TouchEvent.targetTouches",
+          "summary": "対象要素で接触を開始し、現在も接触中の点です。",
+          "aliases": [],
+          "constraints": [
+            "TouchEvent対応環境で使用します。"
+          ],
+          "relatedIds": [
+            "DAY-14",
+            "LAB-14",
+            "CHEAT-2.2.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "touch",
+            "dom"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-touch"
+          ],
+          "syntax": "event.targetTouches",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "TouchList",
+            "description": "対象要素で接触を開始し、現在も接触中の点です。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "console.log(new TouchEvent('touchstart').targetTouches.length);",
+            "context": "独立したブラウザclassic script。合成イベントの配送・データを確認し、実際の入力や既定動作を再現するものではありません。",
+            "labId": "LAB-14"
+          }
+        }
+      ]
+    },
+    {
+      "id": "REF-2.2.1-s9",
+      "title": "画面回転",
+      "items": [
+        {
+          "id": "REF-2.2.1-orientationchange",
+          "kind": "concept",
+          "name": "Window: orientationchange（旧イベント）",
+          "summary": "端末画面の方向変更を通知する旧イベントです。",
+          "aliases": [
+            "onorientationchange"
+          ],
+          "constraints": [
+            "非推奨で環境依存です。現代のコードはscreen.orientationのchangeイベントを検討します。機器の傾きそのものを示すDeviceOrientationEventとは異なります。"
+          ],
+          "relatedIds": [
+            "DAY-14",
+            "LAB-14",
+            "CHEAT-2.2.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "screen",
+            "rotation",
+            "dom"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-rotation"
+          ],
+          "tags": [
+            "deprecated",
+            "legacy",
+            "environment-dependent"
+          ]
+        },
+        {
+          "id": "REF-2.2.1-screen-orientation",
+          "kind": "concept",
+          "name": "ScreenOrientation",
+          "summary": "画面方向の種類と角度を表すインターフェースです。",
+          "aliases": [
+            "screen.orientation",
+            "change"
+          ],
+          "constraints": [
+            "screen.orientation.addEventListener('change', handler)で方向変更を受け取ります。物理回転・ロックの対応は環境依存です。"
+          ],
+          "relatedIds": [
+            "DAY-14",
+            "LAB-14",
+            "CHEAT-2.2.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "screen",
+            "rotation",
+            "dom"
+          ],
+          "scopeDetailIds": [
+            "2.2.1-rotation"
+          ],
+          "tags": [
+            "supplement",
+            "environment-dependent"
+          ]
+        }
+      ]
+    }
+  ],
+  "referenceVersion": 2,
+  "summary": "イベントを登録・配送するEventTargetと、伝播・既定動作・各種入力の個別契約を調べます。公式範囲の旧イベントも現行仕様と区別します。"
+}
