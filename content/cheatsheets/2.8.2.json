@@ -1,0 +1,506 @@
+{
+  "id": "CHEAT-2.8.2",
+  "kind": "cheatsheet",
+  "title": "高精度時刻（High Resolution Time）",
+  "status": "verified",
+  "scope": [
+    "2.8.2"
+  ],
+  "prerequisites": [
+    "DAY-32",
+    "REF-2.8.2"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "hr",
+      "title": "W3C High Resolution Time Level 3 — Working Draft (2026-11-06)",
+      "url": "https://www.w3.org/TR/2026/WD-hr-time-3-20261106/",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "hr1",
+      "title": "W3C High Resolution Time Level 1 — Superseded Recommendation",
+      "url": "https://www.w3.org/TR/hr-time-1/",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "mdn",
+      "title": "MDN — Performance: now() method",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Performance/now",
+      "checked": "2026-12-19"
+    }
+  ],
+  "sections": [
+    {
+      "id": "CHEAT-2.8.2-s1",
+      "title": "時計の種類と戻り値",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "処理時間の測定と、現在の日時の記録では適した時計が異なります。試験ではPerformanceオブジェクトとnow()の特徴・測定方法が中心です。",
+          "scopeDetailIds": [
+            "2.8.2-clock"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "hr"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.2-h01",
+          "prompt": "経過時間の計測に適した高精度時刻を提供するAPIは［　］です。",
+          "answer": "High Resolution Time",
+          "reason": "壁時計の補正に影響されにくい時間軸を提供します。",
+          "scopeDetailIds": [
+            "2.8.2-clock"
+          ],
+          "sourceIds": [
+            "hr"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.2"
+          ],
+          "labId": "LAB-32"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.2-h02",
+          "prompt": "ブラウザの performance は［　］インターフェースを実装したオブジェクトです。",
+          "answer": "Performance",
+          "reason": "WindowやWorkerの実行環境で利用できます。",
+          "scopeDetailIds": [
+            "2.8.2-clock"
+          ],
+          "sourceIds": [
+            "hr"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.2"
+          ],
+          "labId": "LAB-32"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.2-h03",
+          "prompt": "時刻を高精度で取得する呼び出しは［　］です。",
+          "answer": "performance.now()",
+          "reason": "引数はなく、現在の時間原点からの時間を取得します。",
+          "scopeDetailIds": [
+            "2.8.2-clock"
+          ],
+          "sourceIds": [
+            "hr"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.2"
+          ],
+          "labId": "LAB-32"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.2-h04",
+          "prompt": "performance.now() の戻り値の仕様上の型名は［　］です。",
+          "answer": "DOMHighResTimeStamp",
+          "reason": "JavaScriptではnumberとして扱われます。",
+          "scopeDetailIds": [
+            "2.8.2-clock"
+          ],
+          "sourceIds": [
+            "hr"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.2"
+          ],
+          "labId": "LAB-32"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.2-h05",
+          "prompt": "performance.now() の戻り値の単位は［　］です。",
+          "answer": "ミリ秒",
+          "reason": "秒に直すには1000で割ります。",
+          "scopeDetailIds": [
+            "2.8.2-clock"
+          ],
+          "sourceIds": [
+            "hr"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.2"
+          ],
+          "labId": "LAB-32"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.2-h06",
+          "prompt": "typeof performance.now() の結果は［　］です。",
+          "answer": "number",
+          "reason": "整数である必要はなく、小数部を持つことがあります。",
+          "scopeDetailIds": [
+            "2.8.2-clock"
+          ],
+          "sourceIds": [
+            "hr"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.2"
+          ],
+          "labId": "LAB-32"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.2-h07",
+          "prompt": "システム時計の補正を受けない、同じ原点で逆行しない時計を［　］時計と呼びます。",
+          "answer": "単調",
+          "reason": "前と同じ値になる場合はあります。",
+          "scopeDetailIds": [
+            "2.8.2-clock"
+          ],
+          "sourceIds": [
+            "hr"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.2"
+          ],
+          "labId": "LAB-32"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.2-h08",
+          "prompt": "Date.now() が基準とするのは［　］です。",
+          "answer": "Unixエポック",
+          "reason": "UTCの1970年1月1日0時からのミリ秒です。",
+          "scopeDetailIds": [
+            "2.8.2-clock"
+          ],
+          "sourceIds": [
+            "hr",
+            "mdn"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.2"
+          ],
+          "labId": "LAB-32"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.2-h09",
+          "prompt": "システム時計の変更の影響を受ける可能性があるのは performance.now() と Date.now() のうち［　］です。",
+          "answer": "Date.now()",
+          "reason": "日時の記録には適していますが、処理時間測定では時計補正が影響します。",
+          "scopeDetailIds": [
+            "2.8.2-clock"
+          ],
+          "sourceIds": [
+            "hr",
+            "mdn"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.2"
+          ],
+          "labId": "LAB-32"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.8.2-s2",
+      "title": "経過時間を計算する",
+      "blocks": [
+        {
+          "type": "diagram",
+          "text": "時間原点 ───── 開始 s ───── 終了 e\n                      |← e - s →|",
+          "alt": "同一時間原点で測った終了時刻から開始時刻を引くと経過時間になります。",
+          "scopeDetailIds": [
+            "2.8.2-clock"
+          ],
+          "sourceIds": [
+            "hr"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.2-h10",
+          "prompt": "同じ時間原点で取得した start と end から経過時間を求める式は［　］です。",
+          "answer": "end - start",
+          "reason": "単位はミリ秒です。",
+          "scopeDetailIds": [
+            "2.8.2-clock"
+          ],
+          "sourceIds": [
+            "hr"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.2"
+          ],
+          "labId": "LAB-32"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.2-h11",
+          "prompt": "start = 120.25、end = 123.75 のとき、経過時間は［　］msです。",
+          "answer": "3.5",
+          "reason": "123.75 - 120.25 = 3.5です。",
+          "scopeDetailIds": [
+            "2.8.2-clock"
+          ],
+          "sourceIds": [
+            "hr"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.2"
+          ],
+          "labId": "LAB-32"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.2-h12",
+          "prompt": "経過時間が1500msのとき秒に直すと［　］秒です。",
+          "answer": "1.5",
+          "reason": "1500 / 1000 = 1.5です。",
+          "scopeDetailIds": [
+            "2.8.2-clock"
+          ],
+          "sourceIds": [
+            "hr"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.2"
+          ],
+          "labId": "LAB-32"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.2-h13",
+          "prompt": "同じ時間原点で連続してnow()を取得した場合、後の値が前の値以上であるという比較結果は［　］です。",
+          "answer": "true",
+          "reason": "単調非減少であり、同じ値を取ることも許されます。",
+          "scopeDetailIds": [
+            "2.8.2-clock"
+          ],
+          "sourceIds": [
+            "hr"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.2"
+          ],
+          "labId": "LAB-32"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.2-h14",
+          "prompt": "丸めによって連続する取得値が同じだった場合、測った経過時間は［　］msになり得ます。",
+          "answer": "0",
+          "reason": "処理が存在しないという意味ではありません。",
+          "scopeDetailIds": [
+            "2.8.2-clock"
+          ],
+          "sourceIds": [
+            "hr"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.2"
+          ],
+          "labId": "LAB-32"
+        },
+        {
+          "type": "paragraph",
+          "text": "短い計算の実行時間は固定値では予測できません。JIT、GC、他の処理や計測の負荷によっても変化します。",
+          "scopeDetailIds": [
+            "2.8.2-clock"
+          ],
+          "sourceIds": [
+            "hr"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.2-h15",
+          "prompt": "const s = performance.now(); const sum = Array.from({length:1000}, (_,i)=>i+1).reduce((a,b)=>a+b,0); const e = performance.now(); の sum は［　］です。",
+          "answer": "500500",
+          "reason": "1から1000までの和は1000×1001÷2です。",
+          "scopeDetailIds": [
+            "2.8.2-clock"
+          ],
+          "sourceIds": [
+            "hr"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.2"
+          ],
+          "labId": "LAB-32"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.2-h16",
+          "prompt": "上のコードで Number.isFinite(e - s) && e >= s の結果は、正常な同一環境では［　］です。",
+          "answer": "true",
+          "reason": "有限な数値で非負であることを確認し、時刻の具体値は固定しません。",
+          "scopeDetailIds": [
+            "2.8.2-clock"
+          ],
+          "sourceIds": [
+            "hr"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.2"
+          ],
+          "labId": "LAB-32"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.8.2-s3",
+      "title": "時間原点と精度の制約",
+      "blocks": [
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.2-h17",
+          "prompt": "現在の時間原点のUnixエポック相当の時刻を返す読み取り専用プロパティは performance.［　］です。",
+          "answer": "timeOrigin",
+          "reason": "壁時計のDate.now()そのものではなく単調時計から対応付けられた値です。",
+          "scopeDetailIds": [
+            "2.8.2-clock"
+          ],
+          "sourceIds": [
+            "hr"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.2"
+          ],
+          "labId": "LAB-32"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.2-h18",
+          "prompt": "関連するWindowとWorkerでnow()の値を比較するには、各now()に［　］を加え共通基準に変換します。",
+          "answer": "performance.timeOrigin",
+          "reason": "時間原点が異なる値同士を直接引くことはできません。",
+          "scopeDetailIds": [
+            "2.8.2-clock"
+          ],
+          "sourceIds": [
+            "hr"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.2"
+          ],
+          "labId": "LAB-32"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.2-h19",
+          "prompt": "固定データA: timeOrigin=100000, now=250.5、B: timeOrigin=100200, now=80.75。共通基準でB−Aは［　］msです。",
+          "answer": "30.25",
+          "reason": "100280.75 - 100250.5 = 30.25です。実測値ではありません。",
+          "scopeDetailIds": [
+            "2.8.2-clock"
+          ],
+          "sourceIds": [
+            "hr"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.2"
+          ],
+          "labId": "LAB-32"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.2-h20",
+          "prompt": "同じ固定データでB.now−A.nowは［　］msとなりますが、時間原点が異なるので経過時間として不適切です。",
+          "answer": "-169.75",
+          "reason": "80.75 - 250.5 = -169.75です。",
+          "scopeDetailIds": [
+            "2.8.2-clock"
+          ],
+          "sourceIds": [
+            "hr"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.2"
+          ],
+          "labId": "LAB-32"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.2-h21",
+          "prompt": "高精度時刻を利用すると必ずナノ秒単位の精度が得られるという説明は［　］です。",
+          "answer": "誤り",
+          "reason": "セキュリティやプライバシー対策などで時間分解能は制限されます。",
+          "scopeDetailIds": [
+            "2.8.2-clock"
+          ],
+          "sourceIds": [
+            "hr"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.2"
+          ],
+          "labId": "LAB-32"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.2-h22",
+          "prompt": "旧High Resolution Time Level 1のnow()は［　］を基準としていました。",
+          "answer": "navigationStart",
+          "reason": "現行仕様の時間原点と歴史的な基準を区別します。",
+          "scopeDetailIds": [
+            "2.8.2-clock"
+          ],
+          "sourceIds": [
+            "hr",
+            "hr1"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.2"
+          ],
+          "labId": "LAB-32"
+        },
+        {
+          "type": "paragraph",
+          "text": "補足：現行の仕様では時間の丸めの基準は通常100μs、クロスオリジン分離環境では5μs、または実装が定めるそれより粗い値です。特定分解能が得られる保証ではありません。OSスリープ中の挙動にも実装差があるため、長期間の日時記録には用途に応じて壁時計と区別します。",
+          "scopeDetailIds": [
+            "2.8.2-clock"
+          ],
+          "sourceIds": [
+            "hr",
+            "mdn"
+          ]
+        },
+        {
+          "type": "labLink",
+          "labId": "LAB-32",
+          "text": "LAB-32：実ブラウザで操作と計算の時間を測る"
+        }
+      ]
+    }
+  ]
+}
