@@ -1,3 +1,4 @@
+import {referenceIndex} from '../src/model.js';
 import {mkdir,readFile,writeFile,rm,realpath,stat,readdir,lstat} from 'node:fs/promises';
 import {resolve,relative,isAbsolute} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
@@ -30,11 +31,25 @@ function projectQuestion(q){
  }
  return out;
 }
+function projectReferenceItem(i){
+ const out=pick(i,['id','kind','name','summary','aliases','syntax','syntaxLanguage','constraints','notes','tags','relatedIds','sourceIds','scopeDetailIds']);
+ if(i.parameters!==undefined)out.parameters=i.parameters.map(p=>pick(p,['name','type','required','defaultValue','description']));
+ if(i.returns!==undefined)out.returns=pick(i.returns,['type','description']);
+ if(i.value!==undefined)out.value=pick(i.value,['type','description','readOnly']);
+ if(i.event!==undefined)out.event=pick(i.event,['type','target','description']);
+ if(i.exceptions!==undefined)out.exceptions=i.exceptions.map(e=>pick(e,['name','condition']));
+ if(i.example!==undefined)out.example=pick(i.example,['language','code','context','labId']);
+ return out;
+}
 export function projectDocument(doc){
  if(!kinds.has(doc.kind)||doc.status!=='verified')throw Error('Unapproved public document');
  const out=pick(doc,['id','kind','title','status','scope','prerequisites','minutes']);
  out.sources=doc.sources.map(s=>pick(s,['id','title','url','checked']));
- if(['lesson','reference','cheatsheet'].includes(doc.kind))out.sections=doc.sections.map(s=>({...pick(s,['id','title']),blocks:s.blocks.map(projectBlock)}));
+ if(doc.kind==='reference'&&doc.referenceVersion===2){
+  out.referenceVersion=2;out.summary=doc.summary;
+  out.sections=doc.sections.map(s=>({...pick(s,['id','title']),items:s.items.map(projectReferenceItem)}));
+ }
+ else if(['lesson','reference','cheatsheet'].includes(doc.kind))out.sections=doc.sections.map(s=>({...pick(s,['id','title']),blocks:s.blocks.map(projectBlock)}));
  else if(['quiz','mock'].includes(doc.kind))out.questions=doc.questions.map(projectQuestion);
  else if(doc.kind==='lab')out.examples=doc.examples.map(e=>({...pick(e,['id','title','mode','source','context','requirements','reset','expected','sourceRefs']),test:pick(e.test,['method','status','evidence'])}));
  return out;
@@ -48,7 +63,7 @@ export function publicData(corpus){
    for(const term of d.terms)terms.get(id).add(term);
   }
  }
- const entries=corpus.tasks.filter(t=>kinds.has(t.kind)).map(t=>({id:t.id,kind:t.kind,title:verified.get(t.id)?.title??t.title,scope:t.scope??[],ready:verified.has(t.id),terms:[...(terms.get(t.id)??[])]}));
+ const entries=corpus.tasks.filter(t=>kinds.has(t.kind)).map(t=>({id:t.id,kind:t.kind,title:verified.get(t.id)?.title??t.title,scope:t.scope??[],ready:verified.has(t.id),terms:[...(terms.get(t.id)??[])],referenceItems:referenceIndex(verified.get(t.id))}));
  const scopes=corpus.coverage.items.map(({id,domain,group,title,weight})=>({id,domain,group,title,weight}));
  const labTargets=Object.fromEntries([...verified.values()].filter(d=>d.kind==='lab').flatMap(d=>d.examples.map(e=>[e.id,d.id])));
  return {verified,catalog:{version:1,entries,scopes,labTargets}};

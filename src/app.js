@@ -1,5 +1,5 @@
-import {categories,categoryFor,parseRoute,hrefFor,filterEntries,groupByScope,neighbors} from './model.js';
-import {node,link,renderSections,renderSources} from './render.js';
+import {categories,categoryFor,parseRoute,hrefFor,filterEntries,groupByScope,neighbors,filterReferenceItems,referenceKindLabels} from './model.js';
+import {node,link,renderSections,renderSources,renderReference} from './render.js';
 import {renderLab} from './playground/ui.js';
 import {renderQuiz,renderMock,attachCheatTools} from './practice/ui.js';
 import {createProgress,STORAGE_KEY} from './progress/model.js';
@@ -81,9 +81,14 @@ function renderIndex(category){
  const form=node('div',null,{class:'search-form'}),label=node('label','教材を検索（名称・公式ID・技術用語）',{for:'catalog-search'}),input=node('input',null,{id:'catalog-search',type:'search',autocomplete:'off',placeholder:'例: 2.5.1 localStorage'}), results=node('div',null,{id:'results'});
  form.append(label,input);main.append(form,results);
  function draw(){
-  const entries=filterEntries(rows,input.value);
+  const entries=filterEntries(rows,input.value), items=category==='references'?filterReferenceItems(rows,input.value):[];
   results.replaceChildren();
-  if(!entries.length){results.append(node('p','該当する教材はありません。'));status.textContent='0件の教材';return;}
+  if(!entries.length&&!items.length){results.append(node('p','該当する教材はありません。'));status.textContent='0件の教材';return;}
+  if(items.length){
+   const list=node('ul',null,{class:'index-list'});
+   for(const {entry,item} of items){const li=node('li'),label=node('div');label.append(link(entry.id,item.name,item.id),node('span',entry.id+' / '+referenceKindLabels[item.kind],{class:'scope'}));li.append(label);list.append(li);}
+   results.append(node('h2','個別項目'),list);
+  }
   if(grouped){
    for(const group of groupByScope(entries,catalog.scopes)){
     const s=node('section',null,{id:'scope-'+group.id});s.append(node('h2',group.id+' '+group.label),indexList(group.entries));results.append(s);
@@ -113,7 +118,7 @@ function renderRelated(entry){
 async function renderDoc(route,ticket){
  const {entry,section,category}=route;
  if(lastDoc?.id===entry.id&&section&&document.getElementById(section)){
-  const el=document.getElementById(section);if(el.matches('details.cloze'))el.open=true;el.scrollIntoView({block:'start'});(el.querySelector('h2,summary')??el).focus?.({preventScroll:true});return;
+  const el=document.getElementById(section);if(el.matches('details.cloze'))el.open=true;el.scrollIntoView({block:'start'});(el.querySelector('h2,h3,summary')??el).focus?.({preventScroll:true});return;
  }
  startPage(entry.id+' '+entry.title,category);lastDoc=null;
  if(entry.scope.length)main.append(node('p','公式範囲: '+entry.scope.join(' / '),{class:'meta'}));
@@ -124,7 +129,10 @@ async function renderDoc(route,ticket){
  if(ticket!==seq)return;
  if(doc.id!==entry.id||doc.status!=='verified')throw new Error('教材IDまたは状態の不一致');
  lastDoc=entry;
- if(['lesson','reference','cheatsheet'].includes(doc.kind)){
+ if(doc.kind==='reference'&&doc.referenceVersion===2){
+  main.append(renderReference(doc,catalog),renderSources(doc.sources));
+  setToc([...doc.sections.flatMap(s=>s.items.map(i=>({id:i.id,title:i.name}))),{id:'sources',title:'出典'}],entry.id);
+ }else if(['lesson','reference','cheatsheet'].includes(doc.kind)){
   main.append(renderSections(doc),renderSources(doc.sources));
   if(doc.kind==='lesson')main.append(renderLessonProgress(doc,progress));
   if(doc.kind==='cheatsheet'){attachClozeProgress(main,doc,progress);disposePractice=attachCheatTools(main,doc,progress);}
@@ -144,7 +152,7 @@ async function renderDoc(route,ticket){
  renderRelated(entry);
  if(section){
   const el=document.getElementById(section);
-  if(el){if(el.matches('details.cloze'))el.open=true;el.scrollIntoView({block:'start'});(el.querySelector('h2,summary')??el).focus?.({preventScroll:true});}
+  if(el){if(el.matches('details.cloze'))el.open=true;el.scrollIntoView({block:'start'});(el.querySelector('h2,h3,summary')??el).focus?.({preventScroll:true});}
   else status.textContent='指定した節は見つかりません。';
  }
 }

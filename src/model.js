@@ -20,7 +20,7 @@ export function parseRoute(hash,catalog) {
 export function filterEntries(entries,query) {
  const words=query.normalize('NFKC').toLowerCase().trim().split(/\s+/).filter(Boolean);
  return entries.filter(e=>{
-  const hay=[e.id,e.title,...e.scope,...(e.terms??[])].join(' ').normalize('NFKC').toLowerCase();
+  const hay=[e.id,e.title,...e.scope,...(e.terms??[]),...(e.referenceItems??[]).flatMap(i=>[i.name,...i.aliases,...i.scopeDetailIds])].join(' ').normalize('NFKC').toLowerCase();
   return words.every(w=>hay.includes(w));
  });
 }
@@ -36,4 +36,24 @@ export function groupByScope(entries,scopes) {
 export function neighbors(entries,id) {
  const i=entries.findIndex(e=>e.id===id);
  return i<0 ? {} : {previous:entries[i-1],next:entries[i+1]};
+}
+
+export const referenceKindLabels=Object.freeze({interface:'インターフェース',constructor:'コンストラクター',method:'メソッド',property:'プロパティ',event:'イベント',concept:'用語・概念',syntax:'構文',operator:'演算子',rule:'規則',header:'ヘッダー'});
+export function referenceIndex(doc){
+ if(doc?.kind!=='reference'||doc.referenceVersion!==2)return [];
+ return doc.sections.flatMap(s=>s.items.map(i=>({id:i.id,name:i.name,kind:i.kind,aliases:[...i.aliases],scopeDetailIds:[...i.scopeDetailIds]})));
+}
+export function filterReferenceItems(entries,query){
+ const words=query.normalize('NFKC').toLowerCase().trim().split(/\s+/).filter(Boolean);
+ if(!words.length)return [];
+ return entries.filter(e=>e.kind==='reference'&&e.ready).flatMap(entry=>(entry.referenceItems??[]).filter(item=>{
+  const hay=[entry.id,entry.title,...entry.scope,item.id,item.name,item.kind,referenceKindLabels[item.kind],...item.aliases,...item.scopeDetailIds].join(' ').normalize('NFKC').toLowerCase();
+  return words.every(w=>hay.includes(w));
+ }).map(item=>({entry,item})));
+}
+export function resolveReferenceTarget(entries,key){
+ const entry=entries.find(e=>e.id===key);
+ if(entry)return {id:entry.id,title:entry.id+' '+entry.title};
+ for(const e of entries){const i=e.referenceItems?.find(i=>i.id===key);if(i)return {id:e.id,section:i.id,title:i.name};}
+ return null;
 }

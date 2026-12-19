@@ -164,3 +164,15 @@ button:disabled{opacity:.6;cursor:not-allowed}
  .lab-color-active .lab-editor-mirror{display:none}
  .lab-color-active .lab-editor{background:white;color:black;-webkit-text-fill-color:black}
 }
+
+/* REF v2: dictionary sections, not lesson cards. */
+.reference-index ul{display:flex;flex-wrap:wrap;gap:.45rem 1.2rem;list-style:none;padding:0}
+.reference-index h3{margin:.85rem 0 .3rem}
+.reference-item{border-top:1px solid var(--line);padding:1rem 0;margin:1rem 0;scroll-margin-top:1rem}
+.reference-item h3{font-size:1.2rem;overflow-wrap:anywhere;margin-top:0}
+.reference-item h4{margin:1.1rem 0 .35rem;font-size:1rem}
+.reference-fields dt{font-weight:bold;margin-top:.6rem}
+.reference-fields dd{margin:.2rem 0 .6rem;overflow-wrap:anywhere}
+.reference-code-header{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem}
+.reference-code pre{margin:.4rem 0 1rem}
+.reference-item .table-scroll{max-width:100%}
