@@ -1,0 +1,3789 @@
+{
+  "id": "REF-2.1.1",
+  "kind": "reference",
+  "title": "JavaScript文法（値・演算子・組み込み・関数）",
+  "status": "verified",
+  "scope": [
+    "2.1.1"
+  ],
+  "prerequisites": [
+    "DAY-02",
+    "DAY-03",
+    "DAY-04",
+    "DAY-05",
+    "DAY-06",
+    "DAY-07"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "ecma",
+      "title": "ECMAScript Language Specification (ECMA-262)",
+      "url": "https://tc39.es/ecma262/",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "webidl",
+      "title": "WHATWG Web IDL Standard",
+      "url": "https://webidl.spec.whatwg.org/",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "memory",
+      "title": "MDN JavaScript memory management",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Memory_management",
+      "checked": "2026-12-20"
+    }
+  ],
+  "sections": [
+    {
+      "id": "REF-2.1.1-s1",
+      "title": "値・型・プロパティ",
+      "items": [
+        {
+          "id": "REF-2.1.1-variable",
+          "kind": "concept",
+          "name": "変数（束縛）",
+          "summary": "識別子と値を関連付けます。変数自体が固定された型を持つわけではありません。",
+          "aliases": [],
+          "constraints": [
+            "宣言の種類によってスコープや再代入の可否が異なります。"
+          ],
+          "relatedIds": [
+            "DAY-02",
+            "LAB-02",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-values"
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "let x=1;x='a';console.log(typeof x);",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-02"
+          }
+        },
+        {
+          "id": "REF-2.1.1-primitive",
+          "kind": "concept",
+          "name": "プリミティブ型",
+          "summary": "Undefined・Null・Boolean・String・Symbol・Number・BigIntの7種類です。",
+          "aliases": [
+            "型",
+            "primitive"
+          ],
+          "constraints": [
+            "プリミティブ値自体は不変です。文字列の一部を代入で書き換えることはできません。"
+          ],
+          "relatedIds": [
+            "DAY-02",
+            "LAB-02",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-values"
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "let a=1,b=a;b=2;console.log(a,b);",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-02"
+          }
+        },
+        {
+          "id": "REF-2.1.1-object",
+          "kind": "concept",
+          "name": "オブジェクト型",
+          "summary": "プロパティを持ち、同一性で比較される値です。関数や配列も含まれます。",
+          "aliases": [],
+          "constraints": [
+            "代入では同じオブジェクトを参照する値がコピーされ、オブジェクト全体が複製されるわけではありません。"
+          ],
+          "relatedIds": [
+            "DAY-02",
+            "LAB-02",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-values"
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const a={n:1},b=a;b.n=2;console.log(a.n,a===b,a==={n:2});",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-02"
+          }
+        },
+        {
+          "id": "REF-2.1.1-interface",
+          "kind": "concept",
+          "name": "インターフェイス",
+          "summary": "Web APIなどの利用者から見える操作・属性の契約です。",
+          "aliases": [],
+          "constraints": [
+            "ECMAScriptの型とWeb IDLのインターフェイスは同じ分類ではありません。JavaScriptのinterface宣言構文ではありません。"
+          ],
+          "relatedIds": [
+            "DAY-02",
+            "LAB-02",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma",
+            "webidl"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-values"
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "console.log(typeof Object,typeof Math);",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-02"
+          }
+        },
+        {
+          "id": "REF-2.1.1-property",
+          "kind": "concept",
+          "name": "プロパティ",
+          "summary": "オブジェクトに属する名前付きの値またはアクセサーです。",
+          "aliases": [],
+          "constraints": [
+            "キーは文字列またはSymbolです。存在しないキーの読み出しは通常undefinedですが、継承先やアクセサーも考慮します。"
+          ],
+          "relatedIds": [
+            "DAY-02",
+            "LAB-02",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-values"
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const o={x:1};o['y']=2;console.log(o.x,o.y,o.z);",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-02"
+          }
+        }
+      ]
+    },
+    {
+      "id": "REF-2.1.1-s2",
+      "title": "特殊値・数値の範囲",
+      "items": [
+        {
+          "id": "REF-2.1.1-infinity",
+          "kind": "property",
+          "name": "Infinity",
+          "summary": "正の無限大を表す数値です。",
+          "aliases": [],
+          "constraints": [
+            "有限の最大値とは異なります。Infinity-InfinityはNaNです。"
+          ],
+          "relatedIds": [
+            "DAY-02",
+            "LAB-02",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-special"
+          ],
+          "syntax": "Infinity",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "number",
+            "description": "正の無限大を表す数値です。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "console.log(1/0, -1/0, Infinity+1);",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-02"
+          }
+        },
+        {
+          "id": "REF-2.1.1-nan",
+          "kind": "property",
+          "name": "NaN",
+          "summary": "数値演算の結果が非数値であることなどを示すNumber値です。",
+          "aliases": [],
+          "constraints": [
+            "NaNの判定に===を使いません。Number.isNaNは型変換をしません。"
+          ],
+          "relatedIds": [
+            "DAY-02",
+            "LAB-02",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-special"
+          ],
+          "syntax": "NaN",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "number",
+            "description": "数値演算の結果が非数値であることなどを示すNumber値です。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "console.log(typeof NaN,NaN===NaN,Number.isNaN(NaN));",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-02"
+          }
+        },
+        {
+          "id": "REF-2.1.1-max-value",
+          "kind": "property",
+          "name": "Number.MAX_VALUE",
+          "summary": "表現できる最大の有限の正のNumber値です。",
+          "aliases": [],
+          "constraints": [
+            "安全に整数を表現できる上限のMAX_SAFE_INTEGERとは異なります。"
+          ],
+          "relatedIds": [
+            "DAY-02",
+            "LAB-02",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-special"
+          ],
+          "syntax": "Number.MAX_VALUE",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "number",
+            "description": "表現できる最大の有限の正のNumber値です。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "console.log(Number.isFinite(Number.MAX_VALUE),Number.MAX_VALUE*2===Infinity);",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-02"
+          }
+        },
+        {
+          "id": "REF-2.1.1-min-value",
+          "kind": "property",
+          "name": "Number.MIN_VALUE",
+          "summary": "表現可能な0より大きい最小のNumber値です。",
+          "aliases": [],
+          "constraints": [
+            "負の最小値ではありません。有限の負方向の限界は-Number.MAX_VALUEです。"
+          ],
+          "relatedIds": [
+            "DAY-02",
+            "LAB-02",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-special"
+          ],
+          "syntax": "Number.MIN_VALUE",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "number",
+            "description": "表現可能な0より大きい最小のNumber値です。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "console.log(Number.MIN_VALUE>0,Number.MIN_VALUE/2===0);",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-02"
+          }
+        },
+        {
+          "id": "REF-2.1.1-null",
+          "kind": "concept",
+          "name": "null",
+          "summary": "意図的な値の不在を表すプリミティブ値です。",
+          "aliases": [],
+          "constraints": [
+            "typeof nullがobjectになるのは歴史的な仕様で、null自体はオブジェクトではありません。"
+          ],
+          "relatedIds": [
+            "DAY-02",
+            "LAB-02",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-special"
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "console.log(typeof null,null===undefined,null==undefined);",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-02"
+          }
+        },
+        {
+          "id": "REF-2.1.1-undefined",
+          "kind": "property",
+          "name": "undefined",
+          "summary": "未初期化のvar、戻り値の省略、存在しないプロパティなどで得られるプリミティブ値です。",
+          "aliases": [],
+          "constraints": [
+            "未宣言識別子を通常の式として評価するとReferenceErrorです。"
+          ],
+          "relatedIds": [
+            "DAY-02",
+            "LAB-02",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-special"
+          ],
+          "syntax": "undefined",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "undefined",
+            "description": "未初期化のvar、戻り値の省略、存在しないプロパティなどで得られるプリミティブ値です。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "let x;console.log(x,({}).missing,(()=>{})());",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-02"
+          }
+        }
+      ]
+    },
+    {
+      "id": "REF-2.1.1-s3",
+      "title": "演算子",
+      "items": [
+        {
+          "id": "REF-2.1.1-arithmetic",
+          "kind": "operator",
+          "name": "算術演算子",
+          "summary": "数値演算を行います。+は文字列連結にも使われます。",
+          "aliases": [],
+          "constraints": [
+            "Number同士の除算は整数への切り捨てを行いません。BigIntとNumberを直接混ぜる算術演算は通常TypeErrorです。"
+          ],
+          "relatedIds": [
+            "DAY-03",
+            "LAB-03",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ],
+          "syntax": "a + b; a - b; a * b; a / b; a % b; a ** b",
+          "syntaxLanguage": "javascript",
+          "example": {
+            "language": "javascript",
+            "code": "console.log(1+'2','6'-2,5%2,2**3, -5%2);",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-03"
+          }
+        },
+        {
+          "id": "REF-2.1.1-assignment",
+          "kind": "operator",
+          "name": "代入・更新演算子",
+          "summary": "値を代入・更新します。",
+          "aliases": [],
+          "constraints": [
+            "後置++の式の値は更新前、前置++は更新後です。"
+          ],
+          "relatedIds": [
+            "DAY-03",
+            "LAB-03",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ],
+          "syntax": "x = y; x += y; x++; ++x",
+          "syntaxLanguage": "javascript",
+          "example": {
+            "language": "javascript",
+            "code": "let x=1;console.log(x++,++x,x);",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-03"
+          }
+        },
+        {
+          "id": "REF-2.1.1-equal",
+          "kind": "operator",
+          "name": "==",
+          "summary": "型変換を伴う等価比較です。",
+          "aliases": [],
+          "constraints": [
+            "比較の型によって変換規則が異なります。一般的な厳密比較には===を使います。"
+          ],
+          "relatedIds": [
+            "DAY-03",
+            "LAB-03",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ],
+          "syntax": "a == b",
+          "syntaxLanguage": "javascript",
+          "example": {
+            "language": "javascript",
+            "code": "console.log(0=='0',null==undefined,[]==false);",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-03"
+          }
+        },
+        {
+          "id": "REF-2.1.1-strict-equal",
+          "kind": "operator",
+          "name": "===",
+          "summary": "型変換なしの厳密等価比較です。",
+          "aliases": [],
+          "constraints": [
+            "オブジェクトは同一性を比較します。Object.isはNaNと符号付き0の扱いが異なります。"
+          ],
+          "relatedIds": [
+            "DAY-03",
+            "LAB-03",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ],
+          "syntax": "a === b",
+          "syntaxLanguage": "javascript",
+          "example": {
+            "language": "javascript",
+            "code": "console.log(1==='1',0===-0,NaN===NaN);",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-03"
+          }
+        },
+        {
+          "id": "REF-2.1.1-not-equal",
+          "kind": "operator",
+          "name": "!=",
+          "summary": "等価比較==の結果を反転します。",
+          "aliases": [],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-03",
+            "LAB-03",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ],
+          "syntax": "a != b",
+          "syntaxLanguage": "javascript",
+          "example": {
+            "language": "javascript",
+            "code": "console.log(1!='1',null!=undefined);",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-03"
+          }
+        },
+        {
+          "id": "REF-2.1.1-strict-not-equal",
+          "kind": "operator",
+          "name": "!==",
+          "summary": "厳密等価比較===の結果を反転します。",
+          "aliases": [],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-03",
+            "LAB-03",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ],
+          "syntax": "a !== b",
+          "syntaxLanguage": "javascript",
+          "example": {
+            "language": "javascript",
+            "code": "console.log(1!=='1',NaN!==NaN);",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-03"
+          }
+        },
+        {
+          "id": "REF-2.1.1-gt",
+          "kind": "operator",
+          "name": ">",
+          "summary": "左辺が右辺より大きいか比較します。",
+          "aliases": [],
+          "constraints": [
+            "両方文字列の場合はUTF-16コード単位に基づく辞書式比較です。"
+          ],
+          "relatedIds": [
+            "DAY-03",
+            "LAB-03",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ],
+          "syntax": "a > b",
+          "syntaxLanguage": "javascript",
+          "example": {
+            "language": "javascript",
+            "code": "console.log(10>2,'10'>'2',NaN>0);",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-03"
+          }
+        },
+        {
+          "id": "REF-2.1.1-lt",
+          "kind": "operator",
+          "name": "<",
+          "summary": "左辺が右辺より小さいか比較します。",
+          "aliases": [],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-03",
+            "LAB-03",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ],
+          "syntax": "a < b",
+          "syntaxLanguage": "javascript",
+          "example": {
+            "language": "javascript",
+            "code": "console.log(2<10,'2'<'10');",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-03"
+          }
+        },
+        {
+          "id": "REF-2.1.1-ge",
+          "kind": "operator",
+          "name": ">=",
+          "summary": "左辺が右辺以上か比較します。",
+          "aliases": [],
+          "constraints": [
+            "NaNではfalseになるため、常に!(a<b)と等価ではありません。"
+          ],
+          "relatedIds": [
+            "DAY-03",
+            "LAB-03",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ],
+          "syntax": "a >= b",
+          "syntaxLanguage": "javascript",
+          "example": {
+            "language": "javascript",
+            "code": "console.log(2>=2,NaN>=0);",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-03"
+          }
+        },
+        {
+          "id": "REF-2.1.1-le",
+          "kind": "operator",
+          "name": "<=",
+          "summary": "左辺が右辺以下か比較します。",
+          "aliases": [],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-03",
+            "LAB-03",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ],
+          "syntax": "a <= b",
+          "syntaxLanguage": "javascript",
+          "example": {
+            "language": "javascript",
+            "code": "console.log(2<=2,NaN<=0);",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-03"
+          }
+        },
+        {
+          "id": "REF-2.1.1-in",
+          "kind": "operator",
+          "name": "in",
+          "summary": "自身または継承先に指定キーのプロパティが存在するか判定します。",
+          "aliases": [],
+          "constraints": [
+            "値がundefinedでも存在する場合はtrueです。右辺はオブジェクトである必要があります。"
+          ],
+          "relatedIds": [
+            "DAY-03",
+            "LAB-03",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ],
+          "syntax": "key in object",
+          "syntaxLanguage": "javascript",
+          "exceptions": [
+            {
+              "name": "TypeError",
+              "condition": "右辺がプリミティブの場合。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const o=Object.create({x:1});o.y=undefined;console.log('x' in o,'y' in o,Object.hasOwn(o,'x'));",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-03"
+          }
+        },
+        {
+          "id": "REF-2.1.1-instanceof",
+          "kind": "operator",
+          "name": "instanceof",
+          "summary": "通常はConstructor.prototypeが左辺のプロトタイプチェーンにあるか判定します。",
+          "aliases": [],
+          "constraints": [
+            "Symbol.hasInstanceで判定をカスタマイズできます。別realmでは同種の組み込み型でも判定が異なることがあります。"
+          ],
+          "relatedIds": [
+            "DAY-03",
+            "LAB-03",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ],
+          "syntax": "value instanceof Constructor",
+          "syntaxLanguage": "javascript",
+          "example": {
+            "language": "javascript",
+            "code": "console.log([] instanceof Array,[] instanceof Object,1 instanceof Number);",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-03"
+          }
+        },
+        {
+          "id": "REF-2.1.1-logical",
+          "kind": "operator",
+          "name": "論理演算子",
+          "summary": "真偽値への変換や短絡評価を使って値を選びます。",
+          "aliases": [],
+          "constraints": [
+            "&&と||はオペランドの値を返すことがあります。??はnullとundefinedだけを欠損扱いします（ES2020）。"
+          ],
+          "relatedIds": [
+            "DAY-03",
+            "LAB-03",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ],
+          "syntax": "a && b; a || b; !a; a ?? b",
+          "syntaxLanguage": "javascript",
+          "example": {
+            "language": "javascript",
+            "code": "console.log(0||7,0??7,'x'&&3,!0);",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-03"
+          }
+        },
+        {
+          "id": "REF-2.1.1-bitwise",
+          "kind": "operator",
+          "name": "ビット演算子",
+          "summary": "Numberでは原則32ビット整数表現でビットを操作します。",
+          "aliases": [],
+          "constraints": [
+            "Numberのシフト量は下位5ビットが使われます。>>>は符号なし右シフトで、BigIntには使えません。"
+          ],
+          "relatedIds": [
+            "DAY-03",
+            "LAB-03",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ],
+          "syntax": "a & b; a | b; a ^ b; ~a; a << b; a >> b; a >>> b",
+          "syntaxLanguage": "javascript",
+          "example": {
+            "language": "javascript",
+            "code": "console.log(5&3,5|3,5^3,~0,-1>>>0,1<<32);",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-03"
+          }
+        },
+        {
+          "id": "REF-2.1.1-typeof",
+          "kind": "operator",
+          "name": "typeof",
+          "summary": "値の型を表す文字列を返します。",
+          "aliases": [],
+          "constraints": [
+            "未宣言の単純識別子ではundefinedを返せますが、TDZ内の束縛はReferenceErrorです。"
+          ],
+          "relatedIds": [
+            "DAY-03",
+            "LAB-03",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ],
+          "syntax": "typeof expression",
+          "syntaxLanguage": "javascript",
+          "example": {
+            "language": "javascript",
+            "code": "console.log(typeof null,typeof [],typeof (()=>{}),typeof notDeclared);",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-03"
+          }
+        },
+        {
+          "id": "REF-2.1.1-new",
+          "kind": "operator",
+          "name": "new",
+          "summary": "コンストラクターを呼び出してオブジェクトを生成します。",
+          "aliases": [],
+          "constraints": [
+            "通常のコンストラクターが明示的にオブジェクトを返す場合はその結果を使います。アロー関数などはコンストラクターではありません。"
+          ],
+          "relatedIds": [
+            "DAY-03",
+            "LAB-03",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ],
+          "syntax": "new Constructor(args)",
+          "syntaxLanguage": "javascript",
+          "example": {
+            "language": "javascript",
+            "code": "function C(n){this.n=n}const o=new C(4);console.log(o.n,o instanceof C);",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-03"
+          }
+        },
+        {
+          "id": "REF-2.1.1-delete",
+          "kind": "operator",
+          "name": "delete",
+          "summary": "自身のプロパティを削除します。",
+          "aliases": [],
+          "constraints": [
+            "配列要素をdeleteしてもlengthは減りません。非configurableプロパティでは非strictならfalse、strictならTypeErrorです。"
+          ],
+          "relatedIds": [
+            "DAY-03",
+            "LAB-03",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ],
+          "syntax": "delete object.key",
+          "syntaxLanguage": "javascript",
+          "example": {
+            "language": "javascript",
+            "code": "const o={x:1};console.log(delete o.x,'x' in o,delete o.missing);",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-03"
+          }
+        },
+        {
+          "id": "REF-2.1.1-void",
+          "kind": "operator",
+          "name": "void",
+          "summary": "オペランドを評価した後、undefinedを返します。",
+          "aliases": [],
+          "constraints": [
+            "式の副作用は取り消されません。"
+          ],
+          "relatedIds": [
+            "DAY-03",
+            "LAB-03",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ],
+          "syntax": "void expression",
+          "syntaxLanguage": "javascript",
+          "example": {
+            "language": "javascript",
+            "code": "let x=0;console.log(void (x=3),x);",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-03"
+          }
+        }
+      ]
+    },
+    {
+      "id": "REF-2.1.1-s4",
+      "title": "制御文と例外",
+      "items": [
+        {
+          "id": "REF-2.1.1-if",
+          "kind": "syntax",
+          "name": "if/else",
+          "summary": "条件の真偽値変換で分岐します。",
+          "aliases": [],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-04",
+            "LAB-04",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-control"
+          ],
+          "syntax": "if (condition) { /* ... */ } else { /* ... */ }",
+          "syntaxLanguage": "javascript",
+          "example": {
+            "language": "javascript",
+            "code": "let x='';if(x)console.log('yes');else console.log('no');",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-04"
+          }
+        },
+        {
+          "id": "REF-2.1.1-switch",
+          "kind": "syntax",
+          "name": "switch / case",
+          "summary": "caseを厳密等価比較で選びます。",
+          "aliases": [
+            "case"
+          ],
+          "constraints": [
+            "breakなどがなければ後続のcaseやdefaultへ進みます。"
+          ],
+          "relatedIds": [
+            "DAY-04",
+            "LAB-04",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-control"
+          ],
+          "syntax": "switch (x) { case value: statement; break; default: statement; }",
+          "syntaxLanguage": "javascript",
+          "example": {
+            "language": "javascript",
+            "code": "switch(1){case '1':console.log('str');break;case 1:console.log('num');default:console.log('next')}",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-04"
+          }
+        },
+        {
+          "id": "REF-2.1.1-break",
+          "kind": "syntax",
+          "name": "break",
+          "summary": "対象のループまたはswitchから抜けます。",
+          "aliases": [],
+          "constraints": [
+            "ラベル付きbreakでは指定された外側の文から抜けられます。"
+          ],
+          "relatedIds": [
+            "DAY-04",
+            "LAB-04",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-control"
+          ],
+          "syntax": "break;",
+          "syntaxLanguage": "javascript",
+          "example": {
+            "language": "javascript",
+            "code": "for(let i=0;i<4;i++){if(i===2)break;console.log(i)}",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-04"
+          }
+        },
+        {
+          "id": "REF-2.1.1-continue",
+          "kind": "syntax",
+          "name": "continue",
+          "summary": "対象のループの次の反復へ進みます。",
+          "aliases": [],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-04",
+            "LAB-04",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-control"
+          ],
+          "syntax": "continue;",
+          "syntaxLanguage": "javascript",
+          "example": {
+            "language": "javascript",
+            "code": "for(let i=0;i<4;i++){if(i===2)continue;console.log(i)}",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-04"
+          }
+        },
+        {
+          "id": "REF-2.1.1-while",
+          "kind": "syntax",
+          "name": "while",
+          "summary": "条件を先に評価し、真の間だけ繰り返します。",
+          "aliases": [],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-04",
+            "LAB-04",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-control"
+          ],
+          "syntax": "while (condition) { /* ... */ }",
+          "syntaxLanguage": "javascript",
+          "example": {
+            "language": "javascript",
+            "code": "let n=0;while(n<2){console.log(n);n++}",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-04"
+          }
+        },
+        {
+          "id": "REF-2.1.1-do-while",
+          "kind": "syntax",
+          "name": "do...while",
+          "summary": "本体を実行してから条件を評価します。",
+          "aliases": [
+            "do",
+            "while"
+          ],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-04",
+            "LAB-04",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-control"
+          ],
+          "syntax": "do { /* ... */ } while (condition);",
+          "syntaxLanguage": "javascript",
+          "example": {
+            "language": "javascript",
+            "code": "let n=0;do{n++}while(false);console.log(n);",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-04"
+          }
+        },
+        {
+          "id": "REF-2.1.1-for",
+          "kind": "syntax",
+          "name": "for",
+          "summary": "初期化、条件、更新を指定して繰り返します。",
+          "aliases": [],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-04",
+            "LAB-04",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-control"
+          ],
+          "syntax": "for (init; test; update) { /* ... */ }",
+          "syntaxLanguage": "javascript",
+          "example": {
+            "language": "javascript",
+            "code": "let s=0;for(let i=1;i<=3;i++)s+=i;console.log(s);",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-04"
+          }
+        },
+        {
+          "id": "REF-2.1.1-for-in",
+          "kind": "syntax",
+          "name": "for...in",
+          "summary": "列挙可能な文字列キーを反復します。",
+          "aliases": [
+            "for/in"
+          ],
+          "constraints": [
+            "継承された列挙可能なキーを含みます。Symbolキーは列挙しません。配列の値の反復にはfor...ofを検討します。"
+          ],
+          "relatedIds": [
+            "DAY-04",
+            "LAB-04",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-control"
+          ],
+          "syntax": "for (const key in object) { /* ... */ }",
+          "syntaxLanguage": "javascript",
+          "example": {
+            "language": "javascript",
+            "code": "const o=Object.create({a:1});o.b=2;console.log(Object.keys(o).join(','));for(const k in o)console.log(k);",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-04"
+          }
+        },
+        {
+          "id": "REF-2.1.1-for-of",
+          "kind": "syntax",
+          "name": "for...of",
+          "summary": "イテラブルから値を順に取得します。",
+          "aliases": [],
+          "constraints": [
+            "通常のオブジェクトはそのままではイテラブルではありません。"
+          ],
+          "relatedIds": [
+            "DAY-04",
+            "LAB-04",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-control"
+          ],
+          "syntax": "for (const value of iterable) { /* ... */ }",
+          "syntaxLanguage": "javascript",
+          "tags": [
+            "supplement"
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "for(const v of [10,20])console.log(v);",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-04"
+          }
+        },
+        {
+          "id": "REF-2.1.1-throw",
+          "kind": "syntax",
+          "name": "throw",
+          "summary": "値を例外として送出し、通常の処理を中断します。",
+          "aliases": [],
+          "constraints": [
+            "任意の値をthrowできますが、診断にはErrorオブジェクトが便利です。throw直後に改行できません。"
+          ],
+          "relatedIds": [
+            "DAY-04",
+            "LAB-04",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-control"
+          ],
+          "syntax": "throw expression;",
+          "syntaxLanguage": "javascript",
+          "example": {
+            "language": "javascript",
+            "code": "try{throw new Error('bad')}catch(e){console.log(e.message)}",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-04"
+          }
+        },
+        {
+          "id": "REF-2.1.1-try-catch",
+          "kind": "syntax",
+          "name": "try/catch/finally",
+          "summary": "例外の捕捉と終了時の処理を記述します。",
+          "aliases": [
+            "try/catch"
+          ],
+          "constraints": [
+            "finally内のreturnやthrowは先行する完了を上書きする場合があります。tryにはcatchまたはfinallyが必要です。"
+          ],
+          "relatedIds": [
+            "DAY-04",
+            "LAB-04",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-control"
+          ],
+          "syntax": "try { /* ... */ } catch (e) { /* ... */ } finally { /* ... */ }",
+          "syntaxLanguage": "javascript",
+          "example": {
+            "language": "javascript",
+            "code": "function f(){try{return 1}finally{console.log('finally')}}console.log(f());",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-04"
+          }
+        }
+      ]
+    },
+    {
+      "id": "REF-2.1.1-s5",
+      "title": "配列",
+      "items": [
+        {
+          "id": "REF-2.1.1-array",
+          "kind": "constructor",
+          "name": "Array()",
+          "summary": "配列を生成します。",
+          "aliases": [],
+          "constraints": [
+            "単一のNumber引数が不正な配列長の場合はRangeErrorです。配列リテラルは単一数値でも要素を作ります。"
+          ],
+          "relatedIds": [
+            "DAY-04",
+            "LAB-04",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-array"
+          ],
+          "syntax": "Array(...items); new Array(length)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "items / length",
+              "type": "any",
+              "description": "複数引数は要素、単一のNumber引数はlengthとして扱います。",
+              "required": false
+            }
+          ],
+          "returns": {
+            "type": "Array",
+            "description": "新しい配列。"
+          },
+          "exceptions": [
+            {
+              "name": "RangeError",
+              "condition": "単一のNumber引数が0以上2^32未満の整数でない場合。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const a=new Array(3),b=Array.of(3);console.log(a.length,0 in a,b.length,b[0]);",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-04"
+          }
+        },
+        {
+          "id": "REF-2.1.1-array-is-array",
+          "kind": "method",
+          "name": "Array.isArray()",
+          "summary": "値が配列か判定します。",
+          "aliases": [],
+          "constraints": [
+            "別realmの配列も判定できます。"
+          ],
+          "relatedIds": [
+            "DAY-04",
+            "LAB-04",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-array"
+          ],
+          "syntax": "Array.isArray(value)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "any",
+              "description": "判定対象。",
+              "required": true
+            }
+          ],
+          "returns": {
+            "type": "boolean",
+            "description": "配列ならtrue。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "console.log(Array.isArray([]),Array.isArray({length:0}));",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-04"
+          }
+        },
+        {
+          "id": "REF-2.1.1-array-length",
+          "kind": "property",
+          "name": "Arrayインスタンスのlength",
+          "summary": "配列の長さを表します。",
+          "aliases": [],
+          "constraints": [
+            "長さを縮めると範囲外の要素を削除します。伸ばしても通常は空要素を作るだけです。"
+          ],
+          "relatedIds": [
+            "DAY-04",
+            "LAB-04",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-array"
+          ],
+          "syntax": "array.length",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "number",
+            "description": "0以上2^32未満の整数。",
+            "readOnly": false
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const a=[1,2,3];a.length=1;console.log(a.length,a[2]);a.length=3;console.log(2 in a);",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-04"
+          }
+        },
+        {
+          "id": "REF-2.1.1-sparse",
+          "kind": "concept",
+          "name": "疎配列",
+          "summary": "添字位置にプロパティが存在しない空要素を持つ配列です。",
+          "aliases": [],
+          "constraints": [
+            "空要素の扱いはメソッドにより異なります。mapは通常その位置を飛ばします。"
+          ],
+          "relatedIds": [
+            "DAY-04",
+            "LAB-04",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-array"
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const a=[,undefined];console.log(a.length,0 in a,1 in a);console.log(a.map(()=>1).join(','));",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-04"
+          }
+        },
+        {
+          "id": "REF-2.1.1-multidimensional",
+          "kind": "concept",
+          "name": "多次元配列",
+          "summary": "配列の要素として別の配列を保持する構造です。",
+          "aliases": [],
+          "constraints": [
+            "fillに同じ配列を渡すと参照を共有します。独立した行にはArray.fromの生成関数などを使います。"
+          ],
+          "relatedIds": [
+            "DAY-04",
+            "LAB-04",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-array"
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const a=Array(2).fill([]);a[0].push(1);console.log(a[1].length);",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-04"
+          }
+        },
+        {
+          "id": "REF-2.1.1-array-push",
+          "kind": "method",
+          "name": "Array.prototype.push()",
+          "summary": "末尾に要素を追加します。",
+          "aliases": [],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-04",
+            "LAB-04",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-array"
+          ],
+          "syntax": "array.push(...items)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "items",
+              "type": "any",
+              "description": "追加する値の列。",
+              "required": false
+            }
+          ],
+          "returns": {
+            "type": "number",
+            "description": "新しいlength。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "const a=[1];console.log(a.push(2,3),a.join(','));",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-04"
+          }
+        },
+        {
+          "id": "REF-2.1.1-array-pop",
+          "kind": "method",
+          "name": "Array.prototype.pop()",
+          "summary": "末尾の要素を取り除きます。",
+          "aliases": [],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-04",
+            "LAB-04",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-array"
+          ],
+          "syntax": "array.pop()",
+          "syntaxLanguage": "javascript",
+          "parameters": [],
+          "returns": {
+            "type": "any",
+            "description": "取り除いた値。空ならundefined。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "const a=[1,2];console.log(a.pop(),a.length);",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-04"
+          }
+        }
+      ]
+    },
+    {
+      "id": "REF-2.1.1-s6",
+      "title": "組み込みオブジェクト",
+      "items": [
+        {
+          "id": "REF-2.1.1-boolean",
+          "kind": "constructor",
+          "name": "Boolean()",
+          "summary": "真偽値へ変換します。new付きではラッパーオブジェクトを作ります。",
+          "aliases": [],
+          "constraints": [
+            "falseを包むオブジェクトも真偽値変換ではtrueです。"
+          ],
+          "relatedIds": [
+            "DAY-05",
+            "LAB-05",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-builtins"
+          ],
+          "syntax": "Boolean(value); new Boolean(value)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "any",
+              "description": "変換対象。",
+              "required": false
+            }
+          ],
+          "returns": {
+            "type": "boolean | Boolean object",
+            "description": "関数呼び出しではプリミティブ、newではオブジェクト。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "console.log(Boolean('false'),Boolean(0),Boolean(new Boolean(false)));",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-05"
+          }
+        },
+        {
+          "id": "REF-2.1.1-date",
+          "kind": "constructor",
+          "name": "Date()",
+          "summary": "時刻を扱うDateを生成します。",
+          "aliases": [],
+          "constraints": [
+            "数値の時刻はUTC基準のミリ秒です。複数数値引数のmonthIndexは0始まりで、通常ローカル時刻として解釈します。"
+          ],
+          "relatedIds": [
+            "DAY-05",
+            "LAB-05",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-builtins"
+          ],
+          "syntax": "new Date(); new Date(value); new Date(year,monthIndex,...); Date()",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "value / components",
+              "type": "number | string | Date",
+              "description": "ミリ秒、日時文字列、または年月など。",
+              "required": false
+            }
+          ],
+          "returns": {
+            "type": "Date | string",
+            "description": "new付きではDate、関数呼び出しでは現在日時の文字列。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "const d=new Date(0);console.log(d.toISOString(),d.getTime());",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-05"
+          }
+        },
+        {
+          "id": "REF-2.1.1-date-gettime",
+          "kind": "method",
+          "name": "Date.prototype.getTime()",
+          "summary": "時刻の数値を取得します。",
+          "aliases": [],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-05",
+            "LAB-05",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-builtins"
+          ],
+          "syntax": "date.getTime()",
+          "syntaxLanguage": "javascript",
+          "parameters": [],
+          "returns": {
+            "type": "number",
+            "description": "1970-01-01T00:00:00Zからのミリ秒。無効な日時ならNaN。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "console.log(new Date(1000).getTime(),Number.isNaN(new Date('invalid').getTime()));",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-05"
+          }
+        },
+        {
+          "id": "REF-2.1.1-error",
+          "kind": "constructor",
+          "name": "Error()",
+          "summary": "例外情報を持つErrorを作ります。",
+          "aliases": [],
+          "constraints": [
+            "生成しただけでは例外を送出しません。stackの表現は実装依存です。"
+          ],
+          "relatedIds": [
+            "DAY-05",
+            "LAB-05",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-builtins"
+          ],
+          "syntax": "new Error(message[,options]); Error(message[,options])",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "message",
+              "type": "any",
+              "description": "文字列化されるメッセージ。",
+              "required": false
+            },
+            {
+              "name": "options",
+              "type": "object",
+              "description": "causeなどの指定。",
+              "required": false
+            }
+          ],
+          "returns": {
+            "type": "Error",
+            "description": "新しいErrorオブジェクト。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "const e=new Error('bad');console.log(e.name,e.message,e instanceof Error);",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-05"
+          }
+        },
+        {
+          "id": "REF-2.1.1-json",
+          "kind": "concept",
+          "name": "JSON",
+          "summary": "JSONテキストとJavaScript値を相互変換する組み込みオブジェクトです。",
+          "aliases": [],
+          "constraints": [
+            "JSONは関数やコンストラクターではありません。JSON形式はJavaScriptのオブジェクトリテラルと同じではありません。"
+          ],
+          "relatedIds": [
+            "DAY-05",
+            "LAB-05",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-builtins"
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "console.log(typeof JSON,JSON.parse('{\"x\":1}').x);",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-05"
+          }
+        },
+        {
+          "id": "REF-2.1.1-json-parse",
+          "kind": "method",
+          "name": "JSON.parse()",
+          "summary": "JSONテキストをJavaScript値に変換します。",
+          "aliases": [],
+          "constraints": [
+            "キーは二重引用符で囲みます。末尾カンマ・コメントは標準JSONでは認めません。"
+          ],
+          "relatedIds": [
+            "DAY-05",
+            "LAB-05",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-builtins"
+          ],
+          "syntax": "JSON.parse(text[,reviver])",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "text",
+              "type": "string",
+              "description": "JSONテキスト。",
+              "required": true
+            },
+            {
+              "name": "reviver",
+              "type": "Function",
+              "description": "復元時の変換関数。",
+              "required": false
+            }
+          ],
+          "returns": {
+            "type": "any",
+            "description": "復元された値。"
+          },
+          "exceptions": [
+            {
+              "name": "SyntaxError",
+              "condition": "JSON構文が不正な場合。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "console.log(JSON.parse('{\"x\":2}').x);try{JSON.parse('{x:2}')}catch(e){console.log(e.name)}",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-05"
+          }
+        },
+        {
+          "id": "REF-2.1.1-json-stringify",
+          "kind": "method",
+          "name": "JSON.stringify()",
+          "summary": "JavaScript値をJSON文字列へ変換します。",
+          "aliases": [],
+          "constraints": [
+            "通常、循環参照やBigIntの直接変換はTypeErrorです。関数・undefinedはオブジェクト内では省略、配列内ではnullとなることがあります。"
+          ],
+          "relatedIds": [
+            "DAY-05",
+            "LAB-05",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-builtins"
+          ],
+          "syntax": "JSON.stringify(value[,replacer[,space]])",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "any",
+              "description": "変換対象。",
+              "required": true
+            },
+            {
+              "name": "replacer",
+              "type": "Function | Array | null",
+              "description": "置換関数または対象キー指定。",
+              "required": false
+            },
+            {
+              "name": "space",
+              "type": "number | string",
+              "description": "インデント。",
+              "required": false
+            }
+          ],
+          "returns": {
+            "type": "string | undefined",
+            "description": "JSONテキストまたは変換対象外のundefined。"
+          },
+          "exceptions": [
+            {
+              "name": "TypeError",
+              "condition": "循環参照などJSON化できない対象に遭遇した場合。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "console.log(JSON.stringify({a:undefined,b:2}),JSON.stringify([undefined,NaN]));",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-05"
+          }
+        },
+        {
+          "id": "REF-2.1.1-math",
+          "kind": "concept",
+          "name": "Math",
+          "summary": "数学定数と数学関数を提供する組み込みオブジェクトです。",
+          "aliases": [],
+          "constraints": [
+            "Mathはコンストラクターではありません。Math.random()の範囲は0以上1未満で、暗号用途には不適切です。"
+          ],
+          "relatedIds": [
+            "DAY-05",
+            "LAB-05",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-builtins"
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "console.log(Math.floor(-1.2),Math.ceil(-1.2),Math.round(-1.5));",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-05"
+          }
+        },
+        {
+          "id": "REF-2.1.1-math-floor",
+          "kind": "method",
+          "name": "Math.floor()",
+          "summary": "x以下の最大の整数を表すNumber値を返します。",
+          "aliases": [],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-05",
+            "LAB-05",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-builtins"
+          ],
+          "syntax": "Math.floor(x)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "number",
+              "description": "丸め対象。",
+              "required": true
+            }
+          ],
+          "returns": {
+            "type": "number",
+            "description": "負の無限大方向に丸めた値。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "console.log(Math.floor(1.9),Math.floor(-1.1));",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-05"
+          }
+        },
+        {
+          "id": "REF-2.1.1-math-ceil",
+          "kind": "method",
+          "name": "Math.ceil()",
+          "summary": "x以上の最小の整数を表すNumber値を返します。",
+          "aliases": [],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-05",
+            "LAB-05",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-builtins"
+          ],
+          "syntax": "Math.ceil(x)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "number",
+              "description": "丸め対象。",
+              "required": true
+            }
+          ],
+          "returns": {
+            "type": "number",
+            "description": "正の無限大方向に丸めた値。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "console.log(Math.ceil(1.1),Math.ceil(-1.9));",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-05"
+          }
+        },
+        {
+          "id": "REF-2.1.1-math-round",
+          "kind": "method",
+          "name": "Math.round()",
+          "summary": "最も近い整数を表すNumber値を返します。同距離なら正の無限大側です。",
+          "aliases": [],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-05",
+            "LAB-05",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-builtins"
+          ],
+          "syntax": "Math.round(x)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "number",
+              "description": "丸め対象。",
+              "required": true
+            }
+          ],
+          "returns": {
+            "type": "number",
+            "description": "丸めた値。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "console.log(Math.round(1.5),Math.round(-1.5));",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-05"
+          }
+        },
+        {
+          "id": "REF-2.1.1-number",
+          "kind": "constructor",
+          "name": "Number()",
+          "summary": "数値に変換します。new付きではNumberラッパーを生成します。",
+          "aliases": [],
+          "constraints": [
+            "文字列全体の数値変換とparseInt/parseFloatの先頭部分の読み取りは異なります。"
+          ],
+          "relatedIds": [
+            "DAY-05",
+            "LAB-05",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-builtins"
+          ],
+          "syntax": "Number(value); new Number(value)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "any",
+              "description": "変換対象。",
+              "required": false
+            }
+          ],
+          "returns": {
+            "type": "number | Number object",
+            "description": "関数呼び出しではプリミティブ。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "console.log(Number('12'),Number('12px'),Number(''),Number(null));",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-05"
+          }
+        },
+        {
+          "id": "REF-2.1.1-number-isnan",
+          "kind": "method",
+          "name": "Number.isNaN()",
+          "summary": "値がNumber型のNaNかを判定します。",
+          "aliases": [],
+          "constraints": [
+            "型変換を行いません。"
+          ],
+          "relatedIds": [
+            "DAY-05",
+            "LAB-05",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-builtins"
+          ],
+          "syntax": "Number.isNaN(value)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "any",
+              "description": "判定対象。",
+              "required": true
+            }
+          ],
+          "returns": {
+            "type": "boolean",
+            "description": "NaNならtrue。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "console.log(Number.isNaN(NaN),Number.isNaN('x'));",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-05"
+          }
+        },
+        {
+          "id": "REF-2.1.1-number-isfinite",
+          "kind": "method",
+          "name": "Number.isFinite()",
+          "summary": "値が有限のNumber型かを判定します。",
+          "aliases": [],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-05",
+            "LAB-05",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-builtins"
+          ],
+          "syntax": "Number.isFinite(value)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "any",
+              "description": "判定対象。",
+              "required": true
+            }
+          ],
+          "returns": {
+            "type": "boolean",
+            "description": "有限のNumberならtrue。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "console.log(Number.isFinite('3'),Number.isFinite(3),Number.isFinite(Infinity));",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-05"
+          }
+        },
+        {
+          "id": "REF-2.1.1-object-constructor",
+          "kind": "constructor",
+          "name": "Object()",
+          "summary": "通常の呼び出しでは値をオブジェクトとして扱います。",
+          "aliases": [],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-05",
+            "LAB-05",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-builtins"
+          ],
+          "syntax": "Object(value); new Object(value)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "any",
+              "description": "対象。null/undefinedなら新しい通常オブジェクト。",
+              "required": false
+            }
+          ],
+          "returns": {
+            "type": "Object",
+            "description": "オブジェクト値。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "const x={};console.log(Object(x)===x,typeof Object(3),typeof Object(null));",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-05"
+          }
+        },
+        {
+          "id": "REF-2.1.1-regexp",
+          "kind": "constructor",
+          "name": "RegExp()",
+          "summary": "正規表現を生成・取得します。",
+          "aliases": [],
+          "constraints": [
+            "文字列リテラル経由ではバックスラッシュを文字列としてエスケープする必要があります。"
+          ],
+          "relatedIds": [
+            "DAY-05",
+            "LAB-05",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-builtins"
+          ],
+          "syntax": "new RegExp(pattern[,flags]); RegExp(pattern[,flags])",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "pattern",
+              "type": "string | RegExp",
+              "description": "パターン。",
+              "required": false
+            },
+            {
+              "name": "flags",
+              "type": "string",
+              "description": "g/i/mなどのフラグ。",
+              "required": false
+            }
+          ],
+          "returns": {
+            "type": "RegExp",
+            "description": "正規表現オブジェクト。"
+          },
+          "exceptions": [
+            {
+              "name": "SyntaxError",
+              "condition": "パターンやフラグが不正な場合。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const r=new RegExp('a','i');console.log(r.test('A'),r.test('b'));",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-05"
+          }
+        },
+        {
+          "id": "REF-2.1.1-regexp-test",
+          "kind": "method",
+          "name": "RegExp.prototype.test()",
+          "summary": "一致する箇所があるか判定します。",
+          "aliases": [],
+          "constraints": [
+            "g/yフラグ付きではlastIndexを利用・更新するため、同じ入力でも結果が変わる場合があります。"
+          ],
+          "relatedIds": [
+            "DAY-05",
+            "LAB-05",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-builtins"
+          ],
+          "syntax": "regexp.test(string)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "string",
+              "type": "string",
+              "description": "検索対象。",
+              "required": true
+            }
+          ],
+          "returns": {
+            "type": "boolean",
+            "description": "一致すればtrue。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "const r=/a/g;console.log(r.test('a'),r.lastIndex,r.test('a'),r.lastIndex);",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-05"
+          }
+        },
+        {
+          "id": "REF-2.1.1-regexp-exec",
+          "kind": "method",
+          "name": "RegExp.prototype.exec()",
+          "summary": "一致情報を取得します。",
+          "aliases": [],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-05",
+            "LAB-05",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-builtins"
+          ],
+          "syntax": "regexp.exec(string)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "string",
+              "type": "string",
+              "description": "検索対象。",
+              "required": true
+            }
+          ],
+          "returns": {
+            "type": "Array | null",
+            "description": "マッチ結果配列またはnull。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "const m=/(a)(b)/.exec('xab');console.log(m[0],m[1],m.index);",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-05"
+          }
+        },
+        {
+          "id": "REF-2.1.1-string",
+          "kind": "constructor",
+          "name": "String()",
+          "summary": "文字列へ変換します。new付きはラッパーです。",
+          "aliases": [],
+          "constraints": [
+            "文字列のlengthはUTF-16コード単位数であり、見た目の文字数とは限りません。"
+          ],
+          "relatedIds": [
+            "DAY-05",
+            "LAB-05",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-builtins"
+          ],
+          "syntax": "String(value); new String(value)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "any",
+              "description": "変換対象。",
+              "required": false
+            }
+          ],
+          "returns": {
+            "type": "string | String object",
+            "description": "関数呼び出しでは文字列。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "console.log(String(3),String(null),typeof new String('x'));",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-05"
+          }
+        },
+        {
+          "id": "REF-2.1.1-string-indexof",
+          "kind": "method",
+          "name": "String.prototype.indexOf()",
+          "summary": "指定文字列の最初の位置を探します。",
+          "aliases": [],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-05",
+            "LAB-05",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-builtins"
+          ],
+          "syntax": "string.indexOf(searchString[,position])",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "searchString",
+              "type": "string",
+              "description": "検索文字列。",
+              "required": true
+            },
+            {
+              "name": "position",
+              "type": "number",
+              "description": "検索開始位置。",
+              "required": false,
+              "defaultValue": "0"
+            }
+          ],
+          "returns": {
+            "type": "number",
+            "description": "位置。見つからなければ-1。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "console.log('abcabc'.indexOf('bc',2),'abc'.indexOf('z'));",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-05"
+          }
+        },
+        {
+          "id": "REF-2.1.1-string-slice",
+          "kind": "method",
+          "name": "String.prototype.slice()",
+          "summary": "文字列の範囲を切り出します。",
+          "aliases": [],
+          "constraints": [
+            "負の位置は末尾基準で扱われます。元の文字列は変化しません。"
+          ],
+          "relatedIds": [
+            "DAY-05",
+            "LAB-05",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-builtins"
+          ],
+          "syntax": "string.slice(start[,end])",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "start",
+              "type": "number",
+              "description": "開始位置。",
+              "required": true
+            },
+            {
+              "name": "end",
+              "type": "number",
+              "description": "終了位置（含まない）。",
+              "required": false
+            }
+          ],
+          "returns": {
+            "type": "string",
+            "description": "部分文字列。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "console.log('abcdef'.slice(1,3),'abcdef'.slice(-2));",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-05"
+          }
+        }
+      ]
+    },
+    {
+      "id": "REF-2.1.1-s7",
+      "title": "グローバル関数",
+      "items": [
+        {
+          "id": "REF-2.1.1-decode-uri",
+          "kind": "method",
+          "name": "decodeURI()",
+          "summary": "URI全体向けのエスケープを復号します。",
+          "aliases": [],
+          "constraints": [
+            "URIの予約文字に対応する一部のエスケープは保持されます。"
+          ],
+          "relatedIds": [
+            "DAY-05",
+            "LAB-05",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-global-functions"
+          ],
+          "syntax": "decodeURI(string)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "string",
+              "type": "string",
+              "description": "対象文字列。",
+              "required": true
+            }
+          ],
+          "returns": {
+            "type": "string",
+            "description": "変換結果。"
+          },
+          "exceptions": [
+            {
+              "name": "URIError",
+              "condition": "不正なサロゲートや不正なパーセント符号化など、対象操作で無効な文字列の場合。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "console.log(decodeURI('a%20b%2F'));",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-05"
+          }
+        },
+        {
+          "id": "REF-2.1.1-decode-uri-component",
+          "kind": "method",
+          "name": "decodeURIComponent()",
+          "summary": "URIの構成要素向けのエスケープを復号します。",
+          "aliases": [],
+          "constraints": [
+            "予約文字も復号します。"
+          ],
+          "relatedIds": [
+            "DAY-05",
+            "LAB-05",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-global-functions"
+          ],
+          "syntax": "decodeURIComponent(string)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "string",
+              "type": "string",
+              "description": "対象文字列。",
+              "required": true
+            }
+          ],
+          "returns": {
+            "type": "string",
+            "description": "変換結果。"
+          },
+          "exceptions": [
+            {
+              "name": "URIError",
+              "condition": "不正なサロゲートや不正なパーセント符号化など、対象操作で無効な文字列の場合。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "console.log(decodeURIComponent('a%20b%2F'));",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-05"
+          }
+        },
+        {
+          "id": "REF-2.1.1-encode-uri",
+          "kind": "method",
+          "name": "encodeURI()",
+          "summary": "URI全体の構造を保ちつつ必要な文字を符号化します。",
+          "aliases": [],
+          "constraints": [
+            "URIの区切り記号の一部は符号化しません。入力値の部品を組み立てる場合はencodeURIComponentを検討します。"
+          ],
+          "relatedIds": [
+            "DAY-05",
+            "LAB-05",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-global-functions"
+          ],
+          "syntax": "encodeURI(string)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "string",
+              "type": "string",
+              "description": "対象文字列。",
+              "required": true
+            }
+          ],
+          "returns": {
+            "type": "string",
+            "description": "変換結果。"
+          },
+          "exceptions": [
+            {
+              "name": "URIError",
+              "condition": "不正なサロゲートや不正なパーセント符号化など、対象操作で無効な文字列の場合。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "console.log(encodeURI('https://x.test/a b?x=1&y=2'));",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-05"
+          }
+        },
+        {
+          "id": "REF-2.1.1-encode-uri-component",
+          "kind": "method",
+          "name": "encodeURIComponent()",
+          "summary": "URIの構成要素として文字を符号化します。",
+          "aliases": [],
+          "constraints": [
+            "URL全体をそのまま渡す用途とは区別します。"
+          ],
+          "relatedIds": [
+            "DAY-05",
+            "LAB-05",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-global-functions"
+          ],
+          "syntax": "encodeURIComponent(string)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "string",
+              "type": "string",
+              "description": "対象文字列。",
+              "required": true
+            }
+          ],
+          "returns": {
+            "type": "string",
+            "description": "変換結果。"
+          },
+          "exceptions": [
+            {
+              "name": "URIError",
+              "condition": "不正なサロゲートや不正なパーセント符号化など、対象操作で無効な文字列の場合。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "console.log(encodeURIComponent('a&b=c'));",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-05"
+          }
+        },
+        {
+          "id": "REF-2.1.1-escape",
+          "kind": "method",
+          "name": "escape()",
+          "summary": "旧来の文字コード単位ベースの符号化関数です。",
+          "aliases": [],
+          "constraints": [
+            "ECMA-262 Annex Bの互換機能です。現代のURI符号化にはencodeURI/encodeURIComponentを使います。UTF-8のURI符号化とは異なります。"
+          ],
+          "relatedIds": [
+            "DAY-05",
+            "LAB-05",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-global-functions"
+          ],
+          "syntax": "escape(string)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "string",
+              "type": "string",
+              "description": "対象文字列。",
+              "required": true
+            }
+          ],
+          "returns": {
+            "type": "string",
+            "description": "%XXまたは%uXXXXを含む符号化結果。"
+          },
+          "exceptions": [],
+          "tags": [
+            "deprecated",
+            "legacy"
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "console.log(escape('あ'));",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-05"
+          }
+        },
+        {
+          "id": "REF-2.1.1-unescape",
+          "kind": "method",
+          "name": "unescape()",
+          "summary": "escape形式の符号化を復号する旧関数です。",
+          "aliases": [],
+          "constraints": [
+            "Annex B互換機能です。URIのUTF-8符号化にはdecodeURI/decodeURIComponentを使用します。"
+          ],
+          "relatedIds": [
+            "DAY-05",
+            "LAB-05",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-global-functions"
+          ],
+          "syntax": "unescape(string)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "string",
+              "type": "string",
+              "description": "対象文字列。",
+              "required": true
+            }
+          ],
+          "returns": {
+            "type": "string",
+            "description": "復号結果。"
+          },
+          "exceptions": [],
+          "tags": [
+            "deprecated",
+            "legacy"
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "console.log(unescape('%u3042'));",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-05"
+          }
+        },
+        {
+          "id": "REF-2.1.1-eval",
+          "kind": "method",
+          "name": "eval()",
+          "summary": "文字列をJavaScriptのScriptとして評価します。",
+          "aliases": [],
+          "constraints": [
+            "直接evalと間接evalではスコープが異なります。信頼できない入力を渡してはいけません。CSPで文字列からのコード生成が禁止される場合があります。固定リテラルの仕様例です。"
+          ],
+          "relatedIds": [
+            "DAY-05",
+            "LAB-05",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-global-functions"
+          ],
+          "syntax": "eval(source)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "source",
+              "type": "any",
+              "description": "文字列なら評価対象、文字列でなければその値。",
+              "required": true
+            }
+          ],
+          "returns": {
+            "type": "any",
+            "description": "評価の完了値など。"
+          },
+          "exceptions": [
+            {
+              "name": "SyntaxError",
+              "condition": "ソースが不正な場合。"
+            },
+            {
+              "name": "EvalError",
+              "condition": "ホストの文字列コード生成制約などで禁止された場合。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "function f(){const x=3;return eval('x+2')}console.log(f(),eval(7));",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-05"
+          }
+        },
+        {
+          "id": "REF-2.1.1-isfinite",
+          "kind": "method",
+          "name": "isFinite()",
+          "summary": "Numberへ変換した結果が有限か判定します。",
+          "aliases": [],
+          "constraints": [
+            "Number.isFiniteは型変換を行いません。"
+          ],
+          "relatedIds": [
+            "DAY-05",
+            "LAB-05",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-global-functions"
+          ],
+          "syntax": "isFinite(value)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "any",
+              "description": "判定対象。",
+              "required": true
+            }
+          ],
+          "returns": {
+            "type": "boolean",
+            "description": "変換結果が有限ならtrue。"
+          },
+          "exceptions": [
+            {
+              "name": "TypeError",
+              "condition": "SymbolなどNumberへの暗黙変換が不可能な場合。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "console.log(isFinite('0'),Number.isFinite('0'),isFinite(Infinity));",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-05"
+          }
+        },
+        {
+          "id": "REF-2.1.1-isnan",
+          "kind": "method",
+          "name": "isNaN()",
+          "summary": "Numberへ変換した結果がNaNか判定します。",
+          "aliases": [],
+          "constraints": [
+            "Number.isNaNは変換を行いません。"
+          ],
+          "relatedIds": [
+            "DAY-05",
+            "LAB-05",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-global-functions"
+          ],
+          "syntax": "isNaN(value)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "any",
+              "description": "判定対象。",
+              "required": true
+            }
+          ],
+          "returns": {
+            "type": "boolean",
+            "description": "変換結果がNaNならtrue。"
+          },
+          "exceptions": [
+            {
+              "name": "TypeError",
+              "condition": "SymbolなどNumberへの暗黙変換が不可能な場合。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "console.log(isNaN('x'),Number.isNaN('x'),isNaN(''));",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-05"
+          }
+        },
+        {
+          "id": "REF-2.1.1-parsefloat",
+          "kind": "method",
+          "name": "parseFloat()",
+          "summary": "文字列の先頭から浮動小数点数として解釈できる部分を読み取ります。",
+          "aliases": [],
+          "constraints": [
+            "先頭空白を無視し、有効な最長の接頭部を読み取ります。文字列全体の妥当性を確認する関数ではありません。"
+          ],
+          "relatedIds": [
+            "DAY-05",
+            "LAB-05",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-global-functions"
+          ],
+          "syntax": "parseFloat(string)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "string",
+              "type": "string",
+              "description": "対象文字列。",
+              "required": true
+            }
+          ],
+          "returns": {
+            "type": "number",
+            "description": "数値。読み取れなければNaN。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "console.log(parseFloat('3.5px'),parseFloat('x3'),parseFloat('0x10'));",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-05"
+          }
+        },
+        {
+          "id": "REF-2.1.1-parseint",
+          "kind": "method",
+          "name": "parseInt()",
+          "summary": "文字列の先頭から指定基数の整数を読み取ります。",
+          "aliases": [],
+          "constraints": [
+            "基数省略時、0x/0Xの接頭辞は16進として扱われ、その他は通常10進です。数値の小数部分を切り捨てる用途とは区別します。"
+          ],
+          "relatedIds": [
+            "DAY-05",
+            "LAB-05",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-global-functions"
+          ],
+          "syntax": "parseInt(string[,radix])",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "string",
+              "type": "string",
+              "description": "読み取る対象。",
+              "required": true
+            },
+            {
+              "name": "radix",
+              "type": "number",
+              "description": "基数2〜36。省略または0なら規則により推定。",
+              "required": false
+            }
+          ],
+          "returns": {
+            "type": "number",
+            "description": "整数を表すNumber。読み取れなければNaN。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "console.log(parseInt('12px',10),parseInt('0x10'),parseInt('101',2),parseInt('3.9',10));",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-05"
+          }
+        }
+      ]
+    },
+    {
+      "id": "REF-2.1.1-s8",
+      "title": "関数の定義と呼び出し",
+      "items": [
+        {
+          "id": "REF-2.1.1-function-declaration",
+          "kind": "syntax",
+          "name": "Function：関数宣言",
+          "summary": "関数を宣言し、名前に束縛します。",
+          "aliases": [
+            "Function"
+          ],
+          "constraints": [
+            "通常の関数宣言ではスコープに入る時点で関数オブジェクトが用意されます。関数式を代入する場合とは初期化時点が異なります。"
+          ],
+          "relatedIds": [
+            "DAY-06",
+            "LAB-06",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-function"
+          ],
+          "syntax": "function f(x) { return x; }",
+          "syntaxLanguage": "javascript",
+          "example": {
+            "language": "javascript",
+            "code": "console.log(f(3));function f(x){return x+1}",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-06"
+          }
+        },
+        {
+          "id": "REF-2.1.1-function-expression",
+          "kind": "syntax",
+          "name": "関数式",
+          "summary": "関数オブジェクトを式として生成します。",
+          "aliases": [],
+          "constraints": [
+            "匿名または名前付きで定義できます。returnを省略するとundefinedを返します。"
+          ],
+          "relatedIds": [
+            "DAY-06",
+            "LAB-06",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-function"
+          ],
+          "syntax": "const f = function (x) { return x; };",
+          "syntaxLanguage": "javascript",
+          "example": {
+            "language": "javascript",
+            "code": "const f=function(x){return x*2};console.log(f(3));",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-06"
+          }
+        },
+        {
+          "id": "REF-2.1.1-function-constructor",
+          "kind": "constructor",
+          "name": "Function()",
+          "summary": "文字列から関数を動的に生成します。",
+          "aliases": [],
+          "constraints": [
+            "呼び出し元のレキシカルスコープをクロージャとして取り込みません。信頼できない入力を渡さず、通常は関数式等を使います。固定リテラルの仕様例です。"
+          ],
+          "relatedIds": [
+            "DAY-06",
+            "LAB-06",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-function"
+          ],
+          "syntax": "new Function(...paramArgs, bodyArg); Function(...paramArgs, bodyArg)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "paramArgs",
+              "type": "string",
+              "description": "仮引数の記述。",
+              "required": false
+            },
+            {
+              "name": "bodyArg",
+              "type": "string",
+              "description": "関数本体。",
+              "required": false
+            }
+          ],
+          "returns": {
+            "type": "Function",
+            "description": "生成された関数。"
+          },
+          "exceptions": [
+            {
+              "name": "SyntaxError",
+              "condition": "生成する関数の構文が不正な場合。"
+            },
+            {
+              "name": "EvalError",
+              "condition": "ホストが文字列からのコード生成を禁止した場合など。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "function f(){const localRef=3;return new Function('return typeof localRef')()}console.log(f(),new Function('x','return x+1')(2));",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-06"
+          }
+        }
+      ]
+    },
+    {
+      "id": "REF-2.1.1-s9",
+      "title": "スコープ・クロージャ",
+      "items": [
+        {
+          "id": "REF-2.1.1-scope",
+          "kind": "concept",
+          "name": "スコープ",
+          "summary": "識別子を参照できる範囲です。",
+          "aliases": [],
+          "constraints": [
+            "varの関数スコープとlet/constのブロックスコープ、moduleのスコープを区別します。"
+          ],
+          "relatedIds": [
+            "DAY-06",
+            "LAB-06",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-scope"
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "let x=1;{let x=2;console.log(x)}console.log(x);",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-06"
+          }
+        },
+        {
+          "id": "REF-2.1.1-scope-chain",
+          "kind": "concept",
+          "name": "スコープチェーン",
+          "summary": "現在のレキシカル環境から外側の環境へ識別子を探索する連鎖です。",
+          "aliases": [],
+          "constraints": [
+            "通常のJavaScriptの名前探索は関数の定義位置を基準とし、呼び出した側のローカル変数を直接探索しません。"
+          ],
+          "relatedIds": [
+            "DAY-06",
+            "LAB-06",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-scope"
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const x='outer';function f(){const x='inner';return ()=>x}console.log(f()());",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-06"
+          }
+        },
+        {
+          "id": "REF-2.1.1-global-object",
+          "kind": "concept",
+          "name": "グローバルオブジェクト",
+          "summary": "実行環境のグローバルな組み込み機能などを保持するオブジェクトです。",
+          "aliases": [],
+          "constraints": [
+            "ブラウザのWindow環境、Worker、Nodeではホスト機能が異なります。globalThisは環境横断のグローバルthisへの参照です。グローバルlet/constは一般にオブジェクトのプロパティではありません。"
+          ],
+          "relatedIds": [
+            "DAY-06",
+            "LAB-06",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-scope"
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "console.log(typeof globalThis,globalThis.Math===Math);",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-06"
+          }
+        },
+        {
+          "id": "REF-2.1.1-closure",
+          "kind": "concept",
+          "name": "クロージャ",
+          "summary": "関数と、関数が作成された外側のレキシカル環境との組み合わせです。",
+          "aliases": [],
+          "constraints": [
+            "捕捉されるのは束縛であり、固定された値のコピーとは限りません。"
+          ],
+          "relatedIds": [
+            "DAY-06",
+            "LAB-06",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-scope"
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "function counter(){let n=0;return ()=>++n}const a=counter(),b=counter();console.log(a(),a(),b());",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-06"
+          }
+        },
+        {
+          "id": "REF-2.1.1-gc",
+          "kind": "concept",
+          "name": "ガーベージコレクション",
+          "summary": "到達不能となったオブジェクト等のメモリを実行系が回収する仕組みです。",
+          "aliases": [],
+          "constraints": [
+            "回収時刻は保証されません。循環参照でも根から到達不能なら回収可能です。イベントリスナーなどが参照を保持し続ける場合があります。"
+          ],
+          "relatedIds": [
+            "DAY-06",
+            "LAB-06",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma",
+            "memory"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-scope"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REF-2.1.1-s10",
+      "title": "strict modeと旧構文",
+      "items": [
+        {
+          "id": "REF-2.1.1-strict",
+          "kind": "syntax",
+          "name": "strict mode",
+          "summary": "一部の曖昧な挙動や構文を禁止する厳格モードです。",
+          "aliases": [
+            "strict mode",
+            "strictモード"
+          ],
+          "constraints": [
+            "スクリプトや関数のディレクティブプロローグで指定します。moduleやclass本体は自動的にstrictです。"
+          ],
+          "relatedIds": [
+            "DAY-06",
+            "LAB-06",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-strict"
+          ],
+          "syntax": "'use strict';",
+          "syntaxLanguage": "javascript",
+          "example": {
+            "language": "javascript",
+            "code": "'use strict';function f(){return this}console.log(f()===undefined);try{notDeclaredStrict=1}catch(e){console.log(e.name)}",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-06"
+          }
+        },
+        {
+          "id": "REF-2.1.1-with",
+          "kind": "syntax",
+          "name": "with",
+          "summary": "オブジェクトのプロパティを名前探索に加える旧構文です。",
+          "aliases": [],
+          "constraints": [
+            "非strictのclassic scriptでのみ使えます。名前解決が曖昧になるため新規コードでは使わず、明示的なプロパティ参照や分割代入を検討します。"
+          ],
+          "relatedIds": [
+            "DAY-06",
+            "LAB-06",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-strict"
+          ],
+          "syntax": "with (object) { statement; }",
+          "syntaxLanguage": "javascript",
+          "tags": [
+            "legacy",
+            "deprecated"
+          ],
+          "exceptions": [
+            {
+              "name": "SyntaxError",
+              "condition": "strict modeでwith文が現れた場合。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const o={x:2};with(o){console.log(x)}try{new Function('\"use strict\"; with({}){}')}catch(e){console.log(e.name)}",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-06"
+          }
+        }
+      ]
+    },
+    {
+      "id": "REF-2.1.1-s11",
+      "title": "オブジェクトとプロトタイプ",
+      "items": [
+        {
+          "id": "REF-2.1.1-prototype",
+          "kind": "concept",
+          "name": "prototypeとプロトタイプチェーン",
+          "summary": "オブジェクトの内部プロトタイプをたどってプロパティを探索します。",
+          "aliases": [
+            "prototype",
+            "Object",
+            "プロパティ"
+          ],
+          "constraints": [
+            "関数のprototypeプロパティとオブジェクトの内部[[Prototype]]は別です。コンストラクターのprototypeは通常new時の内部プロトタイプの候補になります。"
+          ],
+          "relatedIds": [
+            "DAY-07",
+            "LAB-07",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-prototype"
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "function C(){}C.prototype.x=4;const c=new C();console.log(c.x,Object.getPrototypeOf(c)===C.prototype);",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-07"
+          }
+        },
+        {
+          "id": "REF-2.1.1-object-prototype",
+          "kind": "property",
+          "name": "Object.prototype",
+          "summary": "多くの通常オブジェクトが最終的に継承する組み込みプロトタイプです。",
+          "aliases": [],
+          "constraints": [
+            "Object.create(null)で作るオブジェクトなどは継承しません。"
+          ],
+          "relatedIds": [
+            "DAY-07",
+            "LAB-07",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-prototype"
+          ],
+          "syntax": "Object.prototype",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "Object",
+            "description": "多くの通常オブジェクトが最終的に継承する組み込みプロトタイプです。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "console.log(Object.getPrototypeOf({})===Object.prototype,Object.getPrototypeOf(Object.prototype)===null);",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-07"
+          }
+        },
+        {
+          "id": "REF-2.1.1-object-get-prototype",
+          "kind": "method",
+          "name": "Object.getPrototypeOf()",
+          "summary": "内部プロトタイプを取得します。",
+          "aliases": [],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-07",
+            "LAB-07",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-prototype"
+          ],
+          "syntax": "Object.getPrototypeOf(object)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "object",
+              "type": "any",
+              "description": "対象。",
+              "required": true
+            }
+          ],
+          "returns": {
+            "type": "Object | null",
+            "description": "内部プロトタイプ。"
+          },
+          "exceptions": [
+            {
+              "name": "TypeError",
+              "condition": "対象がnullまたはundefinedの場合。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const p={};const o=Object.create(p);console.log(Object.getPrototypeOf(o)===p);",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-07"
+          }
+        },
+        {
+          "id": "REF-2.1.1-object-create",
+          "kind": "method",
+          "name": "Object.create()",
+          "summary": "指定プロトタイプを持つ新しいオブジェクトを生成します。",
+          "aliases": [],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-07",
+            "LAB-07",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-prototype"
+          ],
+          "syntax": "Object.create(proto[,propertiesObject])",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "proto",
+              "type": "Object | null",
+              "description": "内部プロトタイプ。",
+              "required": true
+            },
+            {
+              "name": "propertiesObject",
+              "type": "Object",
+              "description": "追加するプロパティの記述子群。",
+              "required": false
+            }
+          ],
+          "returns": {
+            "type": "Object",
+            "description": "生成したオブジェクト。"
+          },
+          "exceptions": [
+            {
+              "name": "TypeError",
+              "condition": "protoがオブジェクトまたはnullでない場合など。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const o=Object.create(null);console.log(Object.getPrototypeOf(o)===null,typeof o.toString);",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-07"
+          }
+        },
+        {
+          "id": "REF-2.1.1-has-own",
+          "kind": "method",
+          "name": "Object.hasOwn()",
+          "summary": "対象自身のプロパティの存在を確認します。",
+          "aliases": [],
+          "constraints": [
+            "ES2022追加。inとは異なり継承キーを含みません。"
+          ],
+          "relatedIds": [
+            "DAY-07",
+            "LAB-07",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-prototype"
+          ],
+          "syntax": "Object.hasOwn(object,key)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "object",
+              "type": "any",
+              "description": "対象。",
+              "required": true
+            },
+            {
+              "name": "key",
+              "type": "string | Symbol",
+              "description": "プロパティキー。",
+              "required": true
+            }
+          ],
+          "returns": {
+            "type": "boolean",
+            "description": "自身のキーならtrue。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "const o=Object.create({x:1});o.y=undefined;console.log(Object.hasOwn(o,'x'),Object.hasOwn(o,'y'));",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-07"
+          }
+        },
+        {
+          "id": "REF-2.1.1-descriptor",
+          "kind": "concept",
+          "name": "プロパティ記述子",
+          "summary": "プロパティの値や取得・設定関数、書き換え・列挙・再定義の可否を表します。",
+          "aliases": [],
+          "constraints": [
+            "definePropertyで省略したwritable/enumerable/configurableは通常falseです。オブジェクトリテラルによる通常のデータプロパティとは既定値が異なります。"
+          ],
+          "relatedIds": [
+            "DAY-07",
+            "LAB-07",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-prototype"
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const o={};Object.defineProperty(o,'x',{value:1});console.log(Object.keys(o).length,Object.getOwnPropertyDescriptor(o,'x').writable);",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-07"
+          }
+        }
+      ]
+    },
+    {
+      "id": "REF-2.1.1-s12",
+      "title": "thisと関数呼び出し",
+      "items": [
+        {
+          "id": "REF-2.1.1-this",
+          "kind": "concept",
+          "name": "this",
+          "summary": "通常関数では呼び出し方などから決まる受け手を表す値です。",
+          "aliases": [],
+          "constraints": [
+            "メソッドを取り出して呼ぶと元オブジェクトが自動的にthisにはなりません。strictの単独呼び出しでは通常undefined。アロー関数は外側のthisを参照します。"
+          ],
+          "relatedIds": [
+            "DAY-07",
+            "LAB-07",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-receiver"
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const o={x:2,f(){return this.x}};console.log(o.f(),o.f.call({x:4}));",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-07"
+          }
+        },
+        {
+          "id": "REF-2.1.1-call",
+          "kind": "method",
+          "name": "Function.prototype.call()",
+          "summary": "this引数と実引数を指定して関数を直ちに呼び出します。",
+          "aliases": [
+            "Function.call()"
+          ],
+          "constraints": [
+            "非strictの通常関数ではnull/undefinedのthisの補正などが行われます。アロー関数のthisは変更できません。"
+          ],
+          "relatedIds": [
+            "DAY-07",
+            "LAB-07",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-receiver"
+          ],
+          "syntax": "func.call(thisArg,...args)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "thisArg",
+              "type": "any",
+              "description": "呼び出し先へ渡すthis値。",
+              "required": true
+            },
+            {
+              "name": "args",
+              "type": "any",
+              "description": "個別の実引数。",
+              "required": false
+            }
+          ],
+          "returns": {
+            "type": "any",
+            "description": "呼び出した関数の戻り値。"
+          },
+          "exceptions": [
+            {
+              "name": "TypeError",
+              "condition": "callの受け手が呼び出し可能でない場合。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "function f(a,b){return this.x+a+b}console.log(f.call({x:2},3,4));",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-07"
+          }
+        },
+        {
+          "id": "REF-2.1.1-apply",
+          "kind": "method",
+          "name": "Function.prototype.apply()",
+          "summary": "thisと配列風の引数一覧を指定して直ちに呼び出します。",
+          "aliases": [],
+          "constraints": [
+            "イテラブル一般ではなく配列風のlengthと添字を用います。"
+          ],
+          "relatedIds": [
+            "DAY-07",
+            "LAB-07",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-receiver"
+          ],
+          "syntax": "func.apply(thisArg,argArray)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "thisArg",
+              "type": "any",
+              "description": "渡すthis値。",
+              "required": true
+            },
+            {
+              "name": "argArray",
+              "type": "Object | null | undefined",
+              "description": "配列風オブジェクト。",
+              "required": false
+            }
+          ],
+          "returns": {
+            "type": "any",
+            "description": "呼び出した関数の戻り値。"
+          },
+          "exceptions": [
+            {
+              "name": "TypeError",
+              "condition": "受け手が呼び出し可能でない場合や引数一覧が不正な場合。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "function f(a,b){return a+b}console.log(f.apply(null,[2,3]));",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-07"
+          }
+        },
+        {
+          "id": "REF-2.1.1-bind",
+          "kind": "method",
+          "name": "Function.prototype.bind()",
+          "summary": "thisと先頭引数を束縛した新しい関数を返します。",
+          "aliases": [],
+          "constraints": [
+            "bindした時点では元関数を呼び出しません。コンストラクターとしてnewすると束縛されたthisは使われません。"
+          ],
+          "relatedIds": [
+            "DAY-07",
+            "LAB-07",
+            "CHEAT-2.1.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.1-receiver"
+          ],
+          "syntax": "func.bind(thisArg,...args)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "thisArg",
+              "type": "any",
+              "description": "束縛するthis値。",
+              "required": true
+            },
+            {
+              "name": "args",
+              "type": "any",
+              "description": "先頭に固定する実引数。",
+              "required": false
+            }
+          ],
+          "returns": {
+            "type": "Function",
+            "description": "束縛済み関数。"
+          },
+          "exceptions": [
+            {
+              "name": "TypeError",
+              "condition": "受け手が呼び出し可能でない場合。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "function f(a,b){return this.x+a+b}const g=f.bind({x:1},2);console.log(g(3));",
+            "context": "例ごとに独立したclassic script（特記がなければ非strict mode）。",
+            "labId": "LAB-07"
+          }
+        }
+      ]
+    }
+  ],
+  "referenceVersion": 2,
+  "summary": "JavaScriptの型・演算子・制御文・配列・組み込み関数・スコープ・プロトタイプ・thisを、個別の言語契約として調べます。"
+}
