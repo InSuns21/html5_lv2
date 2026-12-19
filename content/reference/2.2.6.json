@@ -1,0 +1,775 @@
+{
+  "id": "REF-2.2.6",
+  "kind": "reference",
+  "title": "テスト・デバッグ（Consoleとプロファイラ）",
+  "status": "verified",
+  "scope": [
+    "2.2.6"
+  ],
+  "prerequisites": [
+    "DAY-18"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "console",
+      "title": "WHATWG Console Standard",
+      "url": "https://console.spec.whatwg.org/",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "mdn-profile",
+      "title": "MDN — console.profile()",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/console/profile_static",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "mdn-profile-end",
+      "title": "MDN — console.profileEnd()",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/console/profileEnd_static",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "devtools-break",
+      "title": "Chrome DevTools — Breakpoints",
+      "url": "https://developer.chrome.com/docs/devtools/javascript/breakpoints",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "devtools-perf",
+      "title": "Chrome DevTools — Performance",
+      "url": "https://developer.chrome.com/docs/devtools/performance/",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "devtools-console",
+      "title": "Chrome DevTools — Console API reference",
+      "url": "https://developer.chrome.com/docs/devtools/console/api",
+      "checked": "2026-12-19"
+    }
+  ],
+  "sections": [
+    {
+      "id": "REF-2.2.6-s1",
+      "title": "Consoleの診断出力",
+      "items": [
+        {
+          "id": "REF-2.2.6-console",
+          "kind": "concept",
+          "name": "console（Consoleオブジェクト）",
+          "summary": "ブラウザで診断情報を出力するグローバルな名前空間オブジェクトです。",
+          "aliases": [
+            "Console",
+            "namespace",
+            "開発者コンソール"
+          ],
+          "constraints": [
+            "仕様上はconsole名前空間でありnew Console()で生成するものではありません。開発者ツールを閉じていてもスクリプトから利用できます。ログの表示形式やフィルターは実装依存です。"
+          ],
+          "relatedIds": [
+            "DAY-18",
+            "LAB-18",
+            "CHEAT-2.2.6",
+            "REF-2.2.6-log",
+            "REF-2.2.6-assert",
+            "REF-2.2.6-trace",
+            "REF-2.2.6-profiler"
+          ],
+          "sourceIds": [
+            "console",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.2.6-console"
+          ]
+        },
+        {
+          "id": "REF-2.2.6-log",
+          "kind": "method",
+          "name": "console.log()",
+          "summary": "一般的なログを出力します。",
+          "aliases": [
+            "log",
+            "通常ログ"
+          ],
+          "constraints": [
+            "引数を指定しない呼び出しも可能です。出力はDOMを変更しません。"
+          ],
+          "relatedIds": [
+            "DAY-18",
+            "LAB-18",
+            "CHEAT-2.2.6",
+            "REF-2.2.6-console",
+            "REF-2.2.6-info",
+            "REF-2.2.6-debug"
+          ],
+          "sourceIds": [
+            "console",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.2.6-console"
+          ],
+          "syntax": "console.log(...data)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "...data",
+              "type": "any（可変長）",
+              "required": false,
+              "description": "出力する値を0個以上指定します。複数の値を指定できます。"
+            }
+          ],
+          "returns": {
+            "type": "undefined",
+            "description": "値を返しません。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "console.log('count', 3);",
+            "context": "独立したブラウザページのclassic scriptです。開発者ツールのConsoleで確認します。",
+            "labId": "LAB-18"
+          }
+        },
+        {
+          "id": "REF-2.2.6-debug",
+          "kind": "method",
+          "name": "console.debug()",
+          "summary": "詳細なデバッグ用ログを出力します。",
+          "aliases": [
+            "debug",
+            "デバッグレベル"
+          ],
+          "constraints": [
+            "フィルター設定によって表示されない場合があります。表示されないことは呼び出し自体がないことを意味しません。"
+          ],
+          "relatedIds": [
+            "DAY-18",
+            "LAB-18",
+            "CHEAT-2.2.6",
+            "REF-2.2.6-log",
+            "REF-2.2.6-info"
+          ],
+          "sourceIds": [
+            "console",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.2.6-console"
+          ],
+          "syntax": "console.debug(...data)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "...data",
+              "type": "any（可変長）",
+              "required": false,
+              "description": "出力する値を0個以上指定します。複数の値を指定できます。"
+            }
+          ],
+          "returns": {
+            "type": "undefined",
+            "description": "値を返しません。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "console.debug('detail');",
+            "context": "独立したブラウザページのclassic scriptです。開発者ツールのConsoleで確認します。",
+            "labId": "LAB-18"
+          }
+        },
+        {
+          "id": "REF-2.2.6-info",
+          "kind": "method",
+          "name": "console.info()",
+          "summary": "情報レベルのメッセージを出力します。",
+          "aliases": [
+            "info",
+            "情報"
+          ],
+          "constraints": [
+            "色やアイコンが必ずlogと異なるとは限りません。"
+          ],
+          "relatedIds": [
+            "DAY-18",
+            "LAB-18",
+            "CHEAT-2.2.6",
+            "REF-2.2.6-log",
+            "REF-2.2.6-warn"
+          ],
+          "sourceIds": [
+            "console",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.2.6-console"
+          ],
+          "syntax": "console.info(...data)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "...data",
+              "type": "any（可変長）",
+              "required": false,
+              "description": "出力する値を0個以上指定します。複数の値を指定できます。"
+            }
+          ],
+          "returns": {
+            "type": "undefined",
+            "description": "値を返しません。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "console.info('loaded');",
+            "context": "独立したブラウザページのclassic scriptです。開発者ツールのConsoleで確認します。",
+            "labId": "LAB-18"
+          }
+        },
+        {
+          "id": "REF-2.2.6-warn",
+          "kind": "method",
+          "name": "console.warn()",
+          "summary": "警告レベルのメッセージを出力します。",
+          "aliases": [
+            "warn",
+            "警告"
+          ],
+          "constraints": [
+            "診断出力であり、通常は処理を中断しません。"
+          ],
+          "relatedIds": [
+            "DAY-18",
+            "LAB-18",
+            "CHEAT-2.2.6",
+            "REF-2.2.6-info",
+            "REF-2.2.6-error"
+          ],
+          "sourceIds": [
+            "console",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.2.6-console"
+          ],
+          "syntax": "console.warn(...data)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "...data",
+              "type": "any（可変長）",
+              "required": false,
+              "description": "出力する値を0個以上指定します。複数の値を指定できます。"
+            }
+          ],
+          "returns": {
+            "type": "undefined",
+            "description": "値を返しません。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "console.warn('retry');",
+            "context": "独立したブラウザページのclassic scriptです。開発者ツールのConsoleで確認します。",
+            "labId": "LAB-18"
+          }
+        },
+        {
+          "id": "REF-2.2.6-error",
+          "kind": "method",
+          "name": "console.error()",
+          "summary": "エラーレベルのメッセージを出力します。",
+          "aliases": [
+            "error",
+            "エラー出力"
+          ],
+          "constraints": [
+            "throw文とは別の操作で、通常は後続処理を実行します。"
+          ],
+          "relatedIds": [
+            "DAY-18",
+            "LAB-18",
+            "CHEAT-2.2.6",
+            "REF-2.2.6-warn",
+            "REF-2.2.6-assert"
+          ],
+          "sourceIds": [
+            "console",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.2.6-console"
+          ],
+          "syntax": "console.error(...data)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "...data",
+              "type": "any（可変長）",
+              "required": false,
+              "description": "出力する値を0個以上指定します。複数の値を指定できます。"
+            }
+          ],
+          "returns": {
+            "type": "undefined",
+            "description": "値を返しません。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "console.error('failed');\nconsole.log('after');",
+            "context": "独立したブラウザページのclassic scriptです。開発者ツールのConsoleで確認します。",
+            "labId": "LAB-18"
+          }
+        },
+        {
+          "id": "REF-2.2.6-assert",
+          "kind": "method",
+          "name": "console.assert()",
+          "summary": "条件が偽の場合にアサーション失敗を診断出力します。",
+          "aliases": [
+            "assert",
+            "アサーション"
+          ],
+          "constraints": [
+            "conditionは真偽値へ変換されます。真なら出力しません。偽なら診断を出力し、通常は処理を中断しません。出力文言は実装依存です。"
+          ],
+          "relatedIds": [
+            "DAY-18",
+            "LAB-18",
+            "CHEAT-2.2.6",
+            "REF-2.2.6-error",
+            "REF-2.2.6-log"
+          ],
+          "sourceIds": [
+            "console",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.2.6-console"
+          ],
+          "syntax": "console.assert(condition, ...data)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "condition",
+              "type": "boolean",
+              "required": false,
+              "description": "検査する条件。JavaScriptから渡した値は真偽値に変換されます。",
+              "defaultValue": "false"
+            },
+            {
+              "name": "...data",
+              "type": "any（可変長）",
+              "required": false,
+              "description": "出力する値を0個以上指定します。複数の値を指定できます。"
+            }
+          ],
+          "returns": {
+            "type": "undefined",
+            "description": "値を返しません。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "console.assert(true, 'ok');\nconsole.assert(false, 'bad');\nconsole.log('next');",
+            "context": "独立したブラウザページのclassic scriptです。開発者ツールのConsoleで確認します。",
+            "labId": "LAB-18"
+          }
+        },
+        {
+          "id": "REF-2.2.6-trace",
+          "kind": "method",
+          "name": "console.trace()",
+          "summary": "呼び出しスタックを診断出力します。",
+          "aliases": [
+            "trace",
+            "スタックトレース"
+          ],
+          "constraints": [
+            "スタックの識別子や表示形式は実装依存です。Error.stackと同一の文字列とは限りません。"
+          ],
+          "relatedIds": [
+            "DAY-18",
+            "LAB-18",
+            "CHEAT-2.2.6",
+            "REF-2.2.6-console",
+            "REF-2.2.6-profiler"
+          ],
+          "sourceIds": [
+            "console",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.2.6-console"
+          ],
+          "syntax": "console.trace(...data)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "...data",
+              "type": "any（可変長）",
+              "required": false,
+              "description": "出力する値を0個以上指定します。複数の値を指定できます。"
+            }
+          ],
+          "returns": {
+            "type": "undefined",
+            "description": "値を返しません。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "function outer() { inner(); }\nfunction inner() { console.trace('path'); }\nouter();",
+            "context": "独立したブラウザページのclassic scriptです。開発者ツールのConsoleで確認します。",
+            "labId": "LAB-18"
+          }
+        },
+        {
+          "id": "REF-2.2.6-dirxml",
+          "kind": "method",
+          "name": "console.dirxml()",
+          "summary": "DOMツリー表現を可能な場合に出力します。",
+          "aliases": [
+            "dirxml",
+            "DOMツリー表示"
+          ],
+          "constraints": [
+            "DOMツリーとして表示できない値には適切な代替形式を用います。HTMLをDOMへ挿入する操作ではありません。"
+          ],
+          "relatedIds": [
+            "DAY-18",
+            "LAB-18",
+            "CHEAT-2.2.6",
+            "REF-2.2.6-console",
+            "REF-2.2.6-log"
+          ],
+          "sourceIds": [
+            "console",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.2.6-console"
+          ],
+          "syntax": "console.dirxml(...data)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "...data",
+              "type": "any（可変長）",
+              "required": false,
+              "description": "出力する値を0個以上指定します。複数の値を指定できます。"
+            }
+          ],
+          "returns": {
+            "type": "undefined",
+            "description": "値を返しません。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "const button = document.createElement('button');\nbutton.textContent = 'Save';\nconsole.dirxml(button);",
+            "context": "独立したブラウザページのclassic scriptです。開発者ツールのConsoleで確認します。",
+            "labId": "LAB-18"
+          }
+        }
+      ]
+    },
+    {
+      "id": "REF-2.2.6-s2",
+      "title": "プロファイリングとデバッガ",
+      "items": [
+        {
+          "id": "REF-2.2.6-profiler",
+          "kind": "concept",
+          "name": "JavaScript profiler",
+          "summary": "実行中の関数や呼び出し構造・時間を観測して負荷の原因を特定するための仕組みです。",
+          "aliases": [
+            "JavaScriptプロファイラ",
+            "CPU profile",
+            "プロファイリング"
+          ],
+          "constraints": [
+            "時間・サンプル数は環境依存です。ChromeのPerformanceパネルなどで記録・分析できます。単一の経過時間の計測と関数ごとの分析を区別します。"
+          ],
+          "relatedIds": [
+            "DAY-18",
+            "LAB-18",
+            "CHEAT-2.2.6",
+            "REF-2.2.6-profile",
+            "REF-2.2.6-profileEnd",
+            "REF-2.2.6-time",
+            "REF-2.2.6-trace"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "devtools-perf"
+          ],
+          "scopeDetailIds": [
+            "2.2.6-profiling"
+          ]
+        },
+        {
+          "id": "REF-2.2.6-profile",
+          "kind": "method",
+          "name": "console.profile()",
+          "summary": "対応環境でプロファイル記録を開始します。",
+          "aliases": [
+            "profile",
+            "記録開始"
+          ],
+          "constraints": [
+            "非標準。試験対象ですがWHATWG Console Standardには含まれません。名前を付けると対応する記録を指定して終了できます。関数の存在だけでは記録成功を保証しません。"
+          ],
+          "relatedIds": [
+            "DAY-18",
+            "LAB-18",
+            "CHEAT-2.2.6",
+            "REF-2.2.6-profileEnd",
+            "REF-2.2.6-profiler"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "mdn-profile",
+            "devtools-perf"
+          ],
+          "scopeDetailIds": [
+            "2.2.6-profiling"
+          ],
+          "tags": [
+            "environment-dependent"
+          ],
+          "syntax": "console.profile(profileName)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "profileName",
+              "type": "string",
+              "required": false,
+              "description": "記録を識別する任意の名前。省略可能です。"
+            }
+          ],
+          "returns": {
+            "type": "undefined",
+            "description": "値を返しません。"
+          },
+          "exceptions": [
+            {
+              "name": "TypeError",
+              "condition": "非対応環境で関数の存在を確認せずに呼び出した場合（JavaScriptの呼び出しエラー）。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "if (typeof console.profile === 'function' &&\n    typeof console.profileEnd === 'function') {\n  console.profile('work');\n  try { Math.sqrt(25); } finally { console.profileEnd('work'); }\n}",
+            "context": "独立したブラウザページで実行します。対応する開発者ツールのプロファイラを有効にしてください。非対応環境では何も記録しません。",
+            "labId": "LAB-18"
+          }
+        },
+        {
+          "id": "REF-2.2.6-profileEnd",
+          "kind": "method",
+          "name": "console.profileEnd()",
+          "summary": "対応環境で開始済みプロファイル記録を終了します。",
+          "aliases": [
+            "profileEnd",
+            "記録終了"
+          ],
+          "constraints": [
+            "非標準。MDNによると名前指定は一致する記録だけを終了し、不一致なら変更せず、名前省略時は直近の記録を終了します。対応実装で確認してください。"
+          ],
+          "relatedIds": [
+            "DAY-18",
+            "LAB-18",
+            "CHEAT-2.2.6",
+            "REF-2.2.6-profile",
+            "REF-2.2.6-profiler"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "mdn-profile-end"
+          ],
+          "scopeDetailIds": [
+            "2.2.6-profiling"
+          ],
+          "tags": [
+            "environment-dependent"
+          ],
+          "syntax": "console.profileEnd(profileName)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "profileName",
+              "type": "string",
+              "required": false,
+              "description": "記録を識別する任意の名前。省略可能です。"
+            }
+          ],
+          "returns": {
+            "type": "undefined",
+            "description": "値を返しません。"
+          },
+          "exceptions": [
+            {
+              "name": "TypeError",
+              "condition": "非対応環境で関数の存在を確認せずに呼び出した場合（JavaScriptの呼び出しエラー）。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "if (typeof console.profile === 'function' &&\n    typeof console.profileEnd === 'function') {\n  console.profile('end-demo');\n  try { console.log('work'); } finally { console.profileEnd('end-demo'); }\n}",
+            "context": "独立したブラウザページで実行します。対応する開発者ツールのプロファイラを有効にしてください。非対応環境では何も記録しません。",
+            "labId": "LAB-18"
+          }
+        },
+        {
+          "id": "REF-2.2.6-time",
+          "kind": "method",
+          "name": "console.time()",
+          "summary": "指定ラベルの区間計測を開始します（補足）。",
+          "aliases": [
+            "time",
+            "タイマー開始"
+          ],
+          "constraints": [
+            "同じラベルの計測が既にある場合は新しい計測を開始しません。関数ごとの時間分布を記録するプロファイルとは異なります。"
+          ],
+          "relatedIds": [
+            "DAY-18",
+            "LAB-18",
+            "CHEAT-2.2.6",
+            "REF-2.2.6-timeEnd",
+            "REF-2.2.6-profiler"
+          ],
+          "sourceIds": [
+            "console"
+          ],
+          "scopeDetailIds": [
+            "2.2.6-profiling"
+          ],
+          "tags": [
+            "supplement"
+          ],
+          "syntax": "console.time(label)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "label",
+              "type": "DOMString",
+              "required": false,
+              "description": "タイマーを識別する文字列。",
+              "defaultValue": "\"default\""
+            }
+          ],
+          "returns": {
+            "type": "undefined",
+            "description": "値を返しません。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "console.time('demo');\nconsole.timeEnd('demo');",
+            "context": "独立したブラウザページのclassic scriptです。開発者ツールのConsoleで確認します。",
+            "labId": "LAB-18"
+          }
+        },
+        {
+          "id": "REF-2.2.6-timeEnd",
+          "kind": "method",
+          "name": "console.timeEnd()",
+          "summary": "指定ラベルの経過時間を出力しタイマーを削除します（補足）。",
+          "aliases": [
+            "timeEnd",
+            "タイマー終了"
+          ],
+          "constraints": [
+            "対応するタイマーが存在しなければ診断が出る場合があります。単位・表示書式・精度は実装に依存します。"
+          ],
+          "relatedIds": [
+            "DAY-18",
+            "LAB-18",
+            "CHEAT-2.2.6",
+            "REF-2.2.6-time",
+            "REF-2.2.6-profiler"
+          ],
+          "sourceIds": [
+            "console"
+          ],
+          "scopeDetailIds": [
+            "2.2.6-profiling"
+          ],
+          "tags": [
+            "supplement"
+          ],
+          "syntax": "console.timeEnd(label)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "label",
+              "type": "DOMString",
+              "required": false,
+              "description": "開始時と対応するタイマー名。",
+              "defaultValue": "\"default\""
+            }
+          ],
+          "returns": {
+            "type": "undefined",
+            "description": "値を返しません。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "console.time('end-demo');\nconsole.timeEnd('end-demo');",
+            "context": "独立したブラウザページのclassic scriptです。開発者ツールのConsoleで確認します。",
+            "labId": "LAB-18"
+          }
+        },
+        {
+          "id": "REF-2.2.6-breakpoint",
+          "kind": "concept",
+          "name": "ブレークポイント",
+          "summary": "デバッガで指定位置や条件に達したとき実行を一時停止する設定です（補足）。",
+          "aliases": [
+            "breakpoint",
+            "debugger",
+            "ステップ実行"
+          ],
+          "constraints": [
+            "停止中は変数・スコープ・呼び出し元を調べられます。debugger文はデバッグ機能が利用可能な場合に停止し、利用不可なら通常は処理を継続します。"
+          ],
+          "relatedIds": [
+            "DAY-18",
+            "LAB-18",
+            "CHEAT-2.2.6",
+            "REF-2.2.6-assert",
+            "REF-2.2.6-trace"
+          ],
+          "sourceIds": [
+            "devtools-break"
+          ],
+          "scopeDetailIds": [
+            "2.2.6-console"
+          ],
+          "tags": [
+            "supplement"
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const x = 3;\ndebugger;\nconsole.log(x);",
+            "context": "独立ページのclassic scriptです。開発者ツールで停止・再開を確認します。",
+            "labId": "LAB-18"
+          }
+        }
+      ]
+    }
+  ],
+  "referenceVersion": 2,
+  "summary": "公式範囲のConsoleメソッド10個とJavaScript profilerを、引数・戻り値・制約・最小例から参照します。標準の診断出力と非標準のプロファイルAPIを区別します。"
+}
