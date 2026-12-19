@@ -1,0 +1,1215 @@
+{
+  "id": "CHEAT-2.2.1",
+  "kind": "cheatsheet",
+  "title": "イベント（登録・伝播・入力）",
+  "status": "verified",
+  "scope": [
+    "2.2.1"
+  ],
+  "prerequisites": [
+    "DAY-13",
+    "DAY-14"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "dom",
+      "title": "WHATWG DOM Standard — Events",
+      "url": "https://dom.spec.whatwg.org/#events",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "load",
+      "title": "WHATWG HTML — Parsing",
+      "url": "https://html.spec.whatwg.org/multipage/parsing.html#the-end",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "form",
+      "title": "WHATWG HTML — Form control infrastructure",
+      "url": "https://html.spec.whatwg.org/multipage/form-control-infrastructure.html",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "ui",
+      "title": "W3C UI Events",
+      "url": "https://www.w3.org/TR/uievents/",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "drag",
+      "title": "WHATWG HTML — Drag and drop",
+      "url": "https://html.spec.whatwg.org/multipage/dnd.html",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "touch",
+      "title": "W3C Touch Events",
+      "url": "https://www.w3.org/TR/touch-events/",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "legacy-form",
+      "title": "W3C Web Forms 2.0 (2005 Member Submission)",
+      "url": "https://www.w3.org/submissions/web-forms2/",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "legacy-key",
+      "title": "MDN keypress event",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Element/keypress_event",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "legacy-wheel",
+      "title": "MDN mousewheel event",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Element/mousewheel_event",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "rotation",
+      "title": "MDN orientationchange event",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/orientationchange_event",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "events",
+      "title": "MDN DOM events",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model/Events",
+      "checked": "2026-12-19"
+    }
+  ],
+  "sections": [
+    {
+      "id": "CHEAT-2.2.1-s1",
+      "title": "文書の読み込み",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "HTMLの解析完了と外部資源の読み込み完了は異なります。以下は通常の文書読み込みで、イベント発生前にリスナーを登録した場合です。",
+          "scopeDetailIds": [
+            "2.2.1-load-order"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "load",
+            "events"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.1-h01",
+          "prompt": "HTML解析と遅延実行されるスクリプトの処理完了後、画像などの完了を待たずにDocumentで発火するイベントは［　］です。",
+          "answer": "DOMContentLoaded",
+          "reason": "通常のdeferやmoduleスクリプトの実行開始までの処理を待ちますが、画像やasyncスクリプトの完了を直接待つイベントではありません。非同期の継続処理（await以降など）の完了は保証されません。",
+          "scopeDetailIds": [
+            "2.2.1-load-order"
+          ],
+          "sourceIds": [
+            "load",
+            "events"
+          ],
+          "relatedIds": [
+            "DAY-14",
+            "REF-2.2.1"
+          ],
+          "labId": "LAB-14"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.1-h02",
+          "prompt": "画像など読み込みを遅延させる資源の処理も完了するとWindowの［　］イベントが発火します。",
+          "answer": "load",
+          "reason": "遅延読み込みの画像などは対象外です。onloadは対応するイベントハンドラーです。",
+          "scopeDetailIds": [
+            "2.2.1-load-order"
+          ],
+          "sourceIds": [
+            "load",
+            "events"
+          ],
+          "relatedIds": [
+            "DAY-14",
+            "REF-2.2.1"
+          ],
+          "labId": "LAB-14"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.1-h03",
+          "prompt": "document.readyStateが 'loading' なら、HTML文書はまだ［　］中です。",
+          "answer": "解析",
+          "reason": "既に解析が済んだ場合は、DOMContentLoadedの登録だけでは実行の機会を逃すことがあります。",
+          "scopeDetailIds": [
+            "2.2.1-load-order"
+          ],
+          "sourceIds": [
+            "load",
+            "events"
+          ],
+          "relatedIds": [
+            "DAY-14",
+            "REF-2.2.1"
+          ],
+          "labId": "LAB-14"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.2.1-s2",
+      "title": "登録・解除・独自イベント",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "EventTargetはイベントの登録、解除、配送を提供します。以下は標準DOMのイベントで、tはnew EventTarget()です。",
+          "scopeDetailIds": [
+            "2.2.1-registration"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.1-h04",
+          "prompt": "t.［　］('ready', f) で関数fを登録します。",
+          "answer": "addEventListener",
+          "reason": "イベント型はonを付けない文字列です。",
+          "scopeDetailIds": [
+            "2.2.1-registration"
+          ],
+          "sourceIds": [
+            "dom"
+          ],
+          "relatedIds": [
+            "DAY-13",
+            "REF-2.2.1"
+          ],
+          "labId": "LAB-13"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.1-h05",
+          "prompt": "登録済みのfを解除するメソッドは［　］です。",
+          "answer": "removeEventListener",
+          "reason": "型、関数の同一性、captureの値を一致させます。",
+          "scopeDetailIds": [
+            "2.2.1-registration"
+          ],
+          "sourceIds": [
+            "dom"
+          ],
+          "relatedIds": [
+            "DAY-13",
+            "REF-2.2.1"
+          ],
+          "labId": "LAB-13"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.1-h06",
+          "prompt": "t.addEventListener('ready', f, {once:true}) のfは同じ登録について最大［　］回実行されます。",
+          "answer": "1",
+          "reason": "最初の呼び出し前に登録が除かれます。",
+          "scopeDetailIds": [
+            "2.2.1-registration"
+          ],
+          "sourceIds": [
+            "dom"
+          ],
+          "relatedIds": [
+            "DAY-13",
+            "REF-2.2.1"
+          ],
+          "labId": "LAB-13"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.1-h07",
+          "prompt": "t.addEventListener('ready', f, true) の解除にcaptureを省略すると、登録は［　］。",
+          "answer": "残る",
+          "reason": "省略時はfalseなので一致しません。",
+          "scopeDetailIds": [
+            "2.2.1-registration"
+          ],
+          "sourceIds": [
+            "dom"
+          ],
+          "relatedIds": [
+            "DAY-13",
+            "REF-2.2.1"
+          ],
+          "labId": "LAB-13"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.1-h08",
+          "prompt": "任意のデータを渡す new CustomEvent('ready', {detail: 7}) のdetailは［　］です。",
+          "answer": "7",
+          "reason": "独自イベントの付加データです。",
+          "scopeDetailIds": [
+            "2.2.1-registration"
+          ],
+          "sourceIds": [
+            "dom"
+          ],
+          "relatedIds": [
+            "DAY-13",
+            "REF-2.2.1"
+          ],
+          "labId": "LAB-13"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.1-h09",
+          "prompt": "t.［　］(new Event('ready')) はリスナーを同期的に呼び出します。",
+          "answer": "dispatchEvent",
+          "reason": "タイマーのように後で呼び出す処理ではありません。",
+          "scopeDetailIds": [
+            "2.2.1-registration"
+          ],
+          "sourceIds": [
+            "dom"
+          ],
+          "relatedIds": [
+            "DAY-13",
+            "REF-2.2.1"
+          ],
+          "labId": "LAB-13"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.1-h10",
+          "prompt": "cancelable:trueのイベントでリスナーがpreventDefault()を呼ぶと、dispatchEventの戻り値は［　］です。",
+          "answer": "false",
+          "reason": "取り消しフラグが設定された場合の戻り値です。",
+          "scopeDetailIds": [
+            "2.2.1-registration"
+          ],
+          "sourceIds": [
+            "dom"
+          ],
+          "relatedIds": [
+            "DAY-13",
+            "REF-2.2.1"
+          ],
+          "labId": "LAB-13"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.2.1-s3",
+      "title": "伝播と既定動作",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "親pの中に子cがあり、通常のDOMツリー上でcにbubbles:trueのイベントを発行します。Shadow DOMは考えません。各設問は別々の実行とします。",
+          "scopeDetailIds": [
+            "2.2.1-propagation"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "dom"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.1-h11",
+          "prompt": "祖先から対象へ向かう段階を［　］と呼びます。",
+          "answer": "capture",
+          "reason": "capture:trueで登録した祖先のリスナーがこの段階で実行されます。",
+          "scopeDetailIds": [
+            "2.2.1-propagation"
+          ],
+          "sourceIds": [
+            "dom"
+          ],
+          "relatedIds": [
+            "DAY-13",
+            "REF-2.2.1"
+          ],
+          "labId": "LAB-13"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.1-h12",
+          "prompt": "対象から祖先へ戻る段階を［　］と呼びます。",
+          "answer": "bubble",
+          "reason": "bubbles:trueの場合に祖先の通常リスナーが呼ばれます。",
+          "scopeDetailIds": [
+            "2.2.1-propagation"
+          ],
+          "sourceIds": [
+            "dom"
+          ],
+          "relatedIds": [
+            "DAY-13",
+            "REF-2.2.1"
+          ],
+          "labId": "LAB-13"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.1-h13",
+          "prompt": "pの通常リスナー内でe.target === cは［　］です。",
+          "answer": "true",
+          "reason": "targetはこの例では発生対象cです。",
+          "scopeDetailIds": [
+            "2.2.1-propagation"
+          ],
+          "sourceIds": [
+            "dom"
+          ],
+          "relatedIds": [
+            "DAY-13",
+            "REF-2.2.1"
+          ],
+          "labId": "LAB-13"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.1-h14",
+          "prompt": "pの通常リスナー内でe.currentTarget === pは［　］です。",
+          "answer": "true",
+          "reason": "currentTargetはその時点でリスナーが登録された対象です。",
+          "scopeDetailIds": [
+            "2.2.1-propagation"
+          ],
+          "sourceIds": [
+            "dom"
+          ],
+          "relatedIds": [
+            "DAY-13",
+            "REF-2.2.1"
+          ],
+          "labId": "LAB-13"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.1-h15",
+          "prompt": "pのcapture、cの通常、pの通常リスナーがそれぞれ P,C,B を記録すると順序は［　］です。",
+          "answer": "P,C,B",
+          "reason": "祖先の捕捉→対象→祖先のバブルの順です。",
+          "scopeDetailIds": [
+            "2.2.1-propagation"
+          ],
+          "sourceIds": [
+            "dom"
+          ],
+          "relatedIds": [
+            "DAY-13",
+            "REF-2.2.1"
+          ],
+          "labId": "LAB-13"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.1-h16",
+          "prompt": "cの通常リスナーがstopPropagation()を呼ぶと、pの通常リスナーは［　］。",
+          "answer": "実行されない",
+          "reason": "伝播を止めますが、同一対象上の他リスナーや既定動作を自動では止めません。",
+          "scopeDetailIds": [
+            "2.2.1-propagation"
+          ],
+          "sourceIds": [
+            "dom"
+          ],
+          "relatedIds": [
+            "DAY-13",
+            "REF-2.2.1"
+          ],
+          "labId": "LAB-13"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.1-h17",
+          "prompt": "既定動作の取り消しは［　］を呼びます（cancelable:true、passive:false）。",
+          "answer": "preventDefault()",
+          "reason": "伝播そのものを止めるわけではありません。",
+          "scopeDetailIds": [
+            "2.2.1-propagation"
+          ],
+          "sourceIds": [
+            "dom"
+          ],
+          "relatedIds": [
+            "DAY-13",
+            "REF-2.2.1"
+          ],
+          "labId": "LAB-13"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.1-h18",
+          "prompt": "passive:trueのリスナー内ではpreventDefault()で取り消しフラグを設定［　］。",
+          "answer": "できない",
+          "reason": "ブラウザに既定動作を妨げないリスナーであることを伝えます。",
+          "scopeDetailIds": [
+            "2.2.1-propagation"
+          ],
+          "sourceIds": [
+            "dom"
+          ],
+          "relatedIds": [
+            "DAY-13",
+            "REF-2.2.1"
+          ],
+          "labId": "LAB-13"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.1-h19",
+          "prompt": "new Event('x') のbubblesとcancelableの既定値はともに［　］です。",
+          "answer": "false",
+          "reason": "独自イベントの伝播や取り消しには必要なオプションを指定します。",
+          "scopeDetailIds": [
+            "2.2.1-propagation"
+          ],
+          "sourceIds": [
+            "dom"
+          ],
+          "relatedIds": [
+            "DAY-13",
+            "REF-2.2.1"
+          ],
+          "labId": "LAB-13"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.2.1-s4",
+      "title": "フォーム・フォーカス",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "フォームの値の変化、フォーカス、送信は別のイベントです。onで始まる名前はハンドラー名で、addEventListenerではonを除いたイベント型を使います。",
+          "scopeDetailIds": [
+            "2.2.1-form"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "form",
+            "ui",
+            "events",
+            "legacy-form"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.1-h20",
+          "prompt": "入力欄がフォーカスを得るとonfocusに対応する［　］が発火します。",
+          "answer": "focus",
+          "reason": "focusは通常バブルしません。",
+          "scopeDetailIds": [
+            "2.2.1-form"
+          ],
+          "sourceIds": [
+            "form",
+            "ui",
+            "events",
+            "legacy-form"
+          ],
+          "relatedIds": [
+            "DAY-14",
+            "REF-2.2.1"
+          ],
+          "labId": "LAB-14"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.1-h21",
+          "prompt": "入力欄がフォーカスを失うとonblurに対応する［　］が発火します。",
+          "answer": "blur",
+          "reason": "blurは通常バブルしません。",
+          "scopeDetailIds": [
+            "2.2.1-form"
+          ],
+          "sourceIds": [
+            "form",
+            "ui",
+            "events",
+            "legacy-form"
+          ],
+          "relatedIds": [
+            "DAY-14",
+            "REF-2.2.1"
+          ],
+          "labId": "LAB-14"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.1-h22",
+          "prompt": "文字入力などユーザーによる値の変更に伴うoninputのイベント型は［　］です。",
+          "answer": "input",
+          "reason": "テキスト入力では入力のたびに発火します。単なるvalue代入で自動発火しません。",
+          "scopeDetailIds": [
+            "2.2.1-form"
+          ],
+          "sourceIds": [
+            "form",
+            "ui",
+            "events",
+            "legacy-form"
+          ],
+          "relatedIds": [
+            "DAY-14",
+            "REF-2.2.1"
+          ],
+          "labId": "LAB-14"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.1-h23",
+          "prompt": "テキスト欄の変更を確定する際に発火するonchangeのイベント型は［　］です。",
+          "answer": "change",
+          "reason": "テキスト欄では通常、変更後にフォーカスを失うと発火します。選択欄などは確定時点が異なります。",
+          "scopeDetailIds": [
+            "2.2.1-form"
+          ],
+          "sourceIds": [
+            "form",
+            "ui",
+            "events",
+            "legacy-form"
+          ],
+          "relatedIds": [
+            "DAY-14",
+            "REF-2.2.1"
+          ],
+          "labId": "LAB-14"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.1-h24",
+          "prompt": "コンテキストメニューを開こうとする際のoncontextmenuは［　］イベントです。",
+          "answer": "contextmenu",
+          "reason": "マウス右クリックに限らずキーボード等でも発生し得ます。",
+          "scopeDetailIds": [
+            "2.2.1-form"
+          ],
+          "sourceIds": [
+            "form",
+            "ui",
+            "events",
+            "legacy-form"
+          ],
+          "relatedIds": [
+            "DAY-14",
+            "REF-2.2.1"
+          ],
+          "labId": "LAB-14"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.1-h25",
+          "prompt": "テキスト入力欄でテキスト選択が行われた際のonselectは［　］イベントです。",
+          "answer": "select",
+          "reason": "選択肢の値変更を表すchangeとは異なります。",
+          "scopeDetailIds": [
+            "2.2.1-form"
+          ],
+          "sourceIds": [
+            "form",
+            "ui",
+            "events",
+            "legacy-form"
+          ],
+          "relatedIds": [
+            "DAY-14",
+            "REF-2.2.1"
+          ],
+          "labId": "LAB-14"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.1-h26",
+          "prompt": "制約検証で不適合な入力欄に発火するoninvalidは［　］イベントです。",
+          "answer": "invalid",
+          "reason": "invalidは通常バブルしません。",
+          "scopeDetailIds": [
+            "2.2.1-form"
+          ],
+          "sourceIds": [
+            "form",
+            "ui",
+            "events",
+            "legacy-form"
+          ],
+          "relatedIds": [
+            "DAY-14",
+            "REF-2.2.1"
+          ],
+          "labId": "LAB-14"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.1-h27",
+          "prompt": "有効なフォームでrequestSubmit()を行うと、フォームのonsubmitに対応する［　］イベントが発火します。",
+          "answer": "submit",
+          "reason": "送信を取り消すにはpreventDefault()を使います。form.submit()は通常このイベントを発火させません。",
+          "scopeDetailIds": [
+            "2.2.1-form"
+          ],
+          "sourceIds": [
+            "form",
+            "ui",
+            "events",
+            "legacy-form"
+          ],
+          "relatedIds": [
+            "DAY-14",
+            "REF-2.2.1"
+          ],
+          "labId": "LAB-14"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.1-h28",
+          "prompt": "onformchangeとonforminputは旧Web Forms 2.0の提案であり、現行標準のinput/changeの代替として使用［　］。",
+          "answer": "しない",
+          "reason": "2005年の提案では、一般のフォームコントロールのchangeを契機に各コントロールとフォームへformchangeを、inputを契機にforminputを通知することで依存関係を扱いました。現行標準のイベントとしては利用せず、試験の旧用語として区別します。",
+          "scopeDetailIds": [
+            "2.2.1-form"
+          ],
+          "sourceIds": [
+            "form",
+            "ui",
+            "events",
+            "legacy-form"
+          ],
+          "relatedIds": [
+            "DAY-14",
+            "REF-2.2.1"
+          ],
+          "labId": "LAB-14"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.2.1-s5",
+      "title": "キーボード",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "キーボードの物理操作と文字入力は異なります。IMEなどでは単純なキーイベントの順序を仮定しません。",
+          "scopeDetailIds": [
+            "2.2.1-keyboard"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ui",
+            "legacy-key"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.1-h29",
+          "prompt": "キーを押したときのonkeydownは［　］イベントです。",
+          "answer": "keydown",
+          "reason": "長押しでは繰り返し発火する場合があります。",
+          "scopeDetailIds": [
+            "2.2.1-keyboard"
+          ],
+          "sourceIds": [
+            "ui",
+            "legacy-key"
+          ],
+          "relatedIds": [
+            "DAY-14",
+            "REF-2.2.1"
+          ],
+          "labId": "LAB-14"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.1-h30",
+          "prompt": "キーを離したときのonkeyupは［　］イベントです。",
+          "answer": "keyup",
+          "reason": "押したときと離したときは別のイベントです。",
+          "scopeDetailIds": [
+            "2.2.1-keyboard"
+          ],
+          "sourceIds": [
+            "ui",
+            "legacy-key"
+          ],
+          "relatedIds": [
+            "DAY-14",
+            "REF-2.2.1"
+          ],
+          "labId": "LAB-14"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.1-h31",
+          "prompt": "onkeypressに対応する旧式のkeypressイベントは現行では［　］です。",
+          "answer": "非推奨",
+          "reason": "文字入力の検出にはinput/beforeinput、キー操作にはkeydown等を使います。",
+          "scopeDetailIds": [
+            "2.2.1-keyboard"
+          ],
+          "sourceIds": [
+            "ui",
+            "legacy-key"
+          ],
+          "relatedIds": [
+            "DAY-14",
+            "REF-2.2.1"
+          ],
+          "labId": "LAB-14"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.1-h32",
+          "prompt": "KeyboardEvent.keyはキーの意味を、KeyboardEvent.［　］は物理的なキー位置を表します。",
+          "answer": "code",
+          "reason": "配列・修飾キーによってkeyは変わり得ます。",
+          "scopeDetailIds": [
+            "2.2.1-keyboard"
+          ],
+          "sourceIds": [
+            "ui",
+            "legacy-key"
+          ],
+          "relatedIds": [
+            "DAY-14",
+            "REF-2.2.1"
+          ],
+          "labId": "LAB-14"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.2.1-s6",
+      "title": "マウスとスクロール",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "イベント名と入力の意味を対比します。clickはキーボードなどの操作で発火する場合もあります。",
+          "scopeDetailIds": [
+            "2.2.1-mouse"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ui",
+            "events",
+            "legacy-wheel"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.1-h33",
+          "prompt": "onclickに対応するイベント型は［　］です。",
+          "answer": "click",
+          "reason": "単一のクリック操作などによる活性化を表します。",
+          "scopeDetailIds": [
+            "2.2.1-mouse"
+          ],
+          "sourceIds": [
+            "ui",
+            "events",
+            "legacy-wheel"
+          ],
+          "relatedIds": [
+            "DAY-14",
+            "REF-2.2.1"
+          ],
+          "labId": "LAB-14"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.1-h34",
+          "prompt": "ondblclickに対応するイベント型は［　］です。",
+          "answer": "dblclick",
+          "reason": "素早い二重クリックを表します。",
+          "scopeDetailIds": [
+            "2.2.1-mouse"
+          ],
+          "sourceIds": [
+            "ui",
+            "events",
+            "legacy-wheel"
+          ],
+          "relatedIds": [
+            "DAY-14",
+            "REF-2.2.1"
+          ],
+          "labId": "LAB-14"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.1-h35",
+          "prompt": "onmousedownは押下、onmouseupは［　］を表します。",
+          "answer": "離上",
+          "reason": "ボタンの押下と解放を区別します。",
+          "scopeDetailIds": [
+            "2.2.1-mouse"
+          ],
+          "sourceIds": [
+            "ui",
+            "events",
+            "legacy-wheel"
+          ],
+          "relatedIds": [
+            "DAY-14",
+            "REF-2.2.1"
+          ],
+          "labId": "LAB-14"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.1-h36",
+          "prompt": "ポインター移動のonmousemoveは［　］イベントです。",
+          "answer": "mousemove",
+          "reason": "位置が変わると発火し得ます。",
+          "scopeDetailIds": [
+            "2.2.1-mouse"
+          ],
+          "sourceIds": [
+            "ui",
+            "events",
+            "legacy-wheel"
+          ],
+          "relatedIds": [
+            "DAY-14",
+            "REF-2.2.1"
+          ],
+          "labId": "LAB-14"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.1-h37",
+          "prompt": "onmouseoverは要素への進入、onmouseoutは要素からの［　］を表します。",
+          "answer": "退出",
+          "reason": "子孫要素との境界でも発火し得るバブルするイベントです。",
+          "scopeDetailIds": [
+            "2.2.1-mouse"
+          ],
+          "sourceIds": [
+            "ui",
+            "events",
+            "legacy-wheel"
+          ],
+          "relatedIds": [
+            "DAY-14",
+            "REF-2.2.1"
+          ],
+          "labId": "LAB-14"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.1-h38",
+          "prompt": "旧onmousewheelではなく標準のホイール入力は［　］イベントを使います。",
+          "answer": "wheel",
+          "reason": "mousewheelは非標準かつ非推奨です。",
+          "scopeDetailIds": [
+            "2.2.1-mouse"
+          ],
+          "sourceIds": [
+            "ui",
+            "events",
+            "legacy-wheel"
+          ],
+          "relatedIds": [
+            "DAY-14",
+            "REF-2.2.1"
+          ],
+          "labId": "LAB-14"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.1-h39",
+          "prompt": "onscrollは［　］位置が変化したことを通知します。",
+          "answer": "スクロール",
+          "reason": "wheelが発火しても実際にスクロールするとは限りません。",
+          "scopeDetailIds": [
+            "2.2.1-mouse"
+          ],
+          "sourceIds": [
+            "ui",
+            "events",
+            "legacy-wheel"
+          ],
+          "relatedIds": [
+            "DAY-14",
+            "REF-2.2.1"
+          ],
+          "labId": "LAB-14"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.2.1-s7",
+      "title": "ドラッグ＆ドロップ",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "HTMLのドラッグ＆ドロップでは、ドラッグ元と受け入れ先で異なるイベントが起きます。",
+          "scopeDetailIds": [
+            "2.2.1-drag"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "drag"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.1-h40",
+          "prompt": "ondragstartに対応する［　］ではドラッグ開始時のデータを設定できます。",
+          "answer": "dragstart",
+          "reason": "ドラッグ元で発火します。",
+          "scopeDetailIds": [
+            "2.2.1-drag"
+          ],
+          "sourceIds": [
+            "drag"
+          ],
+          "relatedIds": [
+            "DAY-14",
+            "REF-2.2.1"
+          ],
+          "labId": "LAB-14"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.1-h41",
+          "prompt": "ondragに対応する［　］はドラッグ中、主にドラッグ元で発火します。",
+          "answer": "drag",
+          "reason": "ドラッグ中の継続的な通知です。",
+          "scopeDetailIds": [
+            "2.2.1-drag"
+          ],
+          "sourceIds": [
+            "drag"
+          ],
+          "relatedIds": [
+            "DAY-14",
+            "REF-2.2.1"
+          ],
+          "labId": "LAB-14"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.1-h42",
+          "prompt": "ondragenterは対象への進入、ondragleaveは［　］です。",
+          "answer": "退出",
+          "reason": "ドロップ先候補の境界を表します。",
+          "scopeDetailIds": [
+            "2.2.1-drag"
+          ],
+          "sourceIds": [
+            "drag"
+          ],
+          "relatedIds": [
+            "DAY-14",
+            "REF-2.2.1"
+          ],
+          "labId": "LAB-14"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.1-h43",
+          "prompt": "通常のドロップ先を受け入れ可能にするにはondragoverのリスナーで［　］を呼びます。",
+          "answer": "preventDefault()",
+          "reason": "dragoverの取り消しによってドロップを受け入れることを示します。",
+          "scopeDetailIds": [
+            "2.2.1-drag"
+          ],
+          "sourceIds": [
+            "drag"
+          ],
+          "relatedIds": [
+            "DAY-14",
+            "REF-2.2.1"
+          ],
+          "labId": "LAB-14"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.1-h44",
+          "prompt": "ondropに対応する［　］で受け入れ先がデータを扱います。",
+          "answer": "drop",
+          "reason": "DataTransferからデータを読み取れます。",
+          "scopeDetailIds": [
+            "2.2.1-drag"
+          ],
+          "sourceIds": [
+            "drag"
+          ],
+          "relatedIds": [
+            "DAY-14",
+            "REF-2.2.1"
+          ],
+          "labId": "LAB-14"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.1-h45",
+          "prompt": "ondragendに対応する［　］は成功・失敗を問わずドラッグ元で終了を通知します。",
+          "answer": "dragend",
+          "reason": "ドラッグ操作の後片付けに使えます。",
+          "scopeDetailIds": [
+            "2.2.1-drag"
+          ],
+          "sourceIds": [
+            "drag"
+          ],
+          "relatedIds": [
+            "DAY-14",
+            "REF-2.2.1"
+          ],
+          "labId": "LAB-14"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.2.1-s8",
+      "title": "タッチ",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "タッチの接触点は複数になり得ます。実機・対応ブラウザによる差を前提にします。",
+          "scopeDetailIds": [
+            "2.2.1-touch"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "touch"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.1-h46",
+          "prompt": "指が接触すると［　］が発火します。",
+          "answer": "touchstart",
+          "reason": "新しい接触点が加わります。",
+          "scopeDetailIds": [
+            "2.2.1-touch"
+          ],
+          "sourceIds": [
+            "touch"
+          ],
+          "relatedIds": [
+            "DAY-14",
+            "REF-2.2.1"
+          ],
+          "labId": "LAB-14"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.1-h47",
+          "prompt": "指が接触したまま移動すると［　］が発火します。",
+          "answer": "touchmove",
+          "reason": "接触位置の変化です。",
+          "scopeDetailIds": [
+            "2.2.1-touch"
+          ],
+          "sourceIds": [
+            "touch"
+          ],
+          "relatedIds": [
+            "DAY-14",
+            "REF-2.2.1"
+          ],
+          "labId": "LAB-14"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.1-h48",
+          "prompt": "指が離れると［　］が発火します。",
+          "answer": "touchend",
+          "reason": "終了した接触点はchangedTouchesに含まれます。",
+          "scopeDetailIds": [
+            "2.2.1-touch"
+          ],
+          "sourceIds": [
+            "touch"
+          ],
+          "relatedIds": [
+            "DAY-14",
+            "REF-2.2.1"
+          ],
+          "labId": "LAB-14"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.1-h49",
+          "prompt": "現在接触中の点はtouches、今回変化した点は［　］です。",
+          "answer": "changedTouches",
+          "reason": "touchendでは離れた点をtouchesから探せません。",
+          "scopeDetailIds": [
+            "2.2.1-touch"
+          ],
+          "sourceIds": [
+            "touch"
+          ],
+          "relatedIds": [
+            "DAY-14",
+            "REF-2.2.1"
+          ],
+          "labId": "LAB-14"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.2.1-s9",
+      "title": "画面回転",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "画面向きの変化と機器の姿勢センサーは別です。対応状況を確認して利用します。",
+          "scopeDetailIds": [
+            "2.2.1-rotation"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "rotation"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.1-h50",
+          "prompt": "旧Windowイベントで画面向きの変化を表すのは［　］です。",
+          "answer": "orientationchange",
+          "reason": "非推奨です。端末やブラウザによって動作が異なります。",
+          "scopeDetailIds": [
+            "2.2.1-rotation"
+          ],
+          "sourceIds": [
+            "rotation"
+          ],
+          "relatedIds": [
+            "DAY-14",
+            "REF-2.2.1"
+          ],
+          "labId": "LAB-14"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.1-h51",
+          "prompt": "現行の代替ではscreen.orientationの［　］イベントを使用します。",
+          "answer": "change",
+          "reason": "Screen Orientation APIのイベントです。deviceorientationとは用途が異なります。",
+          "scopeDetailIds": [
+            "2.2.1-rotation"
+          ],
+          "sourceIds": [
+            "rotation"
+          ],
+          "relatedIds": [
+            "DAY-14",
+            "REF-2.2.1"
+          ],
+          "labId": "LAB-14"
+        }
+      ]
+    }
+  ]
+}
