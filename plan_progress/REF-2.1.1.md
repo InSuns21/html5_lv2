@@ -1,6 +1,8 @@
 # REF-2.1.1 言語仕様
 
-状態: 未着手
+状態: 進行中
+着手: 2026-12-20 05:36 JST
+担当: ChatGPT
 成果物: `content/reference/2.1.1.json`
 依存: INFRA-SCHEMA, INFRA-REF-V2, REV-REF-2.8.1
 対象: 2.1.1
