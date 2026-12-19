@@ -1,0 +1,891 @@
+{
+  "id": "CHEAT-2.8.5",
+  "kind": "cheatsheet",
+  "title": "ナビゲーション計測（Navigation Timing）",
+  "status": "verified",
+  "scope": [
+    "2.8.5"
+  ],
+  "prerequisites": [
+    "DAY-32",
+    "REF-2.8.5"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "nt1",
+      "title": "W3C Navigation Timing (2012)",
+      "url": "https://www.w3.org/TR/2012/REC-navigation-timing-20121217/",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "nt2",
+      "title": "W3C Navigation Timing Level 2",
+      "url": "https://www.w3.org/TR/navigation-timing-2/",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "rt",
+      "title": "W3C Resource Timing",
+      "url": "https://www.w3.org/TR/resource-timing/",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "hr",
+      "title": "W3C High Resolution Time",
+      "url": "https://www.w3.org/TR/hr-time-3/",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "dom",
+      "title": "WHATWG DOM — Event.timeStamp",
+      "url": "https://dom.spec.whatwg.org/#dom-event-timestamp",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "timeline",
+      "title": "W3C Performance Timeline",
+      "url": "https://www.w3.org/TR/performance-timeline/",
+      "checked": "2026-12-19"
+    }
+  ],
+  "sections": [
+    {
+      "id": "CHEAT-2.8.5-s1",
+      "title": "旧APIと時間原点",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "試験範囲には非推奨の旧Navigation Timingが含まれます。旧APIの時刻はUnixエポック基準のミリ秒です。現行APIは別の時間原点を用います。",
+          "scopeDetailIds": [
+            "2.8.5-legacy"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "nt1"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.5-h01",
+          "prompt": "Window.performance から得られるインターフェースは ［　］ です。",
+          "answer": "Performance",
+          "reason": "ブラウザ計測情報への入口です。",
+          "scopeDetailIds": [
+            "2.8.5-legacy"
+          ],
+          "sourceIds": [
+            "hr"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.5"
+          ],
+          "labId": "LAB-32"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.5-h02",
+          "prompt": "旧時刻情報を得るプロパティは performance.［　］ です。",
+          "answer": "timing",
+          "reason": "PerformanceTiming インターフェースの値を返します。",
+          "scopeDetailIds": [
+            "2.8.5-legacy"
+          ],
+          "sourceIds": [
+            "nt1"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.5"
+          ],
+          "labId": "LAB-32"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.5-h03",
+          "prompt": "旧時刻情報のインターフェース名は ［　］ です。",
+          "answer": "PerformanceTiming",
+          "reason": "各段階の絶対時刻を保持します。",
+          "scopeDetailIds": [
+            "2.8.5-legacy"
+          ],
+          "sourceIds": [
+            "nt1"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.5"
+          ],
+          "labId": "LAB-32"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.5-h04",
+          "prompt": "旧ナビゲーション種別とリダイレクト回数を読むプロパティは performance.［　］ です。",
+          "answer": "navigation",
+          "reason": "旧 PerformanceNavigation を返します。",
+          "scopeDetailIds": [
+            "2.8.5-legacy"
+          ],
+          "sourceIds": [
+            "nt1"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.5"
+          ],
+          "labId": "LAB-32"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.5-h05",
+          "prompt": "旧 navigation.type の 0、1、2 は順に通常遷移、［　］、履歴移動を表します。",
+          "answer": "再読み込み",
+          "reason": "現行の type は数値ではなく文字列です。",
+          "scopeDetailIds": [
+            "2.8.5-legacy"
+          ],
+          "sourceIds": [
+            "nt1"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.5"
+          ],
+          "labId": "LAB-32"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.5-h06",
+          "prompt": "旧 timing と現行エントリの時刻は時間原点が異なるため、そのまま差を取っては ［　］。",
+          "answer": "いけません",
+          "reason": "同じ原点を使う時刻同士で差を取ります。",
+          "scopeDetailIds": [
+            "2.8.5-legacy"
+          ],
+          "sourceIds": [
+            "nt1",
+            "hr",
+            "nt2"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.5"
+          ],
+          "labId": "LAB-32"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.8.5-s2",
+      "title": "ネットワーク区間の読み方",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "以下は旧 PerformanceTiming の各時刻です。開始と終了の差で区間を測ります。DNS・接続が再利用で省略された場合の差0と、公開条件不成立による時刻0は別です。",
+          "scopeDetailIds": [
+            "2.8.5-network"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "nt1"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.5-h07",
+          "prompt": "旧ナビゲーションの開始時刻は ［　］ です。",
+          "answer": "navigationStart",
+          "reason": "前文書を離れる確認処理終了直後などの時刻です。",
+          "scopeDetailIds": [
+            "2.8.5-network"
+          ],
+          "sourceIds": [
+            "nt1"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.5"
+          ],
+          "labId": "LAB-32"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.5-h08",
+          "prompt": "前文書の unload 開始直前は ［　］ です。",
+          "answer": "unloadEventStart",
+          "reason": "前文書がない場合や異なるオリジンの場合などは0です。",
+          "scopeDetailIds": [
+            "2.8.5-network"
+          ],
+          "sourceIds": [
+            "nt1"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.5"
+          ],
+          "labId": "LAB-32"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.5-h09",
+          "prompt": "前文書の unload 処理終了直後は ［　］ です。",
+          "answer": "unloadEventEnd",
+          "reason": "未完了や公開条件不成立では0です。",
+          "scopeDetailIds": [
+            "2.8.5-network"
+          ],
+          "sourceIds": [
+            "nt1"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.5"
+          ],
+          "labId": "LAB-32"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.5-h10",
+          "prompt": "最初のリダイレクトの取得開始は ［　］ です。",
+          "answer": "redirectStart",
+          "reason": "リダイレクトなしや公開条件不成立では0です。",
+          "scopeDetailIds": [
+            "2.8.5-network"
+          ],
+          "sourceIds": [
+            "nt1"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.5"
+          ],
+          "labId": "LAB-32"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.5-h11",
+          "prompt": "最後のリダイレクト応答の取得終了は ［　］ です。",
+          "answer": "redirectEnd",
+          "reason": "開始・終了とも利用可能なら差分を計算できます。",
+          "scopeDetailIds": [
+            "2.8.5-network"
+          ],
+          "sourceIds": [
+            "nt1"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.5"
+          ],
+          "labId": "LAB-32"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.5-h12",
+          "prompt": "取得処理開始は ［　］ です。",
+          "answer": "fetchStart",
+          "reason": "キャッシュ確認直前またはネットワーク取得開始です。",
+          "scopeDetailIds": [
+            "2.8.5-network"
+          ],
+          "sourceIds": [
+            "nt1"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.5"
+          ],
+          "labId": "LAB-32"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.5-h13",
+          "prompt": "DNS名前解決の開始は ［　］ です。",
+          "answer": "domainLookupStart",
+          "reason": "終了と対になるプロパティです。",
+          "scopeDetailIds": [
+            "2.8.5-network"
+          ],
+          "sourceIds": [
+            "nt1"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.5"
+          ],
+          "labId": "LAB-32"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.5-h14",
+          "prompt": "DNS名前解決の終了は ［　］ です。",
+          "answer": "domainLookupEnd",
+          "reason": "差分が名前解決区間です。",
+          "scopeDetailIds": [
+            "2.8.5-network"
+          ],
+          "sourceIds": [
+            "nt1"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.5"
+          ],
+          "labId": "LAB-32"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.5-h15",
+          "prompt": "接続開始と終了のうち開始は ［　］ です。",
+          "answer": "connectStart",
+          "reason": "接続再利用時はDNS終了と等しくなり得ます。",
+          "scopeDetailIds": [
+            "2.8.5-network"
+          ],
+          "sourceIds": [
+            "nt1"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.5"
+          ],
+          "labId": "LAB-32"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.5-h16",
+          "prompt": "接続確立直後は ［　］ です。",
+          "answer": "connectEnd",
+          "reason": "TLSの時間も接続区間に含まれ得ます。",
+          "scopeDetailIds": [
+            "2.8.5-network"
+          ],
+          "sourceIds": [
+            "nt1"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.5"
+          ],
+          "labId": "LAB-32"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.5-h17",
+          "prompt": "TLSハンドシェイク開始は ［　］ です。",
+          "answer": "secureConnectionStart",
+          "reason": "非TLSでは0です。旧仕様では属性がない実装も許容されます。",
+          "scopeDetailIds": [
+            "2.8.5-network"
+          ],
+          "sourceIds": [
+            "nt1"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.5"
+          ],
+          "labId": "LAB-32"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.5-h18",
+          "prompt": "要求開始直前は ［　］ です。",
+          "answer": "requestStart",
+          "reason": "キャッシュ等からの取得も含みます。",
+          "scopeDetailIds": [
+            "2.8.5-network"
+          ],
+          "sourceIds": [
+            "nt1"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.5"
+          ],
+          "labId": "LAB-32"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.5-h19",
+          "prompt": "応答の最初のバイト取得直後は ［　］ です。",
+          "answer": "responseStart",
+          "reason": "要求からの差はサーバー処理時間だけを示すものではありません。",
+          "scopeDetailIds": [
+            "2.8.5-network"
+          ],
+          "sourceIds": [
+            "nt1"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.5"
+          ],
+          "labId": "LAB-32"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.5-h20",
+          "prompt": "応答の最終バイト取得直後または接続終了直前の早い方は ［　］ です。",
+          "answer": "responseEnd",
+          "reason": "文書解析や描画の完了とは別です。",
+          "scopeDetailIds": [
+            "2.8.5-network"
+          ],
+          "sourceIds": [
+            "nt1"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.5"
+          ],
+          "labId": "LAB-32"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.5-h21",
+          "prompt": "domainLookupStart = 1005、domainLookupEnd = 1020 のDNS区間は ［　］ msです。",
+          "answer": "15",
+          "reason": "1020 − 1005 です。",
+          "scopeDetailIds": [
+            "2.8.5-network"
+          ],
+          "sourceIds": [
+            "nt1"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.5"
+          ],
+          "labId": "LAB-32"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.5-h22",
+          "prompt": "connectStart = 1020、secureConnectionStart = 1030、connectEnd = 1055 のTLS区間は ［　］ msです。",
+          "answer": "25",
+          "reason": "1055 − 1030。接続全体35msに含まれます。",
+          "scopeDetailIds": [
+            "2.8.5-network"
+          ],
+          "sourceIds": [
+            "nt1"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.5"
+          ],
+          "labId": "LAB-32"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.5-h23",
+          "prompt": "requestStart = 1060、responseStart = 1140、responseEnd = 1180 の応答待ちは ［　］ msです。",
+          "answer": "80",
+          "reason": "1140 − 1060。受信区間は40msです。",
+          "scopeDetailIds": [
+            "2.8.5-network"
+          ],
+          "sourceIds": [
+            "nt1"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.5"
+          ],
+          "labId": "LAB-32"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.8.5-s3",
+      "title": "文書解析・イベントの時刻",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "ネットワーク受信と文書解析は重なることがあります。すべての区間を単純に加算して総時間にしないでください。",
+          "scopeDetailIds": [
+            "2.8.5-document"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "nt1"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.5-h24",
+          "prompt": "旧APIで readyState を loading にする直前の時刻は ［　］ です。",
+          "answer": "domLoading",
+          "reason": "現行 PerformanceNavigationTiming にはありません。",
+          "scopeDetailIds": [
+            "2.8.5-document"
+          ],
+          "sourceIds": [
+            "nt1"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.5"
+          ],
+          "labId": "LAB-32"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.5-h25",
+          "prompt": "readyState を interactive にする直前は ［　］ です。",
+          "answer": "domInteractive",
+          "reason": "DOMContentLoaded の処理終了とは別です。",
+          "scopeDetailIds": [
+            "2.8.5-document"
+          ],
+          "sourceIds": [
+            "nt1"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.5"
+          ],
+          "labId": "LAB-32"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.5-h26",
+          "prompt": "DOMContentLoaded 発火直前は ［　］ です。",
+          "answer": "domContentLoadedEventStart",
+          "reason": "イベントの開始境界です。",
+          "scopeDetailIds": [
+            "2.8.5-document"
+          ],
+          "sourceIds": [
+            "nt1"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.5"
+          ],
+          "labId": "LAB-32"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.5-h27",
+          "prompt": "DOMContentLoaded 処理終了直後は ［　］ です。",
+          "answer": "domContentLoadedEventEnd",
+          "reason": "処理時間は End − Start です。",
+          "scopeDetailIds": [
+            "2.8.5-document"
+          ],
+          "sourceIds": [
+            "nt1"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.5"
+          ],
+          "labId": "LAB-32"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.5-h28",
+          "prompt": "readyState を complete にする直前は ［　］ です。",
+          "answer": "domComplete",
+          "reason": "load イベント処理終了ではありません。",
+          "scopeDetailIds": [
+            "2.8.5-document"
+          ],
+          "sourceIds": [
+            "nt1"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.5"
+          ],
+          "labId": "LAB-32"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.5-h29",
+          "prompt": "load 発火直前は ［　］ です。",
+          "answer": "loadEventStart",
+          "reason": "まだ発火していなければ0です。",
+          "scopeDetailIds": [
+            "2.8.5-document"
+          ],
+          "sourceIds": [
+            "nt1"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.5"
+          ],
+          "labId": "LAB-32"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.5-h30",
+          "prompt": "load 処理終了時刻は ［　］ です。",
+          "answer": "loadEventEnd",
+          "reason": "load ハンドラー実行中も未確定なら0です。",
+          "scopeDetailIds": [
+            "2.8.5-document"
+          ],
+          "sourceIds": [
+            "nt1"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.5"
+          ],
+          "labId": "LAB-32"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.5-h31",
+          "prompt": "旧APIで load 完了までの総時間は loadEventEnd − ［　］ です。",
+          "answer": "navigationStart",
+          "reason": "両時刻が利用可能な場合に計算します。",
+          "scopeDetailIds": [
+            "2.8.5-document"
+          ],
+          "sourceIds": [
+            "nt1"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.5"
+          ],
+          "labId": "LAB-32"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.5-h32",
+          "prompt": "loadEventStart = 1300、loadEventEnd = 1304、navigationStart = 1000 の総時間は ［　］ msです。",
+          "answer": "304",
+          "reason": "load ハンドラーの区間は4msです。",
+          "scopeDetailIds": [
+            "2.8.5-document"
+          ],
+          "sourceIds": [
+            "nt1"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.5"
+          ],
+          "labId": "LAB-32"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.8.5-s4",
+      "title": "現行API・操作・画像取得",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "現行の主文書・個別リソースのエントリと操作イベントでは、相対時刻を使用します。以下は補足も含む試験知識です。",
+          "scopeDetailIds": [
+            "2.8.5-action-resource"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "nt2",
+            "rt",
+            "dom",
+            "hr"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.5-h33",
+          "prompt": "現行主文書の記録は performance.getEntriesByType('［　］')[0] から取得します。",
+          "answer": "navigation",
+          "reason": "配列が空の場合も考慮します。",
+          "scopeDetailIds": [
+            "2.8.5-action-resource"
+          ],
+          "sourceIds": [
+            "nt2",
+            "timeline"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.5"
+          ],
+          "labId": "LAB-32"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.5-h34",
+          "prompt": "主文書の現行エントリのインターフェースは ［　］ です。",
+          "answer": "PerformanceNavigationTiming",
+          "reason": "旧 PerformanceTiming と区別します。",
+          "scopeDetailIds": [
+            "2.8.5-action-resource"
+          ],
+          "sourceIds": [
+            "nt2"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.5"
+          ],
+          "labId": "LAB-32"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.5-h35",
+          "prompt": "PerformanceNavigationTiming.startTime は ［　］ です。",
+          "answer": "0",
+          "reason": "ナビゲーション開始が相対時間の原点です。",
+          "scopeDetailIds": [
+            "2.8.5-action-resource"
+          ],
+          "sourceIds": [
+            "nt2"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.5"
+          ],
+          "labId": "LAB-32"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.5-h36",
+          "prompt": "現行の読み込み総時間は loadEventEnd − ［　］ です。",
+          "answer": "startTime",
+          "reason": "duration はこの差です。完了まで待ちます。",
+          "scopeDetailIds": [
+            "2.8.5-action-resource"
+          ],
+          "sourceIds": [
+            "nt2"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.5"
+          ],
+          "labId": "LAB-32"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.5-h37",
+          "prompt": "クリックイベント発生時刻は event.［　］ で取得します。",
+          "answer": "timeStamp",
+          "reason": "現行仕様では時間原点に対する時刻です。",
+          "scopeDetailIds": [
+            "2.8.5-action-resource"
+          ],
+          "sourceIds": [
+            "dom",
+            "hr"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.5"
+          ],
+          "labId": "LAB-32"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.5-h38",
+          "prompt": "ハンドラーの処理時間を測るとき、開始と終了に呼び出すメソッドは performance.［　］ です。",
+          "answer": "now()",
+          "reason": "同一の時間原点の差を求めます。",
+          "scopeDetailIds": [
+            "2.8.5-action-resource"
+          ],
+          "sourceIds": [
+            "hr"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.5"
+          ],
+          "labId": "LAB-32"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.5-h39",
+          "prompt": "画像など個別リソースのエントリ型は ［　］ です。",
+          "answer": "PerformanceResourceTiming",
+          "reason": "主文書の Navigation Timing とは測定対象が違います。",
+          "scopeDetailIds": [
+            "2.8.5-action-resource"
+          ],
+          "sourceIds": [
+            "rt"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.5"
+          ],
+          "labId": "LAB-32"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.5-h40",
+          "prompt": "リソース記録は getEntriesByType('［　］') で取得します。",
+          "answer": "resource",
+          "reason": "記録がない場合やバッファ上限に注意します。",
+          "scopeDetailIds": [
+            "2.8.5-action-resource"
+          ],
+          "sourceIds": [
+            "rt",
+            "timeline"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.5"
+          ],
+          "labId": "LAB-32"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.5-h41",
+          "prompt": "画像取得の duration は取得区間であり、画像の ［　］ 完了時刻ではありません。",
+          "answer": "描画",
+          "reason": "取得と画面への描画は別の処理です。",
+          "scopeDetailIds": [
+            "2.8.5-action-resource"
+          ],
+          "sourceIds": [
+            "rt"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.5"
+          ],
+          "labId": "LAB-32"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.5-h42",
+          "prompt": "別オリジンの詳細計測を許可するレスポンスヘッダーは ［　］ です。",
+          "answer": "Timing-Allow-Origin",
+          "reason": "CORSの本文読み取り許可とは別です。",
+          "scopeDetailIds": [
+            "2.8.5-action-resource"
+          ],
+          "sourceIds": [
+            "rt"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "REF-2.8.5"
+          ],
+          "labId": "LAB-32"
+        }
+      ]
+    }
+  ]
+}
