@@ -1,18 +1,21 @@
 import {test,expect} from '@playwright/test';
 import {readFileSync} from 'node:fs';
 const doc=JSON.parse(readFileSync(new URL('../../content/reference/2.8.2.json',import.meta.url),'utf8'));
-const examples=doc.sections.flatMap(s=>s.blocks).filter(b=>b.type==='code').map(b=>b.code);
+const items=doc.sections.flatMap(s=>s.items);
+const examples=['elapsed','alignment'].map(n=>items.find(i=>i.id==='REF-2.8.2-'+n).example.code);
 test('REF-2.8.2 real high resolution clock, source text, reciprocal links and public path',async({page,browser})=>{
- await page.goto('/#ref-2.8.2');
+ await page.goto('/#ref-2.8.2/REF-2.8.2-now');
+ await expect(page.locator('[id="REF-2.8.2-now"]').getByRole('heading',{level:3})).toBeFocused();
  await expect(page.getByRole('heading',{level:1})).toContainText('REF-2.8.2');
  await expect(page.locator('main')).toHaveAttribute('aria-busy','false');
- await expect(page.locator('main pre code')).toHaveCount(2);
- expect(await page.locator('main pre code').allTextContents()).toEqual(examples);
+ for(const [i,slug] of ['elapsed','alignment'].entries())await expect(page.locator('[id="REF-2.8.2-'+slug+'"] pre code').last()).toHaveText(examples[i]);
  await page.getByRole('navigation',{name:'関連講義'}).getByRole('link',{name:/DAY-32/}).click();
  await expect(page.getByRole('navigation',{name:'関連API・用語'}).getByRole('link',{name:/REF-2.8.2/})).toBeVisible();
  await page.getByRole('navigation',{name:'関連API・用語'}).getByRole('link',{name:/REF-2.8.2/}).click();
  await expect(page.getByRole('heading',{level:1})).toContainText('REF-2.8.2');
- await expect(page.locator('[id="REF-2.8.2-s3"] pre code')).toHaveText(examples[0]);
+ await page.goto('/#ref-2.8.2/REF-2.8.2-s3');
+ await expect(page.locator('[id="REF-2.8.2-s3"]').getByRole('heading',{level:2})).toBeFocused();
+ await expect(page.locator('[id="REF-2.8.2-elapsed"] pre code').last()).toHaveText(examples[0]);
  await expect(page.locator('main')).toHaveAttribute('aria-busy','false');
  for(const width of [360,1280]){
   await page.setViewportSize({width,height:900});
@@ -30,6 +33,6 @@ test('REF-2.8.2 real high resolution clock, source text, reciprocal links and pu
   }
   expect(await isolated.evaluate(()=>Number.isFinite(performance.timeOrigin)&&performance.timeOrigin>0)).toBeTruthy();
  }finally{await context.close();}
- await page.goto('http://127.0.0.1:4174/html5_lv2/#ref-2.8.2');
- await expect(page.locator('main pre code')).toHaveCount(2);
+ await page.goto('http://127.0.0.1:4174/html5_lv2/#ref-2.8.2/REF-2.8.2-timeOrigin');
+ await expect(page.locator('[id="REF-2.8.2-timeOrigin"]').getByRole('heading',{level:3})).toBeFocused();
 });

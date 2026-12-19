@@ -33,140 +33,303 @@
       "title": "MDN — Performance: now() method",
       "url": "https://developer.mozilla.org/en-US/docs/Web/API/Performance/now",
       "checked": "2026-12-19"
+    },
+    {
+      "id": "ecma",
+      "title": "ECMAScript — Date.now",
+      "url": "https://tc39.es/ecma262/multipage/numbers-and-dates.html#sec-date.now",
+      "checked": "2026-12-19"
     }
   ],
   "sections": [
     {
       "id": "REF-2.8.2-s1",
       "title": "高精度時刻と単調時計",
-      "blocks": [
+      "items": [
         {
-          "type": "paragraph",
-          "text": "High Resolution Time APIは、経過時間の計測に適した単調時計を提供します。システム時計が補正されても、同一の時間原点における時刻の差が負になることはありません。公式範囲ではPerformanceオブジェクトとnow()の特徴・利用方法が中心です。",
-          "scopeDetailIds": [
-            "2.8.2-clock"
+          "id": "REF-2.8.2-api",
+          "kind": "concept",
+          "name": "High Resolution Time",
+          "summary": "時間原点からの高分解能の時刻を用いて処理時間を計測する仕組みです。",
+          "aliases": [
+            "高精度時刻",
+            "高分解能時間"
           ],
-          "sourceIds": [
-            "official-v25",
-            "hr"
-          ]
-        },
-        {
-          "type": "table",
-          "headers": [
-            "API",
-            "基準・単位",
-            "用途"
+          "constraints": [
+            "壁時計とは異なり、同じ時間原点での差はシステム時計の補正に影響されません。"
           ],
-          "rows": [
-            [
-              "performance.now()",
-              "時間原点からのミリ秒（number）",
-              "処理・描画・操作などの経過時間"
-            ],
-            [
-              "performance.timeOrigin",
-              "Unixエポック相当の時間原点（ms）",
-              "関連する実行環境間の時刻比較"
-            ],
-            [
-              "Date.now()",
-              "Unixエポックからのミリ秒（整数）",
-              "日時の記録。時計補正の影響を受けます"
-            ]
-          ],
-          "scopeDetailIds": [
-            "2.8.2-clock"
+          "relatedIds": [
+            "DAY-32",
+            "LAB-32",
+            "REF-2.8.2-now",
+            "REF-2.8.2-monotonic"
           ],
           "sourceIds": [
             "hr",
-            "mdn"
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.8.2-clock"
           ]
         },
         {
-          "type": "paragraph",
-          "text": "単調非減少とは、後の値が前の値以上であることです。同じ値が連続することはあります。高精度だからといって必ず小数部が付き、毎回異なる値になるとは限りません。",
+          "id": "REF-2.8.2-performance",
+          "kind": "interface",
+          "name": "Performance",
+          "summary": "WindowやWorkerの実行環境で時刻や計測データを参照するインターフェースです。",
+          "aliases": [
+            "performance",
+            "Window.performance"
+          ],
+          "constraints": [
+            "現在の環境のperformanceを使用します。new Performance()で生成するものではありません。"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "LAB-32",
+            "REF-2.8.2-now",
+            "REF-2.8.2-timeOrigin"
+          ],
+          "sourceIds": [
+            "hr",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.8.2-clock"
+          ]
+        },
+        {
+          "id": "REF-2.8.2-monotonic",
+          "kind": "concept",
+          "name": "単調非減少の時計",
+          "summary": "同じ時間原点から読み出した後の時刻が、前の時刻以上となる時計です。",
+          "aliases": [
+            "monotonic clock",
+            "単調時計"
+          ],
+          "constraints": [
+            "分解能により連続した読み取り値が等しくなる場合があります。"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "LAB-32",
+            "REF-2.8.2-now",
+            "REF-2.8.2-precision"
+          ],
+          "sourceIds": [
+            "hr",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.8.2-clock"
+          ]
+        },
+        {
+          "id": "REF-2.8.2-date-now",
+          "kind": "method",
+          "name": "Date.now()",
+          "summary": "Unixエポックを基準とした現在の壁時計時刻をミリ秒で返します。",
+          "aliases": [
+            "壁時計",
+            "wall clock"
+          ],
+          "constraints": [
+            "時刻補正によって値が前後する可能性があり、単調時計ではありません。"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "LAB-32",
+            "REF-2.8.2-now",
+            "REF-2.8.2-alignment"
+          ],
+          "sourceIds": [
+            "hr",
+            "ecma"
+          ],
           "scopeDetailIds": [
             "2.8.2-clock"
           ],
-          "sourceIds": [
-            "hr"
-          ]
+          "syntax": "Date.now()",
+          "syntaxLanguage": "javascript",
+          "parameters": [],
+          "returns": {
+            "type": "number",
+            "description": "Unixエポックからの整数ミリ秒。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "console.log(Number.isInteger(Date.now()));",
+            "context": "専用ブラウザ文書のclassic scriptで実行します。",
+            "labId": "LAB-32"
+          }
         }
       ]
     },
     {
       "id": "REF-2.8.2-s2",
       "title": "Performance.now()の構文・戻り値・制約",
-      "blocks": [
+      "items": [
         {
-          "type": "table",
-          "headers": [
-            "項目",
-            "内容"
+          "id": "REF-2.8.2-now",
+          "kind": "method",
+          "name": "Performance.now()",
+          "summary": "現在の実行環境の時間原点から経過した時刻をミリ秒で返します。",
+          "aliases": [
+            "performance.now()",
+            "now()"
           ],
-          "rows": [
-            [
-              "呼び出し",
-              "performance.now()"
-            ],
-            [
-              "引数",
-              "なし"
-            ],
-            [
-              "戻り値",
-              "DOMHighResTimeStamp（ミリ秒単位のnumber）"
-            ],
-            [
-              "基準",
-              "現在のWindowやWorkerのtime origin"
-            ],
-            [
-              "例外・制約",
-              "正しいPerformanceオブジェクトからの通常呼び出しに特有の例外は規定されていません。対象APIの提供される環境で使用します"
-            ]
+          "constraints": [
+            "通常のPerformanceオブジェクトでの呼出しに固有の例外は規定されていません。",
+            "値は単調非減少です。分解能の制約で差が0となることがあります。秒に換算するには1000で割ります。"
           ],
-          "scopeDetailIds": [
-            "2.8.2-clock"
+          "relatedIds": [
+            "DAY-32",
+            "LAB-32",
+            "REF-2.8.2-timeOrigin",
+            "REF-2.8.2-elapsed",
+            "REF-2.8.2-precision"
           ],
           "sourceIds": [
             "hr",
             "mdn"
+          ],
+          "scopeDetailIds": [
+            "2.8.2-clock"
+          ],
+          "syntax": "performance.now()",
+          "syntaxLanguage": "javascript",
+          "parameters": [],
+          "returns": {
+            "type": "DOMHighResTimeStamp",
+            "description": "時間原点からのミリ秒。JavaScriptではnumberです。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "const start = performance.now();\nconsole.log(performance.now() >= start);",
+            "context": "専用ブラウザ文書のclassic scriptで実行します。",
+            "labId": "LAB-32"
+          }
+        },
+        {
+          "id": "REF-2.8.2-timeOrigin",
+          "kind": "property",
+          "name": "Performance.timeOrigin",
+          "summary": "現在の実行環境の時間原点をUnixエポック相当のミリ秒で表します。",
+          "aliases": [
+            "performance.timeOrigin",
+            "time origin",
+            "時間原点"
+          ],
+          "constraints": [
+            "WindowとWorkerなどでは時間原点が異なり得ます。壁時計の現在値ではありません。"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "LAB-32",
+            "REF-2.8.2-alignment",
+            "REF-2.8.2-now"
+          ],
+          "sourceIds": [
+            "hr",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.8.2-clock"
+          ],
+          "syntax": "performance.timeOrigin",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "DOMHighResTimeStamp",
+            "description": "現在の時間原点を表す数値。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "console.log(Number.isFinite(performance.timeOrigin));",
+            "context": "専用ブラウザ文書のclassic scriptで実行します。",
+            "labId": "LAB-32"
+          }
+        },
+        {
+          "id": "REF-2.8.2-timestamp",
+          "kind": "concept",
+          "name": "DOMHighResTimeStamp",
+          "summary": "Web IDLのdoubleで表されるミリ秒単位の時刻値です。",
+          "aliases": [
+            "double",
+            "ミリ秒"
+          ],
+          "constraints": [
+            "小数部が存在することは保証されません。値の基準は使用するAPIの契約で確認します。"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "LAB-32",
+            "REF-2.8.2-now",
+            "REF-2.8.2-precision"
+          ],
+          "sourceIds": [
+            "hr",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.8.2-clock"
           ]
         },
         {
-          "type": "paragraph",
-          "text": "秒単位に換算するときは差を1000で割ります。時間原点はページやWorkerごとに異なり得ます。引数なしのnow()と読み取り専用プロパティtimeOriginを区別します。旧Level 1ではnavigationStartを基準にしていましたが、現行仕様ではtimeOriginを使います。",
+          "id": "REF-2.8.2-precision",
+          "kind": "concept",
+          "name": "時刻の分解能と丸め",
+          "summary": "プライバシーとセキュリティのため時刻の精度は制限されます。",
+          "aliases": [
+            "resolution",
+            "coarsening",
+            "crossOriginIsolated"
+          ],
+          "constraints": [
+            "Level 3草案の丸め処理は通常100μs、クロスオリジン分離環境で5μs、または実装が決めるそれより粗い値を基準とします。固定精度を保証しません。",
+            "ブラウザ停止やOSスリープ中の進み方には実装差があります。"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "LAB-32",
+            "REF-2.8.2-monotonic",
+            "REF-2.8.2-now"
+          ],
+          "sourceIds": [
+            "hr",
+            "mdn"
+          ],
           "scopeDetailIds": [
             "2.8.2-clock"
+          ]
+        },
+        {
+          "id": "REF-2.8.2-legacy-origin",
+          "kind": "concept",
+          "name": "旧Level 1のnavigationStart",
+          "summary": "旧Level 1のWindowにおけるnow()はnavigationStartからの時間として定義されていました。",
+          "aliases": [
+            "navigationStart",
+            "High Resolution Time Level 1"
+          ],
+          "constraints": [
+            "現行の時間原点はtimeOriginを参照します。旧仕様を現在の全環境に適用しません。"
+          ],
+          "relatedIds": [
+            "DAY-32",
+            "LAB-32",
+            "REF-2.8.2-timeOrigin"
           ],
           "sourceIds": [
             "hr",
             "hr1",
             "mdn"
-          ]
-        },
-        {
-          "type": "diagram",
-          "text": "time origin ───── start ───── end\n                    |← 差分 →|\nelapsed = end - start（ms）",
-          "alt": "同じ時間原点を持つ開始時刻と終了時刻の差が経過時間です。",
+          ],
           "scopeDetailIds": [
             "2.8.2-clock"
-          ],
-          "sourceIds": [
-            "hr"
-          ]
-        },
-        {
-          "type": "paragraph",
-          "text": "分解能はプライバシー・セキュリティ上の対策で制限されます。現行仕様の丸め処理は通常100μs、クロスオリジン分離環境で5μs、または実装が決めるそれより粗い値を基準とします。すべての環境でこの分解能が得られるという保証ではありません。ブラウザの停止・OSのスリープ中の挙動には実装差もあるため、長時間の実世界の経過を厳密に保証する用途とは区別します。",
-          "scopeDetailIds": [
-            "2.8.2-clock"
-          ],
-          "sourceIds": [
-            "hr",
-            "mdn"
           ]
         }
       ]
@@ -174,113 +337,84 @@
     {
       "id": "REF-2.8.2-s3",
       "title": "処理時間を実測する",
-      "blocks": [
+      "items": [
         {
-          "type": "code",
-          "language": "js",
-          "code": "(() => {\n  const start = performance.now();\n  const numbers = Array.from({length: 1000}, (_, i) => i + 1);\n  const sum = numbers.reduce((a, b) => a + b, 0);\n  const elapsed = performance.now() - start;\n  console.log(sum, typeof elapsed, Number.isFinite(elapsed), elapsed >= 0);\n})();",
-          "context": "専用ローカルページの開発者ツールでclassic scriptとして実行します。Nodeでも同様の式を検算しますが、ブラウザの挙動は別途確認します。",
-          "labId": "LAB-32",
-          "scopeDetailIds": [
-            "2.8.2-clock"
+          "id": "REF-2.8.2-elapsed",
+          "kind": "rule",
+          "name": "同一時間原点での経過時間",
+          "summary": "開始時刻と終了時刻の差を取り、実行に要した時間をミリ秒で求めます。",
+          "aliases": [
+            "elapsed",
+            "ベンチマーク",
+            "performance.now() 差分"
           ],
-          "sourceIds": [
-            "hr"
-          ]
-        },
-        {
-          "type": "paragraph",
-          "text": "計算結果は500500、number、true、trueです。時間の値は実行ごとに変わります。検証では値を固定せず、有限なnumberであることと非負であることを調べます。短い計算では分解能のため差が0になることもあります。",
-          "scopeDetailIds": [
-            "2.8.2-clock"
+          "constraints": [
+            "例の出力は500500、number、true、trueです。具体的な時間は固定されません。",
+            "配列生成と集計の経過時間を測定しておりCPU占有時間だけではありません。JIT、GC、他処理、測定自体の負荷を考慮し、条件をそろえて複数回測ります。"
           ],
-          "sourceIds": [
-            "hr"
-          ]
-        },
-        {
-          "type": "paragraph",
-          "text": "この測定は配列の生成と集計に要した時間の合計です。CPUの占有時間だけを測るものではありません。JIT最適化、GC、他処理、計測自体の負荷などが影響するので、速度比較は対象・条件を揃えて複数回行います。",
-          "scopeDetailIds": [
-            "2.8.2-clock"
+          "relatedIds": [
+            "DAY-32",
+            "LAB-32",
+            "REF-2.8.2-now",
+            "REF-2.8.2-precision"
           ],
           "sourceIds": [
             "hr",
-            "mdn"
-          ]
-        },
-        {
-          "type": "labLink",
-          "labId": "LAB-32",
-          "text": "LAB-32：計算・操作・文書・画像の時刻を実測"
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.8.2-clock"
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "(() => {\n  const start = performance.now();\n  const numbers = Array.from({length: 1000}, (_, i) => i + 1);\n  const sum = numbers.reduce((a, b) => a + b, 0);\n  const elapsed = performance.now() - start;\n  console.log(sum, typeof elapsed, Number.isFinite(elapsed), elapsed >= 0);\n})();",
+            "context": "専用ローカルページの開発者ツールでclassic scriptとして実行します。Nodeでも同様の式を検算しますが、ブラウザの挙動は別途確認します。",
+            "labId": "LAB-32"
+          }
         }
       ]
     },
     {
       "id": "REF-2.8.2-s4",
       "title": "異なる時間原点の値を比較する",
-      "blocks": [
+      "items": [
         {
-          "type": "paragraph",
-          "text": "同一の時間原点ならnow()の差をそのまま計算できます。互いに時刻を比較できる関連したWindowとWorkerなどではtimeOriginを加え、共通基準の時刻へ変換してから差を計算します。別の端末や別のブラウザ起動をまたぐ絶対的な単調時計として扱ってはいけません。",
-          "scopeDetailIds": [
-            "2.8.2-clock"
+          "id": "REF-2.8.2-alignment",
+          "kind": "rule",
+          "name": "異なる時間原点の時刻比較",
+          "summary": "比較可能な関連実行環境では timeOrigin + now() で時刻を共通基準に換算します。",
+          "aliases": [
+            "時間原点の変換",
+            "Worker 時刻比較"
           ],
-          "sourceIds": [
-            "hr"
-          ]
-        },
-        {
-          "type": "code",
-          "language": "js",
-          "code": "(() => {\n  const a = {timeOrigin: 100000, now: 250.5};\n  const b = {timeOrigin: 100200, now: 80.75};\n  console.log(b.now - a.now);\n  console.log((b.timeOrigin + b.now) - (a.timeOrigin + a.now));\n})();",
-          "context": "時間原点が異なる二つの関連環境を想定した固定データの計算例です。実際のWorkerやナビゲーションの測定値ではありません。",
-          "labId": "LAB-32",
-          "scopeDetailIds": [
-            "2.8.2-clock"
+          "constraints": [
+            "例の出力は-169.75と30.25です。前者は異なる原点の直接差なので不適切です。",
+            "異なる端末やブラウザ起動をまたいだ絶対的な単調時計ではありません。Date.now()とperformance.now()の直接差も基準が違います。",
+            "主文書や画像の区間計測にはNavigation Timing・Resource Timingを使います。"
           ],
-          "sourceIds": [
-            "hr"
-          ]
-        },
-        {
-          "type": "table",
-          "headers": [
-            "式",
-            "結果（ms）",
-            "判断"
-          ],
-          "rows": [
-            [
-              "80.75 - 250.5",
-              "-169.75",
-              "時間原点が違うので比較として不適切"
-            ],
-            [
-              "(100200 + 80.75) - (100000 + 250.5)",
-              "30.25",
-              "共通基準へ変換した時刻の差"
-            ]
-          ],
-          "scopeDetailIds": [
-            "2.8.2-clock"
-          ],
-          "sourceIds": [
-            "hr"
-          ]
-        },
-        {
-          "type": "paragraph",
-          "text": "Date.now()とperformance.now()の直接の引き算も基準が異なるため誤りです。現在日時の表示には壁時計、処理時間には単調時計、主文書・画像の各区間にはNavigation Timing・Resource Timingを利用します。",
-          "scopeDetailIds": [
-            "2.8.2-clock"
+          "relatedIds": [
+            "DAY-32",
+            "LAB-32",
+            "REF-2.8.2-timeOrigin",
+            "REF-2.8.2-date-now"
           ],
           "sourceIds": [
             "hr",
-            "mdn"
-          ]
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.8.2-clock"
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "(() => {\n  const a = {timeOrigin: 100000, now: 250.5};\n  const b = {timeOrigin: 100200, now: 80.75};\n  console.log(b.now - a.now);\n  console.log((b.timeOrigin + b.now) - (a.timeOrigin + a.now));\n})();",
+            "context": "時間原点が異なる二つの関連環境を想定した固定データの計算例です。実際のWorkerやナビゲーションの測定値ではありません。",
+            "labId": "LAB-32"
+          }
         }
       ]
     }
-  ]
+  ],
+  "referenceVersion": 2,
+  "summary": "Performance.now()とtimeOriginの契約、壁時計との違い、分解能の制約、経過時間と実行環境間の時刻比較を整理します。"
 }
