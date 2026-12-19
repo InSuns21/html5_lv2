@@ -1,6 +1,8 @@
 # REV-REF-2.8.4 可視性 APIリファレンス再作成
 
-状態: 未着手
+状態: 進行中
+担当: ChatGPT
+着手: 2026-12-19 09:59 JST
 成果物: `content/reference/2.8.4.json`（既存REF文書ID維持）、関連テスト
 依存: INFRA-REF-V2, REF-2.8.4, REV-REF-2.8.1
 対象: 2.8.4
