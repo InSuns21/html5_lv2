@@ -35,7 +35,11 @@ test('REF-2.5.2 displayed minimal snippets execute on isolated test origin',asyn
  const observed=await page.evaluate(async codes=>{
   const name='ref-idb-'+crypto.randomUUID(), out={};let db;
   const wait=q=>new Promise((resolve,reject)=>{q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(q.error);});
-  const run=(id,args={})=>{const logs=[];out[id]=logs;new Function('console',...Object.keys(args),codes[id])({log:(...a)=>logs.push(a.map(String).join(' '))},...Object.values(args));};
+  // Compile only the displayed snippets under test, before the first await in
+  // Playwright's evaluation. Do not change the fixture or production CSP.
+  const ids=['indexeddb-global','database-name','database-version','database-store-names','transaction','add','put','get','delete-record','clear','store-key-path','store-auto-increment','tx-mode','tx-object-store','tx-abort','close'];
+  const compiled=Object.fromEntries(ids.map(id=>[id,new Function('console','db','tx','store',codes[id])]));
+  const run=(id,{db,tx,store}={})=>{const logs=[];out[id]=logs;compiled[id]({log:(...a)=>logs.push(a.map(String).join(' '))},db,tx,store);};
   try{
    const open=indexedDB.open(name,1);open.onupgradeneeded=()=>open.result.createObjectStore('notes');db=await wait(open);
    for(const id of ['indexeddb-global','database-name','database-version','database-store-names','transaction'])run(id,{db});
