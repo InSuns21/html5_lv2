@@ -33,39 +33,141 @@
     {
       "id": "REF-2.7.1-s1",
       "title": "何を取得できるか",
-      "blocks": [
+      "items": [
         {
-          "type": "paragraph",
-          "text": "Geolocation APIは端末に対応する地理的位置をブラウザから取得する仕組みです。GPS（衛星測位システム）のほか、Wi-Fiや携帯通信などの情報が利用されることがあります。測位方式の選択はブラウザやOSに任され、JavaScriptからGPSを指定する機能ではありません。",
-          "scopeDetailIds": [
-            "2.7.1-request"
+          "id": "REF-2.7.1-gps",
+          "kind": "concept",
+          "name": "GPS",
+          "summary": "衛星を利用して位置を測定する仕組みです。",
+          "aliases": [
+            "Global Positioning System",
+            "衛星測位"
+          ],
+          "constraints": [
+            "Geolocation APIはGPSを直接制御するAPIではありません。Wi-Fi・携帯通信などを用いる場合があり、測位方式はOS・ブラウザに委ねられます。"
+          ],
+          "relatedIds": [
+            "DAY-30",
+            "LAB-30"
           ],
           "sourceIds": [
+            "geo",
             "official-v25",
-            "geo"
+            "mdn"
+          ],
+          "scopeDetailIds": [
+            "2.7.1-request"
           ]
         },
         {
-          "type": "diagram",
-          "text": "GPS・Wi-Fi等 → OS / ブラウザ → navigator.geolocation\n                                   ├ 成功 → GeolocationPosition\n                                   └ 失敗 → GeolocationPositionError",
-          "alt": "測位情報はOSとブラウザを経由し、成功または失敗のコールバックとしてアプリへ届きます。",
+          "id": "REF-2.7.1-geolocation",
+          "kind": "interface",
+          "name": "Geolocation",
+          "summary": "端末に対応する位置を非同期に取得するWindow側のインターフェースです。",
+          "aliases": [
+            "Geolocationオブジェクト"
+          ],
+          "constraints": [
+            "位置は成功コールバックに渡されます。位置取得は権限・測位環境に依存します。"
+          ],
+          "relatedIds": [
+            "DAY-30",
+            "LAB-30"
+          ],
+          "sourceIds": [
+            "geo",
+            "official-v25",
+            "mdn"
+          ],
+          "scopeDetailIds": [
+            "2.7.1-request"
+          ]
+        },
+        {
+          "id": "REF-2.7.1-navigator-geolocation",
+          "kind": "property",
+          "name": "Navigator.geolocation",
+          "summary": "Geolocationオブジェクトを参照します。",
+          "aliases": [
+            "navigator.geolocation"
+          ],
+          "constraints": [
+            "APIの存在と許可・取得成功は別です。"
+          ],
+          "relatedIds": [
+            "DAY-30",
+            "LAB-30"
+          ],
+          "sourceIds": [
+            "geo",
+            "official-v25",
+            "mdn"
+          ],
+          "scopeDetailIds": [
+            "2.7.1-request"
+          ],
+          "syntax": "navigator.geolocation",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "Geolocation",
+            "description": "現在のNavigatorに対応するGeolocation。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "js",
+            "code": "console.log(typeof navigator.geolocation);",
+            "context": "安全な専用ローカルページでclassic scriptとして独立実行します。位置取得の明示的な許可が必要です。CIは固定座標を使用し、実端末の位置は読み取りません。公開隔離エディターでは実行しません。",
+            "labId": "LAB-30"
+          }
+        },
+        {
+          "id": "REF-2.7.1-position-callback",
+          "kind": "concept",
+          "name": "PositionCallback",
+          "summary": "成功時にGeolocationPositionを1つ受け取るコールバック型です。",
+          "aliases": [
+            "successCallback"
+          ],
+          "constraints": [
+            "戻り値はundefinedとして扱われます。取得結果はメソッドの同期戻り値ではありません。"
+          ],
+          "relatedIds": [
+            "DAY-30",
+            "LAB-30"
+          ],
+          "sourceIds": [
+            "geo",
+            "official-v25",
+            "mdn"
+          ],
           "scopeDetailIds": [
             "2.7.1-request",
-            "2.7.1-coordinates",
-            "2.7.1-failure"
-          ],
-          "sourceIds": [
-            "geo"
+            "2.7.1-coordinates"
           ]
         },
         {
-          "type": "paragraph",
-          "text": "位置取得は非同期です。GeolocationはWindow側で利用し、位置データは戻り値ではなく成功コールバック（PositionCallback）で受け取ります。失敗コールバック（PositionErrorCallback）も用意し、取得できない場合に対応します。",
-          "scopeDetailIds": [
-            "2.7.1-request"
+          "id": "REF-2.7.1-position-error-callback",
+          "kind": "concept",
+          "name": "PositionErrorCallback",
+          "summary": "失敗時にGeolocationPositionErrorを1つ受け取るコールバック型です。",
+          "aliases": [
+            "errorCallback"
+          ],
+          "constraints": [
+            "省略可能ですが、エラー処理を実装することが望まれます。"
+          ],
+          "relatedIds": [
+            "DAY-30",
+            "LAB-30"
           ],
           "sourceIds": [
-            "geo"
+            "geo",
+            "official-v25",
+            "mdn"
+          ],
+          "scopeDetailIds": [
+            "2.7.1-request",
+            "2.7.1-failure"
           ]
         }
       ]
@@ -73,219 +175,672 @@
     {
       "id": "REF-2.7.1-s2",
       "title": "単発取得と監視の使い分け",
-      "blocks": [
+      "items": [
         {
-          "type": "table",
-          "headers": [
-            "呼び出し",
-            "戻り値",
-            "利用場面"
+          "id": "REF-2.7.1-get-current-position",
+          "kind": "method",
+          "name": "Geolocation.getCurrentPosition()",
+          "summary": "現在の位置の単発取得を要求します。",
+          "aliases": [
+            "get-current-position"
           ],
-          "rows": [
-            [
-              "getCurrentPosition(success, error?, options?)",
-              "undefined",
-              "現在地を一度取得"
-            ],
-            [
-              "watchPosition(success, error?, options?)",
-              "整数の監視ID",
-              "位置変化の継続通知"
-            ],
-            [
-              "clearWatch(id)",
-              "undefined",
-              "監視IDを指定して解除"
-            ]
+          "constraints": [
+            "安全なコンテキストと権限が必要です。測位失敗は失敗コールバックで通知します。",
+            "例のPromiseは自作処理です。固定位置ではtrue、次に35.5 139.5 12です。"
           ],
-          "scopeDetailIds": [
-            "2.7.1-request"
+          "relatedIds": [
+            "DAY-30",
+            "LAB-30"
           ],
           "sourceIds": [
-            "geo"
-          ]
-        },
-        {
-          "type": "paragraph",
-          "text": "successは必須で、errorとoptionsは省略可能です。watchPositionのIDは位置座標ではありません。監視は通知頻度を指定するタイマーではなく、位置更新はブラウザに依存します。不要になった監視は解除します。clearWatchは単発取得の取り消しには使えません。",
-          "scopeDetailIds": [
-            "2.7.1-request"
+            "geo",
+            "official-v25",
+            "mdn"
           ],
-          "sourceIds": [
-            "geo"
-          ]
-        },
-        {
-          "type": "code",
-          "language": "js",
-          "code": "(async () => {\n  const position = await new Promise((resolve, reject) => {\n    const result = navigator.geolocation.getCurrentPosition(\n      resolve, reject, { maximumAge: 0, timeout: 10000 }\n    );\n    console.log(result === undefined);\n  });\n  console.log(position.coords.latitude, position.coords.longitude,\n    position.coords.accuracy);\n})()",
-          "context": "HTTPSまたは信頼できるローカル環境で、位置取得を許可して実行します。CIでは固定座標を使います。",
-          "labId": "LAB-30",
           "scopeDetailIds": [
             "2.7.1-request",
             "2.7.1-coordinates"
           ],
-          "sourceIds": [
-            "geo"
-          ]
+          "syntax": "navigator.geolocation.getCurrentPosition(successCallback, errorCallback, options)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "successCallback",
+              "type": "PositionCallback",
+              "required": true,
+              "description": "成功時にGeolocationPositionを受け取る関数。"
+            },
+            {
+              "name": "errorCallback",
+              "type": "PositionErrorCallback | null",
+              "required": false,
+              "defaultValue": "null",
+              "description": "失敗時にGeolocationPositionErrorを受け取る関数。"
+            },
+            {
+              "name": "options",
+              "type": "PositionOptions",
+              "required": false,
+              "defaultValue": "{}",
+              "description": "取得精度・タイムアウト・キャッシュ条件。"
+            }
+          ],
+          "returns": {
+            "type": "undefined",
+            "description": "位置やPromiseを返しません。位置は成功コールバックで受け取ります。"
+          },
+          "exceptions": [
+            {
+              "name": "TypeError",
+              "condition": "必須の引数がない、またはコールバック等がWeb IDLの型変換条件を満たさない場合。"
+            }
+          ],
+          "example": {
+            "language": "js",
+            "code": "(async () => {\n  const position = await new Promise((resolve, reject) => {\n    const result = navigator.geolocation.getCurrentPosition(\n      resolve, reject, { maximumAge: 0, timeout: 10000 }\n    );\n    console.log(result === undefined);\n  });\n  console.log(position.coords.latitude, position.coords.longitude,\n    position.coords.accuracy);\n})()",
+            "context": "安全な専用ローカルページでclassic scriptとして独立実行します。位置取得の明示的な許可が必要です。CIは固定座標を使用し、実端末の位置は読み取りません。公開隔離エディターでは実行しません。",
+            "labId": "LAB-30"
+          }
         },
         {
-          "type": "paragraph",
-          "text": "CIで緯度35.5、経度139.5、精度12mを設定した場合はtrue、続いて35.5 139.5 12です。Promiseを返すのは外側の自作処理であり、getCurrentPosition自体ではありません。",
-          "scopeDetailIds": [
-            "2.7.1-request",
-            "2.7.1-coordinates"
+          "id": "REF-2.7.1-watch-position",
+          "kind": "method",
+          "name": "Geolocation.watchPosition()",
+          "summary": "位置変化を継続的に監視します。",
+          "aliases": [
+            "watch-position"
+          ],
+          "constraints": [
+            "監視IDは位置座標ではありません。通知頻度は指定できません。",
+            "例は成功・失敗のいずれでも監視解除します。固定位置ではnumber、次に35.5です。"
+          ],
+          "relatedIds": [
+            "DAY-30",
+            "LAB-30"
           ],
           "sourceIds": [
-            "geo"
-          ]
-        },
-        {
-          "type": "code",
-          "language": "js",
-          "code": "(async () => {\n  await new Promise((resolve, reject) => {\n    const id = navigator.geolocation.watchPosition(position => {\n      navigator.geolocation.clearWatch(id);\n      console.log(position.coords.latitude);\n      resolve();\n    }, error => {\n      navigator.geolocation.clearWatch(id);\n      reject(error);\n    }, {timeout: 10000});\n    console.log(typeof id);\n  });\n})()",
-          "context": "同じ環境で実行します。説明用に最初の通知で監視を解除し、失敗時も解除します。",
-          "labId": "LAB-30",
+            "geo",
+            "official-v25",
+            "mdn"
+          ],
           "scopeDetailIds": [
             "2.7.1-request"
           ],
-          "sourceIds": [
-            "geo"
-          ]
+          "syntax": "navigator.geolocation.watchPosition(successCallback, errorCallback, options)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "successCallback",
+              "type": "PositionCallback",
+              "required": true,
+              "description": "成功時にGeolocationPositionを受け取る関数。"
+            },
+            {
+              "name": "errorCallback",
+              "type": "PositionErrorCallback | null",
+              "required": false,
+              "defaultValue": "null",
+              "description": "失敗時にGeolocationPositionErrorを受け取る関数。"
+            },
+            {
+              "name": "options",
+              "type": "PositionOptions",
+              "required": false,
+              "defaultValue": "{}",
+              "description": "取得精度・タイムアウト・キャッシュ条件。"
+            }
+          ],
+          "returns": {
+            "type": "long",
+            "description": "監視ID。通常は正の整数、完全にアクティブでない文書の場合は0。"
+          },
+          "exceptions": [
+            {
+              "name": "TypeError",
+              "condition": "必須の引数がない、またはコールバック等がWeb IDLの型変換条件を満たさない場合。"
+            }
+          ],
+          "example": {
+            "language": "js",
+            "code": "(async () => {\n  await new Promise((resolve, reject) => {\n    const id = navigator.geolocation.watchPosition(position => {\n      navigator.geolocation.clearWatch(id);\n      console.log(position.coords.latitude);\n      resolve();\n    }, error => {\n      navigator.geolocation.clearWatch(id);\n      reject(error);\n    }, {timeout: 10000});\n    console.log(typeof id);\n  });\n})()",
+            "context": "安全な専用ローカルページでclassic scriptとして独立実行します。位置取得の明示的な許可が必要です。CIは固定座標を使用し、実端末の位置は読み取りません。公開隔離エディターでは実行しません。",
+            "labId": "LAB-30"
+          }
         },
         {
-          "type": "paragraph",
-          "text": "固定位置の場合はnumber、次に35.5です。通知より先に監視IDを保持できます。実際の画面では停止操作や画面の終了時にも解除する設計にします。",
+          "id": "REF-2.7.1-clear-watch",
+          "kind": "method",
+          "name": "Geolocation.clearWatch()",
+          "summary": "指定したIDの位置監視を解除します。",
+          "aliases": [
+            "clear-watch"
+          ],
+          "constraints": [
+            "単発取得の取り消しには使えません。不要な監視を終了時にも解除します。"
+          ],
+          "relatedIds": [
+            "DAY-30",
+            "LAB-30"
+          ],
+          "sourceIds": [
+            "geo",
+            "official-v25",
+            "mdn"
+          ],
           "scopeDetailIds": [
             "2.7.1-request"
           ],
-          "sourceIds": [
-            "geo"
-          ]
+          "syntax": "navigator.geolocation.clearWatch(watchId)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "watchId",
+              "type": "long",
+              "required": true,
+              "description": "watchPosition()から得た監視ID。"
+            }
+          ],
+          "returns": {
+            "type": "undefined",
+            "description": "値を返しません。"
+          },
+          "exceptions": [
+            {
+              "name": "TypeError",
+              "condition": "必須の引数がない、またはコールバック等がWeb IDLの型変換条件を満たさない場合。"
+            }
+          ],
+          "example": {
+            "language": "js",
+            "code": "const id = navigator.geolocation.watchPosition(() => {}, () => {});\nconsole.log(navigator.geolocation.clearWatch(id));",
+            "context": "安全な専用ローカルページでclassic scriptとして独立実行します。位置取得の明示的な許可が必要です。CIは固定座標を使用し、実端末の位置は読み取りません。公開隔離エディターでは実行しません。",
+            "labId": "LAB-30"
+          }
         }
       ]
     },
     {
       "id": "REF-2.7.1-s3",
       "title": "結果の読み取りと精度",
-      "blocks": [
+      "items": [
         {
-          "type": "paragraph",
-          "text": "成功時のGeolocationPosition（試験ページの旧称Position）にはcoords（GeolocationCoordinates、旧称Coordinates）とtimestampがあります。公式ページのcordsという表記ではなく、実際のプロパティはcoordsです。timestampは位置の取得時刻をUnixエポックからのミリ秒で表します。",
-          "scopeDetailIds": [
-            "2.7.1-coordinates"
+          "id": "REF-2.7.1-position",
+          "kind": "interface",
+          "name": "GeolocationPosition",
+          "summary": "成功時に座標と取得時刻を保持する結果オブジェクトです。",
+          "aliases": [
+            "Position",
+            "Positionオブジェクト"
+          ],
+          "constraints": [
+            "公式の旧称Positionに対応します。直接newするための公開コンストラクターではありません。"
+          ],
+          "relatedIds": [
+            "DAY-30",
+            "LAB-30"
           ],
           "sourceIds": [
+            "geo",
             "official-v25",
-            "geo"
+            "mdn"
+          ],
+          "scopeDetailIds": [
+            "2.7.1-coordinates"
           ]
         },
         {
-          "type": "table",
-          "headers": [
-            "coordsのプロパティ",
-            "意味・単位",
-            "取得不能時"
+          "id": "REF-2.7.1-coords",
+          "kind": "property",
+          "name": "GeolocationPosition.coords",
+          "summary": "緯度・経度などをまとめた座標オブジェクトです。",
+          "aliases": [
+            "coords",
+            "cords"
           ],
-          "rows": [
-            [
-              "latitude",
-              "WGS 84緯度（度、北が正）",
-              "成功時は数値"
-            ],
-            [
-              "longitude",
-              "WGS 84経度（度、東が正）",
-              "成功時は数値"
-            ],
-            [
-              "accuracy",
-              "水平位置の精度半径（m）",
-              "成功時は数値"
-            ],
-            [
-              "altitude",
-              "WGS 84楕円体からの高さ（m）",
-              "null"
-            ],
-            [
-              "altitudeAccuracy",
-              "高度の精度（m）",
-              "null"
-            ],
-            [
-              "heading",
-              "真北を0とする時計回りの進行方向（度）",
-              "null"
-            ],
-            [
-              "speed",
-              "水平移動速度（m/s）",
-              "null"
-            ]
+          "constraints": [
+            "公式試験資料のcordsは実際のプロパティ名ではなく、coordsです。"
+          ],
+          "relatedIds": [
+            "DAY-30",
+            "LAB-30"
+          ],
+          "sourceIds": [
+            "geo",
+            "official-v25",
+            "mdn"
           ],
           "scopeDetailIds": [
             "2.7.1-coordinates"
           ],
-          "sourceIds": [
-            "geo"
-          ]
+          "syntax": "position.coords",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "GeolocationCoordinates",
+            "description": "位置の座標と精度・移動情報。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "js",
+            "code": "(async () => {\n  const p = await new Promise((resolve, reject) => navigator.geolocation.getCurrentPosition(resolve, reject, {timeout: 10000}));\n  console.log(p.coords.latitude);\n})()",
+            "context": "安全な専用ローカルページでclassic scriptとして独立実行します。位置取得の明示的な許可が必要です。CIは固定座標を使用し、実端末の位置は読み取りません。公開隔離エディターでは実行しません。",
+            "labId": "LAB-30"
+          }
         },
         {
-          "type": "paragraph",
-          "text": "accuracyは小さい方が精度の高い結果を示しますが、座標が必ずその半径内にあるという保証ではありません。高度は海抜と同じとは限りません。headingは移動方向であって端末の向きではなく、停止時や情報が得られない場合は数値を期待できません。nullと有効な0を区別します。例えば速度0は停止、nullは不明です。",
+          "id": "REF-2.7.1-timestamp",
+          "kind": "property",
+          "name": "GeolocationPosition.timestamp",
+          "summary": "位置が取得された時刻を示します。",
+          "aliases": [
+            "timestamp"
+          ],
+          "constraints": [
+            "コールバックを処理した時刻とは限りません。"
+          ],
+          "relatedIds": [
+            "DAY-30",
+            "LAB-30"
+          ],
+          "sourceIds": [
+            "geo",
+            "official-v25",
+            "mdn"
+          ],
           "scopeDetailIds": [
             "2.7.1-coordinates"
           ],
+          "syntax": "position.timestamp",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "EpochTimeStamp",
+            "description": "Unixエポックからのミリ秒。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "js",
+            "code": "(async () => {\n  const p = await new Promise((resolve, reject) => navigator.geolocation.getCurrentPosition(resolve, reject, {timeout: 10000}));\n  console.log(typeof p.timestamp);\n})()",
+            "context": "安全な専用ローカルページでclassic scriptとして独立実行します。位置取得の明示的な許可が必要です。CIは固定座標を使用し、実端末の位置は読み取りません。公開隔離エディターでは実行しません。",
+            "labId": "LAB-30"
+          }
+        },
+        {
+          "id": "REF-2.7.1-coordinates",
+          "kind": "interface",
+          "name": "GeolocationCoordinates",
+          "summary": "WGS 84座標と精度・移動情報を保持するオブジェクトです。",
+          "aliases": [
+            "Coordinates",
+            "Coordinatesオブジェクト"
+          ],
+          "constraints": [
+            "取得不能な任意値はnullです。nullと有効な0を区別します。"
+          ],
+          "relatedIds": [
+            "DAY-30",
+            "LAB-30"
+          ],
           "sourceIds": [
-            "geo"
+            "geo",
+            "official-v25",
+            "mdn"
+          ],
+          "scopeDetailIds": [
+            "2.7.1-coordinates"
           ]
+        },
+        {
+          "id": "REF-2.7.1-latitude",
+          "kind": "property",
+          "name": "GeolocationCoordinates.latitude",
+          "summary": "WGS 84緯度を取得します。",
+          "aliases": [
+            "latitude"
+          ],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-30",
+            "LAB-30"
+          ],
+          "sourceIds": [
+            "geo",
+            "official-v25",
+            "mdn"
+          ],
+          "scopeDetailIds": [
+            "2.7.1-coordinates"
+          ],
+          "syntax": "position.coords.latitude",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "double",
+            "description": "度。北が正、南が負。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "js",
+            "code": "(async () => {\n  const p = await new Promise((resolve, reject) => navigator.geolocation.getCurrentPosition(resolve, reject, {timeout: 10000}));\n  console.log(p.coords.latitude);\n})()",
+            "context": "安全な専用ローカルページでclassic scriptとして独立実行します。位置取得の明示的な許可が必要です。CIは固定座標を使用し、実端末の位置は読み取りません。公開隔離エディターでは実行しません。",
+            "labId": "LAB-30"
+          }
+        },
+        {
+          "id": "REF-2.7.1-longitude",
+          "kind": "property",
+          "name": "GeolocationCoordinates.longitude",
+          "summary": "WGS 84経度を取得します。",
+          "aliases": [
+            "longitude"
+          ],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-30",
+            "LAB-30"
+          ],
+          "sourceIds": [
+            "geo",
+            "official-v25",
+            "mdn"
+          ],
+          "scopeDetailIds": [
+            "2.7.1-coordinates"
+          ],
+          "syntax": "position.coords.longitude",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "double",
+            "description": "度。東が正、西が負。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "js",
+            "code": "(async () => {\n  const p = await new Promise((resolve, reject) => navigator.geolocation.getCurrentPosition(resolve, reject, {timeout: 10000}));\n  console.log(p.coords.longitude);\n})()",
+            "context": "安全な専用ローカルページでclassic scriptとして独立実行します。位置取得の明示的な許可が必要です。CIは固定座標を使用し、実端末の位置は読み取りません。公開隔離エディターでは実行しません。",
+            "labId": "LAB-30"
+          }
+        },
+        {
+          "id": "REF-2.7.1-accuracy",
+          "kind": "property",
+          "name": "GeolocationCoordinates.accuracy",
+          "summary": "水平位置の精度半径を取得します。",
+          "aliases": [
+            "accuracy"
+          ],
+          "constraints": [
+            "小さい値ほど高い精度を表しますが、必ず半径内に存在する保証ではありません。"
+          ],
+          "relatedIds": [
+            "DAY-30",
+            "LAB-30"
+          ],
+          "sourceIds": [
+            "geo",
+            "official-v25",
+            "mdn"
+          ],
+          "scopeDetailIds": [
+            "2.7.1-coordinates"
+          ],
+          "syntax": "position.coords.accuracy",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "double",
+            "description": "非負の数値。単位m。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "js",
+            "code": "(async () => {\n  const p = await new Promise((resolve, reject) => navigator.geolocation.getCurrentPosition(resolve, reject, {timeout: 10000}));\n  console.log(p.coords.accuracy);\n})()",
+            "context": "安全な専用ローカルページでclassic scriptとして独立実行します。位置取得の明示的な許可が必要です。CIは固定座標を使用し、実端末の位置は読み取りません。公開隔離エディターでは実行しません。",
+            "labId": "LAB-30"
+          }
+        },
+        {
+          "id": "REF-2.7.1-altitude",
+          "kind": "property",
+          "name": "GeolocationCoordinates.altitude",
+          "summary": "WGS 84楕円体からの高さを取得します。",
+          "aliases": [
+            "altitude"
+          ],
+          "constraints": [
+            "海抜と同じとは限りません。"
+          ],
+          "relatedIds": [
+            "DAY-30",
+            "LAB-30"
+          ],
+          "sourceIds": [
+            "geo",
+            "official-v25",
+            "mdn"
+          ],
+          "scopeDetailIds": [
+            "2.7.1-coordinates"
+          ],
+          "syntax": "position.coords.altitude",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "double | null",
+            "description": "m。取得不能ならnull。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "js",
+            "code": "(async () => {\n  const p = await new Promise((resolve, reject) => navigator.geolocation.getCurrentPosition(resolve, reject, {timeout: 10000}));\n  console.log(p.coords.altitude);\n})()",
+            "context": "安全な専用ローカルページでclassic scriptとして独立実行します。位置取得の明示的な許可が必要です。CIは固定座標を使用し、実端末の位置は読み取りません。公開隔離エディターでは実行しません。",
+            "labId": "LAB-30"
+          }
+        },
+        {
+          "id": "REF-2.7.1-altitudeAccuracy",
+          "kind": "property",
+          "name": "GeolocationCoordinates.altitudeAccuracy",
+          "summary": "高度の精度を取得します。",
+          "aliases": [
+            "altitudeAccuracy"
+          ],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-30",
+            "LAB-30"
+          ],
+          "sourceIds": [
+            "geo",
+            "official-v25",
+            "mdn"
+          ],
+          "scopeDetailIds": [
+            "2.7.1-coordinates"
+          ],
+          "syntax": "position.coords.altitudeAccuracy",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "double | null",
+            "description": "非負の数値、m。取得不能ならnull。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "js",
+            "code": "(async () => {\n  const p = await new Promise((resolve, reject) => navigator.geolocation.getCurrentPosition(resolve, reject, {timeout: 10000}));\n  console.log(p.coords.altitudeAccuracy);\n})()",
+            "context": "安全な専用ローカルページでclassic scriptとして独立実行します。位置取得の明示的な許可が必要です。CIは固定座標を使用し、実端末の位置は読み取りません。公開隔離エディターでは実行しません。",
+            "labId": "LAB-30"
+          }
+        },
+        {
+          "id": "REF-2.7.1-heading",
+          "kind": "property",
+          "name": "GeolocationCoordinates.heading",
+          "summary": "真北から時計回りの移動方向を取得します。",
+          "aliases": [
+            "heading"
+          ],
+          "constraints": [
+            "端末の向きではなく移動方向です。"
+          ],
+          "relatedIds": [
+            "DAY-30",
+            "LAB-30"
+          ],
+          "sourceIds": [
+            "geo",
+            "official-v25",
+            "mdn"
+          ],
+          "scopeDetailIds": [
+            "2.7.1-coordinates"
+          ],
+          "syntax": "position.coords.heading",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "double | null",
+            "description": "0以上360未満の度。停止時や取得不能ならnull。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "js",
+            "code": "(async () => {\n  const p = await new Promise((resolve, reject) => navigator.geolocation.getCurrentPosition(resolve, reject, {timeout: 10000}));\n  console.log(p.coords.heading);\n})()",
+            "context": "安全な専用ローカルページでclassic scriptとして独立実行します。位置取得の明示的な許可が必要です。CIは固定座標を使用し、実端末の位置は読み取りません。公開隔離エディターでは実行しません。",
+            "labId": "LAB-30"
+          }
+        },
+        {
+          "id": "REF-2.7.1-speed",
+          "kind": "property",
+          "name": "GeolocationCoordinates.speed",
+          "summary": "水平移動速度を取得します。",
+          "aliases": [
+            "speed"
+          ],
+          "constraints": [
+            "0は停止、nullは不明です。"
+          ],
+          "relatedIds": [
+            "DAY-30",
+            "LAB-30"
+          ],
+          "sourceIds": [
+            "geo",
+            "official-v25",
+            "mdn"
+          ],
+          "scopeDetailIds": [
+            "2.7.1-coordinates"
+          ],
+          "syntax": "position.coords.speed",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "double | null",
+            "description": "非負の数値、m/s。取得不能ならnull。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "js",
+            "code": "(async () => {\n  const p = await new Promise((resolve, reject) => navigator.geolocation.getCurrentPosition(resolve, reject, {timeout: 10000}));\n  console.log(p.coords.speed);\n})()",
+            "context": "安全な専用ローカルページでclassic scriptとして独立実行します。位置取得の明示的な許可が必要です。CIは固定座標を使用し、実端末の位置は読み取りません。公開隔離エディターでは実行しません。",
+            "labId": "LAB-30"
+          }
         }
       ]
     },
     {
       "id": "REF-2.7.1-s4",
       "title": "取得条件とキャッシュ",
-      "blocks": [
+      "items": [
         {
-          "type": "table",
-          "headers": [
-            "PositionOptions",
-            "既定値",
-            "意味"
+          "id": "REF-2.7.1-position-options",
+          "kind": "concept",
+          "name": "PositionOptions",
+          "summary": "位置取得メソッドの第3引数に渡す設定辞書です。",
+          "aliases": [
+            "options"
           ],
-          "rows": [
-            [
-              "enableHighAccuracy",
-              "false",
-              "高精度測位を希望するヒント"
-            ],
-            [
-              "timeout",
-              "4294967295（仕様上の既定値、事実上長時間）",
-              "取得に使える時間の上限（ms）"
-            ],
-            [
-              "maximumAge",
-              "0",
-              "許容するキャッシュ位置の経過時間（ms）"
-            ]
+          "constraints": [
+            "通常のJavaScriptオブジェクトで指定し、new PositionOptions()は不要です。"
+          ],
+          "relatedIds": [
+            "DAY-30",
+            "LAB-30"
+          ],
+          "sourceIds": [
+            "geo",
+            "official-v25",
+            "mdn"
           ],
           "scopeDetailIds": [
             "2.7.1-request"
-          ],
-          "sourceIds": [
-            "geo"
           ]
         },
         {
-          "type": "paragraph",
-          "text": "maximumAgeを60000にすると、条件を満たす直近約1分以内のキャッシュ位置を再利用でき、新規測位が不要な場合があります。0ならキャッシュを許容しません。enableHighAccuracyをtrueにしても精度向上は保証されず、電力消費や取得時間が増えることがあります。timeoutには利用者の許可待ちや文書が表示されるまでの待ち時間は含まれません。0を指定すると直ちに失敗する場合があります。",
-          "scopeDetailIds": [
-            "2.7.1-request"
+          "id": "REF-2.7.1-enable-high-accuracy",
+          "kind": "concept",
+          "name": "PositionOptions.enableHighAccuracy",
+          "summary": "高精度測位を希望するヒントです。",
+          "aliases": [
+            "enableHighAccuracy"
+          ],
+          "constraints": [
+            "boolean、既定値false。trueでも精度向上は保証されず、電力消費・取得時間が増えることがあります。"
+          ],
+          "relatedIds": [
+            "DAY-30",
+            "LAB-30"
           ],
           "sourceIds": [
-            "geo"
+            "geo",
+            "official-v25",
+            "mdn"
+          ],
+          "scopeDetailIds": [
+            "2.7.1-request"
+          ]
+        },
+        {
+          "id": "REF-2.7.1-timeout",
+          "kind": "concept",
+          "name": "PositionOptions.timeout",
+          "summary": "測位に使える時間の上限です。",
+          "aliases": [
+            "timeout"
+          ],
+          "constraints": [
+            "unsigned long、既定値4294967295（0xFFFFFFFF）、単位ms。文書の表示待ち・権限待ちは含みません。0は直ちに失敗する場合があります。"
+          ],
+          "relatedIds": [
+            "DAY-30",
+            "LAB-30"
+          ],
+          "sourceIds": [
+            "geo",
+            "official-v25",
+            "mdn"
+          ],
+          "scopeDetailIds": [
+            "2.7.1-request"
+          ]
+        },
+        {
+          "id": "REF-2.7.1-maximum-age",
+          "kind": "concept",
+          "name": "PositionOptions.maximumAge",
+          "summary": "許容するキャッシュ位置の最大経過時間です。",
+          "aliases": [
+            "maximumAge"
+          ],
+          "constraints": [
+            "unsigned long、既定値0、単位ms。60000なら条件を満たす直近約1分以内のキャッシュを再利用可能です。0はキャッシュを許容しません。"
+          ],
+          "relatedIds": [
+            "DAY-30",
+            "LAB-30"
+          ],
+          "sourceIds": [
+            "geo",
+            "official-v25",
+            "mdn"
+          ],
+          "scopeDetailIds": [
+            "2.7.1-request"
           ]
         }
       ]
@@ -293,90 +848,209 @@
     {
       "id": "REF-2.7.1-s5",
       "title": "許可・失敗・プライバシー",
-      "blocks": [
+      "items": [
         {
-          "type": "paragraph",
-          "text": "安全なコンテキスト（通常HTTPS、信頼できるlocalhost等）と利用者の許可が必要です。埋め込みではPermissions Policyのgeolocationの制約にも従います。APIの存在と許可取得、OS側の測位可能性は別です。",
-          "scopeDetailIds": [
-            "2.7.1-request",
-            "2.7.1-failure"
+          "id": "REF-2.7.1-position-error",
+          "kind": "interface",
+          "name": "GeolocationPositionError",
+          "summary": "失敗の種類と診断情報を保持する結果オブジェクトです。",
+          "aliases": [
+            "PositionError",
+            "PositionErrorオブジェクト"
+          ],
+          "constraints": [
+            "失敗コールバックで受け取ります。"
+          ],
+          "relatedIds": [
+            "DAY-30",
+            "LAB-30"
           ],
           "sourceIds": [
             "geo",
+            "official-v25",
             "mdn"
+          ],
+          "scopeDetailIds": [
+            "2.7.1-failure"
           ]
         },
         {
-          "type": "table",
-          "headers": [
-            "code",
-            "定数",
-            "意味"
+          "id": "REF-2.7.1-error-code",
+          "kind": "property",
+          "name": "GeolocationPositionError.code",
+          "summary": "失敗の種類を表す数値を取得します。",
+          "aliases": [
+            "code"
           ],
-          "rows": [
-            [
-              "1",
-              "PERMISSION_DENIED",
-              "許可がない、ポリシーで制限されている等"
-            ],
-            [
-              "2",
-              "POSITION_UNAVAILABLE",
-              "測位に必要な情報を得られない等"
-            ],
-            [
-              "3",
-              "TIMEOUT",
-              "取得時間の上限を超えた"
-            ]
+          "constraints": [
+            "CIの測位不能エミュレーションでは2です。"
+          ],
+          "relatedIds": [
+            "DAY-30",
+            "LAB-30"
+          ],
+          "sourceIds": [
+            "geo",
+            "official-v25",
+            "mdn"
           ],
           "scopeDetailIds": [
             "2.7.1-failure"
           ],
-          "sourceIds": [
-            "geo"
-          ]
+          "syntax": "error.code",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "unsigned short",
+            "description": "1: PERMISSION_DENIED、2: POSITION_UNAVAILABLE、3: TIMEOUT。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "js",
+            "code": "(async () => {\n  await new Promise(resolve => {\n    navigator.geolocation.getCurrentPosition(\n      () => { console.log('success'); resolve(); },\n      error => { console.log(error.code); resolve(); },\n      { maximumAge: 0, timeout: 10000 }\n    );\n  });\n})()",
+            "context": "安全な専用ローカルページでclassic scriptとして独立実行します。位置取得の明示的な許可が必要です。CIは固定座標を使用し、実端末の位置は読み取りません。公開隔離エディターでは実行しません。",
+            "labId": "LAB-30"
+          }
         },
         {
-          "type": "paragraph",
-          "text": "失敗コールバックはGeolocationPositionError（旧称PositionError）を受け取ります。codeで原因を分類し、messageは診断用に扱います。messageの具体的な文面はブラウザに依存するため、文字列一致による分岐は避けます。",
+          "id": "REF-2.7.1-error-message",
+          "kind": "property",
+          "name": "GeolocationPositionError.message",
+          "summary": "開発者向けのエラー診断文字列を取得します。",
+          "aliases": [
+            "message"
+          ],
+          "constraints": [
+            "ブラウザごとの具体的な文面に依存した分岐は避け、codeで分類します。"
+          ],
+          "relatedIds": [
+            "DAY-30",
+            "LAB-30"
+          ],
+          "sourceIds": [
+            "geo",
+            "official-v25",
+            "mdn"
+          ],
           "scopeDetailIds": [
             "2.7.1-failure"
           ],
-          "sourceIds": [
-            "geo"
-          ]
+          "syntax": "error.message",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "DOMString",
+            "description": "診断用メッセージ。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "js",
+            "code": "(async () => {\n  await new Promise(resolve => navigator.geolocation.getCurrentPosition(() => resolve(), e => { console.log(typeof e.message); resolve(); }, {timeout: 10000}));\n})()",
+            "context": "安全な専用ローカルページでclassic scriptとして独立実行します。位置取得の明示的な許可が必要です。CIは固定座標を使用し、実端末の位置は読み取りません。公開隔離エディターでは実行しません。",
+            "labId": "LAB-30"
+          }
         },
         {
-          "type": "code",
-          "language": "js",
-          "code": "(async () => {\n  await new Promise(resolve => {\n    navigator.geolocation.getCurrentPosition(\n      () => { console.log('success'); resolve(); },\n      error => { console.log(error.code); resolve(); },\n      { maximumAge: 0, timeout: 10000 }\n    );\n  });\n})()",
-          "context": "専用ローカルページで実行します。CIでは位置取得を許可したまま測位不能をエミュレートします。",
-          "labId": "LAB-30",
-          "scopeDetailIds": [
-            "2.7.1-failure"
+          "id": "REF-2.7.1-permission-denied",
+          "kind": "concept",
+          "name": "GeolocationPositionError.PERMISSION_DENIED",
+          "summary": "許可拒否・安全でないコンテキスト・ポリシー制限など。",
+          "aliases": [
+            "PERMISSION_DENIED"
+          ],
+          "constraints": [
+            "エラーコード1。"
+          ],
+          "relatedIds": [
+            "DAY-30",
+            "LAB-30"
           ],
           "sourceIds": [
-            "geo"
+            "geo",
+            "official-v25",
+            "mdn"
+          ],
+          "scopeDetailIds": [
+            "2.7.1-failure"
           ]
         },
         {
-          "type": "paragraph",
-          "text": "CIの測位不能条件では2となります。権限拒否は1、タイムアウトは3になり得ます。位置は個人情報になり得るため、取得目的を説明し、必要なときだけ取得します。不要な保存・送信を避け、監視を解除します。CIは固定座標でのAPI動作を検証し、実端末の測位精度や許可ダイアログを検証したものではありません。",
+          "id": "REF-2.7.1-position-unavailable",
+          "kind": "concept",
+          "name": "GeolocationPositionError.POSITION_UNAVAILABLE",
+          "summary": "測位に必要な情報を得られないなど。",
+          "aliases": [
+            "POSITION_UNAVAILABLE"
+          ],
+          "constraints": [
+            "エラーコード2。"
+          ],
+          "relatedIds": [
+            "DAY-30",
+            "LAB-30"
+          ],
+          "sourceIds": [
+            "geo",
+            "official-v25",
+            "mdn"
+          ],
+          "scopeDetailIds": [
+            "2.7.1-failure"
+          ]
+        },
+        {
+          "id": "REF-2.7.1-timeout",
+          "kind": "concept",
+          "name": "GeolocationPositionError.TIMEOUT",
+          "summary": "指定された測位時間の上限を超えました。",
+          "aliases": [
+            "TIMEOUT"
+          ],
+          "constraints": [
+            "エラーコード3。"
+          ],
+          "relatedIds": [
+            "DAY-30",
+            "LAB-30"
+          ],
+          "sourceIds": [
+            "geo",
+            "official-v25",
+            "mdn"
+          ],
+          "scopeDetailIds": [
+            "2.7.1-failure"
+          ]
+        },
+        {
+          "id": "REF-2.7.1-permission",
+          "kind": "concept",
+          "name": "位置取得の権限とプライバシー",
+          "summary": "安全なコンテキスト・利用者の許可・Permissions Policyなどの条件に従います。",
+          "aliases": [
+            "Permissions Policy",
+            "geolocation",
+            "位置情報権限"
+          ],
+          "constraints": [
+            "APIが存在しても測位成功は保証されません。取得目的を説明し必要なときだけ取得します。不要な保存・送信を避け監視を解除します。",
+            "CIは固定位置と測位不能のAPI動作を検証し、実端末の測位精度や許可ダイアログは検証しません。"
+          ],
+          "relatedIds": [
+            "DAY-30",
+            "LAB-30"
+          ],
+          "sourceIds": [
+            "geo",
+            "official-v25",
+            "mdn"
+          ],
           "scopeDetailIds": [
             "2.7.1-request",
             "2.7.1-failure"
-          ],
-          "sourceIds": [
-            "geo"
           ]
-        },
-        {
-          "type": "labLink",
-          "labId": "LAB-30",
-          "text": "LAB-30：固定位置・監視解除・測位不能を実験する"
         }
       ]
     }
-  ]
+  ],
+  "referenceVersion": 2,
+  "summary": "端末位置の単発取得・継続監視、座標・精度・移動情報、設定辞書、権限とエラーの契約を参照できます。"
 }
