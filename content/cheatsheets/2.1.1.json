@@ -1,0 +1,2269 @@
+{
+  "id": "CHEAT-2.1.1",
+  "kind": "cheatsheet",
+  "title": "言語仕様（型・演算・関数・オブジェクト）",
+  "status": "verified",
+  "scope": [
+    "2.1.1"
+  ],
+  "prerequisites": [
+    "DAY-02",
+    "DAY-03",
+    "DAY-04",
+    "DAY-05",
+    "DAY-06",
+    "DAY-07",
+    "DAY-10"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "ecma",
+      "title": "ECMA-262 ECMAScript Language Specification",
+      "url": "https://tc39.es/ecma262/",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "webidl",
+      "title": "WHATWG Web IDL — Interfaces",
+      "url": "https://webidl.spec.whatwg.org/#idl-interfaces",
+      "checked": "2026-12-19"
+    }
+  ],
+  "sections": [
+    {
+      "id": "CHEAT-2.1.1-s1",
+      "title": "値・型・変数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "変数の束縛、値の型、オブジェクトのプロパティを区別します。コードは設問ごとに独立しています。",
+          "scopeDetailIds": [
+            "2.1.1-values"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma",
+            "webidl"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h01",
+          "prompt": "JavaScriptで文字列・数値・真偽値・null・undefined・BigInt・Symbolをまとめた値の種類は［　］型です。",
+          "answer": "プリミティブ",
+          "reason": "オブジェクト以外の7種類の型です。",
+          "scopeDetailIds": [
+            "2.1.1-values"
+          ],
+          "sourceIds": [
+            "ecma",
+            "webidl"
+          ],
+          "relatedIds": [
+            "DAY-02",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-02"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h02",
+          "prompt": "配列や関数が属する値の種類は［　］型です。",
+          "answer": "オブジェクト",
+          "reason": "関数は呼び出し可能なオブジェクトです。",
+          "scopeDetailIds": [
+            "2.1.1-values"
+          ],
+          "sourceIds": [
+            "ecma",
+            "webidl"
+          ],
+          "relatedIds": [
+            "DAY-02",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-02"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h03",
+          "prompt": "const a={x:1}; const b=a; b.x=2; a.x は［　］です。",
+          "answer": "2",
+          "reason": "aとbは同じオブジェクトを参照します。",
+          "scopeDetailIds": [
+            "2.1.1-values"
+          ],
+          "sourceIds": [
+            "ecma",
+            "webidl"
+          ],
+          "relatedIds": [
+            "DAY-02",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-02"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h04",
+          "prompt": "let a=1; let b=a; b=2; a は［　］です。",
+          "answer": "1",
+          "reason": "数値はプリミティブ値で、bへの代入はaを変更しません。",
+          "scopeDetailIds": [
+            "2.1.1-values"
+          ],
+          "sourceIds": [
+            "ecma",
+            "webidl"
+          ],
+          "relatedIds": [
+            "DAY-02",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-02"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h05",
+          "prompt": "typeof null の結果は［　］です。",
+          "answer": "object",
+          "reason": "歴史的な挙動であり、null自身はプリミティブです。",
+          "scopeDetailIds": [
+            "2.1.1-values"
+          ],
+          "sourceIds": [
+            "ecma",
+            "webidl"
+          ],
+          "relatedIds": [
+            "DAY-02",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-02"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h06",
+          "prompt": "typeof 1n の結果は［　］です。",
+          "answer": "bigint",
+          "reason": "BigIntは整数を表すNumberとは異なる型です。",
+          "scopeDetailIds": [
+            "2.1.1-values"
+          ],
+          "sourceIds": [
+            "ecma",
+            "webidl"
+          ],
+          "relatedIds": [
+            "DAY-02",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-02"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h07",
+          "prompt": "オブジェクトの名前付きの値やアクセサーを［　］と呼びます。",
+          "answer": "プロパティ",
+          "reason": "ドットやブラケット記法でアクセスできます。",
+          "scopeDetailIds": [
+            "2.1.1-values"
+          ],
+          "sourceIds": [
+            "ecma",
+            "webidl"
+          ],
+          "relatedIds": [
+            "DAY-02",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-02"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h08",
+          "prompt": "Web APIで利用可能な属性や操作などの契約を定義するものは［　］です。",
+          "answer": "インターフェイス",
+          "reason": "Web IDLなどで仕様上の契約を表現します。",
+          "scopeDetailIds": [
+            "2.1.1-values"
+          ],
+          "sourceIds": [
+            "ecma",
+            "webidl"
+          ],
+          "relatedIds": [
+            "DAY-02",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-02"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.1.1-s2",
+      "title": "特殊な値と数値範囲",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "NumberはIEEE 754の倍精度浮動小数点数を基本にします。数値でない値と未設定値を混同しないようにします。",
+          "scopeDetailIds": [
+            "2.1.1-special"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h09",
+          "prompt": "1/0 は［　］です。",
+          "answer": "Infinity",
+          "reason": "正の有限数を正のゼロで割った結果です。",
+          "scopeDetailIds": [
+            "2.1.1-special"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-02",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-02"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h10",
+          "prompt": "0/0 は［　］です。",
+          "answer": "NaN",
+          "reason": "数値演算の結果を表す特殊なNumber値です。",
+          "scopeDetailIds": [
+            "2.1.1-special"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-02",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-02"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h11",
+          "prompt": "NaN===NaN は［　］です。",
+          "answer": "false",
+          "reason": "NaNの判定にはNumber.isNaNなどを使います。",
+          "scopeDetailIds": [
+            "2.1.1-special"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-02",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-02"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h12",
+          "prompt": "Number型の最大の有限正数を表す定数は［　］です。",
+          "answer": "Number.MAX_VALUE",
+          "reason": "Infinityは有限数ではありません。",
+          "scopeDetailIds": [
+            "2.1.1-special"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-02",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-02"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h13",
+          "prompt": "Number.MIN_VALUE は最小の負数ではなく、0より大きい［　］数です。",
+          "answer": "最小の正",
+          "reason": "最小の正の非ゼロNumber値です。",
+          "scopeDetailIds": [
+            "2.1.1-special"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-02",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-02"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h14",
+          "prompt": "Number.MIN_VALUE/2 は［　］です。",
+          "answer": "0",
+          "reason": "表現可能な最小の正の値より小さくなり丸められます。",
+          "scopeDetailIds": [
+            "2.1.1-special"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-02",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-02"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h15",
+          "prompt": "let x; の初期化後のxは［　］です。",
+          "answer": "undefined",
+          "reason": "値を明示的に指定していない束縛です。",
+          "scopeDetailIds": [
+            "2.1.1-special"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-02",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-02"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h16",
+          "prompt": "意図的に値がないことを表す代表的なプリミティブ値は［　］です。",
+          "answer": "null",
+          "reason": "undefinedと異なる値です。",
+          "scopeDetailIds": [
+            "2.1.1-special"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-02",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-02"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.1.1-s3",
+      "title": "演算子・型変換・比較",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "演算子の優先順位、暗黙の型変換、短絡評価を追います。",
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h17",
+          "prompt": "2+3*4 は［　］です。",
+          "answer": "14",
+          "reason": "乗算は加算より優先されます。",
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-03",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-03"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h18",
+          "prompt": "7%3 は［　］です。",
+          "answer": "1",
+          "reason": "%は剰余演算子です。",
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-03",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-03"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h19",
+          "prompt": "'2'+3 は［　］です（文字列の内容）。",
+          "answer": "23",
+          "reason": "片方が文字列なら文字列連結になります。",
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-03",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-03"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h20",
+          "prompt": "'5'-2 は［　］です。",
+          "answer": "3",
+          "reason": "減算では数値に変換されます。",
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-03",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-03"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h21",
+          "prompt": "1=='1' は［　］です。",
+          "answer": "true",
+          "reason": "等価比較では型変換が行われます。",
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-03",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-03"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h22",
+          "prompt": "1==='1' は［　］です。",
+          "answer": "false",
+          "reason": "厳密等価では異なる型を等しいとしません。",
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-03",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-03"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h23",
+          "prompt": "2!='2' は［　］です。",
+          "answer": "false",
+          "reason": "!=は等価比較の否定です。",
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-03",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-03"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h24",
+          "prompt": "2!=='2' は［　］です。",
+          "answer": "true",
+          "reason": "!==は厳密等価の否定です。",
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-03",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-03"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h25",
+          "prompt": "'10'<'2' は［　］です。",
+          "answer": "true",
+          "reason": "両方が文字列なら辞書順の比較です。",
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-03",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-03"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h26",
+          "prompt": "3>=3 && 3<=3 は［　］です。",
+          "answer": "true",
+          "reason": "境界を含む比較です。",
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-03",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-03"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h27",
+          "prompt": "3>3 は［　］です。",
+          "answer": "false",
+          "reason": ">は等しい値を含みません。",
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-03",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-03"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h28",
+          "prompt": "'x' in {x:undefined} は［　］です。",
+          "answer": "true",
+          "reason": "値ではなくプロパティの存在を判定します。",
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-03",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-03"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h29",
+          "prompt": "[] instanceof Array は［　］です。",
+          "answer": "true",
+          "reason": "通常の同一realmの配列でArray.prototypeがプロトタイプ鎖にあります。",
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-03",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-03"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h30",
+          "prompt": "0||7 は［　］です。",
+          "answer": "7",
+          "reason": "左辺がfalsyなら右辺を返します。",
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-03",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-03"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h31",
+          "prompt": "2&&8 は［　］です。",
+          "answer": "8",
+          "reason": "左辺がtruthyなら右辺を返します。",
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-03",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-03"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h32",
+          "prompt": "!0 は［　］です。",
+          "answer": "true",
+          "reason": "論理否定は真偽値を返します。",
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-03",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-03"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h33",
+          "prompt": "5&3 は［　］です。",
+          "answer": "1",
+          "reason": "二進数101と011のビットANDです。",
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-03",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-03"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h34",
+          "prompt": "-8>>1 は［　］です。",
+          "answer": "-4",
+          "reason": "符号を維持して右シフトします。",
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-03",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-03"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h35",
+          "prompt": "-1>>>0 は［　］です。",
+          "answer": "4294967295",
+          "reason": "Numberの符号なし32ビット右シフトです。",
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-03",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-03"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h36",
+          "prompt": "typeof undefined は［　］です。",
+          "answer": "undefined",
+          "reason": "typeofの返り値は文字列です。",
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-03",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-03"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h37",
+          "prompt": "コンストラクターからインスタンスを作る演算子は［　］です。",
+          "answer": "new",
+          "reason": "コンストラクターの呼び出しと新規オブジェクト生成を行います。",
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-03",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-03"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h38",
+          "prompt": "const o={x:1}; delete o.x; の後の'x' in o は［　］です。",
+          "answer": "false",
+          "reason": "削除可能な自身のプロパティが除去されます。",
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-03",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-03"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h39",
+          "prompt": "void 3 の値は［　］です。",
+          "answer": "undefined",
+          "reason": "オペランドを評価した後undefinedを返します。",
+          "scopeDetailIds": [
+            "2.1.1-arithmetic"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-03",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-03"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.1.1-s4",
+      "title": "分岐・反復・例外",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "条件による分岐、ループからの脱出、例外経路を順に追います。",
+          "scopeDetailIds": [
+            "2.1.1-control"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h40",
+          "prompt": "条件が真の場合と偽の場合の処理を分ける文は［　］です。",
+          "answer": "if/else",
+          "reason": "条件を真偽値として評価します。",
+          "scopeDetailIds": [
+            "2.1.1-control"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-04",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-04"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h41",
+          "prompt": "switchのcaseの末尾で後続caseへの流れ込みを防ぐ文は［　］です。",
+          "answer": "break",
+          "reason": "switchを抜けます。",
+          "scopeDetailIds": [
+            "2.1.1-control"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-04",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-04"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h42",
+          "prompt": "let s=''; switch(1){case 1:s+='A';case 2:s+='B';break;default:s+='C'} の後のsは［　］です。",
+          "answer": "AB",
+          "reason": "最初のcaseにbreakがなく次のcaseも実行します。",
+          "scopeDetailIds": [
+            "2.1.1-control"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-04",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-04"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h43",
+          "prompt": "ループの現在の反復の残りを飛ばす文は［　］です。",
+          "answer": "continue",
+          "reason": "次の反復へ進みます。",
+          "scopeDetailIds": [
+            "2.1.1-control"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-04",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-04"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h44",
+          "prompt": "条件が偽でも最初の本体を1回実行する反復文は［　］です。",
+          "answer": "do...while",
+          "reason": "本体実行後に条件を評価します。",
+          "scopeDetailIds": [
+            "2.1.1-control"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-04",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-04"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h45",
+          "prompt": "let n=0; while(n<2)n++; の後のnは［　］です。",
+          "answer": "2",
+          "reason": "条件が偽になるまで繰り返します。",
+          "scopeDetailIds": [
+            "2.1.1-control"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-04",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-04"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h46",
+          "prompt": "let s=0; for(let i=0;i<5;i++){if(i===2)continue;s+=i} の後のsは［　］です。",
+          "answer": "8",
+          "reason": "0+1+3+4です。",
+          "scopeDetailIds": [
+            "2.1.1-control"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-04",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-04"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h47",
+          "prompt": "オブジェクトの列挙可能な文字列キーを反復する文は［　］です。",
+          "answer": "for...in",
+          "reason": "継承された列挙可能プロパティも対象になります。",
+          "scopeDetailIds": [
+            "2.1.1-control"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-04",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-04"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h48",
+          "prompt": "例外を発生させる文は［　］です。",
+          "answer": "throw",
+          "reason": "例外として任意の値を投げることができます。",
+          "scopeDetailIds": [
+            "2.1.1-control"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-04",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-04"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h49",
+          "prompt": "例外を捕捉する基本的な構文は［　］です。",
+          "answer": "try/catch",
+          "reason": "try内部から伝播した例外をcatchで扱います。",
+          "scopeDetailIds": [
+            "2.1.1-control"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-04",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-04"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.1.1-s5",
+      "title": "配列と添字",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "配列の長さ、存在しない要素、値undefinedを区別します。",
+          "scopeDetailIds": [
+            "2.1.1-array"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h50",
+          "prompt": "Array(3).length は［　］です。",
+          "answer": "3",
+          "reason": "3個の空スロットを持つ配列を生成します。",
+          "scopeDetailIds": [
+            "2.1.1-array"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-04",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-04"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h51",
+          "prompt": "Object.keys(Array(3)).length は［　］です。",
+          "answer": "0",
+          "reason": "空スロットには自身のプロパティがありません。",
+          "scopeDetailIds": [
+            "2.1.1-array"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-04",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-04"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h52",
+          "prompt": "Object.keys([,undefined]).join(',') は［　］です。",
+          "answer": "1",
+          "reason": "添字0は空スロット、添字1にはundefined値が存在します。",
+          "scopeDetailIds": [
+            "2.1.1-array"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-04",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-04"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h53",
+          "prompt": "[[1,2],[3,4]][1][0] は［　］です。",
+          "answer": "3",
+          "reason": "外側の添字1、内側の添字0を参照します。",
+          "scopeDetailIds": [
+            "2.1.1-array"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-04",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-04"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h54",
+          "prompt": "let a=[1,2,3]; a.length=1; a.join(',') は［　］です。",
+          "answer": "1",
+          "reason": "短いlengthに変更すると末尾の要素が削除されます。",
+          "scopeDetailIds": [
+            "2.1.1-array"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-04",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-04"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h55",
+          "prompt": "配列かどうかを判定する組み込みメソッドは［　］です。",
+          "answer": "Array.isArray()",
+          "reason": "typeofだけでは普通のオブジェクトと区別できません。",
+          "scopeDetailIds": [
+            "2.1.1-array"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-04",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-04"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.1.1-s6",
+      "title": "組み込みオブジェクト",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "値の変換、日時、文字列、パターン、JSONをそれぞれの役割で整理します。",
+          "scopeDetailIds": [
+            "2.1.1-builtins"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h56",
+          "prompt": "Boolean('false') は［　］です。",
+          "answer": "true",
+          "reason": "空でない文字列はtruthyです。",
+          "scopeDetailIds": [
+            "2.1.1-builtins"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-05",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-05"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h57",
+          "prompt": "Number('12px') は［　］です。",
+          "answer": "NaN",
+          "reason": "文字列全体を有効な数値として変換できません。",
+          "scopeDetailIds": [
+            "2.1.1-builtins"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-05",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-05"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h58",
+          "prompt": "String(123) の文字列の内容は［　］です。",
+          "answer": "123",
+          "reason": "数値を文字列に変換します。",
+          "scopeDetailIds": [
+            "2.1.1-builtins"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-05",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-05"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h59",
+          "prompt": "'A😀'.length は［　］です。",
+          "answer": "3",
+          "reason": "String.lengthはUTF-16コード単位の数です。",
+          "scopeDetailIds": [
+            "2.1.1-builtins"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-05",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-05"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h60",
+          "prompt": "'abcde'.slice(1,3) は［　］です。",
+          "answer": "bc",
+          "reason": "開始位置を含み、終了位置を含みません。",
+          "scopeDetailIds": [
+            "2.1.1-builtins"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-05",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-05"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h61",
+          "prompt": "Math.floor(-1.2) は［　］です。",
+          "answer": "-2",
+          "reason": "負の無限大方向に丸めます。",
+          "scopeDetailIds": [
+            "2.1.1-builtins"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-05",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-05"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h62",
+          "prompt": "Math.random() の値域は0以上［　］未満です。",
+          "answer": "1",
+          "reason": "上限1は含みません。",
+          "scopeDetailIds": [
+            "2.1.1-builtins"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-05",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-05"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h63",
+          "prompt": "new Date(0).getTime() は［　］です。",
+          "answer": "0",
+          "reason": "Unixエポックからのミリ秒です。",
+          "scopeDetailIds": [
+            "2.1.1-builtins"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-05",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-05"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h64",
+          "prompt": "new Error('NG').message は［　］です。",
+          "answer": "NG",
+          "reason": "Errorオブジェクトのメッセージです。",
+          "scopeDetailIds": [
+            "2.1.1-builtins"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-05",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-05"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h65",
+          "prompt": "JSON.parse('{\"x\":3}').x は［　］です。",
+          "answer": "3",
+          "reason": "JSON文字列をJavaScriptの値に変換します。",
+          "scopeDetailIds": [
+            "2.1.1-builtins"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-05",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-05"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h66",
+          "prompt": "JSON.stringify({a:undefined,b:NaN}) は［　］です（文字列内容）。",
+          "answer": "{\"b\":null}",
+          "reason": "オブジェクトのundefinedプロパティを省略し、NaNはnullに変換します。",
+          "scopeDetailIds": [
+            "2.1.1-builtins"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-05",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-05"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h67",
+          "prompt": "文字列に対する正規表現のマッチを真偽値で判定するメソッドはRegExp.prototype.［　］です。",
+          "answer": "test()",
+          "reason": "マッチすればtrueを返します。",
+          "scopeDetailIds": [
+            "2.1.1-builtins"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-05",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-05"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h68",
+          "prompt": "const re=/a/g; re.test('a'); の後のre.lastIndexは［　］です。",
+          "answer": "1",
+          "reason": "gフラグの検索位置が次の位置に更新されます。",
+          "scopeDetailIds": [
+            "2.1.1-builtins"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-05",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-05"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h69",
+          "prompt": "直前に続けてre.test('a')を呼んだ返り値は［　］です。",
+          "answer": "false",
+          "reason": "開始位置1からはマッチせず、lastIndexは0に戻ります。",
+          "scopeDetailIds": [
+            "2.1.1-builtins"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-05",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-05"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h70",
+          "prompt": "Object.keys(o) は自身の列挙可能な［　］キーを返します。",
+          "answer": "文字列",
+          "reason": "継承プロパティやSymbolキーは含みません。",
+          "scopeDetailIds": [
+            "2.1.1-builtins"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-05",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-05"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.1.1-s7",
+      "title": "グローバル関数とURI",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "数値の読み取り、URIの符号化、旧式の関数、コード評価を比較します。",
+          "scopeDetailIds": [
+            "2.1.1-global-functions"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h71",
+          "prompt": "parseInt('12px',10) は［　］です。",
+          "answer": "12",
+          "reason": "有効な整数部分を先頭から読みます。",
+          "scopeDetailIds": [
+            "2.1.1-global-functions"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-05",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-05"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h72",
+          "prompt": "parseFloat('1.5kg') は［　］です。",
+          "answer": "1.5",
+          "reason": "有効な浮動小数点数部分を先頭から読みます。",
+          "scopeDetailIds": [
+            "2.1.1-global-functions"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-05",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-05"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h73",
+          "prompt": "isNaN('x') は［　］です。",
+          "answer": "true",
+          "reason": "グローバルisNaNは数値変換後に判定します。",
+          "scopeDetailIds": [
+            "2.1.1-global-functions"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-05",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-05"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h74",
+          "prompt": "isFinite('') は［　］です。",
+          "answer": "true",
+          "reason": "空文字列が数値0に変換されます。",
+          "scopeDetailIds": [
+            "2.1.1-global-functions"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-05",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-05"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h75",
+          "prompt": "Number.isFinite('') は［　］です。",
+          "answer": "false",
+          "reason": "こちらは暗黙の数値変換をしません。",
+          "scopeDetailIds": [
+            "2.1.1-global-functions"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-05",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-05"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h76",
+          "prompt": "encodeURI('a/b?c=d') は［　］です。",
+          "answer": "a/b?c=d",
+          "reason": "URIの区切り文字などを維持します。",
+          "scopeDetailIds": [
+            "2.1.1-global-functions"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-05",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-05"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h77",
+          "prompt": "encodeURIComponent('a/b?c=d') は［　］です。",
+          "answer": "a%2Fb%3Fc%3Dd",
+          "reason": "URIの部品に含まれる区切り文字も符号化します。",
+          "scopeDetailIds": [
+            "2.1.1-global-functions"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-05",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-05"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h78",
+          "prompt": "decodeURI('%2F') は［　］です。",
+          "answer": "%2F",
+          "reason": "URI予約文字であるスラッシュの符号化を維持します。",
+          "scopeDetailIds": [
+            "2.1.1-global-functions"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-05",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-05"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h79",
+          "prompt": "decodeURIComponent('%2F') は［　］です。",
+          "answer": "/",
+          "reason": "URI部品として予約文字も復号します。",
+          "scopeDetailIds": [
+            "2.1.1-global-functions"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-05",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-05"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h80",
+          "prompt": "旧式のescape('あ') は［　］です。",
+          "answer": "%u3042",
+          "reason": "escapeは非推奨で、URIの標準的な符号化には使いません。",
+          "scopeDetailIds": [
+            "2.1.1-global-functions"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-05",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-05"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h81",
+          "prompt": "旧式のunescape('%u3042') は［　］です。",
+          "answer": "あ",
+          "reason": "unescapeも非推奨です。",
+          "scopeDetailIds": [
+            "2.1.1-global-functions"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-05",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-05"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h82",
+          "prompt": "JavaScript文字列をコードとして評価する関数は［　］です。",
+          "answer": "eval()",
+          "reason": "信頼できない入力は実行しないことが重要です。",
+          "scopeDetailIds": [
+            "2.1.1-global-functions"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-05",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-05"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.1.1-s8",
+      "title": "関数と呼び出し",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "関数宣言と式、引数、戻り値、動的生成を区別します。",
+          "scopeDetailIds": [
+            "2.1.1-function"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h83",
+          "prompt": "function f(a,b){return a+b} でf(2,3)は［　］です。",
+          "answer": "5",
+          "reason": "仮引数へ実引数を渡し、return式が結果になります。",
+          "scopeDetailIds": [
+            "2.1.1-function"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-06",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-06"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h84",
+          "prompt": "function f(){} のf()は［　］です。",
+          "answer": "undefined",
+          "reason": "returnで値を指定しない関数の戻り値です。",
+          "scopeDetailIds": [
+            "2.1.1-function"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-06",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-06"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h85",
+          "prompt": "const f=function(x){return x*2}; f(4) は［　］です。",
+          "answer": "8",
+          "reason": "関数式の評価結果を変数へ代入しています。",
+          "scopeDetailIds": [
+            "2.1.1-function"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-06",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-06"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h86",
+          "prompt": "関数宣言は通常、そのスコープの実行開始時に［　］されます。",
+          "answer": "初期化",
+          "reason": "宣言より前から呼び出せる場合があります。",
+          "scopeDetailIds": [
+            "2.1.1-function"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-06",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-06"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h87",
+          "prompt": "new Function('a','b','return a+b')(2,3) は［　］です。",
+          "answer": "5",
+          "reason": "文字列から動的に関数を生成します。信頼できない文字列は渡しません。",
+          "scopeDetailIds": [
+            "2.1.1-function"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-06",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-06"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h88",
+          "prompt": "Functionコンストラクターで生成した関数の外側のスコープは［　］スコープです。",
+          "answer": "グローバル",
+          "reason": "生成元の局所変数を捕捉しません。",
+          "scopeDetailIds": [
+            "2.1.1-function"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-06",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-06"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.1.1-s9",
+      "title": "スコープとクロージャ",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "名前は定義場所を囲む環境から探索され、関数が残れば捕捉した束縛の寿命も延びます。",
+          "scopeDetailIds": [
+            "2.1.1-scope"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h89",
+          "prompt": "変数名を参照できる範囲は［　］です。",
+          "answer": "スコープ",
+          "reason": "ブロック、関数、モジュールなどの境界があります。",
+          "scopeDetailIds": [
+            "2.1.1-scope"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-06",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-06"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h90",
+          "prompt": "名前を内側から外側の環境へ探索する関係を［　］と呼びます。",
+          "answer": "スコープチェーン",
+          "reason": "レキシカルスコープに基づき名前を解決します。",
+          "scopeDetailIds": [
+            "2.1.1-scope"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-06",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-06"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h91",
+          "prompt": "現行JavaScriptで環境に依存せずグローバルオブジェクトへの参照を取得する標準名は［　］です。",
+          "answer": "globalThis",
+          "reason": "ブラウザーのWindow環境では通常windowも利用できます。",
+          "scopeDetailIds": [
+            "2.1.1-scope"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-06",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-06"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h92",
+          "prompt": "外側の環境を捕捉して後から利用できる関数とその環境の組み合わせは［　］です。",
+          "answer": "クロージャ",
+          "reason": "外側の関数終了後にも束縛へアクセスできます。",
+          "scopeDetailIds": [
+            "2.1.1-scope"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-06",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-06"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h93",
+          "prompt": "function make(){let n=0;return ()=>++n} const f=make(); f(); f() の最後の値は［　］です。",
+          "answer": "2",
+          "reason": "同じnの束縛が2回更新されます。",
+          "scopeDetailIds": [
+            "2.1.1-scope"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-06",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-06"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h94",
+          "prompt": "到達できなくなったオブジェクトのメモリを自動的に回収する仕組みは［　］です。",
+          "answer": "ガーベージコレクション",
+          "reason": "回収の正確な時期は保証されません。",
+          "scopeDetailIds": [
+            "2.1.1-scope"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-06",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-06"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.1.1-s10",
+      "title": "strict modeと旧構文",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "通常のclassic scriptとstrict mode、モジュールの違いを押さえます。",
+          "scopeDetailIds": [
+            "2.1.1-strict"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h95",
+          "prompt": "スクリプトや関数の先頭のディレクティブプロローグで厳格モードを有効にする文字列は［　］です。",
+          "answer": "use strict",
+          "reason": "引用符で囲んだディレクティブとして記述します。",
+          "scopeDetailIds": [
+            "2.1.1-strict"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-06",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-06"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h96",
+          "prompt": "JavaScriptモジュールは明示的なuse strictがなくても［　］モードです。",
+          "answer": "strict",
+          "reason": "モジュールコードは厳格モードです。",
+          "scopeDetailIds": [
+            "2.1.1-strict"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-06",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-06"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h97",
+          "prompt": "strict modeでは未宣言の変数への通常の代入は［　］になります。",
+          "answer": "ReferenceError",
+          "reason": "解決できない参照への代入を許可しません。",
+          "scopeDetailIds": [
+            "2.1.1-strict"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-06",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-06"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h98",
+          "prompt": "旧式のwith文はstrict modeで［　］になります。",
+          "answer": "SyntaxError",
+          "reason": "厳格モードの構文として許可されません。",
+          "scopeDetailIds": [
+            "2.1.1-strict"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-06",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-06"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h99",
+          "prompt": "with文は名前探索にオブジェクトの環境を一時的に追加しますが、新規コードでの利用は［　］です。",
+          "answer": "非推奨",
+          "reason": "名前解決が分かりにくく、最適化や保守を妨げます。",
+          "scopeDetailIds": [
+            "2.1.1-strict"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-06",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-06"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.1.1-s11",
+      "title": "プロパティとプロトタイプ",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "自身のプロパティがない場合は、通常プロトタイプをたどって探索します。",
+          "scopeDetailIds": [
+            "2.1.1-prototype"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h100",
+          "prompt": "const p={x:1}; const o=Object.create(p); o.x は［　］です。",
+          "answer": "1",
+          "reason": "自身にxがなければプロトタイプから取得します。",
+          "scopeDetailIds": [
+            "2.1.1-prototype"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-07",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-07"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h101",
+          "prompt": "直前のoでObject.hasOwn(o,'x')は［　］です。",
+          "answer": "false",
+          "reason": "継承されたプロパティは自身のプロパティではありません。",
+          "scopeDetailIds": [
+            "2.1.1-prototype"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-07",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-07"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h102",
+          "prompt": "直前のoでo.x=2を実行した後もp.xは［　］です。",
+          "answer": "1",
+          "reason": "書き込み可能な継承データプロパティの場合、通常oに自身のプロパティが作られます。",
+          "scopeDetailIds": [
+            "2.1.1-prototype"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-07",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-07"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h103",
+          "prompt": "その後delete o.xを実行するとo.xは［　］です。",
+          "answer": "1",
+          "reason": "自身のプロパティが消え、再び継承値を取得します。",
+          "scopeDetailIds": [
+            "2.1.1-prototype"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-07",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-07"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h104",
+          "prompt": "function C(){} const o=new C(); Object.getPrototypeOf(o)===C.prototype は［　］です。",
+          "answer": "true",
+          "reason": "通常newはコンストラクターのprototypeをインスタンスのプロトタイプに使います。",
+          "scopeDetailIds": [
+            "2.1.1-prototype"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-07",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-07"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h105",
+          "prompt": "Object.getPrototypeOf(Object.create(null)) は［　］です。",
+          "answer": "null",
+          "reason": "プロトタイプを持たないオブジェクトを生成します。",
+          "scopeDetailIds": [
+            "2.1.1-prototype"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-07",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-07"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h106",
+          "prompt": "function C(n){this.n=n} new C(2).n は［　］です。",
+          "answer": "2",
+          "reason": "コンストラクター内のthisは通常生成中のインスタンスです。",
+          "scopeDetailIds": [
+            "2.1.1-prototype"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-07",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-07"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.1.1-s12",
+      "title": "thisと呼び出し方",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "通常関数のthisは呼び出し方で変わります。厳格モードとアロー関数を区別します。",
+          "scopeDetailIds": [
+            "2.1.1-receiver"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h107",
+          "prompt": "const o={x:3,f(){return this.x}}; o.f() は［　］です。",
+          "answer": "3",
+          "reason": "メソッド呼び出しではoがthisになります。",
+          "scopeDetailIds": [
+            "2.1.1-receiver"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-07",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-07"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h108",
+          "prompt": "function f(){return this.x} f.call({x:4}) は［　］です。",
+          "answer": "4",
+          "reason": "callの第1引数がthisとなります。",
+          "scopeDetailIds": [
+            "2.1.1-receiver"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-07",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-07"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h109",
+          "prompt": "function f(a,b){return this.x+a+b} f.call({x:1},2,3) は［　］です。",
+          "answer": "6",
+          "reason": "callでは残りの引数を個別に渡します。",
+          "scopeDetailIds": [
+            "2.1.1-receiver"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-07",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-07"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h110",
+          "prompt": "thisを指定し引数を配列風の値で渡すメソッドは［　］です。",
+          "answer": "apply()",
+          "reason": "callとの引数形式の違いです。",
+          "scopeDetailIds": [
+            "2.1.1-receiver"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-07",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-07"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h111",
+          "prompt": "thisや先頭引数を束縛した新しい関数を作るメソッドは［　］です。",
+          "answer": "bind()",
+          "reason": "即座に元の関数を呼び出すわけではありません。",
+          "scopeDetailIds": [
+            "2.1.1-receiver"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-07",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-07"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.1.1-h112",
+          "prompt": "function f(){'use strict';return this} f.call(null) は［　］です。",
+          "answer": "null",
+          "reason": "strictの通常関数はthisをグローバルオブジェクトへ変換しません。",
+          "scopeDetailIds": [
+            "2.1.1-receiver"
+          ],
+          "sourceIds": [
+            "ecma"
+          ],
+          "relatedIds": [
+            "DAY-07",
+            "REF-2.1.1"
+          ],
+          "labId": "LAB-07"
+        }
+      ]
+    }
+  ]
+}
