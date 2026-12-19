@@ -49,7 +49,7 @@ export function validateCorpus({tasks, coverage, details = null, documents, stat
       detailMap.set(d.id, d.scope);
     }
   }
-  const allIds = new Set(), labIds = new Set(), docIds = new Set(), links = [];
+  const allIds = new Set(), labIds = new Set(), docIds = new Set(), links = [], referenceItemIds = new Set(), referenceLinks = [];
   const register = (key, at) => {
     check(id(key) && !allIds.has(key), at, 'invalid or duplicate stable ID ' + key);
     allIds.add(key);
@@ -125,7 +125,68 @@ export function validateCorpus({tasks, coverage, details = null, documents, stat
       if (b.sourceIds !== undefined && b.type !== 'cloze') refs(b.sourceIds,loc,sources);
       if (b.scopeDetailIds !== undefined && b.type !== 'cloze') detailRefs(b.scopeDetailIds,loc,scope,false);
     };
-    if (['lesson','reference','cheatsheet'].includes(doc.kind)) {
+    if (doc.referenceVersion !== undefined) check(doc.kind==='reference' && doc.referenceVersion===2,at,'unsupported reference version');
+    if (doc.kind==='reference' && doc.referenceVersion===2) {
+      check(str(doc.summary),at,'reference summary required');
+      const covered=new Set(), names=new Set();
+      const kinds=new Set(['interface','constructor','method','property','event','concept','syntax','operator','rule','header']);
+      const strings=(v,p)=>{const a=list(v,p);a.forEach(x=>check(str(x),p,'text required'));unique(a,p);return a;};
+      const fields=(v,p,keys)=>check(obj(v)&&keys.every(k=>str(v[k])),p,'required structured fields: '+keys.join(', '));
+      for(const section of list(doc.sections,at+'.sections',true)){
+        if(!obj(section)){check(false,at,'invalid reference section');continue;}
+        register(section.id,at);check(str(section.title),section.id,'section title required');
+        check(!Object.hasOwn(section,'blocks'),section.id,'v2 section must use items, not blocks');
+        for(const item of list(section.items,section.id+'.items',true)){
+          if(!obj(item)){check(false,section.id,'invalid reference item');continue;}
+          const p=item.id;
+          register(p,section.id);referenceItemIds.add(p);
+          check(typeof p==='string'&&p.startsWith(at+'-'),p,'item ID must be prefixed by document ID');
+          check(kinds.has(item.kind)&&str(item.name)&&str(item.summary),p,'kind, qualified name and summary required');
+          const nameKey=item.kind+':'+item.name;
+          check(!names.has(nameKey),p,'duplicate reference name/kind');names.add(nameKey);
+          strings(item.aliases,p+'.aliases');strings(item.constraints,p+'.constraints');
+          if(item.notes!==undefined)strings(item.notes,p+'.notes');
+          if(item.tags!==undefined){
+            for(const tag of strings(item.tags,p+'.tags'))check(['deprecated','obsolete','legacy','supplement','environment-dependent'].includes(tag),p,'unknown reference tag');
+            if(item.tags.length)check(Array.isArray(item.constraints)&&item.constraints.length>0,p,'tag needs explanatory constraint');
+          }
+          const callable=['constructor','method'].includes(item.kind), property=item.kind==='property', event=item.kind==='event';
+          const needsSyntax=callable||property||event||['syntax','operator','header'].includes(item.kind);
+          if(needsSyntax||item.syntax!==undefined)check(str(item.syntax)&&str(item.syntaxLanguage),p,'syntax and syntaxLanguage required');
+          else check(item.syntaxLanguage===undefined,p,'syntaxLanguage without syntax');
+          if(callable){
+            const ps=list(item.parameters,p+'.parameters');
+            unique(ps.map(a=>a?.name),p+'.parameters');
+            for(const a of ps){
+              fields(a,p,['name','type','description']);
+              if(!obj(a))continue;
+              check(typeof a.required==='boolean',p,'parameter required flag');
+              if(a.defaultValue!==undefined)check(!a.required&&str(a.defaultValue),p,'default only for optional parameter');
+            }
+            fields(item.returns,p,['type','description']);
+          }else check(item.parameters===undefined&&item.returns===undefined,p,'parameters/returns only for callable items');
+          if(property){fields(item.value,p,['type','description']);check(typeof item.value?.readOnly==='boolean',p,'property readOnly flag required');}
+          else check(item.value===undefined,p,'value only for property');
+          if(event)fields(item.event,p,['type','target','description']);
+          else check(item.event===undefined,p,'event only for event kind');
+          if(callable||item.exceptions!==undefined){
+            check(callable||property||['syntax','operator','rule'].includes(item.kind),p,'exceptions not applicable');
+            for(const e of list(item.exceptions,p+'.exceptions'))fields(e,p,['name','condition']);
+          }
+          if(callable||property||event||item.example!==undefined){
+            fields(item.example,p,['language','code','context']);
+            if(item.example?.labId!==undefined){
+              check(taskMap.get(item.example.labId)?.kind==='lab',p,'example labId must be lab document ID');
+            }
+          }
+          refs(item.sourceIds,p,sources);
+          detailRefs(item.scopeDetailIds,p,scope);
+          if(Array.isArray(item.scopeDetailIds))for(const d of item.scopeDetailIds)covered.add(d);
+          for(const key of ids(item.relatedIds,p+'.relatedIds',true))referenceLinks.push({key,at:p});
+        }
+      }
+      for(const [key,group] of detailMap)if(scope.includes(group))check(covered.has(key),at,'uncovered reference detail '+key);
+    } else if (['lesson','reference','cheatsheet'].includes(doc.kind)) {
       let clozeCount = 0;
       for (const s of list(doc.sections,at+'.sections',true)) {
         if (!obj(s)) { check(false,at,'invalid section'); continue; }
@@ -192,5 +253,6 @@ export function validateCorpus({tasks, coverage, details = null, documents, stat
     const target = taskMap.get(key);
     check((target && docKinds.has(target.kind) && (!labOnly || target.kind==='lab')) || (allIds.has(key) && (!labOnly || labIds.has(key))),at,'unknown link ' + key);
   }
+  for(const {key,at} of referenceLinks)check(docKinds.has(taskMap.get(key)?.kind)||referenceItemIds.has(key),at,'unknown reference link '+key);
   return errors;
 }
