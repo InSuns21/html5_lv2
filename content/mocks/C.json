@@ -1,0 +1,1968 @@
+{
+  "id": "MOCK-C",
+  "kind": "mock",
+  "title": "総合模試 C",
+  "status": "verified",
+  "minutes": 80,
+  "scope": [
+    "2.1.1",
+    "2.1.2",
+    "2.2.1",
+    "2.2.2",
+    "2.2.3",
+    "2.2.4",
+    "2.2.5",
+    "2.2.6",
+    "2.3.1",
+    "2.3.2",
+    "2.3.3",
+    "2.4.1",
+    "2.5.1",
+    "2.5.2",
+    "2.5.3",
+    "2.5.4",
+    "2.6.1",
+    "2.6.2",
+    "2.6.3",
+    "2.7.1",
+    "2.7.2",
+    "2.8.1",
+    "2.8.3",
+    "2.8.4",
+    "2.8.5",
+    "2.9.1",
+    "2.9.2"
+  ],
+  "prerequisites": [
+    "DAY-36"
+  ],
+  "sources": [
+    {
+      "id": "official",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 Ver.2.5 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "ecma",
+      "title": "ECMA-262",
+      "url": "https://tc39.es/ecma262/",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "dom",
+      "title": "WHATWG DOM Standard",
+      "url": "https://dom.spec.whatwg.org/",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "html",
+      "title": "WHATWG HTML Standard",
+      "url": "https://html.spec.whatwg.org/",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "console",
+      "title": "WHATWG Console Standard",
+      "url": "https://console.spec.whatwg.org/",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "svg",
+      "title": "W3C SVG 2",
+      "url": "https://www.w3.org/TR/SVG2/",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "idb",
+      "title": "Indexed Database API",
+      "url": "https://w3c.github.io/IndexedDB/",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "file",
+      "title": "W3C File API",
+      "url": "https://w3c.github.io/FileAPI/",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "ws",
+      "title": "WHATWG WebSockets",
+      "url": "https://websockets.spec.whatwg.org/",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "xhr",
+      "title": "WHATWG XMLHttpRequest",
+      "url": "https://xhr.spec.whatwg.org/",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "geo",
+      "title": "W3C Geolocation",
+      "url": "https://www.w3.org/TR/geolocation/",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "orientation",
+      "title": "W3C Device Orientation and Motion",
+      "url": "https://www.w3.org/TR/orientation-event/",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "historic",
+      "title": "W3C HTML5 2014（旧ApplicationCache）",
+      "url": "https://www.w3.org/TR/2014/REC-html5-20141028/browsers.html#offline",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "removal",
+      "title": "Chromium — Preparing for AppCache removal",
+      "url": "https://web.dev/articles/appcache-removal",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "fetch",
+      "title": "WHATWG Fetch",
+      "url": "https://fetch.spec.whatwg.org/",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "mixed",
+      "title": "W3C Mixed Content",
+      "url": "https://w3c.github.io/webappsec-mixed-content/",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "secure",
+      "title": "W3C Secure Contexts",
+      "url": "https://w3c.github.io/webappsec-secure-contexts/",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "nav",
+      "title": "W3C Navigation Timing Level 2",
+      "url": "https://www.w3.org/TR/navigation-timing-2/",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "profile",
+      "title": "MDN console.profile()",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/console/profile_static",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "profile-end",
+      "title": "MDN console.profileEnd()",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/console/profileEnd_static",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "cssom",
+      "title": "CSSOM View Module Level 1（Editor's Draft）",
+      "url": "https://drafts.csswg.org/cssom-view/",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "uievents",
+      "title": "W3C UI Events（Editor's Draft）",
+      "url": "https://w3c.github.io/uievents/",
+      "checked": "2026-12-20"
+    }
+  ],
+  "questions": [
+    {
+      "id": "MOCK-C-q01",
+      "kind": "code",
+      "stem": "文字列を含むNaN判定の組合せを読み、出力を選んでください。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "official",
+        "ecma"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "[false,false,true]"
+        },
+        {
+          "id": "b",
+          "text": "[true,true,true]"
+        },
+        {
+          "id": "c",
+          "text": "[true,false,true]"
+        },
+        {
+          "id": "d",
+          "text": "[false,true,false]"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "'x'の数値変換はNaNになるのでisNaNはtrueです。",
+        "b": "Number.isNaNは文字列を数値変換しません。",
+        "c": "グローバルisNaNは数値変換後に判定し、Number.isNaNは数値のNaNそのものだけを判定します。",
+        "d": "両関数の変換の有無が逆で、NaNそのものの判定も誤りです。"
+      },
+      "code": "\"use strict\";\nconsole.log(JSON.stringify([isNaN('x'),Number.isNaN('x'),Number.isNaN(NaN)]));",
+      "context": "独立したclassic script（strict mode）。console.logの出力文字列を答えます。",
+      "testId": "LAB-05-conversion"
+    },
+    {
+      "id": "MOCK-C-q02",
+      "kind": "code",
+      "stem": "プロトタイプに列挙可能なプロパティを持つオブジェクトでfor...inを実行します。出力はどれですか。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "official",
+        "ecma"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "base"
+        },
+        {
+          "id": "b",
+          "text": "own"
+        },
+        {
+          "id": "c",
+          "text": "1,2"
+        },
+        {
+          "id": "d",
+          "text": "base,own"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "rationales": {
+        "a": "自身の列挙可能なownも対象です。",
+        "b": "Object.keysとは異なり継承キーも対象です。",
+        "c": "for...inが返すのは値ではなくキーです。",
+        "d": "for...inは継承した列挙可能な文字列キーも列挙します。sortで順序を固定しています。"
+      },
+      "code": "\"use strict\";\nconst o=Object.create({base:1}); o.own=2;\nconst keys=[];for(const k in o)keys.push(k);\nconsole.log(keys.sort().join(','));",
+      "context": "独立したclassic script（strict mode）。console.logの出力文字列を答えます。",
+      "testId": "LAB-07-prototype"
+    },
+    {
+      "id": "MOCK-C-q03",
+      "kind": "short",
+      "stem": "次のURI成分の符号化結果を半角で記入してください。%に続く16進数字は大文字とします。",
+      "scope": [
+        "2.1.1"
+      ],
+      "sourceIds": [
+        "official",
+        "ecma"
+      ],
+      "acceptedAnswers": [
+        "a%2Fb%3Fc"
+      ],
+      "normalization": "trim",
+      "explanation": "encodeURIComponentはURIの区切り記号 / と ? も成分内の文字としてパーセント符号化します。",
+      "code": "\"use strict\";\nconsole.log(encodeURIComponent('a/b?c'));",
+      "context": "独立したclassic script（strict mode）。出力を半角で記入します。",
+      "testId": "LAB-05-uri"
+    },
+    {
+      "id": "MOCK-C-q04",
+      "kind": "code",
+      "stem": "rest引数とspreadによる引数展開を組み合わせたコードの出力はどれですか。",
+      "scope": [
+        "2.1.2"
+      ],
+      "sourceIds": [
+        "official",
+        "ecma"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "[4,1,11]"
+        },
+        {
+          "id": "b",
+          "text": "[4,2,11]"
+        },
+        {
+          "id": "c",
+          "text": "[4,3,15]"
+        },
+        {
+          "id": "d",
+          "text": "[5,2,10]"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "残りは配列1個ではなく数値2個です。",
+        "b": "spreadで4,5,6を展開し、先頭引数は4、残りは[5,6]なので長さ2・和11です。",
+        "c": "restには先頭の通常引数は入りません。",
+        "d": "先頭引数は4です。"
+      },
+      "code": "\"use strict\";\nfunction inspect(first,...rest){return [first,rest.length,rest.reduce((x,y)=>x+y,0)];}\nconsole.log(JSON.stringify(inspect(...[4,5,6])));",
+      "context": "独立したclassic script（strict mode）。console.logの出力文字列を答えます。",
+      "testId": "LAB-08-spread"
+    },
+    {
+      "id": "MOCK-C-q05",
+      "kind": "code",
+      "stem": "async関数内でrejectされたPromiseをawaitします。最終的な出力はどれですか。",
+      "scope": [
+        "2.1.2"
+      ],
+      "sourceIds": [
+        "official",
+        "ecma"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "handled"
+        },
+        {
+          "id": "b",
+          "text": "undefined"
+        },
+        {
+          "id": "c",
+          "text": "bad"
+        },
+        {
+          "id": "d",
+          "text": "rejected"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "awaitの拒否は例外としてcatchに入り、returnされた値で外側のPromiseは履行されます。",
+        "b": "catchには明示的なreturnがあります。",
+        "c": "拒否理由はcatchで処理され、戻り値はhandledになります。",
+        "d": "例外は関数内で処理済みなのでthenの成功側が実行されます。"
+      },
+      "code": "\"use strict\";\nasync function run(){try{await Promise.reject('bad');}catch(e){return 'handled';}}\nrun().then(x=>console.log(x),()=>console.log('rejected'));",
+      "context": "独立したclassic script（strict mode）。console.logの出力文字列を答えます。"
+    },
+    {
+      "id": "MOCK-C-q06",
+      "kind": "code",
+      "stem": "constの束縛とオブジェクトのプロパティの変更を区別してください。出力はどれですか。",
+      "scope": [
+        "2.1.2"
+      ],
+      "sourceIds": [
+        "official",
+        "ecma"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "[7,1]"
+        },
+        {
+          "id": "b",
+          "text": "[3,3]"
+        },
+        {
+          "id": "c",
+          "text": "[7,3]"
+        },
+        {
+          "id": "d",
+          "text": "TypeError"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "外側のプロパティへの代入は成功します。",
+        "b": "内側の変数は外側と別です。",
+        "c": "内側のconstは別のブロックスコープの束縛です。外側のオブジェクトのプロパティ変更は許されます。",
+        "d": "constで禁止されるのは束縛の再代入で、オブジェクトの変更ではありません。"
+      },
+      "code": "\"use strict\";\nconst obj={n:1};let inner;\n{const obj={n:7};inner=obj.n;}\nobj.n=3;console.log(JSON.stringify([inner,obj.n]));",
+      "context": "独立したclassic script（strict mode）。console.logの出力文字列を答えます。",
+      "testId": "LAB-08-bindings"
+    },
+    {
+      "id": "MOCK-C-q07",
+      "kind": "code",
+      "stem": "onceオプション付きのリスナーに対して同じ種類のイベントを2回配送した結果はどれですか。",
+      "scope": [
+        "2.2.1"
+      ],
+      "sourceIds": [
+        "official",
+        "dom"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "2"
+        },
+        {
+          "id": "b",
+          "text": "TypeError"
+        },
+        {
+          "id": "c",
+          "text": "0"
+        },
+        {
+          "id": "d",
+          "text": "1"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "rationales": {
+        "a": "onceにより2回目には登録が残っていません。",
+        "b": "EventTargetとEventは有効な組合せです。",
+        "c": "登録後の1回目には実行されます。",
+        "d": "onceがtrueのリスナーは最初の呼出しで除去されるため、2回目には実行されません。"
+      },
+      "code": "\"use strict\";\nconst t=new EventTarget();let n=0;\nt.addEventListener('tick',()=>n++,{once:true});\nt.dispatchEvent(new Event('tick'));t.dispatchEvent(new Event('tick'));\nconsole.log(String(n));",
+      "context": "独立したclassic script（strict mode）。console.logの出力文字列を答えます。",
+      "testId": "LAB-13-registration"
+    },
+    {
+      "id": "MOCK-C-q08",
+      "kind": "multiple",
+      "stem": "テキスト入力欄の通常のユーザー操作に関する正しい説明をすべて選んでください。",
+      "scope": [
+        "2.2.1"
+      ],
+      "sourceIds": [
+        "official",
+        "html",
+        "uievents"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "inputイベントはユーザーによる入力値の変化を逐次扱うのに適する。"
+        },
+        {
+          "id": "b",
+          "text": "JavaScriptでvalueを代入するだけで必ずinputイベントが自動配送される。"
+        },
+        {
+          "id": "c",
+          "text": "blurはキーを押すたびに発生する。"
+        },
+        {
+          "id": "d",
+          "text": "changeイベントは入力内容の確定時に扱う用途に適する。"
+        }
+      ],
+      "correct": [
+        "a",
+        "d"
+      ],
+      "rationales": {
+        "a": "値の編集に伴う通知を利用できます。",
+        "b": "プログラムによる代入はユーザー入力のイベント配送と同じではありません。",
+        "c": "blurはフォーカスを失うイベントです。",
+        "d": "テキスト入力では値が変わった後のフォーカス喪失などで確定されます。"
+      }
+    },
+    {
+      "id": "MOCK-C-q09",
+      "kind": "short",
+      "stem": "HTMLのドラッグ＆ドロップで、許可されたドロップ先に実際にドロップしたときのイベント型を、小文字の半角英字で答えてください（onは付けない）。",
+      "scope": [
+        "2.2.1"
+      ],
+      "sourceIds": [
+        "official",
+        "html"
+      ],
+      "acceptedAnswers": [
+        "drop"
+      ],
+      "normalization": "trim",
+      "explanation": "dropはドロップの実行を通知します。dragoverはドラッグ中に対象上を移動している段階の通知です。",
+      "testId": "LAB-14-drag"
+    },
+    {
+      "id": "MOCK-C-q10",
+      "kind": "code",
+      "stem": "既存の子要素の前に新しい要素を挿入します。子要素のテキストを順に並べた出力はどれですか。",
+      "scope": [
+        "2.2.2"
+      ],
+      "sourceIds": [
+        "official",
+        "dom"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "AXB"
+        },
+        {
+          "id": "b",
+          "text": "ABX"
+        },
+        {
+          "id": "c",
+          "text": "AX"
+        },
+        {
+          "id": "d",
+          "text": "XAB"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "insertBeforeは指定された参照ノードBの直前にXを挿入します。",
+        "b": "末尾への追加ではありません。",
+        "c": "Bは置換されず残ります。",
+        "d": "参照ノードはAではなくBです。"
+      },
+      "code": "\"use strict\";\nconst ul=document.createElement('ul');ul.innerHTML='<li>A</li><li>B</li>';\nconst x=document.createElement('li');x.textContent='X';ul.insertBefore(x,ul.lastElementChild);\nconsole.log(Array.from(ul.children,e=>e.textContent).join(''));",
+      "context": "独立したclassic script（strict mode）。console.logの出力文字列を答えます。",
+      "testId": "LAB-11-mutation"
+    },
+    {
+      "id": "MOCK-C-q11",
+      "kind": "code",
+      "stem": "テキスト入力欄のvalueプロパティとvalue属性を読み取った出力はどれですか。",
+      "scope": [
+        "2.2.2"
+      ],
+      "sourceIds": [
+        "official",
+        "html",
+        "dom"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "[\"new\",\"new\"]"
+        },
+        {
+          "id": "b",
+          "text": "[\"new\",\"old\"]"
+        },
+        {
+          "id": "c",
+          "text": "[\"old\",\"new\"]"
+        },
+        {
+          "id": "d",
+          "text": "[\"old\",\"old\"]"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "現在値への代入は属性の更新ではありません。",
+        "b": "valueプロパティは現在の値、value属性は初期値を表します。現在値への代入は属性を書き換えません。",
+        "c": "プロパティと属性の役割が逆です。",
+        "d": "現在値はnewに更新されています。"
+      },
+      "code": "\"use strict\";\nconst input=document.createElement('input');input.setAttribute('value','old');input.value='new';\nconsole.log(JSON.stringify([input.value,input.getAttribute('value')]));",
+      "context": "独立したclassic script（strict mode）。console.logの出力文字列を答えます。",
+      "testId": "LAB-11-mutation"
+    },
+    {
+      "id": "MOCK-C-q12",
+      "kind": "code",
+      "stem": "反復タイマーを登録し、3回目の呼出しで停止します。最後の出力はどれですか。",
+      "scope": [
+        "2.2.3"
+      ],
+      "sourceIds": [
+        "official",
+        "html"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "2"
+        },
+        {
+          "id": "b",
+          "text": "0"
+        },
+        {
+          "id": "c",
+          "text": "4"
+        },
+        {
+          "id": "d",
+          "text": "3"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "rationales": {
+        "a": "停止条件はnが3になったときです。",
+        "b": "タイマーは登録後に実行されます。",
+        "c": "3回目で解除されます。",
+        "d": "clearIntervalに登録時のIDを渡して停止し、3回目の値を出力します。"
+      },
+      "code": "\"use strict\";\nlet n=0;const id=setInterval(()=>{n++;if(n===3){clearInterval(id);console.log(String(n));}},0);",
+      "context": "通常のブラウザの独立したclassic script。タイマー間隔の実時間ではなく回数を答えます。",
+      "testId": "LAB-15-timers"
+    },
+    {
+      "id": "MOCK-C-q13",
+      "kind": "single",
+      "stem": "通常のスクロール可能なページで、現在の表示位置から縦方向に100 CSSピクセルだけ移動したい場合に適切な呼出しはどれですか。",
+      "scope": [
+        "2.2.3"
+      ],
+      "sourceIds": [
+        "official",
+        "cssom"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "window.scrollTo(0,100)"
+        },
+        {
+          "id": "b",
+          "text": "window.moveTo(0,100)"
+        },
+        {
+          "id": "c",
+          "text": "window.scrollBy(0,100)"
+        },
+        {
+          "id": "d",
+          "text": "window.resizeTo(0,100)"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "scrollToは文書の絶対位置を指定します。",
+        "b": "ブラウザウィンドウの位置変更用です。",
+        "c": "scrollByは現在位置を基準とする相対移動です。端に達した場合は移動量が制限されます。",
+        "d": "ウィンドウのサイズ変更用です。"
+      },
+      "testId": "LAB-15-geometry"
+    },
+    {
+      "id": "MOCK-C-q14",
+      "kind": "single",
+      "stem": "ユーザーに処理の続行可否を尋ねる標準ダイアログを表示し、真偽値で結果を受け取るAPIはどれですか。ダイアログ表示が許可された環境とします。",
+      "scope": [
+        "2.2.3"
+      ],
+      "sourceIds": [
+        "official",
+        "html"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "open()"
+        },
+        {
+          "id": "b",
+          "text": "confirm()"
+        },
+        {
+          "id": "c",
+          "text": "prompt()"
+        },
+        {
+          "id": "d",
+          "text": "alert()"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "別のブラウジングコンテキストを開くためのAPIです。",
+        "b": "OKならtrue、キャンセルならfalseです。",
+        "c": "入力文字列またはnullを返します。",
+        "d": "通知用で確認結果の真偽値は返しません。"
+      },
+      "testId": "LAB-15-dialogs"
+    },
+    {
+      "id": "MOCK-C-q15",
+      "kind": "code",
+      "stem": "querySelectorAllで取得した静的NodeListの要素の属性を変更します。出力はどれですか。",
+      "scope": [
+        "2.2.4"
+      ],
+      "sourceIds": [
+        "official",
+        "dom"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "[1,\"updated\",0]"
+        },
+        {
+          "id": "b",
+          "text": "[0,\"updated\",0]"
+        },
+        {
+          "id": "c",
+          "text": "[1,\"old\",0]"
+        },
+        {
+          "id": "d",
+          "text": "[1,\"updated\",1]"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "静的なのは選択結果の構成で、要素そのものは同じDOMオブジェクトです。新しい検索では一致しません。",
+        "b": "既存NodeListの構成は変更されません。",
+        "c": "NodeList内の要素は複製ではなく同じオブジェクトです。",
+        "d": "新しい検索時点でoldクラスは存在しません。"
+      },
+      "code": "\"use strict\";\ndocument.body.innerHTML='<p class=\"old\">A</p>';\nconst list=document.querySelectorAll('.old');list[0].className='updated';\nconsole.log(JSON.stringify([list.length,list[0].className,document.querySelectorAll('.old').length]));",
+      "context": "独立したclassic script（strict mode）。console.logの出力文字列を答えます。",
+      "testId": "LAB-12-collections"
+    },
+    {
+      "id": "MOCK-C-q16",
+      "kind": "single",
+      "stem": "querySelectorを不正なCSSセレクターで呼び出した場合の説明はどれですか。",
+      "scope": [
+        "2.2.4"
+      ],
+      "sourceIds": [
+        "official",
+        "dom"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "常にnullが返る。"
+        },
+        {
+          "id": "b",
+          "text": "空のNodeListが返る。"
+        },
+        {
+          "id": "c",
+          "text": "SyntaxErrorのDOMExceptionが発生する。"
+        },
+        {
+          "id": "d",
+          "text": "セレクターの不正箇所が自動的に取り除かれる。"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "nullは正常なセレクターに一致がない場合です。",
+        "b": "querySelectorの正常な返値はElementまたはnullです。",
+        "c": "構文解析不能なセレクターは、正常なセレクターに一致する要素がない場合と異なります。",
+        "d": "そのような自動修正は規定されません。"
+      },
+      "testId": "LAB-12-selectors"
+    },
+    {
+      "id": "MOCK-C-q17",
+      "kind": "single",
+      "stem": "履歴上で現在位置より1つ前の項目へ移動するHistory APIの組合せはどれですか。移動先が存在するとします。",
+      "scope": [
+        "2.2.5"
+      ],
+      "sourceIds": [
+        "official",
+        "html"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "history.back() と history.go(-1)"
+        },
+        {
+          "id": "b",
+          "text": "history.replaceState() と history.go(0)"
+        },
+        {
+          "id": "c",
+          "text": "history.forward() と history.go(-1)"
+        },
+        {
+          "id": "d",
+          "text": "history.back() と history.go(1)"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "どちらもセッション履歴を1つ戻る処理を開始します。",
+        "b": "replaceStateは現在項目を更新し、go(0)は現在ページの再読み込みです。",
+        "c": "forwardは1つ進む処理です。",
+        "d": "go(1)は1つ進む処理です。"
+      },
+      "testId": "LAB-17-history"
+    },
+    {
+      "id": "MOCK-C-q18",
+      "kind": "single",
+      "stem": "https://example.test:8443/items?q=7#top を表示中です。Locationのプロパティの対応として正しいものはどれですか。",
+      "scope": [
+        "2.2.5"
+      ],
+      "sourceIds": [
+        "official",
+        "html"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "pathname=example.test、search=/items、hash=?q=7"
+        },
+        {
+          "id": "b",
+          "text": "pathname=/items?q=7、search=#top、hash=7"
+        },
+        {
+          "id": "c",
+          "text": "pathname=/items、search=q=7#top、hash=top"
+        },
+        {
+          "id": "d",
+          "text": "pathname=/items、search=?q=7、hash=#top"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "rationales": {
+        "a": "ホスト名・パス・クエリを混同しています。",
+        "b": "パスにクエリは含まれず、searchとhashも別です。",
+        "c": "空でないsearchとhashにはそれぞれ先頭の?と#が含まれます。",
+        "d": "pathnameはパス、searchはクエリ、hashはフラグメントを表します。"
+      },
+      "testId": "LAB-17-location"
+    },
+    {
+      "id": "MOCK-C-q19",
+      "kind": "single",
+      "stem": "条件がfalseのときに限って診断メッセージを出力する用途に直接対応するConsole APIはどれですか。",
+      "scope": [
+        "2.2.6"
+      ],
+      "sourceIds": [
+        "official",
+        "console"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "console.debug(condition, message)"
+        },
+        {
+          "id": "b",
+          "text": "console.assert(condition, message)"
+        },
+        {
+          "id": "c",
+          "text": "console.trace(condition, message)"
+        },
+        {
+          "id": "d",
+          "text": "console.dir(condition, message)"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "debugは条件によって出力を抑制するAPIではありません。",
+        "b": "条件がfalseと評価された場合に診断メッセージを記録するためのAPIです。",
+        "c": "スタックトレースを出力する用途です。",
+        "d": "値の表現を出力する用途です。"
+      }
+    },
+    {
+      "id": "MOCK-C-q20",
+      "kind": "multiple",
+      "stem": "Consoleによる診断と開発者ツールでの計測を区別した説明として正しいものをすべて選んでください。",
+      "scope": [
+        "2.2.6"
+      ],
+      "sourceIds": [
+        "official",
+        "console",
+        "profile",
+        "profile-end"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "console.errorは呼び出すと必ず例外をthrowする。"
+        },
+        {
+          "id": "b",
+          "text": "console.warnは警告の記録に利用する。"
+        },
+        {
+          "id": "c",
+          "text": "console.profileは実装依存であり、どのブラウザでも同じ計測結果を得られるとは限らない。"
+        },
+        {
+          "id": "d",
+          "text": "console.traceはCPU使用率を数値で返す。"
+        }
+      ],
+      "correct": [
+        "b",
+        "c"
+      ],
+      "rationales": {
+        "a": "ログの記録とJavaScript例外の送出は別の操作です。",
+        "b": "Console Standardでwarnはwarningのログレベルに対応します。",
+        "c": "profileは標準Console APIとして保証されないため、対応状況の確認が必要です。",
+        "d": "traceは呼出しスタックの診断用であり、CPU使用率を返すAPIではありません。"
+      }
+    },
+    {
+      "id": "MOCK-C-q21",
+      "kind": "code",
+      "stem": "Canvas 2Dで矩形の即時描画と現在のパスを区別します。最後に黒で描かれている画素のアルファ値の組合せはどれですか。",
+      "scope": [
+        "2.3.1"
+      ],
+      "sourceIds": [
+        "official",
+        "html"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "[0,255]"
+        },
+        {
+          "id": "b",
+          "text": "[0,0]"
+        },
+        {
+          "id": "c",
+          "text": "[255,255]"
+        },
+        {
+          "id": "d",
+          "text": "[255,0]"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "fillRectは現在のパスに矩形を追加しません。clearRect後にfillで描かれるのはrectで追加した右のパスだけです。",
+        "b": "clearRectは現在のパスを消去しません。",
+        "c": "左のfillRectの描画はclearRectで消され、パスには残りません。",
+        "d": "rectで追加した右のパスがfillで描画されます。"
+      },
+      "code": "\"use strict\";\nconst c=document.createElement('canvas');c.width=2;c.height=1;const x=c.getContext('2d');\nx.beginPath();x.fillRect(0,0,1,1);x.rect(1,0,1,1);x.clearRect(0,0,2,1);x.fill();\nconsole.log(JSON.stringify([x.getImageData(0,0,1,1).data[3],x.getImageData(1,0,1,1).data[3]]));",
+      "context": "独立したclassic script（strict mode）。console.logの出力文字列を答えます。",
+      "testId": "LAB-19-rectangles"
+    },
+    {
+      "id": "MOCK-C-q22",
+      "kind": "code",
+      "stem": "Canvasの合成モードdestination-outで、既存の不透明画素の上に不透明な矩形を描きます。画素のアルファ値の出力はどれですか。",
+      "scope": [
+        "2.3.1"
+      ],
+      "sourceIds": [
+        "official",
+        "html"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "255"
+        },
+        {
+          "id": "b",
+          "text": "0"
+        },
+        {
+          "id": "c",
+          "text": "1"
+        },
+        {
+          "id": "d",
+          "text": "128"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "通常のsource-overとは異なり、既存画素は残りません。",
+        "b": "destination-outは新しい図形の不透明部分に重なる既存画素を取り除くため、完全に重なる画素は透明になります。",
+        "c": "ImageDataのアルファ値は0〜255で、ここでは完全透明です。",
+        "d": "半透明の図形ではなく不透明な図形を使っています。"
+      },
+      "code": "\"use strict\";\nconst c=document.createElement('canvas');c.width=c.height=1;const x=c.getContext('2d');\nx.fillRect(0,0,1,1);x.globalCompositeOperation='destination-out';x.fillRect(0,0,1,1);\nconsole.log(String(x.getImageData(0,0,1,1).data[3]));",
+      "context": "独立したclassic script（strict mode）。console.logの出力文字列を答えます。",
+      "testId": "LAB-20-composite"
+    },
+    {
+      "id": "MOCK-C-q23",
+      "kind": "single",
+      "stem": "SVGのcircle要素を描画後にJavaScriptから移動したい場合、DOMに関する正しい説明はどれですか。",
+      "scope": [
+        "2.3.2"
+      ],
+      "sourceIds": [
+        "official",
+        "svg"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "SVGの図形はHTML文書からDOMで取得できない。"
+        },
+        {
+          "id": "b",
+          "text": "cxはピクセル配列のアルファ値を指定する。"
+        },
+        {
+          "id": "c",
+          "text": "Canvasと同様、必ず全画素を自前で消去して描き直す必要がある。"
+        },
+        {
+          "id": "d",
+          "text": "対象のcircle要素のcx属性などを変更すれば、対応する図形が更新される。"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "rationales": {
+        "a": "インラインSVGの図形はDOMを通じて取得できます。",
+        "b": "cxは円の中心のx座標を指定します。",
+        "c": "SVGは保持された図形要素の属性を更新できます。",
+        "d": "SVGの図形はDOM要素として保持され、属性の更新が表示に反映されます。"
+      },
+      "testId": "LAB-21-svg"
+    },
+    {
+      "id": "MOCK-C-q24",
+      "kind": "single",
+      "stem": "requestAnimationFrameでコールバックを1回予約しました。アニメーションを継続するために必要な処理はどれですか。",
+      "scope": [
+        "2.3.3"
+      ],
+      "sourceIds": [
+        "official",
+        "html"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "コールバックの戻り値をtrueにする。"
+        },
+        {
+          "id": "b",
+          "text": "最初の予約だけで停止するまで自動反復する。"
+        },
+        {
+          "id": "c",
+          "text": "必要に応じてコールバック内などから次のrequestAnimationFrameを予約する。"
+        },
+        {
+          "id": "d",
+          "text": "毎フレーム必ずsetIntervalを解除する。"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "戻り値で次回を自動予約する仕組みはありません。",
+        "b": "自動反復するタイマーではありません。",
+        "c": "1回の予約は1回のコールバックに対応します。",
+        "d": "setIntervalは必須ではありません。"
+      },
+      "testId": "LAB-21-time"
+    },
+    {
+      "id": "MOCK-C-q25",
+      "kind": "single",
+      "stem": "video要素の映像をCanvasのdrawImageで取り込みます。取り込み前の確認として適切なものはどれですか。",
+      "scope": [
+        "2.4.1"
+      ],
+      "sourceIds": [
+        "official",
+        "html"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "音量を0にすれば映像データの取得が完了する。"
+        },
+        {
+          "id": "b",
+          "text": "現在の再生位置に対応する映像データが利用可能かreadyStateなどで確認する。"
+        },
+        {
+          "id": "c",
+          "text": "durationが数値なら常に映像データが揃っている。"
+        },
+        {
+          "id": "d",
+          "text": "pausedがtrueなら映像の描画は必ず禁止される。"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "音量はデータの準備状態と無関係です。",
+        "b": "メタデータだけでは現在のフレームが利用可能とは限らないため、HAVE_CURRENT_DATA以上などを確認します。",
+        "c": "再生時間情報だけではフレームデータの取得を保証しません。",
+        "d": "一時停止中でも利用可能なフレームを描画できます。"
+      },
+      "testId": "LAB-22-video"
+    },
+    {
+      "id": "MOCK-C-q26",
+      "kind": "multiple",
+      "stem": "HTMLMediaElementの状態・操作に関する正しい説明をすべて選んでください。",
+      "scope": [
+        "2.4.1"
+      ],
+      "sourceIds": [
+        "official",
+        "html"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "errorプロパティはメディアエラーの情報を調べるために利用できる。"
+        },
+        {
+          "id": "b",
+          "text": "load()はメディアの資源選択・読み込み処理をやり直すために使用できる。"
+        },
+        {
+          "id": "c",
+          "text": "networkStateとreadyStateは常に同じ数値になる。"
+        },
+        {
+          "id": "d",
+          "text": "pause()は読み込んだ資源を必ず破棄する。"
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "rationales": {
+        "a": "エラーがあればMediaErrorを参照できます。",
+        "b": "新しいsrcやsourceを反映させる場合などに使います。",
+        "c": "ネットワーク状態と再生に必要なデータの準備状態は別です。",
+        "d": "pauseは再生を一時停止する操作で、資源の破棄を保証しません。"
+      }
+    },
+    {
+      "id": "MOCK-C-q27",
+      "kind": "code",
+      "stem": "localStorageへオブジェクトをJSON文字列として保存し、読み出して解析しました。出力はどれですか。",
+      "scope": [
+        "2.5.1"
+      ],
+      "sourceIds": [
+        "official",
+        "html",
+        "ecma"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "[\"undefined\",4]"
+        },
+        {
+          "id": "b",
+          "text": "[\"string\",\"4\"]"
+        },
+        {
+          "id": "c",
+          "text": "[\"string\",4]"
+        },
+        {
+          "id": "d",
+          "text": "[\"object\",4]"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "保存したキーは存在します。",
+        "b": "JSON中の数値は解析後も数値です。",
+        "c": "Storageに格納される値は文字列です。JSON.parseでオブジェクトへ復元してnを取得できます。",
+        "d": "getItemの戻り値は文字列またはnullです。"
+      },
+      "code": "\"use strict\";\nlocalStorage.setItem('mockC',JSON.stringify({n:4}));const s=localStorage.getItem('mockC');\nconsole.log(JSON.stringify([typeof s,JSON.parse(s).n]));localStorage.removeItem('mockC');",
+      "context": "ストレージ利用が許可された独立した同一オリジン文書で実行します。",
+      "testId": "LAB-23-crud"
+    },
+    {
+      "id": "MOCK-C-q28",
+      "kind": "single",
+      "stem": "https://example.test:443 と https://example.test:8443 の各ページのlocalStorageについて、通常のオリジン単位の分離を前提とした説明はどれですか。",
+      "scope": [
+        "2.5.1"
+      ],
+      "sourceIds": [
+        "official",
+        "html"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "localStorageはすべてのWebページで共有される。"
+        },
+        {
+          "id": "b",
+          "text": "ホスト名が同じなので同じ保存領域になる。"
+        },
+        {
+          "id": "c",
+          "text": "両方がHTTPSならポートは無視される。"
+        },
+        {
+          "id": "d",
+          "text": "ポートが異なるため別の保存領域になる。"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "rationales": {
+        "a": "オリジン単位で分離されます。",
+        "b": "ホストだけではオリジンは決まりません。",
+        "c": "HTTPSでも非既定ポートはオリジンの一部です。",
+        "d": "オリジンはスキーム・ホスト・ポートの組で判定されます。"
+      },
+      "testId": "LAB-23-crud"
+    },
+    {
+      "id": "MOCK-C-q29",
+      "kind": "single",
+      "stem": "IndexedDBでreadonlyトランザクションから得たオブジェクトストアにput()を呼び出します。他の条件は正常です。結果はどれですか。",
+      "scope": [
+        "2.5.2"
+      ],
+      "sourceIds": [
+        "official",
+        "idb"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "ReadOnlyErrorが発生する。"
+        },
+        {
+          "id": "b",
+          "text": "put()は読み取り専用の検索APIなので正常に終了する。"
+        },
+        {
+          "id": "c",
+          "text": "暗黙にreadwriteへ切り替わる。"
+        },
+        {
+          "id": "d",
+          "text": "書き込みは成功するが永続化されない。"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "読み取り専用トランザクションでは書き込み要求を作れません。",
+        "b": "putはレコードの追加・更新用です。",
+        "c": "トランザクションのモードは自動変更されません。",
+        "d": "要求自体が拒否されます。"
+      },
+      "testId": "LAB-24-transaction"
+    },
+    {
+      "id": "MOCK-C-q30",
+      "kind": "single",
+      "stem": "別タブがIndexedDBの古いバージョンへの接続を保持しており、新バージョンへの更新が待機しています。適切な処理はどれですか。",
+      "scope": [
+        "2.5.2"
+      ],
+      "sourceIds": [
+        "official",
+        "idb"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "旧接続は更新要求時に必ず自動的に破棄される。"
+        },
+        {
+          "id": "b",
+          "text": "open要求のsuccessを待たずに任意のstoreを作成する。"
+        },
+        {
+          "id": "c",
+          "text": "localStorage.clear()でIndexedDBの接続を閉じる。"
+        },
+        {
+          "id": "d",
+          "text": "既存接続側のversionchangeを扱い、必要に応じてdb.close()して更新を妨げないようにする。"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "rationales": {
+        "a": "旧接続が残ると更新が待機することがあります。",
+        "b": "構造変更はupgradeneededのバージョン変更トランザクションで行います。",
+        "c": "異なる保存APIであり、接続の終了はdb.close()を使います。",
+        "d": "古い接続が閉じられない場合、更新要求のblockedイベントが発生し得ます。"
+      },
+      "testId": "LAB-24-version"
+    },
+    {
+      "id": "MOCK-C-q31",
+      "kind": "single",
+      "stem": "利用者が選択したFileをFileReader.readAsDataURLで読み込み、load後にresultを参照します。得られる値はどれですか。",
+      "scope": [
+        "2.5.3"
+      ],
+      "sourceIds": [
+        "official",
+        "file"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "常にファイルシステムの絶対パス"
+        },
+        {
+          "id": "b",
+          "text": "ArrayBuffer"
+        },
+        {
+          "id": "c",
+          "text": "データURLを表す文字列"
+        },
+        {
+          "id": "d",
+          "text": "Fileオブジェクトそのもの"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "ブラウザは選択ファイルの絶対パスをこのAPIで提供しません。",
+        "b": "readAsArrayBufferの結果に対応します。",
+        "c": "readAsDataURLの結果はデータURL形式の文字列です。",
+        "d": "読み込んだデータの表現を取得するAPIです。"
+      },
+      "testId": "LAB-25-reader"
+    },
+    {
+      "id": "MOCK-C-q32",
+      "kind": "single",
+      "stem": "Fileのtypeプロパティにimage/pngと記録されています。ファイル内容の検証に関して正しい説明はどれですか。",
+      "scope": [
+        "2.5.3"
+      ],
+      "sourceIds": [
+        "official",
+        "file"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "typeを読み取るだけで画像がCanvasへ描画される。"
+        },
+        {
+          "id": "b",
+          "text": "MIME型の情報として利用できるが、実際のバイト列が正しいPNGである保証にはならない。"
+        },
+        {
+          "id": "c",
+          "text": "必ずブラウザが全バイトを解析して決めた値である。"
+        },
+        {
+          "id": "d",
+          "text": "typeがimage/pngならサーバー側検証は不要である。"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "メタデータの参照と画像デコード・描画は別です。",
+        "b": "typeは空の場合もあり、内容の完全な検証を代替しません。",
+        "c": "typeの情報は推定などで得られる場合があり、完全解析を保証しません。",
+        "d": "受信側では独立した形式・サイズ等の検証が必要です。"
+      },
+      "testId": "LAB-25-selection"
+    },
+    {
+      "id": "MOCK-C-q33",
+      "kind": "code",
+      "stem": "同じArrayBufferを参照する2つのTypedArrayビューを作りました。出力はどれですか。",
+      "scope": [
+        "2.5.4"
+      ],
+      "sourceIds": [
+        "official",
+        "ecma"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "[5,9,9]"
+        },
+        {
+          "id": "b",
+          "text": "[9,6,9]"
+        },
+        {
+          "id": "c",
+          "text": "[5,6,9]"
+        },
+        {
+          "id": "d",
+          "text": "[5,6,6]"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "subarrayは同じバッファの部分ビューです。部分ビューへの書き込みは元のビューにも反映されます。",
+        "b": "部分ビューの開始位置は添字1です。",
+        "c": "subarrayは独立したコピーではありません。",
+        "d": "部分ビューへの代入は有効です。"
+      },
+      "code": "\"use strict\";\nconst a=new Uint8Array([5,6]);const b=a.subarray(1);b[0]=9;\nconsole.log(JSON.stringify([a[0],a[1],b[0]]));",
+      "context": "独立したclassic script（strict mode）。console.logの出力文字列を答えます。",
+      "testId": "LAB-26-views"
+    },
+    {
+      "id": "MOCK-C-q34",
+      "kind": "single",
+      "stem": "WebSocketでバイナリメッセージをArrayBufferとして受け取りたい場合、設定するプロパティと値はどれですか。",
+      "scope": [
+        "2.6.1"
+      ],
+      "sourceIds": [
+        "official",
+        "ws"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "socket.responseType = 'arraybuffer'"
+        },
+        {
+          "id": "b",
+          "text": "socket.binaryType = 'json'"
+        },
+        {
+          "id": "c",
+          "text": "socket.binaryType = 'arraybuffer'"
+        },
+        {
+          "id": "d",
+          "text": "socket.readyState = 'arraybuffer'"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "responseTypeはXHRなどのAPIと混同しています。",
+        "b": "binaryTypeの選択肢にjsonはありません。",
+        "c": "binaryTypeで受信バイナリデータの表現をBlobまたはArrayBufferから選択します。",
+        "d": "readyStateは接続状態を表す読み取り専用値です。"
+      },
+      "testId": "LAB-28-binary"
+    },
+    {
+      "id": "MOCK-C-q35",
+      "kind": "single",
+      "stem": "非同期XHRの設定時間を超えて応答が完了しなかった場合と、利用者が明示的に通信を中止した場合に対応するイベント型の組合せはどれですか。",
+      "scope": [
+        "2.6.2"
+      ],
+      "sourceIds": [
+        "official",
+        "xhr"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "timeout、abort"
+        },
+        {
+          "id": "b",
+          "text": "load、load"
+        },
+        {
+          "id": "c",
+          "text": "abort、timeout"
+        },
+        {
+          "id": "d",
+          "text": "progress、readystatechange"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "タイムアウトによる失敗とabort()による中止は別のイベントで通知されます。",
+        "b": "loadは正常な応答の受信完了に対応します。",
+        "c": "両者の対応が逆です。",
+        "d": "進捗や状態変化は原因別の終了イベントではありません。"
+      },
+      "testId": "LAB-27-lifecycle"
+    },
+    {
+      "id": "MOCK-C-q36",
+      "kind": "single",
+      "stem": "同一オリジンのXHR応答を受信した後、レスポンスのSet-CookieヘッダーをgetResponseHeader('Set-Cookie')で取得できますか。",
+      "scope": [
+        "2.6.2"
+      ],
+      "sourceIds": [
+        "official",
+        "xhr",
+        "fetch"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "同一オリジンなら必ず文字列で取得できる。"
+        },
+        {
+          "id": "b",
+          "text": "withCredentialsをtrueにすれば必ず取得できる。"
+        },
+        {
+          "id": "c",
+          "text": "responseTypeをjsonにすればヘッダーもJSONになる。"
+        },
+        {
+          "id": "d",
+          "text": "取得できない。Set-Cookieは公開されない応答ヘッダー名である。"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "rationales": {
+        "a": "同一オリジンでも禁止応答ヘッダーは公開されません。",
+        "b": "資格情報の送受信設定と応答ヘッダーの公開は別です。",
+        "c": "responseTypeは応答本文の表現を指定します。",
+        "d": "Fetchの禁止応答ヘッダー名はXHRのスクリプト向け応答から除外されます。"
+      }
+    },
+    {
+      "id": "MOCK-C-q37",
+      "kind": "single",
+      "stem": "SSEでid: 47を受信してイベントを配送した後に接続が切れ、自動再接続する場合の説明として正しいものはどれですか。",
+      "scope": [
+        "2.6.3"
+      ],
+      "sourceIds": [
+        "official",
+        "html"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "idを指定すると再接続が無効になる。"
+        },
+        {
+          "id": "b",
+          "text": "Last-Event-IDリクエストヘッダーで47を伝えられる。"
+        },
+        {
+          "id": "c",
+          "text": "idフィールドは接続のURLそのものになる。"
+        },
+        {
+          "id": "d",
+          "text": "EventSourceが失われたイベントを必ず自動復元する。"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "idは再接続の禁止指定ではありません。",
+        "b": "非空の最終イベントIDは再接続時に送信され、サーバーは再開位置の判断に利用できます。",
+        "c": "idはイベント識別子でURL変更を意味しません。",
+        "d": "再送の内容や保持期間はサーバーの設計に依存します。"
+      },
+      "testId": "LAB-29-resume"
+    },
+    {
+      "id": "MOCK-C-q38",
+      "kind": "single",
+      "stem": "位置情報取得でerrorコールバックのcodeが1でした。この値が示す原因はどれですか。",
+      "scope": [
+        "2.7.1"
+      ],
+      "sourceIds": [
+        "official",
+        "geo"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "PERMISSION_DENIED"
+        },
+        {
+          "id": "b",
+          "text": "SUCCESS"
+        },
+        {
+          "id": "c",
+          "text": "POSITION_UNAVAILABLE"
+        },
+        {
+          "id": "d",
+          "text": "TIMEOUT"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "rationales": {
+        "a": "code 1は権限に関する拒否を示します。",
+        "b": "エラーコールバックの値であり成功コードではありません。",
+        "c": "位置情報取得不能はcode 2です。",
+        "d": "設定時間内に取得できない場合はcode 3です。"
+      },
+      "testId": "LAB-30-position"
+    },
+    {
+      "id": "MOCK-C-q39",
+      "kind": "single",
+      "stem": "DeviceOrientationEventでbetaとgammaが得られた場合の解釈として正しいものはどれですか。",
+      "scope": [
+        "2.7.2"
+      ],
+      "sourceIds": [
+        "official",
+        "orientation"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "betaとgammaはm/s²単位の加速度である。"
+        },
+        {
+          "id": "b",
+          "text": "betaとgammaは常に地磁気による絶対方位を示す。"
+        },
+        {
+          "id": "c",
+          "text": "betaとgammaは緯度・経度である。"
+        },
+        {
+          "id": "d",
+          "text": "betaは端末座標のx軸周り、gammaはy軸周りの回転に関する角度（度）である。"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "rationales": {
+        "a": "加速度はDeviceMotionEvent等の別情報です。",
+        "b": "姿勢角と絶対方位を混同しています。",
+        "c": "地理座標ではなく姿勢角です。",
+        "d": "仕様の姿勢角の定義です。データが利用不能ならnullになり得ます。"
+      },
+      "testId": "LAB-30-motion"
+    },
+    {
+      "id": "MOCK-C-q40",
+      "kind": "single",
+      "stem": "メイン側から専用Workerの処理を即時終了させるAPIについて、正しい説明はどれですか。",
+      "scope": [
+        "2.8.1"
+      ],
+      "sourceIds": [
+        "official",
+        "html"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "worker.close()がメイン側のWorkerインスタンスの標準終了メソッドである。"
+        },
+        {
+          "id": "b",
+          "text": "worker.terminate()はWorkerからの全結果が返るまで必ず待つ。"
+        },
+        {
+          "id": "c",
+          "text": "worker.terminate()はWorkerの処理を終了させる。Worker内の後続処理が完了するとは限らない。"
+        },
+        {
+          "id": "d",
+          "text": "worker.postMessage('stop')は受信コードがなくても必ずWorkerを終了する。"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "DedicatedWorkerGlobalScopeのcloseとメイン側のterminateを混同しています。",
+        "b": "未完了の処理は打ち切られ得ます。",
+        "c": "terminateは強制的な終了で、クリーンアップ完了を保証する協調終了ではありません。",
+        "d": "メッセージの意味と終了処理はWorker側の実装次第です。"
+      },
+      "testId": "LAB-31-lifecycle"
+    },
+    {
+      "id": "MOCK-C-q41",
+      "kind": "single",
+      "stem": "旧ApplicationCache仕様で更新版が利用可能になった場合、swapCache()の役割はどれですか。現在の主要ブラウザでは廃止されたAPIを問います。",
+      "scope": [
+        "2.8.3"
+      ],
+      "sourceIds": [
+        "official",
+        "historic",
+        "removal"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "ページのHTMLを自動的に最新のDOMへ置換する。"
+        },
+        {
+          "id": "b",
+          "text": "関連付けられたキャッシュを新しい版へ切り替える。既に表示中の文書を自動で再読み込みするわけではない。"
+        },
+        {
+          "id": "c",
+          "text": "現在のService Workerをインストールする。"
+        },
+        {
+          "id": "d",
+          "text": "常にアプリケーションの全キャッシュを削除する。"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "キャッシュの切替だけで現在のDOMは自動更新されません。",
+        "b": "旧仕様では更新版への切替と文書再読込は別の操作でした。",
+        "c": "ApplicationCacheとService Workerは別の仕組みです。",
+        "d": "新しいキャッシュへの切替が目的です。"
+      },
+      "testId": "LAB-33-legacy"
+    },
+    {
+      "id": "MOCK-C-q42",
+      "kind": "single",
+      "stem": "タブが非表示になったときに不要な描画処理を止め、再表示で再開したい場合、状態を直接確認する組合せはどれですか。",
+      "scope": [
+        "2.8.4"
+      ],
+      "sourceIds": [
+        "official",
+        "html"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "navigator.onLineとonlineイベント"
+        },
+        {
+          "id": "b",
+          "text": "windowのresizeイベントとinnerWidth"
+        },
+        {
+          "id": "c",
+          "text": "documentのDOMContentLoadedとreadyState"
+        },
+        {
+          "id": "d",
+          "text": "documentのvisibilitychangeイベントとdocument.hidden"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "rationales": {
+        "a": "ネットワーク状態の判定であり、タブ表示状態ではありません。",
+        "b": "サイズ変更は文書の可視性変化と同じではありません。",
+        "c": "文書読み込み状態と可視状態は異なります。",
+        "d": "可視性の変化を受け取り、hiddenで現在の非表示状態を確認できます。"
+      },
+      "testId": "LAB-32-clock-visibility"
+    },
+    {
+      "id": "MOCK-C-q43",
+      "kind": "single",
+      "stem": "Navigation Timingの現行APIから、現在の文書へのナビゲーションの計測エントリを取得する方法はどれですか。",
+      "scope": [
+        "2.8.5"
+      ],
+      "sourceIds": [
+        "official",
+        "nav"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "document.getEntriesByType('navigation')"
+        },
+        {
+          "id": "b",
+          "text": "performance.getEntriesByType('navigation')"
+        },
+        {
+          "id": "c",
+          "text": "performance.now('navigation')"
+        },
+        {
+          "id": "d",
+          "text": "history.getEntriesByType('navigation')"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "rationales": {
+        "a": "エントリ取得APIの提供元はPerformanceです。",
+        "b": "PerformanceNavigationTimingエントリを取得する方法です。旧performance.timingは互換用の旧APIです。",
+        "c": "nowは現在の相対時刻を返し、エントリ種別を指定しません。",
+        "d": "History APIはナビゲーション性能計測を提供しません。"
+      },
+      "testId": "LAB-32-navigation-resource"
+    },
+    {
+      "id": "MOCK-C-q44",
+      "kind": "single",
+      "stem": "CORSで許可された非資格情報付きクロスオリジンXHR応答に、X-Report-Versionという独自応答ヘッダーがあります。スクリプトにこの値を公開する応答ヘッダーはどれですか。",
+      "scope": [
+        "2.9.1"
+      ],
+      "sourceIds": [
+        "official",
+        "fetch",
+        "xhr"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Access-Control-Allow-Methods: X-Report-Version"
+        },
+        {
+          "id": "b",
+          "text": "Access-Control-Request-Headers: X-Report-Version"
+        },
+        {
+          "id": "c",
+          "text": "Access-Control-Expose-Headers: X-Report-Version"
+        },
+        {
+          "id": "d",
+          "text": "Access-Control-Allow-Headers: X-Report-Version"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "rationales": {
+        "a": "許可するHTTPメソッドを指定するもので、応答ヘッダーの公開にはなりません。",
+        "b": "プリフライト要求でクライアントが送るヘッダーです。",
+        "c": "セーフリスト外の応答ヘッダーをスクリプトに公開するための指定です。",
+        "d": "プリフライト等で許可する要求ヘッダーを指定するものです。"
+      },
+      "testId": "LAB-34-expose"
+    },
+    {
+      "id": "MOCK-C-q45",
+      "kind": "multiple",
+      "stem": "HTTPS、Secure Contexts、位置情報権限を区別した説明として正しいものをすべて選んでください。",
+      "scope": [
+        "2.9.2"
+      ],
+      "sourceIds": [
+        "official",
+        "secure",
+        "mixed",
+        "geo"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "HTTPSにすればクロスオリジンの応答を無条件にJavaScriptから読める。"
+        },
+        {
+          "id": "b",
+          "text": "安全なコンテキストでも位置情報利用の許可が拒否されることがある。"
+        },
+        {
+          "id": "c",
+          "text": "HTTPSであればすべての権限要求が自動許可される。"
+        },
+        {
+          "id": "d",
+          "text": "HTTPSのページからの安全でないHTTP資源の読み込みには混在コンテンツの制約がある。"
+        }
+      ],
+      "correct": [
+        "b",
+        "d"
+      ],
+      "rationales": {
+        "a": "CORSの条件はTLSの有無とは別です。",
+        "b": "安全な実行環境であることと利用者・ポリシーの権限許可は別条件です。",
+        "c": "各APIの権限確認は別に行われます。",
+        "d": "資源の種類等に応じてアップグレードまたはブロックが行われます。"
+      }
+    }
+  ]
+}
