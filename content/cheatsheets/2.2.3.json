@@ -1,0 +1,1409 @@
+{
+  "id": "CHEAT-2.2.3",
+  "kind": "cheatsheet",
+  "title": "Window（ウィンドウ操作・通信・タイマー）",
+  "status": "verified",
+  "scope": [
+    "2.2.3"
+  ],
+  "prerequisites": [
+    "DAY-09",
+    "DAY-15",
+    "DAY-16"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "html-window",
+      "title": "WHATWG HTML — Window and navigation APIs",
+      "url": "https://html.spec.whatwg.org/multipage/nav-history-apis.html",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "cssom",
+      "title": "W3C — CSSOM View Module",
+      "url": "https://www.w3.org/TR/cssom-view-1/",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "html-timers",
+      "title": "WHATWG HTML — Timers and user prompts",
+      "url": "https://html.spec.whatwg.org/multipage/timers-and-user-prompts.html",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "html-message",
+      "title": "WHATWG HTML — Web messaging",
+      "url": "https://html.spec.whatwg.org/multipage/web-messaging.html",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "mdn-window",
+      "title": "MDN — Window",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "mdn-open",
+      "title": "MDN — Window.open()",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/open",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "mdn-close",
+      "title": "MDN — Window.close()",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/close",
+      "checked": "2026-12-19"
+    }
+  ],
+  "sections": [
+    {
+      "id": "CHEAT-2.2.3-s1",
+      "title": "Windowと文書・コンストラクター",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "通常のブラウザのページをclassic scriptで操作します。Windowは文書を表示する環境のインターフェースです。windowという参照から現在の文書、ナビゲーション、各種APIを利用できます。WindowProxyは文書が入れ替わってもウィンドウ参照を仲介します。",
+          "scopeDetailIds": [
+            "2.2.3-window"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html-window",
+            "mdn-window"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.3-h01",
+          "prompt": "現在の文書オブジェクトを取得するプロパティは window.［　］ です。",
+          "answer": "document",
+          "reason": "WindowからDocumentを参照し、DOM操作はDocumentやElementを使います。",
+          "scopeDetailIds": [
+            "2.2.3-window"
+          ],
+          "sourceIds": [
+            "html-window",
+            "mdn-window"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "REF-2.2.3"
+          ],
+          "labId": "LAB-15"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.3-h02",
+          "prompt": "window.window === window の結果は［　］です。",
+          "answer": "true",
+          "reason": "windowは同じウィンドウへの参照を返します。",
+          "scopeDetailIds": [
+            "2.2.3-window"
+          ],
+          "sourceIds": [
+            "html-window",
+            "mdn-window"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "REF-2.2.3"
+          ],
+          "labId": "LAB-15"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.3-h03",
+          "prompt": "通常のページで window === globalThis の結果は［　］です。",
+          "answer": "true",
+          "reason": "Window環境ではglobalThisはWindowProxyを参照します。WorkerにはWindowがありません。",
+          "scopeDetailIds": [
+            "2.2.3-window"
+          ],
+          "sourceIds": [
+            "html-window",
+            "mdn-window"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "REF-2.2.3"
+          ],
+          "labId": "LAB-15"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.3-h04",
+          "prompt": "new window.URL('https://example.com/a').pathname の結果は［　］です。",
+          "answer": "/a",
+          "reason": "Windowから利用できるコンストラクターは別の型のオブジェクトを生成できます。",
+          "scopeDetailIds": [
+            "2.2.3-window"
+          ],
+          "sourceIds": [
+            "html-window",
+            "mdn-window"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "REF-2.2.3"
+          ],
+          "labId": "LAB-15"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.3-h05",
+          "prompt": "window.onresize に関数を代入する操作は、Windowの［　］の設定です。",
+          "answer": "イベントハンドラ",
+          "reason": "プロパティによるイベントハンドラの設定であり、イベント発生時に関数が実行されます。",
+          "scopeDetailIds": [
+            "2.2.3-window"
+          ],
+          "sourceIds": [
+            "html-window",
+            "mdn-window"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "REF-2.2.3"
+          ],
+          "labId": "LAB-15"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.3-h06",
+          "prompt": "new Window() でウィンドウを直接作成しようとすると［　］が発生します。",
+          "answer": "TypeError",
+          "reason": "Window自体は直接構築できません。新規ウィンドウ・タブを要求するにはopen()を使用します。",
+          "scopeDetailIds": [
+            "2.2.3-window"
+          ],
+          "sourceIds": [
+            "html-window",
+            "mdn-window"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "REF-2.2.3"
+          ],
+          "labId": "LAB-15"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.2.3-s2",
+      "title": "画面・ウィンドウ・ビューポートの大きさと座標",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "画面上のウィンドウの位置、ウィンドウ全体の大きさ、文書の表示領域（ビューポート）の大きさ、文書内のスクロール位置は別々の量です。座標や大きさはCSSピクセルで扱い、物理画素数や固定の値を仮定しません。",
+          "scopeDetailIds": [
+            "2.2.3-geometry"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "cssom",
+            "mdn-window"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.3-h07",
+          "prompt": "ビューポート幅（表示されるスクロールバーを含む）を取得するプロパティは［　］です。",
+          "answer": "innerWidth",
+          "reason": "ブラウザの外枠まで含む幅ではありません。",
+          "scopeDetailIds": [
+            "2.2.3-geometry"
+          ],
+          "sourceIds": [
+            "cssom",
+            "mdn-window"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "REF-2.2.3"
+          ],
+          "labId": "LAB-15"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.3-h08",
+          "prompt": "ビューポートの高さを取得するプロパティは［　］です。",
+          "answer": "innerHeight",
+          "reason": "文書全体の高さとは別です。",
+          "scopeDetailIds": [
+            "2.2.3-geometry"
+          ],
+          "sourceIds": [
+            "cssom",
+            "mdn-window"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "REF-2.2.3"
+          ],
+          "labId": "LAB-15"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.3-h09",
+          "prompt": "ウィンドウ全体の幅を取得するプロパティは［　］です。",
+          "answer": "outerWidth",
+          "reason": "ウィンドウ全体の幅にはブラウザUIなども含まれます。",
+          "scopeDetailIds": [
+            "2.2.3-geometry"
+          ],
+          "sourceIds": [
+            "cssom",
+            "mdn-window"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "REF-2.2.3"
+          ],
+          "labId": "LAB-15"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.3-h10",
+          "prompt": "ウィンドウ全体の高さを取得するプロパティは［　］です。",
+          "answer": "outerHeight",
+          "reason": "ビューポートの高さとは区別します。",
+          "scopeDetailIds": [
+            "2.2.3-geometry"
+          ],
+          "sourceIds": [
+            "cssom",
+            "mdn-window"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "REF-2.2.3"
+          ],
+          "labId": "LAB-15"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.3-h11",
+          "prompt": "画面上のウィンドウ左端の座標を取得するプロパティは［　］です。",
+          "answer": "screenX",
+          "reason": "画面の公開された座標系で測る値で、文書の水平スクロール量ではありません。",
+          "scopeDetailIds": [
+            "2.2.3-geometry"
+          ],
+          "sourceIds": [
+            "cssom",
+            "mdn-window"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "REF-2.2.3"
+          ],
+          "labId": "LAB-15"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.3-h12",
+          "prompt": "画面上のウィンドウ上端の座標を取得するプロパティは［　］です。",
+          "answer": "screenY",
+          "reason": "screenTopはscreenYに対応する別名です。",
+          "scopeDetailIds": [
+            "2.2.3-geometry"
+          ],
+          "sourceIds": [
+            "cssom",
+            "mdn-window"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "REF-2.2.3"
+          ],
+          "labId": "LAB-15"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.3-h13",
+          "prompt": "文書の水平スクロール位置を取得するプロパティは［　］です。",
+          "answer": "scrollX",
+          "reason": "pageXOffsetは同じ値を返します。",
+          "scopeDetailIds": [
+            "2.2.3-geometry"
+          ],
+          "sourceIds": [
+            "cssom",
+            "mdn-window"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "REF-2.2.3"
+          ],
+          "labId": "LAB-15"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.3-h14",
+          "prompt": "文書の垂直スクロール位置を取得するプロパティは［　］です。",
+          "answer": "scrollY",
+          "reason": "pageYOffsetは同じ値を返します。",
+          "scopeDetailIds": [
+            "2.2.3-geometry"
+          ],
+          "sourceIds": [
+            "cssom",
+            "mdn-window"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "REF-2.2.3"
+          ],
+          "labId": "LAB-15"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.3-h15",
+          "prompt": "innerWidthが800、document.documentElement.clientWidthが785のとき、両者の差は［　］ CSSピクセルです。",
+          "answer": "15",
+          "reason": "通常の標準モードの文書ではスクロールバーなどによる幅の違いを確認できます。値は問題の仮定です。",
+          "scopeDetailIds": [
+            "2.2.3-geometry"
+          ],
+          "sourceIds": [
+            "cssom",
+            "mdn-window"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "REF-2.2.3"
+          ],
+          "labId": "LAB-15"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.2.3-s3",
+      "title": "通知・確認・入力の戻り値",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "単純ダイアログは通常、応答までスクリプトの処理を待たせます。ただしブラウザの設定やsandboxなどで表示が抑制される場合があります。以下ではダイアログが表示され、記載の操作をしたとします。",
+          "scopeDetailIds": [
+            "2.2.3-dialogs"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html-timers",
+            "mdn-window"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.3-h16",
+          "prompt": "通知を表示するメソッドは［　］です。",
+          "answer": "alert()",
+          "reason": "承認・取消の選択や入力文字列を取得するAPIではありません。",
+          "scopeDetailIds": [
+            "2.2.3-dialogs"
+          ],
+          "sourceIds": [
+            "html-timers",
+            "mdn-window"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "REF-2.2.3"
+          ],
+          "labId": "LAB-15"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.3-h17",
+          "prompt": "alert('確認') を閉じた後の戻り値は［　］です。",
+          "answer": "undefined",
+          "reason": "通知ダイアログの戻り値を使って承認・取消を区別することはできません。",
+          "scopeDetailIds": [
+            "2.2.3-dialogs"
+          ],
+          "sourceIds": [
+            "html-timers",
+            "mdn-window"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "REF-2.2.3"
+          ],
+          "labId": "LAB-15"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.3-h18",
+          "prompt": "OKとキャンセルの選択を求めるメソッドは［　］です。",
+          "answer": "confirm()",
+          "reason": "戻り値はbooleanです。",
+          "scopeDetailIds": [
+            "2.2.3-dialogs"
+          ],
+          "sourceIds": [
+            "html-timers",
+            "mdn-window"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "REF-2.2.3"
+          ],
+          "labId": "LAB-15"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.3-h19",
+          "prompt": "confirm('実行しますか') でOKを選んだときは［　］が返ります。",
+          "answer": "true",
+          "reason": "キャンセルの場合はfalseです。",
+          "scopeDetailIds": [
+            "2.2.3-dialogs"
+          ],
+          "sourceIds": [
+            "html-timers",
+            "mdn-window"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "REF-2.2.3"
+          ],
+          "labId": "LAB-15"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.3-h20",
+          "prompt": "confirm('実行しますか') でキャンセルを選んだときは［　］が返ります。",
+          "answer": "false",
+          "reason": "promptのキャンセル結果nullとは異なります。",
+          "scopeDetailIds": [
+            "2.2.3-dialogs"
+          ],
+          "sourceIds": [
+            "html-timers",
+            "mdn-window"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "REF-2.2.3"
+          ],
+          "labId": "LAB-15"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.3-h21",
+          "prompt": "文字列入力を求め、初期値も指定できるメソッドは［　］です。",
+          "answer": "prompt()",
+          "reason": "第2引数に初期表示文字列を指定できます。",
+          "scopeDetailIds": [
+            "2.2.3-dialogs"
+          ],
+          "sourceIds": [
+            "html-timers",
+            "mdn-window"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "REF-2.2.3"
+          ],
+          "labId": "LAB-15"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.3-h22",
+          "prompt": "prompt('数量','3') で3を承認した場合、typeof 戻り値 は［　］です。",
+          "answer": "string",
+          "reason": "数字を入力しても文字列です。数値計算は明示的に変換します。",
+          "scopeDetailIds": [
+            "2.2.3-dialogs"
+          ],
+          "sourceIds": [
+            "html-timers",
+            "mdn-window"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "REF-2.2.3"
+          ],
+          "labId": "LAB-15"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.3-h23",
+          "prompt": "promptで空欄のまま承認すると［　］が返ります。",
+          "answer": "空文字列",
+          "reason": "空欄の承認は正常な入力結果であり、キャンセルとは別です。",
+          "scopeDetailIds": [
+            "2.2.3-dialogs"
+          ],
+          "sourceIds": [
+            "html-timers",
+            "mdn-window"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "REF-2.2.3"
+          ],
+          "labId": "LAB-15"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.3-h24",
+          "prompt": "promptをキャンセルすると［　］が返ります。",
+          "answer": "null",
+          "reason": "Number(null)は0になるため、変換より先にnullを判定します。",
+          "scopeDetailIds": [
+            "2.2.3-dialogs"
+          ],
+          "sourceIds": [
+            "html-timers",
+            "mdn-window"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "REF-2.2.3"
+          ],
+          "labId": "LAB-15"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.2.3-s4",
+      "title": "新しい表示先の操作とスクロール",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "指定URLの表示先を開く操作、ウィンドウ自体を動かす操作、文書の見える位置を変える操作を区別します。実際のタブやウィンドウの挙動はユーザー操作・ブラウザの許可・表示形態に依存します。",
+          "scopeDetailIds": [
+            "2.2.3-navigation"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html-window",
+            "cssom",
+            "mdn-open",
+            "mdn-close"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.3-h25",
+          "prompt": "指定URLの表示先を開く、または既存の名前付き表示先を再利用するメソッドは［　］です。",
+          "answer": "open()",
+          "reason": "構文はwindow.open(url, target, features)です。",
+          "scopeDetailIds": [
+            "2.2.3-navigation"
+          ],
+          "sourceIds": [
+            "html-window",
+            "cssom",
+            "mdn-open",
+            "mdn-close"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "REF-2.2.3"
+          ],
+          "labId": "LAB-15"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.3-h26",
+          "prompt": "window.open('/help','_blank') の第2引数は新しい［　］を要求します。",
+          "answer": "表示先",
+          "reason": "タブかウィンドウかはブラウザに依存します。名前付きtargetでは既存の表示先を再利用できます。",
+          "scopeDetailIds": [
+            "2.2.3-navigation"
+          ],
+          "sourceIds": [
+            "html-window",
+            "cssom",
+            "mdn-open",
+            "mdn-close"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "REF-2.2.3"
+          ],
+          "labId": "LAB-15"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.3-h27",
+          "prompt": "open()でポップアップがブロックされた場合の戻り値は［　］です。",
+          "answer": "null",
+          "reason": "許可されれば通常WindowProxyが返ります。ただしnoopener指定などでもnullになるため、nullだけでブロックと断定できません。",
+          "scopeDetailIds": [
+            "2.2.3-navigation"
+          ],
+          "sourceIds": [
+            "html-window",
+            "cssom",
+            "mdn-open",
+            "mdn-close"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "REF-2.2.3"
+          ],
+          "labId": "LAB-15"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.3-h28",
+          "prompt": "外部ページから元のページへのopener参照を渡さないためのfeaturesの指定は［　］です。",
+          "answer": "noopener",
+          "reason": "noreferrerもnoopener相当の効果を持ちます。相手のWindow参照が不要な場合に利用します。",
+          "scopeDetailIds": [
+            "2.2.3-navigation"
+          ],
+          "sourceIds": [
+            "html-window",
+            "cssom",
+            "mdn-open",
+            "mdn-close"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "REF-2.2.3"
+          ],
+          "labId": "LAB-15"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.3-h29",
+          "prompt": "スクリプトで閉じられる表示先を閉じるメソッドは［　］です。",
+          "answer": "close()",
+          "reason": "任意のユーザーが開いたタブを自由に閉じられるわけではありません。",
+          "scopeDetailIds": [
+            "2.2.3-navigation"
+          ],
+          "sourceIds": [
+            "html-window",
+            "cssom",
+            "mdn-open",
+            "mdn-close"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "REF-2.2.3"
+          ],
+          "labId": "LAB-15"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.3-h30",
+          "prompt": "ウィンドウが閉じているか（または閉じ処理中か）を調べるbooleanプロパティは［　］です。",
+          "answer": "closed",
+          "reason": "openの結果がnullでないことを確認してから参照します。",
+          "scopeDetailIds": [
+            "2.2.3-navigation"
+          ],
+          "sourceIds": [
+            "html-window",
+            "cssom",
+            "mdn-open",
+            "mdn-close"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "REF-2.2.3"
+          ],
+          "labId": "LAB-15"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.3-h31",
+          "prompt": "文書を指定座標へスクロールするメソッドは［　］です。",
+          "answer": "scrollTo()",
+          "reason": "絶対位置を指定します。",
+          "scopeDetailIds": [
+            "2.2.3-navigation"
+          ],
+          "sourceIds": [
+            "html-window",
+            "cssom",
+            "mdn-open",
+            "mdn-close"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "REF-2.2.3"
+          ],
+          "labId": "LAB-15"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.3-h32",
+          "prompt": "現在位置から指定量だけスクロールするメソッドは［　］です。",
+          "answer": "scrollBy()",
+          "reason": "相対量を指定します。",
+          "scopeDetailIds": [
+            "2.2.3-navigation"
+          ],
+          "sourceIds": [
+            "html-window",
+            "cssom",
+            "mdn-open",
+            "mdn-close"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "REF-2.2.3"
+          ],
+          "labId": "LAB-15"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.3-h33",
+          "prompt": "十分にスクロール可能な文書で scrollTo(0,100); scrollBy(0,50); を即時スクロールとして実行するとscrollYは［　］です。",
+          "answer": "150",
+          "reason": "100に50を加えます。範囲の制限やsmoothスクロールがある場合にはこの即時結果を仮定できません。",
+          "scopeDetailIds": [
+            "2.2.3-navigation"
+          ],
+          "sourceIds": [
+            "html-window",
+            "cssom",
+            "mdn-open",
+            "mdn-close"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "REF-2.2.3"
+          ],
+          "labId": "LAB-15"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.3-h34",
+          "prompt": "画面上のウィンドウ位置を指定するメソッドは［　］です。",
+          "answer": "moveTo()",
+          "reason": "文書のスクロール位置は変更しません。ブラウザが操作を無視・制限することがあります。",
+          "scopeDetailIds": [
+            "2.2.3-navigation"
+          ],
+          "sourceIds": [
+            "html-window",
+            "cssom",
+            "mdn-open",
+            "mdn-close"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "REF-2.2.3"
+          ],
+          "labId": "LAB-15"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.3-h35",
+          "prompt": "ウィンドウの外側の寸法を指定するメソッドは［　］です。",
+          "answer": "resizeTo()",
+          "reason": "通常のタブを任意の大きさに変更できる保証はありません。",
+          "scopeDetailIds": [
+            "2.2.3-navigation"
+          ],
+          "sourceIds": [
+            "html-window",
+            "cssom",
+            "mdn-open",
+            "mdn-close"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "REF-2.2.3"
+          ],
+          "labId": "LAB-15"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.2.3-s5",
+      "title": "ウィンドウ間の通信と送受信条件",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "別ウィンドウの参照を持っていても、別オリジンのDOMへのアクセスは制限されます。メッセージは対象Windowへ非同期に配送します。送信先のオリジンを指定し、受信時には送信元とデータを検証します。",
+          "scopeDetailIds": [
+            "2.2.3-messaging"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html-message",
+            "html-window"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.3-h36",
+          "prompt": "対象ウィンドウにデータを送るメソッドは［　］です。",
+          "answer": "postMessage()",
+          "reason": "targetWindow.postMessage(data, targetOrigin)と呼び出します。HTTPリクエストではありません。",
+          "scopeDetailIds": [
+            "2.2.3-messaging"
+          ],
+          "sourceIds": [
+            "html-message",
+            "html-window"
+          ],
+          "relatedIds": [
+            "DAY-16",
+            "REF-2.2.3"
+          ],
+          "labId": "LAB-16"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.3-h37",
+          "prompt": "postMessage(data, 'https://example.com') の第2引数は［　］のオリジンです。",
+          "answer": "送信先",
+          "reason": "送り手のオリジンではありません。スキーム・ホスト・ポートを使い、パスはオリジンに含まれません。",
+          "scopeDetailIds": [
+            "2.2.3-messaging"
+          ],
+          "sourceIds": [
+            "html-message",
+            "html-window"
+          ],
+          "relatedIds": [
+            "DAY-16",
+            "REF-2.2.3"
+          ],
+          "labId": "LAB-16"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.3-h38",
+          "prompt": "送信先の実際のオリジンとtargetOriginが一致しない場合、メッセージは［　］されます。",
+          "answer": "破棄",
+          "reason": "通常は配送されず、戻り値から相手の受信を確認することもできません。",
+          "scopeDetailIds": [
+            "2.2.3-messaging"
+          ],
+          "sourceIds": [
+            "html-message",
+            "html-window"
+          ],
+          "relatedIds": [
+            "DAY-16",
+            "REF-2.2.3"
+          ],
+          "labId": "LAB-16"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.3-h39",
+          "prompt": "受信側でメッセージを扱うイベント名は［　］です。",
+          "answer": "message",
+          "reason": "window.addEventListener('message', handler)などで受信します。",
+          "scopeDetailIds": [
+            "2.2.3-messaging"
+          ],
+          "sourceIds": [
+            "html-message",
+            "html-window"
+          ],
+          "relatedIds": [
+            "DAY-16",
+            "REF-2.2.3"
+          ],
+          "labId": "LAB-16"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.3-h40",
+          "prompt": "正常に配送されたmessageイベントのオブジェクトの型は［　］です。",
+          "answer": "MessageEvent",
+          "reason": "data、origin、sourceなどを持ちます。",
+          "scopeDetailIds": [
+            "2.2.3-messaging"
+          ],
+          "sourceIds": [
+            "html-message",
+            "html-window"
+          ],
+          "relatedIds": [
+            "DAY-16",
+            "REF-2.2.3"
+          ],
+          "labId": "LAB-16"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.3-h41",
+          "prompt": "MessageEventで送信時の送信元オリジンを示すプロパティは［　］です。",
+          "answer": "origin",
+          "reason": "送信元の許可リストと照合します。",
+          "scopeDetailIds": [
+            "2.2.3-messaging"
+          ],
+          "sourceIds": [
+            "html-message",
+            "html-window"
+          ],
+          "relatedIds": [
+            "DAY-16",
+            "REF-2.2.3"
+          ],
+          "labId": "LAB-16"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.3-h42",
+          "prompt": "MessageEventで送信元ウィンドウへの参照を示すプロパティは［　］です。",
+          "answer": "source",
+          "reason": "期待するiframe.contentWindowなどとの一致を確認します。",
+          "scopeDetailIds": [
+            "2.2.3-messaging"
+          ],
+          "sourceIds": [
+            "html-message",
+            "html-window"
+          ],
+          "relatedIds": [
+            "DAY-16",
+            "REF-2.2.3"
+          ],
+          "labId": "LAB-16"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.3-h43",
+          "prompt": "MessageEventで受信内容を得るプロパティは［　］です。",
+          "answer": "data",
+          "reason": "originとsourceが一致してもデータの型・構造・値の検証が必要です。",
+          "scopeDetailIds": [
+            "2.2.3-messaging"
+          ],
+          "sourceIds": [
+            "html-message",
+            "html-window"
+          ],
+          "relatedIds": [
+            "DAY-16",
+            "REF-2.2.3"
+          ],
+          "labId": "LAB-16"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.3-h44",
+          "prompt": "同一オリジンの相手に対し const obj={n:1}; target.postMessage(obj,origin); obj.n=2; としたとき、通常の複製された受信値data.nは［　］です。",
+          "answer": "1",
+          "reason": "送信時に構造化複製され、元オブジェクトの後続変更は受信データに反映されません。",
+          "scopeDetailIds": [
+            "2.2.3-messaging"
+          ],
+          "sourceIds": [
+            "html-message",
+            "html-window"
+          ],
+          "relatedIds": [
+            "DAY-16",
+            "REF-2.2.3"
+          ],
+          "labId": "LAB-16"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.3-h45",
+          "prompt": "関数そのものをpostMessageで送ると、通常［　］というDOMExceptionが発生します。",
+          "answer": "DataCloneError",
+          "reason": "関数は構造化複製の対象外です。",
+          "scopeDetailIds": [
+            "2.2.3-messaging"
+          ],
+          "sourceIds": [
+            "html-message",
+            "html-window"
+          ],
+          "relatedIds": [
+            "DAY-16",
+            "REF-2.2.3"
+          ],
+          "labId": "LAB-16"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.3-h46",
+          "prompt": "送信直後の同期処理とmessageイベントの処理を比べると、受信処理は［　］です。",
+          "answer": "非同期",
+          "reason": "postMessageは応答を直接返す関数ではなく配送タスクを予約します。",
+          "scopeDetailIds": [
+            "2.2.3-messaging"
+          ],
+          "sourceIds": [
+            "html-message",
+            "html-window"
+          ],
+          "relatedIds": [
+            "DAY-16",
+            "REF-2.2.3"
+          ],
+          "labId": "LAB-16"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.3-h47",
+          "prompt": "targetOriginに '*' を指定すると、対象ウィンドウの［　］の制限を外します。",
+          "answer": "オリジン",
+          "reason": "全ウィンドウへの配信ではありません。不透明なオリジンなどで必要な場合を除いて正確な送信先を指定し、秘密情報をワイルドカードで送らないようにします。",
+          "scopeDetailIds": [
+            "2.2.3-messaging"
+          ],
+          "sourceIds": [
+            "html-message",
+            "html-window"
+          ],
+          "relatedIds": [
+            "DAY-16",
+            "REF-2.2.3"
+          ],
+          "labId": "LAB-16"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.2.3-s6",
+      "title": "タイマーの予約・実行順・解除",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "通常のブラウザの1つのWindowで実行します。タイマーの遅延はミリ秒単位の指定値であり、正確な実行時刻の保証ではありません。同期処理が終わってマイクロタスクが処理された後、タイマーのタスクが実行可能になります。",
+          "scopeDetailIds": [
+            "2.2.3-timers"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html-timers"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.3-h48",
+          "prompt": "一度だけ処理を予約するメソッドは［　］です。",
+          "answer": "setTimeout()",
+          "reason": "コールバックを指定して実行を予約します。",
+          "scopeDetailIds": [
+            "2.2.3-timers"
+          ],
+          "sourceIds": [
+            "html-timers"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "REF-2.2.3"
+          ],
+          "labId": "LAB-15"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.3-h49",
+          "prompt": "処理の反復を予約するメソッドは［　］です。",
+          "answer": "setInterval()",
+          "reason": "明示的に解除するか環境が破棄されるまで繰り返しを予約します。",
+          "scopeDetailIds": [
+            "2.2.3-timers"
+          ],
+          "sourceIds": [
+            "html-timers"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "REF-2.2.3"
+          ],
+          "labId": "LAB-15"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.3-h50",
+          "prompt": "ブラウザのタイマー予約メソッドの戻り値は解除に使う［　］です。",
+          "answer": "正の整数ID",
+          "reason": "同一グローバル内のアクティブなタイマーを識別します。Node.jsの戻り値の型とは区別します。",
+          "scopeDetailIds": [
+            "2.2.3-timers"
+          ],
+          "sourceIds": [
+            "html-timers"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "REF-2.2.3"
+          ],
+          "labId": "LAB-15"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.3-h51",
+          "prompt": "setTimeout(fn,1000) の1000の単位は［　］です。",
+          "answer": "ミリ秒",
+          "reason": "1秒相当の遅延を指定しますが、実際にぴったり1秒後の実行は保証されません。",
+          "scopeDetailIds": [
+            "2.2.3-timers"
+          ],
+          "sourceIds": [
+            "html-timers"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "REF-2.2.3"
+          ],
+          "labId": "LAB-15"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.3-h52",
+          "prompt": "setTimeoutで予約した処理の解除に通常用いるメソッドは［　］です。",
+          "answer": "clearTimeout()",
+          "reason": "予約IDを渡します。",
+          "scopeDetailIds": [
+            "2.2.3-timers"
+          ],
+          "sourceIds": [
+            "html-timers"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "REF-2.2.3"
+          ],
+          "labId": "LAB-15"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.3-h53",
+          "prompt": "setIntervalで予約した反復処理の解除に通常用いるメソッドは［　］です。",
+          "answer": "clearInterval()",
+          "reason": "同じグローバルでは両解除関数が共通ID集合に作用しますが、通常は対応する名前を使います。",
+          "scopeDetailIds": [
+            "2.2.3-timers"
+          ],
+          "sourceIds": [
+            "html-timers"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "REF-2.2.3"
+          ],
+          "labId": "LAB-15"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.3-h54",
+          "prompt": "console.log('A'); setTimeout(()=>console.log('C'),0); Promise.resolve().then(()=>console.log('M')); console.log('B'); の出力順は［　］です（カンマ区切り）。",
+          "answer": "A,B,M,C",
+          "reason": "同期A,B、マイクロタスクM、タイマータスクCの順です。",
+          "scopeDetailIds": [
+            "2.2.3-timers"
+          ],
+          "sourceIds": [
+            "html-timers"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "REF-2.2.3"
+          ],
+          "labId": "LAB-15"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.3-h55",
+          "prompt": "setTimeout(fn(), 100) という記述ではfn自体が［　］されます。",
+          "answer": "即時実行",
+          "reason": "関数を渡すsetTimeout(fn,100)と異なり、fn()の評価結果がタイマーの引数になります。",
+          "scopeDetailIds": [
+            "2.2.3-timers"
+          ],
+          "sourceIds": [
+            "html-timers"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "REF-2.2.3"
+          ],
+          "labId": "LAB-15"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.3-h56",
+          "prompt": "let n=0; const id=setInterval(()=>{ if(++n===3) clearInterval(id); },10); では、コールバックは正常に動作すれば［　］回で停止します。",
+          "answer": "3",
+          "reason": "3回目で自分の予約を解除します。実行中の処理を途中で中断するAPIではありません。",
+          "scopeDetailIds": [
+            "2.2.3-timers"
+          ],
+          "sourceIds": [
+            "html-timers"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "REF-2.2.3"
+          ],
+          "labId": "LAB-15"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.3-h57",
+          "prompt": "深くネストされたタイマーでは、仕様上の条件を満たすと4［　］以上に遅延が補正されます。",
+          "answer": "ミリ秒",
+          "reason": "ネストレベルが5を超え、指定値が4ミリ秒未満なら4ミリ秒になります。バックグラウンド等ではさらに遅れる場合があります。",
+          "scopeDetailIds": [
+            "2.2.3-timers"
+          ],
+          "sourceIds": [
+            "html-timers"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "REF-2.2.3"
+          ],
+          "labId": "LAB-15"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.2.3-s7",
+      "title": "Windowの状態変化をイベントで扱う",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "読み込み、ビューポートの寸法変化、スクロールなどをイベントとして扱います。発生時に対応するプロパティを読み直します。以下で登録解除の比較をするときは同一の関数参照を使います。",
+          "scopeDetailIds": [
+            "2.2.3-events"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html-window",
+            "mdn-window",
+            "cssom"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.3-h58",
+          "prompt": "通常のページの文書と依存リソースの読み込み完了をWindowで受け取るイベント名は［　］です。",
+          "answer": "load",
+          "reason": "DOM構築完了のDOMContentLoadedとは時点が異なります。遅延読み込みリソースなどは待たない場合があります。",
+          "scopeDetailIds": [
+            "2.2.3-events"
+          ],
+          "sourceIds": [
+            "html-window",
+            "mdn-window",
+            "cssom"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "REF-2.2.3"
+          ],
+          "labId": "LAB-15"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.3-h59",
+          "prompt": "ビューポートの大きさの変化を受け取るWindowのイベント名は［　］です。",
+          "answer": "resize",
+          "reason": "イベント時にinnerWidthなどの必要な値を読み直します。",
+          "scopeDetailIds": [
+            "2.2.3-events"
+          ],
+          "sourceIds": [
+            "html-window",
+            "mdn-window",
+            "cssom"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "REF-2.2.3"
+          ],
+          "labId": "LAB-15"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.3-h60",
+          "prompt": "文書の表示位置がスクロールによって変わる際のイベント名は［　］です。",
+          "answer": "scroll",
+          "reason": "scrollYなどで現在位置を読み取ります。",
+          "scopeDetailIds": [
+            "2.2.3-events"
+          ],
+          "sourceIds": [
+            "html-window",
+            "mdn-window",
+            "cssom"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "REF-2.2.3"
+          ],
+          "labId": "LAB-15"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.3-h61",
+          "prompt": "同じイベントに複数のリスナーを登録できるメソッドは［　］です。",
+          "answer": "addEventListener()",
+          "reason": "onresizeプロパティへの代入とは異なる登録方法です。",
+          "scopeDetailIds": [
+            "2.2.3-events"
+          ],
+          "sourceIds": [
+            "html-window",
+            "mdn-window",
+            "cssom"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "REF-2.2.3"
+          ],
+          "labId": "LAB-15"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.3-h62",
+          "prompt": "登録済みのリスナーを解除するメソッドは［　］です。",
+          "answer": "removeEventListener()",
+          "reason": "同じイベント名・関数参照・capture条件を用います。",
+          "scopeDetailIds": [
+            "2.2.3-events"
+          ],
+          "sourceIds": [
+            "html-window",
+            "mdn-window",
+            "cssom"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "REF-2.2.3"
+          ],
+          "labId": "LAB-15"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.2.3-h63",
+          "prompt": "let n=0; const f=()=>n++; window.addEventListener('resize',f); window.dispatchEvent(new Event('resize')); window.removeEventListener('resize',f); window.dispatchEvent(new Event('resize')); と連続して同期実行した直後のnは［　］です。",
+          "answer": "1",
+          "reason": "1回目だけリスナーが登録されています。合成イベントの発行は実際の画面サイズ変更を意味しません。",
+          "scopeDetailIds": [
+            "2.2.3-events"
+          ],
+          "sourceIds": [
+            "html-window",
+            "mdn-window",
+            "cssom"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "REF-2.2.3"
+          ],
+          "labId": "LAB-15"
+        }
+      ]
+    }
+  ]
+}
