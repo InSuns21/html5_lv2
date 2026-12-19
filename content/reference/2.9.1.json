@@ -1,0 +1,900 @@
+{
+  "id": "REF-2.9.1",
+  "kind": "reference",
+  "title": "クロスオリジン制約とCORS",
+  "status": "verified",
+  "scope": [
+    "2.9.1"
+  ],
+  "prerequisites": [
+    "DAY-34"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "url",
+      "title": "WHATWG URL Standard — Origin",
+      "url": "https://url.spec.whatwg.org/#origin",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "fetch",
+      "title": "WHATWG Fetch Standard — CORS protocol",
+      "url": "https://fetch.spec.whatwg.org/#http-cors-protocol",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "xhr",
+      "title": "WHATWG XMLHttpRequest Standard",
+      "url": "https://xhr.spec.whatwg.org/",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "mdn",
+      "title": "MDN — Cross-Origin Resource Sharing (CORS)",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "html",
+      "title": "WHATWG HTML — Origins",
+      "url": "https://html.spec.whatwg.org/multipage/browsers.html#origin",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "sop",
+      "title": "MDN — Same-origin policy",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Same-origin_policy",
+      "checked": "2026-12-19"
+    }
+  ],
+  "sections": [
+    {
+      "id": "REF-2.9.1-s1",
+      "title": "オリジンとブラウザのアクセス制約",
+      "items": [
+        {
+          "id": "REF-2.9.1-origin",
+          "kind": "concept",
+          "name": "オリジン（origin）",
+          "summary": "HTTP・HTTPSではスキーム、ホスト、実効ポートの組で文書やURLのオリジンを判定します。",
+          "aliases": [
+            "origin",
+            "scheme",
+            "host",
+            "port"
+          ],
+          "constraints": [
+            "パス、クエリ、フラグメントは比較対象ではありません。HTTPの標準ポートは80、HTTPSは443です。",
+            "data: URL等は不透明なオリジンを持つことがあります。その直列化文字列null同士が一致しても同一オリジンとは限りません。"
+          ],
+          "relatedIds": [
+            "DAY-34",
+            "LAB-34",
+            "CHEAT-2.9.1",
+            "REF-2.9.1-same-origin",
+            "REF-2.9.1-cross-origin",
+            "REF-2.9.1-url-origin"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "url",
+            "html"
+          ],
+          "scopeDetailIds": [
+            "2.9.1-origin"
+          ]
+        },
+        {
+          "id": "REF-2.9.1-same-origin",
+          "kind": "concept",
+          "name": "同一オリジン（same-origin）",
+          "summary": "HTTP・HTTPSの2つのURLでスキーム、ホスト、実効ポートがすべて一致する関係です。",
+          "aliases": [
+            "same-origin",
+            "同一"
+          ],
+          "constraints": [
+            "https://app.example.test/a と https://app.example.test:443/b は同一オリジンです。"
+          ],
+          "relatedIds": [
+            "DAY-34",
+            "LAB-34",
+            "CHEAT-2.9.1",
+            "REF-2.9.1-origin",
+            "REF-2.9.1-cross-origin"
+          ],
+          "sourceIds": [
+            "url",
+            "html"
+          ],
+          "scopeDetailIds": [
+            "2.9.1-origin"
+          ]
+        },
+        {
+          "id": "REF-2.9.1-cross-origin",
+          "kind": "concept",
+          "name": "クロスオリジン（cross-origin）",
+          "summary": "オリジンが異なる関係です。",
+          "aliases": [
+            "cross-origin",
+            "別オリジン"
+          ],
+          "constraints": [
+            "同じ親ドメインでもサブドメインやポートが異なれば別オリジンです。同一サイト（same-site）と同一オリジンは別概念です。"
+          ],
+          "relatedIds": [
+            "DAY-34",
+            "LAB-34",
+            "CHEAT-2.9.1",
+            "REF-2.9.1-origin",
+            "REF-2.9.1-sop"
+          ],
+          "sourceIds": [
+            "url",
+            "html",
+            "sop"
+          ],
+          "scopeDetailIds": [
+            "2.9.1-origin"
+          ]
+        },
+        {
+          "id": "REF-2.9.1-url-origin",
+          "kind": "property",
+          "name": "URL.origin",
+          "summary": "URLのオリジンを直列化した文字列で取得します。",
+          "aliases": [
+            "URL origin",
+            "オリジン取得"
+          ],
+          "constraints": [
+            "HTTP・HTTPSのURLでは末尾スラッシュ、パス、クエリ、フラグメントを含みません。",
+            "不透明オリジンを直列化したnullは文字列であり、JavaScriptのnullとは異なります。"
+          ],
+          "relatedIds": [
+            "DAY-34",
+            "LAB-34",
+            "CHEAT-2.9.1",
+            "REF-2.9.1-origin"
+          ],
+          "sourceIds": [
+            "url"
+          ],
+          "scopeDetailIds": [
+            "2.9.1-origin"
+          ],
+          "syntax": "url.origin",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "USVString",
+            "description": "直列化されたオリジン。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const a = new URL('https://app.example.test/a');\nconsole.log(a.origin); // https://app.example.test\nconsole.log(new URL('https://app.example.test:443/b').origin === a.origin); // true\nconsole.log(new URL('https://app.example.test:444/b').origin === a.origin); // false\nconsole.log(new URL('data:text/plain,a').origin); // 'null'",
+            "context": "通信を行わないブラウザのclassic scriptです。",
+            "labId": "LAB-34"
+          }
+        },
+        {
+          "id": "REF-2.9.1-sop",
+          "kind": "rule",
+          "name": "同一オリジンポリシー",
+          "summary": "異なるオリジンからのDOMアクセスや応答読み取りを制約するブラウザのセキュリティ機構です。",
+          "aliases": [
+            "Same-origin policy",
+            "SOP"
+          ],
+          "constraints": [
+            "別オリジンへの画像埋込みやフォーム送信などは可能な場合があり、通信自体を一律に禁止する規則ではありません。",
+            "CORSを許可しても別オリジンiframeのDOMアクセス権は得られません。"
+          ],
+          "relatedIds": [
+            "DAY-34",
+            "LAB-34",
+            "CHEAT-2.9.1",
+            "REF-2.9.1-cors",
+            "REF-2.9.1-auth-boundary"
+          ],
+          "sourceIds": [
+            "html",
+            "sop",
+            "fetch"
+          ],
+          "scopeDetailIds": [
+            "2.9.1-origin",
+            "2.9.1-request"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REF-2.9.1-s2",
+      "title": "CORS要求とプリフライト",
+      "items": [
+        {
+          "id": "REF-2.9.1-cors",
+          "kind": "concept",
+          "name": "CORS（Cross-Origin Resource Sharing）",
+          "summary": "サーバーがHTTP応答の別オリジンへの共有を許可し、ブラウザが検査する仕組みです。",
+          "aliases": [
+            "CORS",
+            "クロスオリジンリソース共有"
+          ],
+          "constraints": [
+            "サーバーが処理を実行しHTTP 200を返しても、共有条件を満たさない応答はJavaScriptに公開されません。",
+            "非ブラウザHTTPクライアントには同じ強制機構があるとは限りません。API認証・認可の代替ではありません。"
+          ],
+          "relatedIds": [
+            "DAY-34",
+            "LAB-34",
+            "CHEAT-2.9.1",
+            "REF-2.9.1-origin-header",
+            "REF-2.9.1-preflight",
+            "REF-2.9.1-allow-origin",
+            "REF-2.9.1-sop"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "fetch",
+            "mdn"
+          ],
+          "scopeDetailIds": [
+            "2.9.1-request",
+            "2.9.1-allow"
+          ]
+        },
+        {
+          "id": "REF-2.9.1-origin-header",
+          "kind": "header",
+          "name": "Origin",
+          "summary": "要求元のオリジンを伝えるHTTP要求ヘッダーです。",
+          "aliases": [
+            "Originヘッダー",
+            "リクエストヘッダー"
+          ],
+          "constraints": [
+            "ブラウザが設定する禁止要求ヘッダー名であり、Web JavaScriptから任意に書き換えられません。",
+            "CORS以外の要求にも付く場合があります。値nullは不透明オリジン等を表すため、無条件に信頼しません。"
+          ],
+          "relatedIds": [
+            "DAY-34",
+            "LAB-34",
+            "CHEAT-2.9.1",
+            "REF-2.9.1-allow-origin",
+            "REF-2.9.1-preflight"
+          ],
+          "sourceIds": [
+            "fetch",
+            "mdn"
+          ],
+          "scopeDetailIds": [
+            "2.9.1-request"
+          ],
+          "syntax": "Origin: https://app.example.test",
+          "syntaxLanguage": "http"
+        },
+        {
+          "id": "REF-2.9.1-preflight",
+          "kind": "rule",
+          "name": "CORSプリフライト（preflight）",
+          "summary": "本要求の前にOPTIONSで要求の許可条件を確認します。",
+          "aliases": [
+            "preflight",
+            "OPTIONS",
+            "事前確認"
+          ],
+          "constraints": [
+            "事前確認は成功ステータス（2xx）と必要なCORSヘッダーを検査します。失敗時に後続の本要求は送信されません。",
+            "許可結果はキャッシュされる場合があります。事前確認自体は別オリジンへの認証情報を含めません。"
+          ],
+          "relatedIds": [
+            "DAY-34",
+            "LAB-34",
+            "CHEAT-2.9.1",
+            "REF-2.9.1-request-method",
+            "REF-2.9.1-request-headers",
+            "REF-2.9.1-allow-methods",
+            "REF-2.9.1-allow-headers",
+            "REF-2.9.1-max-age",
+            "REF-2.9.1-safelisted"
+          ],
+          "sourceIds": [
+            "fetch",
+            "mdn"
+          ],
+          "scopeDetailIds": [
+            "2.9.1-request",
+            "2.9.1-allow"
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "(async () => {\n  const peer = document.querySelector('meta[name=\"peer\"]').content;\n  const r = await fetch(peer + '/api/preflight', { headers: { 'X-Trace': 'demo' } });\n  console.log(r.status); // 200\n})();",
+            "context": "LAB-34専用の2オリジン実験で、A側のページのclassic scriptとして実行します。peerはB側のURLです。外部サイトを使用しません。 開発者ツールでOPTIONS、GETの順序を確認します。",
+            "labId": "LAB-34"
+          }
+        },
+        {
+          "id": "REF-2.9.1-request-method",
+          "kind": "header",
+          "name": "Access-Control-Request-Method",
+          "summary": "プリフライト要求で後続の本要求のメソッドを知らせます。",
+          "aliases": [
+            "Request-Method",
+            "要求メソッド"
+          ],
+          "constraints": [
+            "ブラウザがOPTIONSに付与します。サーバーの応答ヘッダーAccess-Control-Allow-Methodsと方向が異なります。"
+          ],
+          "relatedIds": [
+            "DAY-34",
+            "LAB-34",
+            "CHEAT-2.9.1",
+            "REF-2.9.1-preflight",
+            "REF-2.9.1-allow-methods"
+          ],
+          "sourceIds": [
+            "fetch",
+            "mdn"
+          ],
+          "scopeDetailIds": [
+            "2.9.1-request"
+          ],
+          "syntax": "Access-Control-Request-Method: GET",
+          "syntaxLanguage": "http"
+        },
+        {
+          "id": "REF-2.9.1-request-headers",
+          "kind": "header",
+          "name": "Access-Control-Request-Headers",
+          "summary": "プリフライト要求で後続要求の非セーフリストヘッダー名を知らせます。",
+          "aliases": [
+            "Request-Headers",
+            "要求ヘッダー名"
+          ],
+          "constraints": [
+            "ヘッダーの値そのものではなく、名前のリストです。必要な場合のみブラウザが付与します。"
+          ],
+          "relatedIds": [
+            "DAY-34",
+            "LAB-34",
+            "CHEAT-2.9.1",
+            "REF-2.9.1-preflight",
+            "REF-2.9.1-allow-headers"
+          ],
+          "sourceIds": [
+            "fetch",
+            "mdn"
+          ],
+          "scopeDetailIds": [
+            "2.9.1-request"
+          ],
+          "syntax": "Access-Control-Request-Headers: x-trace",
+          "syntaxLanguage": "http"
+        },
+        {
+          "id": "REF-2.9.1-safelisted",
+          "kind": "rule",
+          "name": "CORSセーフリストとプリフライト条件",
+          "summary": "GET・HEAD・POST、要求ヘッダー名と値などの条件により、通常のプリフライトが省略される場合があります。",
+          "aliases": [
+            "CORS-safelisted method",
+            "CORS-safelisted request-header",
+            "simple request"
+          ],
+          "constraints": [
+            "許容されるContent-TypeのMIME型はapplication/x-www-form-urlencoded、multipart/form-data、text/plainです。値の長さやバイトにも条件があります。",
+            "Accept、Accept-Language、Content-Language、条件付きRange等にもセーフリスト規則があります。PUT、JSONのContent-Type、独自要求ヘッダーは通常事前確認が必要です。",
+            "事前確認キャッシュやXHRのuploadリスナー等の別条件もあります。事前確認の有無と本応答のCORS検査を混同しません。"
+          ],
+          "relatedIds": [
+            "DAY-34",
+            "LAB-34",
+            "CHEAT-2.9.1",
+            "REF-2.9.1-preflight"
+          ],
+          "sourceIds": [
+            "fetch",
+            "xhr",
+            "mdn"
+          ],
+          "scopeDetailIds": [
+            "2.9.1-request"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REF-2.9.1-s3",
+      "title": "サーバー応答の許可ヘッダー",
+      "items": [
+        {
+          "id": "REF-2.9.1-allow-origin",
+          "kind": "header",
+          "name": "Access-Control-Allow-Origin",
+          "summary": "応答の共有を許可する要求元オリジンを指定します。",
+          "aliases": [
+            "Allow-Origin",
+            "ACAO"
+          ],
+          "constraints": [
+            "要求のOriginと一致する単一の直列化オリジン、またはcredentials modeがincludeでない場合の*が使えます。",
+            "末尾スラッシュ付きURLやカンマ区切りの複数オリジンは無効です。nullを無条件に許可しないようにします。",
+            "本応答にも必要です。credentials: includeの場合は*を使えません。"
+          ],
+          "relatedIds": [
+            "DAY-34",
+            "LAB-34",
+            "CHEAT-2.9.1",
+            "REF-2.9.1-origin-header",
+            "REF-2.9.1-allow-credentials",
+            "REF-2.9.1-vary"
+          ],
+          "sourceIds": [
+            "fetch",
+            "mdn"
+          ],
+          "scopeDetailIds": [
+            "2.9.1-allow"
+          ],
+          "syntax": "Access-Control-Allow-Origin: https://app.example.test",
+          "syntaxLanguage": "http"
+        },
+        {
+          "id": "REF-2.9.1-allow-methods",
+          "kind": "header",
+          "name": "Access-Control-Allow-Methods",
+          "summary": "事前確認に対し、CORSで許可する本要求メソッドを示します。",
+          "aliases": [
+            "Allow-Methods",
+            "許可メソッド"
+          ],
+          "constraints": [
+            "通常のHTTP Allowヘッダーとは異なります。credentials modeがincludeでない場合に*をワイルドカードとして使用できます。"
+          ],
+          "relatedIds": [
+            "DAY-34",
+            "LAB-34",
+            "CHEAT-2.9.1",
+            "REF-2.9.1-request-method",
+            "REF-2.9.1-preflight"
+          ],
+          "sourceIds": [
+            "fetch",
+            "mdn"
+          ],
+          "scopeDetailIds": [
+            "2.9.1-allow"
+          ],
+          "syntax": "Access-Control-Allow-Methods: GET, PUT",
+          "syntaxLanguage": "http"
+        },
+        {
+          "id": "REF-2.9.1-allow-headers",
+          "kind": "header",
+          "name": "Access-Control-Allow-Headers",
+          "summary": "事前確認に対し、CORSで許可する要求ヘッダー名を示します。",
+          "aliases": [
+            "Allow-Headers",
+            "許可要求ヘッダー"
+          ],
+          "constraints": [
+            "応答ヘッダーを読み取る許可ではありません。ヘッダー名は大文字小文字を区別しません。",
+            "credentials modeがincludeでない場合に*を使えますが、Authorizationは明示的な指定が必要です。"
+          ],
+          "relatedIds": [
+            "DAY-34",
+            "LAB-34",
+            "CHEAT-2.9.1",
+            "REF-2.9.1-request-headers",
+            "REF-2.9.1-expose-headers"
+          ],
+          "sourceIds": [
+            "fetch",
+            "mdn"
+          ],
+          "scopeDetailIds": [
+            "2.9.1-allow"
+          ],
+          "syntax": "Access-Control-Allow-Headers: Content-Type, X-Trace",
+          "syntaxLanguage": "http"
+        },
+        {
+          "id": "REF-2.9.1-max-age",
+          "kind": "header",
+          "name": "Access-Control-Max-Age",
+          "summary": "プリフライトのメソッド・要求ヘッダー許可情報のキャッシュ期間を秒で指定します。",
+          "aliases": [
+            "Max-Age",
+            "事前確認キャッシュ"
+          ],
+          "constraints": [
+            "Fetch仕様の既定は5秒です。ユーザーエージェントが保持時間を制限する場合があります。"
+          ],
+          "relatedIds": [
+            "DAY-34",
+            "LAB-34",
+            "CHEAT-2.9.1",
+            "REF-2.9.1-preflight"
+          ],
+          "sourceIds": [
+            "fetch",
+            "mdn"
+          ],
+          "scopeDetailIds": [
+            "2.9.1-allow"
+          ],
+          "syntax": "Access-Control-Max-Age: 600",
+          "syntaxLanguage": "http"
+        },
+        {
+          "id": "REF-2.9.1-vary",
+          "kind": "header",
+          "name": "Vary: Origin",
+          "summary": "キャッシュがOriginごとに異なる応答を区別できるようにします。",
+          "aliases": [
+            "Vary",
+            "キャッシュ"
+          ],
+          "constraints": [
+            "許可リストに従って応答のAllow-Originを動的に設定する場合に重要です。任意のOriginを反射して許可する設定にしないようにします。"
+          ],
+          "relatedIds": [
+            "DAY-34",
+            "LAB-34",
+            "CHEAT-2.9.1",
+            "REF-2.9.1-allow-origin"
+          ],
+          "sourceIds": [
+            "fetch",
+            "mdn"
+          ],
+          "scopeDetailIds": [
+            "2.9.1-allow"
+          ],
+          "syntax": "Vary: Origin",
+          "syntaxLanguage": "http"
+        },
+        {
+          "id": "REF-2.9.1-cors-error",
+          "kind": "rule",
+          "name": "CORS検査の失敗とHTTPエラー",
+          "summary": "CORS検査の失敗はブラウザのJavaScript APIからネットワークエラー相当として扱われます。",
+          "aliases": [
+            "TypeError",
+            "XHR error",
+            "status 0"
+          ],
+          "constraints": [
+            "fetchはPromiseを拒否します。XHRはerrorイベントやstatus=0となる場合があります。",
+            "CORS検査を通過したHTTP 404等の応答はfetchで取得可能です。HTTPエラーとCORSエラーは別です。",
+            "事前確認で拒否されたときは本要求を送信しませんが、本応答の検査で拒否される場合はサーバー側の処理が実行されていることがあります。"
+          ],
+          "relatedIds": [
+            "DAY-34",
+            "LAB-34",
+            "CHEAT-2.9.1",
+            "REF-2.9.1-preflight",
+            "REF-2.9.1-allow-origin",
+            "REF-2.9.1-opaque"
+          ],
+          "sourceIds": [
+            "fetch",
+            "xhr",
+            "mdn"
+          ],
+          "scopeDetailIds": [
+            "2.9.1-request",
+            "2.9.1-allow"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REF-2.9.1-s4",
+      "title": "応答ヘッダーの公開と認証情報",
+      "items": [
+        {
+          "id": "REF-2.9.1-expose-headers",
+          "kind": "header",
+          "name": "Access-Control-Expose-Headers",
+          "summary": "JavaScriptに公開する追加の応答ヘッダー名を示します。",
+          "aliases": [
+            "Expose-Headers",
+            "公開応答ヘッダー"
+          ],
+          "constraints": [
+            "Access-Control-Allow-Headersとは方向・役割が異なります。",
+            "credentials modeがincludeでない場合に*をワイルドカードとして利用できます。Set-Cookie等の禁止応答ヘッダーは公開されません。"
+          ],
+          "relatedIds": [
+            "DAY-34",
+            "LAB-34",
+            "CHEAT-2.9.1",
+            "REF-2.9.1-allow-headers",
+            "REF-2.9.1-safelisted-response",
+            "REF-2.9.1-headers-get"
+          ],
+          "sourceIds": [
+            "fetch",
+            "mdn"
+          ],
+          "scopeDetailIds": [
+            "2.9.1-expose"
+          ],
+          "syntax": "Access-Control-Expose-Headers: X-Quota",
+          "syntaxLanguage": "http"
+        },
+        {
+          "id": "REF-2.9.1-safelisted-response",
+          "kind": "rule",
+          "name": "CORSセーフリスト応答ヘッダー",
+          "summary": "CORSが成立した応答から既定で読める応答ヘッダー名です。",
+          "aliases": [
+            "CORS-safelisted response-header",
+            "Content-Type",
+            "Set-Cookie"
+          ],
+          "constraints": [
+            "Cache-Control、Content-Language、Content-Length、Content-Type、Expires、Last-Modified、Pragmaが対象です。応答に存在する場合に読めます。",
+            "独自ヘッダーにはExpose-Headersが必要です。Set-CookieはJavaScriptの応答ヘッダーAPIから読めません。"
+          ],
+          "relatedIds": [
+            "DAY-34",
+            "LAB-34",
+            "CHEAT-2.9.1",
+            "REF-2.9.1-expose-headers",
+            "REF-2.9.1-headers-get"
+          ],
+          "sourceIds": [
+            "fetch",
+            "mdn"
+          ],
+          "scopeDetailIds": [
+            "2.9.1-expose"
+          ]
+        },
+        {
+          "id": "REF-2.9.1-headers-get",
+          "kind": "method",
+          "name": "Headers.get()",
+          "summary": "指定した公開済みのヘッダー名の値を取得します。",
+          "aliases": [
+            "headers.get",
+            "応答ヘッダー取得"
+          ],
+          "constraints": [
+            "ヘッダー名の大文字小文字は区別しません。CORSにより非公開の応答ヘッダーは取得できません。"
+          ],
+          "relatedIds": [
+            "DAY-34",
+            "LAB-34",
+            "CHEAT-2.9.1",
+            "REF-2.9.1-expose-headers"
+          ],
+          "sourceIds": [
+            "fetch"
+          ],
+          "scopeDetailIds": [
+            "2.9.1-expose"
+          ],
+          "syntax": "headers.get(name)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "name",
+              "type": "ByteString",
+              "required": true,
+              "description": "取得したいヘッダー名。"
+            }
+          ],
+          "returns": {
+            "type": "ByteString | null",
+            "description": "ヘッダー値、または存在しない場合はnull。"
+          },
+          "exceptions": [
+            {
+              "name": "TypeError",
+              "condition": "ヘッダー名が無効な場合。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const h = new Headers({ 'X-Quota': '7' });\nconsole.log(h.get('x-quota')); // '7'\nconsole.log(h.get('X-Missing')); // null",
+            "context": "通信を行わないHeadersオブジェクトの例です。実際のCORS公開制約はLAB-34で確認します。",
+            "labId": "LAB-34"
+          }
+        },
+        {
+          "id": "REF-2.9.1-credentials",
+          "kind": "property",
+          "name": "Request.credentials",
+          "summary": "Fetch要求の認証情報モードを表します。",
+          "aliases": [
+            "credentials",
+            "omit",
+            "same-origin",
+            "include"
+          ],
+          "constraints": [
+            "既定はsame-originです。omitは認証情報なし、includeは別オリジンも対象にします。",
+            "Cookieの実送信はCookieの属性やブラウザ方針に依存します。includeは実際のCookieの有無に関係なくCORS許可条件を変えます。"
+          ],
+          "relatedIds": [
+            "DAY-34",
+            "LAB-34",
+            "CHEAT-2.9.1",
+            "REF-2.9.1-xhr-credentials",
+            "REF-2.9.1-allow-credentials"
+          ],
+          "sourceIds": [
+            "fetch"
+          ],
+          "scopeDetailIds": [
+            "2.9.1-expose"
+          ],
+          "syntax": "new Request(url, { credentials: 'include' }).credentials",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "RequestCredentials",
+            "description": "omit / same-origin / include",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "console.log(new Request('https://example.test/').credentials); // same-origin\nconsole.log(new Request('https://example.test/', { credentials: 'include' }).credentials); // include",
+            "context": "通信を行わないブラウザのclassic scriptです。",
+            "labId": "LAB-34"
+          }
+        },
+        {
+          "id": "REF-2.9.1-xhr-credentials",
+          "kind": "property",
+          "name": "XMLHttpRequest.withCredentials",
+          "summary": "別オリジン要求で認証情報を使用するか設定します。",
+          "aliases": [
+            "withCredentials",
+            "XHR"
+          ],
+          "constraints": [
+            "既定はfalseです。同一オリジン要求にはこの設定は影響しません。",
+            "送信前の適切な状態で設定します。"
+          ],
+          "relatedIds": [
+            "DAY-34",
+            "LAB-34",
+            "CHEAT-2.9.1",
+            "REF-2.9.1-credentials",
+            "REF-2.9.1-allow-credentials"
+          ],
+          "sourceIds": [
+            "xhr",
+            "fetch"
+          ],
+          "scopeDetailIds": [
+            "2.9.1-expose"
+          ],
+          "syntax": "xhr.withCredentials = true",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "boolean",
+            "description": "別オリジンへの認証情報を許可するフラグ。",
+            "readOnly": false
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const xhr = new XMLHttpRequest();\nxhr.open('GET', 'https://example.test/');\nxhr.withCredentials = true;\nconsole.log(xhr.withCredentials); // true（sendは呼びません）",
+            "context": "通信を行わないブラウザのclassic scriptです。",
+            "labId": "LAB-34"
+          },
+          "exceptions": [
+            {
+              "name": "InvalidStateError",
+              "condition": "UNSENTまたはOPENED以外の状態、または送信フラグが設定されている場合。"
+            }
+          ]
+        },
+        {
+          "id": "REF-2.9.1-allow-credentials",
+          "kind": "header",
+          "name": "Access-Control-Allow-Credentials",
+          "summary": "credentials modeがincludeのCORS要求で応答共有を許可します。",
+          "aliases": [
+            "Allow-Credentials",
+            "認証情報付きCORS"
+          ],
+          "constraints": [
+            "値は大文字小文字を区別したtrueです。要求元と一致する明示的なAllow-Originが必要で、*は無効です。",
+            "事前確認そのものは認証情報を付けませんが、本要求がincludeなら事前確認応答でも許可が必要です。"
+          ],
+          "relatedIds": [
+            "DAY-34",
+            "LAB-34",
+            "CHEAT-2.9.1",
+            "REF-2.9.1-credentials",
+            "REF-2.9.1-allow-origin"
+          ],
+          "sourceIds": [
+            "fetch",
+            "mdn"
+          ],
+          "scopeDetailIds": [
+            "2.9.1-expose"
+          ],
+          "syntax": "Access-Control-Allow-Credentials: true",
+          "syntaxLanguage": "http"
+        },
+        {
+          "id": "REF-2.9.1-opaque",
+          "kind": "rule",
+          "name": "no-corsとopaqueレスポンス",
+          "summary": "別オリジンのno-cors要求で不透明な応答が得られた場合、本文・ヘッダー・実際のステータスは公開されません。",
+          "aliases": [
+            "no-cors",
+            "opaque",
+            "Response.type",
+            "Response.status"
+          ],
+          "constraints": [
+            "opaqueのtypeはopaque、statusは0です。要求メソッドやヘッダーに制約があり、CORSエラーの一般的な回避方法ではありません。"
+          ],
+          "relatedIds": [
+            "DAY-34",
+            "LAB-34",
+            "CHEAT-2.9.1",
+            "REF-2.9.1-cors-error",
+            "REF-2.9.1-sop"
+          ],
+          "sourceIds": [
+            "fetch",
+            "mdn"
+          ],
+          "scopeDetailIds": [
+            "2.9.1-expose",
+            "2.9.1-allow"
+          ]
+        },
+        {
+          "id": "REF-2.9.1-auth-boundary",
+          "kind": "rule",
+          "name": "CORSとAPI認証・認可の境界",
+          "summary": "CORSはブラウザの応答共有規則であり、API操作の認可やCSRF対策とは別です。",
+          "aliases": [
+            "CSRF",
+            "認証",
+            "認可"
+          ],
+          "constraints": [
+            "許可リストで信頼するオリジンを選び、サーバー側の認証・認可を独立に適用します。Origin単独を認証情報として信用しません。"
+          ],
+          "relatedIds": [
+            "DAY-34",
+            "LAB-34",
+            "CHEAT-2.9.1",
+            "REF-2.9.1-cors",
+            "REF-2.9.1-allow-origin"
+          ],
+          "sourceIds": [
+            "fetch",
+            "sop",
+            "mdn"
+          ],
+          "scopeDetailIds": [
+            "2.9.1-allow",
+            "2.9.1-expose"
+          ]
+        }
+      ]
+    }
+  ],
+  "referenceVersion": 2,
+  "summary": "オリジンの判定、CORSの要求・事前確認・許可応答、応答ヘッダー公開、認証情報を個別の用語・HTTPヘッダー・API契約から参照できます。"
+}
