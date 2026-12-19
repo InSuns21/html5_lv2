@@ -1,0 +1,581 @@
+{
+  "id": "CHEAT-2.3.3",
+  "kind": "cheatsheet",
+  "title": "フレーム制御（requestAnimationFrame）",
+  "status": "verified",
+  "scope": [
+    "2.3.3"
+  ],
+  "prerequisites": [
+    "DAY-21",
+    "REF-2.3.3"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "frames",
+      "title": "WHATWG HTML — Animation frames",
+      "url": "https://html.spec.whatwg.org/multipage/imagebitmap-and-animations.html#animation-frames",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "timers",
+      "title": "WHATWG HTML — Timers",
+      "url": "https://html.spec.whatwg.org/multipage/timers-and-user-prompts.html#timers",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "mdn",
+      "title": "MDN — Window.requestAnimationFrame()",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame",
+      "checked": "2026-12-19"
+    }
+  ],
+  "sections": [
+    {
+      "id": "CHEAT-2.3.3-s1",
+      "title": "描画更新とタイマー",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "画面更新の頻度（refresh rate）とJavaScriptの実行頻度は同じとは限りません。描画の計算を短く保ち、更新の機会に合わせます。",
+          "scopeDetailIds": [
+            "2.3.3-frame"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "frames",
+            "mdn"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.3-h01",
+          "prompt": "画面が1秒間に更新できる回数を表す単位は ［　］",
+          "answer": "Hz",
+          "reason": "60Hzは1秒あたり60回の更新を表します。",
+          "scopeDetailIds": [
+            "2.3.3-frame"
+          ],
+          "sourceIds": [
+            "mdn"
+          ],
+          "relatedIds": [
+            "DAY-21",
+            "REF-2.3.3"
+          ],
+          "labId": "LAB-21"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.3-h02",
+          "prompt": "60Hzの理論上の更新間隔は約何msですか。 ［　］",
+          "answer": "16.7",
+          "reason": "1000ms÷60です。実際のコールバック間隔の保証ではありません。",
+          "scopeDetailIds": [
+            "2.3.3-frame"
+          ],
+          "sourceIds": [
+            "mdn"
+          ],
+          "relatedIds": [
+            "DAY-21",
+            "REF-2.3.3"
+          ],
+          "labId": "LAB-21"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.3-h03",
+          "prompt": "120Hzの理論上の更新間隔は約何msですか。 ［　］",
+          "answer": "8.3",
+          "reason": "1000ms÷120です。",
+          "scopeDetailIds": [
+            "2.3.3-frame"
+          ],
+          "sourceIds": [
+            "mdn"
+          ],
+          "relatedIds": [
+            "DAY-21",
+            "REF-2.3.3"
+          ],
+          "labId": "LAB-21"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.3-h04",
+          "prompt": "描画更新に合わせて処理を1回予約するWindowのメソッドは ［　］",
+          "answer": "requestAnimationFrame()",
+          "reason": "表示更新の機会に実行され、定期タイマーとは異なります。",
+          "scopeDetailIds": [
+            "2.3.3-frame"
+          ],
+          "sourceIds": [
+            "frames"
+          ],
+          "relatedIds": [
+            "DAY-21",
+            "REF-2.3.3"
+          ],
+          "labId": "LAB-21"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.3-h05",
+          "prompt": "指定間隔を基準に繰り返し処理を予約するメソッドは ［　］",
+          "answer": "setInterval()",
+          "reason": "描画更新との同期や厳密な間隔は保証されません。",
+          "scopeDetailIds": [
+            "2.3.3-frame"
+          ],
+          "sourceIds": [
+            "timers"
+          ],
+          "relatedIds": [
+            "DAY-21",
+            "REF-2.3.3"
+          ],
+          "labId": "LAB-21"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.3-h06",
+          "prompt": "setInterval()の予約を解除するメソッドは ［　］",
+          "answer": "clearInterval()",
+          "reason": "タイマーIDを渡します。",
+          "scopeDetailIds": [
+            "2.3.3-frame"
+          ],
+          "sourceIds": [
+            "timers"
+          ],
+          "relatedIds": [
+            "DAY-21",
+            "REF-2.3.3"
+          ],
+          "labId": "LAB-21"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.3-h07",
+          "prompt": "長いJavaScript処理が更新機会に間に合わない場合、起こり得る現象は ［　］",
+          "answer": "処理落ち",
+          "reason": "rAFを用いても実行時間や描画負荷の問題は自動解決されません。",
+          "scopeDetailIds": [
+            "2.3.3-frame"
+          ],
+          "sourceIds": [
+            "mdn"
+          ],
+          "relatedIds": [
+            "DAY-21",
+            "REF-2.3.3"
+          ],
+          "labId": "LAB-21"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.3-h08",
+          "prompt": "背景タブでrAFの実行頻度は低下または何になる場合がありますか。 ［　］",
+          "answer": "停止",
+          "reason": "画面の状態によりブラウザは更新を省略することがあります。",
+          "scopeDetailIds": [
+            "2.3.3-frame"
+          ],
+          "sourceIds": [
+            "mdn"
+          ],
+          "relatedIds": [
+            "DAY-21",
+            "REF-2.3.3"
+          ],
+          "labId": "LAB-21"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.3.3-s2",
+      "title": "予約とコールバックの契約",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "独立した表示中のブラウザ文書のclassic scriptを前提とします。rAF自体は図形を動かしません。コールバックでDOM属性、CSS transform、Canvasなどを更新します。",
+          "scopeDetailIds": [
+            "2.3.3-frame"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "frames",
+            "mdn"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.3-h09",
+          "prompt": "requestAnimationFrame(callback)に渡すコールバック型は ［　］",
+          "answer": "FrameRequestCallback",
+          "reason": "DOMHighResTimeStampを引数に取るコールバック型です。",
+          "scopeDetailIds": [
+            "2.3.3-frame"
+          ],
+          "sourceIds": [
+            "frames"
+          ],
+          "relatedIds": [
+            "DAY-21",
+            "REF-2.3.3"
+          ],
+          "labId": "LAB-21"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.3-h10",
+          "prompt": "コールバックが受け取る時刻の単位は ［　］",
+          "answer": "ミリ秒",
+          "reason": "高分解能時刻でありUNIX時刻ではありません。",
+          "scopeDetailIds": [
+            "2.3.3-frame"
+          ],
+          "sourceIds": [
+            "frames"
+          ],
+          "relatedIds": [
+            "DAY-21",
+            "REF-2.3.3"
+          ],
+          "labId": "LAB-21"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.3-h11",
+          "prompt": "requestAnimationFrame()の戻り値は ［　］",
+          "answer": "予約ID",
+          "reason": "時刻やフレーム番号ではなく、取り消しに使う数値です。",
+          "scopeDetailIds": [
+            "2.3.3-frame"
+          ],
+          "sourceIds": [
+            "frames"
+          ],
+          "relatedIds": [
+            "DAY-21",
+            "REF-2.3.3"
+          ],
+          "labId": "LAB-21"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.3-h12",
+          "prompt": "1回の予約によるコールバック実行回数は最大何回ですか。 ［　］",
+          "answer": "1",
+          "reason": "継続するにはコールバック内などで再予約します。",
+          "scopeDetailIds": [
+            "2.3.3-frame"
+          ],
+          "sourceIds": [
+            "frames"
+          ],
+          "relatedIds": [
+            "DAY-21",
+            "REF-2.3.3"
+          ],
+          "labId": "LAB-21"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.3-h13",
+          "prompt": "同じ描画更新で呼ばれた2つのコールバックのtimestampは同じですか。 ［　］",
+          "answer": "はい",
+          "reason": "実行順や所要時間が異なっても同一更新のタイムスタンプを共有します。",
+          "scopeDetailIds": [
+            "2.3.3-frame"
+          ],
+          "sourceIds": [
+            "mdn"
+          ],
+          "relatedIds": [
+            "DAY-21",
+            "REF-2.3.3"
+          ],
+          "labId": "LAB-21"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.3-h14",
+          "prompt": "コールバック内で行った新しい予約は、同じ更新の実行対象ではなくいつの対象になりますか。 ［　］",
+          "answer": "次回以降の描画更新",
+          "reason": "現在のコールバック一覧の実行対象に追加されません。",
+          "scopeDetailIds": [
+            "2.3.3-frame"
+          ],
+          "sourceIds": [
+            "frames"
+          ],
+          "relatedIds": [
+            "DAY-21",
+            "REF-2.3.3"
+          ],
+          "labId": "LAB-21"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.3.3-s3",
+      "title": "経過時間で一定速度にする",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "速度をpx/秒、時刻をmsとして、位置を x = speed × (timestamp - start) / 1000 で計算します。次の数値は固定した条件での計算であり実測値ではありません。",
+          "scopeDetailIds": [
+            "2.3.3-frame"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "frames",
+            "mdn"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.3-h15",
+          "prompt": "1フレーム2px、60Hzで毎回実行されると仮定した1秒間の移動量（px）は ［　］",
+          "answer": "120",
+          "reason": "2×60です。",
+          "scopeDetailIds": [
+            "2.3.3-frame"
+          ],
+          "sourceIds": [
+            "frames"
+          ],
+          "relatedIds": [
+            "DAY-21",
+            "REF-2.3.3"
+          ],
+          "labId": "LAB-21"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.3-h16",
+          "prompt": "同条件で120Hzの場合の1秒間の移動量（px）は ［　］",
+          "answer": "240",
+          "reason": "2×120です。固定移動量は表示更新頻度に依存します。",
+          "scopeDetailIds": [
+            "2.3.3-frame"
+          ],
+          "sourceIds": [
+            "frames"
+          ],
+          "relatedIds": [
+            "DAY-21",
+            "REF-2.3.3"
+          ],
+          "labId": "LAB-21"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.3-h17",
+          "prompt": "速度80px/s、start=1000、timestamp=1250の移動量（px）は ［　］",
+          "answer": "20",
+          "reason": "80×250/1000です。",
+          "scopeDetailIds": [
+            "2.3.3-frame"
+          ],
+          "sourceIds": [
+            "frames"
+          ],
+          "relatedIds": [
+            "DAY-21",
+            "REF-2.3.3"
+          ],
+          "labId": "LAB-21"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.3-h18",
+          "prompt": "終点50pxを超えないよう x=Math.［　］(50, 80*(timestamp-start)/1000) とするときのメソッド名は ［　］",
+          "answer": "min",
+          "reason": "小さい方を選んで終点を超えないようにします。",
+          "scopeDetailIds": [
+            "2.3.3-frame"
+          ],
+          "sourceIds": [
+            "frames"
+          ],
+          "relatedIds": [
+            "DAY-21",
+            "REF-2.3.3"
+          ],
+          "labId": "LAB-21"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.3-h19",
+          "prompt": "上記の式でstart=1000、timestamp=1800の位置（px）は ［　］",
+          "answer": "50",
+          "reason": "計算値64pxを50pxに制限します。",
+          "scopeDetailIds": [
+            "2.3.3-frame"
+          ],
+          "sourceIds": [
+            "frames"
+          ],
+          "relatedIds": [
+            "DAY-21",
+            "REF-2.3.3"
+          ],
+          "labId": "LAB-21"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.3-h20",
+          "prompt": "Canvasで前フレームの残像を避ける場合、必要に応じ前の画素を消すメソッドは ［　］",
+          "answer": "clearRect()",
+          "reason": "rAFは画素を消去しません。",
+          "scopeDetailIds": [
+            "2.3.3-frame"
+          ],
+          "sourceIds": [
+            "mdn"
+          ],
+          "relatedIds": [
+            "DAY-21",
+            "REF-2.3.3"
+          ],
+          "labId": "LAB-21"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.3.3-s4",
+      "title": "取り消しと再開",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "連続アニメーションでは再予約のたびにIDを更新します。停止時に最新の未実行予約を取り消し、開始済みかを区別します。",
+          "scopeDetailIds": [
+            "2.3.3-cancel"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "frames",
+            "mdn"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.3-h21",
+          "prompt": "未実行の描画予約を解除するメソッドは ［　］",
+          "answer": "cancelAnimationFrame()",
+          "reason": "同じ提供元の予約IDを渡します。",
+          "scopeDetailIds": [
+            "2.3.3-cancel"
+          ],
+          "sourceIds": [
+            "frames"
+          ],
+          "relatedIds": [
+            "DAY-21",
+            "REF-2.3.3"
+          ],
+          "labId": "LAB-21"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.3-h22",
+          "prompt": "cancelAnimationFrame(id)の戻り値は ［　］",
+          "answer": "undefined",
+          "reason": "予約解除は成功を表すbooleanを返しません。",
+          "scopeDetailIds": [
+            "2.3.3-cancel"
+          ],
+          "sourceIds": [
+            "frames"
+          ],
+          "relatedIds": [
+            "DAY-21",
+            "REF-2.3.3"
+          ],
+          "labId": "LAB-21"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.3-h23",
+          "prompt": "既に実行したコールバックのDOM変更を取り消せますか。 ［　］",
+          "answer": "いいえ",
+          "reason": "予約解除であり変更のロールバックではありません。",
+          "scopeDetailIds": [
+            "2.3.3-cancel"
+          ],
+          "sourceIds": [
+            "frames"
+          ],
+          "relatedIds": [
+            "DAY-21",
+            "REF-2.3.3"
+          ],
+          "labId": "LAB-21"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.3-h24",
+          "prompt": "再予約を行った連続処理を止めるには最初のIDではなく何を保存しますか。 ［　］",
+          "answer": "最新の予約ID",
+          "reason": "古い予約はすでに消費されています。",
+          "scopeDetailIds": [
+            "2.3.3-cancel"
+          ],
+          "sourceIds": [
+            "frames"
+          ],
+          "relatedIds": [
+            "DAY-21",
+            "REF-2.3.3"
+          ],
+          "labId": "LAB-21"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.3-h25",
+          "prompt": "未予約状態を表すため、0より安全な番兵値の例は ［　］",
+          "answer": "null",
+          "reason": "予約IDが0になる可能性を排除しないためです。",
+          "scopeDetailIds": [
+            "2.3.3-cancel"
+          ],
+          "sourceIds": [
+            "mdn"
+          ],
+          "relatedIds": [
+            "DAY-21",
+            "REF-2.3.3"
+          ],
+          "labId": "LAB-21"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.3.3-h26",
+          "prompt": "同期処理で const id=requestAnimationFrame(()=>count++); cancelAnimationFrame(id); とした場合、別のフレームで観測するcount（初期値0）は ［　］",
+          "answer": "0",
+          "reason": "コールバックが実行される前に取り消しました。",
+          "scopeDetailIds": [
+            "2.3.3-cancel"
+          ],
+          "sourceIds": [
+            "frames"
+          ],
+          "relatedIds": [
+            "DAY-21",
+            "REF-2.3.3"
+          ],
+          "labId": "LAB-21"
+        }
+      ]
+    }
+  ]
+}
