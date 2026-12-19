@@ -27,473 +27,1139 @@
       "title": "MDN — History API",
       "url": "https://developer.mozilla.org/en-US/docs/Web/API/History_API",
       "checked": "2026-12-19"
+    },
+    {
+      "id": "history",
+      "title": "MDN — History",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/History",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "location",
+      "title": "MDN — Location",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Location",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "pop",
+      "title": "MDN — popstate event",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/popstate_event",
+      "checked": "2026-12-19"
     }
   ],
   "sections": [
     {
       "id": "REF-2.2.5-s1",
       "title": "URLとセッション履歴を区別する",
-      "blocks": [
+      "items": [
         {
-          "type": "paragraph",
-          "text": "Locationは現在の文書のURLを参照・変更するインターフェースです。Historyはセッション履歴に対して相対移動や状態更新を行います。履歴はURLの単なる配列ではなく、文書や状態データと関連づけられます。",
-          "scopeDetailIds": [
-            "2.2.5-history",
-            "2.2.5-location-parts"
+          "id": "REF-2.2.5-history-interface",
+          "kind": "interface",
+          "name": "History",
+          "summary": "閲覧環境のセッション履歴を操作するインターフェースです。",
+          "aliases": [
+            "history"
+          ],
+          "constraints": [
+            "履歴全体の一覧を自由に取得するAPIではありません。"
+          ],
+          "relatedIds": [
+            "DAY-17",
+            "LAB-17",
+            "REF-2.2.5-length",
+            "REF-2.2.5-go",
+            "REF-2.2.5-push-state"
           ],
           "sourceIds": [
-            "official-v25",
-            "html"
+            "html",
+            "history",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.2.5-history"
           ]
         },
         {
-          "type": "diagram",
-          "text": "Location → 現在の文書のURL\nHistory  → [履歴 A] ⇄ [履歴 B：現在] ⇄ [履歴 C]\n                         └ 状態データ",
-          "alt": "Locationは現在のURL、Historyは履歴項目間の移動と状態データの管理を担当します。",
-          "scopeDetailIds": [
-            "2.2.5-history",
-            "2.2.5-state",
-            "2.2.5-location-parts"
+          "id": "REF-2.2.5-location-interface",
+          "kind": "interface",
+          "name": "Location",
+          "summary": "文書の現在URLを表し、URLの取得や移動を行います。",
+          "aliases": [
+            "location"
+          ],
+          "constraints": [
+            "new URL()で生成した独立オブジェクトとは異なり、文書に結び付きます。"
+          ],
+          "relatedIds": [
+            "DAY-17",
+            "LAB-17",
+            "REF-2.2.5-href",
+            "REF-2.2.5-assign",
+            "REF-2.2.5-replace"
           ],
           "sourceIds": [
-            "html"
+            "html",
+            "location",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.2.5-location-parts",
+            "2.2.5-location-nav"
           ]
         },
         {
-          "type": "table",
-          "headers": [
-            "API",
-            "主な役割",
-            "注意"
+          "id": "REF-2.2.5-window-history",
+          "kind": "property",
+          "name": "Window.history",
+          "summary": "現在のWindowのHistoryを取得します。",
+          "aliases": [
+            "window.history"
           ],
-          "rows": [
-            [
-              "window.location",
-              "URLの取得・ナビゲーション",
-              "URLへの代入はページ移動を起こし得る"
-            ],
-            [
-              "window.history",
-              "履歴の相対移動・状態更新",
-              "履歴一覧は取得できない"
-            ]
+          "constraints": [],
+          "relatedIds": [
+            "DAY-17",
+            "LAB-17",
+            "REF-2.2.5-history-interface"
+          ],
+          "sourceIds": [
+            "html",
+            "history",
+            "official-v25"
           ],
           "scopeDetailIds": [
-            "2.2.5-history",
+            "2.2.5-history"
+          ],
+          "syntax": "window.history",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "History",
+            "description": "現在の履歴を操作するオブジェクト。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "console.log(window.history.length);",
+            "context": "Windowのclassic script。ローカルの専用実験ページで実行します。教材本体では実行しません。",
+            "labId": "LAB-17"
+          }
+        },
+        {
+          "id": "REF-2.2.5-window-location",
+          "kind": "property",
+          "name": "Window.location",
+          "summary": "現在の文書のLocationを取得します。",
+          "aliases": [
+            "window.location"
+          ],
+          "constraints": [
+            "Locationオブジェクト自体を任意の値に置き換える操作ではありません。"
+          ],
+          "relatedIds": [
+            "DAY-17",
+            "LAB-17",
+            "REF-2.2.5-location-interface",
+            "REF-2.2.5-href"
+          ],
+          "sourceIds": [
+            "html",
+            "location",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.2.5-location-parts",
             "2.2.5-location-nav"
           ],
-          "sourceIds": [
-            "html"
-          ]
+          "syntax": "window.location",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "Location",
+            "description": "現在のLocation。文字列代入はhrefへの設定として扱われます。",
+            "readOnly": false
+          },
+          "example": {
+            "language": "javascript",
+            "code": "console.log(window.location.href);",
+            "context": "Windowのclassic script。ローカルの専用実験ページで実行します。教材本体では実行しません。",
+            "labId": "LAB-17"
+          }
         }
       ]
     },
     {
       "id": "REF-2.2.5-s2",
       "title": "LocationからURLの構成要素を読む",
-      "blocks": [
+      "items": [
         {
-          "type": "table",
-          "headers": [
-            "プロパティ",
-            "例",
-            "意味"
+          "id": "REF-2.2.5-href",
+          "kind": "property",
+          "name": "Location.href",
+          "summary": "URL全体を取得・設定します。",
+          "aliases": [
+            "location.href"
           ],
-          "rows": [
-            [
-              "href",
-              "https://example.test:8443/items?q=7#top",
-              "URL全体"
-            ],
-            [
-              "protocol",
-              "https:",
-              "スキームとコロン"
-            ],
-            [
-              "host",
-              "example.test:8443",
-              "ホスト名と非既定ポート"
-            ],
-            [
-              "hostname",
-              "example.test",
-              "ポートを除いたホスト名"
-            ],
-            [
-              "port",
-              "8443",
-              "ポート番号の文字列"
-            ],
-            [
-              "pathname",
-              "/items",
-              "パス"
-            ],
-            [
-              "search",
-              "?q=7",
-              "クエリ（?付き）"
-            ],
-            [
-              "hash",
-              "#top",
-              "フラグメント（#付き）"
-            ]
+          "constraints": [
+            "代入によりナビゲーションが起きます。"
           ],
-          "scopeDetailIds": [
-            "2.2.5-location-parts"
+          "relatedIds": [
+            "DAY-17",
+            "LAB-17",
+            "REF-2.2.5-location-interface",
+            "REF-2.2.5-assign",
+            "REF-2.2.5-replace"
           ],
           "sourceIds": [
-            "html"
-          ]
+            "html",
+            "location",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.2.5-location-parts",
+            "2.2.5-location-nav"
+          ],
+          "syntax": "location.href",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "USVString",
+            "description": "例: https://example.test:8443/items?q=7#top",
+            "readOnly": false
+          },
+          "example": {
+            "language": "javascript",
+            "code": "console.log(location.href);",
+            "context": "Windowのclassic script。ローカルの専用実験ページで実行します。教材本体では実行しません。 値は開いているページのURLに依存します。",
+            "labId": "LAB-17"
+          }
         },
         {
-          "type": "code",
-          "language": "js",
-          "code": "const u = new URL('https://example.test:8443/items?q=7#top');\nfor (const key of ['href','protocol','host','hostname','port','pathname','search','hash'])\n  console.log(u[key]);",
-          "context": "独立したclassic script。URLオブジェクトによる文字列解析であり、ネットワーク通信やページ移動は発生しません。Locationにも対応するURL構成要素があります。",
-          "labId": "LAB-17",
+          "id": "REF-2.2.5-protocol",
+          "kind": "property",
+          "name": "Location.protocol",
+          "summary": "スキームと末尾のコロンを取得・設定します。",
+          "aliases": [
+            "location.protocol"
+          ],
+          "constraints": [
+            "スキームの変更は制限されることがあります。"
+          ],
+          "relatedIds": [
+            "DAY-17",
+            "LAB-17",
+            "REF-2.2.5-location-interface",
+            "REF-2.2.5-href"
+          ],
+          "sourceIds": [
+            "html",
+            "location",
+            "official-v25"
+          ],
           "scopeDetailIds": [
             "2.2.5-location-parts"
           ],
-          "sourceIds": [
-            "html"
-          ]
+          "syntax": "location.protocol",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "USVString",
+            "description": "例: https:",
+            "readOnly": false
+          },
+          "example": {
+            "language": "javascript",
+            "code": "console.log(location.protocol);",
+            "context": "Windowのclassic script。ローカルの専用実験ページで実行します。教材本体では実行しません。 値は開いているページのURLに依存します。",
+            "labId": "LAB-17"
+          }
         },
         {
-          "type": "paragraph",
-          "text": "表の順に値が表示されます。既定ポートは正規化により省略されることがあります。クエリやフラグメントがないときは対応する値が空文字列になります。URLオブジェクトの変更は、それだけでは文書を移動しません。",
+          "id": "REF-2.2.5-host",
+          "kind": "property",
+          "name": "Location.host",
+          "summary": "ホスト名と非既定ポートを取得・設定します。",
+          "aliases": [
+            "location.host"
+          ],
+          "constraints": [
+            "既定ポートは通常省略されます。"
+          ],
+          "relatedIds": [
+            "DAY-17",
+            "LAB-17",
+            "REF-2.2.5-location-interface",
+            "REF-2.2.5-href"
+          ],
+          "sourceIds": [
+            "html",
+            "location",
+            "official-v25"
+          ],
           "scopeDetailIds": [
             "2.2.5-location-parts"
           ],
-          "sourceIds": [
-            "html"
-          ]
+          "syntax": "location.host",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "USVString",
+            "description": "例: example.test:8443",
+            "readOnly": false
+          },
+          "example": {
+            "language": "javascript",
+            "code": "console.log(location.host);",
+            "context": "Windowのclassic script。ローカルの専用実験ページで実行します。教材本体では実行しません。 値は開いているページのURLに依存します。",
+            "labId": "LAB-17"
+          }
         },
         {
-          "type": "code",
-          "language": "js",
-          "code": "console.log(location.pathname);\nconsole.log(location.hash);\nconsole.log(location.host === new URL(location.href).host);",
-          "context": "node fixtures/server.mjs をリポジトリ直下で実行し、専用タブで http://127.0.0.1:4180/#initial を開き、開発者ツールで各例を独立して実行します。教材本体では履歴を変更しません。",
-          "labId": "LAB-17",
+          "id": "REF-2.2.5-hostname",
+          "kind": "property",
+          "name": "Location.hostname",
+          "summary": "ポートを除いたホスト名を取得・設定します。",
+          "aliases": [
+            "location.hostname"
+          ],
+          "constraints": [
+            "hostと異なりポートを含みません。"
+          ],
+          "relatedIds": [
+            "DAY-17",
+            "LAB-17",
+            "REF-2.2.5-location-interface",
+            "REF-2.2.5-href"
+          ],
+          "sourceIds": [
+            "html",
+            "location",
+            "official-v25"
+          ],
           "scopeDetailIds": [
             "2.2.5-location-parts"
           ],
-          "sourceIds": [
-            "html"
-          ]
+          "syntax": "location.hostname",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "USVString",
+            "description": "例: example.test",
+            "readOnly": false
+          },
+          "example": {
+            "language": "javascript",
+            "code": "console.log(location.hostname);",
+            "context": "Windowのclassic script。ローカルの専用実験ページで実行します。教材本体では実行しません。 値は開いているページのURLに依存します。",
+            "labId": "LAB-17"
+          }
         },
         {
-          "type": "paragraph",
-          "text": "専用ページの初期URLでは /、#initial、true となります。Locationは実際の文書に結びついたオブジェクトです。",
+          "id": "REF-2.2.5-port",
+          "kind": "property",
+          "name": "Location.port",
+          "summary": "ポート番号の文字列を取得・設定します。",
+          "aliases": [
+            "location.port"
+          ],
+          "constraints": [
+            "既定ポートやポートのないURLでは空文字列です。"
+          ],
+          "relatedIds": [
+            "DAY-17",
+            "LAB-17",
+            "REF-2.2.5-location-interface",
+            "REF-2.2.5-href"
+          ],
+          "sourceIds": [
+            "html",
+            "location",
+            "official-v25"
+          ],
           "scopeDetailIds": [
             "2.2.5-location-parts"
           ],
+          "syntax": "location.port",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "USVString",
+            "description": "例: 8443",
+            "readOnly": false
+          },
+          "example": {
+            "language": "javascript",
+            "code": "console.log(location.port);",
+            "context": "Windowのclassic script。ローカルの専用実験ページで実行します。教材本体では実行しません。 値は開いているページのURLに依存します。",
+            "labId": "LAB-17"
+          }
+        },
+        {
+          "id": "REF-2.2.5-pathname",
+          "kind": "property",
+          "name": "Location.pathname",
+          "summary": "URLのパスを取得・設定します。",
+          "aliases": [
+            "location.pathname"
+          ],
+          "constraints": [
+            "クエリやフラグメントは含みません。"
+          ],
+          "relatedIds": [
+            "DAY-17",
+            "LAB-17",
+            "REF-2.2.5-location-interface",
+            "REF-2.2.5-href"
+          ],
           "sourceIds": [
-            "html"
-          ]
+            "html",
+            "location",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.2.5-location-parts"
+          ],
+          "syntax": "location.pathname",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "USVString",
+            "description": "例: /items",
+            "readOnly": false
+          },
+          "example": {
+            "language": "javascript",
+            "code": "console.log(location.pathname);",
+            "context": "Windowのclassic script。ローカルの専用実験ページで実行します。教材本体では実行しません。 値は開いているページのURLに依存します。",
+            "labId": "LAB-17"
+          }
+        },
+        {
+          "id": "REF-2.2.5-search",
+          "kind": "property",
+          "name": "Location.search",
+          "summary": "クエリ文字列（値があれば先頭に?）を取得・設定します。",
+          "aliases": [
+            "location.search"
+          ],
+          "constraints": [
+            "クエリがなければ空文字列です。"
+          ],
+          "relatedIds": [
+            "DAY-17",
+            "LAB-17",
+            "REF-2.2.5-location-interface",
+            "REF-2.2.5-href"
+          ],
+          "sourceIds": [
+            "html",
+            "location",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.2.5-location-parts"
+          ],
+          "syntax": "location.search",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "USVString",
+            "description": "例: ?q=7",
+            "readOnly": false
+          },
+          "example": {
+            "language": "javascript",
+            "code": "console.log(location.search);",
+            "context": "Windowのclassic script。ローカルの専用実験ページで実行します。教材本体では実行しません。 値は開いているページのURLに依存します。",
+            "labId": "LAB-17"
+          }
+        },
+        {
+          "id": "REF-2.2.5-hash",
+          "kind": "property",
+          "name": "Location.hash",
+          "summary": "フラグメント（値があれば先頭に#）を取得・設定します。",
+          "aliases": [
+            "location.hash"
+          ],
+          "constraints": [
+            "フラグメントの変更は同一文書内の移動になり得ます。"
+          ],
+          "relatedIds": [
+            "DAY-17",
+            "LAB-17",
+            "REF-2.2.5-location-interface",
+            "REF-2.2.5-href"
+          ],
+          "sourceIds": [
+            "html",
+            "location",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.2.5-location-parts"
+          ],
+          "syntax": "location.hash",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "USVString",
+            "description": "例: #top",
+            "readOnly": false
+          },
+          "example": {
+            "language": "javascript",
+            "code": "console.log(location.hash);",
+            "context": "Windowのclassic script。ローカルの専用実験ページで実行します。教材本体では実行しません。 値は開いているページのURLに依存します。",
+            "labId": "LAB-17"
+          }
         }
       ]
     },
     {
       "id": "REF-2.2.5-s3",
       "title": "Locationで文書を移動する",
-      "blocks": [
+      "items": [
         {
-          "type": "table",
-          "headers": [
-            "操作",
-            "意味",
-            "履歴の扱い"
+          "id": "REF-2.2.5-assign",
+          "kind": "method",
+          "name": "Location.assign()",
+          "summary": "指定URLへナビゲーションします。",
+          "aliases": [
+            "assign()"
           ],
-          "rows": [
-            [
-              "assign(url)",
-              "指定URLへ移動",
-              "通常は新しい項目"
-            ],
-            [
-              "replace(url)",
-              "指定URLへ移動",
-              "現在項目を置換"
-            ],
-            [
-              "reload()",
-              "現在の文書を再読み込み",
-              "現在項目の再読み込み"
-            ],
-            [
-              "hrefへの代入",
-              "指定URLへ移動",
-              "通常はassignと同様"
-            ]
+          "constraints": [
+            "通常は新しい履歴項目が追加されます。初期履歴などの特殊な場合は異なります。"
+          ],
+          "relatedIds": [
+            "DAY-17",
+            "LAB-17",
+            "REF-2.2.5-replace",
+            "REF-2.2.5-href"
+          ],
+          "sourceIds": [
+            "html",
+            "location",
+            "official-v25"
           ],
           "scopeDetailIds": [
             "2.2.5-location-nav"
           ],
-          "sourceIds": [
-            "html"
-          ]
+          "syntax": "location.assign(url)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "url",
+              "type": "USVString",
+              "required": true,
+              "description": "移動先のURL。相対URLも指定できます。"
+            }
+          ],
+          "returns": {
+            "type": "undefined",
+            "description": "値を返しません。"
+          },
+          "exceptions": [
+            {
+              "name": "SecurityError",
+              "condition": "呼出し元の権限やナビゲーション条件により操作が許可されない場合。"
+            },
+            {
+              "name": "SyntaxError",
+              "condition": "URLを解析できない場合。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "location.assign('/frame');",
+            "context": "Windowのclassic script。ローカルの専用実験ページで実行します。教材本体では実行しません。",
+            "labId": "LAB-17"
+          }
         },
         {
-          "type": "code",
-          "language": "js",
-          "code": "location.assign('/frame');",
-          "context": "node fixtures/server.mjs をリポジトリ直下で実行し、専用タブで http://127.0.0.1:4180/#initial を開き、開発者ツールで各例を独立して実行します。教材本体では履歴を変更しません。 ここでは固定の同一オリジン/frameへ移動します。",
-          "labId": "LAB-17",
+          "id": "REF-2.2.5-replace",
+          "kind": "method",
+          "name": "Location.replace()",
+          "summary": "指定URLへ移動し、現在の履歴項目を置換します。",
+          "aliases": [
+            "replace()"
+          ],
+          "constraints": [
+            "置換された項目には通常の戻る操作では戻れません。replaceStateとは異なり、文書のナビゲーションを行います。"
+          ],
+          "relatedIds": [
+            "DAY-17",
+            "LAB-17",
+            "REF-2.2.5-assign",
+            "REF-2.2.5-replace-state"
+          ],
+          "sourceIds": [
+            "html",
+            "location",
+            "official-v25"
+          ],
           "scopeDetailIds": [
             "2.2.5-location-nav"
           ],
-          "sourceIds": [
-            "html"
-          ]
+          "syntax": "location.replace(url)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "url",
+              "type": "USVString",
+              "required": true,
+              "description": "移動先のURL。"
+            }
+          ],
+          "returns": {
+            "type": "undefined",
+            "description": "値を返しません。"
+          },
+          "exceptions": [
+            {
+              "name": "SecurityError",
+              "condition": "呼出し元の権限やナビゲーション条件により操作が許可されない場合。"
+            },
+            {
+              "name": "SyntaxError",
+              "condition": "URLを解析できない場合。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "location.replace('/#replacement');",
+            "context": "Windowのclassic script。ローカルの専用実験ページで実行します。教材本体では実行しません。",
+            "labId": "LAB-17"
+          }
         },
         {
-          "type": "paragraph",
-          "text": "固定実験ページの/frameを表示します。通常のページ移動では戻ることで前の項目に移動できます。",
+          "id": "REF-2.2.5-reload",
+          "kind": "method",
+          "name": "Location.reload()",
+          "summary": "現在の文書を再読み込みします。",
+          "aliases": [
+            "reload()"
+          ],
+          "constraints": [
+            "キャッシュの完全な無視を保証しません。標準の引数はありません。"
+          ],
+          "relatedIds": [
+            "DAY-17",
+            "LAB-17",
+            "REF-2.2.5-go"
+          ],
+          "sourceIds": [
+            "html",
+            "location",
+            "official-v25"
+          ],
           "scopeDetailIds": [
             "2.2.5-location-nav"
           ],
-          "sourceIds": [
-            "html"
-          ]
-        },
-        {
-          "type": "code",
-          "language": "js",
-          "code": "location.replace('/#replacement');",
-          "context": "前の例で移動した/frameの開発者ツールから続けて実行します。",
-          "labId": "LAB-17",
-          "scopeDetailIds": [
-            "2.2.5-location-nav"
+          "syntax": "location.reload()",
+          "syntaxLanguage": "javascript",
+          "parameters": [],
+          "returns": {
+            "type": "undefined",
+            "description": "値を返しません。"
+          },
+          "exceptions": [
+            {
+              "name": "SecurityError",
+              "condition": "呼出し元の権限やナビゲーション条件により操作が許可されない場合。"
+            }
           ],
-          "sourceIds": [
-            "html"
-          ]
-        },
-        {
-          "type": "paragraph",
-          "text": "現在項目を/#replacementに置換します。この手順では戻ると/#initialとなり、置換した/frameには戻りません。",
-          "scopeDetailIds": [
-            "2.2.5-location-nav"
-          ],
-          "sourceIds": [
-            "html"
-          ]
-        },
-        {
-          "type": "code",
-          "language": "js",
-          "code": "location.reload();",
-          "context": "専用タブの固定fixtureページで実行します。",
-          "labId": "LAB-17",
-          "scopeDetailIds": [
-            "2.2.5-location-nav"
-          ],
-          "sourceIds": [
-            "html"
-          ]
-        },
-        {
-          "type": "paragraph",
-          "text": "文書を再読み込みします。キャッシュの完全な無視を保証するメソッドではありません。同一文書内のフラグメント変更や初期履歴など、通常の移動とは異なる場合もあります。",
-          "scopeDetailIds": [
-            "2.2.5-location-nav"
-          ],
-          "sourceIds": [
-            "html"
-          ]
+          "example": {
+            "language": "javascript",
+            "code": "location.reload();",
+            "context": "Windowのclassic script。ローカルの専用実験ページで実行します。教材本体では実行しません。",
+            "labId": "LAB-17"
+          }
         }
       ]
     },
     {
       "id": "REF-2.2.5-s4",
       "title": "Historyで履歴項目を移動する",
-      "blocks": [
+      "items": [
         {
-          "type": "table",
-          "headers": [
-            "操作",
-            "意味"
+          "id": "REF-2.2.5-length",
+          "kind": "property",
+          "name": "History.length",
+          "summary": "現在の項目を含む履歴項目数を取得します。",
+          "aliases": [
+            "history.length"
           ],
-          "rows": [
-            [
-              "length",
-              "現在項目を含むセッション履歴の項目数"
-            ],
-            [
-              "go(n)",
-              "現在位置からn項目移動。負数は戻る、正数は進む"
-            ],
-            [
-              "go(0)",
-              "現在の文書の再読み込み"
-            ],
-            [
-              "back()",
-              "go(-1)相当"
-            ],
-            [
-              "forward()",
-              "go(1)相当"
-            ]
+          "constraints": [
+            "現在のタブの利用状況に依存し、常に1から始まるとは限りません。"
+          ],
+          "relatedIds": [
+            "DAY-17",
+            "LAB-17",
+            "REF-2.2.5-history-interface",
+            "REF-2.2.5-go"
+          ],
+          "sourceIds": [
+            "html",
+            "history",
+            "official-v25"
           ],
           "scopeDetailIds": [
             "2.2.5-history"
           ],
-          "sourceIds": [
-            "html"
-          ]
+          "syntax": "history.length",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "unsigned long",
+            "description": "現在の履歴総数。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "console.log(history.length);",
+            "context": "Windowのclassic script。ローカルの専用実験ページで実行します。教材本体では実行しません。",
+            "labId": "LAB-17"
+          }
         },
         {
-          "type": "paragraph",
-          "text": "履歴数はタブの利用状況に依存し、1から始まるとは限りません。移動先がない場合は移動しません。履歴移動は非同期なので、呼出し直後のlocationを移動後の値と決めつけないようにします。",
+          "id": "REF-2.2.5-go",
+          "kind": "method",
+          "name": "History.go()",
+          "summary": "現在位置から指定した相対項目へ移動します。",
+          "aliases": [
+            "go()"
+          ],
+          "constraints": [
+            "移動は非同期です。範囲外の移動先には移動しません。"
+          ],
+          "relatedIds": [
+            "DAY-17",
+            "LAB-17",
+            "REF-2.2.5-back",
+            "REF-2.2.5-forward",
+            "REF-2.2.5-popstate"
+          ],
+          "sourceIds": [
+            "html",
+            "history",
+            "official-v25"
+          ],
           "scopeDetailIds": [
             "2.2.5-history"
           ],
+          "syntax": "history.go(delta)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "delta",
+              "type": "long",
+              "required": false,
+              "description": "負数は戻る、正数は進む、0は再読み込み。",
+              "defaultValue": "0"
+            }
+          ],
+          "returns": {
+            "type": "undefined",
+            "description": "値を返しません。"
+          },
+          "exceptions": [
+            {
+              "name": "SecurityError",
+              "condition": "文書が完全にアクティブでない場合など。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "history.go(-1);",
+            "context": "Windowのclassic script。ローカルの専用実験ページで実行します。教材本体では実行しません。",
+            "labId": "LAB-17"
+          }
+        },
+        {
+          "id": "REF-2.2.5-back",
+          "kind": "method",
+          "name": "History.back()",
+          "summary": "履歴を1項目戻ります。",
+          "aliases": [
+            "back()"
+          ],
+          "constraints": [
+            "go(-1)に相当し、移動先がなければ何も起きません。移動は非同期です。"
+          ],
+          "relatedIds": [
+            "DAY-17",
+            "LAB-17",
+            "REF-2.2.5-go",
+            "REF-2.2.5-forward",
+            "REF-2.2.5-popstate"
+          ],
           "sourceIds": [
-            "html"
-          ]
+            "html",
+            "history",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.2.5-history"
+          ],
+          "syntax": "history.back()",
+          "syntaxLanguage": "javascript",
+          "parameters": [],
+          "returns": {
+            "type": "undefined",
+            "description": "値を返しません。"
+          },
+          "exceptions": [
+            {
+              "name": "SecurityError",
+              "condition": "文書が完全にアクティブでない場合など。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "history.back();",
+            "context": "Windowのclassic script。ローカルの専用実験ページで実行します。教材本体では実行しません。",
+            "labId": "LAB-17"
+          }
+        },
+        {
+          "id": "REF-2.2.5-forward",
+          "kind": "method",
+          "name": "History.forward()",
+          "summary": "履歴を1項目進みます。",
+          "aliases": [
+            "forward()"
+          ],
+          "constraints": [
+            "go(1)に相当し、移動先がなければ何も起きません。移動は非同期です。"
+          ],
+          "relatedIds": [
+            "DAY-17",
+            "LAB-17",
+            "REF-2.2.5-go",
+            "REF-2.2.5-back",
+            "REF-2.2.5-popstate"
+          ],
+          "sourceIds": [
+            "html",
+            "history",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.2.5-history"
+          ],
+          "syntax": "history.forward()",
+          "syntaxLanguage": "javascript",
+          "parameters": [],
+          "returns": {
+            "type": "undefined",
+            "description": "値を返しません。"
+          },
+          "exceptions": [
+            {
+              "name": "SecurityError",
+              "condition": "文書が完全にアクティブでない場合など。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "history.forward();",
+            "context": "Windowのclassic script。ローカルの専用実験ページで実行します。教材本体では実行しません。",
+            "labId": "LAB-17"
+          }
         }
       ]
     },
     {
       "id": "REF-2.2.5-s5",
       "title": "文書を読み直さずに履歴と状態を更新する",
-      "blocks": [
+      "items": [
         {
-          "type": "table",
-          "headers": [
-            "操作",
-            "履歴項目",
-            "文書"
+          "id": "REF-2.2.5-push-state",
+          "kind": "method",
+          "name": "History.pushState()",
+          "summary": "同じ文書のまま新しい履歴項目を追加します。",
+          "aliases": [
+            "pushState()"
           ],
-          "rows": [
-            [
-              "pushState(state, '', url)",
-              "新しい項目を追加（前方履歴を破棄）",
-              "同じ文書"
-            ],
-            [
-              "replaceState(state, '', url)",
-              "現在項目を置換",
-              "同じ文書"
-            ]
+          "constraints": [
+            "前方履歴があれば破棄されます。通常のHTTP(S)文書では同一オリジン内で書換え可能なURLに限ります。呼出し自体ではpopstateは発生しません。その場でURLの文書を取得しませんが、後の再読み込みに備える必要があります。状態サイズや呼出し頻度の制限はブラウザ依存です。"
           ],
-          "scopeDetailIds": [
-            "2.2.5-state"
+          "relatedIds": [
+            "DAY-17",
+            "LAB-17",
+            "REF-2.2.5-replace-state",
+            "REF-2.2.5-state",
+            "REF-2.2.5-popstate"
           ],
           "sourceIds": [
-            "html"
-          ]
-        },
-        {
-          "type": "paragraph",
-          "text": "stateは保存用にシリアライズされ、第2引数は歴史的な未使用引数です。第3引数は省略可能です。通常のHTTP(S)文書で許されるURLは同一オリジン内のものです。URL変更のその場ではネットワーク取得を行いませんが、後から再読み込みされる可能性を考慮して配信を設計します。",
-          "scopeDetailIds": [
-            "2.2.5-state"
+            "html",
+            "history",
+            "official-v25"
           ],
-          "sourceIds": [
-            "html"
-          ]
-        },
-        {
-          "type": "code",
-          "language": "js",
-          "code": "history.replaceState({step:0}, '', '#zero');\nconst before = history.length;\nconst originalDocument = document;\nconst state = {step:1};\nhistory.pushState(state, '', '#one');\nstate.step = 99;\nconsole.log(history.state.step);\nconsole.log(history.length - before);\nhistory.replaceState({step:2}, '', '#two');\nconsole.log(history.state.step);\nconsole.log(history.length - before);\nconsole.log(document === originalDocument);",
-          "context": "node fixtures/server.mjs をリポジトリ直下で実行し、専用タブで http://127.0.0.1:4180/#initial を開き、開発者ツールで各例を独立して実行します。教材本体では履歴を変更しません。 新規タブの現在項目が末尾であることを前提とします。",
-          "labId": "LAB-17",
           "scopeDetailIds": [
             "2.2.5-state",
             "2.2.5-history"
           ],
-          "sourceIds": [
-            "html"
-          ]
+          "syntax": "history.pushState(data, unused, url)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "data",
+              "type": "any",
+              "required": true,
+              "description": "保存用にシリアライズ可能な状態データ。"
+            },
+            {
+              "name": "unused",
+              "type": "DOMString",
+              "required": true,
+              "description": "歴史的な未使用引数。空文字列を指定します。"
+            },
+            {
+              "name": "url",
+              "type": "USVString | null",
+              "required": false,
+              "description": "新しいURL。相対URLは文書の基準URLで解決されます。",
+              "defaultValue": "null"
+            }
+          ],
+          "returns": {
+            "type": "undefined",
+            "description": "値を返しません。"
+          },
+          "exceptions": [
+            {
+              "name": "SecurityError",
+              "condition": "文書が完全にアクティブでない、許可されないURLへの書換え、または呼出し頻度の制限など。"
+            },
+            {
+              "name": "DataCloneError",
+              "condition": "保存用にシリアライズできない状態データ（関数など）を渡した場合。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "history.pushState({step: 1}, '', '#one');",
+            "context": "Windowのclassic script。ローカルの専用実験ページで実行します。教材本体では実行しません。",
+            "labId": "LAB-17"
+          }
         },
         {
-          "type": "paragraph",
-          "text": "新規タブの末尾から実行すると1、1、2、1、trueになります。元の状態オブジェクトを変更しても保存された値は変化せず、pushStateで1項目増え、replaceStateでは増えません。",
-          "scopeDetailIds": [
-            "2.2.5-state",
-            "2.2.5-history"
+          "id": "REF-2.2.5-replace-state",
+          "kind": "method",
+          "name": "History.replaceState()",
+          "summary": "同じ文書のまま現在の履歴項目の状態とURLを更新します。",
+          "aliases": [
+            "replaceState()"
+          ],
+          "constraints": [
+            "履歴項目数は増えません。呼出し自体ではpopstateは発生しません。URLと状態にはpushStateと同様の制約があります。"
+          ],
+          "relatedIds": [
+            "DAY-17",
+            "LAB-17",
+            "REF-2.2.5-push-state",
+            "REF-2.2.5-state",
+            "REF-2.2.5-replace"
           ],
           "sourceIds": [
-            "html"
-          ]
+            "html",
+            "history",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.2.5-state"
+          ],
+          "syntax": "history.replaceState(data, unused, url)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "data",
+              "type": "any",
+              "required": true,
+              "description": "保存用にシリアライズ可能な状態データ。"
+            },
+            {
+              "name": "unused",
+              "type": "DOMString",
+              "required": true,
+              "description": "歴史的な未使用引数。空文字列を指定します。"
+            },
+            {
+              "name": "url",
+              "type": "USVString | null",
+              "required": false,
+              "description": "新しいURL。相対URLは文書の基準URLで解決されます。",
+              "defaultValue": "null"
+            }
+          ],
+          "returns": {
+            "type": "undefined",
+            "description": "値を返しません。"
+          },
+          "exceptions": [
+            {
+              "name": "SecurityError",
+              "condition": "文書が完全にアクティブでない、許可されないURLへの書換え、または呼出し頻度の制限など。"
+            },
+            {
+              "name": "DataCloneError",
+              "condition": "保存用にシリアライズできない状態データ（関数など）を渡した場合。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "history.replaceState({step: 2}, '', '#two');",
+            "context": "Windowのclassic script。ローカルの専用実験ページで実行します。教材本体では実行しません。",
+            "labId": "LAB-17"
+          }
+        },
+        {
+          "id": "REF-2.2.5-state",
+          "kind": "property",
+          "name": "History.state",
+          "summary": "現在の履歴項目に対応する状態を取得します。",
+          "aliases": [
+            "history.state"
+          ],
+          "constraints": [
+            "状態は保存用にシリアライズされるため、渡した元オブジェクトの後からの変更は保存値を変更しません。"
+          ],
+          "relatedIds": [
+            "DAY-17",
+            "LAB-17",
+            "REF-2.2.5-push-state",
+            "REF-2.2.5-replace-state",
+            "REF-2.2.5-popstate"
+          ],
+          "sourceIds": [
+            "html",
+            "history",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.2.5-state"
+          ],
+          "syntax": "history.state",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "any",
+            "description": "保存した状態の値。未設定の項目では通常null。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "console.log(history.state);",
+            "context": "Windowのclassic script。ローカルの専用実験ページで実行します。教材本体では実行しません。",
+            "labId": "LAB-17"
+          }
         }
       ]
     },
     {
       "id": "REF-2.2.5-s6",
       "title": "popstateと例外から状態を復元する",
-      "blocks": [
+      "items": [
         {
-          "type": "paragraph",
-          "text": "pushStateやreplaceStateを呼ぶだけではpopstateは発生しません。履歴移動に伴うpopstateではPopStateEvent.stateで移動先の状態を参照できます。発生条件はブラウザやユーザー操作に依存するため、専用のタブで観察します。",
+          "id": "REF-2.2.5-popstate",
+          "kind": "event",
+          "name": "Window.popstate",
+          "summary": "履歴項目の移動に伴い状態が切り替わる際に通知されるイベントです。",
+          "aliases": [
+            "popstate",
+            "onpopstate"
+          ],
+          "constraints": [
+            "pushStateやreplaceStateを呼ぶだけでは発生しません。ブラウザによってユーザー操作がない場合は通知されないことがあります。"
+          ],
+          "relatedIds": [
+            "DAY-17",
+            "LAB-17",
+            "REF-2.2.5-event-state",
+            "REF-2.2.5-back",
+            "REF-2.2.5-push-state"
+          ],
+          "sourceIds": [
+            "html",
+            "pop",
+            "official-v25"
+          ],
           "scopeDetailIds": [
             "2.2.5-state",
             "2.2.5-history"
           ],
-          "sourceIds": [
-            "html"
-          ]
+          "syntax": "window.addEventListener('popstate', handler)",
+          "syntaxLanguage": "javascript",
+          "event": {
+            "type": "PopStateEvent",
+            "target": "Window",
+            "description": "移動先の状態を参照し、表示を復元する契機。"
+          },
+          "example": {
+            "language": "javascript",
+            "code": "window.addEventListener('popstate', e => console.log(e.state));",
+            "context": "Windowのclassic script。ローカルの専用実験ページで実行します。教材本体では実行しません。",
+            "labId": "LAB-17"
+          }
         },
         {
-          "type": "code",
-          "language": "js",
-          "code": "history.replaceState({step:0}, '', '#zero');\nhistory.pushState({step:1}, '', '#one');\nhistory.pushState({step:2}, '', '#two');\nlet count = 0;\nfunction onPop(e) {\n  console.log(e.state.step + ':' + location.hash);\n  if (++count === 1) history.go(-1);\n  else if (count === 2) history.forward();\n  else window.removeEventListener('popstate', onPop);\n}\nwindow.addEventListener('popstate', onPop);\nhistory.back();",
-          "context": "node fixtures/server.mjs をリポジトリ直下で実行し、専用タブで http://127.0.0.1:4180/#initial を開き、開発者ツールで各例を独立して実行します。教材本体では履歴を変更しません。 先にページ内をクリックし、ユーザー操作を行ってから実行します。3回の履歴移動を待ちます。",
-          "labId": "LAB-17",
-          "scopeDetailIds": [
-            "2.2.5-state",
-            "2.2.5-history"
+          "id": "REF-2.2.5-event-state",
+          "kind": "property",
+          "name": "PopStateEvent.state",
+          "summary": "移動先の履歴項目に対応する状態を取得します。",
+          "aliases": [
+            "event.state"
+          ],
+          "constraints": [
+            "初期URLに応じた表示処理は別途必要です。"
+          ],
+          "relatedIds": [
+            "DAY-17",
+            "LAB-17",
+            "REF-2.2.5-popstate",
+            "REF-2.2.5-state"
           ],
           "sourceIds": [
-            "html"
-          ]
-        },
-        {
-          "type": "paragraph",
-          "text": "この実験では1:#one、0:#zero、1:#oneの順です。back、go(-1)、forwardによる移動後の状態を記録します。アプリでは初期URLの表示処理と履歴移動時の表示復元を分けて設計します。",
-          "scopeDetailIds": [
-            "2.2.5-state",
-            "2.2.5-history"
+            "html",
+            "pop",
+            "official-v25"
           ],
-          "sourceIds": [
-            "html"
-          ]
-        },
-        {
-          "type": "code",
-          "language": "js",
-          "code": "try { history.pushState({}, '', 'https://example.invalid/'); }\ncatch (e) { console.log(e.name); }\ntry { history.pushState(() => {}, '', '#invalid'); }\ncatch (e) { console.log(e.name); }",
-          "context": "node fixtures/server.mjs をリポジトリ直下で実行し、専用タブで http://127.0.0.1:4180/#initial を開き、開発者ツールで各例を独立して実行します。教材本体では履歴を変更しません。",
-          "labId": "LAB-17",
           "scopeDetailIds": [
             "2.2.5-state"
           ],
-          "sourceIds": [
-            "html"
-          ]
+          "syntax": "event.state",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "any",
+            "description": "履歴項目に保存された状態。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "window.addEventListener('popstate', event => console.log(event.state));",
+            "context": "Windowのclassic script。ローカルの専用実験ページで実行します。教材本体では実行しません。",
+            "labId": "LAB-17"
+          }
         },
         {
-          "type": "paragraph",
-          "text": "別オリジンへのURL書換えはSecurityError、保存用にシリアライズできない関数はDataCloneErrorです。状態のサイズや頻繁な呼出しに対する制限はブラウザに依存します。",
-          "scopeDetailIds": [
-            "2.2.5-state"
+          "id": "REF-2.2.5-state-errors",
+          "kind": "concept",
+          "name": "履歴状態のシリアライズと例外",
+          "summary": "状態を保存できない場合や許可されないURL書換えでは例外が発生します。",
+          "aliases": [
+            "DataCloneError",
+            "SecurityError"
+          ],
+          "constraints": [
+            "関数の保存はDataCloneError、通常のHTTP(S)文書で別オリジンへの書換えはSecurityErrorです。"
+          ],
+          "relatedIds": [
+            "DAY-17",
+            "LAB-17",
+            "REF-2.2.5-push-state",
+            "REF-2.2.5-replace-state"
           ],
           "sourceIds": [
-            "html"
+            "html",
+            "history",
+            "official-v25"
+          ],
+          "scopeDetailIds": [
+            "2.2.5-state"
           ]
-        },
-        {
-          "type": "labLink",
-          "labId": "LAB-17",
-          "text": "独立した実験ページでURL変更と履歴移動を確認する"
         }
       ]
     }
-  ]
+  ],
+  "referenceVersion": 2,
+  "summary": "Historyはセッション履歴の移動と同一文書内の状態更新、Locationは現在のURLの取得とナビゲーションを担当します。"
 }
