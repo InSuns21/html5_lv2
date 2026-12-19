@@ -1,0 +1,2206 @@
+{
+  "id": "REF-2.3.1",
+  "kind": "reference",
+  "title": "Canvas 2D（パス・描画・変換・画素）",
+  "status": "verified",
+  "scope": [
+    "2.3.1"
+  ],
+  "prerequisites": [
+    "DAY-19",
+    "DAY-20"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "canvas",
+      "title": "WHATWG HTML — The canvas element",
+      "url": "https://html.spec.whatwg.org/multipage/canvas.html",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "svg",
+      "title": "W3C SVG 2",
+      "url": "https://www.w3.org/TR/SVG2/",
+      "checked": "2026-12-20"
+    }
+  ],
+  "sections": [
+    {
+      "id": "REF-2.3.1-s1",
+      "title": "Canvasと描画コンテキスト",
+      "items": [
+        {
+          "id": "REF-2.3.1-canvas",
+          "kind": "interface",
+          "name": "HTMLCanvasElement",
+          "summary": "ビットマップを保持するCanvas要素です。",
+          "aliases": [
+            "Canvas",
+            "canvas"
+          ],
+          "constraints": [
+            "既定のビットマップは300×150。CSSの幅・高さは表示サイズでありビットマップの解像度とは別です。",
+            "widthまたはheightへの代入は同じ値でも描画と状態をリセットします。"
+          ],
+          "relatedIds": [
+            "DAY-19",
+            "LAB-19",
+            "CHEAT-2.3.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "canvas"
+          ],
+          "scopeDetailIds": [
+            "2.3.1-context"
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const c=document.createElement('canvas');c.width=40;c.height=40;const ctx=c.getContext('2d');const alpha=(x,y)=>ctx.getImageData(x,y,1,1).data[3];ctx.fillRect(0,0,10,10);c.width=40;console.log(alpha(5,5));",
+            "context": "ブラウザの独立したclassic script。40×40の未接続Canvasを使用します。",
+            "labId": "LAB-19"
+          }
+        },
+        {
+          "id": "REF-2.3.1-get-context",
+          "kind": "method",
+          "name": "HTMLCanvasElement.getContext()",
+          "summary": "指定した種類の描画コンテキストを取得します。",
+          "aliases": [
+            "getContext('2d')"
+          ],
+          "constraints": [
+            "同じ種類で再取得すると同一コンテキストが返ります。"
+          ],
+          "relatedIds": [
+            "DAY-19",
+            "LAB-19",
+            "CHEAT-2.3.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "canvas"
+          ],
+          "scopeDetailIds": [
+            "2.3.1-context"
+          ],
+          "syntax": "canvas.getContext('2d', options)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "contextId",
+              "type": "DOMString",
+              "description": "2dなどの種類。",
+              "required": true
+            },
+            {
+              "name": "options",
+              "type": "object",
+              "description": "コンテキストの属性。",
+              "required": false
+            }
+          ],
+          "returns": {
+            "type": "RenderingContext | null",
+            "description": "2dならCanvasRenderingContext2D。未対応または既に異なるモードに固定されていればnullです。"
+          },
+          "exceptions": [
+            {
+              "name": "InvalidStateError",
+              "condition": "既にOffscreenCanvasへ制御を移した場合。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const c=document.createElement('canvas');c.width=40;c.height=40;const ctx=c.getContext('2d');const alpha=(x,y)=>ctx.getImageData(x,y,1,1).data[3];console.log(ctx===c.getContext('2d'),c.getContext('webgl')===null);",
+            "context": "ブラウザの独立したclassic script。40×40の未接続Canvasを使用します。",
+            "labId": "LAB-19"
+          }
+        },
+        {
+          "id": "REF-2.3.1-canvas-context",
+          "kind": "interface",
+          "name": "CanvasRenderingContext2D",
+          "summary": "Canvasの2D描画状態と描画メソッドを提供します。",
+          "aliases": [],
+          "constraints": [
+            "パス・状態・ビットマップは異なるものです。"
+          ],
+          "relatedIds": [
+            "DAY-19",
+            "LAB-19",
+            "CHEAT-2.3.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "canvas"
+          ],
+          "scopeDetailIds": [
+            "2.3.1-context"
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const c=document.createElement('canvas');c.width=40;c.height=40;const ctx=c.getContext('2d');const alpha=(x,y)=>ctx.getImageData(x,y,1,1).data[3];console.log(ctx.canvas===c);",
+            "context": "ブラウザの独立したclassic script。40×40の未接続Canvasを使用します。",
+            "labId": "LAB-19"
+          }
+        },
+        {
+          "id": "REF-2.3.1-svg",
+          "kind": "concept",
+          "name": "SVGとCanvasの比較",
+          "summary": "SVGは要素によるベクター図形、Canvasは描画命令でビットマップを更新します。",
+          "aliases": [
+            "SVG"
+          ],
+          "constraints": [
+            "Canvasで描いた矩形は個別のDOM要素になりません。SVGのインライン図形はDOMから参照できます。",
+            "Canvasでも高解像度のビットマップを用意できます。SVGでも埋め込み画像はラスター画像です。"
+          ],
+          "relatedIds": [
+            "DAY-19",
+            "LAB-19",
+            "CHEAT-2.3.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "canvas",
+            "svg"
+          ],
+          "scopeDetailIds": [
+            "2.3.1-context"
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const c=document.createElement('canvas');c.width=40;c.height=40;const ctx=c.getContext('2d');const alpha=(x,y)=>ctx.getImageData(x,y,1,1).data[3];ctx.fillRect(0,0,10,10);console.log(c.children.length);",
+            "context": "ブラウザの独立したclassic script。40×40の未接続Canvasを使用します。",
+            "labId": "LAB-19"
+          }
+        }
+      ]
+    },
+    {
+      "id": "REF-2.3.1-s2",
+      "title": "パスと描画",
+      "items": [
+        {
+          "id": "REF-2.3.1-begin-path",
+          "kind": "method",
+          "name": "CanvasRenderingContext2D.beginPath()",
+          "summary": "現在のデフォルトパスを空にします。",
+          "aliases": [],
+          "constraints": [
+            "既に描画済みの画素は消去しません。"
+          ],
+          "relatedIds": [
+            "DAY-19",
+            "LAB-19",
+            "CHEAT-2.3.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "canvas"
+          ],
+          "scopeDetailIds": [
+            "2.3.1-paths"
+          ],
+          "syntax": "ctx.beginPath()",
+          "syntaxLanguage": "javascript",
+          "parameters": [],
+          "returns": {
+            "type": "undefined",
+            "description": "戻り値はありません。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "const c=document.createElement('canvas');c.width=40;c.height=40;const ctx=c.getContext('2d');const alpha=(x,y)=>ctx.getImageData(x,y,1,1).data[3];ctx.rect(0,0,10,10);ctx.beginPath();ctx.fill();console.log(alpha(5,5));",
+            "context": "ブラウザの独立したclassic script。40×40の未接続Canvasを使用します。",
+            "labId": "LAB-19"
+          }
+        },
+        {
+          "id": "REF-2.3.1-move-to",
+          "kind": "method",
+          "name": "CanvasRenderingContext2D.moveTo()",
+          "summary": "新しいサブパスの始点を指定します。",
+          "aliases": [],
+          "constraints": [
+            "前の点から線を引きません。"
+          ],
+          "relatedIds": [
+            "DAY-19",
+            "LAB-19",
+            "CHEAT-2.3.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "canvas"
+          ],
+          "scopeDetailIds": [
+            "2.3.1-paths"
+          ],
+          "syntax": "ctx.moveTo(x, y)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "unrestricted double",
+              "description": "始点X。",
+              "required": true
+            },
+            {
+              "name": "y",
+              "type": "unrestricted double",
+              "description": "始点Y。",
+              "required": true
+            }
+          ],
+          "returns": {
+            "type": "undefined",
+            "description": "戻り値はありません。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "const c=document.createElement('canvas');c.width=40;c.height=40;const ctx=c.getContext('2d');const alpha=(x,y)=>ctx.getImageData(x,y,1,1).data[3];ctx.moveTo(1,1);ctx.lineTo(20,1);ctx.lineTo(20,20);ctx.closePath();console.log(ctx.isPointInPath(15,5));",
+            "context": "ブラウザの独立したclassic script。40×40の未接続Canvasを使用します。",
+            "labId": "LAB-19"
+          }
+        },
+        {
+          "id": "REF-2.3.1-line-to",
+          "kind": "method",
+          "name": "CanvasRenderingContext2D.lineTo()",
+          "summary": "現在の点から指定点へ直線を追加します。",
+          "aliases": [],
+          "constraints": [
+            "呼び出しだけでは画素を更新しません。"
+          ],
+          "relatedIds": [
+            "DAY-19",
+            "LAB-19",
+            "CHEAT-2.3.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "canvas"
+          ],
+          "scopeDetailIds": [
+            "2.3.1-paths"
+          ],
+          "syntax": "ctx.lineTo(x, y)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "unrestricted double",
+              "description": "終点X。",
+              "required": true
+            },
+            {
+              "name": "y",
+              "type": "unrestricted double",
+              "description": "終点Y。",
+              "required": true
+            }
+          ],
+          "returns": {
+            "type": "undefined",
+            "description": "戻り値はありません。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "const c=document.createElement('canvas');c.width=40;c.height=40;const ctx=c.getContext('2d');const alpha=(x,y)=>ctx.getImageData(x,y,1,1).data[3];ctx.moveTo(1,1);ctx.lineTo(21,1);ctx.lineTo(21,21);ctx.fill();console.log(alpha(15,5));",
+            "context": "ブラウザの独立したclassic script。40×40の未接続Canvasを使用します。",
+            "labId": "LAB-19"
+          }
+        },
+        {
+          "id": "REF-2.3.1-close-path",
+          "kind": "method",
+          "name": "CanvasRenderingContext2D.closePath()",
+          "summary": "現在のサブパスを始点につないで閉じます。",
+          "aliases": [],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-19",
+            "LAB-19",
+            "CHEAT-2.3.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "canvas"
+          ],
+          "scopeDetailIds": [
+            "2.3.1-paths"
+          ],
+          "syntax": "ctx.closePath()",
+          "syntaxLanguage": "javascript",
+          "parameters": [],
+          "returns": {
+            "type": "undefined",
+            "description": "戻り値はありません。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "const c=document.createElement('canvas');c.width=40;c.height=40;const ctx=c.getContext('2d');const alpha=(x,y)=>ctx.getImageData(x,y,1,1).data[3];ctx.moveTo(2,2);ctx.lineTo(22,2);ctx.lineTo(22,22);ctx.closePath();ctx.lineWidth=4;ctx.stroke();console.log(alpha(12,12));",
+            "context": "ブラウザの独立したclassic script。40×40の未接続Canvasを使用します。",
+            "labId": "LAB-19"
+          }
+        },
+        {
+          "id": "REF-2.3.1-rect",
+          "kind": "method",
+          "name": "CanvasRenderingContext2D.rect()",
+          "summary": "矩形の閉じたサブパスを追加します。",
+          "aliases": [],
+          "constraints": [
+            "直接描画するfillRectとは異なります。"
+          ],
+          "relatedIds": [
+            "DAY-19",
+            "LAB-19",
+            "CHEAT-2.3.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "canvas"
+          ],
+          "scopeDetailIds": [
+            "2.3.1-paths"
+          ],
+          "syntax": "ctx.rect(x, y, w, h)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "unrestricted double",
+              "description": "始点X。",
+              "required": true
+            },
+            {
+              "name": "y",
+              "type": "unrestricted double",
+              "description": "始点Y。",
+              "required": true
+            },
+            {
+              "name": "w",
+              "type": "unrestricted double",
+              "description": "幅。",
+              "required": true
+            },
+            {
+              "name": "h",
+              "type": "unrestricted double",
+              "description": "高さ。",
+              "required": true
+            }
+          ],
+          "returns": {
+            "type": "undefined",
+            "description": "戻り値はありません。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "const c=document.createElement('canvas');c.width=40;c.height=40;const ctx=c.getContext('2d');const alpha=(x,y)=>ctx.getImageData(x,y,1,1).data[3];ctx.rect(0,0,10,10);console.log(alpha(5,5));ctx.fill();console.log(alpha(5,5));",
+            "context": "ブラウザの独立したclassic script。40×40の未接続Canvasを使用します。",
+            "labId": "LAB-19"
+          }
+        },
+        {
+          "id": "REF-2.3.1-stroke",
+          "kind": "method",
+          "name": "CanvasRenderingContext2D.stroke()",
+          "summary": "現在のパスまたは指定したPath2Dの輪郭を描きます。",
+          "aliases": [],
+          "constraints": [
+            "strokeStyleとlineWidthなどを使います。パスは消去しません。"
+          ],
+          "relatedIds": [
+            "DAY-19",
+            "LAB-19",
+            "CHEAT-2.3.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "canvas"
+          ],
+          "scopeDetailIds": [
+            "2.3.1-paths"
+          ],
+          "syntax": "ctx.stroke(); ctx.stroke(path)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "path",
+              "type": "Path2D",
+              "description": "指定しない場合は現在のパス。",
+              "required": false
+            }
+          ],
+          "returns": {
+            "type": "undefined",
+            "description": "戻り値はありません。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "const c=document.createElement('canvas');c.width=40;c.height=40;const ctx=c.getContext('2d');const alpha=(x,y)=>ctx.getImageData(x,y,1,1).data[3];ctx.moveTo(2,10);ctx.lineTo(30,10);ctx.lineWidth=4;ctx.stroke();console.log(alpha(15,10),alpha(15,20));",
+            "context": "ブラウザの独立したclassic script。40×40の未接続Canvasを使用します。",
+            "labId": "LAB-19"
+          }
+        },
+        {
+          "id": "REF-2.3.1-fill",
+          "kind": "method",
+          "name": "CanvasRenderingContext2D.fill()",
+          "summary": "現在のパスまたは指定Path2Dの内部を塗りつぶします。",
+          "aliases": [],
+          "constraints": [
+            "開いたサブパスも塗りつぶし時には暗黙に閉じます。パス自体は変更しません。"
+          ],
+          "relatedIds": [
+            "DAY-19",
+            "LAB-19",
+            "CHEAT-2.3.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "canvas"
+          ],
+          "scopeDetailIds": [
+            "2.3.1-paths"
+          ],
+          "syntax": "ctx.fill([fillRule]); ctx.fill(path, [fillRule])",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "path",
+              "type": "Path2D",
+              "description": "Path2Dを渡すオーバーロードのみ。",
+              "required": false
+            },
+            {
+              "name": "fillRule",
+              "type": "CanvasFillRule",
+              "description": "nonzeroまたはevenodd。",
+              "required": false,
+              "defaultValue": "nonzero"
+            }
+          ],
+          "returns": {
+            "type": "undefined",
+            "description": "戻り値はありません。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "const c=document.createElement('canvas');c.width=40;c.height=40;const ctx=c.getContext('2d');const alpha=(x,y)=>ctx.getImageData(x,y,1,1).data[3];ctx.rect(0,0,30,30);ctx.rect(10,10,10,10);ctx.fill('evenodd');console.log(alpha(5,5),alpha(15,15));",
+            "context": "ブラウザの独立したclassic script。40×40の未接続Canvasを使用します。",
+            "labId": "LAB-19"
+          }
+        },
+        {
+          "id": "REF-2.3.1-is-point-in-path",
+          "kind": "method",
+          "name": "CanvasRenderingContext2D.isPointInPath()",
+          "summary": "点がパスの内部または境界にあるか判定します。",
+          "aliases": [],
+          "constraints": [
+            "判定点の座標自体は現在の変換行列で変換されません。"
+          ],
+          "relatedIds": [
+            "DAY-19",
+            "LAB-19",
+            "CHEAT-2.3.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "canvas"
+          ],
+          "scopeDetailIds": [
+            "2.3.1-paths"
+          ],
+          "syntax": "ctx.isPointInPath(x,y[,fillRule]); ctx.isPointInPath(path,x,y[,fillRule])",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "path",
+              "type": "Path2D",
+              "description": "Path2D版のみ。",
+              "required": false
+            },
+            {
+              "name": "x",
+              "type": "unrestricted double",
+              "description": "判定点X。",
+              "required": true
+            },
+            {
+              "name": "y",
+              "type": "unrestricted double",
+              "description": "判定点Y。",
+              "required": true
+            },
+            {
+              "name": "fillRule",
+              "type": "CanvasFillRule",
+              "description": "内部判定規則。",
+              "required": false,
+              "defaultValue": "nonzero"
+            }
+          ],
+          "returns": {
+            "type": "boolean",
+            "description": "内部・境界ならtrue。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "const c=document.createElement('canvas');c.width=40;c.height=40;const ctx=c.getContext('2d');const alpha=(x,y)=>ctx.getImageData(x,y,1,1).data[3];ctx.rect(0,0,10,10);console.log(ctx.isPointInPath(5,5),ctx.isPointInPath(15,15));",
+            "context": "ブラウザの独立したclassic script。40×40の未接続Canvasを使用します。",
+            "labId": "LAB-19"
+          }
+        },
+        {
+          "id": "REF-2.3.1-fill-style",
+          "kind": "property",
+          "name": "CanvasRenderingContext2D.fillStyle",
+          "summary": "塗りつぶしの色・グラデーション・パターンを指定します。",
+          "aliases": [],
+          "constraints": [
+            "不正な色文字列は無視されます。既定値は黒です。"
+          ],
+          "relatedIds": [
+            "DAY-19",
+            "LAB-19",
+            "CHEAT-2.3.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "canvas"
+          ],
+          "scopeDetailIds": [
+            "2.3.1-paths"
+          ],
+          "syntax": "ctx.fillStyle",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "DOMString | CanvasGradient | CanvasPattern",
+            "description": "塗りつぶしの色・グラデーション・パターンを指定します。",
+            "readOnly": false
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const c=document.createElement('canvas');c.width=40;c.height=40;const ctx=c.getContext('2d');const alpha=(x,y)=>ctx.getImageData(x,y,1,1).data[3];ctx.fillStyle='red';ctx.fillRect(0,0,10,10);console.log(ctx.getImageData(5,5,1,1).data[0]);",
+            "context": "ブラウザの独立したclassic script。40×40の未接続Canvasを使用します。",
+            "labId": "LAB-19"
+          }
+        },
+        {
+          "id": "REF-2.3.1-stroke-style",
+          "kind": "property",
+          "name": "CanvasRenderingContext2D.strokeStyle",
+          "summary": "輪郭描画の色・グラデーション・パターンを指定します。",
+          "aliases": [],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-19",
+            "LAB-19",
+            "CHEAT-2.3.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "canvas"
+          ],
+          "scopeDetailIds": [
+            "2.3.1-paths"
+          ],
+          "syntax": "ctx.strokeStyle",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "DOMString | CanvasGradient | CanvasPattern",
+            "description": "輪郭描画の色・グラデーション・パターンを指定します。",
+            "readOnly": false
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const c=document.createElement('canvas');c.width=40;c.height=40;const ctx=c.getContext('2d');const alpha=(x,y)=>ctx.getImageData(x,y,1,1).data[3];ctx.strokeStyle='blue';ctx.lineWidth=4;ctx.strokeRect(5,5,20,20);console.log(ctx.getImageData(5,15,1,1).data[2]);",
+            "context": "ブラウザの独立したclassic script。40×40の未接続Canvasを使用します。",
+            "labId": "LAB-19"
+          }
+        },
+        {
+          "id": "REF-2.3.1-line-width",
+          "kind": "property",
+          "name": "CanvasRenderingContext2D.lineWidth",
+          "summary": "線幅を指定します。",
+          "aliases": [],
+          "constraints": [
+            "既定値1。0以下、NaN、無限大は無視されます。"
+          ],
+          "relatedIds": [
+            "DAY-19",
+            "LAB-19",
+            "CHEAT-2.3.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "canvas"
+          ],
+          "scopeDetailIds": [
+            "2.3.1-paths"
+          ],
+          "syntax": "ctx.lineWidth",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "unrestricted double",
+            "description": "線幅を指定します。",
+            "readOnly": false
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const c=document.createElement('canvas');c.width=40;c.height=40;const ctx=c.getContext('2d');const alpha=(x,y)=>ctx.getImageData(x,y,1,1).data[3];ctx.lineWidth=3;ctx.lineWidth=0;console.log(ctx.lineWidth);",
+            "context": "ブラウザの独立したclassic script。40×40の未接続Canvasを使用します。",
+            "labId": "LAB-19"
+          }
+        }
+      ]
+    },
+    {
+      "id": "REF-2.3.1-s3",
+      "title": "矩形の直接描画",
+      "items": [
+        {
+          "id": "REF-2.3.1-fill-rect",
+          "kind": "method",
+          "name": "CanvasRenderingContext2D.fillRect()",
+          "summary": "矩形の内部を直接塗ります。",
+          "aliases": [],
+          "constraints": [
+            "現在のパスは変更しません。"
+          ],
+          "relatedIds": [
+            "DAY-19",
+            "LAB-19",
+            "CHEAT-2.3.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "canvas"
+          ],
+          "scopeDetailIds": [
+            "2.3.1-rectangles"
+          ],
+          "syntax": "ctx.fillRect(x,y,w,h)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "unrestricted double",
+              "description": "始点X。",
+              "required": true
+            },
+            {
+              "name": "y",
+              "type": "unrestricted double",
+              "description": "始点Y。",
+              "required": true
+            },
+            {
+              "name": "w",
+              "type": "unrestricted double",
+              "description": "幅。",
+              "required": true
+            },
+            {
+              "name": "h",
+              "type": "unrestricted double",
+              "description": "高さ。",
+              "required": true
+            }
+          ],
+          "returns": {
+            "type": "undefined",
+            "description": "戻り値はありません。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "const c=document.createElement('canvas');c.width=40;c.height=40;const ctx=c.getContext('2d');const alpha=(x,y)=>ctx.getImageData(x,y,1,1).data[3];ctx.fillRect(0,0,10,10);console.log(alpha(5,5),ctx.isPointInPath(5,5));",
+            "context": "ブラウザの独立したclassic script。40×40の未接続Canvasを使用します。",
+            "labId": "LAB-19"
+          }
+        },
+        {
+          "id": "REF-2.3.1-stroke-rect",
+          "kind": "method",
+          "name": "CanvasRenderingContext2D.strokeRect()",
+          "summary": "矩形の輪郭を直接描きます。",
+          "aliases": [],
+          "constraints": [
+            "現在のパスは変更しません。"
+          ],
+          "relatedIds": [
+            "DAY-19",
+            "LAB-19",
+            "CHEAT-2.3.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "canvas"
+          ],
+          "scopeDetailIds": [
+            "2.3.1-rectangles"
+          ],
+          "syntax": "ctx.strokeRect(x,y,w,h)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "unrestricted double",
+              "description": "始点X。",
+              "required": true
+            },
+            {
+              "name": "y",
+              "type": "unrestricted double",
+              "description": "始点Y。",
+              "required": true
+            },
+            {
+              "name": "w",
+              "type": "unrestricted double",
+              "description": "幅。",
+              "required": true
+            },
+            {
+              "name": "h",
+              "type": "unrestricted double",
+              "description": "高さ。",
+              "required": true
+            }
+          ],
+          "returns": {
+            "type": "undefined",
+            "description": "戻り値はありません。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "const c=document.createElement('canvas');c.width=40;c.height=40;const ctx=c.getContext('2d');const alpha=(x,y)=>ctx.getImageData(x,y,1,1).data[3];ctx.lineWidth=4;ctx.strokeRect(5,5,20,20);console.log(alpha(5,15),alpha(15,15));",
+            "context": "ブラウザの独立したclassic script。40×40の未接続Canvasを使用します。",
+            "labId": "LAB-19"
+          }
+        },
+        {
+          "id": "REF-2.3.1-clear-rect",
+          "kind": "method",
+          "name": "CanvasRenderingContext2D.clearRect()",
+          "summary": "矩形の画素を透明な黒に消去します。",
+          "aliases": [],
+          "constraints": [
+            "現在の変換とクリッピングは適用されます。現在のパスは消去しません。"
+          ],
+          "relatedIds": [
+            "DAY-19",
+            "LAB-19",
+            "CHEAT-2.3.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "canvas"
+          ],
+          "scopeDetailIds": [
+            "2.3.1-rectangles"
+          ],
+          "syntax": "ctx.clearRect(x,y,w,h)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "unrestricted double",
+              "description": "始点X。",
+              "required": true
+            },
+            {
+              "name": "y",
+              "type": "unrestricted double",
+              "description": "始点Y。",
+              "required": true
+            },
+            {
+              "name": "w",
+              "type": "unrestricted double",
+              "description": "幅。",
+              "required": true
+            },
+            {
+              "name": "h",
+              "type": "unrestricted double",
+              "description": "高さ。",
+              "required": true
+            }
+          ],
+          "returns": {
+            "type": "undefined",
+            "description": "戻り値はありません。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "const c=document.createElement('canvas');c.width=40;c.height=40;const ctx=c.getContext('2d');const alpha=(x,y)=>ctx.getImageData(x,y,1,1).data[3];ctx.fillRect(0,0,20,20);ctx.clearRect(0,0,10,10);console.log(alpha(5,5),alpha(15,15));",
+            "context": "ブラウザの独立したclassic script。40×40の未接続Canvasを使用します。",
+            "labId": "LAB-19"
+          }
+        }
+      ]
+    },
+    {
+      "id": "REF-2.3.1-s4",
+      "title": "円弧とベジェ曲線",
+      "items": [
+        {
+          "id": "REF-2.3.1-arc",
+          "kind": "method",
+          "name": "CanvasRenderingContext2D.arc()",
+          "summary": "中心・半径・角度で円弧を追加します。",
+          "aliases": [],
+          "constraints": [
+            "既定の座標系では角度0は右方向、正方向は時計回りです。"
+          ],
+          "relatedIds": [
+            "DAY-19",
+            "LAB-19",
+            "CHEAT-2.3.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "canvas"
+          ],
+          "scopeDetailIds": [
+            "2.3.1-curves"
+          ],
+          "syntax": "ctx.arc(x,y,radius,startAngle,endAngle[,counterclockwise])",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "unrestricted double",
+              "description": "中心X。",
+              "required": true
+            },
+            {
+              "name": "y",
+              "type": "unrestricted double",
+              "description": "中心Y。",
+              "required": true
+            },
+            {
+              "name": "radius",
+              "type": "unrestricted double",
+              "description": "半径。",
+              "required": true
+            },
+            {
+              "name": "startAngle",
+              "type": "unrestricted double",
+              "description": "開始角（ラジアン）。",
+              "required": true
+            },
+            {
+              "name": "endAngle",
+              "type": "unrestricted double",
+              "description": "終了角（ラジアン）。",
+              "required": true
+            },
+            {
+              "name": "counterclockwise",
+              "type": "boolean",
+              "description": "反時計回りか。",
+              "required": false,
+              "defaultValue": "false"
+            }
+          ],
+          "returns": {
+            "type": "undefined",
+            "description": "戻り値はありません。"
+          },
+          "exceptions": [
+            {
+              "name": "IndexSizeError",
+              "condition": "半径が負の場合。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const c=document.createElement('canvas');c.width=40;c.height=40;const ctx=c.getContext('2d');const alpha=(x,y)=>ctx.getImageData(x,y,1,1).data[3];ctx.arc(20,20,10,0,2*Math.PI);ctx.fill();console.log(alpha(20,20),alpha(2,2));try{ctx.arc(0,0,-1,0,1)}catch(e){console.log(e.name)}",
+            "context": "ブラウザの独立したclassic script。40×40の未接続Canvasを使用します。",
+            "labId": "LAB-19"
+          }
+        },
+        {
+          "id": "REF-2.3.1-arc-to",
+          "kind": "method",
+          "name": "CanvasRenderingContext2D.arcTo()",
+          "summary": "現在点と2点で定まる2本の線に接する円弧を追加します。",
+          "aliases": [],
+          "constraints": [
+            "半径0または3点が同一直線上などでは直線になります。指定した第2点は円弧の終点そのものではありません。"
+          ],
+          "relatedIds": [
+            "DAY-19",
+            "LAB-19",
+            "CHEAT-2.3.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "canvas"
+          ],
+          "scopeDetailIds": [
+            "2.3.1-curves"
+          ],
+          "syntax": "ctx.arcTo(x1,y1,x2,y2,radius)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "x1",
+              "type": "unrestricted double",
+              "description": "接線の交点X。",
+              "required": true
+            },
+            {
+              "name": "y1",
+              "type": "unrestricted double",
+              "description": "接線の交点Y。",
+              "required": true
+            },
+            {
+              "name": "x2",
+              "type": "unrestricted double",
+              "description": "第2接線上の点X。",
+              "required": true
+            },
+            {
+              "name": "y2",
+              "type": "unrestricted double",
+              "description": "第2接線上の点Y。",
+              "required": true
+            },
+            {
+              "name": "radius",
+              "type": "unrestricted double",
+              "description": "半径。",
+              "required": true
+            }
+          ],
+          "returns": {
+            "type": "undefined",
+            "description": "戻り値はありません。"
+          },
+          "exceptions": [
+            {
+              "name": "IndexSizeError",
+              "condition": "半径が負の場合。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const c=document.createElement('canvas');c.width=40;c.height=40;const ctx=c.getContext('2d');const alpha=(x,y)=>ctx.getImageData(x,y,1,1).data[3];ctx.moveTo(2,10);ctx.arcTo(20,10,20,30,5);ctx.lineTo(20,30);ctx.lineWidth=4;ctx.stroke();console.log(alpha(8,10),alpha(20,25));try{ctx.arcTo(1,1,2,2,-1)}catch(e){console.log(e.name)}",
+            "context": "ブラウザの独立したclassic script。40×40の未接続Canvasを使用します。",
+            "labId": "LAB-19"
+          }
+        },
+        {
+          "id": "REF-2.3.1-bezier",
+          "kind": "method",
+          "name": "CanvasRenderingContext2D.bezierCurveTo()",
+          "summary": "2つの制御点と終点で3次ベジェ曲線を追加します。",
+          "aliases": [],
+          "constraints": [
+            "制御点は通常、曲線が通過する点ではありません。"
+          ],
+          "relatedIds": [
+            "DAY-19",
+            "LAB-19",
+            "CHEAT-2.3.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "canvas"
+          ],
+          "scopeDetailIds": [
+            "2.3.1-curves"
+          ],
+          "syntax": "ctx.bezierCurveTo(cp1x,cp1y,cp2x,cp2y,x,y)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "cp1x",
+              "type": "unrestricted double",
+              "description": "第1制御点X。",
+              "required": true
+            },
+            {
+              "name": "cp1y",
+              "type": "unrestricted double",
+              "description": "第1制御点Y。",
+              "required": true
+            },
+            {
+              "name": "cp2x",
+              "type": "unrestricted double",
+              "description": "第2制御点X。",
+              "required": true
+            },
+            {
+              "name": "cp2y",
+              "type": "unrestricted double",
+              "description": "第2制御点Y。",
+              "required": true
+            },
+            {
+              "name": "x",
+              "type": "unrestricted double",
+              "description": "終点X。",
+              "required": true
+            },
+            {
+              "name": "y",
+              "type": "unrestricted double",
+              "description": "終点Y。",
+              "required": true
+            }
+          ],
+          "returns": {
+            "type": "undefined",
+            "description": "戻り値はありません。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "const c=document.createElement('canvas');c.width=40;c.height=40;const ctx=c.getContext('2d');const alpha=(x,y)=>ctx.getImageData(x,y,1,1).data[3];ctx.moveTo(0,0);ctx.bezierCurveTo(10,0,20,0,30,0);ctx.lineWidth=4;ctx.stroke();console.log(alpha(15,1));",
+            "context": "ブラウザの独立したclassic script。40×40の未接続Canvasを使用します。",
+            "labId": "LAB-19"
+          }
+        },
+        {
+          "id": "REF-2.3.1-quadratic",
+          "kind": "method",
+          "name": "CanvasRenderingContext2D.quadraticCurveTo()",
+          "summary": "1つの制御点と終点で2次ベジェ曲線を追加します。",
+          "aliases": [],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-19",
+            "LAB-19",
+            "CHEAT-2.3.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "canvas"
+          ],
+          "scopeDetailIds": [
+            "2.3.1-curves"
+          ],
+          "syntax": "ctx.quadraticCurveTo(cpx,cpy,x,y)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "cpx",
+              "type": "unrestricted double",
+              "description": "制御点X。",
+              "required": true
+            },
+            {
+              "name": "cpy",
+              "type": "unrestricted double",
+              "description": "制御点Y。",
+              "required": true
+            },
+            {
+              "name": "x",
+              "type": "unrestricted double",
+              "description": "終点X。",
+              "required": true
+            },
+            {
+              "name": "y",
+              "type": "unrestricted double",
+              "description": "終点Y。",
+              "required": true
+            }
+          ],
+          "returns": {
+            "type": "undefined",
+            "description": "戻り値はありません。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "const c=document.createElement('canvas');c.width=40;c.height=40;const ctx=c.getContext('2d');const alpha=(x,y)=>ctx.getImageData(x,y,1,1).data[3];ctx.moveTo(0,10);ctx.quadraticCurveTo(15,10,30,10);ctx.lineWidth=4;ctx.stroke();console.log(alpha(15,10));",
+            "context": "ブラウザの独立したclassic script。40×40の未接続Canvasを使用します。",
+            "labId": "LAB-19"
+          }
+        }
+      ]
+    },
+    {
+      "id": "REF-2.3.1-s5",
+      "title": "文字描画と計測",
+      "items": [
+        {
+          "id": "REF-2.3.1-font",
+          "kind": "property",
+          "name": "CanvasRenderingContext2D.font",
+          "summary": "文字のCSS font指定を設定します。",
+          "aliases": [],
+          "constraints": [
+            "既定値10px sans-serif。無効な指定は無視されます。"
+          ],
+          "relatedIds": [
+            "DAY-19",
+            "LAB-19",
+            "CHEAT-2.3.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "canvas"
+          ],
+          "scopeDetailIds": [
+            "2.3.1-text"
+          ],
+          "syntax": "ctx.font",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "DOMString",
+            "description": "文字のCSS font指定を設定します。",
+            "readOnly": false
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const c=document.createElement('canvas');c.width=40;c.height=40;const ctx=c.getContext('2d');const alpha=(x,y)=>ctx.getImageData(x,y,1,1).data[3];ctx.font='20px sans-serif';console.log(ctx.font.includes('20px'));",
+            "context": "ブラウザの独立したclassic script。40×40の未接続Canvasを使用します。",
+            "labId": "LAB-19"
+          }
+        },
+        {
+          "id": "REF-2.3.1-measure-text",
+          "kind": "method",
+          "name": "CanvasRenderingContext2D.measureText()",
+          "summary": "現在のフォント設定で文字列の寸法を計測します。",
+          "aliases": [],
+          "constraints": [
+            "描画は行いません。widthはCSSピクセル単位の進み幅で、インクの境界幅とは限りません。"
+          ],
+          "relatedIds": [
+            "DAY-19",
+            "LAB-19",
+            "CHEAT-2.3.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "canvas"
+          ],
+          "scopeDetailIds": [
+            "2.3.1-text"
+          ],
+          "syntax": "ctx.measureText(text)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "text",
+              "type": "DOMString",
+              "description": "計測する文字列。",
+              "required": true
+            }
+          ],
+          "returns": {
+            "type": "TextMetrics",
+            "description": "widthなどの文字寸法情報。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "const c=document.createElement('canvas');c.width=40;c.height=40;const ctx=c.getContext('2d');const alpha=(x,y)=>ctx.getImageData(x,y,1,1).data[3];ctx.font='20px sans-serif';console.log(ctx.measureText('A').width>0,alpha(5,5));",
+            "context": "ブラウザの独立したclassic script。40×40の未接続Canvasを使用します。",
+            "labId": "LAB-19"
+          }
+        },
+        {
+          "id": "REF-2.3.1-fill-text",
+          "kind": "method",
+          "name": "CanvasRenderingContext2D.fillText()",
+          "summary": "文字の内部を直接塗りつぶして描画します。",
+          "aliases": [],
+          "constraints": [
+            "現在のパスは変更しません。textAlignとtextBaselineで基準点が変わります。"
+          ],
+          "relatedIds": [
+            "DAY-19",
+            "LAB-19",
+            "CHEAT-2.3.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "canvas"
+          ],
+          "scopeDetailIds": [
+            "2.3.1-text"
+          ],
+          "syntax": "ctx.fillText(text,x,y[,maxWidth])",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "text",
+              "type": "DOMString",
+              "description": "描く文字列。",
+              "required": true
+            },
+            {
+              "name": "x",
+              "type": "unrestricted double",
+              "description": "基準点X。",
+              "required": true
+            },
+            {
+              "name": "y",
+              "type": "unrestricted double",
+              "description": "基準点Y。",
+              "required": true
+            },
+            {
+              "name": "maxWidth",
+              "type": "unrestricted double",
+              "description": "描画幅の上限。",
+              "required": false
+            }
+          ],
+          "returns": {
+            "type": "undefined",
+            "description": "戻り値はありません。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "const c=document.createElement('canvas');c.width=40;c.height=40;const ctx=c.getContext('2d');const alpha=(x,y)=>ctx.getImageData(x,y,1,1).data[3];ctx.font='20px sans-serif';ctx.fillText('A',5,25);console.log(ctx.getImageData(0,0,40,40).data.some((v,i)=>i%4===3&&v>0));",
+            "context": "ブラウザの独立したclassic script。40×40の未接続Canvasを使用します。",
+            "labId": "LAB-19"
+          }
+        },
+        {
+          "id": "REF-2.3.1-stroke-text",
+          "kind": "method",
+          "name": "CanvasRenderingContext2D.strokeText()",
+          "summary": "文字の輪郭を直接描画します。",
+          "aliases": [],
+          "constraints": [
+            "現在のパスは変更しません。"
+          ],
+          "relatedIds": [
+            "DAY-19",
+            "LAB-19",
+            "CHEAT-2.3.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "canvas"
+          ],
+          "scopeDetailIds": [
+            "2.3.1-text"
+          ],
+          "syntax": "ctx.strokeText(text,x,y[,maxWidth])",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "text",
+              "type": "DOMString",
+              "description": "描く文字列。",
+              "required": true
+            },
+            {
+              "name": "x",
+              "type": "unrestricted double",
+              "description": "基準点X。",
+              "required": true
+            },
+            {
+              "name": "y",
+              "type": "unrestricted double",
+              "description": "基準点Y。",
+              "required": true
+            },
+            {
+              "name": "maxWidth",
+              "type": "unrestricted double",
+              "description": "描画幅の上限。",
+              "required": false
+            }
+          ],
+          "returns": {
+            "type": "undefined",
+            "description": "戻り値はありません。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "const c=document.createElement('canvas');c.width=40;c.height=40;const ctx=c.getContext('2d');const alpha=(x,y)=>ctx.getImageData(x,y,1,1).data[3];ctx.font='20px sans-serif';ctx.strokeText('A',5,25);console.log(ctx.getImageData(0,0,40,40).data.some((v,i)=>i%4===3&&v>0));",
+            "context": "ブラウザの独立したclassic script。40×40の未接続Canvasを使用します。",
+            "labId": "LAB-19"
+          }
+        }
+      ]
+    },
+    {
+      "id": "REF-2.3.1-s6",
+      "title": "描画状態とクリッピング",
+      "items": [
+        {
+          "id": "REF-2.3.1-save",
+          "kind": "method",
+          "name": "CanvasRenderingContext2D.save()",
+          "summary": "現在の描画状態をスタックに保存します。",
+          "aliases": [],
+          "constraints": [
+            "変換行列・クリップ・スタイルなどを保存します。ビットマップや現在のパスは保存しません。"
+          ],
+          "relatedIds": [
+            "DAY-20",
+            "LAB-20",
+            "CHEAT-2.3.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "canvas"
+          ],
+          "scopeDetailIds": [
+            "2.3.1-state"
+          ],
+          "syntax": "ctx.save()",
+          "syntaxLanguage": "javascript",
+          "parameters": [],
+          "returns": {
+            "type": "undefined",
+            "description": "戻り値はありません。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "const c=document.createElement('canvas');c.width=40;c.height=40;const ctx=c.getContext('2d');const alpha=(x,y)=>ctx.getImageData(x,y,1,1).data[3];ctx.fillStyle='red';ctx.save();ctx.fillStyle='blue';ctx.restore();console.log(ctx.fillStyle);",
+            "context": "ブラウザの独立したclassic script。40×40の未接続Canvasを使用します。",
+            "labId": "LAB-20"
+          }
+        },
+        {
+          "id": "REF-2.3.1-restore",
+          "kind": "method",
+          "name": "CanvasRenderingContext2D.restore()",
+          "summary": "スタックの最後の描画状態を復元します。",
+          "aliases": [],
+          "constraints": [
+            "空スタックなら何もしません。描画済みの画素は巻き戻りません。"
+          ],
+          "relatedIds": [
+            "DAY-20",
+            "LAB-20",
+            "CHEAT-2.3.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "canvas"
+          ],
+          "scopeDetailIds": [
+            "2.3.1-state"
+          ],
+          "syntax": "ctx.restore()",
+          "syntaxLanguage": "javascript",
+          "parameters": [],
+          "returns": {
+            "type": "undefined",
+            "description": "戻り値はありません。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "const c=document.createElement('canvas');c.width=40;c.height=40;const ctx=c.getContext('2d');const alpha=(x,y)=>ctx.getImageData(x,y,1,1).data[3];ctx.lineWidth=3;ctx.save();ctx.lineWidth=5;ctx.restore();ctx.restore();console.log(ctx.lineWidth);",
+            "context": "ブラウザの独立したclassic script。40×40の未接続Canvasを使用します。",
+            "labId": "LAB-20"
+          }
+        },
+        {
+          "id": "REF-2.3.1-clip",
+          "kind": "method",
+          "name": "CanvasRenderingContext2D.clip()",
+          "summary": "現在のクリッピング領域とパスの内部の共通部分を新たなクリップにします。",
+          "aliases": [],
+          "constraints": [
+            "クリップの拡大・解除には保存した状態へのrestoreなどが必要です。clip自体は描画しません。"
+          ],
+          "relatedIds": [
+            "DAY-20",
+            "LAB-20",
+            "CHEAT-2.3.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "canvas"
+          ],
+          "scopeDetailIds": [
+            "2.3.1-state"
+          ],
+          "syntax": "ctx.clip([fillRule]); ctx.clip(path[,fillRule])",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "path",
+              "type": "Path2D",
+              "description": "Path2D版のみ。",
+              "required": false
+            },
+            {
+              "name": "fillRule",
+              "type": "CanvasFillRule",
+              "description": "内部判定規則。",
+              "required": false,
+              "defaultValue": "nonzero"
+            }
+          ],
+          "returns": {
+            "type": "undefined",
+            "description": "戻り値はありません。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "const c=document.createElement('canvas');c.width=40;c.height=40;const ctx=c.getContext('2d');const alpha=(x,y)=>ctx.getImageData(x,y,1,1).data[3];ctx.save();ctx.rect(0,0,10,10);ctx.clip();ctx.fillRect(0,0,30,30);console.log(alpha(5,5),alpha(15,15));ctx.restore();ctx.fillRect(10,10,10,10);console.log(alpha(15,15));",
+            "context": "ブラウザの独立したclassic script。40×40の未接続Canvasを使用します。",
+            "labId": "LAB-20"
+          }
+        }
+      ]
+    },
+    {
+      "id": "REF-2.3.1-s7",
+      "title": "座標変換",
+      "items": [
+        {
+          "id": "REF-2.3.1-translate",
+          "kind": "method",
+          "name": "CanvasRenderingContext2D.translate()",
+          "summary": "現在の変換行列に平行移動を合成します。",
+          "aliases": [],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-20",
+            "LAB-20",
+            "CHEAT-2.3.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "canvas"
+          ],
+          "scopeDetailIds": [
+            "2.3.1-transform"
+          ],
+          "syntax": "ctx.translate(x,y)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "unrestricted double",
+              "description": "X方向の移動量。",
+              "required": true
+            },
+            {
+              "name": "y",
+              "type": "unrestricted double",
+              "description": "Y方向の移動量。",
+              "required": true
+            }
+          ],
+          "returns": {
+            "type": "undefined",
+            "description": "戻り値はありません。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "const c=document.createElement('canvas');c.width=40;c.height=40;const ctx=c.getContext('2d');const alpha=(x,y)=>ctx.getImageData(x,y,1,1).data[3];ctx.translate(10,0);ctx.fillRect(0,0,5,5);console.log(alpha(2,2),alpha(12,2));",
+            "context": "ブラウザの独立したclassic script。40×40の未接続Canvasを使用します。",
+            "labId": "LAB-20"
+          }
+        },
+        {
+          "id": "REF-2.3.1-scale",
+          "kind": "method",
+          "name": "CanvasRenderingContext2D.scale()",
+          "summary": "現在の変換行列に拡大縮小を合成します。",
+          "aliases": [],
+          "constraints": [
+            "負の倍率で反転できます。"
+          ],
+          "relatedIds": [
+            "DAY-20",
+            "LAB-20",
+            "CHEAT-2.3.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "canvas"
+          ],
+          "scopeDetailIds": [
+            "2.3.1-transform"
+          ],
+          "syntax": "ctx.scale(x,y)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "unrestricted double",
+              "description": "X方向の倍率。",
+              "required": true
+            },
+            {
+              "name": "y",
+              "type": "unrestricted double",
+              "description": "Y方向の倍率。",
+              "required": true
+            }
+          ],
+          "returns": {
+            "type": "undefined",
+            "description": "戻り値はありません。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "const c=document.createElement('canvas');c.width=40;c.height=40;const ctx=c.getContext('2d');const alpha=(x,y)=>ctx.getImageData(x,y,1,1).data[3];ctx.scale(2,3);console.log(ctx.getTransform().a,ctx.getTransform().d);ctx.fillRect(0,0,5,5);console.log(alpha(8,12));",
+            "context": "ブラウザの独立したclassic script。40×40の未接続Canvasを使用します。",
+            "labId": "LAB-20"
+          }
+        },
+        {
+          "id": "REF-2.3.1-rotate",
+          "kind": "method",
+          "name": "CanvasRenderingContext2D.rotate()",
+          "summary": "現在の変換行列に原点中心の回転を合成します。",
+          "aliases": [],
+          "constraints": [
+            "既定の下向きY軸では正角が時計回り。別の中心を使う場合は平行移動と組み合わせます。"
+          ],
+          "relatedIds": [
+            "DAY-20",
+            "LAB-20",
+            "CHEAT-2.3.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "canvas"
+          ],
+          "scopeDetailIds": [
+            "2.3.1-transform"
+          ],
+          "syntax": "ctx.rotate(angle)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "angle",
+              "type": "unrestricted double",
+              "description": "ラジアン。",
+              "required": true
+            }
+          ],
+          "returns": {
+            "type": "undefined",
+            "description": "戻り値はありません。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "const c=document.createElement('canvas');c.width=40;c.height=40;const ctx=c.getContext('2d');const alpha=(x,y)=>ctx.getImageData(x,y,1,1).data[3];ctx.rotate(Math.PI/2);const t=ctx.getTransform();console.log(Math.round(t.a),Math.round(t.b),Math.round(t.c),Math.round(t.d));",
+            "context": "ブラウザの独立したclassic script。40×40の未接続Canvasを使用します。",
+            "labId": "LAB-20"
+          }
+        },
+        {
+          "id": "REF-2.3.1-set-transform",
+          "kind": "method",
+          "name": "CanvasRenderingContext2D.setTransform()",
+          "summary": "現在の変換行列を指定した行列で置き換えます。",
+          "aliases": [],
+          "constraints": [
+            "点(x,y)は(ax+cy+e,bx+dy+f)へ写ります。transformとは異なり以前の行列を置換します。"
+          ],
+          "relatedIds": [
+            "DAY-20",
+            "LAB-20",
+            "CHEAT-2.3.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "canvas"
+          ],
+          "scopeDetailIds": [
+            "2.3.1-transform"
+          ],
+          "syntax": "ctx.setTransform(a,b,c,d,e,f); ctx.setTransform([matrix])",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "a",
+              "type": "unrestricted double",
+              "description": "X方向の線形係数。",
+              "required": true
+            },
+            {
+              "name": "b",
+              "type": "unrestricted double",
+              "description": "YへのX成分。",
+              "required": true
+            },
+            {
+              "name": "c",
+              "type": "unrestricted double",
+              "description": "XへのY成分。",
+              "required": true
+            },
+            {
+              "name": "d",
+              "type": "unrestricted double",
+              "description": "Y方向の線形係数。",
+              "required": true
+            },
+            {
+              "name": "e",
+              "type": "unrestricted double",
+              "description": "X平行移動。",
+              "required": true
+            },
+            {
+              "name": "f",
+              "type": "unrestricted double",
+              "description": "Y平行移動。",
+              "required": true
+            },
+            {
+              "name": "matrix",
+              "type": "DOMMatrix2DInit",
+              "description": "行列オブジェクト版のみ。",
+              "required": false,
+              "defaultValue": "{}"
+            }
+          ],
+          "returns": {
+            "type": "undefined",
+            "description": "戻り値はありません。"
+          },
+          "exceptions": [
+            {
+              "name": "TypeError",
+              "condition": "オブジェクトの同義係数が矛盾する場合など。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const c=document.createElement('canvas');c.width=40;c.height=40;const ctx=c.getContext('2d');const alpha=(x,y)=>ctx.getImageData(x,y,1,1).data[3];ctx.translate(7,8);ctx.setTransform(2,0,0,3,4,5);const t=ctx.getTransform();console.log(t.a,t.d,t.e,t.f);ctx.setTransform();console.log(ctx.getTransform().isIdentity);",
+            "context": "ブラウザの独立したclassic script。40×40の未接続Canvasを使用します。",
+            "labId": "LAB-20"
+          }
+        },
+        {
+          "id": "REF-2.3.1-get-transform",
+          "kind": "method",
+          "name": "CanvasRenderingContext2D.getTransform()",
+          "summary": "現在の変換行列のコピーを取得します。",
+          "aliases": [],
+          "constraints": [],
+          "relatedIds": [
+            "DAY-20",
+            "LAB-20",
+            "CHEAT-2.3.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "canvas"
+          ],
+          "scopeDetailIds": [
+            "2.3.1-transform"
+          ],
+          "syntax": "ctx.getTransform()",
+          "syntaxLanguage": "javascript",
+          "parameters": [],
+          "returns": {
+            "type": "DOMMatrix",
+            "description": "現在の行列の非ライブなコピー。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "const c=document.createElement('canvas');c.width=40;c.height=40;const ctx=c.getContext('2d');const alpha=(x,y)=>ctx.getImageData(x,y,1,1).data[3];ctx.translate(3,4);const t=ctx.getTransform();t.e=20;console.log(ctx.getTransform().e);",
+            "context": "ブラウザの独立したclassic script。40×40の未接続Canvasを使用します。",
+            "labId": "LAB-20"
+          }
+        }
+      ]
+    },
+    {
+      "id": "REF-2.3.1-s8",
+      "title": "透明度と合成",
+      "items": [
+        {
+          "id": "REF-2.3.1-global-alpha",
+          "kind": "property",
+          "name": "CanvasRenderingContext2D.globalAlpha",
+          "summary": "後続の描画に適用する全体の透明度を指定します。",
+          "aliases": [],
+          "constraints": [
+            "既定値1。有効範囲は0〜1。範囲外・NaN・無限大は無視されます。既存の画素を一括変更しません。"
+          ],
+          "relatedIds": [
+            "DAY-20",
+            "LAB-20",
+            "CHEAT-2.3.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "canvas"
+          ],
+          "scopeDetailIds": [
+            "2.3.1-composite"
+          ],
+          "syntax": "ctx.globalAlpha",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "unrestricted double",
+            "description": "後続の描画に適用する全体の透明度を指定します。",
+            "readOnly": false
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const c=document.createElement('canvas');c.width=40;c.height=40;const ctx=c.getContext('2d');const alpha=(x,y)=>ctx.getImageData(x,y,1,1).data[3];ctx.globalAlpha=0.5;ctx.fillRect(0,0,10,10);console.log(Math.abs(alpha(5,5)-128)<=1);ctx.globalAlpha=2;console.log(ctx.globalAlpha);",
+            "context": "ブラウザの独立したclassic script。40×40の未接続Canvasを使用します。",
+            "labId": "LAB-20"
+          }
+        },
+        {
+          "id": "REF-2.3.1-global-composite",
+          "kind": "property",
+          "name": "CanvasRenderingContext2D.globalCompositeOperation",
+          "summary": "既存の画素と新たな描画の合成方法を指定します。",
+          "aliases": [],
+          "constraints": [
+            "既定値source-over。destination-outは新しい描画の不透明部分で既存画素を消去します。不明な値は無視されます。"
+          ],
+          "relatedIds": [
+            "DAY-20",
+            "LAB-20",
+            "CHEAT-2.3.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "canvas"
+          ],
+          "scopeDetailIds": [
+            "2.3.1-composite"
+          ],
+          "syntax": "ctx.globalCompositeOperation",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "DOMString",
+            "description": "既存の画素と新たな描画の合成方法を指定します。",
+            "readOnly": false
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const c=document.createElement('canvas');c.width=40;c.height=40;const ctx=c.getContext('2d');const alpha=(x,y)=>ctx.getImageData(x,y,1,1).data[3];ctx.fillRect(0,0,20,20);ctx.globalCompositeOperation='destination-out';ctx.fillRect(0,0,10,10);console.log(alpha(5,5),alpha(15,15));",
+            "context": "ブラウザの独立したclassic script。40×40の未接続Canvasを使用します。",
+            "labId": "LAB-20"
+          }
+        }
+      ]
+    },
+    {
+      "id": "REF-2.3.1-s9",
+      "title": "画像とピクセル操作",
+      "items": [
+        {
+          "id": "REF-2.3.1-draw-image",
+          "kind": "method",
+          "name": "CanvasRenderingContext2D.drawImage()",
+          "summary": "画像などの描画可能なソースをCanvasへ描画します。",
+          "aliases": [],
+          "constraints": [
+            "画像の準備が必要です。負の幅・高さでは反対方向へ矩形が広がりますが、画像自体は反転しません。",
+            "異なるオリジンの画像の描画は読み出し制限を生じる場合があります。"
+          ],
+          "relatedIds": [
+            "DAY-20",
+            "LAB-20",
+            "CHEAT-2.3.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "canvas"
+          ],
+          "scopeDetailIds": [
+            "2.3.1-pixels"
+          ],
+          "syntax": "ctx.drawImage(image,dx,dy); ctx.drawImage(image,dx,dy,dw,dh); ctx.drawImage(image,sx,sy,sw,sh,dx,dy,dw,dh)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "image",
+              "type": "CanvasImageSource",
+              "description": "HTMLImageElement、HTMLCanvasElementなど。",
+              "required": true
+            },
+            {
+              "name": "sx, sy, sw, sh",
+              "type": "unrestricted double",
+              "description": "9引数版のソース矩形。",
+              "required": false
+            },
+            {
+              "name": "dx",
+              "type": "unrestricted double",
+              "description": "描画先X。",
+              "required": true
+            },
+            {
+              "name": "dy",
+              "type": "unrestricted double",
+              "description": "描画先Y。",
+              "required": true
+            },
+            {
+              "name": "dw, dh",
+              "type": "unrestricted double",
+              "description": "5・9引数版の描画先寸法。",
+              "required": false
+            }
+          ],
+          "returns": {
+            "type": "undefined",
+            "description": "戻り値はありません。"
+          },
+          "exceptions": [
+            {
+              "name": "InvalidStateError",
+              "condition": "ソースが幅または高さ0のCanvasである場合など。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const c=document.createElement('canvas');c.width=40;c.height=40;const ctx=c.getContext('2d');const alpha=(x,y)=>ctx.getImageData(x,y,1,1).data[3];const src=document.createElement('canvas');src.width=10;src.height=10;src.getContext('2d').fillRect(0,0,10,10);ctx.drawImage(src,10,10,20,20);console.log(alpha(15,15),alpha(5,5));",
+            "context": "ブラウザの独立したclassic script。40×40の未接続Canvasを使用します。",
+            "labId": "LAB-20"
+          }
+        },
+        {
+          "id": "REF-2.3.1-create-image-data",
+          "kind": "method",
+          "name": "CanvasRenderingContext2D.createImageData()",
+          "summary": "透明な黒で初期化された新しいImageDataを作成します。",
+          "aliases": [],
+          "constraints": [
+            "元ImageDataの画素値はコピーしません。"
+          ],
+          "relatedIds": [
+            "DAY-20",
+            "LAB-20",
+            "CHEAT-2.3.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "canvas"
+          ],
+          "scopeDetailIds": [
+            "2.3.1-pixels"
+          ],
+          "syntax": "ctx.createImageData(sw,sh[,settings]); ctx.createImageData(imageData)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "sw, sh",
+              "type": "long",
+              "description": "幅・高さ。負の場合は絶対値。",
+              "required": true
+            },
+            {
+              "name": "settings",
+              "type": "ImageDataSettings",
+              "description": "色空間など。",
+              "required": false
+            },
+            {
+              "name": "imageData",
+              "type": "ImageData",
+              "description": "既存ImageDataと同サイズにする別オーバーロード。",
+              "required": false
+            }
+          ],
+          "returns": {
+            "type": "ImageData",
+            "description": "新しい画素データ。"
+          },
+          "exceptions": [
+            {
+              "name": "IndexSizeError",
+              "condition": "幅または高さが0の場合。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const c=document.createElement('canvas');c.width=40;c.height=40;const ctx=c.getContext('2d');const alpha=(x,y)=>ctx.getImageData(x,y,1,1).data[3];const d=ctx.createImageData(2,3);console.log(d.width,d.height,d.data.length,d.data.every(v=>v===0));try{ctx.createImageData(0,2)}catch(e){console.log(e.name)}",
+            "context": "ブラウザの独立したclassic script。40×40の未接続Canvasを使用します。",
+            "labId": "LAB-20"
+          }
+        },
+        {
+          "id": "REF-2.3.1-image-data",
+          "kind": "interface",
+          "name": "ImageData",
+          "summary": "矩形領域の画素データを保持します。",
+          "aliases": [],
+          "constraints": [
+            "通常のrgba-unorm8ではRGBA順で1画素4要素です。新しいpixelFormatでは型が異なる場合があります。"
+          ],
+          "relatedIds": [
+            "DAY-20",
+            "LAB-20",
+            "CHEAT-2.3.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "canvas"
+          ],
+          "scopeDetailIds": [
+            "2.3.1-pixels"
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const c=document.createElement('canvas');c.width=40;c.height=40;const ctx=c.getContext('2d');const alpha=(x,y)=>ctx.getImageData(x,y,1,1).data[3];const d=ctx.createImageData(2,1);d.data.set([255,0,0,255]);console.log(d.width,d.height,d.data[0],d.data[3]);",
+            "context": "ブラウザの独立したclassic script。40×40の未接続Canvasを使用します。",
+            "labId": "LAB-20"
+          }
+        },
+        {
+          "id": "REF-2.3.1-image-data-array",
+          "kind": "property",
+          "name": "ImageData.data",
+          "summary": "RGBAの画素値を格納するTypedArrayです。",
+          "aliases": [],
+          "constraints": [
+            "dataプロパティは読み取り専用ですが配列要素は変更できます。"
+          ],
+          "relatedIds": [
+            "DAY-20",
+            "LAB-20",
+            "CHEAT-2.3.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "canvas"
+          ],
+          "scopeDetailIds": [
+            "2.3.1-pixels"
+          ],
+          "syntax": "imageData.data",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "Uint8ClampedArray | Float16Array",
+            "description": "既定のrgba-unorm8はUint8ClampedArray。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const c=document.createElement('canvas');c.width=40;c.height=40;const ctx=c.getContext('2d');const alpha=(x,y)=>ctx.getImageData(x,y,1,1).data[3];const d=ctx.createImageData(1,1);d.data[0]=300;d.data[1]=-1;console.log(d.data[0],d.data[1]);",
+            "context": "ブラウザの独立したclassic script。40×40の未接続Canvasを使用します。",
+            "labId": "LAB-20"
+          }
+        },
+        {
+          "id": "REF-2.3.1-get-image-data",
+          "kind": "method",
+          "name": "CanvasRenderingContext2D.getImageData()",
+          "summary": "ビットマップから矩形の画素データを読み出します。",
+          "aliases": [],
+          "constraints": [
+            "現在の変換行列は適用されません。Canvas外は透明な黒になります。"
+          ],
+          "relatedIds": [
+            "DAY-20",
+            "LAB-20",
+            "CHEAT-2.3.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "canvas"
+          ],
+          "scopeDetailIds": [
+            "2.3.1-pixels"
+          ],
+          "syntax": "ctx.getImageData(sx,sy,sw,sh[,settings])",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "sx",
+              "type": "long",
+              "description": "読み出しX。",
+              "required": true
+            },
+            {
+              "name": "sy",
+              "type": "long",
+              "description": "読み出しY。",
+              "required": true
+            },
+            {
+              "name": "sw",
+              "type": "long",
+              "description": "幅。",
+              "required": true
+            },
+            {
+              "name": "sh",
+              "type": "long",
+              "description": "高さ。",
+              "required": true
+            },
+            {
+              "name": "settings",
+              "type": "ImageDataSettings",
+              "description": "色空間など。",
+              "required": false
+            }
+          ],
+          "returns": {
+            "type": "ImageData",
+            "description": "指定領域の画素のコピー。"
+          },
+          "exceptions": [
+            {
+              "name": "IndexSizeError",
+              "condition": "幅または高さが0の場合。"
+            },
+            {
+              "name": "SecurityError",
+              "condition": "Canvasのorigin-cleanフラグがfalseの場合。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const c=document.createElement('canvas');c.width=40;c.height=40;const ctx=c.getContext('2d');const alpha=(x,y)=>ctx.getImageData(x,y,1,1).data[3];ctx.fillRect(0,0,10,10);ctx.translate(20,0);console.log(ctx.getImageData(5,5,1,1).data[3]);",
+            "context": "ブラウザの独立したclassic script。40×40の未接続Canvasを使用します。",
+            "labId": "LAB-20"
+          }
+        },
+        {
+          "id": "REF-2.3.1-put-image-data",
+          "kind": "method",
+          "name": "CanvasRenderingContext2D.putImageData()",
+          "summary": "画素データをビットマップに直接書き込みます。",
+          "aliases": [],
+          "constraints": [
+            "現在の変換・透明度・合成・クリップは適用されません。"
+          ],
+          "relatedIds": [
+            "DAY-20",
+            "LAB-20",
+            "CHEAT-2.3.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "canvas"
+          ],
+          "scopeDetailIds": [
+            "2.3.1-pixels"
+          ],
+          "syntax": "ctx.putImageData(imageData,dx,dy[,dirtyX,dirtyY,dirtyWidth,dirtyHeight])",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "imageData",
+              "type": "ImageData",
+              "description": "書き込むデータ。",
+              "required": true
+            },
+            {
+              "name": "dx",
+              "type": "long",
+              "description": "描画先X。",
+              "required": true
+            },
+            {
+              "name": "dy",
+              "type": "long",
+              "description": "描画先Y。",
+              "required": true
+            },
+            {
+              "name": "dirtyX, dirtyY, dirtyWidth, dirtyHeight",
+              "type": "long",
+              "description": "7引数版の更新元領域。",
+              "required": false
+            }
+          ],
+          "returns": {
+            "type": "undefined",
+            "description": "戻り値はありません。"
+          },
+          "exceptions": [
+            {
+              "name": "InvalidStateError",
+              "condition": "ImageDataのデータバッファーがdetachされている場合。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const c=document.createElement('canvas');c.width=40;c.height=40;const ctx=c.getContext('2d');const alpha=(x,y)=>ctx.getImageData(x,y,1,1).data[3];const d=ctx.createImageData(1,1);d.data.set([255,0,0,255]);ctx.translate(20,0);ctx.globalAlpha=0;ctx.putImageData(d,5,5);console.log(alpha(5,5),alpha(25,5));",
+            "context": "ブラウザの独立したclassic script。40×40の未接続Canvasを使用します。",
+            "labId": "LAB-20"
+          }
+        },
+        {
+          "id": "REF-2.3.1-origin-clean",
+          "kind": "concept",
+          "name": "origin-clean",
+          "summary": "Canvasの画素を読み出してよいかを示す内部フラグです。",
+          "aliases": [
+            "tainted canvas",
+            "CORS"
+          ],
+          "constraints": [
+            "CORSで許可されない他オリジン画像を描くとfalseになる場合があり、getImageData等がSecurityErrorになります。",
+            "描画と画素の読み出しは異なる操作です。clearRectだけではorigin-cleanは回復しません。"
+          ],
+          "relatedIds": [
+            "DAY-20",
+            "LAB-20",
+            "CHEAT-2.3.1"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "canvas"
+          ],
+          "scopeDetailIds": [
+            "2.3.1-pixels"
+          ]
+        }
+      ]
+    }
+  ],
+  "referenceVersion": 2,
+  "summary": "Canvas 2Dの描画命令を、パス・直接描画・状態・座標変換・合成・画素操作の契約として整理します。"
+}
