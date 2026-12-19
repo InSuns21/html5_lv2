@@ -45,7 +45,7 @@ test('CHEAT-2.6.2 real XHR states, response, abort, timeout and CORS',async({pag
    return out;
   });
   const answer=k=>holes.find(h=>h.id==='CHEAT-2.6.2-'+k).answer;
-  const mapping={initial:'h09',opened:'h10',done:'h13',beforeOpen:'h06',json:'h23',header:'h29',missing:'h30',binary:'h24',responseTextError:'h06',notFoundEvent:'h17',notFoundStatus:'h18',abortEvents:'h46',abortState:'h09',timeoutDefault:'h09',timeoutStatus:'h09',credentials:'h49',denyStatus:'h09',allowHeader:'h29'};
+  const mapping={initial:'h09',opened:'h10',done:'h13',beforeOpen:'h06',json:'h23',header:'h29',missing:'h30',binary:'h24',responseTextError:'h26',notFoundEvent:'h17',notFoundStatus:'h18',abortEvents:'h46',abortState:'h47',timeoutDefault:'h40',timeoutStatus:'h19',credentials:'h49',denyStatus:'h19',allowHeader:'h29'};
   for(const [name,k] of Object.entries(mapping))expect(result[name],name).toBe(answer(k));
   expect(result.jsonEvent).toBe('load');expect(result.allHeaders).toBe(true);expect(result.timeoutEvent).toBe('timeout');expect(result.denyEvent).toBe('error');expect(result.allowEvent).toBe('load');
  }finally{await page.goto('about:blank');await lab.close();}
