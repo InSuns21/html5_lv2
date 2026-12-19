@@ -1,0 +1,875 @@
+{
+  "id": "CHEAT-2.9.2",
+  "kind": "cheatsheet",
+  "title": "TLS・安全なコンテキスト",
+  "status": "verified",
+  "scope": [
+    "2.9.2"
+  ],
+  "prerequisites": [
+    "DAY-35",
+    "REF-2.9.2"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "tls",
+      "title": "IETF RFC 9846 — TLS 1.3",
+      "url": "https://www.rfc-editor.org/info/rfc9846/",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "mixed",
+      "title": "W3C Mixed Content — Editor's Draft",
+      "url": "https://w3c.github.io/webappsec-mixed-content/",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "secure",
+      "title": "W3C Secure Contexts — Editor's Draft",
+      "url": "https://w3c.github.io/webappsec-secure-contexts/",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "crypto",
+      "title": "W3C Web Cryptography API Level 2 — Editor's Draft",
+      "url": "https://w3c.github.io/webcrypto/",
+      "checked": "2026-12-19"
+    }
+  ],
+  "sections": [
+    {
+      "id": "CHEAT-2.9.2-s1",
+      "title": "TLSとHTTPSが守るもの",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "通信経路の保護と、Webアプリそのものの安全性は別の問題です。SSLという旧称も試験範囲にあるため、TLSとの関係を整理します。",
+          "scopeDetailIds": [
+            "2.9.2-mixed"
+          ],
+          "sourceIds": [
+            "tls"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.2-h01",
+          "prompt": "HTTP通信をTLSで保護する方式は［　］です。",
+          "answer": "HTTPS",
+          "reason": "通信経路での盗聴や改変を防ぎます。",
+          "scopeDetailIds": [
+            "2.9.2-mixed"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "tls"
+          ],
+          "relatedIds": [
+            "DAY-35",
+            "REF-2.9.2"
+          ],
+          "labId": "LAB-35"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.2-h02",
+          "prompt": "現在のHTTPSで利用される通信保護プロトコルは［　］です。",
+          "answer": "TLS",
+          "reason": "Transport Layer Security の略です。",
+          "scopeDetailIds": [
+            "2.9.2-mixed"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "tls"
+          ],
+          "relatedIds": [
+            "DAY-35",
+            "REF-2.9.2"
+          ],
+          "labId": "LAB-35"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.2-h03",
+          "prompt": "TLSの前身となったプロトコルの略称は［　］です。",
+          "answer": "SSL",
+          "reason": "旧SSLを現行の安全な方式として選択することとは異なります。",
+          "scopeDetailIds": [
+            "2.9.2-mixed"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "tls"
+          ],
+          "relatedIds": [
+            "DAY-35",
+            "REF-2.9.2"
+          ],
+          "labId": "LAB-35"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.2-h04",
+          "prompt": "TLSの機密性が防ぐ主な脅威は、通信経路での［　］です。",
+          "answer": "盗聴",
+          "reason": "通信内容を第三者に読み取られにくくします。",
+          "scopeDetailIds": [
+            "2.9.2-mixed"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "tls"
+          ],
+          "relatedIds": [
+            "DAY-35",
+            "REF-2.9.2"
+          ],
+          "labId": "LAB-35"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.2-h05",
+          "prompt": "TLSの完全性保護が検出する脅威は、通信内容の［　］です。",
+          "answer": "改変",
+          "reason": "通信経路での不正な書き換えを検出します。",
+          "scopeDetailIds": [
+            "2.9.2-mixed"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "tls"
+          ],
+          "relatedIds": [
+            "DAY-35",
+            "REF-2.9.2"
+          ],
+          "labId": "LAB-35"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.2-h06",
+          "prompt": "一般的なWebのTLS接続ではサーバーの［　］を検証して接続相手を認証します。",
+          "answer": "証明書",
+          "reason": "暗号化だけでは接続先の正当性は判断できません。",
+          "scopeDetailIds": [
+            "2.9.2-mixed"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "tls"
+          ],
+          "relatedIds": [
+            "DAY-35",
+            "REF-2.9.2"
+          ],
+          "labId": "LAB-35"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.2-h07",
+          "prompt": "HTTPSで接続できればサイトのJavaScriptは必ず無害である、という説明は［　］です。",
+          "answer": "誤り",
+          "reason": "TLSは通信経路を守るもので、アプリの内容を審査する仕組みではありません。",
+          "scopeDetailIds": [
+            "2.9.2-mixed"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "tls"
+          ],
+          "relatedIds": [
+            "DAY-35",
+            "REF-2.9.2"
+          ],
+          "labId": "LAB-35"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.9.2-s2",
+      "title": "混在コンテンツを分類する",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "以下では有効なHTTPSのトップレベル文書から、通常の外部HTTP URLを要求する場合を考えます。開発用信頼例外、個別のブラウザ設定、追加CSPはないものとします。",
+          "scopeDetailIds": [
+            "2.9.2-mixed"
+          ],
+          "sourceIds": [
+            "mixed",
+            "secure"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.2-h08",
+          "prompt": "保護されたページから非保護の資源を読み込む問題を［　］と呼びます。",
+          "answer": "Mixed Content",
+          "reason": "HTTP資源の取得経路で内容を改変されるおそれがあります。",
+          "scopeDetailIds": [
+            "2.9.2-mixed"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "mixed",
+            "secure"
+          ],
+          "relatedIds": [
+            "DAY-35",
+            "REF-2.9.2"
+          ],
+          "labId": "LAB-35"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.2-h09",
+          "prompt": "HTTPS文書の script src='http://example.test/app.js' は通常［　］されます。",
+          "answer": "ブロック",
+          "reason": "スクリプトの改変はページ全体の安全性に影響します。",
+          "scopeDetailIds": [
+            "2.9.2-mixed"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "mixed",
+            "secure"
+          ],
+          "relatedIds": [
+            "DAY-35",
+            "REF-2.9.2"
+          ],
+          "labId": "LAB-35"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.2-h10",
+          "prompt": "HTTPS文書が通常HTTPのCSSを読み込む場合も［　］されます。",
+          "answer": "ブロック",
+          "reason": "スタイルシートはブロック対象です。",
+          "scopeDetailIds": [
+            "2.9.2-mixed"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "mixed",
+            "secure"
+          ],
+          "relatedIds": [
+            "DAY-35",
+            "REF-2.9.2"
+          ],
+          "labId": "LAB-35"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.2-h11",
+          "prompt": "HTTPS文書の fetch('http://example.test/data') は通常［　］されます。",
+          "answer": "ブロック",
+          "reason": "通信APIでの要求も混在コンテンツの制約を受けます。",
+          "scopeDetailIds": [
+            "2.9.2-mixed"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "mixed",
+            "secure"
+          ],
+          "relatedIds": [
+            "DAY-35",
+            "REF-2.9.2"
+          ],
+          "labId": "LAB-35"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.2-h12",
+          "prompt": "通常HTTPへの XMLHttpRequest も原則として［　］されます。",
+          "answer": "ブロック",
+          "reason": "fetchと同様に、混在要求を許可するものではありません。",
+          "scopeDetailIds": [
+            "2.9.2-mixed"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "mixed",
+            "secure"
+          ],
+          "relatedIds": [
+            "DAY-35",
+            "REF-2.9.2"
+          ],
+          "labId": "LAB-35"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.2-h13",
+          "prompt": "HTTPS文書内に通常HTTPのiframeを埋め込む要求は原則［　］されます。",
+          "answer": "ブロック",
+          "reason": "トップレベルへの通常リンク移動とは異なります。",
+          "scopeDetailIds": [
+            "2.9.2-mixed"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "mixed",
+            "secure"
+          ],
+          "relatedIds": [
+            "DAY-35",
+            "REF-2.9.2"
+          ],
+          "labId": "LAB-35"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.2-h14",
+          "prompt": "通常のホスト名を用いたHTTP画像（単純なimg src、CORS指定なし）は条件を満たせば［　］にアップグレードされます。",
+          "answer": "HTTPS",
+          "reason": "現行のMixed Content仕様では旧来の単なる許容と区別します。",
+          "scopeDetailIds": [
+            "2.9.2-mixed"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "mixed",
+            "secure"
+          ],
+          "relatedIds": [
+            "DAY-35",
+            "REF-2.9.2"
+          ],
+          "labId": "LAB-35"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.2-h15",
+          "prompt": "通常のホスト名を用いたHTTPのaudio・videoも、条件を満たせば［　］へ変更されます。",
+          "answer": "HTTPS",
+          "reason": "自動アップグレード対象となる場合があります。",
+          "scopeDetailIds": [
+            "2.9.2-mixed"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "mixed",
+            "secure"
+          ],
+          "relatedIds": [
+            "DAY-35",
+            "REF-2.9.2"
+          ],
+          "labId": "LAB-35"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.2-h16",
+          "prompt": "img srcset / picture のHTTP画像は、単純なimg srcの自動アップグレード対象と［　］。",
+          "answer": "同じではない",
+          "reason": "候補画像の読み込みは当該アップグレード分類に含まれません。",
+          "scopeDetailIds": [
+            "2.9.2-mixed"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "mixed",
+            "secure"
+          ],
+          "relatedIds": [
+            "DAY-35",
+            "REF-2.9.2"
+          ],
+          "labId": "LAB-35"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.2-h17",
+          "prompt": "通常の非信頼IPアドレスを直接指定したHTTP画像は自動アップグレードされず、通常［　］されます。",
+          "answer": "ブロック",
+          "reason": "IPアドレスの要求はアップグレード手続きの対象外です。",
+          "scopeDetailIds": [
+            "2.9.2-mixed"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "mixed",
+            "secure"
+          ],
+          "relatedIds": [
+            "DAY-35",
+            "REF-2.9.2"
+          ],
+          "labId": "LAB-35"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.2-h18",
+          "prompt": "crossoriginを指定したHTTP画像は通常［　］されます。",
+          "answer": "ブロック",
+          "reason": "CORSモードの混在要求は許容されません。",
+          "scopeDetailIds": [
+            "2.9.2-mixed"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "mixed",
+            "secure"
+          ],
+          "relatedIds": [
+            "DAY-35",
+            "REF-2.9.2"
+          ],
+          "labId": "LAB-35"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.2-h19",
+          "prompt": "画像がHTTPSにアップグレードされたものの取得に失敗した場合、元のHTTPへの自動フォールバックは［　］。",
+          "answer": "行われない",
+          "reason": "通信保護を失うHTTPへの再試行を前提にしてはいけません。",
+          "scopeDetailIds": [
+            "2.9.2-mixed"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "mixed",
+            "secure"
+          ],
+          "relatedIds": [
+            "DAY-35",
+            "REF-2.9.2"
+          ],
+          "labId": "LAB-35"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.2-h20",
+          "prompt": "通常のトップレベルHTTPページへのリンク移動は、混在サブリソースの読み込みと［　］。",
+          "answer": "異なる",
+          "reason": "移動先のページ自体は別の安全性判定を受けます。",
+          "scopeDetailIds": [
+            "2.9.2-mixed"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "mixed",
+            "secure"
+          ],
+          "relatedIds": [
+            "DAY-35",
+            "REF-2.9.2"
+          ],
+          "labId": "LAB-35"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.2-h21",
+          "prompt": "HTTP資源のサーバーがCORSを許可しても、Mixed Contentの制約は自動で［　］。",
+          "answer": "解除されない",
+          "reason": "応答の読み取り許可と安全な通信経路は別の条件です。",
+          "scopeDetailIds": [
+            "2.9.2-mixed"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "mixed",
+            "secure"
+          ],
+          "relatedIds": [
+            "DAY-35",
+            "REF-2.9.2"
+          ],
+          "labId": "LAB-35"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.9.2-s3",
+      "title": "安全なコンテキストの判定",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "ここでは追加設定・特殊な埋め込み条件のない通常のブラウザを考えます。Secure ContextsはURLの文字列だけでなく実行環境の条件も判定します。",
+          "scopeDetailIds": [
+            "2.9.2-secure"
+          ],
+          "sourceIds": [
+            "secure"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.2-h22",
+          "prompt": "機密性の高い機能の公開条件となる実行環境の仕組みは［　］です。",
+          "answer": "Secure Contexts",
+          "reason": "安全性が要求されるWeb APIの公開を制限します。",
+          "scopeDetailIds": [
+            "2.9.2-secure"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "secure"
+          ],
+          "relatedIds": [
+            "DAY-35",
+            "REF-2.9.2"
+          ],
+          "labId": "LAB-35"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.2-h23",
+          "prompt": "現在の実行環境が安全なコンテキストかを読むプロパティは globalThis.［　］ です。",
+          "answer": "isSecureContext",
+          "reason": "WindowとWorkerのグローバルで参照できます。",
+          "scopeDetailIds": [
+            "2.9.2-secure"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "secure"
+          ],
+          "relatedIds": [
+            "DAY-35",
+            "REF-2.9.2"
+          ],
+          "labId": "LAB-35"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.2-h24",
+          "prompt": "isSecureContext の値の型は［　］です。",
+          "answer": "boolean",
+          "reason": "メソッド呼び出しではなく、読み取り専用の真偽値です。",
+          "scopeDetailIds": [
+            "2.9.2-secure"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "secure"
+          ],
+          "relatedIds": [
+            "DAY-35",
+            "REF-2.9.2"
+          ],
+          "labId": "LAB-35"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.2-h25",
+          "prompt": "有効なHTTPSのトップレベル文書で isSecureContext は通常［　］です。",
+          "answer": "true",
+          "reason": "信頼できる実行環境として判定されます。",
+          "scopeDetailIds": [
+            "2.9.2-secure"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "secure"
+          ],
+          "relatedIds": [
+            "DAY-35",
+            "REF-2.9.2"
+          ],
+          "labId": "LAB-35"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.2-h26",
+          "prompt": "通常の外部HTTPトップレベル文書では通常［　］です。",
+          "answer": "false",
+          "reason": "開発用の信頼例外がない場合です。",
+          "scopeDetailIds": [
+            "2.9.2-secure"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "secure"
+          ],
+          "relatedIds": [
+            "DAY-35",
+            "REF-2.9.2"
+          ],
+          "labId": "LAB-35"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.2-h27",
+          "prompt": "http://localhost/ のトップレベル文書では一般的な現行ブラウザで［　］です。",
+          "answer": "true",
+          "reason": "ローカル開発向けの潜在的信頼性が認められます。",
+          "scopeDetailIds": [
+            "2.9.2-secure"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "secure"
+          ],
+          "relatedIds": [
+            "DAY-35",
+            "REF-2.9.2"
+          ],
+          "labId": "LAB-35"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.2-h28",
+          "prompt": "http://127.0.0.1/ のトップレベル文書では通常［　］です。",
+          "answer": "true",
+          "reason": "ループバックIPの例外です。",
+          "scopeDetailIds": [
+            "2.9.2-secure"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "secure"
+          ],
+          "relatedIds": [
+            "DAY-35",
+            "REF-2.9.2"
+          ],
+          "labId": "LAB-35"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.2-h29",
+          "prompt": "http://[::1]/ のトップレベル文書では通常［　］です。",
+          "answer": "true",
+          "reason": "IPv6のループバックも対象になります。",
+          "scopeDetailIds": [
+            "2.9.2-secure"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "secure"
+          ],
+          "relatedIds": [
+            "DAY-35",
+            "REF-2.9.2"
+          ],
+          "labId": "LAB-35"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.2-h30",
+          "prompt": "普通のLAN内IPアドレス（例: http://192.168.1.10/）では、追加設定がなければ通常［　］です。",
+          "answer": "false",
+          "reason": "プライベートIPアドレス一般がループバック扱いになるわけではありません。",
+          "scopeDetailIds": [
+            "2.9.2-secure"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "secure"
+          ],
+          "relatedIds": [
+            "DAY-35",
+            "REF-2.9.2"
+          ],
+          "labId": "LAB-35"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.2-h31",
+          "prompt": "非安全なHTTP親文書に埋め込まれたHTTPSの子文書では通常［　］です。",
+          "answer": "false",
+          "reason": "安全なコンテキストの判定は祖先文書にも依存します。",
+          "scopeDetailIds": [
+            "2.9.2-secure"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "secure"
+          ],
+          "relatedIds": [
+            "DAY-35",
+            "REF-2.9.2"
+          ],
+          "labId": "LAB-35"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.2-h32",
+          "prompt": "ループバックHTTPで isSecureContext がtrueなら通信がTLSで暗号化されている、という説明は［　］です。",
+          "answer": "誤り",
+          "reason": "信頼例外はTLS通信そのものを成立させません。",
+          "scopeDetailIds": [
+            "2.9.2-secure"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "secure"
+          ],
+          "relatedIds": [
+            "DAY-35",
+            "REF-2.9.2"
+          ],
+          "labId": "LAB-35"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.9.2-s4",
+      "title": "API公開条件と失敗原因を分ける",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Web Cryptoに対応する通常のChromiumを想定し、APIの存在を確認します。安全なコンテキストであることと実際に権限が付与されることは別です。",
+          "scopeDetailIds": [
+            "2.9.2-secure"
+          ],
+          "sourceIds": [
+            "secure",
+            "crypto"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.2-h33",
+          "prompt": "安全なコンテキストで typeof crypto.subtle は通常［　］です。",
+          "answer": "object",
+          "reason": "SubtleCryptoが公開されます。",
+          "scopeDetailIds": [
+            "2.9.2-secure"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "secure",
+            "crypto"
+          ],
+          "relatedIds": [
+            "DAY-35",
+            "REF-2.9.2"
+          ],
+          "labId": "LAB-35"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.2-h34",
+          "prompt": "通常の非安全なHTTP文書で typeof crypto.subtle は通常［　］です。",
+          "answer": "undefined",
+          "reason": "SubtleCryptoにはSecureContextの公開条件があります。",
+          "scopeDetailIds": [
+            "2.9.2-secure"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "secure",
+            "crypto"
+          ],
+          "relatedIds": [
+            "DAY-35",
+            "REF-2.9.2"
+          ],
+          "labId": "LAB-35"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.2-h35",
+          "prompt": "通常の非安全なHTTP文書でも typeof crypto.getRandomValues は［　］です。",
+          "answer": "function",
+          "reason": "getRandomValuesは同じSecureContext制限の対象ではありません。",
+          "scopeDetailIds": [
+            "2.9.2-secure"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "secure",
+            "crypto"
+          ],
+          "relatedIds": [
+            "DAY-35",
+            "REF-2.9.2"
+          ],
+          "labId": "LAB-35"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.2-h36",
+          "prompt": "安全なコンテキストであることだけで位置情報の取得が成功する、という説明は［　］です。",
+          "answer": "誤り",
+          "reason": "利用者の許可やポリシー、実行環境による失敗もあります。",
+          "scopeDetailIds": [
+            "2.9.2-secure"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "secure",
+            "crypto"
+          ],
+          "relatedIds": [
+            "DAY-35",
+            "REF-2.9.2"
+          ],
+          "labId": "LAB-35"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.2-h37",
+          "prompt": "HTTPS接続そのものが失敗したときは、まずTLS設定と［　］を確認します。",
+          "answer": "証明書",
+          "reason": "警告を無視するのではなく信頼できる配信設定へ修正します。",
+          "scopeDetailIds": [
+            "2.9.2-secure"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "secure",
+            "crypto"
+          ],
+          "relatedIds": [
+            "DAY-35",
+            "REF-2.9.2"
+          ],
+          "labId": "LAB-35"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.2-h38",
+          "prompt": "HTTPS文書のHTTP fetch拒否はCORSだけでなく［　］も確認します。",
+          "answer": "Mixed Content",
+          "reason": "開発者ツールのConsole・Networkで原因を切り分けます。",
+          "scopeDetailIds": [
+            "2.9.2-secure"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "secure",
+            "crypto"
+          ],
+          "relatedIds": [
+            "DAY-35",
+            "REF-2.9.2"
+          ],
+          "labId": "LAB-35"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.9.2-h39",
+          "prompt": "isSecureContextがtrueなのに制限付きAPIが失敗する場合、確認すべきものの一つは利用者の［　］です。",
+          "answer": "権限",
+          "reason": "APIの公開と利用者の同意は別の判定です。",
+          "scopeDetailIds": [
+            "2.9.2-secure"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "secure",
+            "crypto"
+          ],
+          "relatedIds": [
+            "DAY-35",
+            "REF-2.9.2"
+          ],
+          "labId": "LAB-35"
+        }
+      ]
+    }
+  ]
+}
