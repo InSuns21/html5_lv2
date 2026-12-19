@@ -1,0 +1,1976 @@
+{
+  "id": "REF-2.2.3",
+  "kind": "reference",
+  "title": "Window（ウィンドウ操作・通信・タイマー）",
+  "status": "verified",
+  "scope": [
+    "2.2.3"
+  ],
+  "prerequisites": [
+    "DAY-09",
+    "DAY-15",
+    "DAY-16"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "html-window",
+      "title": "WHATWG HTML — Window",
+      "url": "https://html.spec.whatwg.org/multipage/nav-history-apis.html",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "cssom",
+      "title": "W3C CSSOM View",
+      "url": "https://www.w3.org/TR/cssom-view-1/",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "html-timers",
+      "title": "WHATWG HTML — Timers and user prompts",
+      "url": "https://html.spec.whatwg.org/multipage/timers-and-user-prompts.html",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "html-message",
+      "title": "WHATWG HTML — Web messaging",
+      "url": "https://html.spec.whatwg.org/multipage/web-messaging.html",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "message-event",
+      "title": "WHATWG HTML — MessageEvent",
+      "url": "https://html.spec.whatwg.org/multipage/comms.html#the-messageevent-interface",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "handlers",
+      "title": "WHATWG HTML — Event handlers",
+      "url": "https://html.spec.whatwg.org/multipage/webappapis.html#event-handler-attributes",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "url",
+      "title": "WHATWG URL Standard",
+      "url": "https://url.spec.whatwg.org/#url-class",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "mdn-window",
+      "title": "MDN Window",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "mdn-open",
+      "title": "MDN Window.open()",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/open",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "mdn-close",
+      "title": "MDN Window.close()",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/close",
+      "checked": "2026-12-19"
+    }
+  ],
+  "sections": [
+    {
+      "id": "REF-2.2.3-s1",
+      "title": "Window・文書・コンストラクター",
+      "items": [
+        {
+          "id": "REF-2.2.3-window-interface",
+          "kind": "interface",
+          "name": "Window",
+          "summary": "文書を表示するブラウジングコンテキストのグローバル環境です。",
+          "aliases": [
+            "Windowオブジェクト",
+            "コンストラクタ"
+          ],
+          "constraints": [
+            "EventTargetを継承します。Window自体をnew Window()で生成できません。WorkerにはWindowがありません。"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "LAB-15",
+            "CHEAT-2.2.3",
+            "REF-2.2.3-window",
+            "REF-2.2.3-document",
+            "REF-2.2.3-url-constructor"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html-window",
+            "handlers",
+            "url",
+            "mdn-window"
+          ],
+          "scopeDetailIds": [
+            "2.2.3-window"
+          ]
+        },
+        {
+          "id": "REF-2.2.3-window-proxy",
+          "kind": "interface",
+          "name": "WindowProxy",
+          "summary": "参照先のWindowを仲介するオブジェクトです。",
+          "aliases": [],
+          "constraints": [
+            "ナビゲーションで文書やWindowが変化しても参照が維持され得ます。別オリジンの参照ではアクセス可能なプロパティが制限されます。"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "LAB-15",
+            "CHEAT-2.2.3",
+            "REF-2.2.3-window",
+            "REF-2.2.3-open",
+            "REF-2.2.3-post-message"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html-window",
+            "handlers",
+            "url",
+            "mdn-window"
+          ],
+          "scopeDetailIds": [
+            "2.2.3-window"
+          ]
+        },
+        {
+          "id": "REF-2.2.3-window",
+          "kind": "property",
+          "name": "Window.window",
+          "summary": "現在のウィンドウへの参照を取得します。",
+          "aliases": [
+            "window",
+            "self"
+          ],
+          "constraints": [
+            "window.window === windowです。通常のページでglobalThisもWindowProxyです。"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "LAB-15",
+            "CHEAT-2.2.3",
+            "REF-2.2.3-window-interface",
+            "REF-2.2.3-window-proxy"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html-window",
+            "handlers",
+            "url",
+            "mdn-window"
+          ],
+          "scopeDetailIds": [
+            "2.2.3-window"
+          ],
+          "syntax": "window.window",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "WindowProxy",
+            "description": "現在のウィンドウ参照。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "console.log(window.window===window, window===globalThis);",
+            "context": "Windowのclassic script。独立した同一オリジンの実験ページで実行します。",
+            "labId": "LAB-15"
+          }
+        },
+        {
+          "id": "REF-2.2.3-document",
+          "kind": "property",
+          "name": "Window.document",
+          "summary": "現在のWindowに対応する文書を取得します。",
+          "aliases": [
+            "window.document"
+          ],
+          "constraints": [
+            "別オリジンのWindowProxyからの読み出しは制限されます。"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "LAB-15",
+            "CHEAT-2.2.3",
+            "REF-2.2.3-window"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html-window",
+            "handlers",
+            "url",
+            "mdn-window"
+          ],
+          "scopeDetailIds": [
+            "2.2.3-window"
+          ],
+          "syntax": "window.document",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "Document",
+            "description": "関連する文書。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "console.log(window.document===document);",
+            "context": "Windowのclassic script。独立した同一オリジンの実験ページで実行します。",
+            "labId": "LAB-15"
+          }
+        },
+        {
+          "id": "REF-2.2.3-url-constructor",
+          "kind": "constructor",
+          "name": "URL()",
+          "summary": "URLを解析してURLオブジェクトを生成します。",
+          "aliases": [
+            "new window.URL",
+            "コンストラクター"
+          ],
+          "constraints": [
+            "Window自体を生成するものではありません。相対URLには適切な基準URLが必要です。"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "LAB-15",
+            "CHEAT-2.2.3",
+            "REF-2.2.3-window-interface"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html-window",
+            "handlers",
+            "url",
+            "mdn-window"
+          ],
+          "scopeDetailIds": [
+            "2.2.3-window"
+          ],
+          "syntax": "new URL(url, base)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "url",
+              "type": "USVString",
+              "description": "URL文字列。",
+              "required": true
+            },
+            {
+              "name": "base",
+              "type": "USVString",
+              "description": "相対URLの基準。",
+              "required": false
+            }
+          ],
+          "returns": {
+            "type": "URL",
+            "description": "解析したURL。"
+          },
+          "exceptions": [
+            {
+              "name": "TypeError",
+              "condition": "URLまたは必要な基準URLを解析できない場合。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "console.log(new window.URL('/a','https://example.com').pathname);",
+            "context": "Windowのclassic script。独立した同一オリジンの実験ページで実行します。",
+            "labId": "LAB-15"
+          }
+        },
+        {
+          "id": "REF-2.2.3-onresize",
+          "kind": "property",
+          "name": "Window.onresize",
+          "summary": "resizeイベントのイベントハンドラを設定・取得します。",
+          "aliases": [
+            "イベントハンドラ",
+            "onresize"
+          ],
+          "constraints": [
+            "同じハンドラプロパティへの新しい代入は以前の代入を置き換えます。addEventListenerとは別です。"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "LAB-15",
+            "CHEAT-2.2.3",
+            "REF-2.2.3-resize-event",
+            "REF-2.2.3-add-listener"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html-window",
+            "handlers",
+            "url",
+            "mdn-window"
+          ],
+          "scopeDetailIds": [
+            "2.2.3-window"
+          ],
+          "syntax": "window.onresize = handler",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "EventHandler",
+            "description": "設定したハンドラ、未設定ならnull。",
+            "readOnly": false
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const old=window.onresize;try{window.onresize=()=>console.log('resize');window.dispatchEvent(new Event('resize'));}finally{window.onresize=old;}",
+            "context": "Windowのclassic script。独立した同一オリジンの実験ページで実行します。",
+            "labId": "LAB-15"
+          }
+        }
+      ]
+    },
+    {
+      "id": "REF-2.2.3-s2",
+      "title": "ビューポート・外側寸法・座標",
+      "items": [
+        {
+          "id": "REF-2.2.3-inner-width",
+          "kind": "property",
+          "name": "Window.innerWidth",
+          "summary": "ビューポートの幅を取得します。",
+          "aliases": [],
+          "constraints": [
+            "CSSピクセル単位で、具体値は環境に依存します。",
+            "IDL上はreadonly・Replaceableです。値を代入してウィンドウの幾何状態を変えるAPIではありません。"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "LAB-15",
+            "CHEAT-2.2.3",
+            "REF-2.2.3-resize-to"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "cssom",
+            "mdn-window"
+          ],
+          "scopeDetailIds": [
+            "2.2.3-geometry"
+          ],
+          "syntax": "window.innerWidth",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "long",
+            "description": "表示スクロールバーを含む幅。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "console.log(typeof window.innerWidth);",
+            "context": "Windowのclassic script。独立した同一オリジンの実験ページで実行します。",
+            "labId": "LAB-15"
+          }
+        },
+        {
+          "id": "REF-2.2.3-inner-height",
+          "kind": "property",
+          "name": "Window.innerHeight",
+          "summary": "ビューポートの高さを取得します。",
+          "aliases": [],
+          "constraints": [
+            "CSSピクセル単位で、具体値は環境に依存します。",
+            "IDL上はreadonly・Replaceableです。値を代入してウィンドウの幾何状態を変えるAPIではありません。"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "LAB-15",
+            "CHEAT-2.2.3",
+            "REF-2.2.3-resize-to"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "cssom",
+            "mdn-window"
+          ],
+          "scopeDetailIds": [
+            "2.2.3-geometry"
+          ],
+          "syntax": "window.innerHeight",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "long",
+            "description": "表示スクロールバーを含む高さ。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "console.log(typeof window.innerHeight);",
+            "context": "Windowのclassic script。独立した同一オリジンの実験ページで実行します。",
+            "labId": "LAB-15"
+          }
+        },
+        {
+          "id": "REF-2.2.3-outer-width",
+          "kind": "property",
+          "name": "Window.outerWidth",
+          "summary": "ウィンドウ全体の幅を取得します。",
+          "aliases": [],
+          "constraints": [
+            "CSSピクセル単位で、具体値は環境に依存します。",
+            "IDL上はreadonly・Replaceableです。値を代入してウィンドウの幾何状態を変えるAPIではありません。"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "LAB-15",
+            "CHEAT-2.2.3",
+            "REF-2.2.3-resize-to"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "cssom",
+            "mdn-window"
+          ],
+          "scopeDetailIds": [
+            "2.2.3-geometry"
+          ],
+          "syntax": "window.outerWidth",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "long",
+            "description": "ブラウザUIを含む外側幅。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "console.log(typeof window.outerWidth);",
+            "context": "Windowのclassic script。独立した同一オリジンの実験ページで実行します。",
+            "labId": "LAB-15"
+          }
+        },
+        {
+          "id": "REF-2.2.3-outer-height",
+          "kind": "property",
+          "name": "Window.outerHeight",
+          "summary": "ウィンドウ全体の高さを取得します。",
+          "aliases": [],
+          "constraints": [
+            "CSSピクセル単位で、具体値は環境に依存します。",
+            "IDL上はreadonly・Replaceableです。値を代入してウィンドウの幾何状態を変えるAPIではありません。"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "LAB-15",
+            "CHEAT-2.2.3",
+            "REF-2.2.3-resize-to"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "cssom",
+            "mdn-window"
+          ],
+          "scopeDetailIds": [
+            "2.2.3-geometry"
+          ],
+          "syntax": "window.outerHeight",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "long",
+            "description": "ブラウザUIを含む外側高さ。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "console.log(typeof window.outerHeight);",
+            "context": "Windowのclassic script。独立した同一オリジンの実験ページで実行します。",
+            "labId": "LAB-15"
+          }
+        },
+        {
+          "id": "REF-2.2.3-screen-x",
+          "kind": "property",
+          "name": "Window.screenX",
+          "summary": "画面座標系でウィンドウ左端の位置を取得します。",
+          "aliases": [
+            "screenLeft"
+          ],
+          "constraints": [
+            "CSSピクセル単位で、具体値は環境に依存します。",
+            "IDL上はreadonly・Replaceableです。値を代入してウィンドウの幾何状態を変えるAPIではありません。"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "LAB-15",
+            "CHEAT-2.2.3",
+            "REF-2.2.3-move-to"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "cssom",
+            "mdn-window"
+          ],
+          "scopeDetailIds": [
+            "2.2.3-geometry"
+          ],
+          "syntax": "window.screenX",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "long",
+            "description": "画面上のX座標。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "console.log(typeof window.screenX, window.screenX===window.screenLeft);",
+            "context": "Windowのclassic script。独立した同一オリジンの実験ページで実行します。",
+            "labId": "LAB-15"
+          }
+        },
+        {
+          "id": "REF-2.2.3-screen-y",
+          "kind": "property",
+          "name": "Window.screenY",
+          "summary": "画面座標系でウィンドウ上端の位置を取得します。",
+          "aliases": [
+            "screenTop"
+          ],
+          "constraints": [
+            "CSSピクセル単位で、具体値は環境に依存します。",
+            "IDL上はreadonly・Replaceableです。値を代入してウィンドウの幾何状態を変えるAPIではありません。"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "LAB-15",
+            "CHEAT-2.2.3",
+            "REF-2.2.3-move-to"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "cssom",
+            "mdn-window"
+          ],
+          "scopeDetailIds": [
+            "2.2.3-geometry"
+          ],
+          "syntax": "window.screenY",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "long",
+            "description": "画面上のY座標。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "console.log(typeof window.screenY, window.screenY===window.screenTop);",
+            "context": "Windowのclassic script。独立した同一オリジンの実験ページで実行します。",
+            "labId": "LAB-15"
+          }
+        },
+        {
+          "id": "REF-2.2.3-scroll-x",
+          "kind": "property",
+          "name": "Window.scrollX",
+          "summary": "文書の水平スクロール位置を取得します。",
+          "aliases": [
+            "pageXOffset"
+          ],
+          "constraints": [
+            "CSSピクセル単位で、具体値は環境に依存します。",
+            "IDL上はreadonly・Replaceableです。値を代入してウィンドウの幾何状態を変えるAPIではありません。 小数値の場合があります。"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "LAB-15",
+            "CHEAT-2.2.3",
+            "REF-2.2.3-scroll-to",
+            "REF-2.2.3-scroll-by"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "cssom",
+            "mdn-window"
+          ],
+          "scopeDetailIds": [
+            "2.2.3-geometry"
+          ],
+          "syntax": "window.scrollX",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "double",
+            "description": "初期包含ブロック原点からのX座標。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "console.log(typeof window.scrollX, window.scrollX===window.pageXOffset);",
+            "context": "Windowのclassic script。独立した同一オリジンの実験ページで実行します。",
+            "labId": "LAB-15"
+          }
+        },
+        {
+          "id": "REF-2.2.3-scroll-y",
+          "kind": "property",
+          "name": "Window.scrollY",
+          "summary": "文書の垂直スクロール位置を取得します。",
+          "aliases": [
+            "pageYOffset"
+          ],
+          "constraints": [
+            "CSSピクセル単位で、具体値は環境に依存します。",
+            "IDL上はreadonly・Replaceableです。値を代入してウィンドウの幾何状態を変えるAPIではありません。 小数値の場合があります。"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "LAB-15",
+            "CHEAT-2.2.3",
+            "REF-2.2.3-scroll-to",
+            "REF-2.2.3-scroll-by"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "cssom",
+            "mdn-window"
+          ],
+          "scopeDetailIds": [
+            "2.2.3-geometry"
+          ],
+          "syntax": "window.scrollY",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "double",
+            "description": "初期包含ブロック原点からのY座標。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "console.log(typeof window.scrollY, window.scrollY===window.pageYOffset);",
+            "context": "Windowのclassic script。独立した同一オリジンの実験ページで実行します。",
+            "labId": "LAB-15"
+          }
+        }
+      ]
+    },
+    {
+      "id": "REF-2.2.3-s3",
+      "title": "単純ダイアログ",
+      "items": [
+        {
+          "id": "REF-2.2.3-alert",
+          "kind": "method",
+          "name": "Window.alert()",
+          "summary": "通知ダイアログを表示します。",
+          "aliases": [
+            "alert()"
+          ],
+          "constraints": [
+            "通常の応答待ちダイアログですが、ブラウザ・sandbox等により表示が抑制されることがあります。"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "LAB-15",
+            "CHEAT-2.2.3",
+            "REF-2.2.3-confirm",
+            "REF-2.2.3-prompt"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html-window",
+            "html-timers"
+          ],
+          "scopeDetailIds": [
+            "2.2.3-dialogs"
+          ],
+          "syntax": "window.alert(message)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "message",
+              "type": "DOMString",
+              "description": "通知文。",
+              "required": false,
+              "defaultValue": "\"\""
+            }
+          ],
+          "returns": {
+            "type": "undefined",
+            "description": "応答値なし。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "console.log(String(window.alert('通知')));",
+            "context": "Windowのclassic script。独立実験ページで、表示された通知を閉じます。",
+            "labId": "LAB-15"
+          }
+        },
+        {
+          "id": "REF-2.2.3-confirm",
+          "kind": "method",
+          "name": "Window.confirm()",
+          "summary": "OK・キャンセルの選択を求めます。",
+          "aliases": [
+            "confirm()"
+          ],
+          "constraints": [
+            "通常の応答待ちダイアログですが、ブラウザ・sandbox等により表示が抑制されることがあります。",
+            "表示できない場合はfalseです。"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "LAB-15",
+            "CHEAT-2.2.3",
+            "REF-2.2.3-alert",
+            "REF-2.2.3-prompt"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html-window",
+            "html-timers"
+          ],
+          "scopeDetailIds": [
+            "2.2.3-dialogs"
+          ],
+          "syntax": "window.confirm(message)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "message",
+              "type": "DOMString",
+              "description": "確認文。",
+              "required": false,
+              "defaultValue": "\"\""
+            }
+          ],
+          "returns": {
+            "type": "boolean",
+            "description": "承認ならtrue、取消ならfalse。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "console.log(window.confirm('続行しますか'));",
+            "context": "Windowのclassic script。独立実験ページでOKを押す例です。",
+            "labId": "LAB-15"
+          }
+        },
+        {
+          "id": "REF-2.2.3-prompt",
+          "kind": "method",
+          "name": "Window.prompt()",
+          "summary": "文字列入力を求めます。",
+          "aliases": [
+            "prompt()"
+          ],
+          "constraints": [
+            "通常の応答待ちダイアログですが、ブラウザ・sandbox等により表示が抑制されることがあります。",
+            "数字も文字列です。空文字列とnullを区別してから変換します。"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "LAB-15",
+            "CHEAT-2.2.3",
+            "REF-2.2.3-confirm"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html-window",
+            "html-timers"
+          ],
+          "scopeDetailIds": [
+            "2.2.3-dialogs"
+          ],
+          "syntax": "window.prompt(message, defaultValue)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "message",
+              "type": "DOMString",
+              "description": "入力案内。",
+              "required": false,
+              "defaultValue": "\"\""
+            },
+            {
+              "name": "defaultValue",
+              "type": "DOMString",
+              "description": "初期表示値。",
+              "required": false,
+              "defaultValue": "\"\""
+            }
+          ],
+          "returns": {
+            "type": "DOMString | null",
+            "description": "入力文字列、または取消・表示不可時のnull。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "console.log(window.prompt('数量','3'));",
+            "context": "Windowのclassic script。独立実験ページで3を入力してOKを押す例です。",
+            "labId": "LAB-15"
+          }
+        }
+      ]
+    },
+    {
+      "id": "REF-2.2.3-s4",
+      "title": "開閉・表示位置・サイズ操作",
+      "items": [
+        {
+          "id": "REF-2.2.3-open",
+          "kind": "method",
+          "name": "Window.open()",
+          "summary": "新しい表示先の作成または既存の名前付き表示先へのナビゲーションを要求します。",
+          "aliases": [
+            "open()",
+            "window.open"
+          ],
+          "constraints": [
+            "ユーザー操作・ポップアップ制限に依存します。タブかウィンドウかは保証されません。",
+            "noopener指定などでは開けた場合でもnullが返り得ます。"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "LAB-15",
+            "CHEAT-2.2.3",
+            "REF-2.2.3-close",
+            "REF-2.2.3-closed",
+            "REF-2.2.3-window-proxy"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html-window",
+            "cssom",
+            "mdn-open",
+            "mdn-close"
+          ],
+          "scopeDetailIds": [
+            "2.2.3-navigation"
+          ],
+          "syntax": "window.open(url, target, features)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "url",
+              "type": "USVString",
+              "description": "相対または絶対URL。",
+              "required": false,
+              "defaultValue": "\"\""
+            },
+            {
+              "name": "target",
+              "type": "DOMString",
+              "description": "表示先の名前。",
+              "required": false,
+              "defaultValue": "\"_blank\""
+            },
+            {
+              "name": "features",
+              "type": "DOMString",
+              "description": "noopener、popup等のカンマ区切り指定。",
+              "required": false,
+              "defaultValue": "\"\""
+            }
+          ],
+          "returns": {
+            "type": "WindowProxy | null",
+            "description": "表示先への参照、または取得できなければnull。"
+          },
+          "exceptions": [
+            {
+              "name": "SyntaxError",
+              "condition": "指定URLを解析できない場合。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const b=document.createElement('button');b.textContent='開く';document.body.append(b);b.onclick=()=>{const w=window.open('about:blank','_blank');console.log(w!==null);if(w)w.close();b.remove()};",
+            "context": "Windowのclassic script。独立実験ページでボタンをクリックし、ポップアップが許可された場合を確認します。",
+            "labId": "LAB-15"
+          }
+        },
+        {
+          "id": "REF-2.2.3-close",
+          "kind": "method",
+          "name": "Window.close()",
+          "summary": "スクリプトで閉じられるウィンドウを閉じるよう要求します。",
+          "aliases": [
+            "close()"
+          ],
+          "constraints": [
+            "全てのタブを任意に閉じられるわけではありません。閉じられるかは履歴・生成方法・sandbox等の条件に依存します。"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "LAB-15",
+            "CHEAT-2.2.3",
+            "REF-2.2.3-open",
+            "REF-2.2.3-closed"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html-window",
+            "cssom",
+            "mdn-open",
+            "mdn-close"
+          ],
+          "scopeDetailIds": [
+            "2.2.3-navigation"
+          ],
+          "syntax": "child.close()",
+          "syntaxLanguage": "javascript",
+          "parameters": [],
+          "returns": {
+            "type": "undefined",
+            "description": "戻り値なし。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "const b=document.createElement('button');b.textContent='開閉';document.body.append(b);b.onclick=()=>{const w=window.open('about:blank','_blank');if(w){console.log(String(w.close()),w.closed)}b.remove()};",
+            "context": "Windowのclassic script。独立実験ページでボタンをクリックし、開いた表示先を閉じます。",
+            "labId": "LAB-15"
+          }
+        },
+        {
+          "id": "REF-2.2.3-closed",
+          "kind": "property",
+          "name": "Window.closed",
+          "summary": "閉じている、または閉じ処理中かを調べます。",
+          "aliases": [
+            "closed"
+          ],
+          "constraints": [
+            "openの戻り値がnullでないことを確認してから参照します。"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "LAB-15",
+            "CHEAT-2.2.3",
+            "REF-2.2.3-open",
+            "REF-2.2.3-close"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html-window",
+            "cssom",
+            "mdn-open",
+            "mdn-close"
+          ],
+          "scopeDetailIds": [
+            "2.2.3-navigation"
+          ],
+          "syntax": "child.closed",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "boolean",
+            "description": "閉じているか閉じ処理中ならtrue。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "console.log(window.closed);",
+            "context": "Windowのclassic script。独立した同一オリジンの実験ページで実行します。",
+            "labId": "LAB-15"
+          }
+        },
+        {
+          "id": "REF-2.2.3-scroll-to",
+          "kind": "method",
+          "name": "Window.scrollTo()",
+          "summary": "文書のスクロール絶対位置を指定します。",
+          "aliases": [
+            "scrollTo()"
+          ],
+          "constraints": [
+            "文書のスクロール可能範囲に制限されます。smoothの場合は呼び出し直後に目的位置へ到達しないことがあります。"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "LAB-15",
+            "CHEAT-2.2.3",
+            "REF-2.2.3-scroll-by",
+            "REF-2.2.3-scroll-x",
+            "REF-2.2.3-scroll-y"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html-window",
+            "cssom",
+            "mdn-open",
+            "mdn-close"
+          ],
+          "scopeDetailIds": [
+            "2.2.3-navigation"
+          ],
+          "syntax": "window.scrollTo(x, y)\nwindow.scrollTo(options)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "x / y",
+              "type": "unrestricted double",
+              "description": "2引数形式の水平・垂直の絶対位置。",
+              "required": true
+            },
+            {
+              "name": "options",
+              "type": "ScrollToOptions",
+              "description": "別形式。left、top、behavior（既定auto）。",
+              "required": false,
+              "defaultValue": "{}"
+            }
+          ],
+          "returns": {
+            "type": "undefined",
+            "description": "戻り値なし。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "const frame=document.createElement('iframe'); frame.width='200'; frame.height='100'; document.body.append(frame); const w=frame.contentWindow; w.document.body.style.cssText='margin:0;width:1000px;height:1000px';\ntry{w.scrollTo(0,100);console.log(w.scrollY);}finally{frame.remove()}",
+            "context": "Windowのclassic script。独立した同一オリジンの実験ページで実行します。",
+            "labId": "LAB-15"
+          }
+        },
+        {
+          "id": "REF-2.2.3-scroll-by",
+          "kind": "method",
+          "name": "Window.scrollBy()",
+          "summary": "現在位置からのスクロール移動量を指定します。",
+          "aliases": [
+            "scrollBy()"
+          ],
+          "constraints": [
+            "文書のスクロール可能範囲に制限されます。smoothの場合は呼び出し直後に目的位置へ到達しないことがあります。"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "LAB-15",
+            "CHEAT-2.2.3",
+            "REF-2.2.3-scroll-to",
+            "REF-2.2.3-scroll-x",
+            "REF-2.2.3-scroll-y"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html-window",
+            "cssom",
+            "mdn-open",
+            "mdn-close"
+          ],
+          "scopeDetailIds": [
+            "2.2.3-navigation"
+          ],
+          "syntax": "window.scrollBy(x, y)\nwindow.scrollBy(options)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "x / y",
+              "type": "unrestricted double",
+              "description": "2引数形式の水平・垂直の移動量。",
+              "required": true
+            },
+            {
+              "name": "options",
+              "type": "ScrollToOptions",
+              "description": "別形式。left、top、behavior（既定auto）。",
+              "required": false,
+              "defaultValue": "{}"
+            }
+          ],
+          "returns": {
+            "type": "undefined",
+            "description": "戻り値なし。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "const frame=document.createElement('iframe'); frame.width='200'; frame.height='100'; document.body.append(frame); const w=frame.contentWindow; w.document.body.style.cssText='margin:0;width:1000px;height:1000px';\ntry{w.scrollTo(0,100);w.scrollBy(0,50);console.log(w.scrollY);}finally{frame.remove()}",
+            "context": "Windowのclassic script。独立した同一オリジンの実験ページで実行します。",
+            "labId": "LAB-15"
+          }
+        },
+        {
+          "id": "REF-2.2.3-move-to",
+          "kind": "method",
+          "name": "Window.moveTo()",
+          "summary": "ウィンドウの画面上の位置を指定します。",
+          "aliases": [
+            "moveTo()"
+          ],
+          "constraints": [
+            "CSSピクセル単位です。ブラウザは無視や制限ができ、通常タブの移動・リサイズを保証しません。例ではAPI存在のみを確認します。"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "LAB-15",
+            "CHEAT-2.2.3",
+            "REF-2.2.3-screen-x"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html-window",
+            "cssom",
+            "mdn-open",
+            "mdn-close"
+          ],
+          "scopeDetailIds": [
+            "2.2.3-navigation"
+          ],
+          "syntax": "window.moveTo(x, y)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "long",
+              "description": "画面X座標。",
+              "required": true
+            },
+            {
+              "name": "y",
+              "type": "long",
+              "description": "画面Y座標。",
+              "required": true
+            }
+          ],
+          "returns": {
+            "type": "undefined",
+            "description": "戻り値なし。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "console.log(typeof window.moveTo);",
+            "context": "Windowのclassic script。独立した同一オリジンの実験ページで実行します。",
+            "labId": "LAB-15"
+          }
+        },
+        {
+          "id": "REF-2.2.3-resize-to",
+          "kind": "method",
+          "name": "Window.resizeTo()",
+          "summary": "ウィンドウの外側寸法を指定します。",
+          "aliases": [
+            "resizeTo()"
+          ],
+          "constraints": [
+            "CSSピクセル単位です。ブラウザは無視や制限ができ、通常タブの移動・リサイズを保証しません。例ではAPI存在のみを確認します。"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "LAB-15",
+            "CHEAT-2.2.3",
+            "REF-2.2.3-outer-width"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html-window",
+            "cssom",
+            "mdn-open",
+            "mdn-close"
+          ],
+          "scopeDetailIds": [
+            "2.2.3-navigation"
+          ],
+          "syntax": "window.resizeTo(width, height)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "width",
+              "type": "long",
+              "description": "外側幅。",
+              "required": true
+            },
+            {
+              "name": "height",
+              "type": "long",
+              "description": "外側高さ。",
+              "required": true
+            }
+          ],
+          "returns": {
+            "type": "undefined",
+            "description": "戻り値なし。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "console.log(typeof window.resizeTo);",
+            "context": "Windowのclassic script。独立した同一オリジンの実験ページで実行します。",
+            "labId": "LAB-15"
+          }
+        }
+      ]
+    },
+    {
+      "id": "REF-2.2.3-s5",
+      "title": "ウィンドウ間メッセージ",
+      "items": [
+        {
+          "id": "REF-2.2.3-post-message",
+          "kind": "method",
+          "name": "Window.postMessage()",
+          "summary": "対象Windowへのメッセージ配送を非同期に予約します。",
+          "aliases": [
+            "postMessage()",
+            "targetOrigin"
+          ],
+          "constraints": [
+            "送信先オリジンを照合し、不一致なら配送されません。受信側でorigin、source、データの型・値を検証します。",
+            "通常のオブジェクトは構造化複製されます。転送対象は所有権移動します。"
+          ],
+          "relatedIds": [
+            "DAY-16",
+            "LAB-16",
+            "CHEAT-2.2.3",
+            "REF-2.2.3-message-event",
+            "REF-2.2.3-origin",
+            "REF-2.2.3-source",
+            "REF-2.2.3-data"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html-window",
+            "html-message",
+            "message-event"
+          ],
+          "scopeDetailIds": [
+            "2.2.3-messaging"
+          ],
+          "syntax": "target.postMessage(message, targetOrigin, transfer)\ntarget.postMessage(message, options)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "message",
+              "type": "any",
+              "description": "構造化複製可能なデータ。",
+              "required": true
+            },
+            {
+              "name": "targetOrigin / options",
+              "type": "USVString | WindowPostMessageOptions",
+              "description": "文字列形式では必須。オプション形式は省略可（targetOriginは同一オリジンを意味する/）。",
+              "required": false,
+              "defaultValue": "{}"
+            },
+            {
+              "name": "transfer",
+              "type": "sequence<object>",
+              "description": "文字列形式での転送対象。",
+              "required": false,
+              "defaultValue": "[]"
+            }
+          ],
+          "returns": {
+            "type": "undefined",
+            "description": "配送結果や応答を返しません。"
+          },
+          "exceptions": [
+            {
+              "name": "SyntaxError",
+              "condition": "targetOriginをURLとして解析できない場合（/、*を除く）。"
+            },
+            {
+              "name": "DataCloneError",
+              "condition": "複製・転送できない値や重複転送対象など。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "function receive(e){if(e.origin!==location.origin||e.source!==window||e.data?.kind!=='ref223')return; window.removeEventListener('message',receive); console.log(e.data.n);}\nwindow.addEventListener('message',receive); const payload={kind:'ref223',n:1}; console.log(String(window.postMessage(payload,location.origin)));payload.n=2;",
+            "context": "Windowのclassic script。独立した同一オリジンの実験ページで実行します。",
+            "labId": "LAB-16"
+          }
+        },
+        {
+          "id": "REF-2.2.3-message-interface",
+          "kind": "interface",
+          "name": "MessageEvent",
+          "summary": "メッセージ受信を表すEvent派生型です。",
+          "aliases": [],
+          "constraints": [
+            "Window間通信に限らずWorkerなどでも利用します。sourceの型は配送元によって異なります。"
+          ],
+          "relatedIds": [
+            "DAY-16",
+            "LAB-16",
+            "CHEAT-2.2.3",
+            "REF-2.2.3-message-event",
+            "REF-2.2.3-data",
+            "REF-2.2.3-origin",
+            "REF-2.2.3-source"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html-window",
+            "html-message",
+            "message-event"
+          ],
+          "scopeDetailIds": [
+            "2.2.3-messaging"
+          ]
+        },
+        {
+          "id": "REF-2.2.3-message-event",
+          "kind": "event",
+          "name": "Window.message",
+          "summary": "対象ウィンドウへメッセージが配送された際に発火します。",
+          "aliases": [
+            "message",
+            "onmessage"
+          ],
+          "constraints": [
+            "登録は送信より前に行います。信頼できないorigin、source、dataは処理しません。"
+          ],
+          "relatedIds": [
+            "DAY-16",
+            "LAB-16",
+            "CHEAT-2.2.3",
+            "REF-2.2.3-post-message",
+            "REF-2.2.3-message-interface"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html-window",
+            "html-message",
+            "message-event"
+          ],
+          "scopeDetailIds": [
+            "2.2.3-messaging"
+          ],
+          "syntax": "window.addEventListener('message', handler)",
+          "syntaxLanguage": "javascript",
+          "event": {
+            "type": "MessageEvent",
+            "target": "Window",
+            "description": "メッセージ配送タスクで発火します。"
+          },
+          "example": {
+            "language": "javascript",
+            "code": "function receive(e){if(e.origin!==location.origin||e.source!==window||e.data?.kind!=='ref223')return; window.removeEventListener('message',receive); console.log(e instanceof MessageEvent);}\nwindow.addEventListener('message',receive);window.postMessage({kind:'ref223'},location.origin);",
+            "context": "Windowのclassic script。独立した同一オリジンの実験ページで実行します。",
+            "labId": "LAB-16"
+          }
+        },
+        {
+          "id": "REF-2.2.3-data",
+          "kind": "property",
+          "name": "MessageEvent.data",
+          "summary": "受信したデータを取得します。",
+          "aliases": [
+            "data"
+          ],
+          "constraints": [
+            "受信側で期待値と照合します。originは送信時点であり、sourceの現在の文書のオリジンを保証しません。"
+          ],
+          "relatedIds": [
+            "DAY-16",
+            "LAB-16",
+            "CHEAT-2.2.3",
+            "REF-2.2.3-message-event",
+            "REF-2.2.3-post-message"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html-window",
+            "html-message",
+            "message-event"
+          ],
+          "scopeDetailIds": [
+            "2.2.3-messaging"
+          ],
+          "syntax": "event.data",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "any",
+            "description": "配送された構造化複製等の値。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "function receive(e){if(e.origin!==location.origin||e.source!==window||e.data?.kind!=='ref223')return; window.removeEventListener('message',receive); console.log(e.data.n);}\nwindow.addEventListener('message',receive);window.postMessage({kind:'ref223',n:7},location.origin);",
+            "context": "Windowのclassic script。独立した同一オリジンの実験ページで実行します。",
+            "labId": "LAB-16"
+          }
+        },
+        {
+          "id": "REF-2.2.3-origin",
+          "kind": "property",
+          "name": "MessageEvent.origin",
+          "summary": "送信時の送信元オリジンを取得します。",
+          "aliases": [
+            "origin"
+          ],
+          "constraints": [
+            "受信側で期待値と照合します。originは送信時点であり、sourceの現在の文書のオリジンを保証しません。"
+          ],
+          "relatedIds": [
+            "DAY-16",
+            "LAB-16",
+            "CHEAT-2.2.3",
+            "REF-2.2.3-message-event",
+            "REF-2.2.3-post-message"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html-window",
+            "html-message",
+            "message-event"
+          ],
+          "scopeDetailIds": [
+            "2.2.3-messaging"
+          ],
+          "syntax": "event.origin",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "USVString",
+            "description": "送信元オリジンの文字列表現。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "function receive(e){if(e.origin!==location.origin||e.source!==window||e.data?.kind!=='ref223')return; window.removeEventListener('message',receive); console.log(e.origin===location.origin);}\nwindow.addEventListener('message',receive);window.postMessage({kind:'ref223',n:7},location.origin);",
+            "context": "Windowのclassic script。独立した同一オリジンの実験ページで実行します。",
+            "labId": "LAB-16"
+          }
+        },
+        {
+          "id": "REF-2.2.3-source",
+          "kind": "property",
+          "name": "MessageEvent.source",
+          "summary": "メッセージ送信元の参照を取得します。",
+          "aliases": [
+            "source"
+          ],
+          "constraints": [
+            "受信側で期待値と照合します。originは送信時点であり、sourceの現在の文書のオリジンを保証しません。"
+          ],
+          "relatedIds": [
+            "DAY-16",
+            "LAB-16",
+            "CHEAT-2.2.3",
+            "REF-2.2.3-message-event",
+            "REF-2.2.3-post-message"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html-window",
+            "html-message",
+            "message-event"
+          ],
+          "scopeDetailIds": [
+            "2.2.3-messaging"
+          ],
+          "syntax": "event.source",
+          "syntaxLanguage": "javascript",
+          "value": {
+            "type": "MessageEventSource | null",
+            "description": "Window間通信では通常WindowProxy。その他MessagePort、ServiceWorker、null。",
+            "readOnly": true
+          },
+          "example": {
+            "language": "javascript",
+            "code": "function receive(e){if(e.origin!==location.origin||e.source!==window||e.data?.kind!=='ref223')return; window.removeEventListener('message',receive); console.log(e.source===window);}\nwindow.addEventListener('message',receive);window.postMessage({kind:'ref223',n:7},location.origin);",
+            "context": "Windowのclassic script。独立した同一オリジンの実験ページで実行します。",
+            "labId": "LAB-16"
+          }
+        }
+      ]
+    },
+    {
+      "id": "REF-2.2.3-s6",
+      "title": "タイマーの登録と解除",
+      "items": [
+        {
+          "id": "REF-2.2.3-set-timeout",
+          "kind": "method",
+          "name": "Window.setTimeout()",
+          "summary": "指定遅延後に一度だけコールバックを予約します。",
+          "aliases": [
+            "setTimeout()"
+          ],
+          "constraints": [
+            "WindowOrWorkerGlobalScopeのAPIです。遅延はミリ秒で正確な実行時刻を保証しません。",
+            "関数を渡します。文字列形式も仕様上存在しますが、安全上推奨されません。深いネストでは4ミリ秒以上になる条件があります。"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "LAB-15",
+            "CHEAT-2.2.3",
+            "REF-2.2.3-clear-timeout"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html-timers"
+          ],
+          "scopeDetailIds": [
+            "2.2.3-timers"
+          ],
+          "syntax": "window.setTimeout(handler, timeout, ...args)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "handler",
+              "type": "TimerHandler",
+              "description": "関数またはコード文字列。",
+              "required": true
+            },
+            {
+              "name": "timeout",
+              "type": "long",
+              "description": "遅延ミリ秒。",
+              "required": false,
+              "defaultValue": "0"
+            },
+            {
+              "name": "args",
+              "type": "any...",
+              "description": "コールバックへの追加引数。",
+              "required": false
+            }
+          ],
+          "returns": {
+            "type": "long",
+            "description": "同一グローバル内の正の整数タイマーID。"
+          },
+          "exceptions": [
+            {
+              "name": "TypeError",
+              "condition": "Trusted Typesが強制され、コード文字列が許可されない場合など。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "console.log('A');const id=setTimeout(()=>console.log('C'),0);console.log(Number.isInteger(id)&&id>0);Promise.resolve().then(()=>console.log('M'));console.log('B');",
+            "context": "Windowのclassic script。独立した同一オリジンの実験ページで実行します。",
+            "labId": "LAB-15"
+          }
+        },
+        {
+          "id": "REF-2.2.3-set-interval",
+          "kind": "method",
+          "name": "Window.setInterval()",
+          "summary": "コールバックの反復を予約します。",
+          "aliases": [
+            "setInterval()"
+          ],
+          "constraints": [
+            "WindowOrWorkerGlobalScopeのAPIです。遅延はミリ秒で正確な実行時刻を保証しません。",
+            "関数を渡します。文字列形式も仕様上存在しますが、安全上推奨されません。深いネストでは4ミリ秒以上になる条件があります。"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "LAB-15",
+            "CHEAT-2.2.3",
+            "REF-2.2.3-clear-interval"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html-timers"
+          ],
+          "scopeDetailIds": [
+            "2.2.3-timers"
+          ],
+          "syntax": "window.setInterval(handler, timeout, ...args)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "handler",
+              "type": "TimerHandler",
+              "description": "関数またはコード文字列。",
+              "required": true
+            },
+            {
+              "name": "timeout",
+              "type": "long",
+              "description": "遅延ミリ秒。",
+              "required": false,
+              "defaultValue": "0"
+            },
+            {
+              "name": "args",
+              "type": "any...",
+              "description": "コールバックへの追加引数。",
+              "required": false
+            }
+          ],
+          "returns": {
+            "type": "long",
+            "description": "同一グローバル内の正の整数タイマーID。"
+          },
+          "exceptions": [
+            {
+              "name": "TypeError",
+              "condition": "Trusted Typesが強制され、コード文字列が許可されない場合など。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "let n=0;const id=setInterval(()=>{console.log(++n);if(n===3)clearInterval(id)},5);",
+            "context": "Windowのclassic script。独立した同一オリジンの実験ページで実行します。",
+            "labId": "LAB-15"
+          }
+        },
+        {
+          "id": "REF-2.2.3-clear-timeout",
+          "kind": "method",
+          "name": "Window.clearTimeout()",
+          "summary": "タイマーIDで予約を解除します。",
+          "aliases": [
+            "clearTimeout()"
+          ],
+          "constraints": [
+            "同一グローバルのclearTimeout/clearIntervalは共通のID集合に作用します。存在しないIDは何もしません。実行中のコールバックを途中で停止しません。"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "LAB-15",
+            "CHEAT-2.2.3",
+            "REF-2.2.3-set-timeout"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html-timers"
+          ],
+          "scopeDetailIds": [
+            "2.2.3-timers"
+          ],
+          "syntax": "window.clearTimeout(id)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "id",
+              "type": "long",
+              "description": "対象タイマーID。",
+              "required": false,
+              "defaultValue": "0"
+            }
+          ],
+          "returns": {
+            "type": "undefined",
+            "description": "戻り値なし。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "const id=setTimeout(()=>console.log('unexpected'),0);console.log(String(clearTimeout(id)));",
+            "context": "Windowのclassic script。独立した同一オリジンの実験ページで実行します。",
+            "labId": "LAB-15"
+          }
+        },
+        {
+          "id": "REF-2.2.3-clear-interval",
+          "kind": "method",
+          "name": "Window.clearInterval()",
+          "summary": "タイマーIDで予約を解除します。",
+          "aliases": [
+            "clearInterval()"
+          ],
+          "constraints": [
+            "同一グローバルのclearTimeout/clearIntervalは共通のID集合に作用します。存在しないIDは何もしません。実行中のコールバックを途中で停止しません。"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "LAB-15",
+            "CHEAT-2.2.3",
+            "REF-2.2.3-set-interval"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html-timers"
+          ],
+          "scopeDetailIds": [
+            "2.2.3-timers"
+          ],
+          "syntax": "window.clearInterval(id)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "id",
+              "type": "long",
+              "description": "対象タイマーID。",
+              "required": false,
+              "defaultValue": "0"
+            }
+          ],
+          "returns": {
+            "type": "undefined",
+            "description": "戻り値なし。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "const id=setInterval(()=>console.log('unexpected'),0);console.log(String(clearInterval(id)));",
+            "context": "Windowのclassic script。独立した同一オリジンの実験ページで実行します。",
+            "labId": "LAB-15"
+          }
+        }
+      ]
+    },
+    {
+      "id": "REF-2.2.3-s7",
+      "title": "読み込み・サイズ・スクロールのイベント",
+      "items": [
+        {
+          "id": "REF-2.2.3-load-event",
+          "kind": "event",
+          "name": "Window.load",
+          "summary": "文書の読み込み完了を通知します。",
+          "aliases": [
+            "load",
+            "onload"
+          ],
+          "constraints": [
+            "リスナーで必要な状態を読み直します。最小例は登録確認のため合成イベントを用い、実際の読み込み・サイズ・位置の変化を発生させるものではありません。"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "LAB-15",
+            "CHEAT-2.2.3",
+            "REF-2.2.3-add-listener",
+            "REF-2.2.3-remove-listener"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html-window",
+            "handlers",
+            "cssom",
+            "mdn-window"
+          ],
+          "scopeDetailIds": [
+            "2.2.3-events"
+          ],
+          "syntax": "window.addEventListener('load', handler)",
+          "syntaxLanguage": "javascript",
+          "event": {
+            "type": "Event",
+            "target": "Window（文書のloadはlegacy target overrideによりevent.targetはDocument）",
+            "description": "通常は文書と依存リソースの読み込み後。遅延読み込み等は例外です。"
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const f=e=>console.log(e.type);window.addEventListener('load',f);try{window.dispatchEvent(new Event('load'));}finally{window.removeEventListener('load',f);}",
+            "context": "Windowのclassic script。独立した同一オリジンの実験ページで実行します。",
+            "labId": "LAB-15"
+          }
+        },
+        {
+          "id": "REF-2.2.3-resize-event",
+          "kind": "event",
+          "name": "Window.resize",
+          "summary": "ビューポートの寸法変化を通知します。",
+          "aliases": [
+            "resize",
+            "onresize"
+          ],
+          "constraints": [
+            "リスナーで必要な状態を読み直します。最小例は登録確認のため合成イベントを用い、実際の読み込み・サイズ・位置の変化を発生させるものではありません。"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "LAB-15",
+            "CHEAT-2.2.3",
+            "REF-2.2.3-add-listener",
+            "REF-2.2.3-remove-listener"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html-window",
+            "handlers",
+            "cssom",
+            "mdn-window"
+          ],
+          "scopeDetailIds": [
+            "2.2.3-events"
+          ],
+          "syntax": "window.addEventListener('resize', handler)",
+          "syntaxLanguage": "javascript",
+          "event": {
+            "type": "Event",
+            "target": "Window",
+            "description": "ビューポート寸法が変化したとき。"
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const f=e=>console.log(e.type);window.addEventListener('resize',f);try{window.dispatchEvent(new Event('resize'));}finally{window.removeEventListener('resize',f);}",
+            "context": "Windowのclassic script。独立した同一オリジンの実験ページで実行します。",
+            "labId": "LAB-15"
+          }
+        },
+        {
+          "id": "REF-2.2.3-scroll-event",
+          "kind": "event",
+          "name": "Window.scroll",
+          "summary": "文書のスクロール位置変化を通知します。",
+          "aliases": [
+            "scroll",
+            "onscroll"
+          ],
+          "constraints": [
+            "リスナーで必要な状態を読み直します。最小例は登録確認のため合成イベントを用い、実際の読み込み・サイズ・位置の変化を発生させるものではありません。"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "LAB-15",
+            "CHEAT-2.2.3",
+            "REF-2.2.3-add-listener",
+            "REF-2.2.3-remove-listener"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html-window",
+            "handlers",
+            "cssom",
+            "mdn-window"
+          ],
+          "scopeDetailIds": [
+            "2.2.3-events"
+          ],
+          "syntax": "window.addEventListener('scroll', handler)",
+          "syntaxLanguage": "javascript",
+          "event": {
+            "type": "Event",
+            "target": "DocumentからWindowへ伝播",
+            "description": "文書のビューポートがスクロールしたとき。"
+          },
+          "example": {
+            "language": "javascript",
+            "code": "const f=e=>console.log(e.type);window.addEventListener('scroll',f);try{window.dispatchEvent(new Event('scroll'));}finally{window.removeEventListener('scroll',f);}",
+            "context": "Windowのclassic script。独立した同一オリジンの実験ページで実行します。",
+            "labId": "LAB-15"
+          }
+        },
+        {
+          "id": "REF-2.2.3-add-listener",
+          "kind": "method",
+          "name": "EventTarget.addEventListener()",
+          "summary": "イベントリスナーを登録します。",
+          "aliases": [
+            "addEventListener()"
+          ],
+          "constraints": [
+            "WindowはEventTargetを継承します。同一type・callback・captureの重複登録は行われません。"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "LAB-15",
+            "CHEAT-2.2.3",
+            "REF-2.2.3-remove-listener",
+            "REF-2.2.3-onresize"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html-window",
+            "handlers",
+            "cssom",
+            "mdn-window"
+          ],
+          "scopeDetailIds": [
+            "2.2.3-events"
+          ],
+          "syntax": "window.addEventListener(type, callback, options)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "type",
+              "type": "DOMString",
+              "description": "イベント名。",
+              "required": true
+            },
+            {
+              "name": "callback",
+              "type": "EventListener | null",
+              "description": "関数またはhandleEventを持つオブジェクト。",
+              "required": true
+            },
+            {
+              "name": "options",
+              "type": "AddEventListenerOptions | boolean",
+              "description": "capture、once、passive、signal等。",
+              "required": false,
+              "defaultValue": "{}"
+            }
+          ],
+          "returns": {
+            "type": "undefined",
+            "description": "戻り値なし。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "const f=()=>console.log('once');window.addEventListener('resize',f,{once:true});window.dispatchEvent(new Event('resize'));window.dispatchEvent(new Event('resize'));",
+            "context": "Windowのclassic script。独立した同一オリジンの実験ページで実行します。",
+            "labId": "LAB-15"
+          }
+        },
+        {
+          "id": "REF-2.2.3-remove-listener",
+          "kind": "method",
+          "name": "EventTarget.removeEventListener()",
+          "summary": "登録済みリスナーを解除します。",
+          "aliases": [
+            "removeEventListener()"
+          ],
+          "constraints": [
+            "登録時と同じtype、callback参照、capture条件を指定します。"
+          ],
+          "relatedIds": [
+            "DAY-15",
+            "LAB-15",
+            "CHEAT-2.2.3",
+            "REF-2.2.3-add-listener",
+            "REF-2.2.3-resize-event"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "html-window",
+            "handlers",
+            "cssom",
+            "mdn-window"
+          ],
+          "scopeDetailIds": [
+            "2.2.3-events"
+          ],
+          "syntax": "window.removeEventListener(type, callback, options)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "type",
+              "type": "DOMString",
+              "description": "イベント名。",
+              "required": true
+            },
+            {
+              "name": "callback",
+              "type": "EventListener | null",
+              "description": "登録時の関数等の参照。",
+              "required": true
+            },
+            {
+              "name": "options",
+              "type": "EventListenerOptions | boolean",
+              "description": "capture条件。",
+              "required": false,
+              "defaultValue": "{}"
+            }
+          ],
+          "returns": {
+            "type": "undefined",
+            "description": "戻り値なし。"
+          },
+          "exceptions": [],
+          "example": {
+            "language": "javascript",
+            "code": "let n=0;const f=()=>n++;window.addEventListener('resize',f);window.dispatchEvent(new Event('resize'));window.removeEventListener('resize',f);window.dispatchEvent(new Event('resize'));console.log(n);",
+            "context": "Windowのclassic script。独立した同一オリジンの実験ページで実行します。",
+            "labId": "LAB-15"
+          }
+        }
+      ]
+    }
+  ],
+  "referenceVersion": 2,
+  "summary": "Windowの環境情報、表示先操作、ダイアログ、非同期メッセージ、タイマーとイベントの契約を調べる技術辞書です。"
+}
