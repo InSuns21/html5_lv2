@@ -1,0 +1,610 @@
+{
+  "id": "CHEAT-2.7.1",
+  "kind": "cheatsheet",
+  "title": "Geolocation API（位置情報）",
+  "status": "verified",
+  "scope": [
+    "2.7.1"
+  ],
+  "prerequisites": [
+    "DAY-30",
+    "REF-2.7.1"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "geo",
+      "title": "W3C Geolocation — Candidate Recommendation Draft (2026-11-18)",
+      "url": "https://www.w3.org/TR/2026/CRD-geolocation-20261118/",
+      "checked": "2026-12-19"
+    }
+  ],
+  "sections": [
+    {
+      "title": "測位と非同期取得",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "GPSは衛星信号を使う測位方式です。ブラウザの位置情報APIはGPSに限らずWi-Fiなども利用でき、測位方式の選択をブラウザやOSに任せます。",
+          "scopeDetailIds": [
+            "2.7.1-request"
+          ],
+          "sourceIds": [
+            "geo"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.7.1-h01",
+          "prompt": "位置情報APIの入口は navigator.［　］ です。",
+          "answer": "geolocation",
+          "reason": "Geolocationインターフェースのオブジェクトを取得します。",
+          "scopeDetailIds": [
+            "2.7.1-request"
+          ],
+          "sourceIds": [
+            "geo"
+          ],
+          "relatedIds": [
+            "DAY-30",
+            "REF-2.7.1"
+          ],
+          "labId": "LAB-30"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.7.1-h02",
+          "prompt": "単発の位置取得を開始するメソッドは［　］です。",
+          "answer": "getCurrentPosition()",
+          "reason": "成功コールバックに位置結果が渡されます。",
+          "scopeDetailIds": [
+            "2.7.1-request"
+          ],
+          "sourceIds": [
+            "geo"
+          ],
+          "relatedIds": [
+            "DAY-30",
+            "REF-2.7.1"
+          ],
+          "labId": "LAB-30"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.7.1-h03",
+          "prompt": "getCurrentPosition() 自体の戻り値は［　］です。",
+          "answer": "undefined",
+          "reason": "位置結果やPromiseを直接返すメソッドではありません。",
+          "scopeDetailIds": [
+            "2.7.1-request"
+          ],
+          "sourceIds": [
+            "geo"
+          ],
+          "relatedIds": [
+            "DAY-30",
+            "REF-2.7.1"
+          ],
+          "labId": "LAB-30"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.7.1-h04",
+          "prompt": "継続的に位置変化を受け取るメソッドは［　］です。",
+          "answer": "watchPosition()",
+          "reason": "更新頻度はブラウザに依存します。",
+          "scopeDetailIds": [
+            "2.7.1-request"
+          ],
+          "sourceIds": [
+            "geo"
+          ],
+          "relatedIds": [
+            "DAY-30",
+            "REF-2.7.1"
+          ],
+          "labId": "LAB-30"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.7.1-h05",
+          "prompt": "watchPosition() の戻り値は［　］です。",
+          "answer": "監視ID",
+          "reason": "整数の識別子です。位置情報そのものではありません。",
+          "scopeDetailIds": [
+            "2.7.1-request"
+          ],
+          "sourceIds": [
+            "geo"
+          ],
+          "relatedIds": [
+            "DAY-30",
+            "REF-2.7.1"
+          ],
+          "labId": "LAB-30"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.7.1-h06",
+          "prompt": "監視を停止するメソッドは［　］です。",
+          "answer": "clearWatch()",
+          "reason": "watchPosition()が返したIDを渡します。単発取得の取り消しには使えません。",
+          "scopeDetailIds": [
+            "2.7.1-request"
+          ],
+          "sourceIds": [
+            "geo"
+          ],
+          "relatedIds": [
+            "DAY-30",
+            "REF-2.7.1"
+          ],
+          "labId": "LAB-30"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.7.1-h07",
+          "prompt": "成功コールバックの仕様上の型名は［　］です。",
+          "answer": "PositionCallback",
+          "reason": "引数にGeolocationPositionを受け取ります。",
+          "scopeDetailIds": [
+            "2.7.1-request"
+          ],
+          "sourceIds": [
+            "geo"
+          ],
+          "relatedIds": [
+            "DAY-30",
+            "REF-2.7.1"
+          ],
+          "labId": "LAB-30"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.7.1-h08",
+          "prompt": "失敗コールバックの仕様上の型名は［　］です。",
+          "answer": "PositionErrorCallback",
+          "reason": "引数にGeolocationPositionErrorを受け取ります。",
+          "scopeDetailIds": [
+            "2.7.1-request"
+          ],
+          "sourceIds": [
+            "geo"
+          ],
+          "relatedIds": [
+            "DAY-30",
+            "REF-2.7.1"
+          ],
+          "labId": "LAB-30"
+        }
+      ],
+      "id": "CHEAT-2.7.1-s1"
+    },
+    {
+      "title": "座標・高度・速度の読み方",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "成功時のGeolocationPosition（旧称Position）は、位置を格納するGeolocationCoordinates（旧称Coordinates）と取得時刻を持ちます。",
+          "scopeDetailIds": [
+            "2.7.1-coordinates"
+          ],
+          "sourceIds": [
+            "geo"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.7.1-h09",
+          "prompt": "座標情報へのアクセスは position.［　］ です。",
+          "answer": "coords",
+          "reason": "公式出題ページのcordsという表記ではなく、実装の正しい名前はcoordsです。",
+          "scopeDetailIds": [
+            "2.7.1-coordinates"
+          ],
+          "sourceIds": [
+            "geo"
+          ],
+          "relatedIds": [
+            "DAY-30",
+            "REF-2.7.1"
+          ],
+          "labId": "LAB-30"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.7.1-h10",
+          "prompt": "WGS 84座標系の緯度のプロパティ名は［　］です。",
+          "answer": "latitude",
+          "reason": "単位は度、北緯が正です。",
+          "scopeDetailIds": [
+            "2.7.1-coordinates"
+          ],
+          "sourceIds": [
+            "geo"
+          ],
+          "relatedIds": [
+            "DAY-30",
+            "REF-2.7.1"
+          ],
+          "labId": "LAB-30"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.7.1-h11",
+          "prompt": "WGS 84座標系の経度のプロパティ名は［　］です。",
+          "answer": "longitude",
+          "reason": "単位は度、東経が正です。",
+          "scopeDetailIds": [
+            "2.7.1-coordinates"
+          ],
+          "sourceIds": [
+            "geo"
+          ],
+          "relatedIds": [
+            "DAY-30",
+            "REF-2.7.1"
+          ],
+          "labId": "LAB-30"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.7.1-h12",
+          "prompt": "水平位置の精度半径をmで示すプロパティ名は［　］です。",
+          "answer": "accuracy",
+          "reason": "小さいほど高精度の推定ですが、誤差が必ず半径内に収まる保証ではありません。",
+          "scopeDetailIds": [
+            "2.7.1-coordinates"
+          ],
+          "sourceIds": [
+            "geo"
+          ],
+          "relatedIds": [
+            "DAY-30",
+            "REF-2.7.1"
+          ],
+          "labId": "LAB-30"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.7.1-h13",
+          "prompt": "WGS 84楕円体からの高さをmで示すプロパティ名は［　］です。",
+          "answer": "altitude",
+          "reason": "海抜高度とは基準が異なります。",
+          "scopeDetailIds": [
+            "2.7.1-coordinates"
+          ],
+          "sourceIds": [
+            "geo"
+          ],
+          "relatedIds": [
+            "DAY-30",
+            "REF-2.7.1"
+          ],
+          "labId": "LAB-30"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.7.1-h14",
+          "prompt": "高さの精度をmで示すプロパティ名は［　］です。",
+          "answer": "altitudeAccuracy",
+          "reason": "取得できない場合はnullです。",
+          "scopeDetailIds": [
+            "2.7.1-coordinates"
+          ],
+          "sourceIds": [
+            "geo"
+          ],
+          "relatedIds": [
+            "DAY-30",
+            "REF-2.7.1"
+          ],
+          "labId": "LAB-30"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.7.1-h15",
+          "prompt": "真北を0度とする時計回りの進行方向は［　］で取得します。",
+          "answer": "heading",
+          "reason": "端末自体の傾きや向きとは異なります。",
+          "scopeDetailIds": [
+            "2.7.1-coordinates"
+          ],
+          "sourceIds": [
+            "geo"
+          ],
+          "relatedIds": [
+            "DAY-30",
+            "REF-2.7.1"
+          ],
+          "labId": "LAB-30"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.7.1-h16",
+          "prompt": "水平方向の移動速度のプロパティ名は［　］です。",
+          "answer": "speed",
+          "reason": "単位はm/sです。",
+          "scopeDetailIds": [
+            "2.7.1-coordinates"
+          ],
+          "sourceIds": [
+            "geo"
+          ],
+          "relatedIds": [
+            "DAY-30",
+            "REF-2.7.1"
+          ],
+          "labId": "LAB-30"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.7.1-h17",
+          "prompt": "speedが5の場合、時速に換算すると［　］km/hです。",
+          "answer": "18",
+          "reason": "1 m/s = 3.6 km/hです。",
+          "scopeDetailIds": [
+            "2.7.1-coordinates"
+          ],
+          "sourceIds": [
+            "geo"
+          ],
+          "relatedIds": [
+            "DAY-30",
+            "REF-2.7.1"
+          ],
+          "labId": "LAB-30"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.7.1-h18",
+          "prompt": "高度・進行方向・速度などの情報が取得できない場合、仕様上の値は［　］です。",
+          "answer": "null",
+          "reason": "0は有効な測定値になり得ます。欠測とは区別します。",
+          "scopeDetailIds": [
+            "2.7.1-coordinates"
+          ],
+          "sourceIds": [
+            "geo"
+          ],
+          "relatedIds": [
+            "DAY-30",
+            "REF-2.7.1"
+          ],
+          "labId": "LAB-30"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.7.1-h19",
+          "prompt": "位置の取得時刻を示すプロパティ名は［　］です。",
+          "answer": "timestamp",
+          "reason": "Unixエポックを基準としたミリ秒です。",
+          "scopeDetailIds": [
+            "2.7.1-coordinates"
+          ],
+          "sourceIds": [
+            "geo"
+          ],
+          "relatedIds": [
+            "DAY-30",
+            "REF-2.7.1"
+          ],
+          "labId": "LAB-30"
+        }
+      ],
+      "id": "CHEAT-2.7.1-s2"
+    },
+    {
+      "title": "取得条件の指定",
+      "blocks": [
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.7.1-h20",
+          "prompt": "高精度の測位を希望するオプションは［　］です。",
+          "answer": "enableHighAccuracy",
+          "reason": "trueでも精度向上は保証されず、取得時間や電力消費が増える場合があります。既定値はfalseです。",
+          "scopeDetailIds": [
+            "2.7.1-request"
+          ],
+          "sourceIds": [
+            "geo"
+          ],
+          "relatedIds": [
+            "DAY-30",
+            "REF-2.7.1"
+          ],
+          "labId": "LAB-30"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.7.1-h21",
+          "prompt": "キャッシュ済みの位置情報の許容経過時間を指定するオプションは［　］です。",
+          "answer": "maximumAge",
+          "reason": "ミリ秒で指定します。既定値0はキャッシュ位置を許容しません。",
+          "scopeDetailIds": [
+            "2.7.1-request"
+          ],
+          "sourceIds": [
+            "geo"
+          ],
+          "relatedIds": [
+            "DAY-30",
+            "REF-2.7.1"
+          ],
+          "labId": "LAB-30"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.7.1-h22",
+          "prompt": "maximumAge: 60000 では、最大［　］秒の経過時間を許容します。",
+          "answer": "60",
+          "reason": "条件を満たすキャッシュ位置を利用できる場合があります。",
+          "scopeDetailIds": [
+            "2.7.1-request"
+          ],
+          "sourceIds": [
+            "geo"
+          ],
+          "relatedIds": [
+            "DAY-30",
+            "REF-2.7.1"
+          ],
+          "labId": "LAB-30"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.7.1-h23",
+          "prompt": "位置取得の時間上限を指定するオプションは［　］です。",
+          "answer": "timeout",
+          "reason": "ミリ秒で指定します。利用者の許可待ち等はこの取得時間に含まれません。",
+          "scopeDetailIds": [
+            "2.7.1-request"
+          ],
+          "sourceIds": [
+            "geo"
+          ],
+          "relatedIds": [
+            "DAY-30",
+            "REF-2.7.1"
+          ],
+          "labId": "LAB-30"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.7.1-h24",
+          "prompt": "通常のWebサイトで位置情報を利用するには［　］などの安全なコンテキストが必要です。",
+          "answer": "HTTPS",
+          "reason": "信頼できるローカル環境も該当します。さらに利用者の許可と埋め込みポリシーを確認します。",
+          "scopeDetailIds": [
+            "2.7.1-failure"
+          ],
+          "sourceIds": [
+            "geo"
+          ],
+          "relatedIds": [
+            "DAY-30",
+            "REF-2.7.1"
+          ],
+          "labId": "LAB-30"
+        }
+      ],
+      "id": "CHEAT-2.7.1-s3"
+    },
+    {
+      "title": "エラーと利用者への配慮",
+      "blocks": [
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.7.1-h25",
+          "prompt": "失敗時のGeolocationPositionError（旧称PositionError）で原因を分類するプロパティは［　］です。",
+          "answer": "code",
+          "reason": "数値のエラーコードです。",
+          "scopeDetailIds": [
+            "2.7.1-failure"
+          ],
+          "sourceIds": [
+            "geo"
+          ],
+          "relatedIds": [
+            "DAY-30",
+            "REF-2.7.1"
+          ],
+          "labId": "LAB-30"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.7.1-h26",
+          "prompt": "PERMISSION_DENIED のコードは［　］です。",
+          "answer": "1",
+          "reason": "権限拒否、非安全なコンテキストなどで発生します。",
+          "scopeDetailIds": [
+            "2.7.1-failure"
+          ],
+          "sourceIds": [
+            "geo"
+          ],
+          "relatedIds": [
+            "DAY-30",
+            "REF-2.7.1"
+          ],
+          "labId": "LAB-30"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.7.1-h27",
+          "prompt": "POSITION_UNAVAILABLE のコードは［　］です。",
+          "answer": "2",
+          "reason": "位置取得処理が失敗した場合です。",
+          "scopeDetailIds": [
+            "2.7.1-failure"
+          ],
+          "sourceIds": [
+            "geo"
+          ],
+          "relatedIds": [
+            "DAY-30",
+            "REF-2.7.1"
+          ],
+          "labId": "LAB-30"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.7.1-h28",
+          "prompt": "TIMEOUT のコードは［　］です。",
+          "answer": "3",
+          "reason": "設定された取得時間内に測位できなかった場合です。",
+          "scopeDetailIds": [
+            "2.7.1-failure"
+          ],
+          "sourceIds": [
+            "geo"
+          ],
+          "relatedIds": [
+            "DAY-30",
+            "REF-2.7.1"
+          ],
+          "labId": "LAB-30"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.7.1-h29",
+          "prompt": "開発者向けエラー説明のプロパティは［　］です。",
+          "answer": "message",
+          "reason": "文字列の内容に依存せず、codeに対応した利用者向け説明を用意します。",
+          "scopeDetailIds": [
+            "2.7.1-failure"
+          ],
+          "sourceIds": [
+            "geo"
+          ],
+          "relatedIds": [
+            "DAY-30",
+            "REF-2.7.1"
+          ],
+          "labId": "LAB-30"
+        },
+        {
+          "type": "paragraph",
+          "text": "位置の取得目的と利用範囲を説明し、不要な保存・送信を避けます。継続監視は必要な間だけ行い、終了時に解除します。CIでは固定座標と測位不能をエミュレートするため、実機のGPS精度を証明するものではありません。",
+          "scopeDetailIds": [
+            "2.7.1-failure"
+          ],
+          "sourceIds": [
+            "geo"
+          ]
+        },
+        {
+          "type": "labLink",
+          "labId": "LAB-30",
+          "text": "ローカル環境で単発取得・監視解除・測位不能を確認する"
+        }
+      ],
+      "id": "CHEAT-2.7.1-s4"
+    }
+  ]
+}
