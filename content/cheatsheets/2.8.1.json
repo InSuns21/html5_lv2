@@ -1,0 +1,563 @@
+{
+  "id": "CHEAT-2.8.1",
+  "kind": "cheatsheet",
+  "title": "Web Workers",
+  "status": "verified",
+  "scope": [
+    "2.8.1"
+  ],
+  "prerequisites": [
+    "DAY-31",
+    "REF-2.8.1"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "workers",
+      "title": "WHATWG HTML — Web workers",
+      "url": "https://html.spec.whatwg.org/multipage/workers.html",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "structured",
+      "title": "WHATWG HTML — Safe passing of structured data",
+      "url": "https://html.spec.whatwg.org/multipage/structured-data.html",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "error",
+      "title": "WHATWG HTML — ErrorEvent",
+      "url": "https://html.spec.whatwg.org/multipage/webappapis.html#the-errorevent-interface",
+      "checked": "2026-12-19"
+    }
+  ],
+  "sections": [
+    {
+      "id": "CHEAT-2.8.1-s1",
+      "title": "メインスレッドとWorkerを分ける",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Web Workersは画面処理とは別の実行環境でJavaScriptを動かす仕組みです。重い計算を移すことで画面操作の応答性を保ちやすくなりますが、起動や通信の負担もあるため、常に計算が高速になるわけではありません。ここではDedicated Workerを中心に扱います。",
+          "scopeDetailIds": [
+            "2.8.1-worker"
+          ],
+          "sourceIds": [
+            "workers"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.1-h01",
+          "prompt": "new ［　］('worker.js') でDedicated Workerを生成します。",
+          "answer": "Worker",
+          "reason": "作成元が持つWorkerオブジェクトを返します。URLやCSP、オリジンの制約に従います。",
+          "scopeDetailIds": [
+            "2.8.1-worker"
+          ],
+          "sourceIds": [
+            "workers"
+          ],
+          "relatedIds": [
+            "DAY-31",
+            "REF-2.8.1"
+          ],
+          "labId": "LAB-31"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.1-h02",
+          "prompt": "Workerのtypeオプションを省略した場合は［　］です。",
+          "answer": "classic",
+          "reason": "moduleを指定すればモジュールスクリプトとして実行できます。",
+          "scopeDetailIds": [
+            "2.8.1-worker"
+          ],
+          "sourceIds": [
+            "workers"
+          ],
+          "relatedIds": [
+            "DAY-31",
+            "REF-2.8.1"
+          ],
+          "labId": "LAB-31"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.1-h03",
+          "prompt": "Dedicated Worker内の typeof document の結果は文字列の［　］です。",
+          "answer": "undefined",
+          "reason": "WindowやDocumentはWorkerに存在せず、DOMを直接変更できません。",
+          "scopeDetailIds": [
+            "2.8.1-worker"
+          ],
+          "sourceIds": [
+            "workers"
+          ],
+          "relatedIds": [
+            "DAY-31",
+            "REF-2.8.1"
+          ],
+          "labId": "LAB-31"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.1-h04",
+          "prompt": "Worker自身のグローバル環境を参照する識別子は［　］です。",
+          "answer": "self",
+          "reason": "対応するfetchやタイマーなどは利用できます。利用可能APIは実行環境で異なります。",
+          "scopeDetailIds": [
+            "2.8.1-worker"
+          ],
+          "sourceIds": [
+            "workers"
+          ],
+          "relatedIds": [
+            "DAY-31",
+            "REF-2.8.1"
+          ],
+          "labId": "LAB-31"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.1-h05",
+          "prompt": "作成元からWorkerを強制終了するメソッドは［　］です。",
+          "answer": "terminate()",
+          "reason": "実行途中の処理も中断され得ます。結果の受信や必要な後処理を終えてから終了します。",
+          "scopeDetailIds": [
+            "2.8.1-worker"
+          ],
+          "sourceIds": [
+            "workers"
+          ],
+          "relatedIds": [
+            "DAY-31",
+            "REF-2.8.1"
+          ],
+          "labId": "LAB-31"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.1-h06",
+          "prompt": "Dedicated Worker側から自分自身の終了を開始するメソッドは［　］です。",
+          "answer": "close()",
+          "reason": "待機タスクを破棄します。terminate()と呼び出す側・実行中処理への影響が異なります。",
+          "scopeDetailIds": [
+            "2.8.1-worker"
+          ],
+          "sourceIds": [
+            "workers"
+          ],
+          "relatedIds": [
+            "DAY-31",
+            "REF-2.8.1"
+          ],
+          "labId": "LAB-31"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.8.1-s2",
+      "title": "非同期にメッセージを送受信する",
+      "blocks": [
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.1-h07",
+          "prompt": "作成元からWorkerへ値を送るメソッドは［　］です。",
+          "answer": "postMessage()",
+          "reason": "受信側で非同期にmessageイベントが発生します。",
+          "scopeDetailIds": [
+            "2.8.1-messages"
+          ],
+          "sourceIds": [
+            "workers"
+          ],
+          "relatedIds": [
+            "DAY-31",
+            "REF-2.8.1"
+          ],
+          "labId": "LAB-31"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.1-h08",
+          "prompt": "worker.postMessage(value) 自体の戻り値は［　］です。",
+          "answer": "undefined",
+          "reason": "Workerの処理結果を同期的に返す関数ではありません。",
+          "scopeDetailIds": [
+            "2.8.1-messages"
+          ],
+          "sourceIds": [
+            "workers"
+          ],
+          "relatedIds": [
+            "DAY-31",
+            "REF-2.8.1"
+          ],
+          "labId": "LAB-31"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.1-h09",
+          "prompt": "作成元でWorkerからのメッセージを受け取るハンドラー属性は［　］です。",
+          "answer": "onmessage",
+          "reason": "Worker内でもself.onmessageを使えば作成元からのメッセージを受け取れます。",
+          "scopeDetailIds": [
+            "2.8.1-messages"
+          ],
+          "sourceIds": [
+            "workers"
+          ],
+          "relatedIds": [
+            "DAY-31",
+            "REF-2.8.1"
+          ],
+          "labId": "LAB-31"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.1-h10",
+          "prompt": "MessageEventのメッセージ本文はevent.［　］にあります。",
+          "answer": "data",
+          "reason": "送信した値が複製・転送などの規則に従って渡されます。",
+          "scopeDetailIds": [
+            "2.8.1-messages"
+          ],
+          "sourceIds": [
+            "workers"
+          ],
+          "relatedIds": [
+            "DAY-31",
+            "REF-2.8.1"
+          ],
+          "labId": "LAB-31"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.1-h11",
+          "prompt": "Workerから作成元へ結果を送るにはself.［　］を呼びます。",
+          "answer": "postMessage()",
+          "reason": "メインスレッド側で結果を受信し、必要ならDOMを更新します。",
+          "scopeDetailIds": [
+            "2.8.1-messages"
+          ],
+          "sourceIds": [
+            "workers"
+          ],
+          "relatedIds": [
+            "DAY-31",
+            "REF-2.8.1"
+          ],
+          "labId": "LAB-31"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.8.1-s3",
+      "title": "複製・転送・共有を比較する",
+      "blocks": [
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.1-h12",
+          "prompt": "通常のオブジェクトをpostMessage()で送るときの値の複製方式は［　］です。",
+          "answer": "structured clone",
+          "reason": "JSONの文字列化とは異なり、循環参照やMap・Date等も扱えます。関数やDOMノードなどは複製できません。",
+          "scopeDetailIds": [
+            "2.8.1-messages"
+          ],
+          "sourceIds": [
+            "structured",
+            "workers"
+          ],
+          "relatedIds": [
+            "DAY-31",
+            "REF-2.8.1"
+          ],
+          "labId": "LAB-31"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.1-h13",
+          "prompt": "const obj={x:5}; worker.postMessage(obj); obj.x=9; と実行すると、Workerが受け取るxは［　］です。",
+          "answer": "5",
+          "reason": "構造化複製により独立した値を受信するため、送信後の変更は伝わりません。",
+          "scopeDetailIds": [
+            "2.8.1-messages"
+          ],
+          "sourceIds": [
+            "structured",
+            "workers"
+          ],
+          "relatedIds": [
+            "DAY-31",
+            "REF-2.8.1"
+          ],
+          "labId": "LAB-31"
+        },
+        {
+          "type": "paragraph",
+          "text": "大きな値の複製には時間とメモリが必要ですが、メモリが常に厳密に2倍になるとは限りません。ArrayBufferなどではコピーに代えて所有権を転送できます。",
+          "scopeDetailIds": [
+            "2.8.1-messages"
+          ],
+          "sourceIds": [
+            "structured"
+          ]
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.1-h14",
+          "prompt": "転送リストに指定できるオブジェクトの呼び名は［　］です。",
+          "answer": "transferable",
+          "reason": "ArrayBufferなどが該当します。送信側から受信側へ所有権を移す処理です。",
+          "scopeDetailIds": [
+            "2.8.1-messages"
+          ],
+          "sourceIds": [
+            "structured"
+          ],
+          "relatedIds": [
+            "DAY-31",
+            "REF-2.8.1"
+          ],
+          "labId": "LAB-31"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.1-h15",
+          "prompt": "const buf=new ArrayBuffer(3); worker.postMessage(buf,[buf]); の直後、buf.byteLengthは［　］です。",
+          "answer": "0",
+          "reason": "ArrayBufferが送信側で切り離されます。受信側には元の3バイトが渡ります。",
+          "scopeDetailIds": [
+            "2.8.1-messages"
+          ],
+          "sourceIds": [
+            "structured",
+            "workers"
+          ],
+          "relatedIds": [
+            "DAY-31",
+            "REF-2.8.1"
+          ],
+          "labId": "LAB-31"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.1-h16",
+          "prompt": "Uint8Arrayを所有権移転で送る場合、転送リストには通常typedArray.［　］を指定します。",
+          "answer": "buffer",
+          "reason": "TypedArrayそのものではなく、背後のArrayBufferが転送可能です。",
+          "scopeDetailIds": [
+            "2.8.1-messages"
+          ],
+          "sourceIds": [
+            "structured"
+          ],
+          "relatedIds": [
+            "DAY-31",
+            "REF-2.8.1"
+          ],
+          "labId": "LAB-31"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.1-h17",
+          "prompt": "Uint8Array([7,8,9]) の背後のArrayBufferを転送すると、受信側で得るバイト数は［　］です。",
+          "answer": "3",
+          "reason": "送信側の切り離し後も受信側で3バイトを読み取れます。",
+          "scopeDetailIds": [
+            "2.8.1-messages"
+          ],
+          "sourceIds": [
+            "structured"
+          ],
+          "relatedIds": [
+            "DAY-31",
+            "REF-2.8.1"
+          ],
+          "labId": "LAB-31"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.1-h18",
+          "prompt": "転送とは異なり、同じメモリ領域の参照を複数の実行環境で共有する型は［　］です。",
+          "answer": "SharedArrayBuffer",
+          "reason": "転送リストには入れません。クロスオリジン分離等の要件と同期処理に注意します。",
+          "scopeDetailIds": [
+            "2.8.1-messages"
+          ],
+          "sourceIds": [
+            "structured"
+          ],
+          "relatedIds": [
+            "DAY-31",
+            "REF-2.8.1"
+          ],
+          "labId": "LAB-31"
+        }
+      ]
+    },
+    {
+      "id": "CHEAT-2.8.1-s4",
+      "title": "送信失敗とWorker内の失敗を区別する",
+      "blocks": [
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.1-h19",
+          "prompt": "worker.postMessage(()=>{}) が同期的に送出するDOMExceptionの名前は［　］です。",
+          "answer": "DataCloneError",
+          "reason": "関数は構造化複製できません。送信側のtry/catchで捕捉します。",
+          "scopeDetailIds": [
+            "2.8.1-errors"
+          ],
+          "sourceIds": [
+            "structured",
+            "workers"
+          ],
+          "relatedIds": [
+            "DAY-31",
+            "REF-2.8.1"
+          ],
+          "labId": "LAB-31"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.1-h20",
+          "prompt": "Worker側で発生した未捕捉の実行時エラーを作成元で観測するハンドラー属性は［　］です。",
+          "answer": "onerror",
+          "reason": "Workerの実行は非同期です。送信時の例外とは異なります。",
+          "scopeDetailIds": [
+            "2.8.1-errors"
+          ],
+          "sourceIds": [
+            "workers"
+          ],
+          "relatedIds": [
+            "DAY-31",
+            "REF-2.8.1"
+          ],
+          "labId": "LAB-31"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.1-h21",
+          "prompt": "実行時エラーの情報を提供するイベントインターフェースは［　］です。",
+          "answer": "ErrorEvent",
+          "reason": "エラーの種類やセキュリティ条件によっては詳細が制限されます。",
+          "scopeDetailIds": [
+            "2.8.1-errors"
+          ],
+          "sourceIds": [
+            "error",
+            "workers"
+          ],
+          "relatedIds": [
+            "DAY-31",
+            "REF-2.8.1"
+          ],
+          "labId": "LAB-31"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.1-h22",
+          "prompt": "ErrorEventのエラー説明を得るプロパティは［　］です。",
+          "answer": "message",
+          "reason": "エラーを利用者に示す際は内部情報を不用意に公開しません。",
+          "scopeDetailIds": [
+            "2.8.1-errors"
+          ],
+          "sourceIds": [
+            "error"
+          ],
+          "relatedIds": [
+            "DAY-31",
+            "REF-2.8.1"
+          ],
+          "labId": "LAB-31"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.1-h23",
+          "prompt": "ErrorEventでエラーに関連するスクリプトのURLを得るプロパティは［　］です。",
+          "answer": "filename",
+          "reason": "実行環境や公開条件によって空になる場合もあります。",
+          "scopeDetailIds": [
+            "2.8.1-errors"
+          ],
+          "sourceIds": [
+            "error"
+          ],
+          "relatedIds": [
+            "DAY-31",
+            "REF-2.8.1"
+          ],
+          "labId": "LAB-31"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.1-h24",
+          "prompt": "ErrorEventで発生箇所の行番号を得るプロパティは［　］です。",
+          "answer": "lineno",
+          "reason": "列番号colnoとは別の値です。詳細が得られない場合もあります。",
+          "scopeDetailIds": [
+            "2.8.1-errors"
+          ],
+          "sourceIds": [
+            "error"
+          ],
+          "relatedIds": [
+            "DAY-31",
+            "REF-2.8.1"
+          ],
+          "labId": "LAB-31"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.1-h25",
+          "prompt": "postMessage()を囲むtry/catchでは、後でWorker内に発生した未捕捉例外を［　］。",
+          "answer": "捕捉できません",
+          "reason": "作成元ではerrorイベントを監視し、失敗時の状態管理や後処理を行います。",
+          "scopeDetailIds": [
+            "2.8.1-errors"
+          ],
+          "sourceIds": [
+            "workers"
+          ],
+          "relatedIds": [
+            "DAY-31",
+            "REF-2.8.1"
+          ],
+          "labId": "LAB-31"
+        },
+        {
+          "type": "cloze",
+          "id": "CHEAT-2.8.1-h26",
+          "prompt": "errorイベントの既定の報告を抑えるメソッドはevent.［　］です。",
+          "answer": "preventDefault()",
+          "reason": "エラーを起こした処理の再開や成功を意味しません。",
+          "scopeDetailIds": [
+            "2.8.1-errors"
+          ],
+          "sourceIds": [
+            "workers"
+          ],
+          "relatedIds": [
+            "DAY-31",
+            "REF-2.8.1"
+          ],
+          "labId": "LAB-31"
+        },
+        {
+          "type": "labLink",
+          "labId": "LAB-31",
+          "text": "Dedicated Workerの生成・終了、複製・転送・エラーを専用ローカル環境で実行する"
+        }
+      ]
+    }
+  ]
+}
