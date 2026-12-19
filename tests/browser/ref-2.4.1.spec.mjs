@@ -6,7 +6,7 @@ test('REF-2.4.1 dictionary search, keyboard, links, themes and public anchor',as
  await page.goto('/#references');await page.locator('#catalog-search').fill('２.４.１ HTMLMediaElement.play()');
  const result=page.locator('#results').getByRole('link',{name:'HTMLMediaElement.play()',exact:true});await expect(result).toHaveCount(1);await result.focus();await page.keyboard.press('Enter');
  const article=page.locator('[id="REF-2.4.1-play"]');await expect(article.getByRole('heading',{level:3})).toBeFocused();await expect(article.locator('pre code').first()).toHaveText(get('play').syntax);
- await expect(article.getByText('NotAllowedError',{exact:true})).toBeVisible();await expect(page.getByRole('heading',{level:1})).toContainText('REF-2.4.1');
+ for(const e of get('play').exceptions)await expect(article.getByText(e.name+' — '+e.condition,{exact:true})).toBeVisible();await expect(page.getByRole('heading',{level:1})).toContainText('REF-2.4.1');
  await page.getByRole('navigation',{name:'関連講義'}).getByRole('link',{name:/DAY-22/}).click();await page.getByRole('navigation',{name:'関連API・用語'}).getByRole('link',{name:/REF-2.4.1/}).click();
  await page.goto('/#ref-2.4.1/REF-2.4.1-s3');await expect(page.locator('[id="REF-2.4.1-s3"]').getByRole('heading',{level:2})).toBeFocused();
  const theme=page.getByRole('button',{name:/テーマ/});for(const mode of ['light','dark']){await theme.click();await expect(page.locator('html')).toHaveAttribute('data-theme',mode);for(const width of [360,1280]){await page.setViewportSize({width,height:900});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();}}
