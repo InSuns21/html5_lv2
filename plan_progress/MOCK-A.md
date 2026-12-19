@@ -1,6 +1,7 @@
 # MOCK-A 総合模試 A
 
-状態: 未着手
+状態: 実装中
+担当: ChatGPT（2026-12-20 08:14 JST）
 成果物: `content/mocks/A.json`
 依存: INFRA-SCHEMA
 対象: 横断/総合
