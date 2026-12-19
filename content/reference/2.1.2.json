@@ -1,0 +1,1464 @@
+{
+  "id": "REF-2.1.2",
+  "kind": "reference",
+  "title": "ES2015以降（束縛・関数・クラス・非同期）",
+  "status": "verified",
+  "scope": [
+    "2.1.2"
+  ],
+  "prerequisites": [
+    "DAY-02",
+    "DAY-06",
+    "DAY-07",
+    "DAY-08",
+    "DAY-09",
+    "DAY-10"
+  ],
+  "sources": [
+    {
+      "id": "official-v25",
+      "title": "HTML5プロフェッショナル認定試験 レベル2 出題範囲",
+      "url": "https://html5exam.jp/outline/objectives_lv2.html",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "ecma",
+      "title": "ECMAScript Language Specification (ECMA-262)",
+      "url": "https://tc39.es/ecma262/",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "eventloop",
+      "title": "WHATWG HTML — Event loops",
+      "url": "https://html.spec.whatwg.org/multipage/webappapis.html#event-loops",
+      "checked": "2026-12-20"
+    }
+  ],
+  "sections": [
+    {
+      "id": "REF-2.1.2-s1",
+      "title": "変数の宣言と束縛",
+      "items": [
+        {
+          "id": "REF-2.1.2-let",
+          "kind": "syntax",
+          "name": "let",
+          "summary": "ブロックスコープに再代入可能な変数を宣言します。",
+          "aliases": [],
+          "constraints": [
+            "同じスコープ内での重複したレキシカル宣言は構文エラーです。初期化前はTDZにあり参照できません。初期化式を省略するとundefinedになります。"
+          ],
+          "relatedIds": [
+            "DAY-08",
+            "LAB-08",
+            "CHEAT-2.1.2"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-bindings"
+          ],
+          "syntax": "let x = value;",
+          "syntaxLanguage": "javascript",
+          "exceptions": [
+            {
+              "name": "ReferenceError",
+              "condition": "初期化前に束縛を参照した場合。"
+            },
+            {
+              "name": "SyntaxError",
+              "condition": "同じスコープに衝突する宣言がある場合。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "let x=1;{let x=2;console.log(x)}x=3;console.log(x);",
+            "context": "独立したclassic script。例ごとに新しい実行環境を想定します。非同期ログはマイクロタスクの完了まで確認します。",
+            "labId": "LAB-08"
+          }
+        },
+        {
+          "id": "REF-2.1.2-const",
+          "kind": "syntax",
+          "name": "const",
+          "summary": "ブロックスコープに再代入できない束縛を宣言します。",
+          "aliases": [],
+          "constraints": [
+            "通常の宣言では初期化が必要です。for-of/inの宣言は各反復で初期化されます。",
+            "オブジェクトの内容まで不変にする機能ではありません。"
+          ],
+          "relatedIds": [
+            "DAY-08",
+            "LAB-08",
+            "CHEAT-2.1.2"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-bindings"
+          ],
+          "syntax": "const x = value;",
+          "syntaxLanguage": "javascript",
+          "exceptions": [
+            {
+              "name": "TypeError",
+              "condition": "初期化済みのconst束縛に再代入した場合。"
+            },
+            {
+              "name": "ReferenceError",
+              "condition": "初期化前に参照した場合。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const a={n:1};a.n=2;console.log(a.n);try{a={}}catch(e){console.log(e.name)}",
+            "context": "独立したclassic script。例ごとに新しい実行環境を想定します。非同期ログはマイクロタスクの完了まで確認します。",
+            "labId": "LAB-08"
+          }
+        },
+        {
+          "id": "REF-2.1.2-var",
+          "kind": "syntax",
+          "name": "var",
+          "summary": "関数スコープまたはグローバルの変数を宣言します。",
+          "aliases": [],
+          "constraints": [
+            "通常のブロックはvarのスコープを作りません。関数内の束縛は本体の実行前にundefinedへ初期化され、代入は記述位置で行われます。",
+            "通常のブラウザclassic scriptのグローバルvarはグローバルオブジェクトのプロパティと関係します。moduleのトップレベルは別です。"
+          ],
+          "relatedIds": [
+            "DAY-08",
+            "LAB-08",
+            "CHEAT-2.1.2"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-bindings"
+          ],
+          "syntax": "var x = value;",
+          "syntaxLanguage": "javascript",
+          "example": {
+            "language": "javascript",
+            "code": "function f(){console.log(x);if(true){var x=2}console.log(x)}f();",
+            "context": "独立したclassic script。例ごとに新しい実行環境を想定します。非同期ログはマイクロタスクの完了まで確認します。",
+            "labId": "LAB-08"
+          }
+        },
+        {
+          "id": "REF-2.1.2-tdz",
+          "kind": "concept",
+          "name": "TDZ（Temporal Dead Zone）",
+          "summary": "レキシカル束縛が作られてから初期化されるまで参照できない期間です。",
+          "aliases": [
+            "一時的デッドゾーン",
+            "temporal dead zone"
+          ],
+          "constraints": [
+            "let・const・classなどに適用されます。typeofでもTDZの参照はReferenceErrorになります。"
+          ],
+          "relatedIds": [
+            "DAY-08",
+            "LAB-08",
+            "CHEAT-2.1.2"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-bindings"
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "{try{console.log(typeof x)}catch(e){console.log(e.name)}let x=3;console.log(x)}",
+            "context": "独立したclassic script。例ごとに新しい実行環境を想定します。非同期ログはマイクロタスクの完了まで確認します。",
+            "labId": "LAB-08"
+          }
+        },
+        {
+          "id": "REF-2.1.2-iteration-binding",
+          "kind": "concept",
+          "name": "反復ごとのレキシカル束縛",
+          "summary": "forのletやfor-ofのlet/constでは、反復ごとに別の束縛を作れます。",
+          "aliases": [],
+          "constraints": [
+            "varを使ったループでは関数内で同じ束縛を共有することがあります。クロージャは値そのものの固定コピーとは限りません。"
+          ],
+          "relatedIds": [
+            "DAY-08",
+            "LAB-08",
+            "CHEAT-2.1.2"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-bindings"
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const fs=[];for(let i=0;i<3;i++)fs.push(()=>i);console.log(fs.map(f=>f()).join(','));",
+            "context": "独立したclassic script。例ごとに新しい実行環境を想定します。非同期ログはマイクロタスクの完了まで確認します。",
+            "labId": "LAB-08"
+          }
+        }
+      ]
+    },
+    {
+      "id": "REF-2.1.2-s2",
+      "title": "アロー関数",
+      "items": [
+        {
+          "id": "REF-2.1.2-arrow",
+          "kind": "syntax",
+          "name": "アロー関数（=>）",
+          "summary": "関数式の一種で、簡潔な構文とレキシカルなthisを持ちます。",
+          "aliases": [
+            "=>",
+            "arrow function"
+          ],
+          "constraints": [
+            "式本体は暗黙に値を返します。ブロック本体はreturnがなければundefinedです。オブジェクトリテラルを式本体にする場合は括弧で囲みます。",
+            "単純な引数1個なら括弧を省略できます。複数、0個、分割代入などの場合は括弧を使います。"
+          ],
+          "relatedIds": [
+            "DAY-08",
+            "LAB-08",
+            "CHEAT-2.1.2"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-arrow"
+          ],
+          "syntax": "x => x * 2; (a,b) => { return a+b; }",
+          "syntaxLanguage": "javascript",
+          "example": {
+            "language": "javascript",
+            "code": "const double=x=>x*2;const obj=()=>({n:3});console.log(double(4),obj().n);",
+            "context": "独立したclassic script。例ごとに新しい実行環境を想定します。非同期ログはマイクロタスクの完了まで確認します。",
+            "labId": "LAB-08"
+          }
+        },
+        {
+          "id": "REF-2.1.2-arrow-this",
+          "kind": "concept",
+          "name": "アロー関数のthis",
+          "summary": "自身のthis束縛を作らず、外側のレキシカル環境にあるthisを参照します。",
+          "aliases": [],
+          "constraints": [
+            "call・apply・bindでアロー関数自身のthisを変更することはできません。オブジェクトのプロパティにアロー関数を設定しただけではそのオブジェクトがthisになりません。"
+          ],
+          "relatedIds": [
+            "DAY-07",
+            "DAY-08",
+            "LAB-07",
+            "LAB-08",
+            "CHEAT-2.1.2"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-arrow"
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const a={n:2,make(){return ()=>this.n}};const f=a.make();console.log(f.call({n:9}));",
+            "context": "独立したclassic script。例ごとに新しい実行環境を想定します。非同期ログはマイクロタスクの完了まで確認します。",
+            "labId": "LAB-08"
+          }
+        },
+        {
+          "id": "REF-2.1.2-arrow-arguments",
+          "kind": "concept",
+          "name": "アロー関数のargumentsとnew",
+          "summary": "アロー関数は自身のargumentsやnew.targetを作らず、コンストラクターになりません。",
+          "aliases": [],
+          "constraints": [
+            "可変長引数を受け取るには残余引数を使えます。newによる呼び出しはTypeErrorです。"
+          ],
+          "relatedIds": [
+            "DAY-08",
+            "LAB-08",
+            "CHEAT-2.1.2"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-arrow"
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "function outer(x){return ()=>arguments[0]}console.log(outer(5)());try{new (()=>{})}catch(e){console.log(e.name)}",
+            "context": "独立したclassic script。例ごとに新しい実行環境を想定します。非同期ログはマイクロタスクの完了まで確認します。",
+            "labId": "LAB-08"
+          }
+        }
+      ]
+    },
+    {
+      "id": "REF-2.1.2-s3",
+      "title": "残余引数と展開",
+      "items": [
+        {
+          "id": "REF-2.1.2-rest",
+          "kind": "syntax",
+          "name": "残余引数（rest）",
+          "summary": "未割り当ての残りの実引数を配列にまとめます。",
+          "aliases": [
+            "rest",
+            "..."
+          ],
+          "constraints": [
+            "残余引数は最後の仮引数に1つだけ置けます。既定値や後続カンマを付けられません。argumentsとは異なる本物のArrayです。"
+          ],
+          "relatedIds": [
+            "DAY-08",
+            "LAB-08",
+            "CHEAT-2.1.2"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-rest-spread"
+          ],
+          "syntax": "function f(first, ...rest) { /* ... */ }",
+          "syntaxLanguage": "javascript",
+          "example": {
+            "language": "javascript",
+            "code": "function f(a,...rest){console.log(a,Array.isArray(rest),rest.join(','))}f(1,2,3);",
+            "context": "独立したclassic script。例ごとに新しい実行環境を想定します。非同期ログはマイクロタスクの完了まで確認します。",
+            "labId": "LAB-08"
+          }
+        },
+        {
+          "id": "REF-2.1.2-spread-call",
+          "kind": "syntax",
+          "name": "呼び出しのスプレッド構文",
+          "summary": "イテラブルを展開して実引数として渡します。",
+          "aliases": [
+            "spread",
+            "..."
+          ],
+          "constraints": [
+            "配列以外に文字列などのイテラブルも使えます。非イテラブルはTypeErrorです。巨大な引数列には実装上の制約があります。"
+          ],
+          "relatedIds": [
+            "DAY-08",
+            "LAB-08",
+            "CHEAT-2.1.2"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-rest-spread"
+          ],
+          "syntax": "f(...iterable)",
+          "syntaxLanguage": "javascript",
+          "example": {
+            "language": "javascript",
+            "code": "console.log(Math.max(...[3,1,4]));",
+            "context": "独立したclassic script。例ごとに新しい実行環境を想定します。非同期ログはマイクロタスクの完了まで確認します。",
+            "labId": "LAB-08"
+          }
+        },
+        {
+          "id": "REF-2.1.2-spread-array",
+          "kind": "syntax",
+          "name": "配列のスプレッド構文",
+          "summary": "イテラブルの要素を配列リテラルに展開します。",
+          "aliases": [],
+          "constraints": [
+            "浅いコピーです。要素のオブジェクト参照までは複製しません。疎配列の空要素は配列イテレーターではundefinedとして扱われます。"
+          ],
+          "relatedIds": [
+            "DAY-08",
+            "LAB-08",
+            "CHEAT-2.1.2"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-rest-spread"
+          ],
+          "syntax": "[first, ...iterable, last]",
+          "syntaxLanguage": "javascript",
+          "example": {
+            "language": "javascript",
+            "code": "const a=[{n:1}];const b=[...a,2];b[0].n=3;console.log(a.length,b.length,a[0].n);",
+            "context": "独立したclassic script。例ごとに新しい実行環境を想定します。非同期ログはマイクロタスクの完了まで確認します。",
+            "labId": "LAB-08"
+          }
+        },
+        {
+          "id": "REF-2.1.2-spread-object",
+          "kind": "syntax",
+          "name": "オブジェクトのスプレッド構文",
+          "summary": "ソース自身の列挙可能な文字列・Symbolキーのプロパティを新しいオブジェクトにコピーします。",
+          "aliases": [],
+          "constraints": [
+            "ES2018で追加されました。イテラブルである必要はありません。後の同じキーで上書きされ、浅いコピーになります。プロトタイプやプロパティ記述子全体を複製しません。"
+          ],
+          "relatedIds": [
+            "DAY-08",
+            "LAB-08",
+            "CHEAT-2.1.2"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-rest-spread"
+          ],
+          "syntax": "const b = { ...a, key: value };",
+          "syntaxLanguage": "javascript",
+          "tags": [
+            "supplement"
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const a={x:1,y:2};const b={...a,x:3};console.log(b.x,b.y,a.x);",
+            "context": "独立したclassic script。例ごとに新しい実行環境を想定します。非同期ログはマイクロタスクの完了まで確認します。",
+            "labId": "LAB-08"
+          }
+        },
+        {
+          "id": "REF-2.1.2-default-parameter",
+          "kind": "syntax",
+          "name": "既定引数",
+          "summary": "引数が省略されたかundefinedの場合に既定値を評価します。",
+          "aliases": [],
+          "constraints": [
+            "null・0・falseでは既定値を使用しません。呼び出しごとに必要な初期化式が評価されます。"
+          ],
+          "relatedIds": [
+            "DAY-08",
+            "LAB-08",
+            "CHEAT-2.1.2"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-rest-spread"
+          ],
+          "syntax": "function f(x = defaultValue) { /* ... */ }",
+          "syntaxLanguage": "javascript",
+          "example": {
+            "language": "javascript",
+            "code": "function f(x=7){return x}console.log(f(),f(undefined),f(null));",
+            "context": "独立したclassic script。例ごとに新しい実行環境を想定します。非同期ログはマイクロタスクの完了まで確認します。",
+            "labId": "LAB-08"
+          }
+        }
+      ]
+    },
+    {
+      "id": "REF-2.1.2-s4",
+      "title": "class・継承・super",
+      "items": [
+        {
+          "id": "REF-2.1.2-class",
+          "kind": "syntax",
+          "name": "class宣言",
+          "summary": "コンストラクターとプロトタイプ上のメソッドなどをクラス構文で定義します。",
+          "aliases": [],
+          "constraints": [
+            "クラス本体はstrict modeです。初期化前のクラス名の参照はTDZとなります。クラスコンストラクターは通常の関数呼び出しでは実行できません。"
+          ],
+          "relatedIds": [
+            "DAY-08",
+            "LAB-08",
+            "CHEAT-2.1.2"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-classes"
+          ],
+          "syntax": "class C { constructor(x) { this.x=x; } m() { return this.x; } }",
+          "syntaxLanguage": "javascript",
+          "exceptions": [
+            {
+              "name": "TypeError",
+              "condition": "クラスコンストラクターをnewなしで呼び出した場合。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "class C{constructor(x){this.x=x}m(){return this.x}}const c=new C(3);console.log(c.m(),Object.hasOwn(c,'m'));",
+            "context": "独立したclassic script。例ごとに新しい実行環境を想定します。非同期ログはマイクロタスクの完了まで確認します。",
+            "labId": "LAB-08"
+          }
+        },
+        {
+          "id": "REF-2.1.2-constructor",
+          "kind": "syntax",
+          "name": "クラスのconstructor",
+          "summary": "newによるインスタンス生成時の初期化処理を定義します。",
+          "aliases": [],
+          "constraints": [
+            "constructorを省略した場合は既定のコンストラクターが使われます。派生クラスの既定コンストラクターは親に引数を転送します。"
+          ],
+          "relatedIds": [
+            "DAY-08",
+            "LAB-08",
+            "CHEAT-2.1.2"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-classes"
+          ],
+          "syntax": "class C { constructor(x) { this.x=x; } }",
+          "syntaxLanguage": "javascript",
+          "example": {
+            "language": "javascript",
+            "code": "class C{constructor(n){this.n=n}}console.log(new C(8).n);",
+            "context": "独立したclassic script。例ごとに新しい実行環境を想定します。非同期ログはマイクロタスクの完了まで確認します。",
+            "labId": "LAB-08"
+          }
+        },
+        {
+          "id": "REF-2.1.2-extends",
+          "kind": "syntax",
+          "name": "extends",
+          "summary": "親クラスなどを基に派生クラスを定義します。",
+          "aliases": [],
+          "constraints": [
+            "通常、インスタンス側のプロトタイプチェーンとコンストラクター側の継承関係が設定されます。extendsの右辺は評価される式です。"
+          ],
+          "relatedIds": [
+            "DAY-08",
+            "LAB-08",
+            "CHEAT-2.1.2"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-classes"
+          ],
+          "syntax": "class Child extends Parent { /* ... */ }",
+          "syntaxLanguage": "javascript",
+          "example": {
+            "language": "javascript",
+            "code": "class A{m(){return 'A'}}class B extends A{}const b=new B();console.log(b.m(),b instanceof A,b instanceof B);",
+            "context": "独立したclassic script。例ごとに新しい実行環境を想定します。非同期ログはマイクロタスクの完了まで確認します。",
+            "labId": "LAB-08"
+          }
+        },
+        {
+          "id": "REF-2.1.2-super-constructor",
+          "kind": "syntax",
+          "name": "super()",
+          "summary": "派生クラスのコンストラクターから親のコンストラクターを呼び出します。",
+          "aliases": [
+            "super"
+          ],
+          "constraints": [
+            "派生コンストラクターでは通常super()でthisを初期化してからthisを使います。明示的にオブジェクトを返す特別な経路ではsuper()なしでも終了できます。"
+          ],
+          "relatedIds": [
+            "DAY-08",
+            "LAB-08",
+            "CHEAT-2.1.2"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-classes"
+          ],
+          "syntax": "class B extends A { constructor(x) { super(x); /* this */ } }",
+          "syntaxLanguage": "javascript",
+          "exceptions": [
+            {
+              "name": "ReferenceError",
+              "condition": "派生コンストラクター内でthisが未初期化のまま参照された場合。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "class A{constructor(x){this.x=x}}class B extends A{constructor(x){super(x*2);this.y=1}}const b=new B(3);console.log(b.x,b.y);",
+            "context": "独立したclassic script。例ごとに新しい実行環境を想定します。非同期ログはマイクロタスクの完了まで確認します。",
+            "labId": "LAB-08"
+          }
+        },
+        {
+          "id": "REF-2.1.2-super-method",
+          "kind": "syntax",
+          "name": "superのプロパティ参照",
+          "summary": "親側のプロトタイプなどからプロパティを探索して利用します。",
+          "aliases": [
+            "super"
+          ],
+          "constraints": [
+            "探索の起点はメソッドのホームオブジェクトに基づきます。呼び出しの受け手thisは現在のインスタンスなどです。"
+          ],
+          "relatedIds": [
+            "DAY-08",
+            "LAB-08",
+            "CHEAT-2.1.2"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-classes"
+          ],
+          "syntax": "super.method(args)",
+          "syntaxLanguage": "javascript",
+          "example": {
+            "language": "javascript",
+            "code": "class A{m(){return this.n}}class B extends A{constructor(){super();this.n=4}m(){return super.m()+1}}console.log(new B().m());",
+            "context": "独立したclassic script。例ごとに新しい実行環境を想定します。非同期ログはマイクロタスクの完了まで確認します。",
+            "labId": "LAB-08"
+          }
+        },
+        {
+          "id": "REF-2.1.2-static",
+          "kind": "syntax",
+          "name": "staticメソッド",
+          "summary": "クラスのコンストラクター自身にメソッドを定義します。",
+          "aliases": [],
+          "constraints": [
+            "インスタンスに同名メソッドを追加する機能ではありません。親クラスのstaticメソッドも継承され得ます。"
+          ],
+          "relatedIds": [
+            "DAY-08",
+            "LAB-08",
+            "CHEAT-2.1.2"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-classes"
+          ],
+          "syntax": "class C { static m() { /* ... */ } }",
+          "syntaxLanguage": "javascript",
+          "example": {
+            "language": "javascript",
+            "code": "class C{static m(){return 2}}console.log(C.m(),typeof new C().m);",
+            "context": "独立したclassic script。例ごとに新しい実行環境を想定します。非同期ログはマイクロタスクの完了まで確認します。",
+            "labId": "LAB-08"
+          }
+        }
+      ]
+    },
+    {
+      "id": "REF-2.1.2-s5",
+      "title": "テンプレートリテラル",
+      "items": [
+        {
+          "id": "REF-2.1.2-template-literal",
+          "kind": "syntax",
+          "name": "テンプレートリテラル",
+          "summary": "バッククォートで囲み、文字列内に式の評価結果を埋め込む構文です。",
+          "aliases": [
+            "template literal",
+            "`",
+            "${}"
+          ],
+          "constraints": [
+            "通常のテンプレートでは埋め込み式が評価され文字列へ変換されます。実際の改行を含められます。単一・二重引用符内の${}は補間されません。"
+          ],
+          "relatedIds": [
+            "DAY-08",
+            "LAB-08",
+            "CHEAT-2.1.2"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-template"
+          ],
+          "syntax": "`text ${expression}`",
+          "syntaxLanguage": "javascript",
+          "example": {
+            "language": "javascript",
+            "code": "const n=3;console.log(`x=${n+1}`);",
+            "context": "独立したclassic script。例ごとに新しい実行環境を想定します。非同期ログはマイクロタスクの完了まで確認します。",
+            "labId": "LAB-08"
+          }
+        },
+        {
+          "id": "REF-2.1.2-tagged-template",
+          "kind": "syntax",
+          "name": "タグ付きテンプレート",
+          "summary": "テンプレートの静的文字列と式の値をタグ関数へ渡します。",
+          "aliases": [],
+          "constraints": [
+            "タグ関数の結果は文字列に限定されません。タグ関数がエスケープを保証しない限りHTML等への安全な挿入機能にはなりません。"
+          ],
+          "relatedIds": [
+            "DAY-08",
+            "LAB-08",
+            "CHEAT-2.1.2"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-template"
+          ],
+          "syntax": "tag`text ${expression}`",
+          "syntaxLanguage": "javascript",
+          "tags": [
+            "supplement"
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "function tag(strings,x){return strings[0]+String(x*2)+strings[1]}console.log(tag`x=${3}!`);",
+            "context": "独立したclassic script。例ごとに新しい実行環境を想定します。非同期ログはマイクロタスクの完了まで確認します。",
+            "labId": "LAB-08"
+          }
+        }
+      ]
+    },
+    {
+      "id": "REF-2.1.2-s6",
+      "title": "Promiseと非同期関数",
+      "items": [
+        {
+          "id": "REF-2.1.2-promise-state",
+          "kind": "concept",
+          "name": "Promiseの状態",
+          "summary": "非同期処理などの最終結果を表すオブジェクトはpending・fulfilled・rejectedのいずれかの状態を持ちます。",
+          "aliases": [
+            "Promise",
+            "pending",
+            "fulfilled",
+            "rejected",
+            "settled",
+            "resolved"
+          ],
+          "constraints": [
+            "fulfilled/rejectedを合わせてsettledと呼びます。resolvedは他のPromiseへの追従なども含むため、fulfilledと同義ではありません。状態の同期取得用の公開プロパティはありません。"
+          ],
+          "relatedIds": [
+            "DAY-09",
+            "LAB-09",
+            "CHEAT-2.1.2"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const p=new Promise(resolve=>resolve(4));p.then(v=>console.log(v));console.log('sync');",
+            "context": "独立したclassic script。例ごとに新しい実行環境を想定します。非同期ログはマイクロタスクの完了まで確認します。",
+            "labId": "LAB-09"
+          }
+        },
+        {
+          "id": "REF-2.1.2-promise",
+          "kind": "constructor",
+          "name": "Promise()",
+          "summary": "実行関数を受け取りPromiseを作ります。",
+          "aliases": [],
+          "constraints": [
+            "executorは同期的に呼ばれます。executorからの例外は、未解決なら拒否に変換されます。最初のresolve/rejectで結果の決定手続きが固定されます。"
+          ],
+          "relatedIds": [
+            "DAY-09",
+            "LAB-09",
+            "CHEAT-2.1.2"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ],
+          "syntax": "new Promise((resolve, reject) => { /* ... */ })",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "executor",
+              "type": "Function",
+              "description": "resolveとrejectを引数に受け取る実行関数。",
+              "required": true
+            }
+          ],
+          "returns": {
+            "type": "Promise",
+            "description": "作成されたPromise。"
+          },
+          "exceptions": [
+            {
+              "name": "TypeError",
+              "condition": "newなしで呼ぶか、executorが呼び出し可能でない場合。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const p=new Promise(resolve=>{console.log('executor');resolve(2)});p.then(v=>console.log(v));console.log('after');",
+            "context": "独立したclassic script。例ごとに新しい実行環境を想定します。非同期ログはマイクロタスクの完了まで確認します。",
+            "labId": "LAB-09"
+          }
+        },
+        {
+          "id": "REF-2.1.2-then",
+          "kind": "method",
+          "name": "Promise.prototype.then()",
+          "summary": "成功・失敗の反応を登録し、新しいPromiseを返します。",
+          "aliases": [],
+          "constraints": [
+            "コールバックの戻り値に追従し、throwなら次のPromiseが拒否されます。関数でないハンドラーは透過的に扱われます。成功ハンドラー内のthrowは同じthenの失敗ハンドラーではなく、その後のcatchで扱えます。"
+          ],
+          "relatedIds": [
+            "DAY-09",
+            "LAB-09",
+            "CHEAT-2.1.2"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ],
+          "syntax": "p.then(onFulfilled, onRejected)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "onFulfilled",
+              "type": "Function | undefined",
+              "description": "fulfilledの値を受け取る関数。",
+              "required": false
+            },
+            {
+              "name": "onRejected",
+              "type": "Function | undefined",
+              "description": "rejectedの理由を受け取る関数。",
+              "required": false
+            }
+          ],
+          "returns": {
+            "type": "Promise",
+            "description": "結果を表すPromise。"
+          },
+          "exceptions": [
+            {
+              "name": "TypeError",
+              "condition": "Promiseでない受け手に本来のthenを適用する場合など。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "Promise.resolve(2).then(x=>x*3).then(x=>console.log(x));",
+            "context": "独立したclassic script。例ごとに新しい実行環境を想定します。非同期ログはマイクロタスクの完了まで確認します。",
+            "labId": "LAB-09"
+          }
+        },
+        {
+          "id": "REF-2.1.2-catch",
+          "kind": "method",
+          "name": "Promise.prototype.catch()",
+          "summary": "拒否時の反応を登録します。",
+          "aliases": [],
+          "constraints": [
+            "通常then(undefined,onRejected)に相当します。ハンドラーが正常に値を返すと後続は成功になります。"
+          ],
+          "relatedIds": [
+            "DAY-09",
+            "LAB-09",
+            "CHEAT-2.1.2"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ],
+          "syntax": "p.catch(onRejected)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "onRejected",
+              "type": "Function | undefined",
+              "description": "拒否の理由を受け取る関数。",
+              "required": false
+            }
+          ],
+          "returns": {
+            "type": "Promise",
+            "description": "結果を表すPromise。"
+          },
+          "exceptions": [
+            {
+              "name": "TypeError",
+              "condition": "受け手のthenが呼び出せない場合など。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "Promise.reject(new Error('bad')).catch(e=>{console.log(e.message);return 7}).then(v=>console.log(v));",
+            "context": "独立したclassic script。例ごとに新しい実行環境を想定します。非同期ログはマイクロタスクの完了まで確認します。",
+            "labId": "LAB-09"
+          }
+        },
+        {
+          "id": "REF-2.1.2-finally",
+          "kind": "method",
+          "name": "Promise.prototype.finally()",
+          "summary": "成否にかかわらず完了時の後処理を登録します。",
+          "aliases": [],
+          "constraints": [
+            "後処理が正常終了すれば元の値・拒否理由を通します。後処理のthrowや拒否は新しい拒否になります。ES2018追加。"
+          ],
+          "relatedIds": [
+            "DAY-09",
+            "LAB-09",
+            "CHEAT-2.1.2"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ],
+          "syntax": "p.finally(onFinally)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "onFinally",
+              "type": "Function | undefined",
+              "description": "値・理由を引数に取らない後処理関数。",
+              "required": false
+            }
+          ],
+          "returns": {
+            "type": "Promise",
+            "description": "結果を表すPromise。"
+          },
+          "exceptions": [
+            {
+              "name": "TypeError",
+              "condition": "受け手がオブジェクトでない場合など。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "Promise.resolve(3).finally(()=>{console.log('cleanup');return 9}).then(v=>console.log(v));",
+            "context": "独立したclassic script。例ごとに新しい実行環境を想定します。非同期ログはマイクロタスクの完了まで確認します。",
+            "labId": "LAB-09"
+          }
+        },
+        {
+          "id": "REF-2.1.2-resolve",
+          "kind": "method",
+          "name": "Promise.resolve()",
+          "summary": "値・thenable・PromiseをPromiseとして扱います。",
+          "aliases": [],
+          "constraints": [
+            "同じコンストラクターのPromiseならそのまま返します。thenableはそのthenを通じて結果に追従します。"
+          ],
+          "relatedIds": [
+            "DAY-09",
+            "LAB-09",
+            "CHEAT-2.1.2"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ],
+          "syntax": "Promise.resolve(value)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "any",
+              "description": "成功値または追従対象。",
+              "required": false
+            }
+          ],
+          "returns": {
+            "type": "Promise",
+            "description": "結果を表すPromise。"
+          },
+          "exceptions": [
+            {
+              "name": "TypeError",
+              "condition": "受け手が適切なPromiseコンストラクターでない場合など。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const p=Promise.resolve(3);console.log(Promise.resolve(p)===p);Promise.resolve({then:r=>r(8)}).then(v=>console.log(v));",
+            "context": "独立したclassic script。例ごとに新しい実行環境を想定します。非同期ログはマイクロタスクの完了まで確認します。",
+            "labId": "LAB-09"
+          }
+        },
+        {
+          "id": "REF-2.1.2-reject",
+          "kind": "method",
+          "name": "Promise.reject()",
+          "summary": "指定した理由で拒否されたPromiseを作ります。",
+          "aliases": [],
+          "constraints": [
+            "理由がPromiseであっても、その結果には追従せず理由そのものにします。"
+          ],
+          "relatedIds": [
+            "DAY-09",
+            "LAB-09",
+            "CHEAT-2.1.2"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ],
+          "syntax": "Promise.reject(reason)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "reason",
+              "type": "any",
+              "description": "拒否理由。",
+              "required": false
+            }
+          ],
+          "returns": {
+            "type": "Promise",
+            "description": "結果を表すPromise。"
+          },
+          "exceptions": [
+            {
+              "name": "TypeError",
+              "condition": "受け手が適切なPromiseコンストラクターでない場合など。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "Promise.reject('bad').catch(r=>console.log(r));",
+            "context": "独立したclassic script。例ごとに新しい実行環境を想定します。非同期ログはマイクロタスクの完了まで確認します。",
+            "labId": "LAB-09"
+          }
+        },
+        {
+          "id": "REF-2.1.2-all",
+          "kind": "method",
+          "name": "Promise.all()",
+          "summary": "全入力が成功すると入力順の結果配列で成功し、いずれかが拒否されると拒否されます。",
+          "aliases": [],
+          "constraints": [
+            "完了順ではなく入力順です。空のイテラブルなら空配列で成功します。拒否しても残りの処理を自動で中止しません。"
+          ],
+          "relatedIds": [
+            "DAY-09",
+            "LAB-09",
+            "CHEAT-2.1.2"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ],
+          "syntax": "Promise.all(iterable)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "iterable",
+              "type": "Iterable",
+              "description": "値やPromiseのイテラブル。",
+              "required": true
+            }
+          ],
+          "returns": {
+            "type": "Promise",
+            "description": "結果を表すPromise。"
+          },
+          "exceptions": [
+            {
+              "name": "TypeError",
+              "condition": "受け手が適切なコンストラクターでない場合。非イテラブル等は通常返却Promiseの拒否になります。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "let resolve;const slow=new Promise(r=>resolve=r);Promise.all([slow,Promise.resolve('B')]).then(a=>console.log(a.join(',')));resolve('A');",
+            "context": "独立したclassic script。例ごとに新しい実行環境を想定します。非同期ログはマイクロタスクの完了まで確認します。",
+            "labId": "LAB-09"
+          }
+        },
+        {
+          "id": "REF-2.1.2-race",
+          "kind": "method",
+          "name": "Promise.race()",
+          "summary": "最初に決着した入力の結果に従います。",
+          "aliases": [],
+          "constraints": [
+            "最初の成功に限定されず、拒否が先なら拒否されます。空のイテラブルならpendingのままです。"
+          ],
+          "relatedIds": [
+            "DAY-09",
+            "LAB-09",
+            "CHEAT-2.1.2"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ],
+          "syntax": "Promise.race(iterable)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "iterable",
+              "type": "Iterable",
+              "description": "値やPromiseのイテラブル。",
+              "required": true
+            }
+          ],
+          "returns": {
+            "type": "Promise",
+            "description": "結果を表すPromise。"
+          },
+          "exceptions": [
+            {
+              "name": "TypeError",
+              "condition": "受け手が適切なコンストラクターでない場合。"
+            }
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "let r;const p=new Promise(resolve=>r=resolve);Promise.race([p,Promise.resolve('B')]).then(v=>console.log(v));",
+            "context": "独立したclassic script。例ごとに新しい実行環境を想定します。非同期ログはマイクロタスクの完了まで確認します。",
+            "labId": "LAB-09"
+          }
+        },
+        {
+          "id": "REF-2.1.2-all-settled",
+          "kind": "method",
+          "name": "Promise.allSettled()",
+          "summary": "すべての入力が決着したら入力順の結果オブジェクト配列で成功します。",
+          "aliases": [],
+          "constraints": [
+            "ES2020追加。入力の拒否はstatus:'rejected'とreasonで表します。入力の成功はstatus:'fulfilled'とvalueです。イテレーター等の処理エラーは外側のPromiseを拒否し得ます。"
+          ],
+          "relatedIds": [
+            "DAY-09",
+            "LAB-09",
+            "CHEAT-2.1.2"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ],
+          "syntax": "Promise.allSettled(iterable)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "iterable",
+              "type": "Iterable",
+              "description": "値やPromiseのイテラブル。",
+              "required": true
+            }
+          ],
+          "returns": {
+            "type": "Promise",
+            "description": "結果を表すPromise。"
+          },
+          "exceptions": [
+            {
+              "name": "TypeError",
+              "condition": "受け手が適切なコンストラクターでない場合。"
+            }
+          ],
+          "tags": [
+            "supplement"
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "Promise.allSettled([Promise.reject('X'),2]).then(a=>console.log(a[0].status,a[0].reason,a[1].value));",
+            "context": "独立したclassic script。例ごとに新しい実行環境を想定します。非同期ログはマイクロタスクの完了まで確認します。",
+            "labId": "LAB-09"
+          }
+        },
+        {
+          "id": "REF-2.1.2-any",
+          "kind": "method",
+          "name": "Promise.any()",
+          "summary": "いずれかが最初に成功した値で成功します。",
+          "aliases": [],
+          "constraints": [
+            "ES2021追加。すべて拒否された場合はAggregateErrorで拒否されます。空のイテラブルも拒否になります。"
+          ],
+          "relatedIds": [
+            "DAY-09",
+            "LAB-09",
+            "CHEAT-2.1.2"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ],
+          "syntax": "Promise.any(iterable)",
+          "syntaxLanguage": "javascript",
+          "parameters": [
+            {
+              "name": "iterable",
+              "type": "Iterable",
+              "description": "値やPromiseのイテラブル。",
+              "required": true
+            }
+          ],
+          "returns": {
+            "type": "Promise",
+            "description": "結果を表すPromise。"
+          },
+          "exceptions": [
+            {
+              "name": "TypeError",
+              "condition": "受け手が適切なコンストラクターでない場合。"
+            }
+          ],
+          "tags": [
+            "supplement"
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "Promise.any([Promise.reject('A'),Promise.resolve('B')]).then(v=>console.log(v));",
+            "context": "独立したclassic script。例ごとに新しい実行環境を想定します。非同期ログはマイクロタスクの完了まで確認します。",
+            "labId": "LAB-09"
+          }
+        },
+        {
+          "id": "REF-2.1.2-microtask",
+          "kind": "concept",
+          "name": "Promise反応とマイクロタスク",
+          "summary": "Promiseの反応は同期コードの実行後にジョブとして処理されます。",
+          "aliases": [],
+          "constraints": [
+            "ブラウザではPromiseジョブはマイクロタスクとして処理されます。executorの同期実行とthenの反応の非同期実行を区別します。"
+          ],
+          "relatedIds": [
+            "DAY-09",
+            "LAB-09",
+            "CHEAT-2.1.2"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma",
+            "eventloop"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "console.log('A');Promise.resolve().then(()=>console.log('C'));console.log('B');",
+            "context": "独立したclassic script。例ごとに新しい実行環境を想定します。非同期ログはマイクロタスクの完了まで確認します。",
+            "labId": "LAB-09"
+          }
+        },
+        {
+          "id": "REF-2.1.2-async",
+          "kind": "syntax",
+          "name": "async function",
+          "summary": "呼び出しの結果をPromiseとして返す関数を定義します。",
+          "aliases": [],
+          "constraints": [
+            "ES2017追加。実行開始は同期的で、戻り値に追従するPromiseを返します。関数内のthrowは拒否になります。既存Promiseをreturnしても同じオブジェクトが返るとは限りません。"
+          ],
+          "relatedIds": [
+            "DAY-10",
+            "LAB-10",
+            "CHEAT-2.1.2"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ],
+          "syntax": "async function f() { return value; }",
+          "syntaxLanguage": "javascript",
+          "example": {
+            "language": "javascript",
+            "code": "async function f(){console.log('body');return 2}const p=f();console.log(p instanceof Promise);p.then(v=>console.log(v));",
+            "context": "独立したclassic script。例ごとに新しい実行環境を想定します。非同期ログはマイクロタスクの完了まで確認します。",
+            "labId": "LAB-10"
+          }
+        },
+        {
+          "id": "REF-2.1.2-await",
+          "kind": "syntax",
+          "name": "await",
+          "summary": "式をPromiseとして扱い、結果が利用可能になってから現在のasync関数などの実行を再開します。",
+          "aliases": [],
+          "constraints": [
+            "awaitはスレッド全体を停止しません。成功値を得て、拒否ならthrow相当となります。async関数内で利用でき、moduleのトップレベルでも対応する仕様では利用できます。"
+          ],
+          "relatedIds": [
+            "DAY-10",
+            "LAB-10",
+            "CHEAT-2.1.2"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ],
+          "syntax": "const value = await expression;",
+          "syntaxLanguage": "javascript",
+          "example": {
+            "language": "javascript",
+            "code": "async function f(){console.log('A');const n=await 3;console.log(n)}f();console.log('B');",
+            "context": "独立したclassic script。例ごとに新しい実行環境を想定します。非同期ログはマイクロタスクの完了まで確認します。",
+            "labId": "LAB-10"
+          }
+        },
+        {
+          "id": "REF-2.1.2-async-arrow",
+          "kind": "syntax",
+          "name": "asyncアロー関数",
+          "summary": "アロー関数のレキシカルthisと非同期関数のPromise戻り値を組み合わせます。",
+          "aliases": [],
+          "constraints": [
+            "asyncと引数の間に改行を入れない構文上の制約があります。"
+          ],
+          "relatedIds": [
+            "DAY-10",
+            "LAB-10",
+            "CHEAT-2.1.2"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ],
+          "syntax": "const f = async x => await x;",
+          "syntaxLanguage": "javascript",
+          "example": {
+            "language": "javascript",
+            "code": "const f=async x=>x+1;f(3).then(v=>console.log(v));",
+            "context": "独立したclassic script。例ごとに新しい実行環境を想定します。非同期ログはマイクロタスクの完了まで確認します。",
+            "labId": "LAB-10"
+          }
+        },
+        {
+          "id": "REF-2.1.2-await-error",
+          "kind": "concept",
+          "name": "awaitとtry/catch",
+          "summary": "awaitで拒否されたPromiseの理由は例外として扱えます。",
+          "aliases": [],
+          "constraints": [
+            "async関数内で単にPromiseをreturnする場合とreturn awaitする場合では、周囲のtry/catchで拒否を捕捉できるかが異なることがあります。"
+          ],
+          "relatedIds": [
+            "DAY-10",
+            "LAB-10",
+            "CHEAT-2.1.2"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "(async()=>{try{await Promise.reject(new Error('bad'))}catch(e){console.log(e.message)}finally{console.log('done')}})();",
+            "context": "独立したclassic script。例ごとに新しい実行環境を想定します。非同期ログはマイクロタスクの完了まで確認します。",
+            "labId": "LAB-10"
+          }
+        },
+        {
+          "id": "REF-2.1.2-parallel",
+          "kind": "concept",
+          "name": "逐次awaitと並行処理",
+          "summary": "独立した非同期処理は先に開始してからまとめて待つことができます。",
+          "aliases": [],
+          "constraints": [
+            "Promise.allは仕事を起動する機能ではなく、渡された結果を集約する機能です。CPU並列実行を保証するものではありません。"
+          ],
+          "relatedIds": [
+            "DAY-10",
+            "LAB-10",
+            "CHEAT-2.1.2"
+          ],
+          "sourceIds": [
+            "official-v25",
+            "ecma"
+          ],
+          "scopeDetailIds": [
+            "2.1.2-promise"
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const f=async x=>{console.log('start'+x);await 0;console.log('end'+x);return x};Promise.all([f(1),f(2)]).then(a=>console.log(a.join(',')));",
+            "context": "独立したclassic script。例ごとに新しい実行環境を想定します。非同期ログはマイクロタスクの完了まで確認します。",
+            "labId": "LAB-10"
+          }
+        }
+      ]
+    }
+  ],
+  "referenceVersion": 2,
+  "summary": "変数宣言、アロー関数、残余引数と展開、class、テンプレートリテラル、Promiseとasync/awaitの構文・仕様を個別に調べます。"
+}
