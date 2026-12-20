@@ -68,5 +68,8 @@ export const DOM_PINS=Object.freeze({
  'LAB-20-composite':{docId:'LAB-20',sha256:'9cb989fc40ac8e8fed7bf5a065a56e4cd3774bea22dc91ead997caeca0d7eebb'},
  'LAB-20-pixels':{docId:'LAB-20',sha256:'ec369a8be79a19d24a1f271a29e5a520f00f3dee21a6e24e5dbad6de73882f61'},
  'LAB-22-playback':{docId:'LAB-22',sha256:'6642639b01805627005875ccb4eb116c3b440679d0b1f9d8d2643763bf57a901'},
- 'LAB-22-error':{docId:'LAB-22',sha256:'84bf9303e46137a3bf9518bbd1aeecb57f4a9eb686263283f86f6dbf0b937ba5'}
+ 'LAB-22-error':{docId:'LAB-22',sha256:'84bf9303e46137a3bf9518bbd1aeecb57f4a9eb686263283f86f6dbf0b937ba5'},
+ 'LAB-22-video':{docId:'LAB-22',sha256:'76ef20514da12d02f4d074845b0e4282bdfc065aa3867785de17904a0b1e4fc6'},
+ 'LAB-25-selection':{docId:'LAB-25',sha256:'59843e5c9a5ce6f690e5c8f4b7c3d71d4ec7bf5d3863dc90ff9accb0e0e830b8'},
+ 'LAB-25-reader':{docId:'LAB-25',sha256:'37dab4a412d5574b08408e8f98422622dc56440dfdfe85e5548a9363750a7a72'}
 });
