@@ -21,7 +21,7 @@ async function reset(section,log){
  await expect(log).toBeEmpty();
 }
 test('LAB-14 real keyboard and committed text, programmatic assignment',async({page})=>{
- await page.goto('/#lab-14');
+ await page.goto('./#lab-14');
  const {section,log,frame,example}=await launch(page,'keyboard');
  const input=frame.getByLabel('文字入力');
  await input.click();await input.pressSequentially('a');await frame.getByRole('button',{name:'入力を確定'}).click();
@@ -31,21 +31,21 @@ test('LAB-14 real keyboard and committed text, programmatic assignment',async({p
  await reset(section,log);await section.getByRole('button',{name:'実行',exact:true}).click();await expect(section.frameLocator('iframe').getByLabel('文字入力')).toHaveValue('');
 });
 test('LAB-14 mouse and synthetic wheel',async({page})=>{
- await page.goto('/#lab-14');
+ await page.goto('./#lab-14');
  const {section,log,frame,example}=await launch(page,'mouse');
  await frame.getByRole('button',{name:'クリック対象'}).click();
  const lines=[...example.expected.logLines];await verify(log,lines);
  await frame.getByRole('button',{name:'合成wheelを送る'}).click();lines.push(...example.expected.alternatives.wheel);await verify(log,lines);await reset(section,log);
 });
 test('LAB-14 real drag and explicit synthetic drag',async({page})=>{
- await page.goto('/#lab-14');
+ await page.goto('./#lab-14');
  const {section,log,frame,example}=await launch(page,'drag');
  await frame.locator('#src').dragTo(frame.locator('#dst'));
  const lines=[...example.expected.logLines];await verify(log,lines);await expect(frame.locator('#dst')).toHaveText('A');
  await frame.getByRole('button',{name:'合成ドラッグを実行'}).click();lines.push(...example.expected.alternatives.simulated);await verify(log,lines);await reset(section,log);
 });
 test('LAB-14 synthetic touch and custom events',async({page})=>{
- await page.goto('/#lab-14');
+ await page.goto('./#lab-14');
  const {section,log,frame,example}=await launch(page,'touch');
  await frame.getByRole('button',{name:'合成touchstart・touchend'}).click();
  const lines=[...example.expected.logLines];await verify(log,lines);
@@ -60,7 +60,7 @@ test('LAB-14 public fixed sources are inert and linked from DAY-14',async({page}
  }
  await expect(page.locator('main iframe,main textarea')).toHaveCount(0);
  await expect(page.getByRole('button',{name:'実行',exact:true})).toHaveCount(0);
- await page.goto('/#day-14/DAY-14-s3');
+ await page.goto('./#day-14/DAY-14-s3');
  await page.getByRole('link',{name:'関連するコード実験',exact:true}).first().click();
  await expect(page.getByRole('heading',{level:1})).toContainText('LAB-14');
 });

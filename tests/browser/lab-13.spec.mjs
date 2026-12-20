@@ -23,7 +23,7 @@ async function reset(section,log){
  await expect(log).toBeEmpty();
 }
 test('LAB-13 actual iframe propagation modes',async({page})=>{
- await page.goto('/#lab-13');
+ await page.goto('./#lab-13');
  await expect(page.getByRole('heading',{level:1})).toContainText('LAB-13');
  const {section,log,frame,example}=await launch(page,'propagation');
  const button=frame.getByRole('button',{name:'子ボタンをクリック'});
@@ -42,7 +42,7 @@ test('LAB-13 actual iframe propagation modes',async({page})=>{
  await expect(section.locator('iframe')).toHaveCount(0);
 });
 test('LAB-13 cancellation, registration and real checkbox default action',async({page})=>{
- await page.goto('/#lab-13');
+ await page.goto('./#lab-13');
  {
  const {section,log,frame,example}=await launch(page,'cancel');
  const fire=frame.getByRole('button',{name:'独自イベントを発行'});
@@ -84,7 +84,7 @@ test('LAB-13 public fixed sources are inert and linked from DAY-13',async({page}
  }
  await expect(page.locator('main iframe,main textarea')).toHaveCount(0);
  await expect(page.getByRole('button',{name:'実行',exact:true})).toHaveCount(0);
- await page.goto('/#day-13/DAY-13-s3');
+ await page.goto('./#day-13/DAY-13-s3');
  await page.getByRole('link',{name:'関連するコード実験',exact:true}).first().click();
  await expect(page.getByRole('heading',{level:1})).toContainText('LAB-13');
 });
