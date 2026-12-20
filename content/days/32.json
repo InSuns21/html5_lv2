@@ -449,14 +449,15 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Navigation Timingは主文書の読み込みを対象にします。個別の画像・CSSなどはResource TimingのPerformanceResourceTimingで計測します。ユーザー操作後の処理時間はperformance.now()の差を利用できます。イベントの発生時刻を示すEvent.timeStampは現行仕様では時間基準に対する値ですが、古い実装で基準が異なることがある点に注意します。",
+          "text": "Navigation Timingは主文書の読み込みを対象にします。現行APIではperformance.getEntriesByType('navigation')でPerformanceNavigationTimingエントリを取得できます。個別の画像・CSSなどはResource TimingのPerformanceResourceTimingで計測します。ユーザー操作後の処理時間はperformance.now()の差を利用できます。イベントの発生時刻を示すEvent.timeStampは現行仕様では時間基準に対する値ですが、古い実装で基準が異なることがある点に注意します。",
           "scopeDetailIds": [
             "2.8.5-action-resource",
             "2.8.2-clock"
           ],
           "sourceIds": [
             "rt",
-            "hr"
+            "hr",
+            "nt2"
           ]
         },
         {
