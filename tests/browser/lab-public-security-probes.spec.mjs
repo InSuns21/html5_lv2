@@ -49,7 +49,19 @@ test('fixed DOM candidate denies sensitive permissions and top navigation / popu
    try{void document.cookie;result.cookieBlocked=false;}catch{result.cookieBlocked=true;}
    return result;
   });
-  expect(states).toEqual({geolocation:'denied',camera:'denied',microphone:'denied',cookieBlocked:true});
+  // Chromium's DevTools permission override can report granted in Permissions API
+  // even where the actual feature is blocked. Do not treat the query as access proof.
+  const geo=await frame.evaluate(async()=>{
+   const policy=document.permissionsPolicy??document.featurePolicy;
+   const result=await new Promise(resolve=>{
+    navigator.geolocation.getCurrentPosition(()=>resolve({success:true}),e=>resolve({success:false,code:e.code}),{timeout:1500});
+   });
+   return {policy:policy?policy.allowsFeature('geolocation'):null,...result};
+  });
+  console.log('synthetic permissions audit',JSON.stringify({browserQuery:states,geolocationAPI:geo}));
+  expect(states.camera).toBe('denied');expect(states.microphone).toBe('denied');expect(states.cookieBlocked).toBe(true);
+  if(geo.policy!==null)expect(geo.policy).toBe(false);
+  expect(geo).toMatchObject({success:false,code:1});
   await frame.evaluate(url=>{
    // Instrument only this test frame; these controls are not deployed examples.
    const button=document.createElement('button');button.id='audit-probe';button.textContent='synthetic audit';
