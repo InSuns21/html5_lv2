@@ -45,11 +45,12 @@ export function projectDocument(doc){
  if(!kinds.has(doc.kind)||doc.status!=='verified')throw Error('Unapproved public document');
  const out=pick(doc,['id','kind','title','status','scope','prerequisites','minutes']);
  out.sources=doc.sources.map(s=>pick(s,['id','title','url','checked']));
- if(doc.kind==='reference'&&doc.referenceVersion===2){
+ if(doc.kind==='reference'){
+  if(doc.referenceVersion!==2)throw Error('Unsupported reference version');
   out.referenceVersion=2;out.summary=doc.summary;
   out.sections=doc.sections.map(s=>({...pick(s,['id','title']),items:s.items.map(projectReferenceItem)}));
  }
- else if(['lesson','reference','cheatsheet'].includes(doc.kind))out.sections=doc.sections.map(s=>({...pick(s,['id','title']),blocks:s.blocks.map(projectBlock)}));
+ else if(['lesson','cheatsheet'].includes(doc.kind))out.sections=doc.sections.map(s=>({...pick(s,['id','title']),blocks:s.blocks.map(projectBlock)}));
  else if(['quiz','mock'].includes(doc.kind))out.questions=doc.questions.map(projectQuestion);
  else if(doc.kind==='lab')out.examples=doc.examples.map(e=>({...pick(e,['id','title','mode','source','context','requirements','reset','expected','sourceRefs']),test:pick(e.test,['method','status','evidence'])}));
  return out;

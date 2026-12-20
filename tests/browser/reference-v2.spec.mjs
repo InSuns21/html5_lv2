@@ -1,5 +1,4 @@
 import {test,expect} from '@playwright/test';
-import {readdirSync,readFileSync} from 'node:fs';
 import {reference,corpus} from '../fixtures/reference-v2.mjs';
 import {publicData} from '../../scripts/build.mjs';
 const catalog=publicData(corpus()).catalog;
@@ -51,12 +50,11 @@ test('REF v2 public subpath renders item',async({page})=>{
  await expect(page.locator('[id="'+method+'"]').getByRole('heading',{level:3})).toBeFocused();
  await expect(page.getByRole('navigation',{name:'種類別索引'})).toBeVisible();
 });
-const referenceDir=new URL('../../content/reference/',import.meta.url);
-const legacy=readdirSync(referenceDir).filter(name=>name.endsWith('.json')).sort().map(name=>JSON.parse(readFileSync(new URL(name,referenceDir),'utf8'))).find(doc=>doc.referenceVersion===undefined);
-test('actual legacy REF remains readable during migration',async({page})=>{
- test.skip(!legacy,'No legacy reference documents remain');
- await page.goto('http://127.0.0.1:4174/html5_lv2/#'+legacy.id.toLowerCase());await page.reload();
- await expect(page.getByRole('heading',{level:1})).toContainText(legacy.id);
- await expect(page.locator('main section')).not.toHaveCount(0);
+test('legacy REF response is rejected instead of rendered',async({page})=>{
+ await page.route('**/data/catalog.json',r=>r.fulfill({json:catalog}));
+ const legacy=structuredClone(reference);delete legacy.referenceVersion;legacy.sections=[{id:'REF-2.8.1-s1',title:'旧節',blocks:[{type:'paragraph',text:'旧形式'}]}];
+ await page.route('**/data/content/REF-2.8.1.json',r=>r.fulfill({json:legacy}));
+ await page.goto('/#ref-2.8.1');
+ await expect(page.getByRole('heading',{level:1})).toHaveText('教材を読み込めませんでした');
  await expect(page.getByRole('navigation',{name:'種類別索引'})).toHaveCount(0);
 });

@@ -164,7 +164,11 @@
             "code": "console.log(performance.timing);",
             "context": "Windowのclassic script。専用ページの読み込み完了後に実行します。",
             "labId": "LAB-32"
-          }
+          },
+          "tags": [
+            "legacy",
+            "deprecated"
+          ]
         },
         {
           "id": "REF-2.8.5-performanceTiming",
@@ -192,6 +196,10 @@
             "2.8.5-legacy",
             "2.8.5-network",
             "2.8.5-document"
+          ],
+          "tags": [
+            "legacy",
+            "deprecated"
           ]
         },
         {
@@ -230,7 +238,11 @@
             "code": "console.log(performance.navigation);",
             "context": "Windowのclassic script。専用ページの読み込み完了後に実行します。",
             "labId": "LAB-32"
-          }
+          },
+          "tags": [
+            "legacy",
+            "deprecated"
+          ]
         },
         {
           "id": "REF-2.8.5-navigation-type",
@@ -267,7 +279,11 @@
             "code": "console.log(performance.navigation?.type);",
             "context": "Windowのclassic script。専用ページの読み込み完了後に実行します。",
             "labId": "LAB-32"
-          }
+          },
+          "tags": [
+            "legacy",
+            "deprecated"
+          ]
         },
         {
           "id": "REF-2.8.5-redirect-count",
@@ -305,7 +321,11 @@
             "code": "console.log(performance.navigation?.redirectCount);",
             "context": "Windowのclassic script。専用ページの読み込み完了後に実行します。",
             "labId": "LAB-32"
-          }
+          },
+          "tags": [
+            "legacy",
+            "deprecated"
+          ]
         },
         {
           "id": "REF-2.8.5-getEntriesByType",
@@ -441,7 +461,11 @@
             "code": "console.log(performance.timing?.navigationStart);",
             "context": "Windowのclassic script。専用ページの読み込み完了後に実行します。",
             "labId": "LAB-32"
-          }
+          },
+          "tags": [
+            "legacy",
+            "deprecated"
+          ]
         },
         {
           "id": "REF-2.8.5-unloadEventStart",
@@ -480,7 +504,11 @@
             "code": "console.log(performance.timing?.unloadEventStart);",
             "context": "Windowのclassic script。専用ページの読み込み完了後に実行します。",
             "labId": "LAB-32"
-          }
+          },
+          "tags": [
+            "legacy",
+            "deprecated"
+          ]
         },
         {
           "id": "REF-2.8.5-unloadEventEnd",
@@ -519,7 +547,11 @@
             "code": "console.log(performance.timing?.unloadEventEnd);",
             "context": "Windowのclassic script。専用ページの読み込み完了後に実行します。",
             "labId": "LAB-32"
-          }
+          },
+          "tags": [
+            "legacy",
+            "deprecated"
+          ]
         },
         {
           "id": "REF-2.8.5-redirectStart",
@@ -558,7 +590,11 @@
             "code": "console.log(performance.timing?.redirectStart);",
             "context": "Windowのclassic script。専用ページの読み込み完了後に実行します。",
             "labId": "LAB-32"
-          }
+          },
+          "tags": [
+            "legacy",
+            "deprecated"
+          ]
         },
         {
           "id": "REF-2.8.5-redirectEnd",
@@ -597,7 +633,11 @@
             "code": "console.log(performance.timing?.redirectEnd);",
             "context": "Windowのclassic script。専用ページの読み込み完了後に実行します。",
             "labId": "LAB-32"
-          }
+          },
+          "tags": [
+            "legacy",
+            "deprecated"
+          ]
         },
         {
           "id": "REF-2.8.5-fetchStart",
@@ -636,7 +676,11 @@
             "code": "console.log(performance.timing?.fetchStart);",
             "context": "Windowのclassic script。専用ページの読み込み完了後に実行します。",
             "labId": "LAB-32"
-          }
+          },
+          "tags": [
+            "legacy",
+            "deprecated"
+          ]
         },
         {
           "id": "REF-2.8.5-domainLookupStart",
@@ -675,7 +719,11 @@
             "code": "console.log(performance.timing?.domainLookupStart);",
             "context": "Windowのclassic script。専用ページの読み込み完了後に実行します。",
             "labId": "LAB-32"
-          }
+          },
+          "tags": [
+            "legacy",
+            "deprecated"
+          ]
         },
         {
           "id": "REF-2.8.5-domainLookupEnd",
@@ -714,7 +762,11 @@
             "code": "console.log(performance.timing?.domainLookupEnd);",
             "context": "Windowのclassic script。専用ページの読み込み完了後に実行します。",
             "labId": "LAB-32"
-          }
+          },
+          "tags": [
+            "legacy",
+            "deprecated"
+          ]
         },
         {
           "id": "REF-2.8.5-connectStart",
@@ -753,7 +805,11 @@
             "code": "console.log(performance.timing?.connectStart);",
             "context": "Windowのclassic script。専用ページの読み込み完了後に実行します。",
             "labId": "LAB-32"
-          }
+          },
+          "tags": [
+            "legacy",
+            "deprecated"
+          ]
         },
         {
           "id": "REF-2.8.5-connectEnd",
@@ -792,7 +848,11 @@
             "code": "console.log(performance.timing?.connectEnd);",
             "context": "Windowのclassic script。専用ページの読み込み完了後に実行します。",
             "labId": "LAB-32"
-          }
+          },
+          "tags": [
+            "legacy",
+            "deprecated"
+          ]
         },
         {
           "id": "REF-2.8.5-secureConnectionStart",
@@ -831,7 +891,11 @@
             "code": "console.log(performance.timing?.secureConnectionStart);",
             "context": "Windowのclassic script。専用ページの読み込み完了後に実行します。",
             "labId": "LAB-32"
-          }
+          },
+          "tags": [
+            "legacy",
+            "deprecated"
+          ]
         },
         {
           "id": "REF-2.8.5-requestStart",
@@ -870,7 +934,11 @@
             "code": "console.log(performance.timing?.requestStart);",
             "context": "Windowのclassic script。専用ページの読み込み完了後に実行します。",
             "labId": "LAB-32"
-          }
+          },
+          "tags": [
+            "legacy",
+            "deprecated"
+          ]
         },
         {
           "id": "REF-2.8.5-responseStart",
@@ -909,7 +977,11 @@
             "code": "console.log(performance.timing?.responseStart);",
             "context": "Windowのclassic script。専用ページの読み込み完了後に実行します。",
             "labId": "LAB-32"
-          }
+          },
+          "tags": [
+            "legacy",
+            "deprecated"
+          ]
         },
         {
           "id": "REF-2.8.5-responseEnd",
@@ -948,7 +1020,11 @@
             "code": "console.log(performance.timing?.responseEnd);",
             "context": "Windowのclassic script。専用ページの読み込み完了後に実行します。",
             "labId": "LAB-32"
-          }
+          },
+          "tags": [
+            "legacy",
+            "deprecated"
+          ]
         },
         {
           "id": "REF-2.8.5-network-differences",
@@ -1021,7 +1097,11 @@
             "code": "console.log(performance.timing?.domLoading);",
             "context": "Windowのclassic script。専用ページの読み込み完了後に実行します。",
             "labId": "LAB-32"
-          }
+          },
+          "tags": [
+            "legacy",
+            "deprecated"
+          ]
         },
         {
           "id": "REF-2.8.5-domInteractive",
@@ -1060,7 +1140,11 @@
             "code": "console.log(performance.timing?.domInteractive);",
             "context": "Windowのclassic script。専用ページの読み込み完了後に実行します。",
             "labId": "LAB-32"
-          }
+          },
+          "tags": [
+            "legacy",
+            "deprecated"
+          ]
         },
         {
           "id": "REF-2.8.5-domContentLoadedEventStart",
@@ -1099,7 +1183,11 @@
             "code": "console.log(performance.timing?.domContentLoadedEventStart);",
             "context": "Windowのclassic script。専用ページの読み込み完了後に実行します。",
             "labId": "LAB-32"
-          }
+          },
+          "tags": [
+            "legacy",
+            "deprecated"
+          ]
         },
         {
           "id": "REF-2.8.5-domContentLoadedEventEnd",
@@ -1138,7 +1226,11 @@
             "code": "console.log(performance.timing?.domContentLoadedEventEnd);",
             "context": "Windowのclassic script。専用ページの読み込み完了後に実行します。",
             "labId": "LAB-32"
-          }
+          },
+          "tags": [
+            "legacy",
+            "deprecated"
+          ]
         },
         {
           "id": "REF-2.8.5-domComplete",
@@ -1176,7 +1268,11 @@
             "code": "console.log(performance.timing?.domComplete);",
             "context": "Windowのclassic script。専用ページの読み込み完了後に実行します。",
             "labId": "LAB-32"
-          }
+          },
+          "tags": [
+            "legacy",
+            "deprecated"
+          ]
         },
         {
           "id": "REF-2.8.5-loadEventStart",
@@ -1214,7 +1310,11 @@
             "code": "console.log(performance.timing?.loadEventStart);",
             "context": "Windowのclassic script。専用ページの読み込み完了後に実行します。",
             "labId": "LAB-32"
-          }
+          },
+          "tags": [
+            "legacy",
+            "deprecated"
+          ]
         },
         {
           "id": "REF-2.8.5-loadEventEnd",
@@ -1253,7 +1353,11 @@
             "code": "console.log(performance.timing?.loadEventEnd);",
             "context": "Windowのclassic script。専用ページの読み込み完了後に実行します。",
             "labId": "LAB-32"
-          }
+          },
+          "tags": [
+            "legacy",
+            "deprecated"
+          ]
         },
         {
           "id": "REF-2.8.5-fixed",

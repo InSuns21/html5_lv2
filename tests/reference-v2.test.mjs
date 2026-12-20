@@ -22,7 +22,7 @@ for(const [title,modify,expected] of [
  ['property without value',c=>delete c.documents[0].sections[0].items[3].value,'required structured fields'],
  ['event without target',c=>delete c.documents[0].sections[0].items[2].event.target,'required structured fields']
 ])test('REF v2 rejects '+title,()=>{const c=corpus();modify(c);assert.ok(validateCorpus(c).some(e=>e.includes(expected)),validateCorpus(c).join('\n'));});
-test('legacy REF remains valid during migration',()=>{const c=corpus();const d=c.documents[0];delete d.referenceVersion;delete d.summary;d.sections=[{id:'REF-2.8.1-s1',title:'旧節',blocks:[{type:'paragraph',text:'旧形式の本文です。'}]}];assert.deepEqual(validateCorpus(c),[]);assert.deepEqual(referenceIndex(d),[]);});
+test('legacy REF is rejected after migration',()=>{const c=corpus();const d=c.documents[0];delete d.referenceVersion;delete d.summary;d.sections=[{id:'REF-2.8.1-s1',title:'旧節',blocks:[{type:'paragraph',text:'旧形式の本文です。'}]}];assert.ok(validateCorpus(c).some(e=>e.includes('unsupported reference version')));assert.throws(()=>referenceIndex(d),/Unsupported reference version/);assert.throws(()=>projectDocument(d),/Unsupported reference version/);});
 test('public projection preserves v2 fields and strips unknown nested fields',()=>{
  const d=structuredClone(reference);d.private='secret';const i=d.sections[0].items[0];i.private='secret';i.parameters[0].private='secret';i.example.private='secret';i.returns.private='secret';const p=projectDocument(d);
  assert.deepEqual(p,reference);assert.ok(!JSON.stringify(p).includes('secret'));

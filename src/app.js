@@ -129,10 +129,11 @@ async function renderDoc(route,ticket){
  if(ticket!==seq)return;
  if(doc.id!==entry.id||doc.status!=='verified')throw new Error('教材IDまたは状態の不一致');
  lastDoc=entry;
- if(doc.kind==='reference'&&doc.referenceVersion===2){
+ if(doc.kind==='reference'){
+  if(doc.referenceVersion!==2)throw new Error('APIリファレンスの形式が不正です');
   main.append(renderReference(doc,catalog),renderSources(doc.sources));
   setToc([...doc.sections.flatMap(s=>s.items.map(i=>({id:i.id,title:i.name}))),{id:'sources',title:'出典'}],entry.id);
- }else if(['lesson','reference','cheatsheet'].includes(doc.kind)){
+ }else if(['lesson','cheatsheet'].includes(doc.kind)){
   main.append(renderSections(doc),renderSources(doc.sources));
   if(doc.kind==='lesson')main.append(renderLessonProgress(doc,progress));
   if(doc.kind==='cheatsheet'){attachClozeProgress(main,doc,progress);disposePractice=attachCheatTools(main,doc,progress);}
