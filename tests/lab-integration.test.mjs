@@ -21,6 +21,7 @@ test('all 36 lessons and 28 REF v2 documents have audited code/item decisions',(
   }
  }
  assert.ok(a.rows.filter(x=>x.targets.length).length>200);
+ assert.equal(new Set(a.rows.flatMap(x=>x.targets.map(t=>t.id))).size,[...v.values()].filter(d=>d.kind==='lab').reduce((n,d)=>n+d.examples.length,0));
  assert.ok(a.rows.some(x=>!x.targets.length));
  assert.deepEqual(publicData(c).catalog.labIntegration,a.links);
  const modes=new Set(a.rows.flatMap(x=>x.targets.map(t=>t.mode)));
