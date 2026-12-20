@@ -198,7 +198,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "相手のWindowProxyに postMessage(message, targetOrigin) を呼ぶと、メッセージを非同期に配送できます。targetOriginは送信先に期待するオリジンです。受信側は message イベントで受け取り、event.originは送信時点の送信元オリジン、event.sourceは送信元のウィンドウ参照、event.dataはデータです。戻り値で応答を受け取るAPIではありません。",
+          "text": "相手のWindowProxyに postMessage(message, targetOrigin) を呼ぶと、メッセージを非同期に配送できます。targetOriginは送信先に期待するオリジンです。受信側は message イベントを MessageEvent として受け取り、event.originは送信時点の送信元オリジン、event.sourceは送信元のウィンドウ参照、event.dataはデータです。戻り値で応答を受け取るAPIではありません。",
           "scopeDetailIds": [
             "2.2.3-messaging"
           ],
