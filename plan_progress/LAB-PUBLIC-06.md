@@ -1,6 +1,8 @@
 # LAB-PUBLIC-06 講義・APIリファレンスへの実行可能サンプルの組み込み
 
-状態: 未着手
+状態: 作業中
+担当: ChatGPT
+着手: 2026-12-20
 成果物: `audit/labs-public-integration.md`
 依存: plan/tasks.json参照
 対象: 公開実験基盤・既存教材横断
