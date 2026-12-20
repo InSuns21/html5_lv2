@@ -40,3 +40,11 @@
 | local/device/legacy | 現行の読解・専用環境・実機・歴史説明を維持 |
 
 WebKit補助実測は未実施。Chromiumの成功をWebKitの成功として扱いません。独立レビュー担当者、承認対象のコミット/モード/例ID/ソースハッシュ/ポリシー版、必要ヘッダーを返す専用公開オリジンの情報が必要です。これらを確認するまで `plan_progress/LAB-PUBLIC-07.md` を維持し、AUDIT-RELEASEに進みません。公開許可リストを生成した候補は承認済み公開許可リストではありません。
+
+## 予備監査の追加証拠（#419 マージ後）
+
+- #419 最終 head `ac5cc84fd05fa4b65b0f817b20d6dcb9d825161b`: [Content validation](https://github.com/InSuns21/html5_lv2/actions/runs/50573227847) 成功、[Browser shell](https://github.com/InSuns21/html5_lv2/actions/runs/50573227844) Chromium 607件成功（4.5分）。4件追加回帰が成功。独立承認の代わりではありません。
+- 前回 main `ecd79ae10e62a745f3baebadd84af3141c7314e5` の [Pages workflow](https://github.com/InSuns21/html5_lv2/actions/runs/50568411866) は build/deploy ともに成功し、ログに https://insuns21.github.io/html5_lv2/ を記録。実URLからの表示・応答ヘッダー・実配布物の直接確認は未完了。
+- `tests/browser/lab-public-security-probes.spec.mjs`: 合成loopbackサーバーの受信件数を使う Worker XHR/WebSocket 試験、固定DOMの権限・Cookie・トップ遷移・popup、実際の旧run IDと上限超過/不正形式メッセージを追加。試験結果は実行CIを参照。自己ナビゲーションと厳密な資源隔離は未完了。
+- `playwright.audit-webkit.config.mjs` と独立した補助workflowで WebKit の実測を試行。既存必須Chromiumの設定・CIは変更しない。補助workflowの成否とは別に、インストール・テストの実際の outcome を記録する。未実測・失敗・skipはWebKit合格を意味しない。
+- 公開ホストの設計候補: [MDN frame-ancestors](https://developer.mozilla.org/ja/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/frame-ancestors) と [CSP sandbox](https://developer.mozilla.org/ja/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/sandbox) は meta で代替できない。GitHub Pagesとは別の資格情報不要な専用originでHTTPヘッダーを設定できるホストが必要。例えば [Cloudflare Pagesのカスタムヘッダー](https://developers.cloudflare.com/pages/configuration/headers/) は検討候補に過ぎず、サービス選定・アカウント・デプロイは未承認/未実施。現行のlocalhost制限と通常公開 read-only を維持する。
