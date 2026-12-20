@@ -25,7 +25,7 @@ test('candidate source pins and runtime permissions fail closed',()=>{
  ])assert.equal(candidateWorkerAllowed(...args),false);
  assert.throws(()=>candidateEntry(pin,doc,example,{js:'console.log(2)'}),/review and repin/);
  assert.throws(()=>candidateEntry(pin,doc,{...example,mode:'iframe'},raw));
- assert.equal(Object.keys(CANDIDATE_PINS).length,15);
+ assert.equal(Object.keys(CANDIDATE_PINS).length,36);
 });
 test('runner uses exact hash, no inline wildcard, and candidate files are distinct',()=>{
  const {html,csp}=runnerDocument(),script=html.match(/<script>([\s\S]*?)<\/script>/)[1];
