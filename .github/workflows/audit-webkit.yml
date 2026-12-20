@@ -1,0 +1,45 @@
+name: WebKit supplemental security audit
+on:
+  pull_request:
+    paths:
+      - 'playwright.audit-webkit.config.mjs'
+      - 'tests/browser/lab-public-security-*.spec.mjs'
+      - '.github/workflows/audit-webkit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  webkit:
+    name: WebKit supplemental audit (non-required)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: package.json
+      - run: npm install --prefer-offline --no-package-lock --ignore-scripts --no-audit --no-fund
+      - name: Install WebKit for supplemental evidence
+        id: install_browser
+        continue-on-error: true
+        run: npx playwright install --with-deps webkit
+      - name: Run WebKit security audit
+        id: audit
+        if: steps.install_browser.outcome == 'success'
+        continue-on-error: true
+        run: npm run test:browser -- --config=playwright.audit-webkit.config.mjs --project=webkit-audit
+      - name: Record actual outcomes (not a publication approval)
+        if: always()
+        run: |
+          echo '### Supplemental WebKit (not a required Chromium check)' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Install: ${{ steps.install_browser.outcome }}' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Audit: ${{ steps.audit.outcome }}' >> "$GITHUB_STEP_SUMMARY"
+          echo 'A failed or skipped audit is not a pass; affected modes remain unapproved.' >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: steps.audit.outcome == 'failure'
+        with:
+          name: webkit-audit-failure
+          path: test-results/
+          if-no-files-found: ignore
