@@ -134,7 +134,7 @@ async function renderDoc(route,ticket){
   main.append(renderReference(doc,catalog),renderSources(doc.sources));
   setToc([...doc.sections.flatMap(s=>s.items.map(i=>({id:i.id,title:i.name}))),{id:'sources',title:'出典'}],entry.id);
  }else if(['lesson','cheatsheet'].includes(doc.kind)){
-  main.append(renderSections(doc),renderSources(doc.sources));
+  main.append(renderSections(doc,catalog),renderSources(doc.sources));
   if(doc.kind==='lesson')main.append(renderLessonProgress(doc,progress));
   if(doc.kind==='cheatsheet'){attachClozeProgress(main,doc,progress);disposePractice=attachCheatTools(main,doc,progress);}
   setToc([...doc.sections.map(s=>({id:s.id,title:s.title})),{id:'sources',title:'出典'}],entry.id);
