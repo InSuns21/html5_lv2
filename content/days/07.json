@@ -369,7 +369,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "call と apply は通常関数を指定した this で直ちに呼び出します。call は引数を個別に渡し、apply は配列などの配列風オブジェクトで渡します。bind は this と先頭の引数を固定した新しい関数を返し、その時点では元の関数を実行しません。",
+          "text": "Function.prototype.call() と Function.prototype.apply() は通常関数を指定した this で直ちに呼び出します。call は引数を個別に渡し、apply は配列などの配列風オブジェクトで渡します。bind は this と先頭の引数を固定した新しい関数を返し、その時点では元の関数を実行しません。",
           "scopeDetailIds": [
             "2.1.1-receiver"
           ],

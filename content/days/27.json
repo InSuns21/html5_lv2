@@ -271,7 +271,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "XHRとxhr.uploadはXMLHttpRequestEventTargetに由来するイベントを利用します。応答本文の受信進捗はXHR本体で、要求本文の送信進捗はxhr.uploadで監視します。ProgressEventのloadedは処理済みの量、totalは全体量です。lengthComputableがtrueかつtotalが正のときに割合を計算し、そうでなければ不定の進捗を表示します。イベント回数や転送速度は環境に依存します。",
+          "text": "XHRとxhr.uploadはXMLHttpRequestEventTargetに由来するイベントを利用します。応答本文の受信進捗はxhr.onprogress、要求本文の送信進捗はxhr.upload.onprogressで監視できます。addEventListener('progress', ...) でも登録できます。ProgressEventのloadedは処理済みの量、totalは全体量です。lengthComputableがtrueかつtotalが正のときに割合を計算し、そうでなければ不定の進捗を表示します。イベント回数や転送速度は環境に依存します。",
           "scopeDetailIds": [
             "2.6.2-options",
             "2.6.2-events"
@@ -412,7 +412,7 @@
         },
         {
           "type": "paragraph",
-          "text": "HTTPキャッシュを保存させたくない応答では、サーバーからCache-Control: no-storeを返す方法があります。no-cacheは保存禁止ではなく、再利用前の検証を要求します。URLに毎回異なるクエリを付ける方法もありますが、保存を禁止する指示ではなく、URLの意味が変わる場合もあります。XHRのsetRequestHeader()でCache-Controlを指定する場合は別オリジンのプリフライトにも注意します。",
+          "text": "HTTPキャッシュ（HTTP cache）を保存させたくない応答では、サーバーからCache-Control: no-storeを返す方法があります。no-cacheは保存禁止ではなく、再利用前の検証を要求します。URLに毎回異なるクエリを付ける方法もありますが、保存を禁止する指示ではなく、URLの意味が変わる場合もあります。XHRのsetRequestHeader()でCache-Controlを指定する場合は別オリジンのプリフライトにも注意します。",
           "scopeDetailIds": [
             "2.6.2-cache"
           ],

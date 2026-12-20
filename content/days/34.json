@@ -56,7 +56,7 @@
         },
         {
           "type": "paragraph",
-          "text": "HTTP・HTTPSのオリジンはスキーム、ホスト、実効ポートの組です。パス、クエリ、フラグメントはオリジンの比較に関係しません。省略した標準ポートはHTTPなら80、HTTPSなら443です。",
+          "text": "HTTP・HTTPSのオリジンはスキーム、ホスト、実効ポートの組です。この組が一致する場合は同一オリジン（same-origin）、異なる場合は別オリジン（cross-origin）です。パス、クエリ、フラグメントはオリジンの比較に関係しません。省略した標準ポートはHTTPなら80、HTTPSなら443です。",
           "scopeDetailIds": [
             "2.9.1-origin"
           ],
@@ -243,7 +243,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "GET、HEAD、POSTで、スクリプトが設定するヘッダーなどもCORSのセーフリストの条件を満たす場合、通常は事前確認なしに本要求を送ります。例えばContent-Typeの許容されるMIME型はapplication/x-www-form-urlencoded、multipart/form-data、text/plainです。ヘッダー値にも条件があります。JSONのContent-Type、PUTや独自の要求ヘッダーなどは通常プリフライトが必要です。XHRのuploadイベントリスナーなど、別の条件で必要になる場合もあります。",
+          "text": "GET、HEAD、POSTで、スクリプトが設定するヘッダーなどもCORSのセーフリストの条件を満たす場合、通常は事前確認なしに本要求を送ります。例えばContent-Typeの許容されるMIME型はapplication/x-www-form-urlencoded、multipart/form-data、text/plainです。ヘッダー値にも条件があります。JSONのContent-Type、PUTや独自の要求ヘッダーなどは通常プリフライト（preflight）が必要です。XHRのuploadイベントリスナーなど、別の条件で必要になる場合もあります。",
           "scopeDetailIds": [
             "2.9.1-request"
           ],

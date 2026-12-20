@@ -156,7 +156,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "HTMLの解析が進むとDOMが作られます。DOMを操作したいだけなら、画像などの読み込みをすべて待つ必要はありません。DOMContentLoadedは文書の解析と通常のdeferスクリプト・非asyncモジュールの実行段階が終わった後、Documentに発生します。windowのloadは、遅延読み込みなどの例外を除き、文書のloadを遅らせるリソースの読み込みも終わった時点です。",
+          "text": "HTMLの解析が進むとDOMが作られます。DOMを操作したいだけなら、画像などの読み込みをすべて待つ必要はありません。DOMContentLoadedは文書の解析と通常のdeferスクリプト・非asyncモジュールの実行段階が終わった後、Documentに発生します。windowのload（window.onload はそのイベントハンドラープロパティ）は、遅延読み込みなどの例外を除き、文書のloadを遅らせるリソースの読み込みも終わった時点です。",
           "sourceIds": [
             "html-load",
             "html-script"
