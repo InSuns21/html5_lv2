@@ -41,12 +41,27 @@ function renderBlock(b){
  default:return node('p','未対応の教材ブロック',{class:'note'});
  }
 }
-export function renderSections(doc){
+function experimentLinks(catalog,key){
+ const targets=catalog?.labIntegration?.[key];
+ if(!Array.isArray(targets))return null;
+ const modes={worker:'Worker候補',iframe:'固定DOM候補',local:'専用環境',device:'実機',legacy:'歴史説明'};
+ const wrap=node('div',null,{class:'meta','data-experiment-links':key});
+ const list=node('ul');
+ for(const t of targets){
+  if(catalog.labTargets?.[t.id]!==t.docId||!catalog.entries.some(e=>e.id===t.docId&&e.ready)||!Object.hasOwn(modes,t.mode))continue;
+  const a=link(t.docId,'実験例：'+t.title,t.id);a.dataset.labExample=t.id;
+  const li=node('li');li.append(a,'（'+modes[t.mode]+'）');list.append(li);
+ }
+ if(!list.childElementCount)return null;
+ wrap.append(node('p','関連実験で予測・実行条件・理由・条件変更を確認できます。掲載コードと同一とは限りません。通常公開版は読解専用です。'),list);
+ return wrap;
+}
+export function renderSections(doc,catalog){
  const fragment=document.createDocumentFragment();
  for(const s of doc.sections??[]){
    const section=node('section',null,{id:s.id});
    section.append(node('h2',s.title,{tabindex:'-1'}));
-   for(const b of s.blocks)section.append(renderBlock(b));
+   for(const [n,b] of s.blocks.entries()){section.append(renderBlock(b));if(doc.kind==='lesson'&&['code','labLink'].includes(b.type)){const related=experimentLinks(catalog,s.id+':'+n);if(related)section.append(related);}}
    fragment.append(section);
  }
  return fragment;
@@ -113,7 +128,7 @@ export function renderReference(doc,catalog){
    if(i.exceptions?.length)article.append(referenceList('例外',i.exceptions.map(e=>e.name+' — '+e.condition)));
    if(i.constraints.length)article.append(referenceList('制約・注意点',i.constraints));
    if(i.notes?.length)article.append(referenceList('試験上の注意',i.notes));
-   if(i.example){article.append(node('p',i.example.context,{class:'meta'}),referenceCode(i.example.code,i.example.language,'最小例'));if(i.example.labId)article.append(link(i.example.labId,'関連するコード実験'));}
+   if(i.example){article.append(node('p',i.example.context,{class:'meta'}),referenceCode(i.example.code,i.example.language,'最小例'));if(i.example.labId)article.append(link(i.example.labId,'関連するコード実験'));const examples=experimentLinks(catalog,i.id);if(examples)article.append(examples);}
    const related=node('p',null,{class:'meta'});related.append('関連: ');
    for(const key of i.relatedIds){const t=resolveReferenceTarget(catalog.entries,key);related.append(t?link(t.id,t.title,t.section):node('span',key),' ');}
    article.append(related,node('p','公式明細: '+i.scopeDetailIds.join(' / '),{class:'meta'}));

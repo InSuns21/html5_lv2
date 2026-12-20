@@ -1,3 +1,4 @@
+import {buildLabIntegration} from './lab-integration.mjs';
 import {referenceIndex} from '../src/model.js';
 import {mkdir,readFile,writeFile,rm,realpath,stat,readdir,lstat} from 'node:fs/promises';
 import {resolve,relative,isAbsolute} from 'node:path';
@@ -67,7 +68,7 @@ export function publicData(corpus){
  const entries=corpus.tasks.filter(t=>kinds.has(t.kind)).map(t=>({id:t.id,kind:t.kind,title:verified.get(t.id)?.title??t.title,scope:t.scope??[],ready:verified.has(t.id),terms:[...(terms.get(t.id)??[])],referenceItems:referenceIndex(verified.get(t.id))}));
  const scopes=corpus.coverage.items.map(({id,domain,group,title,weight})=>({id,domain,group,title,weight}));
  const labTargets=Object.fromEntries([...verified.values()].filter(d=>d.kind==='lab').flatMap(d=>d.examples.map(e=>[e.id,d.id])));
- return {verified,catalog:{version:1,entries,scopes,labTargets}};
+ return {verified,catalog:{version:1,entries,scopes,labTargets,labIntegration:buildLabIntegration(verified).links}};
 }
 export function expectedPublicPaths(verified){
  const paths=[...Object.keys(PUBLIC_STATIC),'.nojekyll','data/catalog.json'];
