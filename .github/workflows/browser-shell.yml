@@ -48,7 +48,7 @@ jobs:
             fi
           fi
           test -n "$(fc-list :lang=ja)"
-      - run: npm run test:browser -- --project=chromium
+      - run: npm run test:browser -- --project=chromium --project=chromium-candidate
         if: steps.scope.outputs.run_browser == 'true'
       - uses: actions/upload-artifact@v4
         if: failure()

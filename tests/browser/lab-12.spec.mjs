@@ -21,7 +21,7 @@ async function reset(section,log){
  await expect(log).toBeEmpty();
 }
 test('LAB-12 real selector scope and missing results',async({page})=>{
- await page.goto('/#lab-12');
+ await page.goto('./#lab-12');
  const {section,log,frame,example}=await launch(page,'selectors');
  const inspect=frame.getByRole('button',{name:'検索する'});
  const select=frame.getByLabel('検索方法');
@@ -39,7 +39,7 @@ test('LAB-12 real selector scope and missing results',async({page})=>{
  await expect(section.locator('iframe')).toHaveCount(0);
 });
 test('LAB-12 actual static and live collections',async({page})=>{
- await page.goto('/#lab-12');
+ await page.goto('./#lab-12');
  const {section,log,frame,example}=await launch(page,'collections');
  await frame.getByRole('button',{name:'件数を確認'}).click();
  const lines=[...example.expected.logLines];await verify(log,lines);
@@ -55,7 +55,7 @@ test('LAB-12 actual static and live collections',async({page})=>{
  await reset(section,log);
 });
 test('LAB-12 actual form constraints and simulated cancellation',async({page})=>{
- await page.goto('/#lab-12');
+ await page.goto('./#lab-12');
  const {section,log,frame,example}=await launch(page,'form');
  const city=frame.getByLabel('地名（必須）'),count=frame.getByLabel('件数（1〜5）'),button=frame.getByRole('button',{name:'検証して送信を模擬'});
  await button.click();await verify(log,example.expected.logLines);
@@ -75,7 +75,7 @@ test('LAB-12 public fixed sources are inert and linked from DAY-12',async({page}
  }
  await expect(page.locator('main iframe,main textarea')).toHaveCount(0);
  await expect(page.getByRole('button',{name:'実行',exact:true})).toHaveCount(0);
- await page.goto('/#day-12/DAY-12-s3');
+ await page.goto('./#day-12/DAY-12-s3');
  await page.getByRole('link',{name:'関連するコード実験',exact:true}).first().click();
  await expect(page.getByRole('heading',{level:1})).toContainText('LAB-12');
 });

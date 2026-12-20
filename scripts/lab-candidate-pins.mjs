@@ -1,4 +1,4 @@
-// Candidate-only representative fixtures, not production security approval.
+// Candidate-only reviewed lab fixtures, not production security approval.
 // SHA-256 of UTF-8 JSON.stringify({html:'',css:'',js:original}) in that key order.
 export const CANDIDATE_PINS=Object.freeze({
  'LAB-02-types':{docId:'LAB-02',sha256:'6df7280ca84acb618b9b128c8045d23020f46e25c8ec05a4aa8ea1c41f41af8f'},
@@ -16,6 +16,28 @@ export const CANDIDATE_PINS=Object.freeze({
  'LAB-10-catch':{docId:'LAB-10',sha256:'51308c51361b8267498a47d0350240413dce8038e2e5a5b61fedfec240147593'},
  'LAB-10-concurrency':{docId:'LAB-10',sha256:'f4b899efee96efadc3b8a22dbe13a0691f108daec116b49f8eeacb58d53c141d'},
  'LAB-10-all':{docId:'LAB-10',sha256:'1681d6f92f0f1faaf2c89957a2a3cce3a27f97498491ffcf6436bf07cabfb533'}
+,
+ 'LAB-04-control':{docId:'LAB-04',sha256:'0a4b7782b8a8d6f9c8bc8bacf50a23bf2d602deed46ed829a0a16486cd7eeab4'},
+ 'LAB-04-sparse':{docId:'LAB-04',sha256:'9862ebff5b6d4cc923e75e36bc5d04d4078f8d054ec8acf0c831d632a7336596'},
+ 'LAB-04-nested-exception':{docId:'LAB-04',sha256:'a37bbcdc3d624369aa1231068ad9ebb9e94cca88a8904cbe7c068dbb074e76c0'},
+ 'LAB-05-conversion':{docId:'LAB-05',sha256:'841479b69f456108d56ce6686e5e3f9bc8fc803f66783351f73d37390fe6b19a'},
+ 'LAB-05-regexp':{docId:'LAB-05',sha256:'c6557d09db5550d0e8bb21e35929fd29d12801e9134c9d3fbe4748c464d8971d'},
+ 'LAB-05-date-json':{docId:'LAB-05',sha256:'a0b0a89efd4823d70882f6a585a5913ed85862e4b7e2fe0297976ceebccbec2a'},
+ 'LAB-05-uri':{docId:'LAB-05',sha256:'49e8d316b647bb07a84bced61dbbe1ef5b1bef4818f3e5df022456f487bbae1a'},
+ 'LAB-06-hoisting':{docId:'LAB-06',sha256:'d5d0ccf671e1434aa09536499148841b6c677cdad8e4c0717d881c60cc6f5721'},
+ 'LAB-06-closures':{docId:'LAB-06',sha256:'307143f382654d095a5a0bd4aef4bfcda3fcfdf24b314964d3829d168964584a'},
+ 'LAB-06-legacy':{docId:'LAB-06',sha256:'c8afb3747bd525ec5b916cbb4a63a7d10c6f7108d4abf0de8dd469b9fec7563b'},
+ 'LAB-07-prototype':{docId:'LAB-07',sha256:'06aa84fb1ab98dffd2c8e4ea1548f98b9fde8c8add2461b90cc60bf64bf1b18f'},
+ 'LAB-07-constructor':{docId:'LAB-07',sha256:'1544ff05818f1c7bda8e7931a60d14b2c7941f39758e3e6c3a2f4db1c31ac95d'},
+ 'LAB-07-receiver':{docId:'LAB-07',sha256:'3c98c4592045f321d74ced61f811b35d13aa880c21a885ba7aba29869f6af152'},
+ 'LAB-08-bindings':{docId:'LAB-08',sha256:'107d08a1283ad8cf5cb574cbf1ccc54ec90a9d44ac6d42454949b76fe9224400'},
+ 'LAB-08-spread':{docId:'LAB-08',sha256:'6e78755a078c407feb56346bd00467e5c03d2cf7f081bf689db91974c29ed604'},
+ 'LAB-08-arrow':{docId:'LAB-08',sha256:'ebe700ac3094ffcffe6db1360074c7ee5f362340b48ab2f2d2ed77a787cea2d7'},
+ 'LAB-08-classes':{docId:'LAB-08',sha256:'2b77f70e6771511be3f94ece8f4e7ef7152497fa7b41345591063e689495a2f9'},
+ 'LAB-26-blob':{docId:'LAB-26',sha256:'b9e878eb8ef253065660090cfa6fbd79d53abf02b1d5be018bac93dab29936d0'},
+ 'LAB-26-convert':{docId:'LAB-26',sha256:'25114c9d7c6057e5c1412a724601153c30190900c7a48fece9ef6035eacfb298'},
+ 'LAB-26-endian':{docId:'LAB-26',sha256:'07e6d796c2d964aa777a209194eca58305efd0b7d247b247b10f9117db74ddc5'},
+ 'LAB-26-views':{docId:'LAB-26',sha256:'9c4f0938799bdda3f32e303e4e4db09bb6c9ed69237cf1517bd99dac95169469'}
 });
 
 export const DOM_PINS=Object.freeze({
@@ -31,5 +53,23 @@ export const DOM_PINS=Object.freeze({
  'LAB-19-text':{docId:'LAB-19',sha256:'15118443c6e1a11f175b441aaa60a62e7cd52f6ce1b33c1cb59332f56fb20e22'},
  'LAB-21-svg':{docId:'LAB-21',sha256:'7aeda642bce9cdad2b920d9fcb078518ef14e760a2bb3aca4c069e30d988d6b7'},
  'LAB-21-time':{docId:'LAB-21',sha256:'7efd2b930f3c69f006fe687fbeb293a2cd94b6897a4a763465e8f699f2a373f7'},
- 'LAB-21-cancel':{docId:'LAB-21',sha256:'c955c87e03c6b0e8e0cacf9b4d42979245d4d4134e9c608847f86c935ebafd3f'}
+ 'LAB-21-cancel':{docId:'LAB-21',sha256:'c955c87e03c6b0e8e0cacf9b4d42979245d4d4134e9c608847f86c935ebafd3f'},
+ 'LAB-12-selectors':{docId:'LAB-12',sha256:'51088a9ca8051a82d9c23a1e6c9df69af237fcf3ee706bfb043bc06fcf2c00c8'},
+ 'LAB-12-collections':{docId:'LAB-12',sha256:'1af4f8b17014d16bb33893aba9d3c7a06f1e4273f7dffc122ed0544438380fd5'},
+ 'LAB-12-form':{docId:'LAB-12',sha256:'6580d573e009f89b1759ff84b63f6e582a8e1db6dc8c8a50c48091566f6353f7'},
+ 'LAB-14-keyboard':{docId:'LAB-14',sha256:'15521c62898c0fdaf5bebd5487361159e3a774a044809d54c8b4683ae2ecbcf6'},
+ 'LAB-14-mouse':{docId:'LAB-14',sha256:'42eb37319f1b753622a7ca38d3ac4675614655b326550a0a079342b5fa84aa65'},
+ 'LAB-14-drag':{docId:'LAB-14',sha256:'1af12759c49e88db650ae21cd3b099f4eb98649f09239d5eab071d778b292b30'},
+ 'LAB-14-touch':{docId:'LAB-14',sha256:'67b32474baa9b9d55207bdbe69b784f665e8b04f2eb4786bb2107350d3977636'},
+ 'LAB-15-timers':{docId:'LAB-15',sha256:'bded53c754191806d4fa6fdd9812542ef4b1dac556e333504ab3ae8e98634320'},
+ 'LAB-15-geometry':{docId:'LAB-15',sha256:'a3413de08b9e5af5ff534d61dc1024526817deb6566988ca661433d9ac23a827'},
+ 'LAB-20-state':{docId:'LAB-20',sha256:'d3947f46d539d949949de6f9288f56959d01db9062b21e64c64105e9f3a255b7'},
+ 'LAB-20-transform':{docId:'LAB-20',sha256:'97150fe17e9b17f3e85ee7605bbe887f1562f581e06a92562b30c2f7f9d19f0b'},
+ 'LAB-20-composite':{docId:'LAB-20',sha256:'9cb989fc40ac8e8fed7bf5a065a56e4cd3774bea22dc91ead997caeca0d7eebb'},
+ 'LAB-20-pixels':{docId:'LAB-20',sha256:'ec369a8be79a19d24a1f271a29e5a520f00f3dee21a6e24e5dbad6de73882f61'},
+ 'LAB-22-playback':{docId:'LAB-22',sha256:'6642639b01805627005875ccb4eb116c3b440679d0b1f9d8d2643763bf57a901'},
+ 'LAB-22-error':{docId:'LAB-22',sha256:'84bf9303e46137a3bf9518bbd1aeecb57f4a9eb686263283f86f6dbf0b937ba5'},
+ 'LAB-22-video':{docId:'LAB-22',sha256:'76ef20514da12d02f4d074845b0e4282bdfc065aa3867785de17904a0b1e4fc6'},
+ 'LAB-25-selection':{docId:'LAB-25',sha256:'59843e5c9a5ce6f690e5c8f4b7c3d71d4ec7bf5d3863dc90ff9accb0e0e830b8'},
+ 'LAB-25-reader':{docId:'LAB-25',sha256:'37dab4a412d5574b08408e8f98422622dc56440dfdfe85e5548a9363750a7a72'}
 });

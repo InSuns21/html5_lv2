@@ -21,7 +21,7 @@ async function reset(section,log){
  await expect(log).toBeEmpty();
 }
 test('LAB-11 real DOM tree and live collections',async({page})=>{
- await page.goto('/#lab-11');
+ await page.goto('./#lab-11');
  const {section,log,frame,example}=await launch(page,'tree');
  const inspect=frame.getByRole('button',{name:'構造を確認'});
  await inspect.click();await verify(log,example.expected.logLines);
@@ -36,7 +36,7 @@ test('LAB-11 real DOM tree and live collections',async({page})=>{
  await expect(section.locator('iframe')).toHaveCount(0);
 });
 test('LAB-11 real insertion, attribute, move and removal',async({page})=>{
- await page.goto('/#lab-11');
+ await page.goto('./#lab-11');
  const {section,log,frame,example}=await launch(page,'mutation');
  await frame.getByRole('button',{name:'Bを挿入'}).click();
  await verify(log,example.expected.logLines);
@@ -52,7 +52,7 @@ test('LAB-11 real insertion, attribute, move and removal',async({page})=>{
  await reset(section,log);
 });
 test('LAB-11 real text, markup and visibility',async({page})=>{
- await page.goto('/#lab-11');
+ await page.goto('./#lab-11');
  const {section,log,frame,example}=await launch(page,'content');
  await frame.getByRole('button',{name:'文字列として設定'}).click();
  await expect(frame.locator('#box')).toHaveText('<b>北</b>');
@@ -77,7 +77,7 @@ test('LAB-11 public fixed sources are inert and linked from DAY-11',async({page}
  }
  await expect(page.locator('main iframe,main textarea')).toHaveCount(0);
  await expect(page.getByRole('button',{name:'実行',exact:true})).toHaveCount(0);
- await page.goto('/#day-11/DAY-11-s3');
+ await page.goto('./#day-11/DAY-11-s3');
  await page.getByRole('link',{name:'関連するコード実験',exact:true}).first().click();
  await expect(page.getByRole('heading',{level:1})).toContainText('LAB-11');
 });

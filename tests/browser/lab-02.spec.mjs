@@ -2,7 +2,7 @@ import {test,expect} from '@playwright/test';
 import {examples} from '../fixtures/lab-02.mjs';
 const publicRoot='http://127.0.0.1:4174/html5_lv2/';
 test('LAB-02 real worker code, full logs and edited reference experiment',async({page})=>{
- await page.goto('/#lab-02');await expect(page.getByRole('heading',{level:1})).toContainText('LAB-02');
+ await page.goto('./#lab-02');await expect(page.getByRole('heading',{level:1})).toContainText('LAB-02');
  for(const {example,source} of examples){
   const section=page.locator('#'+example.id),editor=section.getByRole('textbox'),log=section.getByRole('log');
   await expect(editor).toHaveValue(source);await expect(editor).toBeEditable();await expect(log).toBeEmpty();
@@ -24,5 +24,5 @@ test('LAB-02 public read-only and lesson link',async({page})=>{
  for(const {example,source} of examples)await expect(page.locator('#'+example.id+' pre code')).toHaveText(source);
  await expect(page.getByRole('button',{name:'実行',exact:true})).toHaveCount(0);
  await expect(page.locator('main iframe,main textarea')).toHaveCount(0);
- await page.goto('/#day-02/DAY-02-s1');await page.getByRole('link',{name:'関連するコード実験',exact:true}).first().click();await expect(page.getByRole('heading',{level:1})).toContainText('LAB-02');
+ await page.goto('./#day-02/DAY-02-s1');await page.getByRole('link',{name:'関連するコード実験',exact:true}).first().click();await expect(page.getByRole('heading',{level:1})).toContainText('LAB-02');
 });

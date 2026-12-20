@@ -2,7 +2,7 @@ import {test,expect} from '@playwright/test';
 import {examples} from '../fixtures/lab-09.mjs';
 const publicRoot='http://127.0.0.1:4174/html5_lv2/';
 test('LAB-09 real local worker sources and complete logs',async({page})=>{
- await page.goto('/#lab-09');
+ await page.goto('./#lab-09');
  await expect(page.getByRole('heading',{level:1})).toContainText('LAB-09');
  for(const {example,source} of examples){
   const section=page.locator('#'+example.id),editor=section.getByRole('textbox'),log=section.getByRole('log');
@@ -34,7 +34,7 @@ test('LAB-09 public content is the same source, not an execution interface',asyn
  }
  await expect(page.getByRole('button',{name:'実行',exact:true})).toHaveCount(0);
  await expect(page.locator('main iframe,main textarea')).toHaveCount(0);
- await page.goto('/#day-09/DAY-09-s2');
+ await page.goto('./#day-09/DAY-09-s2');
  await page.getByRole('link',{name:'関連するコード実験',exact:true}).first().click();
  await expect(page.getByRole('heading',{level:1})).toContainText('LAB-09');
 });
