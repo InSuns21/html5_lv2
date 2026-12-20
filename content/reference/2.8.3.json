@@ -81,6 +81,10 @@
           ],
           "scopeDetailIds": [
             "2.8.3-appcache"
+          ],
+          "tags": [
+            "legacy",
+            "obsolete"
           ]
         },
         {
@@ -110,6 +114,10 @@
           ],
           "scopeDetailIds": [
             "2.8.3-appcache"
+          ],
+          "tags": [
+            "legacy",
+            "obsolete"
           ]
         },
         {
@@ -137,6 +145,10 @@
           ],
           "scopeDetailIds": [
             "2.8.3-appcache"
+          ],
+          "tags": [
+            "legacy",
+            "obsolete"
           ]
         },
         {
@@ -164,6 +176,10 @@
           ],
           "scopeDetailIds": [
             "2.8.3-appcache"
+          ],
+          "tags": [
+            "legacy",
+            "obsolete"
           ]
         },
         {
@@ -187,6 +203,10 @@
           ],
           "scopeDetailIds": [
             "2.8.3-appcache"
+          ],
+          "tags": [
+            "legacy",
+            "obsolete"
           ]
         },
         {
@@ -216,6 +236,10 @@
             "2.8.3-appcache",
             "2.8.3-state",
             "2.8.3-events"
+          ],
+          "tags": [
+            "legacy",
+            "obsolete"
           ]
         }
       ]
@@ -260,7 +284,11 @@
             "code": "console.log(window.applicationCache.status);",
             "context": "2014年旧仕様のコード読解用です。現行ChromiumではApplicationCacheを実行できません。",
             "labId": "LAB-33"
-          }
+          },
+          "tags": [
+            "legacy",
+            "obsolete"
+          ]
         },
         {
           "id": "REF-2.8.3-status",
@@ -310,7 +338,11 @@
             "code": "console.log(window.applicationCache.status === 4);",
             "context": "2014年旧仕様のコード読解用です。現行ChromiumではApplicationCacheを実行できません。",
             "labId": "LAB-33"
-          }
+          },
+          "tags": [
+            "legacy",
+            "obsolete"
+          ]
         },
         {
           "id": "REF-2.8.3-state-uncached",
@@ -337,6 +369,10 @@
           ],
           "scopeDetailIds": [
             "2.8.3-state"
+          ],
+          "tags": [
+            "legacy",
+            "obsolete"
           ]
         },
         {
@@ -364,6 +400,10 @@
           ],
           "scopeDetailIds": [
             "2.8.3-state"
+          ],
+          "tags": [
+            "legacy",
+            "obsolete"
           ]
         },
         {
@@ -391,6 +431,10 @@
           ],
           "scopeDetailIds": [
             "2.8.3-state"
+          ],
+          "tags": [
+            "legacy",
+            "obsolete"
           ]
         },
         {
@@ -418,6 +462,10 @@
           ],
           "scopeDetailIds": [
             "2.8.3-state"
+          ],
+          "tags": [
+            "legacy",
+            "obsolete"
           ]
         },
         {
@@ -445,6 +493,10 @@
           ],
           "scopeDetailIds": [
             "2.8.3-state"
+          ],
+          "tags": [
+            "legacy",
+            "obsolete"
           ]
         },
         {
@@ -472,6 +524,10 @@
           ],
           "scopeDetailIds": [
             "2.8.3-state"
+          ],
+          "tags": [
+            "legacy",
+            "obsolete"
           ]
         },
         {
@@ -518,7 +574,11 @@
             "code": "window.applicationCache.update();",
             "context": "2014年旧仕様のコード読解用です。現行ChromiumではApplicationCacheを実行できません。",
             "labId": "LAB-33"
-          }
+          },
+          "tags": [
+            "legacy",
+            "obsolete"
+          ]
         },
         {
           "id": "REF-2.8.3-swap",
@@ -564,7 +624,11 @@
             "code": "window.applicationCache.swapCache();",
             "context": "2014年旧仕様のコード読解用です。現行ChromiumではApplicationCacheを実行できません。",
             "labId": "LAB-33"
-          }
+          },
+          "tags": [
+            "legacy",
+            "obsolete"
+          ]
         },
         {
           "id": "REF-2.8.3-actions",
@@ -594,7 +658,11 @@
             "code": "(() => {\n  function actions(associated, obsolete, newerComplete) {\n    const update = !associated || obsolete\n      ? 'InvalidStateError' : 'start-background-update';\n    const swap = !associated ? 'InvalidStateError'\n      : obsolete ? 'detach'\n      : newerComplete ? 'switch' : 'InvalidStateError';\n    return [update, swap];\n  }\n  for (const input of [\n    [true,false,true], [true,true,false],\n    [true,false,false], [false,false,false]\n  ]) console.log(...actions(...input));\n})();",
             "context": "旧仕様の条件を固定入力で読解するclassic scriptです。廃止済みのApplicationCacheを呼び出すものではありません。",
             "labId": "LAB-33"
-          }
+          },
+          "tags": [
+            "legacy",
+            "obsolete"
+          ]
         }
       ]
     },
@@ -640,7 +708,11 @@
             "code": "window.applicationCache.addEventListener('checking', event => console.log(event.type));",
             "context": "2014年旧仕様のコード読解用です。現行ChromiumではApplicationCacheを実行できません。",
             "labId": "LAB-33"
-          }
+          },
+          "tags": [
+            "legacy",
+            "obsolete"
+          ]
         },
         {
           "id": "REF-2.8.3-noupdate",
@@ -680,7 +752,11 @@
             "code": "window.applicationCache.addEventListener('noupdate', event => console.log(event.type));",
             "context": "2014年旧仕様のコード読解用です。現行ChromiumではApplicationCacheを実行できません。",
             "labId": "LAB-33"
-          }
+          },
+          "tags": [
+            "legacy",
+            "obsolete"
+          ]
         },
         {
           "id": "REF-2.8.3-downloading",
@@ -720,7 +796,11 @@
             "code": "window.applicationCache.addEventListener('downloading', event => console.log(event.type));",
             "context": "2014年旧仕様のコード読解用です。現行ChromiumではApplicationCacheを実行できません。",
             "labId": "LAB-33"
-          }
+          },
+          "tags": [
+            "legacy",
+            "obsolete"
+          ]
         },
         {
           "id": "REF-2.8.3-progress",
@@ -760,7 +840,11 @@
             "code": "window.applicationCache.addEventListener('progress', event => console.log(event.type));",
             "context": "2014年旧仕様のコード読解用です。現行ChromiumではApplicationCacheを実行できません。",
             "labId": "LAB-33"
-          }
+          },
+          "tags": [
+            "legacy",
+            "obsolete"
+          ]
         },
         {
           "id": "REF-2.8.3-cached",
@@ -800,7 +884,11 @@
             "code": "window.applicationCache.addEventListener('cached', event => console.log(event.type));",
             "context": "2014年旧仕様のコード読解用です。現行ChromiumではApplicationCacheを実行できません。",
             "labId": "LAB-33"
-          }
+          },
+          "tags": [
+            "legacy",
+            "obsolete"
+          ]
         },
         {
           "id": "REF-2.8.3-updateready",
@@ -840,7 +928,11 @@
             "code": "window.applicationCache.addEventListener('updateready', event => console.log(event.type));",
             "context": "2014年旧仕様のコード読解用です。現行ChromiumではApplicationCacheを実行できません。",
             "labId": "LAB-33"
-          }
+          },
+          "tags": [
+            "legacy",
+            "obsolete"
+          ]
         },
         {
           "id": "REF-2.8.3-obsolete",
@@ -880,7 +972,11 @@
             "code": "window.applicationCache.addEventListener('obsolete', event => console.log(event.type));",
             "context": "2014年旧仕様のコード読解用です。現行ChromiumではApplicationCacheを実行できません。",
             "labId": "LAB-33"
-          }
+          },
+          "tags": [
+            "legacy",
+            "obsolete"
+          ]
         },
         {
           "id": "REF-2.8.3-error",
@@ -920,7 +1016,11 @@
             "code": "window.applicationCache.addEventListener('error', event => console.log(event.type));",
             "context": "2014年旧仕様のコード読解用です。現行ChromiumではApplicationCacheを実行できません。",
             "labId": "LAB-33"
-          }
+          },
+          "tags": [
+            "legacy",
+            "obsolete"
+          ]
         },
         {
           "id": "REF-2.8.3-event-traces",
@@ -955,7 +1055,11 @@
             "code": "(() => {\n  const traces = {\n    initial: ['checking','downloading','progress','cached'],\n    unchanged: ['checking','noupdate'],\n    update: ['checking','downloading','progress','updateready'],\n    missing: ['checking','obsolete'],\n    failed: ['checking','error']\n  };\n  function classify(events) {\n    return {\n      cached: 'first', noupdate: 'keep', updateready: 'new-ready',\n      obsolete: 'obsolete', error: 'failed'\n    }[events.at(-1)] ?? 'pending';\n  }\n  for (const [scenario,events] of Object.entries(traces))\n    console.log(scenario, classify(events));\n})();",
             "context": "旧仕様の条件を固定入力で読解するclassic scriptです。廃止済みのApplicationCacheを呼び出すものではありません。",
             "labId": "LAB-33"
-          }
+          },
+          "tags": [
+            "legacy",
+            "obsolete"
+          ]
         }
       ]
     },
@@ -1165,6 +1269,9 @@
           "scopeDetailIds": [
             "2.8.3-appcache",
             "2.8.3-online"
+          ],
+          "tags": [
+            "supplement"
           ]
         }
       ]

@@ -528,7 +528,8 @@
             "Float16Array"
           ],
           "constraints": [
-            "固定長の通常の型付き配列を前提とします。"
+            "固定長の通常の型付き配列を前提とします。",
+            "Ver.2.5の型付き配列の基本に対する現行ECMAScriptの補足です。実行環境でtypeof Float16Arrayを確認します。"
           ],
           "relatedIds": [
             "DAY-26",
@@ -541,6 +542,10 @@
           ],
           "scopeDetailIds": [
             "2.5.4-views"
+          ],
+          "tags": [
+            "supplement",
+            "environment-dependent"
           ]
         },
         {
