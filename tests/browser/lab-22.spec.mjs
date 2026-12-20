@@ -13,7 +13,7 @@ async function launch(page,name){
 }
 async function reset(section,log){await section.getByRole('button',{name:'初期化',exact:true}).click();await expect(section.locator('iframe')).toHaveCount(0);await expect(log).toBeEmpty();}
 test('LAB-22 actual audio playback, pause, reload and error recovery',async({page})=>{
- await page.goto('/#lab-22');await expect(page.getByRole('heading',{level:1})).toContainText('LAB-22');
+ await page.goto('./#lab-22');await expect(page.getByRole('heading',{level:1})).toContainText('LAB-22');
  {const {section,log,frame,example}=await launch(page,'playback');const e=example.expected;
   await frame.getByRole('button',{name:'再生して一時停止'}).click();
   await verify(log,[...e.logLines,...e.alternatives.pause]);await expect(frame.getByRole('status')).toHaveText('一時停止');
@@ -29,7 +29,7 @@ test('LAB-22 actual audio playback, pause, reload and error recovery',async({pag
   await verify(log,[...e.logLines,...e.alternatives.valid,...e.alternatives.invalid]);await reset(section,log);}
 });
 test('LAB-22 actual video frames and independent canvas snapshot',async({page})=>{
- await page.goto('/#lab-22');const {section,log,frame,example}=await launch(page,'video'),e=example.expected;
+ await page.goto('./#lab-22');const {section,log,frame,example}=await launch(page,'video'),e=example.expected;
  const pixel=()=>frame.locator('#dest').evaluate(c=>Array.from(c.getContext('2d').getImageData(16,16,1,1).data));
  expect((await pixel())[3]).toBe(0);
  await frame.getByRole('button',{name:'映像を開始'}).click();await verify(log,[...e.logLines,...e.alternatives.start]);
@@ -44,5 +44,5 @@ test('LAB-22 public sources remain inert and linked from DAY-22',async({page})=>
  await page.goto('http://127.0.0.1:4174/html5_lv2/#lab-22');
  for(const {example,source} of examples){const section=page.locator('#'+example.id);await expect.poll(async()=>section.locator('pre code').allTextContents()).toEqual([source.html,source.js]);}
  await expect(page.locator('main iframe,main textarea')).toHaveCount(0);await expect(page.getByRole('button',{name:'実行',exact:true})).toHaveCount(0);
- await page.goto('/#day-22/DAY-22-s1');await page.getByRole('link',{name:'関連するコード実験',exact:true}).first().click();await expect(page.getByRole('heading',{level:1})).toContainText('LAB-22');
+ await page.goto('./#day-22/DAY-22-s1');await page.getByRole('link',{name:'関連するコード実験',exact:true}).first().click();await expect(page.getByRole('heading',{level:1})).toContainText('LAB-22');
 });

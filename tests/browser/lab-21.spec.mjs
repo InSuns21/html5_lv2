@@ -13,7 +13,7 @@ async function launch(page,name){
 }
 async function reset(section,log){await section.getByRole('button',{name:'初期化',exact:true}).click();await expect(section.locator('iframe')).toHaveCount(0);await expect(log).toBeEmpty();}
 test('LAB-21 SVG DOM and user/CSS coordinates',async({page})=>{
- await page.goto('/#lab-21');await expect(page.getByRole('heading',{level:1})).toContainText('LAB-21');
+ await page.goto('./#lab-21');await expect(page.getByRole('heading',{level:1})).toContainText('LAB-21');
  const {section,log,frame,example}=await launch(page,'svg');
  const rect=frame.locator('#shape');
  await expect(rect).toHaveAttribute('x','10');await expect(frame.locator('circle')).toHaveCount(1);
@@ -27,7 +27,7 @@ test('LAB-21 SVG DOM and user/CSS coordinates',async({page})=>{
  await reset(section,log);
 });
 test('LAB-21 elapsed time and frame cancellation with changed inputs',async({page})=>{
- await page.goto('/#lab-21');
+ await page.goto('./#lab-21');
  {const {section,log,frame,example}=await launch(page,'time');
   await expect(frame.locator('#ball')).toHaveAttribute('cx','30');await expect(frame.getByRole('status')).toHaveText('完了');
   await frame.getByLabel('移動距離').selectOption('40');await frame.getByRole('button',{name:'移動開始'}).click();
@@ -43,5 +43,5 @@ test('LAB-21 public sources remain inert and linked from DAY-21',async({page})=>
  await page.goto('http://127.0.0.1:4174/html5_lv2/#lab-21');
  for(const {example,source} of examples){const section=page.locator('#'+example.id);await expect.poll(async()=>section.locator('pre code').allTextContents()).toEqual([source.html,source.js]);}
  await expect(page.locator('main iframe,main textarea')).toHaveCount(0);await expect(page.getByRole('button',{name:'実行',exact:true})).toHaveCount(0);
- await page.goto('/#day-21/DAY-21-s2');await page.getByRole('link',{name:'関連するコード実験',exact:true}).first().click();await expect(page.getByRole('heading',{level:1})).toContainText('LAB-21');
+ await page.goto('./#day-21/DAY-21-s2');await page.getByRole('link',{name:'関連するコード実験',exact:true}).first().click();await expect(page.getByRole('heading',{level:1})).toContainText('LAB-21');
 });
