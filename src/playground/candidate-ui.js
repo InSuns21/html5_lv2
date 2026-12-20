@@ -8,7 +8,7 @@ export function renderLab(doc,sourceData){
  const element=node('div'),disposers=[];
  let activeRunner=null;
  const sources=sourceData?.id===doc.id&&sourceData.examples&&typeof sourceData.examples==='object'?sourceData.examples:{};
- element.append(node('p','公開候補・ローカル検証専用です。承認対象の純粋JavaScript例は編集・実行、固定DOM例は操作・実行できます。通常の公開サイトは読解専用です。',{class:'note'}));
+ element.append(node('p','公開候補・ローカル検証専用です。検証対象の純粋JavaScript例は編集・実行、固定DOM例は操作・実行できます。公開承認ではありません。通常の公開サイトは読解専用です。',{class:'note'}));
  function run(args){
   activeRunner?.stop('別の実験を開始したため停止しました');
   let handle;
