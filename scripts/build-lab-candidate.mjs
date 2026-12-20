@@ -8,7 +8,7 @@ import {LIMITS,normalizeSource,formatValue} from '../src/playground/model.js';
 import {workerMain} from '../src/playground/worker-runtime.js';
 import {candidateFrameMain} from '../src/playground/candidate-frame.js';
 import {candidateDomFrameMain} from '../src/playground/candidate-dom-frame.js';
-import {CANDIDATE_PARENT,CANDIDATE_RUNNER,POLICY_VERSION,DOM_POLICY_VERSION,domRunnerUrl} from '../src/playground/candidate-policy.js';
+import {CANDIDATE_PARENT,CANDIDATE_RUNNER,POLICY_VERSION,DOM_MEDIA_POLICY_VERSION,domPolicyVersion,domRunnerUrl} from '../src/playground/candidate-policy.js';
 const root=fileURLToPath(new URL('..',import.meta.url));
 export const CANDIDATE_EXTRA=Object.freeze({
  'playground/model.js':'src/playground/model.js',
@@ -29,13 +29,15 @@ export function domCandidateEntry(pin,doc,example,raw){
  if(doc?.id!==pin?.docId||doc.status!=='verified'||doc.kind!=='lab'||example?.mode!=='iframe')throw Error('Unapproved DOM candidate document/mode');
  const source=normalizeSource('iframe',raw),sha256=createHash('sha256').update(JSON.stringify(source),'utf8').digest('hex');
  if(sha256!==pin.sha256)throw Error('DOM candidate source changed; review and repin required: '+example.id);
- return {docId:doc.id,sha256,source,version:DOM_POLICY_VERSION,url:domRunnerUrl(example.id)};
+ return {docId:doc.id,sha256,source,version:domPolicyVersion(example.id),url:domRunnerUrl(example.id)};
 }
 export function domRunnerDocument(id,entry){
+ if(entry.version!==domPolicyVersion(id))throw Error('DOM policy version mismatch');
+ const media=entry.version===DOM_MEDIA_POLICY_VERSION?'blob:':"'none'";
  const script='('+candidateDomFrameMain.toString()+')('+JSON.stringify(CANDIDATE_PARENT)+','+JSON.stringify(id)+','+JSON.stringify(entry.source).replace(/</g,'\\u003c')+','+JSON.stringify(LIMITS)+',('+formatValue.toString()+'));';
  if(/<\/script/i.test(script))throw Error('Unsafe DOM bootstrap');
  const hash=s=>"'sha256-"+createHash('sha256').update(s,'utf8').digest('base64')+"'";
- const csp="default-src 'none'; script-src "+hash(script)+' '+hash(entry.source.js)+"; style-src 'unsafe-inline'; worker-src 'none'; connect-src 'none'; img-src 'none'; media-src 'none'; font-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'";
+ const csp="default-src 'none'; script-src "+hash(script)+' '+hash(entry.source.js)+"; style-src 'unsafe-inline'; worker-src 'none'; connect-src 'none'; img-src 'none'; media-src "+media+"; font-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'";
  return {html:'<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="'+csp+'"><meta name="referrer" content="no-referrer"><title>固定DOM実験</title></head><body><script>'+script+'</script></body></html>\n',csp};
 }
 export function expectedCandidatePaths(base){return [...base,...Object.keys(CANDIDATE_EXTRA),...generated,...Object.keys(DOM_PINS).map(id=>'playground/dom/'+id+'.html')].sort();}
