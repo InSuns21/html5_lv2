@@ -1,6 +1,6 @@
 # MOCK-D 総合模試 D
 
-状態: 未着手
+状態: 進行中（2026-12-20 09:04 JST claim）
 成果物: `content/mocks/D.json`
 依存: INFRA-SCHEMA
 対象: 横断/総合
