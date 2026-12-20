@@ -1,6 +1,8 @@
 # LAB-PUBLIC-07 公開実行の独立セキュリティ再監査・回帰・解禁判定
 
-状態: 未着手
+状態: 作業中
+担当: ChatGPT
+着手: 2026-12-20 11:56 JST
 成果物: `audit/security-public-labs.md`
 依存: plan/tasks.json参照
 対象: 公開実験基盤・既存教材横断
