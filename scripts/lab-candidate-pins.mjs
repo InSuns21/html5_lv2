@@ -64,5 +64,9 @@ export const DOM_PINS=Object.freeze({
  'LAB-15-timers':{docId:'LAB-15',sha256:'bded53c754191806d4fa6fdd9812542ef4b1dac556e333504ab3ae8e98634320'},
  'LAB-15-geometry':{docId:'LAB-15',sha256:'a3413de08b9e5af5ff534d61dc1024526817deb6566988ca661433d9ac23a827'},
  'LAB-20-state':{docId:'LAB-20',sha256:'d3947f46d539d949949de6f9288f56959d01db9062b21e64c64105e9f3a255b7'},
- 'LAB-20-transform':{docId:'LAB-20',sha256:'97150fe17e9b17f3e85ee7605bbe887f1562f581e06a92562b30c2f7f9d19f0b'}
+ 'LAB-20-transform':{docId:'LAB-20',sha256:'97150fe17e9b17f3e85ee7605bbe887f1562f581e06a92562b30c2f7f9d19f0b'},
+ 'LAB-20-composite':{docId:'LAB-20',sha256:'9cb989fc40ac8e8fed7bf5a065a56e4cd3774bea22dc91ead997caeca0d7eebb'},
+ 'LAB-20-pixels':{docId:'LAB-20',sha256:'ec369a8be79a19d24a1f271a29e5a520f00f3dee21a6e24e5dbad6de73882f61'},
+ 'LAB-22-playback':{docId:'LAB-22',sha256:'6642639b01805627005875ccb4eb116c3b440679d0b1f9d8d2643763bf57a901'},
+ 'LAB-22-error':{docId:'LAB-22',sha256:'84bf9303e46137a3bf9518bbd1aeecb57f4a9eb686263283f86f6dbf0b937ba5'}
 });
