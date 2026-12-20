@@ -1,6 +1,7 @@
 # LAB-PUBLIC-05 既存全34ラボの公開実行対応への移行
 
-状態: 未着手
+状態: 進行中
+担当: ChatGPT（2026-12-20）
 成果物: `audit/labs-public-migration.md`
 依存: plan/tasks.json参照
 対象: 公開実験基盤・既存教材横断
