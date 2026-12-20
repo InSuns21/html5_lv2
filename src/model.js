@@ -40,7 +40,8 @@ export function neighbors(entries,id) {
 
 export const referenceKindLabels=Object.freeze({interface:'インターフェース',constructor:'コンストラクター',method:'メソッド',property:'プロパティ',event:'イベント',concept:'用語・概念',syntax:'構文',operator:'演算子',rule:'規則',header:'ヘッダー'});
 export function referenceIndex(doc){
- if(doc?.kind!=='reference'||doc.referenceVersion!==2)return [];
+ if(doc?.kind!=='reference')return [];
+ if(doc.referenceVersion!==2)throw Error('Unsupported reference version');
  return doc.sections.flatMap(s=>s.items.map(i=>({id:i.id,name:i.name,kind:i.kind,aliases:[...i.aliases],scopeDetailIds:[...i.scopeDetailIds]})));
 }
 export function filterReferenceItems(entries,query){

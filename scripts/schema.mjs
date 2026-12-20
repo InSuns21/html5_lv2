@@ -125,8 +125,8 @@ export function validateCorpus({tasks, coverage, details = null, documents, stat
       if (b.sourceIds !== undefined && b.type !== 'cloze') refs(b.sourceIds,loc,sources);
       if (b.scopeDetailIds !== undefined && b.type !== 'cloze') detailRefs(b.scopeDetailIds,loc,scope,false);
     };
-    if (doc.referenceVersion !== undefined) check(doc.kind==='reference' && doc.referenceVersion===2,at,'unsupported reference version');
-    if (doc.kind==='reference' && doc.referenceVersion===2) {
+    if (doc.kind==='reference' || doc.referenceVersion !== undefined) check(doc.kind==='reference' && doc.referenceVersion===2,at,'unsupported reference version');
+    if (doc.kind==='reference') {
       check(str(doc.summary),at,'reference summary required');
       const covered=new Set(), names=new Set();
       const kinds=new Set(['interface','constructor','method','property','event','concept','syntax','operator','rule','header']);
@@ -186,7 +186,7 @@ export function validateCorpus({tasks, coverage, details = null, documents, stat
         }
       }
       for(const [key,group] of detailMap)if(scope.includes(group))check(covered.has(key),at,'uncovered reference detail '+key);
-    } else if (['lesson','reference','cheatsheet'].includes(doc.kind)) {
+    } else if (['lesson','cheatsheet'].includes(doc.kind)) {
       let clozeCount = 0;
       for (const s of list(doc.sections,at+'.sections',true)) {
         if (!obj(s)) { check(false,at,'invalid section'); continue; }
