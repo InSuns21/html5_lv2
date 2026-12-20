@@ -53,3 +53,14 @@ WebKit補助実測は未実施。Chromiumの成功をWebKitの成功として扱
 
 - 31固定DOM例の実ソース（HTML31、JS31、CSS1）を再読した。対象は LAB-11/12/13/14/15/19/20/21/22/25 の DOM_PINS 全件。外部資源へのURL指定、外部通信・トップ/自己遷移を目的とする処理は確認されなかった。LAB-12-form は preventDefault と合成submit、LAB-22は生成WAV/Canvasのみ、LAB-25-selection は1 KiB以下の選択ファイルをiframe内にtextContentで表示し、ファイル名・本文を親ログへ送らない。LAB-12-form / LAB-14-keyboard / LAB-14-drag は入力値をログへ送るため、候補UIに合成データのみ使用する注意を追加。これは実装担当者の再読であって独立承認ではない。ピン・ソース自体は変更なし。
 - #420 初回 head `edb32d40791235ef8c10e0d36222495d5955c48a`: [WebKit補助](https://github.com/InSuns21/html5_lv2/actions/runs/50573868760) 実テスト12件成功。[Chromium](https://github.com/InSuns21/html5_lv2/actions/runs/50573868670) 609成功、1失敗（親へのテスト権限付与後のiframe内 geolocation Permissions API が granted を返す）。query結果だけで実アクセスの許否は判断できない。実際の getCurrentPosition が PERMISSION_DENIED (1) で失敗すること、および利用可能なら feature policy の拒否を確認する試験へ改修。query結果もログに残す。実アクセス成功・時間切れを合格にしない。修正後のCIを確認するまで未判定。
+
+## #420 最終CIとレビュー資料
+
+- 最終 head `4bb3c9d8bd0c412bf69120e95633a28b63668f00` は [Node](https://github.com/InSuns21/html5_lv2/actions/runs/50574483221) 1,258件、[Chromium](https://github.com/InSuns21/html5_lv2/actions/runs/50574483238) 610件、[WebKit補助](https://github.com/InSuns21/html5_lv2/actions/runs/50574483215) 12件成功、失敗0。WebKitの12件は全67候補例の完全な互換性検証ではない。
+- Chromium: 合成親権限付与時の geolocation query=granted、Feature Policy=false、実際の getCurrentPosition は PERMISSION_DENIED (1)。WebKit: query=denied、Feature Policy introspection APIなし、実APIは同じ拒否コード1。どちらもカメラ・マイクのquery=denied、opaque iframe内Cookie取得不可。合成試験のみの結果で実ホストの保証ではない。
+- Worker候補36例の元JS（LAB-02〜10、26）も再読。元例には外部通信・権限要求を目的とする処理なし。自由編集コードは別途任意コードとして隔離する。厳密なCPU・メモリ・構造化複製の資源上限は保証しない。
+- 追加回帰: 未承認親originの埋め込み拒否、別の許可済みrunnerへ遷移した場合の停止、合成loopbackへの自己遷移の受信件数と停止を区別して記録、ビルド後に追加された未許可ファイルを候補親サーバーから配信しないこと。通常dist、候補ピン、公開解禁判定は変更しない。自己遷移の受信件数が正の場合は防止成功とはしない。実測結果は追加PRのCIを参照。
+
+### 独立レビュー引き継ぎ
+
+独立したレビュー担当は `node scripts/lab-public-migration.mjs` で対象96例のソースSHA-256、候補67例の正規化ソースSHA-256・ポリシー版・例ID・残余リスクを再生成すること。対象コミットSHAを固定し、承認対象をモード別・例ID別に記録し、拒否・未確認の例を読解専用に残すこと。候補外29例に許可は与えない。実ホストの親originと隔離origin、実HTTPヘッダー、独立レビュー担当・レビュー記録、リポジトリ管理者の明示承認は未取得。候補のハッシュ台帳は承認済みの公開許可リストではない。

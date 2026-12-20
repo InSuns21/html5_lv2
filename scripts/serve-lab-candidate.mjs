@@ -5,9 +5,13 @@ import {resolve,relative,isAbsolute,extname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {CANDIDATE_PARENT,CANDIDATE_PREFIX,CANDIDATE_RUNNER} from '../src/playground/candidate-policy.js';
 import {DOM_PINS} from './lab-candidate-pins.mjs';
-import {runnerDocument,domCandidateEntry,domRunnerDocument} from './build-lab-candidate.mjs';
+import {runnerDocument,domCandidateEntry,domRunnerDocument,expectedCandidatePaths} from './build-lab-candidate.mjs';
+import {loadCorpus} from './validate.mjs';
+import {publicData,expectedPublicPaths} from './build.mjs';
 const root=await realpath(fileURLToPath(new URL('../dist-lab-candidate/',import.meta.url)));
 const parentUrl=new URL(CANDIDATE_PARENT),runnerUrl=new URL(CANDIDATE_RUNNER);
+// Match the validated corpus/build inventory, not whatever files happen to exist in dist.
+const parentPaths=new Set(expectedCandidatePaths(expectedPublicPaths(publicData(await loadCorpus()).verified)).filter(p=>p!=='playground/worker-frame.html'&&!p.startsWith('playground/dom/')));
 const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8'};
 const headers={'X-Content-Type-Options':'nosniff','Cache-Control':'no-store','Referrer-Policy':'no-referrer'};
 function allowed(req,res,url){
@@ -20,8 +24,10 @@ const parent=createServer(async(req,res)=>{
   if(!allowed(req,res,parentUrl))return;
   const pathname=decodeURIComponent(new URL(req.url,parentUrl).pathname);
   if(!pathname.startsWith(CANDIDATE_PREFIX)){res.writeHead(404).end();return;}
-  const file=await realpath(resolve(root,pathname.slice(CANDIDATE_PREFIX.length)||'index.html')),rel=relative(root,file);
-  if(!rel||rel.startsWith('..')||isAbsolute(rel)||(rel==='playground/worker-frame.html'||rel.startsWith('playground/dom/'))||!Object.hasOwn(types,extname(file))||!(await stat(file)).isFile()){res.writeHead(404).end();return;}
+  const requested=pathname.slice(CANDIDATE_PREFIX.length)||'index.html';
+  if(!parentPaths.has(requested)){res.writeHead(404).end();return;}
+  const target=resolve(root,requested),file=await realpath(target),rel=relative(root,file);
+  if(file!==target||!rel||rel.startsWith('..')||isAbsolute(rel)||!Object.hasOwn(types,extname(file))||!(await stat(file)).isFile()){res.writeHead(404).end();return;}
   const content=await readFile(file);
   res.writeHead(200,{...headers,'Content-Type':types[extname(file)]});res.end(req.method==='HEAD'?undefined:content);
  }catch{res.writeHead(404).end();}
