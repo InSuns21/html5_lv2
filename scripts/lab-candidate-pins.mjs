@@ -53,5 +53,9 @@ export const DOM_PINS=Object.freeze({
  'LAB-19-text':{docId:'LAB-19',sha256:'15118443c6e1a11f175b441aaa60a62e7cd52f6ce1b33c1cb59332f56fb20e22'},
  'LAB-21-svg':{docId:'LAB-21',sha256:'7aeda642bce9cdad2b920d9fcb078518ef14e760a2bb3aca4c069e30d988d6b7'},
  'LAB-21-time':{docId:'LAB-21',sha256:'7efd2b930f3c69f006fe687fbeb293a2cd94b6897a4a763465e8f699f2a373f7'},
- 'LAB-21-cancel':{docId:'LAB-21',sha256:'c955c87e03c6b0e8e0cacf9b4d42979245d4d4134e9c608847f86c935ebafd3f'}
+ 'LAB-21-cancel':{docId:'LAB-21',sha256:'c955c87e03c6b0e8e0cacf9b4d42979245d4d4134e9c608847f86c935ebafd3f'},
+ 'LAB-12-selectors':{docId:'LAB-12',sha256:'51088a9ca8051a82d9c23a1e6c9df69af237fcf3ee706bfb043bc06fcf2c00c8'},
+ 'LAB-12-collections':{docId:'LAB-12',sha256:'1af4f8b17014d16bb33893aba9d3c7a06f1e4273f7dffc122ed0544438380fd5'},
+ 'LAB-12-form':{docId:'LAB-12',sha256:'6580d573e009f89b1759ff84b63f6e582a8e1db6dc8c8a50c48091566f6353f7'},
+ 'LAB-14-keyboard':{docId:'LAB-14',sha256:'15521c62898c0fdaf5bebd5487361159e3a774a044809d54c8b4683ae2ecbcf6'}
 });
