@@ -1,4 +1,4 @@
-// Candidate-only representative fixtures, not production security approval.
+// Candidate-only reviewed lab fixtures, not production security approval.
 // SHA-256 of UTF-8 JSON.stringify({html:'',css:'',js:original}) in that key order.
 export const CANDIDATE_PINS=Object.freeze({
  'LAB-02-types':{docId:'LAB-02',sha256:'6df7280ca84acb618b9b128c8045d23020f46e25c8ec05a4aa8ea1c41f41af8f'},
@@ -16,6 +16,28 @@ export const CANDIDATE_PINS=Object.freeze({
  'LAB-10-catch':{docId:'LAB-10',sha256:'51308c51361b8267498a47d0350240413dce8038e2e5a5b61fedfec240147593'},
  'LAB-10-concurrency':{docId:'LAB-10',sha256:'f4b899efee96efadc3b8a22dbe13a0691f108daec116b49f8eeacb58d53c141d'},
  'LAB-10-all':{docId:'LAB-10',sha256:'1681d6f92f0f1faaf2c89957a2a3cce3a27f97498491ffcf6436bf07cabfb533'}
+,
+ 'LAB-04-control':{docId:'LAB-04',sha256:'0a4b7782b8a8d6f9c8bc8bacf50a23bf2d602deed46ed829a0a16486cd7eeab4'},
+ 'LAB-04-sparse':{docId:'LAB-04',sha256:'9862ebff5b6d4cc923e75e36bc5d04d4078f8d054ec8acf0c831d632a7336596'},
+ 'LAB-04-nested-exception':{docId:'LAB-04',sha256:'a37bbcdc3d624369aa1231068ad9ebb9e94cca88a8904cbe7c068dbb074e76c0'},
+ 'LAB-05-conversion':{docId:'LAB-05',sha256:'841479b69f456108d56ce6686e5e3f9bc8fc803f66783351f73d37390fe6b19a'},
+ 'LAB-05-regexp':{docId:'LAB-05',sha256:'c6557d09db5550d0e8bb21e35929fd29d12801e9134c9d3fbe4748c464d8971d'},
+ 'LAB-05-date-json':{docId:'LAB-05',sha256:'a0b0a89efd4823d70882f6a585a5913ed85862e4b7e2fe0297976ceebccbec2a'},
+ 'LAB-05-uri':{docId:'LAB-05',sha256:'49e8d316b647bb07a84bced61dbbe1ef5b1bef4818f3e5df022456f487bbae1a'},
+ 'LAB-06-hoisting':{docId:'LAB-06',sha256:'d5d0ccf671e1434aa09536499148841b6c677cdad8e4c0717d881c60cc6f5721'},
+ 'LAB-06-closures':{docId:'LAB-06',sha256:'307143f382654d095a5a0bd4aef4bfcda3fcfdf24b314964d3829d168964584a'},
+ 'LAB-06-legacy':{docId:'LAB-06',sha256:'c8afb3747bd525ec5b916cbb4a63a7d10c6f7108d4abf0de8dd469b9fec7563b'},
+ 'LAB-07-prototype':{docId:'LAB-07',sha256:'06aa84fb1ab98dffd2c8e4ea1548f98b9fde8c8add2461b90cc60bf64bf1b18f'},
+ 'LAB-07-constructor':{docId:'LAB-07',sha256:'1544ff05818f1c7bda8e7931a60d14b2c7941f39758e3e6c3a2f4db1c31ac95d'},
+ 'LAB-07-receiver':{docId:'LAB-07',sha256:'3c98c4592045f321d74ced61f811b35d13aa880c21a885ba7aba29869f6af152'},
+ 'LAB-08-bindings':{docId:'LAB-08',sha256:'107d08a1283ad8cf5cb574cbf1ccc54ec90a9d44ac6d42454949b76fe9224400'},
+ 'LAB-08-spread':{docId:'LAB-08',sha256:'6e78755a078c407feb56346bd00467e5c03d2cf7f081bf689db91974c29ed604'},
+ 'LAB-08-arrow':{docId:'LAB-08',sha256:'ebe700ac3094ffcffe6db1360074c7ee5f362340b48ab2f2d2ed77a787cea2d7'},
+ 'LAB-08-classes':{docId:'LAB-08',sha256:'2b77f70e6771511be3f94ece8f4e7ef7152497fa7b41345591063e689495a2f9'},
+ 'LAB-26-blob':{docId:'LAB-26',sha256:'b9e878eb8ef253065660090cfa6fbd79d53abf02b1d5be018bac93dab29936d0'},
+ 'LAB-26-convert':{docId:'LAB-26',sha256:'25114c9d7c6057e5c1412a724601153c30190900c7a48fece9ef6035eacfb298'},
+ 'LAB-26-endian':{docId:'LAB-26',sha256:'07e6d796c2d964aa777a209194eca58305efd0b7d247b247b10f9117db74ddc5'},
+ 'LAB-26-views':{docId:'LAB-26',sha256:'9c4f0938799bdda3f32e303e4e4db09bb6c9ed69237cf1517bd99dac95169469'}
 });
 
 export const DOM_PINS=Object.freeze({
