@@ -57,5 +57,9 @@ export const DOM_PINS=Object.freeze({
  'LAB-12-selectors':{docId:'LAB-12',sha256:'51088a9ca8051a82d9c23a1e6c9df69af237fcf3ee706bfb043bc06fcf2c00c8'},
  'LAB-12-collections':{docId:'LAB-12',sha256:'1af4f8b17014d16bb33893aba9d3c7a06f1e4273f7dffc122ed0544438380fd5'},
  'LAB-12-form':{docId:'LAB-12',sha256:'6580d573e009f89b1759ff84b63f6e582a8e1db6dc8c8a50c48091566f6353f7'},
- 'LAB-14-keyboard':{docId:'LAB-14',sha256:'15521c62898c0fdaf5bebd5487361159e3a774a044809d54c8b4683ae2ecbcf6'}
+ 'LAB-14-keyboard':{docId:'LAB-14',sha256:'15521c62898c0fdaf5bebd5487361159e3a774a044809d54c8b4683ae2ecbcf6'},
+ 'LAB-14-mouse':{docId:'LAB-14',sha256:'42eb37319f1b753622a7ca38d3ac4675614655b326550a0a079342b5fa84aa65'},
+ 'LAB-14-drag':{docId:'LAB-14',sha256:'1af12759c49e88db650ae21cd3b099f4eb98649f09239d5eab071d778b292b30'},
+ 'LAB-14-touch':{docId:'LAB-14',sha256:'67b32474baa9b9d55207bdbe69b784f665e8b04f2eb4786bb2107350d3977636'},
+ 'LAB-15-timers':{docId:'LAB-15',sha256:'bded53c754191806d4fa6fdd9812542ef4b1dac556e333504ab3ae8e98634320'}
 });
